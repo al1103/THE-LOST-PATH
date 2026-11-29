@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OutlineEffect } from 'three/examples/jsm/effects/OutlineEffect.js';
 import { createAudio } from './audio';
-import type { GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
 import { advancePlayer, PlayerController } from './core/player';
 import { createFlashlight } from './flashlight';
@@ -28,6 +28,10 @@ function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): Interac
     if (target && hit.distance <= (target.reach ?? 2.2)) return target;
   }
   return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return id === 'village-gate' || id === 'house-front' || id === 'inner-room';
 }
 
 export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
@@ -77,11 +81,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   let canContinue = !!loadRunSave();
   let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
   let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
   let ui!: GameUI;
 
   const isPlaying = () => state.phase === 'playing';
   const releaseInput = () => {
     player.clear();
+    peekingDoorId = null;
     if (document.pointerLockElement === canvas) document.exitPointerLock();
   };
   const save = () => {
@@ -108,7 +114,8 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       audio.setPaused(false);
       audio.cue('engine-stall', world.spawn.position);
     }
-    world.update(0, { state, time });
+    peekingDoorId = null;
+    world.update(0, { state, time, peekingDoorId });
     world.scene.updateMatrixWorld(true);
     save();
     try {
@@ -132,7 +139,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
     onInteract(action?: InteractionAction) {
       if (!isPlaying() || !promptTarget || !action || !promptTarget.actions.includes(action)) return;
-      if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        peekingDoorId = null;
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
         state.clues.push('paper-map');
         audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
         ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
@@ -169,6 +181,9 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     if (event.code === 'KeyE') {
       event.preventDefault();
       if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) peekingDoorId = promptTarget.id;
     } else if (event.code === 'KeyF') {
       event.preventDefault();
       torch.on = !torch.on;
@@ -180,6 +195,10 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     }
   }
 
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') peekingDoorId = null;
+  };
+
   const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
   const resize = () => {
     effect.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
@@ -187,6 +206,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     player.camera.updateProjectionMatrix();
   };
   window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', blur);
   window.addEventListener('resize', resize);
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
@@ -211,7 +231,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     const dt = Math.min(.05, elapsed);
     if (isPlaying()) time += dt;
 
-    world.update(isPlaying() ? dt : 0, { state, time });
+    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
     world.scene.updateMatrixWorld(true);
     if (isPlaying()) {
       advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
@@ -253,6 +273,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       cancelAnimationFrame(frameId);
       detachPlayer();
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', blur);
       window.removeEventListener('resize', resize);
       releaseInput();
