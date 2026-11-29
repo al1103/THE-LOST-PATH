@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type { GameWorld, InteractionTarget } from '../contracts';
+import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+import { createDoor, type DoorRuntime } from './doors';
 
 const H = Math.PI;
 const clampSegment = (a: THREE.Vector3, b: THREE.Vector3, radius: number, material: THREE.Material, name: string, parent: THREE.Object3D, own: (geometry: THREE.BufferGeometry) => THREE.BufferGeometry) => {
@@ -27,6 +28,8 @@ export function createWorld(): GameWorld {
   const colliders: THREE.Box3[] = [];
   const occluders: THREE.Object3D[] = [];
   const targets: InteractionTarget[] = [];
+  const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+  const doorTargets = new Map<DoorId, InteractionTarget>();
   let disposed = false;
 
   function own<T extends THREE.BufferGeometry>(geometry: T): T {
@@ -209,6 +212,27 @@ export function createWorld(): GameWorld {
   const gateGlow = new THREE.PointLight(0xffb45d, 11, 7, 2);
   gateGlow.name = 'gate-lantern-glow';
   gateLamp.add(gateGlow);
+
+  const gateDoors = new THREE.Group();
+  gateDoors.name = 'village-gate-hinged-panels';
+  gateDoors.position.set(0, 0, -1.35);
+  scene.add(gateDoors);
+  const gateLeaves = [
+    createDoor({ parent: gateDoors, id: 'village-gate-left', position: [-.71, 0, 0], width: 1.42, height: 1.92, thickness: .075, swingDirection: 1, hinge: 'left', material: bambooLight, handleMaterial: iron, colliders, occluders }),
+    createDoor({ parent: gateDoors, id: 'village-gate-right', position: [.71, 0, 0], width: 1.42, height: 1.92, thickness: .075, swingDirection: -1, hinge: 'right', material: bambooLight, handleMaterial: iron, colliders, occluders }),
+  ];
+  doorRuntimes['village-gate'] = {
+    group: gateDoors,
+    leaf: gateLeaves[0]!.leaf,
+    collider: gateLeaves[0]!.collider,
+    update(open, peeking, dt) { for (const leaf of gateLeaves) leaf.update(open, peeking, dt); },
+    dispose() { for (const leaf of gateLeaves) leaf.dispose(); },
+  };
+  const gateTarget: InteractionTarget = {
+    id: 'village-gate', label: 'Cổng tre làng', actions: ['open'], object: gateDoors,
+    position: new THREE.Vector3(0, 1, -1.35), reach: 2.45,
+  };
+  targets.push(gateTarget); doorTargets.set('village-gate', gateTarget);
 
   const bike = new THREE.Group();
   bike.name = 'stalled-motorcycle';
