@@ -1,53 +1,105 @@
 {
-  "purpose": "MA GIẤU — LẠC 0.1.0 Chief + five Leads; original UUIDs preserved.",
+  "purpose": "MA GIẤU — LẠC 0.1.0 strict multi-agent architecture: Chief 00 + five core Leads (01–05) + three specialist/audit gates (06–08).",
   "workspace": "C:/Users/phamt/Documents/game",
-  "phase": "ma-giau-lac-implementation",
-  "gameBrief": "MA GIẤU — LẠC: An lạc đường ở làng quê Việt Nam xưa, góc nhìn thứ nhất, tay phải cầm đèn pin 3D vật lý, nhà có cửa thật và thực thể trốn tìm công bằng, Windows offline 0.1.0.",
+  "phase": "ma-giau-lac-milestone-2",
+  "gameBrief": "MA GIẤU — LẠC: An lạc đường ở làng quê Việt Nam xưa (cuối 1980s–đầu 1990s), góc nhìn thứ nhất, tay phải cầm đèn pin 3D vật lý, nhà hai phòng có cửa 3D thật (0°/18°/90°) và thực thể trốn tìm công bằng, Windows x64 offline 0.1.0.",
   "coordinator": {
     "id": "01a225d5-bee1-70e2-9fd6-9f76b21ea098",
-    "name": "Game kinh dị 3D — 00 Chief",
-    "role": "Chief",
+    "code": "00",
+    "name": "Game kinh dị 3D — 00 Chief Coordinator",
+    "role": "Chief Coordinator & Release Governor",
     "instructions": "docs/agents/00-coordinator.md"
   },
   "agents": [
     {
       "id": "01a225c9-2f3c-75a3-8cc5-f21f0b0637b2",
-      "name": "Game 3D — 01 Narrative/Level Lead",
-      "role": "Narrative/Level Lead",
-      "instructions": "docs/agents/01-game-designer.md"
+      "code": "01",
+      "name": "Game 3D — 01 Narrative & Folklore Lead",
+      "role": "Narrative, Vietnamese Folklore & Level Design Lead",
+      "instructions": "docs/agents/01-game-designer.md",
+      "claudeSubagent": ".claude/agents/mgl-narrative-folklore.md"
     },
     {
       "id": "01a225c9-2ec1-7b02-8b4a-2ddd750903a4",
-      "name": "Game 3D — 02 Gameplay Lead",
-      "role": "Gameplay Lead",
-      "instructions": "docs/agents/02-gameplay-developer.md"
+      "code": "02",
+      "name": "Game 3D — 02 Gameplay & Ghost AI Lead",
+      "role": "Gameplay Systems, State & Fair Ghost AI Lead",
+      "instructions": "docs/agents/02-gameplay-developer.md",
+      "claudeSubagent": ".claude/agents/mgl-gameplay-ai.md"
     },
     {
       "id": "01a225c9-2efe-7e30-8275-94d4aced0fd5",
-      "name": "Game 3D — 03 Environment Lead",
-      "role": "Environment Lead",
-      "instructions": "docs/agents/03-3d-artist.md"
+      "code": "03",
+      "name": "Game 3D — 03 Environment & Doors Lead",
+      "role": "3D Environment, Rural Architecture & Physical Doors Lead",
+      "instructions": "docs/agents/03-3d-artist.md",
+      "claudeSubagent": ".claude/agents/mgl-world-doors.md"
     },
     {
       "id": "01a225c9-2fc0-78b2-9e52-c0f2bae93ca7",
-      "name": "Game 3D — 04 Visual/Audio Lead",
-      "role": "Visual/Audio Lead",
-      "instructions": "docs/agents/04-ui-developer.md"
+      "code": "04",
+      "name": "Game 3D — 04 Viewmodel & UI Lead",
+      "role": "3D Viewmodel, Lighting & Accessible UI Lead",
+      "instructions": "docs/agents/04-ui-developer.md",
+      "claudeSubagent": ".claude/agents/mgl-ui-flashlight.md"
     },
     {
       "id": "01a225c9-2f81-7ff0-b57b-561c4dff8a9a",
-      "name": "Game 3D — 05 QA/Integration Lead",
-      "role": "QA/Integration Lead",
-      "instructions": "docs/agents/05-qa-tester.md"
+      "code": "05",
+      "name": "Game 3D — 05 QA & Release Verification Lead",
+      "role": "QA, Playthrough & Offline Release Verification Lead",
+      "instructions": "docs/agents/05-qa-tester.md",
+      "claudeSubagent": ".claude/agents/mgl-qa-verifier.md"
     }
   ],
-  "workers": [],
-  "workerPolicy": {
-    "authority": "Leads may delegate bounded tasks to registered workers with non-overlapping file leases",
-    "mode": "Autonomous Lead delegation with Chief registration",
-    "registration": "UUID/parent/task/brief/files/deps/AC/handoff before writes; one writer per file",
-    "currentExtraWorkers": 0,
-    "workerCap": null,
-    "rootCurrentResponsibilities": "Installations/shared dependencies/audio/build/packaging/release"
+  "specialists": [
+    {
+      "code": "06",
+      "id": "01a22810-4b16-7a01-9c11-6a40b2010006",
+      "name": "Soundscape & Offline Audio Specialist",
+      "role": "Offline WebAudio & Rural Soundscape Specialist",
+      "mode": "writer",
+      "reportsTo": "root",
+      "instructions": "docs/agents/06-audio-specialist.md",
+      "claudeSubagent": ".claude/agents/mgl-audio-specialist.md",
+      "writePaths": [
+        "src/ma-giau-lac/audio/**",
+        "public/ma-giau-lac/audio/**"
+      ]
+    },
+    {
+      "code": "07",
+      "id": "01a22810-4b16-7a02-9c12-7b50c3020007",
+      "name": "Spatial Geometry, Sightline & Fairness Auditor",
+      "role": "Read-Only 3D Spatial, Collider & Ghost Graph Auditor",
+      "mode": "read-only-auditor",
+      "reportsTo": "00",
+      "instructions": "docs/agents/07-spatial-fairness-auditor.md",
+      "claudeSubagent": ".claude/agents/mgl-spatial-auditor.md",
+      "writePaths": [
+        "docs/reviews/ma-giau-lac/spatial-audit-*.md"
+      ]
+    },
+    {
+      "code": "08",
+      "id": "01a22810-4b16-7a03-9c13-8c60d4030008",
+      "name": "Independent Milestone Gate & Code Reviewer",
+      "role": "Read-Only Milestone Gatekeeper (Memory, Offline CSP, Invariants, QA Integrity)",
+      "mode": "read-only-gatekeeper",
+      "reportsTo": "00",
+      "instructions": "docs/agents/08-gate-reviewer.md",
+      "claudeSubagent": ".claude/agents/mgl-gate-reviewer.md",
+      "writePaths": [
+        "docs/reviews/ma-giau-lac/milestone-*-review.md"
+      ]
+    }
+  ],
+  "governancePolicy": {
+    "singleWriterPerFile": true,
+    "mandatoryMilestoneGates": [1, 2, 3, 4],
+    "gateSignOffRequiredFrom": ["05", "08"],
+    "spatialAuditRequiredAtGates": [2, 3],
+    "audioAuditRequiredAtGates": [3, 4],
+    "handoffTemplate": "docs/coordination/HANDOFF-TEMPLATE.md"
   }
 }

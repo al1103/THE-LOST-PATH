@@ -348,7 +348,7 @@ export function createWorld(): GameWorld {
       const z = houseFrontZ + .48 - rafter * .86;
       clampSegment(new THREE.Vector3(0, ridgeY - .18, z), new THREE.Vector3(side * 2.95, 2.24, z), .035, wood, `house-roof-exposed-rafter-${side}-${rafter}`, house, own);
     }
-    clampSegment(new THREE.Vector3(side * .08, wallHeight + .08, houseFrontZ + .22), new THREE.Vector3(side * (wallWidth / 2 + .04), wallHeight + .78, houseFrontZ + .22), .055, wood, `house-gable-rake-front-${side}`, house, own);
+    clampSegment(new THREE.Vector3(0, wallHeight + .78, houseFrontZ + .22), new THREE.Vector3(side * (wallWidth / 2 + .04), wallHeight + .04, houseFrontZ + .22), .055, wood, `house-gable-rake-front-${side}`, house, own);
     const sideFascia = box(`house-roof-side-fascia-${side}`, [.13, .14, roofDepth], [side * 2.98, 2.28, 0], wood, house);
     sideFascia.rotation.z = -side * angle;
   }
