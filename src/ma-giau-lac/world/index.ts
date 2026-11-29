@@ -150,6 +150,8 @@ export function createWorld(): GameWorld {
   const lanternPane = standard(0xe5bf79, { roughness: .28, transparent: true, opacity: .38, side: THREE.DoubleSide });
   const foliage = standard(0x273e32, { roughness: 1 });
   const foliageLight = standard(0x435b3b, { roughness: 1 });
+  const bananaLeaf = standard(0x526b42, { roughness: .96, side: THREE.DoubleSide });
+  const clayJar = standard(0x744633, { roughness: .91, map: surfaceTexture('unglazed-clay-jar', 64, 'timber', [1, 2]) });
   const waterMaterial = standard(0x173c48, { color: 0x173c48, roughness: .34, metalness: .24, transparent: true, opacity: .78, side: THREE.DoubleSide });
   const reedMaterial = standard(0x758052, { roughness: 1 });
 
@@ -257,7 +259,7 @@ export function createWorld(): GameWorld {
 
   const house = new THREE.Group();
   house.name = 'village-house';
-  house.position.set(4.9, 0, -8.7);
+  house.position.set(3.8, 0, -7.7);
   scene.add(house);
   const houseCenter = house.position.clone();
   const wallHeight = 2.5, wallWidth = 5.8, houseDepth = 4.8;
@@ -340,13 +342,35 @@ export function createWorld(): GameWorld {
   const ridgeCap = cylinder('house-roof-ridge-cap', .095, .095, roofDepth + .18, [0, ridgeY + .04, roofCenterZ], roofLight, roofGroup, 8);
   ridgeCap.rotation.x = H / 2;
   box('house-eave-fascia-front', [5.95, .13, .14], [0, 2.32, houseFrontZ + .51], wood, house);
+  box('house-eave-fascia-back', [5.95, .13, .14], [0, 2.32, houseBackZ - .51], wood, house);
+  for (const side of [-1, 1]) {
+    for (let rafter = 0; rafter < 8; rafter++) {
+      const z = houseFrontZ + .48 - rafter * .86;
+      clampSegment(new THREE.Vector3(0, ridgeY - .18, z), new THREE.Vector3(side * 2.95, 2.24, z), .035, wood, `house-roof-exposed-rafter-${side}-${rafter}`, house, own);
+    }
+    clampSegment(new THREE.Vector3(side * .08, wallHeight + .08, houseFrontZ + .22), new THREE.Vector3(side * (wallWidth / 2 + .04), wallHeight + .78, houseFrontZ + .22), .055, wood, `house-gable-rake-front-${side}`, house, own);
+    const sideFascia = box(`house-roof-side-fascia-${side}`, [.13, .14, roofDepth], [side * 2.98, 2.28, 0], wood, house);
+    sideFascia.rotation.z = -side * angle;
+  }
 
   const porchLamp = buildOilLantern('house-porch-oil-lantern', [0, 2.04, houseFrontZ + .25], house);
   const porchLight = new THREE.PointLight(0xffa94f, 15, 8, 2);
   porchLight.name = 'house-porch-oil-lantern-glow';
   porchLamp.add(porchLight);
-  box('house-clay-water-jar', [.42, .58, .42], [-1.35, .29, houseFrontZ + .72], standard(0x744c37, { roughness: .95 }), house);
-  cylinder('house-jar-neck', .12, .18, .13, [-1.35, .64, houseFrontZ + .72], wood, house, 9);
+  const jarProfile = [
+    new THREE.Vector2(.12, .015), new THREE.Vector2(.20, .04), new THREE.Vector2(.25, .12),
+    new THREE.Vector2(.27, .27), new THREE.Vector2(.245, .41), new THREE.Vector2(.18, .54),
+    new THREE.Vector2(.125, .60), new THREE.Vector2(.14, .64), new THREE.Vector2(.16, .66),
+    new THREE.Vector2(.145, .69), new THREE.Vector2(.115, .67), new THREE.Vector2(.11, .62),
+  ];
+  const jar = mesh('house-clay-water-jar', own(new THREE.LatheGeometry(jarProfile, 12)), clayJar, house);
+  jar.position.set(-1.35, 0, houseFrontZ + .72);
+  const jarWater = mesh('house-water-jar-water', own(new THREE.CircleGeometry(.115, 10)), waterMaterial, house, false);
+  jarWater.rotation.x = -H / 2;
+  jarWater.position.set(-1.35, .625, houseFrontZ + .72);
+  const jarRim = mesh('house-water-jar-rim', own(new THREE.TorusGeometry(.14, .018, 5, 14)), woodLight, house);
+  jarRim.rotation.x = H / 2;
+  jarRim.position.set(-1.35, .67, houseFrontZ + .72);
   box('house-low-stool-seat', [.48, .11, .42], [1.28, .36, houseFrontZ + .70], woodLight, house);
   for (let leg = 0; leg < 4; leg++) {
     const x = 1.28 + (leg % 2 ? .16 : -.16), z = houseFrontZ + .70 + (leg > 1 ? .14 : -.14);
@@ -431,10 +455,37 @@ export function createWorld(): GameWorld {
     }
     return group;
   }
+  const bananaLeafShape = new THREE.Shape();
+  bananaLeafShape.moveTo(0, 0);
+  bananaLeafShape.bezierCurveTo(.34, .20, 1.0, .14, 1.48, 0);
+  bananaLeafShape.bezierCurveTo(1.0, -.14, .34, -.20, 0, 0);
+  const bananaLeafGeometry = own(new THREE.ShapeGeometry(bananaLeafShape, 6));
+  function bananaPlant(name: string, x: number, z: number, height: number) {
+    const plant = new THREE.Group();
+    plant.name = name;
+    plant.position.set(x, 0, z);
+    scene.add(plant);
+    cylinder(`${name}-trunk`, .14, .22, height * .72, [0, height * .36, 0], foliageLight, plant, 8);
+    for (let leaf = 0; leaf < 8; leaf++) {
+      const blade = mesh(`${name}-blade-${leaf}`, bananaLeafGeometry, leaf % 2 ? foliageLight : bananaLeaf, plant, false);
+      blade.position.set(0, height * .68 + (leaf % 3) * .045, 0);
+      blade.rotation.y = leaf / 8 * H * 2;
+      blade.rotation.z = -.12 - (leaf % 3) * .10;
+      blade.scale.setScalar(.82 + (leaf % 3) * .1);
+    }
+    return plant;
+  }
+  for (let stone = 0; stone < 5; stone++) {
+    const step = cylinder(`house-yard-stepping-stone-${stone}`, .22, .28, .08,
+      [2.32 + stone * .27, .035, -2.7 - stone * .68], plasterShadow, scene, 7);
+    step.rotation.y = stone * .18;
+  }
   tree('pond-banyan-silhouette', -10.5, -12.7, 5.2, true);
   tree('lane-left-fruit-tree', -4.4, -6.4, 4.2, true);
   tree('lane-right-fruit-tree', 8.8, -5.8, 4.7, true);
   tree('distant-bamboo-shadow', -5.5, -18.3, 5.6);
+  bananaPlant('banana-by-house', 7.4, -9.5, 3.1);
+  bananaPlant('banana-by-pond', -5.5, -9.4, 2.7);
 
   for (let distant = 0; distant < 3; distant++) {
     const x = distant === 1 ? -10 : 10 + distant * .7;
