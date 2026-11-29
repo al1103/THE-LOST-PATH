@@ -65,9 +65,10 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(named.has('house-roof-tiles')).toBe(false);
 
       const wall = named.get('house-front-wall-left') as THREE.Mesh;
-      const wallMat = wall.material as THREE.MeshStandardMaterial;
-      expect(wallMat.roughness).toBeGreaterThanOrEqual(0.95);
-      expect(wallMat.metalness).toBe(0);
+      const wallMat = wall.material as THREE.MeshToonMaterial;
+      expect(wallMat).toBeInstanceOf(THREE.MeshToonMaterial);
+      expect(wallMat.gradientMap).toBeInstanceOf(THREE.DataTexture);
+      expect(wallMat.gradientMap?.minFilter).toBe(THREE.NearestFilter);
 
       world.scene.updateMatrixWorld(true);
       const porch = named.get('house-front-porch')!.getWorldPosition(new THREE.Vector3());
@@ -109,8 +110,8 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const cloth = [...named.entries()].filter(([name]) => name.startsWith('route-marker-cloth-strip-'));
       expect(cloth.length).toBeGreaterThanOrEqual(2);
       for (const [, object] of cloth) {
-        const material = (object as THREE.Mesh).material as THREE.MeshStandardMaterial;
-        expect(material.metalness).toBe(0);
+        const material = (object as THREE.Mesh).material as THREE.MeshToonMaterial;
+        expect(material).toBeInstanceOf(THREE.MeshToonMaterial);
         expect(material.emissive.getHex()).toBe(0x000000);
       }
     } finally {
@@ -126,9 +127,9 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const daub = named.get('house-front-wall-left') as THREE.Mesh;
       const thatch = named.get('house-thatch-layer--1-1-0') as THREE.Mesh;
       const wattle = named.get('house-exposed-wattle-left') as THREE.Mesh;
-      expect((daub.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((thatch.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((wattle.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((daub.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((thatch.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((wattle.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
       expect(named.has('house-porch-oil-lantern-cage')).toBe(true);
       expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
       expect(named.has('house-porch-oil-lantern-flame')).toBe(true);

@@ -286,8 +286,8 @@ export function createWorld(): GameWorld {
     return lantern;
   }
 
-  scene.add(new THREE.HemisphereLight(0x7c8d9c, 0x332a1d, 1.08));
-  const moon = new THREE.DirectionalLight(0x9fb2c7, 1.38);
+  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 1.35));
+  const moon = new THREE.DirectionalLight(0xb2c4dc, 1.75);
   moon.name = 'pale-1900s-moonlight';
   moon.position.set(-6, 13.5, 9);
   moon.castShadow = true;

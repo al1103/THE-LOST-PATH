@@ -12,31 +12,38 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const paint = agedPaint();
-  const standard = (parameters: THREE.MeshStandardMaterialParameters) => {
-    const material = new THREE.MeshStandardMaterial(parameters);
-    material.onBeforeCompile = shader => {
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <lights_fragment_end>',
-        `#include <lights_fragment_end>
-        float mglGripFacing = max(dot(normal, normalize(vec3(-.35, .70, .60))), 0.);
-        float mglGripBounce = .32 * (.36 + .64 * mglGripFacing);
-        reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1., .93, .84) * mglGripBounce;
-      `,
-      );
-    };
-    material.customProgramCacheKey = () => 'mgl-viewmodel-fixed-indirect-v1';
+  const gradientShades = new Uint8Array([
+    42, 38, 34, 255,
+    132, 124, 112, 255,
+    236, 228, 214, 255,
+  ]);
+  const gradientMap = new THREE.DataTexture(gradientShades, 3, 1, THREE.RGBAFormat);
+  gradientMap.colorSpace = THREE.SRGBColorSpace;
+  gradientMap.minFilter = THREE.NearestFilter;
+  gradientMap.magFilter = THREE.NearestFilter;
+  gradientMap.generateMipmaps = false;
+  gradientMap.needsUpdate = true;
+
+  const toon = (color: number, options: THREE.MeshToonMaterialParameters = {}) => {
+    const base = new THREE.Color(color);
+    const material = new THREE.MeshToonMaterial({
+      color,
+      gradientMap,
+      emissive: base.clone().multiplyScalar(0.18),
+      ...options,
+    });
     materials.add(material);
     return material;
   };
-  const skin = standard({ color: 0x8f684f, roughness: 0.9, metalness: 0 });
-  const nail = standard({ color: 0x97775f, roughness: 0.82 });
-  const metal = standard({ color: 0x5c4b37, metalness: 0.58, roughness: 0.68 });
-  const body = standard({ color: 0x6b563c, map: paint, metalness: 0.48, roughness: 0.84 });
-  const rubber = standard({ color: 0x2c231b, roughness: 0.96 });
-  const sleeve = standard({ color: 0x453326, roughness: 0.99 });
-  const seam = standard({ color: 0x614b38, roughness: 0.99 });
-  const reflector = standard({ color: 0xbda87c, metalness: 0.82, roughness: 0.34, side: THREE.DoubleSide });
-  const emitter = standard({ color: 0xd4be90, emissive: 0xffd591, emissiveIntensity: 0, roughness: 0.36 });
+  const skin = toon(0x9a7156);
+  const nail = toon(0xa38268);
+  const metal = toon(0x66543e);
+  const body = toon(0x765f43, { map: paint });
+  const rubber = toon(0x32281f);
+  const sleeve = toon(0x4d392b);
+  const seam = toon(0x6b533e);
+  const reflector = toon(0xc4af83, { side: THREE.DoubleSide });
+  const emitter = toon(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0 });
 
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
     geometries.add(geometry);
@@ -208,14 +215,11 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   lens.name = 'torch-lens-origin';
   lens.position.z = -0.186;
   group.add(lens);
-  const glass = new THREE.MeshPhysicalMaterial({
+  const glass = new THREE.MeshToonMaterial({
     color: 0xd9eadc,
-    roughness: 0.12,
-    metalness: 0.05,
+    gradientMap,
     transparent: true,
-    opacity: 0.34,
-    transmission: 0.15,
-    thickness: 0.002,
+    opacity: 0.32,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
@@ -223,7 +227,8 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const glassGeometry = new THREE.SphereGeometry(0.4, 24, 4, 0, Math.PI * 2, 0, Math.asin(0.049 / 0.4));
   glassGeometry.rotateX(-Math.PI / 2);
   glassGeometry.translate(0, 0, 0.4);
-  mesh('torch-glass-lens', glassGeometry, glass, lens);
+  const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
+  glassMesh.userData.outlineParameters = { visible: false };
 
   const light = new THREE.SpotLight(0xffe1b0, 0, 15, 0.26, 0.74, 2);
   light.name = 'torch-lens-spotlight';
@@ -264,6 +269,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   beam.receiveShadow = false;
   beam.renderOrder = 2;
   beam.visible = false;
+  beam.userData.outlineParameters = { visible: false };
 
   const origin = new THREE.Vector3();
   const direction = new THREE.Vector3();
@@ -471,6 +477,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
       paint.dispose();
+      gradientMap.dispose();
     },
   };
   scene.updateMatrixWorld(true);
