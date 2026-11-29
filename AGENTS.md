@@ -39,12 +39,23 @@ Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents
    - Thực thể trốn tìm chỉ đổi chỗ khi cả 4 điểm mẫu bị che kín và nằm ngoài frustum + `12°`; bị nhìn thì dừng tối đa `2 s` rồi lùi bộ `≤ 0.8 m/s`; cảnh báo săn `≥ 5 m` và tối thiểu `3 s` trước khi bắt ở `≤ 1.1 m` khi khuất tầm nhìn.
    - Giải phóng sạch 100% `BufferGeometry`, `Material`, `Texture`, `AudioContext` và `EventListener` trong `dispose()` / `stop()`.
    - Offline tuyệt đối dưới `file://`, không gọi mạng ngoài ở runtime, không viết comment thừa trong code.
+   - **Phong cách hình ảnh bắt buộc là cel-shading phẳng + viền mực đen (xem Mục 4). TUYỆT ĐỐI không dùng PBR tả thực (`MeshStandardMaterial`), không `ACESFilmicToneMapping`.**
 3. **Bàn giao bằng bằng chứng thật (`docs/coordination/HANDOFF-TEMPLATE.md`):**
    - Mọi báo cáo hoàn tất phải kèm lệnh đã chạy thực tế (`npm run typecheck`, `npm test`, `check-ui.mjs`, `test:e2e`) với Exit `0`.
    - Không qua mốc mới nếu `07` (cho Gate 2–3), `05` (QA) và `08` (Gate Reviewer độc lập) chưa xác nhận sạch lỗi `P0`/`P1` theo `docs/QUALITY-GATES.md`.
    - Trong cửa sổ `SOURCE FREEZE` (E2E hành trình hoặc đóng gói Windows), mọi nhóm ngừng sửa mã nguồn để bảo toàn hiệu lực bằng chứng kiểm thử.
 
-## 4. Ngôn ngữ
+## 4. Phong cách Hình ảnh Bắt buộc (Cel-Shading + Viền Mực)
+
+> **Đây là bất biến nghệ thuật của dự án, ngang hàng với các bất biến vật lý/công bằng ở Mục 3.** Mọi lớp hiển thị PHẢI ra "truyện tranh / viền mực", KHÔNG được ra ảnh thật mượt. Khi sửa `src/ma-giau-lac/main.ts`, `world/**`, `flashlight/**`, `ui/**` phải giữ đúng 5 điều sau. Chỉ đổi lớp hiển thị; không đụng gameplay, cửa 3D bản lề, đèn pin, save `ma-giau-lac-save-v1`, hay quy tắc dispose.
+
+1. **Tone mapping — CẤM `ACESFilmicToneMapping`.** Trong `main.ts` dùng `renderer.toneMapping = THREE.NoToneMapping`, giữ `outputColorSpace = THREE.SRGBColorSpace`. (ACES làm mượt chuyển sắc → mất chất phẳng.)
+2. **Vật liệu — CẤM `MeshStandardMaterial`/`MeshPhysicalMaterial`.** Dùng `MeshToonMaterial` với một `gradientMap` là `DataTexture` 2–4 bậc, `minFilter = magFilter = THREE.NearestFilter`, `needsUpdate = true`. Bỏ `roughness`/`metalness`. Áp cho toàn bộ `world/`, `world/doors.ts`, `flashlight/`.
+3. **Viền mực đen — bắt buộc có outline.** Dùng `OutlineEffect` từ `three/examples/jsm/effects/OutlineEffect.js` (bundle qua Vite, **không CDN** vì chạy offline). Trong vòng lặp render gọi `effect.render(scene, camera)` thay cho `renderer.render(scene, camera)`. Nếu cần nét mực trong lòng vật thể, thêm post-process Sobel qua `EffectComposer` cũng được bundle offline.
+4. **Ánh sáng gom bậc rõ:** 1 `AmbientLight`/`HemisphereLight` nền mạnh + đúng 1 `DirectionalLight` hướng chính; hạn chế nhiều point light mềm làm nhòe bậc Toon. Không khí kinh dị tối giữ bằng `gradientMap` ít bậc và vùng tối, không phải bằng PBR.
+5. **Tiêu chí nghiệm thu (đưa vào bằng chứng handoff):** `npm run typecheck` và `npm run build` Exit `0`; `grep` toàn repo **0 kết quả** `MeshStandardMaterial` và `ACESFilmic` trong runtime; render thật 1 khung hình thấy **bề mặt phẳng theo bậc + có nét viền đen quanh vật thể**. Còn chuyển sắc mượt hoặc không có viền = CHƯA ĐẠT, bị `08` chặn.
+
+## 5. Ngôn ngữ
 
 - Trao đổi với người dùng và viết tài liệu điều phối bằng **tiếng Việt**.
 - Toàn bộ nội dung hiển thị trong game là **tiếng Việt tự nhiên**, đúng bối cảnh nông thôn Việt Nam xưa.
