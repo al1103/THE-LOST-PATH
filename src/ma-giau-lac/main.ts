@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { OutlineEffect } from 'three/examples/jsm/effects/OutlineEffect.js';
 import { createAudio } from './audio';
 import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
@@ -48,13 +47,8 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-  const effect = new OutlineEffect(renderer, {
-    defaultThickness: 0.0034,
-    defaultColor: [0.03, 0.024, 0.018],
-    defaultAlpha: 1,
-    defaultKeepAlive: false,
-  });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
 
   const world = createWorld();
   const player = new PlayerController();
@@ -201,7 +195,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
 
   const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
   const resize = () => {
-    effect.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
     player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
     player.camera.updateProjectionMatrix();
   };
@@ -221,6 +215,9 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       title: 'MA GIẤU — LẠC',
       objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
       prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
     };
   }
 
@@ -261,7 +258,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     } else promptTarget = undefined;
     audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
     ui.update(snapshot());
-    effect.render(world.scene, player.camera);
+    renderer.render(world.scene, player.camera);
     frameId = requestAnimationFrame(frame);
   }
 

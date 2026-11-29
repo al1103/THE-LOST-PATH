@@ -61,26 +61,8 @@ export function createWorld(): GameWorld {
     return geometry;
   }
 
-  function createToonGradient() {
-    const shades = new Uint8Array([
-      32, 30, 28, 255,
-      118, 114, 108, 255,
-      235, 230, 220, 255,
-    ]);
-    const gradient = new THREE.DataTexture(shades, 3, 1, THREE.RGBAFormat);
-    gradient.colorSpace = THREE.SRGBColorSpace;
-    gradient.minFilter = THREE.NearestFilter;
-    gradient.magFilter = THREE.NearestFilter;
-    gradient.generateMipmaps = false;
-    gradient.needsUpdate = true;
-    textures.add(gradient);
-    return gradient;
-  }
-
-  const toonGradient = createToonGradient();
-
-  function toon(color: number, options: THREE.MeshToonMaterialParameters = {}) {
-    const material = new THREE.MeshToonMaterial({ color, gradientMap: toonGradient, ...options });
+  function matte(color: number, options: THREE.MeshStandardMaterialParameters = {}) {
+    const material = new THREE.MeshStandardMaterial({ color, roughness: 0.94, metalness: 0.03, ...options });
     materials.add(material);
     return material;
   }
@@ -224,41 +206,41 @@ export function createWorld(): GameWorld {
     return object;
   }
 
-  const ground = toon(0x2b3326, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
-  const lane = toon(0x554736, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
-  const packedEarth = toon(0x68563f, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
-  const mudWall = toon(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
-  const mudWallDark = toon(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
-  const mossyBase = toon(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
-  const wattleMat = toon(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
-  const wood = toon(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
-  const woodLight = toon(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
-  const bamboo = toon(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
-  const bambooDry = toon(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
-  const thatchMain = toon(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
-  const thatchDark = toon(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
-  const thatchDry = toon(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
-  const rustedIron = toon(0x43352c);
-  const tarnishedBrass = toon(0x756042);
-  const hempRope = toon(0x7f6c4d);
-  const parchment = toon(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
-  const ink = toon(0x2e251c);
-  const fadedRedCloth = toon(0x7b4035, { side: THREE.DoubleSide });
-  const fadedIndigoCloth = toon(0x41484d, { side: THREE.DoubleSide });
-  const lanternFlameMat = toon(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
-  const lanternPane = toon(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
-  const foliage = toon(0x293b2c);
-  const foliageLight = toon(0x425538);
-  const bananaLeaf = toon(0x4f633e, { side: THREE.DoubleSide });
-  const clayJar = toon(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
-  const sootStone = toon(0x312e29);
-  const waterMaterial = toon(0x1d3a3e, {
+  const ground = matte(0x2b3326, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+  const lane = matte(0x554736, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+  const packedEarth = matte(0x68563f, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+  const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
+  const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
+  const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+  const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
+  const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
+  const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
+  const bamboo = matte(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
+  const bambooDry = matte(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
+  const thatchMain = matte(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDark = matte(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDry = matte(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
+  const rustedIron = matte(0x43352c);
+  const tarnishedBrass = matte(0x756042);
+  const hempRope = matte(0x7f6c4d);
+  const parchment = matte(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
+  const ink = matte(0x2e251c);
+  const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
+  const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
+  const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+  const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+  const foliage = matte(0x293b2c);
+  const foliageLight = matte(0x425538);
+  const bananaLeaf = matte(0x4f633e, { side: THREE.DoubleSide });
+  const clayJar = matte(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
+  const sootStone = matte(0x312e29);
+  const waterMaterial = matte(0x1d3a3e, {
     color: 0x1d3a3e,
     transparent: true,
     opacity: 0.82,
     side: THREE.DoubleSide,
   });
-  const reedMaterial = toon(0x70744b);
+  const reedMaterial = matte(0x70744b);
 
   function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
     const lantern = new THREE.Group();
@@ -593,9 +575,9 @@ export function createWorld(): GameWorld {
   const interiorPartitionZ = -0.62;
   const interiorDoorWidth = 0.98;
   const interiorLeftWidth = (wallWidth - interiorDoorWidth) / 2;
-  box('house-interior-partition-left', [interiorLeftWidth, 1.86, 0.16], [-interiorDoorWidth / 2 - interiorLeftWidth / 2, 1.02, interiorPartitionZ], mudWallDark, house, true);
-  box('house-interior-partition-right', [interiorLeftWidth, 1.86, 0.16], [interiorDoorWidth / 2 + interiorLeftWidth / 2, 1.02, interiorPartitionZ], mudWallDark, house, true);
-  box('house-interior-partition-lintel', [interiorDoorWidth, 0.46, 0.16], [0, 1.72, interiorPartitionZ], mudWallDark, house, true);
+  box('house-interior-partition-left', [interiorLeftWidth, 1.96, 0.16], [-interiorDoorWidth / 2 - interiorLeftWidth / 2, 0.98, interiorPartitionZ], mudWallDark, house, true);
+  box('house-interior-partition-right', [interiorLeftWidth, 1.96, 0.16], [interiorDoorWidth / 2 + interiorLeftWidth / 2, 0.98, interiorPartitionZ], mudWallDark, house, true);
+  box('house-interior-partition-lintel', [interiorDoorWidth, 0.26, 0.16], [0, 1.83, interiorPartitionZ], mudWallDark, house, true);
   const innerDoor = createDoor({
     parent: house,
     id: 'inner-room',

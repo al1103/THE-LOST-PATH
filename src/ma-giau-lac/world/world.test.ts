@@ -65,10 +65,10 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(named.has('house-roof-tiles')).toBe(false);
 
       const wall = named.get('house-front-wall-left') as THREE.Mesh;
-      const wallMat = wall.material as THREE.MeshToonMaterial;
-      expect(wallMat).toBeInstanceOf(THREE.MeshToonMaterial);
-      expect(wallMat.gradientMap).toBeInstanceOf(THREE.DataTexture);
-      expect(wallMat.gradientMap?.minFilter).toBe(THREE.NearestFilter);
+      const wallMat = wall.material as THREE.MeshStandardMaterial;
+      expect(wallMat).toBeInstanceOf(THREE.MeshStandardMaterial);
+      expect(wallMat.map).toBeInstanceOf(THREE.Texture);
+      expect(wallMat.roughness).toBeGreaterThan(0.5);
 
       world.scene.updateMatrixWorld(true);
       const porch = named.get('house-front-porch')!.getWorldPosition(new THREE.Vector3());
@@ -110,8 +110,8 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const cloth = [...named.entries()].filter(([name]) => name.startsWith('route-marker-cloth-strip-'));
       expect(cloth.length).toBeGreaterThanOrEqual(2);
       for (const [, object] of cloth) {
-        const material = (object as THREE.Mesh).material as THREE.MeshToonMaterial;
-        expect(material).toBeInstanceOf(THREE.MeshToonMaterial);
+        const material = (object as THREE.Mesh).material as THREE.MeshStandardMaterial;
+        expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);
         expect(material.emissive.getHex()).toBe(0x000000);
       }
     } finally {
@@ -127,9 +127,9 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const daub = named.get('house-front-wall-left') as THREE.Mesh;
       const thatch = named.get('house-thatch-layer--1-1-0') as THREE.Mesh;
       const wattle = named.get('house-exposed-wattle-left') as THREE.Mesh;
-      expect((daub.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((thatch.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((wattle.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((daub.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((thatch.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((wattle.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
       expect(named.has('house-porch-oil-lantern-cage')).toBe(true);
       expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
       expect(named.has('house-porch-oil-lantern-flame')).toBe(true);
@@ -146,12 +146,16 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const front = world.targets.find(item => item.id === 'house-front');
       expect(gate?.actions).toEqual(['open']);
       expect(front?.actions).toEqual(['open']);
+      expect(world.scene.getObjectByName('house-interior-partition-left')).toBeDefined();
+      expect(world.targets.some(item => item.id === 'inner-room')).toBe(true);
 
       const closedGate = { phase: 'playing', doors: {
         'village-gate': { open: false }, 'house-front': { open: false }, 'inner-room': { open: false },
       } } as never;
       world.update(0, { state: closedGate, time: 0 });
       expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeCloseTo(0, 3);
+      const doorway = new THREE.Box3(new THREE.Vector3(-0.28, 0.2, -1.5), new THREE.Vector3(0.28, 1.7, -1.2));
+      expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(true);
 
       const openGate = { phase: 'playing', doors: {
         'village-gate': { open: true }, 'house-front': { open: false }, 'inner-room': { open: false },
@@ -159,6 +163,7 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       for (let i = 0; i < 120; i++) world.update(1 / 60, { state: openGate, time: i / 60 });
       expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeGreaterThan(1.2);
       expect(gate?.actions).toEqual(['close']);
+      expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(false);
     } finally {
       world.dispose();
     }

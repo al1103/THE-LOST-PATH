@@ -3,6 +3,7 @@ import type { GameSettings, PlayerSpawn } from '../contracts';
 
 const PLAYER_STEP = 0.05;
 const MAX_CATCH_UP = 0.5;
+const MAX_LOOK_STEP = 0.25;
 const MOVEMENT_KEYS = new Set([
   'KeyW',
   'KeyA',
@@ -44,6 +45,7 @@ export function advancePlayer(
 export class PlayerController {
   readonly camera = new THREE.PerspectiveCamera(68, 1, 0.035, 90);
   readonly keys = new Set<string>();
+  private readonly tappedKeys = new Set<string>();
   moving = false;
   sprinting = false;
   crouching = false;
@@ -68,6 +70,7 @@ export class PlayerController {
 
   clear = () => {
     this.keys.clear();
+    this.tappedKeys.clear();
     this.moving = false;
     this.sprinting = false;
     this.pendingLookX = 0;
@@ -75,8 +78,10 @@ export class PlayerController {
   };
 
   look(dx: number, dy: number, sensitivity: number) {
-    this.yaw -= dx * 0.002 * sensitivity;
-    this.pitch = THREE.MathUtils.clamp(this.pitch - dy * 0.002 * sensitivity, -1.4, 1.4);
+    const yawStep = THREE.MathUtils.clamp(dx * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    const pitchStep = THREE.MathUtils.clamp(dy * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    this.yaw -= yawStep;
+    this.pitch = THREE.MathUtils.clamp(this.pitch - pitchStep, -1.4, 1.4);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
   }
 
@@ -107,10 +112,12 @@ export class PlayerController {
     const p = this.camera.position;
     const ox = p.x;
     const oz = p.z;
-    this.crouching = this.keys.has('KeyC') || this.keys.has('ControlLeft');
-    let x = Number(this.keys.has('KeyD') || this.keys.has('ArrowRight')) - Number(this.keys.has('KeyA') || this.keys.has('ArrowLeft'));
-    let z = Number(this.keys.has('KeyS') || this.keys.has('ArrowDown')) - Number(this.keys.has('KeyW') || this.keys.has('ArrowUp'));
-    this.sprinting = !!(x || z) && !this.crouching && this.keys.has('ShiftLeft');
+    const hasKey = (code: string) => this.keys.has(code) || (safeDt > 0 && this.tappedKeys.has(code));
+    this.crouching = hasKey('KeyC') || hasKey('ControlLeft');
+    let x = Number(hasKey('KeyD') || hasKey('ArrowRight')) - Number(hasKey('KeyA') || hasKey('ArrowLeft'));
+    let z = Number(hasKey('KeyS') || hasKey('ArrowDown')) - Number(hasKey('KeyW') || hasKey('ArrowUp'));
+    this.sprinting = !!(x || z) && !this.crouching && hasKey('ShiftLeft');
+    if (safeDt > 0) this.tappedKeys.clear();
     const speed = this.crouching ? 0.95 : this.sprinting ? 3.2 : 1.8;
     const length = Math.hypot(x, z) || 1;
     x /= length;
@@ -142,6 +149,7 @@ export class PlayerController {
 
   attach(canvas: HTMLCanvasElement, settings: () => GameSettings, enabled: () => boolean) {
     let dragging = false;
+    let fallbackLook = false;
     let lastX: number | undefined;
     let lastY: number | undefined;
     const up = (e: KeyboardEvent) => this.keys.delete(e.code);
@@ -158,19 +166,21 @@ export class PlayerController {
       lastY = e.clientY;
       try {
         const result = canvas.requestPointerLock();
-        if (result) void result.catch(() => {});
-      } catch {}
+        if (result) void result.catch(() => { fallbackLook = true; });
+      } catch { fallbackLook = true; }
     };
     const release = () => {
       dragging = false;
-      lastX = undefined;
-      lastY = undefined;
     };
     const move = (e: MouseEvent) => {
-      if (!enabled() || (!dragging && document.pointerLockElement !== canvas)) return;
-      let dx = Number.isFinite(e.movementX) ? e.movementX : 0;
-      let dy = Number.isFinite(e.movementY) ? e.movementY : 0;
-      if (document.pointerLockElement !== canvas && dx === 0 && dy === 0 && lastX !== undefined && lastY !== undefined) {
+      const locked = document.pointerLockElement === canvas;
+      if (!enabled() || (!dragging && !locked && !fallbackLook)) return;
+      let dx = 0;
+      let dy = 0;
+      if (locked) {
+        dx = Number.isFinite(e.movementX) ? e.movementX : 0;
+        dy = Number.isFinite(e.movementY) ? e.movementY : 0;
+      } else if (lastX !== undefined && lastY !== undefined) {
         dx = e.clientX - lastX;
         dy = e.clientY - lastY;
       }
@@ -178,6 +188,17 @@ export class PlayerController {
       lastY = e.clientY;
       if (dx || dy) this.queueLook(dx, dy, settings().sensitivity);
     };
+    const lockChanged = () => {
+      if (document.pointerLockElement === canvas) {
+        fallbackLook = false;
+        lastX = undefined;
+        lastY = undefined;
+      } else if (fallbackLook) {
+        lastX = undefined;
+        lastY = undefined;
+      }
+    };
+    const lockFailed = () => { fallbackLook = true; };
     const contextMenu = (e: MouseEvent) => {
       if (enabled()) e.preventDefault();
     };
@@ -185,6 +206,7 @@ export class PlayerController {
       typeof HTMLElement !== 'undefined' && target instanceof HTMLElement && !!target.closest('button,input,select,textarea');
     const captureKey = (e: KeyboardEvent) => {
       if (!enabled() || !shouldCaptureGameplayKey(e.code, focusedControl(e.target))) return;
+      if (!e.repeat && !this.keys.has(e.code) && MOVEMENT_KEYS.has(e.code)) this.tappedKeys.add(e.code);
       this.keys.add(e.code);
       if (e.code.startsWith('Arrow')) e.preventDefault();
     };
@@ -194,6 +216,8 @@ export class PlayerController {
     canvas.addEventListener('pointerdown', pointer);
     window.addEventListener('pointerup', release);
     window.addEventListener('mousemove', move);
+    document.addEventListener('pointerlockchange', lockChanged);
+    document.addEventListener('pointerlockerror', lockFailed);
     canvas.addEventListener('contextmenu', contextMenu);
     return () => {
       window.removeEventListener('keydown', captureKey);
@@ -202,6 +226,8 @@ export class PlayerController {
       canvas.removeEventListener('pointerdown', pointer);
       window.removeEventListener('pointerup', release);
       window.removeEventListener('mousemove', move);
+      document.removeEventListener('pointerlockchange', lockChanged);
+      document.removeEventListener('pointerlockerror', lockFailed);
       canvas.removeEventListener('contextmenu', contextMenu);
     };
   }

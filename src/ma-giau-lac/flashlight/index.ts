@@ -12,38 +12,28 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const paint = agedPaint();
-  const gradientShades = new Uint8Array([
-    42, 38, 34, 255,
-    132, 124, 112, 255,
-    236, 228, 214, 255,
-  ]);
-  const gradientMap = new THREE.DataTexture(gradientShades, 3, 1, THREE.RGBAFormat);
-  gradientMap.colorSpace = THREE.SRGBColorSpace;
-  gradientMap.minFilter = THREE.NearestFilter;
-  gradientMap.magFilter = THREE.NearestFilter;
-  gradientMap.generateMipmaps = false;
-  gradientMap.needsUpdate = true;
 
-  const toon = (color: number, options: THREE.MeshToonMaterialParameters = {}) => {
+  const matte = (color: number, options: THREE.MeshStandardMaterialParameters = {}) => {
     const base = new THREE.Color(color);
-    const material = new THREE.MeshToonMaterial({
+    const material = new THREE.MeshStandardMaterial({
       color,
-      gradientMap,
-      emissive: base.clone().multiplyScalar(0.18),
+      roughness: 0.9,
+      metalness: 0.08,
+      emissive: base.clone().multiplyScalar(0.12),
       ...options,
     });
     materials.add(material);
     return material;
   };
-  const skin = toon(0x9a7156);
-  const nail = toon(0xa38268);
-  const metal = toon(0x66543e);
-  const body = toon(0x765f43, { map: paint });
-  const rubber = toon(0x32281f);
-  const sleeve = toon(0x4d392b);
-  const seam = toon(0x6b533e);
-  const reflector = toon(0xc4af83, { side: THREE.DoubleSide });
-  const emitter = toon(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0 });
+  const skin = matte(0x9a7156);
+  const nail = matte(0xa38268);
+  const metal = matte(0x66543e);
+  const body = matte(0x765f43, { map: paint });
+  const rubber = matte(0x32281f);
+  const sleeve = matte(0x4d392b);
+  const seam = matte(0x6b533e);
+  const reflector = matte(0xc4af83, { side: THREE.DoubleSide });
+  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0 });
 
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
     geometries.add(geometry);
@@ -215,9 +205,8 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   lens.name = 'torch-lens-origin';
   lens.position.z = -0.186;
   group.add(lens);
-  const glass = new THREE.MeshToonMaterial({
+  const glass = new THREE.MeshStandardMaterial({
     color: 0xd9eadc,
-    gradientMap,
     transparent: true,
     opacity: 0.32,
     side: THREE.DoubleSide,
@@ -477,7 +466,6 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
       paint.dispose();
-      gradientMap.dispose();
     },
   };
   scene.updateMatrixWorld(true);

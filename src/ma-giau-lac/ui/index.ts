@@ -22,7 +22,7 @@ const MARKUP = `
       <div class="mgl-menu-rule" aria-hidden="true"></div>
       <p class="mgl-controls-title">ĐIỀU KHIỂN</p>
       <p class="mgl-controls-copy">WASD di chuyển <span aria-hidden="true">·</span> Chuột nhìn quanh <span aria-hidden="true">·</span> Shift chạy <span aria-hidden="true">·</span> E tương tác</p>
-      <p class="mgl-controls-copy">F bật/tắt đèn pin <span aria-hidden="true">·</span> R thay pin <span aria-hidden="true">·</span> J nhật ký <span aria-hidden="true">·</span> Esc tạm dừng</p>
+      <p class="mgl-controls-copy">F bật/tắt đèn pin <span aria-hidden="true">·</span> Q hé cửa <span aria-hidden="true">·</span> R thay pin <span aria-hidden="true">·</span> J nhật ký <span aria-hidden="true">·</span> Esc tạm dừng</p>
       <p class="mgl-offline-note">TRẢI NGHIỆM NGOẠI TUYẾN</p>
     </div>
   </section>
@@ -42,6 +42,7 @@ const MARKUP = `
       <span>Chuột nhìn quanh</span>
       <span><kbd>Shift</kbd> Chạy</span>
       <span><kbd>E</kbd> Tương tác</span>
+      <span><kbd>Q</kbd> Hé cửa khi đang nhìn cửa</span>
       <span><kbd>F</kbd> Đèn pin</span>
       <span><kbd>Esc</kbd> Tạm dừng</span>
     </aside>

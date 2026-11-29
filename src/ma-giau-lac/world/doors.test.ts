@@ -15,8 +15,8 @@ function makeDoor() {
     thickness: 0.12,
     swingDirection: 1,
     hinge: 'left',
-    material: new THREE.MeshToonMaterial({ color: 0x4b2818 }),
-    handleMaterial: new THREE.MeshToonMaterial({ color: 0x9a7844 }),
+    material: new THREE.MeshStandardMaterial({ color: 0x4b2818 }),
+    handleMaterial: new THREE.MeshStandardMaterial({ color: 0x9a7844 }),
     colliders,
     occluders,
   });
