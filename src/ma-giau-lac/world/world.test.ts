@@ -138,6 +138,31 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     }
   });
 
+  it('publishes usable gate and house door targets whose actions follow the live door state', () => {
+    const world = createWorld();
+    try {
+      const gate = world.targets.find(item => item.id === 'village-gate');
+      const front = world.targets.find(item => item.id === 'house-front');
+      expect(gate?.actions).toEqual(['open']);
+      expect(front?.actions).toEqual(['open']);
+
+      const closedGate = { phase: 'playing', doors: {
+        'village-gate': { open: false }, 'house-front': { open: false }, 'inner-room': { open: false },
+      } } as never;
+      world.update(0, { state: closedGate, time: 0 });
+      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeCloseTo(0, 3);
+
+      const openGate = { phase: 'playing', doors: {
+        'village-gate': { open: true }, 'house-front': { open: false }, 'inner-room': { open: false },
+      } } as never;
+      for (let i = 0; i < 120; i++) world.update(1 / 60, { state: openGate, time: i / 60 });
+      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeGreaterThan(1.2);
+      expect(gate?.actions).toEqual(['close']);
+    } finally {
+      world.dispose();
+    }
+  });
+
   it('publishes finite world-space colliders and mesh occluders for body and flashlight tests', () => {
     const world = createWorld();
     try {

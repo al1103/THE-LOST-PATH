@@ -31,8 +31,8 @@ const clampSegment = (
 export function createWorld(): GameWorld {
   const scene = new THREE.Scene();
   scene.name = 'ma-giau-lac-1900s-thatched-hamlet';
-  scene.background = new THREE.Color(0x0d100e);
-  scene.fog = new THREE.FogExp2(0x131612, 0.024);
+  scene.background = new THREE.Color(0x111513);
+  scene.fog = new THREE.FogExp2(0x161a15, 0.021);
 
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
@@ -267,10 +267,10 @@ export function createWorld(): GameWorld {
     return lantern;
   }
 
-  scene.add(new THREE.HemisphereLight(0x6d7d8c, 0x262017, 0.88));
-  const moon = new THREE.DirectionalLight(0x8fa1b8, 1.15);
+  scene.add(new THREE.HemisphereLight(0x7c8d9c, 0x332a1d, 1.08));
+  const moon = new THREE.DirectionalLight(0x9fb2c7, 1.38);
   moon.name = 'pale-1900s-moonlight';
-  moon.position.set(-8, 13.5, 6);
+  moon.position.set(-6, 13.5, 9);
   moon.castShadow = true;
   moon.shadow.mapSize.set(1024, 1024);
   moon.shadow.camera.left = -18;
@@ -582,62 +582,66 @@ export function createWorld(): GameWorld {
   }
 
   const gableShape = new THREE.Shape();
-  gableShape.moveTo(-wallWidth / 2, 0);
-  gableShape.lineTo(wallWidth / 2, 0);
-  gableShape.lineTo(0, 1.18);
+  gableShape.moveTo(-houseDepth / 2, 0);
+  gableShape.lineTo(houseDepth / 2, 0);
+  gableShape.lineTo(0, 1.26);
   gableShape.closePath();
   const gableGeometry = own(new THREE.ShapeGeometry(gableShape));
   const frontGable = mesh('house-front-gable-fill', gableGeometry, wattleMat, house);
-  frontGable.position.set(0, wallHeight + 0.12, houseFrontZ + 0.1);
+  frontGable.rotation.y = -H / 2;
+  frontGable.position.set(-wallWidth / 2 - 0.02, wallHeight + 0.12, 0);
   const backGable = mesh('house-back-gable-fill', gableGeometry, wattleMat, house);
-  backGable.position.set(0, wallHeight + 0.12, houseBackZ - 0.1);
-  backGable.rotation.y = H;
+  backGable.rotation.y = H / 2;
+  backGable.position.set(wallWidth / 2 + 0.02, wallHeight + 0.12, 0);
 
   const roofGroup = new THREE.Group();
   roofGroup.name = 'house-thatch-roof';
   house.add(roofGroup);
-  const slopeAngle = 0.52;
-  const ridgeY = 3.52;
-  const roofDepth = 6.35;
+  const slopeAngle = 0.54;
+  const ridgeY = 3.62;
+  const roofSpanX = 6.65;
   for (const side of [-1, 1]) {
-    const baseDeck = box(`house-thatch-base-${side}`, [3.65, 0.24, roofDepth], [side * 1.52, 2.66, 0], thatchDark, roofGroup);
-    baseDeck.rotation.z = -side * slopeAngle;
-    for (let tier = 0; tier < 6; tier++) {
-      const along = 0.34 + tier * 0.56;
-      const x = side * Math.cos(slopeAngle) * along;
+    const baseDeck = box(`house-thatch-base-${side}`, [roofSpanX, 0.26, 3.55], [0, 2.74, side * 1.46], thatchDark, roofGroup);
+    baseDeck.rotation.x = side * slopeAngle;
+    for (let tier = 0; tier < 7; tier++) {
+      const along = 0.28 + tier * 0.52;
+      const z = side * Math.cos(slopeAngle) * along;
       const y = ridgeY - Math.sin(slopeAngle) * along + 0.08;
-      const mat = tier === 0 ? thatchDark : tier % 2 ? thatchMain : thatchDry;
-      for (let seg = 0; seg < 7; seg++) {
-        const z = -roofDepth / 2 + (seg + 0.5) * (roofDepth / 7);
-        const jitterY = ((tier + seg) % 3 - 1) * 0.016;
+      const mat = tier === 0 ? thatchDark : tier % 2 ? thatchDry : thatchMain;
+      for (let seg = 0; seg < 8; seg++) {
+        const x = -roofSpanX / 2 + (seg + 0.5) * (roofSpanX / 8);
+        const jitterY = (((tier + seg) % 3) - 1) * 0.024;
+        const jitterZ = (((tier * 3 + seg) % 3) - 1) * 0.02;
         const bundle = box(
           `house-thatch-layer-${side}-${tier}-${seg}`,
-          [0.74, 0.16 + (tier === 5 ? 0.04 : 0), roofDepth / 7 + 0.06],
-          [x, y + jitterY, z],
+          [roofSpanX / 8 + 0.09, 0.19 + (tier >= 5 ? 0.05 : 0), 0.78],
+          [x, y + jitterY, z + jitterZ],
           mat,
           roofGroup,
         );
-        bundle.rotation.z = -side * (slopeAngle + ((seg % 2) - 0.5) * 0.025);
+        bundle.rotation.x = side * (slopeAngle + (((seg + tier) % 3) - 1) * 0.03);
+        bundle.rotation.z = (((seg * 5 + tier) % 3) - 1) * 0.025;
       }
     }
-    for (let eaveIdx = 0; eaveIdx < 11; eaveIdx++) {
-      const z = -roofDepth / 2 + 0.28 + eaveIdx * 0.58;
+    for (let eaveIdx = 0; eaveIdx < 15; eaveIdx++) {
+      const x = -roofSpanX / 2 + 0.24 + eaveIdx * 0.44;
       const eaveTuft = box(
         `house-thatch-eave-tuft-${side}-${eaveIdx}`,
-        [0.42, 0.09, 0.48],
-        [side * 3.16, 1.72 - (eaveIdx % 2) * 0.03, z],
+        [0.36, 0.1, 0.46],
+        [x, 1.78 - (eaveIdx % 3) * 0.03, side * 3.18],
         eaveIdx % 3 === 0 ? thatchDark : thatchDry,
         roofGroup,
       );
-      eaveTuft.rotation.z = -side * (slopeAngle + 0.14);
+      eaveTuft.rotation.x = side * (slopeAngle + 0.16);
+      eaveTuft.rotation.z = ((eaveIdx % 3) - 1) * 0.06;
     }
-    for (let binder = 0; binder < 4; binder++) {
-      const z = -2.25 + binder * 1.5;
+    for (let binder = 0; binder < 5; binder++) {
+      const x = -2.4 + binder * 1.2;
       clampSegment(
-        new THREE.Vector3(side * 0.12, ridgeY + 0.16, z),
-        new THREE.Vector3(side * 3.05, 1.84, z),
-        0.03,
-        0.038,
+        new THREE.Vector3(x, ridgeY + 0.18, side * 0.1),
+        new THREE.Vector3(x + (binder % 2 ? 0.18 : -0.18), 1.88, side * 3.08),
+        0.032,
+        0.04,
         bambooDry,
         `house-thatch-hold-pole-${side}-${binder}`,
         roofGroup,
@@ -645,11 +649,45 @@ export function createWorld(): GameWorld {
         false,
       );
     }
+    const crossPole = box(`house-thatch-cross-pole-${side}`, [roofSpanX - 0.3, 0.055, 0.055], [0, 2.38, side * 2.32], bambooDry, roofGroup);
+    crossPole.rotation.x = side * slopeAngle;
   }
-  const ridgeBundle = cylinder('house-thatch-ridge-bundle', 0.2, 0.22, roofDepth + 0.28, [0, ridgeY + 0.1, 0], thatchDark, roofGroup, 9);
-  ridgeBundle.rotation.x = H / 2;
-  box('house-eave-fascia-front', [6.1, 0.11, 0.12], [0, 2.08, houseFrontZ + 0.62], bamboo, house);
-  box('house-eave-fascia-back', [6.1, 0.11, 0.12], [0, 2.08, houseBackZ - 0.62], bamboo, house);
+  for (const endSide of [-1, 1]) {
+    const hip = mesh(`house-thatch-hip-end-${endSide}`, own(new THREE.ConeGeometry(2.15, 1.55, 4)), thatchMain, roofGroup);
+    hip.position.set(endSide * (wallWidth / 2 - 0.18), 2.68, 0);
+    hip.scale.set(0.62, 1, 1.48);
+    hip.rotation.y = H / 4;
+    hip.rotation.z = -endSide * 0.28;
+  }
+  const ridgeBundle = cylinder('house-thatch-ridge-bundle', 0.22, 0.24, roofSpanX - 1.1, [0, ridgeY + 0.12, 0], thatchDry, roofGroup, 9);
+  ridgeBundle.rotation.z = H / 2;
+  for (let tie = 0; tie < 6; tie++) {
+    const x = -2.25 + tie * 0.9;
+    clampSegment(
+      new THREE.Vector3(x, ridgeY + 0.34, -0.28),
+      new THREE.Vector3(x, ridgeY - 0.06, 0.34),
+      0.025,
+      0.028,
+      bambooDry,
+      `house-ridge-cross-pin-${tie}`,
+      roofGroup,
+      own,
+      false,
+    );
+    clampSegment(
+      new THREE.Vector3(x + 0.04, ridgeY + 0.34, 0.28),
+      new THREE.Vector3(x + 0.04, ridgeY - 0.06, -0.34),
+      0.025,
+      0.028,
+      bambooDry,
+      `house-ridge-cross-pin-b-${tie}`,
+      roofGroup,
+      own,
+      false,
+    );
+  }
+  box('house-eave-fascia-front', [6.1, 0.11, 0.12], [0, 2.02, houseFrontZ + 0.62], bamboo, house);
+  box('house-eave-fascia-back', [6.1, 0.11, 0.12], [0, 2.02, houseBackZ - 0.62], bamboo, house);
 
   const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 1.78, houseFrontZ + 0.34], house);
   const porchLight = new THREE.PointLight(0xff9c3f, 12.5, 7.5, 2);
