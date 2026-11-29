@@ -371,6 +371,9 @@ export function createWorld(): GameWorld {
       occluders,
     }),
   ];
+  const leftGateLeaf = gateLeaves[0]!;
+  const gateLatchParent = leftGateLeaf.group.getObjectByName('door-village-gate-left-leaf-pivot');
+  if (gateLatchParent) box('village-gate-wooden-latch', [0.28, 0.16, 0.075], [1.42, 1.6, 0.06], wood, gateLatchParent);
   doorRuntimes['village-gate'] = {
     group: gateDoors,
     leaf: gateLeaves[0]!.leaf,

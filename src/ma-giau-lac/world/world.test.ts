@@ -146,8 +146,18 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const front = world.targets.find(item => item.id === 'house-front');
       expect(gate?.actions).toEqual(['open']);
       expect(front?.actions).toEqual(['open']);
+      expect(world.scene.getObjectByName('village-gate-wooden-latch')).toBeDefined();
       expect(world.scene.getObjectByName('house-interior-partition-left')).toBeDefined();
       expect(world.targets.some(item => item.id === 'inner-room')).toBe(true);
+      world.scene.updateMatrixWorld(true);
+      const inspectionCamera = new THREE.PerspectiveCamera(68, 1, 0.035, 90);
+      inspectionCamera.position.set(0, 1.6, -0.8);
+      inspectionCamera.lookAt(0, 1.6, -2);
+      inspectionCamera.updateMatrixWorld(true);
+      const latchRay = new THREE.Raycaster();
+      latchRay.setFromCamera(new THREE.Vector2(0, 0), inspectionCamera);
+      const latchHit = latchRay.intersectObject(gate!.object, true).find(hit => hit.object.name === 'village-gate-wooden-latch');
+      expect(latchHit?.distance).toBeLessThan(gate!.reach!);
 
       const closedGate = { phase: 'playing', doors: {
         'village-gate': { open: false }, 'house-front': { open: false }, 'inner-room': { open: false },
