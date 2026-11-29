@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-11-29T09:37:19.693Z",
+  "referenceOnly": true,
+  "source": "src/uncle-bay/world/index.ts",
+  "sourceModifiedAt": "2026-11-29T09:32:20.411Z",
+  "sourceSha256": "04322562b82194ea80203b060d2e500476e333c288e2f12368b747aef7044edf",
+  "sourceBytes": 60511,
+  "stableAcrossRead": true,
+  "directory": "docs/coordination/snapshots/UB-02-CONTACT-2026-11-29T09-37-19-693Z",
+  "artifacts": [
+    {
+      "source": "test-results/uncle-bay/b-contact-review/report.json",
+      "file": "report.json",
+      "sha256": "e06093222d43e331bc7ce408a0280b54d4f56e0b043e6cf4f66aacbfebf570d5",
+      "bytes": 4020,
+      "sourceModifiedAt": "2026-11-29T09:28:53.902Z"
+    },
+    {
+      "source": "test-results/uncle-bay/b-contact-review/01-seated-figure.png",
+      "file": "01-seated-figure.png",
+      "sha256": "954642958a1fbdb01ea33dcd5799142e209bd2db00c6aa3262b711608ae193e6",
+      "bytes": 151106,
+      "sourceModifiedAt": "2026-11-29T09:28:53.687Z"
+    },
+    {
+      "source": "test-results/uncle-bay/b-contact-review/02-placed-cup.png",
+      "file": "02-placed-cup.png",
+      "sha256": "28ad3d004f1756e28346709eb2bafa06bdc0c32b9dd37319cff1b83259a3cb06",
+      "bytes": 163871,
+      "sourceModifiedAt": "2026-11-29T09:28:53.755Z"
+    },
+    {
+      "source": "test-results/uncle-bay/b-contact-review/03-offered-water.png",
+      "file": "03-offered-water.png",
+      "sha256": "1ea0bdb7895bb8d7e4d1467a00c4fa3eb658b86f718e08ff4edfe83eaa809fe5",
+      "bytes": 50948,
+      "sourceModifiedAt": "2026-11-29T09:28:53.901Z"
+    }
+  ],
+  "scope": "Timestamped read-only reference for02;03 remains sole live world writer. Explicit component contact artifacts, not earned route."
+}

@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-29T10:03:12.995Z",
+  "tasks": 19,
+  "uniqueTasks": 19,
+  "enumAndDeps": [],
+  "dagMatches": true,
+  "checkedPaths": 133,
+  "leaseConflicts": [],
+  "originalLeadUUIDs": [
+    "01a225c9-2f3c-75a3-8cc5-f21f0b0637b2",
+    "01a225c9-2ec1-7b02-8b4a-2ddd750903a4",
+    "01a225c9-2efe-7e30-8275-94d4aced0fd5",
+    "01a225c9-2fc0-78b2-9e52-c0f2bae93ca7",
+    "01a225c9-2f81-7ff0-b57b-561c4dff8a9a"
+  ],
+  "workersActually": 1,
+  "workerAuthority": {
+    "authority": "Latest user2026-11-29 overrides06-only cap",
+    "mode": "Useful autonomous Lead delegation; no routine reapproval",
+    "registration": "UUID/parent/task/brief/files/deps/AC/handoff before writes; one writer per file",
+    "currentExtraWorkers": 1,
+    "workerCap": null,
+    "rootCurrentResponsibilities": "Installations/shared dependencies/build/packaging/release"
+  },
+  "worldWriter": "03",
+  "characterSingleFileWriter": {
+    "id": "UB-02-CHARACTER",
+    "owner": "02",
+    "parentLead": "03",
+    "taskId": "UB-02-CHARACTER-MODEL",
+    "paths": [
+      "src/uncle-bay/art/uncle-bay-model.ts"
+    ],
+    "exclude": []
+  },
+  "contact": "DoneA33EC1FC13scopedChecksType0",
+  "art04": "Done/frozen; root independent finalcapture judgment accepted",
+  "nativeQA": "HOLD legitimateN3/completed1,2",
+  "newThreadsThisArtPhase": 0,
+  "art04AcceptanceRecordedAt": "2026-11-29T10:05:38.545Z"
+}

@@ -1,0 +1,268 @@
+{
+  "ub-n01-bay-arrival": {
+    "file": "voice-ub-n01-bay-arrival.wav",
+    "text": "Tú, chú Bảy về sớm. Mở cửa cho chú.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.764,
+    "bytes": 152492
+  },
+  "ub-n01-tu-remember": {
+    "file": "voice-ub-n01-tu-remember.wav",
+    "text": "Nhưng chú Bảy mất mấy năm rồi mà.",
+    "speaker": "Tú",
+    "seconds": 3.264,
+    "bytes": 104492
+  },
+  "ub-n01-bay-torch": {
+    "file": "voice-ub-n01-bay-torch.wav",
+    "text": "Cây đèn đó còn sáng hả con?",
+    "speaker": "Chú Bảy",
+    "seconds": 2.864,
+    "bytes": 91692
+  },
+  "ub-n02-bay-cup": {
+    "file": "voice-ub-n02-bay-cup.wav",
+    "text": "Cái tách sứt miệng để phần chú.",
+    "speaker": "Chú Bảy",
+    "seconds": 3.264,
+    "bytes": 104492
+  },
+  "ub-n02-tu-chair": {
+    "file": "voice-ub-n02-tu-chair.wav",
+    "text": "Hồi nãy ghế đâu có quay ra cửa.",
+    "speaker": "Tú",
+    "seconds": 3.44,
+    "bytes": 110124
+  },
+  "ub-n02-bay-seat": {
+    "file": "voice-ub-n02-bay-seat.wav",
+    "text": "Chú ngồi đây chút. Con cứ làm việc của con đi.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.812,
+    "bytes": 154028
+  },
+  "ub-n03-bay-key": {
+    "file": "voice-ub-n03-bay-key.wav",
+    "text": "Chìa khóa nhỏ nằm trong ngăn kéo đó. Hồi trước con hay giấu chú.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.948,
+    "bytes": 190380
+  },
+  "ub-n03-tu-key": {
+    "file": "voice-ub-n03-tu-key.wav",
+    "text": "Chìa này mở kho. Sao lại buộc bằng dây áo của mình?",
+    "speaker": "Tú",
+    "seconds": 5.74,
+    "bytes": 183724
+  },
+  "ub-n03-bay-cell": {
+    "file": "voice-ub-n03-bay-cell.wav",
+    "text": "Trong tủ còn pin. Đừng đứng mò trong tối.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.86,
+    "bytes": 155564
+  },
+  "ub-n04-bay-phone": {
+    "file": "voice-ub-n04-bay-phone.wav",
+    "text": "Chú ở ngoài hiên. Trong bếp không có ai đâu.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.796,
+    "bytes": 153516
+  },
+  "ub-n04-bay-kitchen": {
+    "file": "voice-ub-n04-bay-kitchen.wav",
+    "text": "Tú, đừng vô bếp. Nghe chú nói không?",
+    "speaker": "Chú Bảy",
+    "seconds": 4.3,
+    "bytes": 137644
+  },
+  "ub-n04-tu-two-voices": {
+    "file": "voice-ub-n04-tu-two-voices.wav",
+    "text": "Một người gọi từ hiên. Một người gọi từ bếp.",
+    "speaker": "Tú",
+    "seconds": 5.66,
+    "bytes": 181164
+  },
+  "ub-n05-bay-photo": {
+    "file": "voice-ub-n05-bay-photo.wav",
+    "text": "Đừng chỉ nhìn chỗ bị cháy. Lật mặt sau coi.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.004,
+    "bytes": 160172
+  },
+  "ub-n05-tu-photo": {
+    "file": "voice-ub-n05-tu-photo.wav",
+    "text": "Lúc chụp tấm này, mình còn đi học.",
+    "speaker": "Tú",
+    "seconds": 3.456,
+    "bytes": 110636
+  },
+  "ub-n05-bay-name": {
+    "file": "voice-ub-n05-bay-name.wav",
+    "text": "Cái tên trên lưng áo là má con thêu. Chú có biết thêu đâu.",
+    "speaker": "Chú Bảy",
+    "seconds": 6.412,
+    "bytes": 205228
+  },
+  "ub-n06-bay-side-route": {
+    "file": "voice-ub-n06-bay-side-route.wav",
+    "text": "Tú, đi lối hông. Đừng quay lại lấy cặp.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.62,
+    "bytes": 147884
+  },
+  "ub-n06-bay-follow-wall": {
+    "file": "voice-ub-n06-bay-follow-wall.wav",
+    "text": "Con cứ men theo tường mà ra. Chú ở ngay sau.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.068,
+    "bytes": 162220
+  },
+  "ub-n06-tu-bag": {
+    "file": "voice-ub-n06-tu-bag.wav",
+    "text": "Mình nhớ cái cặp. Mà không nhớ ai đưa mình ra.",
+    "speaker": "Tú",
+    "seconds": 4.812,
+    "bytes": 154028
+  },
+  "ub-n07-bay-power": {
+    "file": "voice-ub-n07-bay-power.wav",
+    "text": "Chú tắt điện rồi. Đứng yên đó, đừng chạy lung tung.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.74,
+    "bytes": 183724
+  },
+  "ub-n07-tu-no-click": {
+    "file": "voice-ub-n07-tu-no-click.wav",
+    "text": "Đèn pin tắt mà bóng đèn trong nhà vẫn sáng.",
+    "speaker": "Tú",
+    "seconds": 3.808,
+    "bytes": 121900
+  },
+  "ub-n07-bay-hear": {
+    "file": "voice-ub-n07-bay-hear.wav",
+    "text": "Đừng nhìn mỗi cây đèn. Nghe tiếng cửa nữa con.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.452,
+    "bytes": 174508
+  },
+  "ub-n08-bay-latch": {
+    "file": "voice-ub-n08-bay-latch.wav",
+    "text": "Cái chốt đó kẹt từ trước. Chú hẹn sửa mà cứ để hoài.",
+    "speaker": "Chú Bảy",
+    "seconds": 6.028,
+    "bytes": 192940
+  },
+  "ub-n08-tu-scratches": {
+    "file": "voice-ub-n08-tu-scratches.wav",
+    "text": "Vết cào nằm ở mặt trong cửa.",
+    "speaker": "Tú",
+    "seconds": 3.2,
+    "bytes": 102444
+  },
+  "ub-n08-bay-not-your-hand": {
+    "file": "voice-ub-n08-bay-not-your-hand.wav",
+    "text": "Không phải tay con làm cái chốt đó đâu.",
+    "speaker": "Chú Bảy",
+    "seconds": 3.776,
+    "bytes": 120876
+  },
+  "ub-n09-bay-slippers": {
+    "file": "voice-ub-n09-bay-slippers.wav",
+    "text": "Đôi dép nhỏ nằm ngoài hiên. Con đã ra ngoài rồi.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.036,
+    "bytes": 161196
+  },
+  "ub-n09-tu-outside": {
+    "file": "voice-ub-n09-tu-outside.wav",
+    "text": "Vậy lúc nghe tiếng đập cửa, mình đang ở ngoài.",
+    "speaker": "Tú",
+    "seconds": 4.208,
+    "bytes": 134700
+  },
+  "ub-n09-bay-stay-there": {
+    "file": "voice-ub-n09-bay-stay-there.wav",
+    "text": "Ừ. Hồi đó chú cũng chỉ mong con chịu đứng yên ngoài đó.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.98,
+    "bytes": 191404
+  },
+  "ub-n10-bay-return": {
+    "file": "voice-ub-n10-bay-return.wav",
+    "text": "Chú đưa con ra rồi mới quay vô.",
+    "speaker": "Chú Bảy",
+    "seconds": 3.248,
+    "bytes": 103980
+  },
+  "ub-n10-bay-cut-power": {
+    "file": "voice-ub-n10-bay-cut-power.wav",
+    "text": "Chú sợ điện còn chạm mái tôn. Chú tính vô một chút thôi.",
+    "speaker": "Chú Bảy",
+    "seconds": 6.044,
+    "bytes": 193452
+  },
+  "ub-n10-tu-wait": {
+    "file": "voice-ub-n10-tu-wait.wav",
+    "text": "Mình đã chờ chú ngoài sân.",
+    "speaker": "Tú",
+    "seconds": 3.44,
+    "bytes": 110124
+  },
+  "ub-n11-bay-not-locked": {
+    "file": "voice-ub-n11-bay-not-locked.wav",
+    "text": "Con không khóa chú lại. Cánh cửa bị kẹt.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.164,
+    "bytes": 165292
+  },
+  "ub-n11-bay-kept": {
+    "file": "voice-ub-n11-bay-kept.wav",
+    "text": "Cái gì con không nhớ, đừng lấy đó mà tự trách mình.",
+    "speaker": "Chú Bảy",
+    "seconds": 4.736,
+    "bytes": 151596
+  },
+  "ub-n11-tu-truth": {
+    "file": "voice-ub-n11-tu-truth.wav",
+    "text": "Chú mất trong vụ cháy. Không phải vì mình bỏ mặc chú.",
+    "speaker": "Tú",
+    "seconds": 5.18,
+    "bytes": 165804
+  },
+  "ub-n12-bay-water": {
+    "file": "voice-ub-n12-bay-water.wav",
+    "text": "Rót cho chú chén nước là được.",
+    "speaker": "Chú Bảy",
+    "seconds": 3.104,
+    "bytes": 99372
+  },
+  "ub-n12-tu-sorry": {
+    "file": "voice-ub-n12-tu-sorry.wav",
+    "text": "Con nhớ ra rồi, chú Bảy.",
+    "speaker": "Tú",
+    "seconds": 2.64,
+    "bytes": 84524
+  },
+  "ub-n12-bay-dawn": {
+    "file": "voice-ub-n12-bay-dawn.wav",
+    "text": "Sắp sáng rồi. Đóng cửa lại, rồi ngủ đi con.",
+    "speaker": "Chú Bảy",
+    "seconds": 5.804,
+    "bytes": 185772
+  },
+  "ub-ending-bay-goodnight": {
+    "file": "voice-ub-ending-bay-goodnight.wav",
+    "text": "Lần này, con cứ ngủ yên.",
+    "speaker": "Chú Bảy",
+    "seconds": 2.944,
+    "bytes": 94252
+  },
+  "ub-door-bay-warning": {
+    "file": "voice-ub-door-bay-warning.wav",
+    "text": "Khoan mở. Con nhìn cho rõ đã.",
+    "speaker": "Chú Bảy",
+    "seconds": 3.884,
+    "bytes": 124332
+  }
+}

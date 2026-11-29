@@ -1,0 +1,114 @@
+{
+  "scope": "component receiver fixture only; not actual house gameplay",
+  "records": [
+    {
+      "name": "component-rest",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-up",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.8521857318084145,
+          0.7937124877871325
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.6371861797168906,
+          -0.7642166324403149
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-down",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          0.9869102742039313,
+          1.068073291681461
+        ],
+        "direction": [
+          -0.09983341664682815,
+          -0.5659206349297835,
+          -0.8183930130941316
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-toggle",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 0,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-off",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 0,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-grip-oblique",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ub-n01-bay-arrival",
+    "text": "Tú, chú Bảy về sớm. Mở cửa cho chú.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n01-tu-remember",
+    "text": "Nhưng chú Bảy mất mấy năm rồi mà.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n01-bay-torch",
+    "text": "Cây đèn đó còn sáng hả con?",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n02-bay-cup",
+    "text": "Cái tách sứt miệng để phần chú.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n02-tu-chair",
+    "text": "Hồi nãy ghế đâu có quay ra cửa.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n02-bay-seat",
+    "text": "Chú ngồi đây chút. Con cứ làm việc của con đi.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n03-bay-key",
+    "text": "Chìa khóa nhỏ nằm trong ngăn kéo đó. Hồi trước con hay giấu chú.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n03-tu-key",
+    "text": "Chìa này mở kho. Sao lại buộc bằng dây áo của mình?",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n03-bay-cell",
+    "text": "Trong tủ còn pin. Đừng đứng mò trong tối.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n04-bay-phone",
+    "text": "Chú ở ngoài hiên. Trong bếp không có ai đâu.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n04-bay-kitchen",
+    "text": "Tú, đừng vô bếp. Nghe chú nói không?",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n04-tu-two-voices",
+    "text": "Một người gọi từ hiên. Một người gọi từ bếp.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n05-bay-photo",
+    "text": "Đừng chỉ nhìn chỗ bị cháy. Lật mặt sau coi.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n05-tu-photo",
+    "text": "Lúc chụp tấm này, mình còn đi học.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n05-bay-name",
+    "text": "Cái tên trên lưng áo là má con thêu. Chú có biết thêu đâu.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n06-bay-side-route",
+    "text": "Tú, đi lối hông. Đừng quay lại lấy cặp.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n06-bay-follow-wall",
+    "text": "Con cứ men theo tường mà ra. Chú ở ngay sau.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n06-tu-bag",
+    "text": "Mình nhớ cái cặp. Mà không nhớ ai đưa mình ra.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n07-bay-power",
+    "text": "Chú tắt điện rồi. Đứng yên đó, đừng chạy lung tung.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n07-tu-no-click",
+    "text": "Đèn pin tắt mà bóng đèn trong nhà vẫn sáng.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n07-bay-hear",
+    "text": "Đừng nhìn mỗi cây đèn. Nghe tiếng cửa nữa con.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n08-bay-latch",
+    "text": "Cái chốt đó kẹt từ trước. Chú hẹn sửa mà cứ để hoài.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n08-tu-scratches",
+    "text": "Vết cào nằm ở mặt trong cửa.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n08-bay-not-your-hand",
+    "text": "Không phải tay con làm cái chốt đó đâu.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n09-bay-slippers",
+    "text": "Đôi dép nhỏ nằm ngoài hiên. Con đã ra ngoài rồi.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n09-tu-outside",
+    "text": "Vậy lúc nghe tiếng đập cửa, mình đang ở ngoài.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n09-bay-stay-there",
+    "text": "Ừ. Hồi đó chú cũng chỉ mong con chịu đứng yên ngoài đó.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n10-bay-return",
+    "text": "Chú đưa con ra rồi mới quay vô.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n10-bay-cut-power",
+    "text": "Chú sợ điện còn chạm mái tôn. Chú tính vô một chút thôi.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n10-tu-wait",
+    "text": "Mình đã chờ chú ngoài sân.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n11-bay-not-locked",
+    "text": "Con không khóa chú lại. Cánh cửa bị kẹt.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n11-bay-kept",
+    "text": "Cái gì con không nhớ, đừng lấy đó mà tự trách mình.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n11-tu-truth",
+    "text": "Chú mất trong vụ cháy. Không phải vì mình bỏ mặc chú.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n12-bay-water",
+    "text": "Rót cho chú chén nước là được.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-n12-tu-sorry",
+    "text": "Con nhớ ra rồi, chú Bảy.",
+    "speaker": "Tú"
+  },
+  {
+    "id": "ub-n12-bay-dawn",
+    "text": "Sắp sáng rồi. Đóng cửa lại, rồi ngủ đi con.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-ending-bay-goodnight",
+    "text": "Lần này, con cứ ngủ yên.",
+    "speaker": "Chú Bảy"
+  },
+  {
+    "id": "ub-door-bay-warning",
+    "text": "Khoan mở. Con nhìn cho rõ đã.",
+    "speaker": "Chú Bảy"
+  }
+]

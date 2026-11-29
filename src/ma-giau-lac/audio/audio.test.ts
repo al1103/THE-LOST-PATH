@@ -1,0 +1,197 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { AudioCueId, GameAudio } from '../contracts';
+
+class FakeParam {
+  value = 0;
+  readonly events: number[] = [];
+  setValueAtTime(value: number) { this.value = value; this.events.push(value); }
+  setTargetAtTime(value: number) { this.value = value; this.events.push(value); }
+  linearRampToValueAtTime(value: number) { this.value = value; this.events.push(value); }
+  exponentialRampToValueAtTime(value: number) { this.value = value; this.events.push(value); }
+  cancelScheduledValues() {}
+}
+
+class FakeNode {
+  readonly connections: FakeNode[] = [];
+  disconnected = false;
+  connect(node: FakeNode) { this.connections.push(node); return node; }
+  disconnect() { this.disconnected = true; }
+}
+
+class FakeGain extends FakeNode { gain = new FakeParam(); }
+class FakeFilter extends FakeNode {
+  type: BiquadFilterType = 'lowpass';
+  frequency = new FakeParam();
+  Q = new FakeParam();
+}
+
+class FakeOscillator extends FakeNode {
+  type: OscillatorType = 'sine';
+  frequency = new FakeParam();
+  started = false;
+  stopped = false;
+  onended: (() => void) | null = null;
+  start() { this.started = true; }
+  stop() { this.stopped = true; this.onended?.(); }
+}
+
+class FakeBuffer {
+  readonly samples: Float32Array;
+  constructor(readonly length: number) { this.samples = new Float32Array(length); }
+  getChannelData() { return this.samples; }
+}
+
+class FakeBufferSource extends FakeNode {
+  buffer: FakeBuffer | null = null;
+  loop = false;
+  started = false;
+  stopped = false;
+  onended: (() => void) | null = null;
+  start() { this.started = true; }
+  stop() { this.stopped = true; this.onended?.(); }
+}
+
+class FakePanner extends FakeNode {
+  panningModel: PanningModelType = 'equalpower';
+  distanceModel: DistanceModelType = 'inverse';
+  refDistance = 1;
+  maxDistance = 1;
+  rolloffFactor = 1;
+  positionX = new FakeParam();
+  positionY = new FakeParam();
+  positionZ = new FakeParam();
+}
+
+class FakeContext {
+  static instances: FakeContext[] = [];
+  readonly destination = new FakeNode();
+  readonly gains: FakeGain[] = [];
+  readonly oscillators: FakeOscillator[] = [];
+  readonly sources: FakeBufferSource[] = [];
+  readonly filters: FakeFilter[] = [];
+  readonly panners: FakePanner[] = [];
+  state: AudioContextState = 'suspended';
+  currentTime = 0;
+  readonly sampleRate = 8000;
+  readonly resume = vi.fn(async () => { this.state = 'running'; });
+  readonly suspend = vi.fn(async () => { this.state = 'suspended'; });
+  readonly close = vi.fn(async () => { this.state = 'closed'; });
+
+  constructor() { FakeContext.instances.push(this); }
+  createGain() { const node = new FakeGain(); this.gains.push(node); return node; }
+  createBiquadFilter() { const node = new FakeFilter(); this.filters.push(node); return node; }
+  createOscillator() { const node = new FakeOscillator(); this.oscillators.push(node); return node; }
+  createBuffer(_channels: number, length: number) { return new FakeBuffer(length); }
+  createBufferSource() { const node = new FakeBufferSource(); this.sources.push(node); return node; }
+  createPanner() { const node = new FakePanner(); this.panners.push(node); return node; }
+}
+
+let createAudio: (() => GameAudio) | undefined;
+beforeEach(async () => {
+  FakeContext.instances = [];
+  vi.stubGlobal('AudioContext', FakeContext);
+  const module = await import('./index');
+  createAudio = module.createAudio;
+});
+afterEach(() => { vi.unstubAllGlobals(); });
+
+function audio(): GameAudio {
+  expect(createAudio, 'audio module should export createAudio').toBeTypeOf('function');
+  return createAudio!();
+}
+
+describe('MA GIẤU — LẠC local audio', () => {
+  it('waits for explicit start and creates one quiet, reusable night bed', async () => {
+    const sound = audio();
+    sound.cue('engine-stall');
+    expect(FakeContext.instances).toHaveLength(0);
+
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    expect(context.state).toBe('running');
+    expect(context.sources).toHaveLength(3);
+    expect(context.sources.every(source => source.started && source.loop)).toBe(true);
+    expect(context.sources.every(source => source.buffer !== null)).toBe(true);
+    expect(context.gains.slice(1).every(node => node.gain.value > 0 && node.gain.value < .2)).toBe(true);
+    const distantDog = context.sources[2]!.buffer!.samples;
+    expect(distantDog.slice(0, 4800).every(sample => sample === 0)).toBe(true);
+    expect(distantDog.some(sample => sample !== 0)).toBe(true);
+
+    await sound.start();
+    sound.cue('night-ambience');
+    expect(FakeContext.instances).toHaveLength(1);
+    expect(context.sources).toHaveLength(3);
+  });
+
+  it('plays each brief gameplay cue locally and spatializes supplied positions', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const gainsBeforeCues = context.gains.length;
+    const cues: AudioCueId[] = ['engine-stall', 'footstep', 'interact', 'torch-toggle', 'map-found'];
+
+    for (const cue of cues) sound.cue(cue, [4, 1, -3]);
+
+    expect(context.oscillators).toHaveLength(3);
+    expect(context.oscillators.every(oscillator => oscillator.started)).toBe(true);
+    expect(context.panners).toHaveLength(8);
+    expect(context.panners.every(panner => panner.positionX.value === 4 && panner.positionY.value === 1 && panner.positionZ.value === -3)).toBe(true);
+    const cuePeak = context.gains.slice(gainsBeforeCues).flatMap(node => node.gain.events).filter(value => value > 0);
+    expect(Math.max(...cuePeak)).toBeLessThanOrEqual(.08);
+  });
+
+  it('clamps volume, honors mute, and suspends cues while paused', async () => {
+    const sound = audio();
+    sound.setVolume(2, false);
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const master = context.gains[0]!;
+    expect(master.gain.value).toBe(1);
+
+    sound.setVolume(.4, true);
+    expect(master.gain.value).toBe(0);
+    sound.setVolume(.4, false);
+    expect(master.gain.value).toBeCloseTo(.4);
+
+    sound.setPaused(true);
+    expect(context.suspend).toHaveBeenCalledTimes(1);
+    const before = context.sources.length, oscillatorCount = context.oscillators.length;
+    sound.cue('footstep');
+    expect(context.oscillators).toHaveLength(oscillatorCount);
+    sound.setPaused(false);
+    expect(context.resume).toHaveBeenCalledTimes(2);
+    sound.cue('footstep');
+    expect(context.sources.length).toBeGreaterThan(before);
+  });
+
+  it('does not throw when Web Audio is unavailable', async () => {
+    vi.stubGlobal('AudioContext', undefined);
+    const sound = audio();
+
+    await expect(sound.start()).resolves.toBeUndefined();
+    expect(() => {
+      sound.cue('map-found');
+      sound.setPaused(true);
+      sound.setPaused(false);
+      sound.setVolume(.5, false);
+      sound.dispose();
+    }).not.toThrow();
+    expect(FakeContext.instances).toHaveLength(0);
+  });
+
+  it('stops and disconnects owned nodes and closes its context on dispose', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    sound.cue('engine-stall');
+    const ownedNodes = [...context.gains, ...context.filters, ...context.oscillators, ...context.sources];
+
+    sound.dispose();
+    sound.dispose();
+
+    expect(context.close).toHaveBeenCalledTimes(1);
+    expect(context.sources.every(source => source.stopped && source.disconnected)).toBe(true);
+    expect(ownedNodes.every(node => node.disconnected)).toBe(true);
+    expect(() => sound.cue('interact')).not.toThrow();
+  });
+});

@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-11-29T09:38:00.069Z",
+  "scope": "Updated concurrency validation; historical06 creation proof retained separately",
+  "inventory": [
+    {
+      "code": "02",
+      "id": "01a225c9-2ec1-7b02-8b4a-2ddd750903a4",
+      "status": "active",
+      "turn": "01a226a7-a036-7932-81d7-c828810e6e89"
+    },
+    {
+      "code": "03",
+      "id": "01a225c9-2efe-7e30-8275-94d4aced0fd5",
+      "status": "active",
+      "turn": "01a22662-cc0a-71c1-9aa8-6441a4337e79"
+    },
+    {
+      "code": "05",
+      "id": "01a225c9-2f81-7ff0-b57b-561c4dff8a9a",
+      "status": "active",
+      "turn": "01a226a7-a063-7010-807b-649588c5d2aa"
+    },
+    {
+      "code": "06",
+      "id": "01a2269e-5a31-7852-8aef-8ae9e9a61184",
+      "status": "active",
+      "turn": "01a2269e-5a54-7c00-85f6-22250a58b1f8"
+    }
+  ],
+  "activeSpecialistBranches": 4,
+  "newDispatchesSinceWorkerRequest": 3,
+  "exactlyOneNewWorker": true,
+  "taskCountExpected": 14,
+  "readOnly02": {
+    "turn": "01a226a7-a036-7932-81d7-c828810e6e89",
+    "observedFileChanges": 0,
+    "observedReadCommands": 3,
+    "commandIds": [
+      "exec-7646a523-d8a9-40d9-8804-fc7ab89a878c",
+      "exec-9695e937-6a2f-46f5-a619-822e760ac237",
+      "exec-2e142501-8a75-4069-b52f-da1c39475929"
+    ],
+    "policy": "No file/source writes; thread proposal only;03 sole world writer",
+    "referenceSnapshot": "docs/coordination/snapshots/UB-02-CONTACT-2026-11-29T09-37-19-693Z",
+    "sourceSha256": "04322562b82194ea80203b060d2e500476e333c288e2f12368b747aef7044edf",
+    "stableSnapshot": true
+  },
+  "leasesChangedFor02": false,
+  "runtimeReleaseDependsOn06": false,
+  "nativeQA": "HOLD earnedN3stage0/completed[1,2]; independent save-prefix audit only"
+}

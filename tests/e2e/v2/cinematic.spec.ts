@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+import { begin, inputSeconds, observation, observe, phase, skipCinematic } from './observe';
+
+test('stand-up animates an actual actor while movement is locked; pause freezes the timeline and resume preserves pose', async ({ page }) => {
+  await observe(page); await begin(page); await page.keyboard.press('e');
+  await expect.poll(async () => (await observation(page)).world?.eventTime).toBeGreaterThan(.15);
+  const first = await observation(page);
+  expect(first.world?.actors['awake-elias']).toBeDefined();
+  await inputSeconds(page, 'w', .7);
+  const next = await observation(page);
+  expect(next.player?.position).toEqual(first.player?.position);
+  expect(next.world!.eventTime).toBeGreaterThan(first.world!.eventTime);
+  expect(next.world!.actors['awake-elias']).not.toEqual(first.world!.actors['awake-elias']);
+  await page.keyboard.press('Escape'); await phase(page, 'paused');
+  const paused = await observation(page);
+  expect(paused.world!.actors['awake-elias'].visible).toBe(next.world!.actors['awake-elias'].visible);
+  const pausedImage = await page.screenshot({ path: 'docs/qa/v2/cinematic-paused.png', style: '.tfd-ui { visibility:hidden !important }' });
+  await inputSeconds(page, null, .6);
+  const still = await observation(page);
+  expect(still.world?.eventTime).toBe(paused.world?.eventTime);
+  expect(still.world?.actors['awake-elias']).toEqual(paused.world?.actors['awake-elias']);
+  expect(still.world?.time).toBe(paused.world?.time);
+  expect(still.world?.dt).toBe(0);
+  expect(still.player).toEqual(paused.player);
+  const stillImage = await page.screenshot({ path: 'docs/qa/v2/cinematic-paused-still.png', style: '.tfd-ui { visibility:hidden !important }' });
+  expect(stillImage.equals(pausedImage), 'Actual paused 3D render must remain frozen').toBe(true);
+  await page.getByRole('button', { name: /^Resume$/ }).click();
+  await inputSeconds(page, null, .08);
+  expect((await observation(page)).world!.eventTime).toBeGreaterThanOrEqual(next.world!.eventTime);
+  await skipCinematic(page);
+  const restored = await observation(page);
+  expect(restored.player?.position).toEqual(first.player?.position);
+  expect(restored.player?.rotation).toEqual(first.player?.rotation);
+  await page.keyboard.press('Space');
+  await expect.poll(async () => (await observation(page)).player?.feet).toBeGreaterThan(.4);
+  await expect.poll(async () => (await observation(page)).player?.grounded).toBe(true);
+  expect((await observation(page)).player?.feet).toBeCloseTo(0, 2);
+});

@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-11-29T09:49:54.012Z",
+  "threadId": "01a225c9-2efe-7e30-8275-94d4aced0fd5",
+  "sourceAtAudit": {
+    "bytes": 60511,
+    "modifiedAt": "2026-11-29T09:32:20.411Z",
+    "sha256": "04322562b82194ea80203b060d2e500476e333c288e2f12368b747aef7044edf"
+  },
+  "lastPreRecoveryOperations": [
+    "09:42:59Z Get-Content world.test.ts exit0",
+    "09:44:15Z view_image offered-water readonly"
+  ],
+  "explicit03Acknowledgment": "No source writes in flight; shell works; git-not-repository, wrong src/uncle-bay/index.ts path, unsupported PS Encoding Byte are local command errors, not backend failure.03 retains write lease.",
+  "recovery": "Native same UUID resume66673; Esc at reasoning-only boundary→idle/interrupted errornull; focused current contact task resent; no compact/new thread/patch interrupted.",
+  "viewerClose": "66673 /quit+Win32Enter exit0, detached running work continues",
+  "temporaryRootExecutionLease": false,
+  "owner": "03",
+  "proposal": "docs/coordination/UB-02-CONTACT-RESULT.md",
+  "next": "Actual bounded contact patch and focused checks, then authorized world art;04 independent art.05 nativeN3 HOLD"
+}

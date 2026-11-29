@@ -1,0 +1,86 @@
+{
+  "crickets": {
+    "file": "crickets.wav",
+    "seconds": 36.0,
+    "bytes": 1587644,
+    "origin": "original procedural synthesis"
+  },
+  "wind": {
+    "file": "wind.wav",
+    "seconds": 24.0,
+    "bytes": 1058444,
+    "origin": "original procedural synthesis"
+  },
+  "rain-roof": {
+    "file": "rain-roof.wav",
+    "seconds": 28.0,
+    "bytes": 1234844,
+    "origin": "original procedural synthesis"
+  },
+  "fan": {
+    "file": "fan.wav",
+    "seconds": 4.0,
+    "bytes": 176444,
+    "origin": "original procedural synthesis"
+  },
+  "knock": {
+    "file": "knock.wav",
+    "seconds": 2.25,
+    "bytes": 99268,
+    "origin": "original procedural synthesis"
+  },
+  "door-creak": {
+    "file": "door-creak.wav",
+    "seconds": 1.9,
+    "bytes": 83834,
+    "origin": "original procedural synthesis"
+  },
+  "tile-step": {
+    "file": "tile-step.wav",
+    "seconds": 0.36,
+    "bytes": 15920,
+    "origin": "original procedural synthesis"
+  },
+  "flashlight-click": {
+    "file": "flashlight-click.wav",
+    "seconds": 0.16,
+    "bytes": 7100,
+    "origin": "original procedural synthesis"
+  },
+  "battery": {
+    "file": "battery.wav",
+    "seconds": 0.85,
+    "bytes": 37528,
+    "origin": "original procedural synthesis"
+  },
+  "pickup": {
+    "file": "pickup.wav",
+    "seconds": 0.6,
+    "bytes": 26504,
+    "origin": "original procedural synthesis"
+  },
+  "telephone": {
+    "file": "telephone.wav",
+    "seconds": 2.4,
+    "bytes": 105884,
+    "origin": "original procedural synthesis"
+  },
+  "radio": {
+    "file": "radio.wav",
+    "seconds": 1.25,
+    "bytes": 55168,
+    "origin": "original procedural synthesis"
+  },
+  "distant-dog": {
+    "file": "distant-dog.wav",
+    "seconds": 2.7,
+    "bytes": 119114,
+    "origin": "original procedural synthesis"
+  },
+  "distant-motorbike": {
+    "file": "distant-motorbike.wav",
+    "seconds": 10.0,
+    "bytes": 441044,
+    "origin": "original procedural synthesis"
+  }
+}

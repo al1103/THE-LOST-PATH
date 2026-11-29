@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>World inspection — development only</title>
+<style>body{margin:0;background:#080d10;overflow:hidden}canvas{display:block}#label{position:fixed;bottom:18px;left:22px;color:#dcc69a;font:12px monospace;letter-spacing:2px}</style></head>
+<body><div id="label"></div><script type="module">
+import * as THREE from 'three';
+import { CHAPTERS } from '/src/content/chapters.ts';
+import { createWorld } from '/src/world/index.ts';
+const params = new URLSearchParams(location.search);
+const id = Number(params.get('chapter') || 1);
+const chapter = CHAPTERS.find(chapter => chapter.id === id) || null;
+const world = createWorld(chapter);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+document.body.append(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, .1, 180);
+camera.position.set(...world.spawn); camera.lookAt(world.spawn[0], world.spawn[1], world.spawn[2] - 20);
+const state = {step: Number(params.get('step') || 0), completedSteps: [], inventory: [], water: Number(params.get('water') || .55), gravity: params.get('gravity') === '1', mirror: params.get('mirror') === '1', loop: Number(params.get('loop') || 0), blockMoved: params.get('block') === '1', systems: [false, false, false], escapeTime: 0, rideTime: 0, gazeTime: 0, deaths: 0, machine: params.get('machine'), first: params.get('first')};
+const event = params.get('event');
+const authored = Object.values(chapter?.cinematics || {}).flat().find(shot => shot.event === event);
+const duration = authored?.duration || 8;
+const shotTime = Number(params.get('time') || duration / 2);
+const cinematic = event ? {event, time: shotTime, duration, progress: Math.min(1, shotTime / duration)} : null;
+const postcreditStage = params.has('postcredit') ? Number(params.get('postcredit')) : event === 'postcredit-off' ? 3 : event === 'postcredit' ? Math.floor(shotTime / 4) : -1;
+if (authored) { camera.position.fromArray(authored.from).lerp(new THREE.Vector3(...authored.to), cinematic.progress); camera.lookAt(...authored.lookAt); }
+const focus = world.targets.find(target => target.id === params.get('target'));
+if (focus) { const p = focus.object.getWorldPosition(new THREE.Vector3()); camera.position.copy(p).add(new THREE.Vector3(3, 1, 4)); camera.lookAt(p); }
+const torch = new THREE.SpotLight(0xffebd0, 45, 29, .49, .62, 1.5);
+torch.visible = params.get('torch') !== '0'; world.scene.add(torch, torch.target);
+document.querySelector('#label').textContent = `WORLD INSPECTION ONLY / ${chapter ? chapter.roman + ' — ' + chapter.title : 'TITLE'}${event ? ' / ' + event : ''}`;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  const gaze = camera.getWorldDirection(new THREE.Vector3());
+  world.update(dt, { time: now / 1000, memory: params.get('memory') === '1', progress: state.step, gravity: state.gravity, threat: 0, water: state.water, player: [...world.spawn], gaze: gaze.toArray(), state, cinematic, reducedMotion: false, ending: params.get('ending'), postcredit: postcreditStage });
+  const override = event && !focus && world.getCinematicCamera?.(event, shotTime);
+  if (override) { camera.position.set(...override.position); camera.lookAt(...override.target); if (override.fov) { camera.fov = override.fov; camera.updateProjectionMatrix(); } }
+  camera.getWorldDirection(gaze);
+  torch.position.copy(camera.position); torch.target.position.copy(camera.position).addScaledVector(gaze, 12);
+  renderer.render(world.scene, camera); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

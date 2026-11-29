@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["vite/client", "node"] },
+  "include": ["src/uncle-bay/**/*.ts", "tests/uncle-bay-*.test.ts"]
+}

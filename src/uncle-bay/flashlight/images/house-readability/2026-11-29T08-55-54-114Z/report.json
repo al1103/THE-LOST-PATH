@@ -1,0 +1,14 @@
+{
+  "scope": "Actual main Night1 after public Begin/F/mouse controls; changed hand readability views only, not a full-night route or packaged proof",
+  "out": "C:\\Users\\phamt\\Documents\\game\\src\\uncle-bay\\flashlight\\images\\house-readability\\2026-11-29T08-55-54-114Z",
+  "url": "http://127.0.0.1:5174/",
+  "phase": "playing",
+  "errors": [],
+  "shaders": [],
+  "capturedAtUTC": "2026-11-29T08:56:01.830Z",
+  "files": [
+    "03-house-torch-on.png",
+    "04-look-down.png",
+    "05-look-up.png"
+  ]
+}

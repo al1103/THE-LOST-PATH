@@ -1,0 +1,42 @@
+{
+  "scope": "component receiver fixture only; not actual house gameplay",
+  "records": [
+    {
+      "name": "component-grip-oblique",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    },
+    {
+      "name": "component-thumb-press-oblique",
+      "lens": {
+        "position": [
+          0.26643098450368996,
+          1.3733253743855618,
+          0.7851165777987706
+        ],
+        "direction": [
+          -0.09983341664682815,
+          0.044760077341729335,
+          -0.9939968935549967
+        ]
+      },
+      "intensity": 160,
+      "exposure": 1,
+      "roomIntensity": 7
+    }
+  ],
+  "errors": []
+}

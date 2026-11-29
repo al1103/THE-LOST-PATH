@@ -1,0 +1,21 @@
+{
+  "scope": "Actual main Night1 after public Begin/F/mouse controls; changed hand views only, not a full-night route or packaged proof",
+  "artTag": "before",
+  "sourceHashes": {
+    "index.ts": "13eaa121517704f8558c0c25ffd1c32d442a7d5e8ac5f951d9c105e1041e0962",
+    "geometry.ts": "76021caeee1db80fd90c04520f61afc81020b792b9be2b5f83075c274f27c435"
+  },
+  "out": "C:\\Users\\phamt\\Documents\\game\\src\\uncle-bay\\flashlight\\images\\art-polish\\before-2026-11-29T09-49-58-885Z\\gameplay",
+  "url": "http://127.0.0.1:5174/",
+  "phase": "playing",
+  "errors": [],
+  "shaders": [],
+  "capturedAtUTC": "2026-11-29T09:50:08.670Z",
+  "files": [
+    "02-house-torch-off.png",
+    "03-house-torch-on.png",
+    "04-look-down.png",
+    "05-look-up.png",
+    "06-switch-press-off.png"
+  ]
+}

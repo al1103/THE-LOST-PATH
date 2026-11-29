@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+
+# Local QA recordings and generated traces (keep the MA GIẤU slice screenshot)
+docs/qa/*
+!docs/qa/ma-giau-lac/
+!docs/qa/ma-giau-lac/**
+
