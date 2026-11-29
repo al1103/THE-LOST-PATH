@@ -11,7 +11,7 @@
 ## 2. Tiêu chuẩn kỹ thuật bắt buộc
 
 1. **Tay phải 3D & Đèn pin Vật lý (`src/ma-giau-lac/flashlight/`):**
-   - Hình khối bàn tay, bốn ngón ôm thân đèn, ngón cái đặt trên công tắc và cổ tay áo nối liền mạch (lofted cross-sections), hướng pháp tuyến (`normal`) quay ra ngoài chuẩn xác.
+   - Hình khối bàn tay, bốn ngón ôm thân đèn, ngón cái đặt trên công tắc và cổ tay áo **vải nâu sồng bạc màu** nối liền mạch (lofted cross-sections), vỏ đèn bằng **đồng thau/thiếc sẫm oxy hóa ám khói cổ xưa**, hướng pháp tuyến (`normal`) quay ra ngoài chuẩn xác.
    - `SpotLight` và chóp bụi sáng (`torch-dust-beam`) xuất phát đúng tại tâm thấu kính (`torch-lens-origin`), xoay khớp theo pitch/yaw của camera.
    - **Phản ứng sát tường/cửa (`contactPose`):** Khi đứng cách cửa/tường đặc `0.325 m`, toàn bộ cụm tay + đèn lùi gọn về phía người chơi để thấu kính không bao giờ chui xuyên sang bên kia cánh cửa; cấm ẩn bàn tay hoặc chỉ dời riêng bóng đèn.
    - **Cắt tia bụi (`clipBeam`):** Lấy mẫu tia quanh nón sáng để dừng chóp bụi trước vật cản đặc gần nhất, không xuyên vách gỗ.
