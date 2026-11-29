@@ -12,7 +12,7 @@ Mọi tính năng của **MA GIẤU — LẠC** phải đi qua quy trình kiểm
   - Hai Agent cùng sửa đè một tệp ngoài phạm vi `LEASES.json`.
 - **P1 — Nghiêm trọng (Major — phải sửa trước khi qua cổng mốc):**
   - Đèn pin xuyên qua cánh cửa đóng hoặc bàn tay biến mất khi đứng sát tường (`0.325 m`).
-  - Lối đi hẹp làm kẹt nhân vật, vật thể bay lơ lửng không có chân đỡ, hoặc chi tiết sai niên đại 1980–1990.
+  - Lối đi hẹp làm kẹt nhân vật, vật thể bay lơ lửng không có chân đỡ, chất liệu model phẳng sạch giả tạo thiếu độ sờn cũ, hoặc chi tiết sai niên đại nghèo khổ những năm 1900 (ví dụ xe cơ giới, kim loại mạ bóng, mái ngói mới).
   - Rò rỉ bộ nhớ GPU (`BufferGeometry`/`Material`/`Texture` không `dispose`) hoặc nhân đôi event listener khi `stop()` -> `startGame()`.
   - Văn bản tiếng Việt thiếu tự nhiên, lỗi hiển thị tiếng Việt, thiếu điều hướng bàn phím/`:focus-visible`/`prefers-reduced-motion`.
 - **P2 — Cải thiện (Minor — ghi nhận rõ và xử lý trong đợt polish):**

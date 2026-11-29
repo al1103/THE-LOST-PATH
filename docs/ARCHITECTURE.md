@@ -15,13 +15,13 @@ src/ma-giau-lac/
 │   ├── progression.ts    # Kiểm soát thứ tự 3 dấu mốc (well -> communal-yard -> pond) & mở khóa miếu
 │   ├── ghost.ts          # Máy trạng thái thực thể trốn tìm thuần hàm (deterministic, không phụ thuộc DOM)
 │   └── ending.ts         # Kiểm tra ghép tên bài vị có điều kiện manh mối & xử lý chọn sai
-├── world/                # (03) Cảnh 3D Three.js, địa hình làng quê, nhà 2 phòng, cửa bản lề & actor ma
+├── world/                # (03) Cảnh 3D Three.js xóm nghèo năm 1900, nhà tranh vách đất 2 phòng, cửa bản lề & actor ma
 │   ├── index.ts          # createWorld(): scene, spawn, targets, colliders[], occluders[], update(), dispose()
-│   ├── geometry.ts       # Hàm dựng hình học kiến trúc & vật dụng làng quê thập niên 1980–1990
+│   ├── geometry.ts       # Hàm dựng hình học nhà tranh mái lá, vách bùn phên tre & nông cụ năm 1900
 │   ├── doors.ts          # createDoor(): bản lề thật 0° / 18° / 90°, cập nhật Box3 collider & occluders trực tiếp
 │   └── ghost-actor.ts    # Hình khối 3D của thực thể, điểm lấy mẫu tầm nhìn (đầu, thân, hai vai)
-├── flashlight/           # (04) Tay phải 3D + đèn pin kim loại cũ gắn camera
-│   ├── geometry.ts       # Loft bàn tay/ngón tay/cổ tay liền khối, vỏ đèn sờn sơn
+├── flashlight/           # (04) Tay áo nâu sồng + đèn đồng/thiếc rỉ cổ xưa gắn camera
+│   ├── geometry.ts       # Loft bàn tay/ngón tay/cổ tay liền khối, vỏ đồng thau oxy hóa ám bồ hóng
 │   └── index.ts          # createFlashlight(): thu tay khi sát tường/cửa, cắt tia bụi theo vật cản đặc
 ├── ui/                   # (04) Giao diện DOM tiếng Việt (menu, HUD mục tiêu, lời nhắc tương tác, tạm dừng, kết thúc)
 │   ├── index.ts
@@ -57,4 +57,8 @@ src/ma-giau-lac/
 
 1. **Giải phóng tài nguyên đầy đủ (`dispose()`):** Mọi `BufferGeometry`, `Material`, `Texture`, `SpotLight`, `AudioContext` và `addEventListener` (`window`, `document`, `canvas`) phải được thu hồi triệt để trong `dispose()` / `stop()`.
 2. **Offline 100%:** Không gọi `http://` hay `https://` ở runtime (kể cả Google Fonts, CDN icon, telemetry). Mọi đường dẫn tài nguyên tĩnh phải tương đối theo `import.meta.env.BASE_URL` hoặc `document.baseURI` để chạy dưới `file://` trong `app.asar`.
-3. **Bối cảnh lịch sử Việt Nam cuối thập niên 1980 – đầu 1990:** Chỉ dùng kiến trúc và vật dụng đúng thời kỳ (cổng tre, xe máy số đời cũ, bản đồ giấy, đèn dầu, giếng gạch, sân đình, nhà gỗ/tường vôi hai gian, bài vị miếu cổ); cấm đưa smartphone, đèn LED đường phố hiện đại hoặc biển báo phản quang hiện đại vào cảnh.
+3. **Bối cảnh & Thẩm mỹ Làng quê Nghèo khổ Cổ xưa những năm 1900:**
+   - Kiến trúc chủ đạo là **nhà tranh vách đất mái lá**: tường bùn nhào rơm khô nứt nẻ, ẩm rêu chân tường, tróc mảng lộ cốt phên tre đan (`wattle-and-daub`); mái lợp lá tranh/rơm rạ dày xếp nhiều tầng sụp thấp, xơ xác ám khói bếp, có nẹp tre chằng mái; cửa ván gỗ tạp xỉn màu chốt gỗ/sắt rỉ và cửa sổ liếp tre chống gậy.
+   - Đạo cụ đúng đời sống bần nông năm 1900: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, chõng tre, chum sành gáo dừa, cây rơm, bó củi khô, đèn dầu leo lét.
+   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng, mái ngói đỏ hiện đại, tường sơn phẳng tươi hoặc thiết bị điện tử hiện đại.
+   - Mọi vật liệu 3D phải có độ nhám cao (`roughness ≥ 0.85` cho gỗ/đất/lá), có procedural wear/grime/soot/moss texture để model trông cũ kỹ, sờn mục đúng chất xưa.

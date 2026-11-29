@@ -8,8 +8,8 @@ import { createUI } from './ui';
 import { createWorld } from './world';
 
 const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
-const START_OBJECTIVE = 'Kiểm tra tấm bản đồ bên xe máy rồi lần theo đèn dầu vào xóm.';
-const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời con đường có dải vải buộc.';
+const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
+const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
 
 function isControl(target: EventTarget | null): boolean {
   return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
@@ -129,7 +129,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
         state.clues.push('paper-map');
         audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
-        ui.toast('Tấm bản đồ cũ nhắc đến một giếng ở cuối xóm.');
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
         save();
       } else {
         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);

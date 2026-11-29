@@ -1,8 +1,8 @@
 # MA GIẤU — LẠC · 0.1.0
 
-Game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh làng quê Việt Nam xưa (cuối thập niên 1980 – đầu thập niên 1990), dành cho **Windows x64, chơi ngoại tuyến**.
+Game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh xóm quê Việt Nam đói nghèo cổ xưa **những năm 1900** (nhà tranh mái lá, vách đất bùn trát rơm, liếp cửa tre sờn cũ), dành cho **Windows x64, chơi ngoại tuyến**.
 
-Người chơi vào vai **An** bị hỏng xe máy cạnh cổng tre giữa đêm vắng. Dựa theo tấm bản đồ giấy cũ và những ngọn đèn dầu dọc ngõ, An phải lần qua ba dấu mốc trong làng (**giếng làng → sân đình → bờ ao / nhà bỏ trống**) tới **miếu nhỏ** để tìm lối ra tỉnh lộ, đồng thời quan sát và tránh thực thể chơi trốn tìm chỉ di chuyển khi khuất tầm nhìn.
+Người chơi vào vai **An** lạc bước bên cổng phên tre đầu xóm cùng chiếc xe kéo gỗ gãy bánh giữa đêm vắng. Dựa theo tờ họa đồ giấy dó ố vàng và những ngọn đèn dầu leo lét dọc lối bùn, An phải lần qua ba dấu mốc trong xóm (**giếng làng → sân đình → bờ ao / nhà tranh bỏ trống**) tới **miếu nhỏ** để tìm lối thoát, đồng thời quan sát và tránh thực thể chơi trốn tìm chỉ di chuyển khi khuất tầm nhìn.
 
 ## Lệnh phát triển và kiểm thử
 

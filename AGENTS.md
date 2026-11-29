@@ -2,7 +2,7 @@
 
 ## 1. Mục tiêu Sản phẩm Hiện tại
 
-Sản phẩm duy nhất đang phát triển là **MA GIẤU — LẠC** (`0.1.0`, App ID `vn.magiau.lac`): game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh làng quê Việt Nam xưa (cuối thập niên 1980 – đầu 1990), chơi ngoại tuyến 100% trên Windows x64.
+Sản phẩm duy nhất đang phát triển là **MA GIẤU — LẠC** (`0.1.0`, App ID `vn.magiau.lac`): game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh xóm quê Việt Nam nghèo khổ cổ xưa **những năm 1900** (nhà tranh mái lá xơ xác, vách đất bùn trát rơm lộ cốt phên tre, xe kéo gỗ gãy, chõng tre, đèn dầu leo lét), chơi ngoại tuyến 100% trên Windows x64.
 
 - **Tài liệu gốc bắt buộc đọc:**
   1. [docs/README.md](docs/README.md) — Chỉ mục toàn bộ tài liệu dự án

@@ -28,15 +28,15 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     materials.add(material);
     return material;
   };
-  const skin = standard({ color: 0x9b735b, roughness: 0.87, metalness: 0 });
-  const nail = standard({ color: 0xa18169, roughness: 0.76 });
-  const metal = standard({ color: 0x72786d, metalness: 0.8, roughness: 0.53 });
-  const body = standard({ color: 0x66705a, map: paint, metalness: 0.62, roughness: 0.78 });
-  const rubber = standard({ color: 0x262c27, roughness: 0.94 });
-  const sleeve = standard({ color: 0x384341, roughness: 0.98 });
-  const seam = standard({ color: 0x46504a, roughness: 0.98 });
-  const reflector = standard({ color: 0xc4c0a5, metalness: 0.92, roughness: 0.24, side: THREE.DoubleSide });
-  const emitter = standard({ color: 0xc5c7af, emissive: 0xf3e6bd, emissiveIntensity: 0, roughness: 0.3 });
+  const skin = standard({ color: 0x8f684f, roughness: 0.9, metalness: 0 });
+  const nail = standard({ color: 0x97775f, roughness: 0.82 });
+  const metal = standard({ color: 0x5c4b37, metalness: 0.58, roughness: 0.68 });
+  const body = standard({ color: 0x6b563c, map: paint, metalness: 0.48, roughness: 0.84 });
+  const rubber = standard({ color: 0x2c231b, roughness: 0.96 });
+  const sleeve = standard({ color: 0x453326, roughness: 0.99 });
+  const seam = standard({ color: 0x614b38, roughness: 0.99 });
+  const reflector = standard({ color: 0xbda87c, metalness: 0.82, roughness: 0.34, side: THREE.DoubleSide });
+  const emitter = standard({ color: 0xd4be90, emissive: 0xffd591, emissiveIntensity: 0, roughness: 0.36 });
 
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
     geometries.add(geometry);
@@ -225,7 +225,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   glassGeometry.translate(0, 0, 0.4);
   mesh('torch-glass-lens', glassGeometry, glass, lens);
 
-  const light = new THREE.SpotLight(0xffefd0, 0, 15, 0.26, 0.72, 2);
+  const light = new THREE.SpotLight(0xffe1b0, 0, 15, 0.26, 0.74, 2);
   light.name = 'torch-lens-spotlight';
   light.position.set(0, 0, 0);
   lens.add(light);

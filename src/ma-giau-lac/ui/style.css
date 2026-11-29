@@ -1,14 +1,14 @@
 :root {
-  --mgl-ink: #e9e5d9;
-  --mgl-muted: #b7b4aa;
-  --mgl-faint: #87877f;
-  --mgl-night: #080b0c;
-  --mgl-panel: rgba(8, 11, 12, 0.94);
-  --mgl-line: rgba(214, 207, 185, 0.23);
-  --mgl-amber: #d6a466;
-  --mgl-amber-light: #f0c88f;
-  --mgl-danger: #cf7968;
-  --mgl-focus: #f4c77f;
+  --mgl-ink: #e8e0cf;
+  --mgl-muted: #b8ae99;
+  --mgl-faint: #877f6f;
+  --mgl-night: #090806;
+  --mgl-panel: rgba(13, 10, 8, 0.94);
+  --mgl-line: rgba(206, 186, 148, 0.24);
+  --mgl-amber: #cf9652;
+  --mgl-amber-light: #e8bc7d;
+  --mgl-danger: #c96f5b;
+  --mgl-focus: #f0be73;
   --mgl-motion-fast: 150ms;
   --mgl-motion: 210ms;
 }

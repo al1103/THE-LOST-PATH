@@ -211,15 +211,16 @@ export function agedPaint(): THREE.DataTexture {
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      const grain = (random() - 0.5) * 5;
+      const grain = (random() - 0.5) * 14;
+      const soot = Math.sin(x * 0.31) * Math.cos(y * 0.14) * 18;
       const worn =
-        ((x === 7 || x === 8) && ((y > 25 && y < 35) || (y > 63 && y < 79))) ||
-        (x > 37 && x < 40 && y > 91 && y < 103) ||
-        y < 2 ||
-        y > height - 3;
-      pixels[i] = 191 + grain + (worn ? 36 : 0);
-      pixels[i + 1] = 198 + grain + (worn ? 29 : 0);
-      pixels[i + 2] = 175 + grain + (worn ? 37 : 0);
+        ((x === 7 || x === 8 || x === 9) && ((y > 22 && y < 38) || (y > 60 && y < 82))) ||
+        (x > 36 && x < 41 && y > 88 && y < 106) ||
+        y < 3 ||
+        y > height - 4;
+      pixels[i] = THREE.MathUtils.clamp(138 + grain + soot + (worn ? 46 : 0), 30, 245);
+      pixels[i + 1] = THREE.MathUtils.clamp(112 + grain + soot * 0.85 + (worn ? 34 : 0), 24, 225);
+      pixels[i + 2] = THREE.MathUtils.clamp(78 + grain + soot * 0.6 + (worn ? 18 : 0), 18, 185);
       pixels[i + 3] = 255;
     }
   }

@@ -10,9 +10,9 @@
 
 ## 2. Tiêu chuẩn chất lượng bắt buộc
 
-1. **Tính xác thực làng quê Việt Nam cuối thập niên 1980 – đầu 1990:**
-   - Vật thể dẫn chuyện, lời ghi chép và từ vựng phải thuộc đúng giai đoạn nông thôn Việt Nam xưa: cổng tre, xe máy số cũ, bản đồ giấy gấp, đèn dầu hỏa, dải vải buộc cành tre, giếng gạch đầu xóm, sân đình lát gạch Bát Tràng, nhà hai gian bỏ trống bên bờ ao, miếu nhỏ và bài vị gỗ.
-   - **Cấm tuyệt đối chi tiết lệch thời đại (Anachronism):** điện thoại di động, GPS, đèn pha LED, camera an ninh, biển giao thông phản quang hiện đại, ngôn ngữ mạng hiện đại.
+1. **Tính xác thực xóm quê Việt Nam đói nghèo cổ xưa những năm 1900:**
+   - Vật thể dẫn chuyện, lời ghi chép và từ vựng phải thuộc đúng giai đoạn nông thôn nghèo đầu thế kỷ 20: cổng phên tre, xe kéo gỗ gãy bánh, thúng mủng quang gánh, họa đồ giấy dó mực nho, đèn dầu hỏa leo lét, dải vải chàm/đỏ bạc màu buộc cành tre, giếng đá cổ đầu xóm, sân đình rêu phong, nhà tranh vách đất mái lá bỏ trống bên bờ ao, miếu cổ và bài vị gỗ mộc.
+   - **Cấm tuyệt đối chi tiết lệch thời đại (Anachronism):** xe máy, xe cơ giới, điện lưới dân dụng, nhựa, đèn LED, biển hiệu hiện đại, từ vựng hiện đại.
 2. **Tiếng Việt tự nhiên, kiệm lời, giàu sức gợi:**
    - Mục tiêu trên HUD ngắn gọn (1 câu, dưới 22 từ), nói rõ hành động vật lý và dấu mốc tiếp theo.
    - Lời thoại/phụ đề/ghi chú viết đúng khẩu ngữ và văn phong Việt Nam truyền thống, không dịch máy từ tiếng Anh, không giảng giải dài dòng làm lộ hết bí ẩn sớm.
