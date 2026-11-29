@@ -15,9 +15,10 @@
    - Tại `0°` (đóng): `Box3` chặn thân người (`0.23 m`), cánh cửa nằm trong `occluders` chặn hoàn toàn raycast nhìn/đèn pin.
    - Tại `18°` (giữ `Q` hé cửa): khe hở thực tế đạt xấp xỉ `0.25 m`, `Box3` vẫn chặn thân người không cho lách qua, nhưng raycast từ tầm mắt qua đúng khe mở nhìn thấy bên trong phòng, còn raycast trúng phần ván gỗ vẫn bị chặn.
    - Tại `90°` (mở hết): `Box3` xoay gọn khỏi lòng khung cửa, cho phép thân người (`0.23 m`) đi qua thông suốt không vướng mép.
-2. **Kiểm toán Lối đi, Tiếp đất & Thẩm mỹ Làng quê:**
-   - Đo khoảng thông thủy nhỏ nhất trên toàn tuyến (`gate` → `well` → `communal-yard` → `pond`/nhà → `shrine`): bắt buộc `≥ 0.90 m`.
+2. **Kiểm toán Lối đi, Tiếp đất & Thẩm mỹ Xóm tranh Nghèo năm 1900:**
+   - Đo khoảng thông thủy nhỏ nhất trên toàn tuyến (`gate` → `well` → `communal-yard` → `pond`/nhà tranh → `shrine`): bắt buộc `≥ 0.90 m`.
    - Rà soát tọa độ `min.y` của mọi vật thể tĩnh so với mặt sàn/mặt bàn đỡ bên dưới: sai số tiếp xúc `≤ 0.01 m` (không có vật thể bay lơ lửng hoặc chìm nửa thân xuống đất).
+   - Kiểm tra chất cảm cũ kỹ năm 1900: vách bùn rơm, phên tre, mái lá nhiều tầng có nẹp tre, gỗ mộc sờn tối (`roughness ≥ 0.85`), không lẫn vật thể cơ giới hay bề mặt phẳng sạch hiện đại.
    - Kiểm tra tầm đọc trong đêm: từ mỗi dấu mốc luôn nhìn thấy gợi ý hướng đi tiếp theo (đèn dầu/dải vải/cổng) mà không cần bật bản đồ ngoài.
 3. **Kiểm toán Đồ thị Ẩn nấp & Công bằng của Thực thể:**
    - Mọi node trong đồ thị ma đều nằm ngoài vùng kẹt tường, có ít nhất 1 cạnh rút lui hợp lệ không xuyên `occluders` đặc.

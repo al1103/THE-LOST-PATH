@@ -4,7 +4,7 @@
 
 Thay game đang chạy trong app Windows bằng một game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh làng quê Việt Nam xưa, nơi một con ma chơi trốn tìm và đổi chỗ khi người chơi không nhìn thấy nó. Mục tiêu là tạo một trải nghiệm ngắn có mở đầu, cao trào, kết thúc và vòng chơi dễ hiểu trong một tuyến màn chơi liền mạch. Toàn bộ nội dung trong game — menu, mục tiêu, hướng dẫn, manh mối, hội thoại và phụ đề — dùng tiếng Việt tự nhiên.
 
-Người chơi vào vai **An**, một người lạc đường ở miền quê Việt Nam khoảng cuối thập niên 1980–đầu thập niên 1990. Chiếc xe máy cũ chết máy cạnh cổng tre; tấm bản đồ giấy không giúp nhận ra con đường này, còn tiếng trẻ con đếm số vọng ra từ xóm vắng. An cần tìm đường ra tỉnh lộ, lần theo ba dấu mốc thời kỳ đó có thể nhận ra trong đêm, đồng thời tránh để con ma áp sát khi nó ẩn ngoài tầm nhìn.
+Người chơi vào vai **An**, một người lạc đường ở một xóm quê Việt Nam nghèo khổ cổ xưa khoảng **những năm 1900**. Bên cổng phên tre là chiếc xe kéo gỗ gãy bánh bỏ lại cùng tờ họa đồ giấy dó ố vàng không giúp nhận ra lối đi này, trong khi tiếng trẻ con đếm số vọng ra từ xóm tranh vắng lặng. An cần tìm đường thoát khỏi xóm, lần theo ba dấu mốc xưa cũ có thể nhận ra trong đêm, đồng thời tránh để con ma áp sát khi nó ẩn ngoài tầm nhìn.
 
 ## Mục tiêu
 
@@ -15,7 +15,7 @@ Người chơi vào vai **An**, một người lạc đường ở miền quê V
 - Cài lại nhận diện sản phẩm thành `MA GIẤU — LẠC`, app ID `vn.magiau.lac`; dùng entry và save namespace mới để bản lưu cũ không hiện thành Tiếp tục.
 - Biến đèn pin và quan sát thành công cụ tìm manh mối, nhận biết vị trí ma và chọn đường.
 - Có ít nhất một căn nhà quê Việt có cửa 3D dùng được: người chơi mở/đóng cửa để khám phá, né ma và kiểm tra khe cửa; cửa có va chạm đúng theo trạng thái, không phải vật trang trí.
-- Kiến trúc, vật dụng, cây cối, trang phục, biển hiệu và âm thanh gợi đúng làng quê Việt xưa cuối thập niên 1980–đầu thập niên 1990; không đặt điện thoại thông minh, xe hiện đại, biển/đồ gia dụng hiện đại làm vật thể trung tâm.
+- Kiến trúc, vật dụng, cây cối, trang phục và âm thanh gợi đúng xóm quê nghèo khổ cổ xưa những năm 1900: nhà tranh mái lá dày xơ xác có nẹp tre chằng mái, vách đất bùn trát rơm nứt nẻ lộ phên tre, liếp cửa sổ tre chống gậy, chõng tre, chum sành gáo dừa, cây rơm, xe kéo gỗ gãy; tuyệt đối không đặt xe máy, kim loại mạ bóng hay đồ gia dụng hiện đại vào cảnh.
 - Chữ trong game và mọi lời thoại/phụ đề là tiếng Việt; âm thanh môi trường và giọng nói được chọn theo không gian làng quê Việt.
 - Làm rõ mục tiêu hiện tại, vật có thể tương tác và phản hồi khi hành động chưa đúng.
 - Cho người chơi có thể bị bắt và chết; cảnh báo, nhịp truy đuổi và điểm kiểm tra phải công bằng, có cơ hội hiểu nguyên nhân rồi thử lại.
@@ -68,7 +68,7 @@ Miếu nhỏ — hé lộ — mở cổng — kết thúc
 
 Mỗi khu là một không gian nhỏ nối theo tuyến tính bằng ngõ đất, bờ rào tre, mốc đèn dầu/lồng đèn và dải vải buộc ở chỗ rẽ. Trong mỗi khu người chơi có lựa chọn vòng tránh nhưng luôn có thể nhận biết đường tới mục tiêu kế tiếp và đường quay lại. Không dựng corridor vô nghĩa hoặc phòng ngẫu nhiên, không dùng biển chỉ đường/đèn phản quang hiện đại.
 
-Nhà bỏ hoang hai phòng ở khu bờ ao có tường gỗ/vàng cũ và hiên nhỏ. Cửa chính/phòng có cánh, bản lề, tay nắm; E bật giữa đóng và mở hết 90°. Khi cửa đóng, giữ Q làm cửa hé tới 18° để nhìn/chiếu đèn qua khe thật rộng khoảng 0.25 m; thả Q thì cửa trở lại vị trí đóng 0°. Nếu E được nhấn trong lúc giữ Q, E kết thúc chế độ hé và mở hết 90°; hai góc không cộng dồn. Q chỉ có tác dụng khi cửa đóng; ở góc 90° Q luôn bị bỏ qua. Muốn peek lại phải đóng cửa bằng E, nhả Q rồi giữ Q lần nữa. Cửa đóng và hé đều chặn lối đi của nhân vật nhưng cho tia nhìn/đèn đi qua phần hở hình học; cửa mở hết xoay collider theo cánh và giải phóng lối qua. Phần gỗ đặc luôn chặn tầm nhìn, ánh sáng và nhân vật.
+Nhà tranh bỏ hoang hai gian ở khu bờ ao có vách bùn trát rơm ố mốc lộ phên tre, mái lá tranh sụp thấp và hiên đất nện nhỏ. Cửa chính/phòng có cánh, bản lề, tay nắm; E bật giữa đóng và mở hết 90°. Khi cửa đóng, giữ Q làm cửa hé tới 18° để nhìn/chiếu đèn qua khe thật rộng khoảng 0.25 m; thả Q thì cửa trở lại vị trí đóng 0°. Nếu E được nhấn trong lúc giữ Q, E kết thúc chế độ hé và mở hết 90°; hai góc không cộng dồn. Q chỉ có tác dụng khi cửa đóng; ở góc 90° Q luôn bị bỏ qua. Muốn peek lại phải đóng cửa bằng E, nhả Q rồi giữ Q lần nữa. Cửa đóng và hé đều chặn lối đi của nhân vật nhưng cho tia nhìn/đèn đi qua phần hở hình học; cửa mở hết xoay collider theo cánh và giải phóng lối qua. Phần gỗ đặc luôn chặn tầm nhìn, ánh sáng và nhân vật.
 
 Tầm nhìn tới ma dùng kiểm tra nhiều điểm hình học trên đầu, thân và hai vai. Bất kỳ điểm nào nhìn thấy trực tiếp qua khe/cửa thì ma được tính là bị quan sát và phải đứng yên; chỉ khi tất cả điểm đều bị che và ma nằm ngoài camera frustum cộng vùng đệm 12° thì nó mới được đổi vị trí. Đường đi của ma dùng graph điểm ẩn nấp do level author nối sẵn; cửa đóng hoặc hé là cạnh bị chặn, chỉ cửa mở hết mới nối hai phòng. Nếu không có tuyến hợp lệ tới điểm ẩn mới, ma chờ. Con ma không tự mở hoặc đóng cửa trong bản đầu; nó chỉ đi qua cửa đang mở hết.
 
