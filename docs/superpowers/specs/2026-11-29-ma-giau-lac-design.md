@@ -2,7 +2,7 @@
 
 ## Ý định
 
-Thay game đang chạy trong app Windows bằng một game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh làng quê Việt Nam xưa, nơi một con ma chơi trốn tìm và đổi chỗ khi người chơi không nhìn thấy nó. Mục tiêu là tạo một trải nghiệm ngắn có mở đầu, cao trào, kết thúc và vòng chơi dễ hiểu; bỏ cấu trúc mười hai đêm khỏi sản phẩm đang phát triển. Toàn bộ nội dung trong game — menu, mục tiêu, hướng dẫn, manh mối, hội thoại và phụ đề — dùng tiếng Việt tự nhiên.
+Thay game đang chạy trong app Windows bằng một game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh làng quê Việt Nam xưa, nơi một con ma chơi trốn tìm và đổi chỗ khi người chơi không nhìn thấy nó. Mục tiêu là tạo một trải nghiệm ngắn có mở đầu, cao trào, kết thúc và vòng chơi dễ hiểu trong một tuyến màn chơi liền mạch. Toàn bộ nội dung trong game — menu, mục tiêu, hướng dẫn, manh mối, hội thoại và phụ đề — dùng tiếng Việt tự nhiên.
 
 Người chơi vào vai **An**, một người lạc đường ở miền quê Việt Nam khoảng cuối thập niên 1980–đầu thập niên 1990. Chiếc xe máy cũ chết máy cạnh cổng tre; tấm bản đồ giấy không giúp nhận ra con đường này, còn tiếng trẻ con đếm số vọng ra từ xóm vắng. An cần tìm đường ra tỉnh lộ, lần theo ba dấu mốc thời kỳ đó có thể nhận ra trong đêm, đồng thời tránh để con ma áp sát khi nó ẩn ngoài tầm nhìn.
 
@@ -12,21 +12,21 @@ Người chơi vào vai **An**, một người lạc đường ở miền quê V
 - Trải nghiệm đơn người, chơi ngoại tuyến trên app Windows.
 - Version đầu của game mới là `0.1.0`; QA installers chỉ xuất vào `release/ma-giau-lac/0.1.0-test/`, installer được duyệt mới xuất vào `release/ma-giau-lac/0.1.0/`. Không ghi vào bất kỳ thư mục release cũ nào.
 - Dùng lại app Electron, Three.js, điều khiển FPS, tương tác, âm thanh và hệ đèn pin vật lý hiện có khi chúng phù hợp.
-- Cài lại nhận diện sản phẩm thành `MA GIẤU — LẠC`, app ID `vn.magiau.lac`; dùng entry và save namespace mới để bản lưu Chú Bảy không hiện thành Tiếp tục.
+- Cài lại nhận diện sản phẩm thành `MA GIẤU — LẠC`, app ID `vn.magiau.lac`; dùng entry và save namespace mới để bản lưu cũ không hiện thành Tiếp tục.
 - Biến đèn pin và quan sát thành công cụ tìm manh mối, nhận biết vị trí ma và chọn đường.
 - Có ít nhất một căn nhà quê Việt có cửa 3D dùng được: người chơi mở/đóng cửa để khám phá, né ma và kiểm tra khe cửa; cửa có va chạm đúng theo trạng thái, không phải vật trang trí.
 - Kiến trúc, vật dụng, cây cối, trang phục, biển hiệu và âm thanh gợi đúng làng quê Việt xưa cuối thập niên 1980–đầu thập niên 1990; không đặt điện thoại thông minh, xe hiện đại, biển/đồ gia dụng hiện đại làm vật thể trung tâm.
 - Chữ trong game và mọi lời thoại/phụ đề là tiếng Việt; âm thanh môi trường và giọng nói được chọn theo không gian làng quê Việt.
 - Làm rõ mục tiêu hiện tại, vật có thể tương tác và phản hồi khi hành động chưa đúng.
 - Cho người chơi có thể bị bắt và chết; cảnh báo, nhịp truy đuổi và điểm kiểm tra phải công bằng, có cơ hội hiểu nguyên nhân rồi thử lại.
-- Chỉ có một game trong app; cốt truyện mười hai đêm không xuất hiện trong menu, UI hoặc bản build mới.
+- Chỉ có một game trong app; không còn bất kỳ cốt truyện cũ nào xuất hiện trong menu, UI hoặc bản build mới.
 - Hoàn tất theo các mốc độc lập; sau mỗi mốc, Claude Code chạy review chỉ đọc, nhóm xử lý góp ý có căn cứ, chạy kiểm tra liên quan rồi mới sang mốc sau.
 
 ## Không làm
 
 - Không thêm menu chọn giữa game cũ và game mới.
-- Không làm cấu trúc 12 chương/12 đêm, nhiều ending phức tạp, chiến đấu, crafting hoặc bản đồ lớn.
-- Không xóa dữ liệu cũ ngay trong giai đoạn thiết kế. Mã/tài liệu cũ được giữ ngoài entry/build hoặc lưu làm tư liệu cho tới khi app mới và bản cài mới được kiểm chứng; story cũ không được đưa vào sản phẩm mới.
+- Không làm nhiều chương dài, nhiều ending phức tạp, chiến đấu, crafting hoặc bản đồ lớn.
+- Không giữ cốt truyện cũ trong sản phẩm mới.
 - Không để con ma dịch chuyển vào vùng nhìn thấy, xuyên tường/collider, hoặc gây chết chỉ bằng một cú jumpscare không báo trước.
 - Không dùng cửa giả: mỗi cửa thuộc tuyến chơi phải có tương tác mở/đóng, hình học/va chạm cập nhật đúng, và khe mở phải cho nhìn/chiếu đèn qua thực tế.
 
@@ -46,7 +46,7 @@ Người chơi vào vai **An**, một người lạc đường ở miền quê V
 6. Checkpoint được ghi ở cổng tre lúc bắt đầu và sau khi hoàn tất từng dấu mốc giếng, sân đình, bờ ao. Nếu bị bắt, hiện nguyên nhân và Retry từ checkpoint gần nhất; không xóa manh mối đã kiếm trước checkpoint.
 7. Ở miếu, chọn sai tên sẽ gọi ma vào một lượt săn có cảnh báo; An phải chạy, đóng cửa hoặc phá tầm nhìn rồi mới quay lại thử. Không giới hạn số lần chọn, nhưng không thể đoán miễn phí giữa lúc ma đang săn.
 
-**Quy tắc công bằng cho ma:** đây là AI và đường đi mới, không có sẵn trong Chú Bảy. Ma đứng ở các điểm ẩn nấp do level author đặt. Nó chỉ đổi điểm/tiến gần khi đồng thời nằm ngoài camera frustum cộng vùng đệm ngoại vi 12° và bị che hoàn toàn bởi vật cản thật; nếu không có điểm tới hợp lệ, nó chờ. Ma không teleport khi người chơi nhìn, không đi xuyên tường/collider, không xuất hiện ngay cạnh người chơi. Nếu có ít nhất một điểm cơ thể được nhìn thấy, ma ngừng tiến gần và đứng yên tối đa 2 giây. Nếu người chơi tiếp tục nhìn liên tục, ma rút lui bằng chuyển động đi bộ thật, tối đa 0.8 m/s, theo một cạnh graph không bị chặn về điểm ẩn nấp gần nhất; nó không thể tấn công trong lúc bị nhìn. Level author phải nối mỗi điểm xuất hiện với ít nhất một điểm ẩn nấp hợp lệ để có đường rút lui. Khi toàn thân đã bị che và ngoài vùng nhìn, ma có thể chọn lại điểm ẩn nấp theo luật phía trên. Lượt săn luôn phát dấu hiệu âm thanh và/hoặc ánh sáng khi ma còn cách ít nhất 5 m; không thể bắt người chơi trước khi đã trôi qua ít nhất 3 giây từ cảnh báo và ma vào bán kính 1.1 m. Người chơi có thể chạy, dùng cửa mở/đóng hoặc giữ tầm nhìn để buộc ma lùi lại. Lần gặp đầu ở giếng là hướng dẫn không thể gây chết; săn thật bắt đầu sau checkpoint giếng. Không dùng jumpscare không dấu hiệu.
+**Quy tắc công bằng cho ma:** đây là AI và đường đi mới hoàn toàn. Ma đứng ở các điểm ẩn nấp do level author đặt. Nó chỉ đổi điểm/tiến gần khi đồng thời nằm ngoài camera frustum cộng vùng đệm ngoại vi 12° và bị che hoàn toàn bởi vật cản thật; nếu không có điểm tới hợp lệ, nó chờ. Ma không teleport khi người chơi nhìn, không đi xuyên tường/collider, không xuất hiện ngay cạnh người chơi. Nếu có ít nhất một điểm cơ thể được nhìn thấy, ma ngừng tiến gần và đứng yên tối đa 2 giây. Nếu người chơi tiếp tục nhìn liên tục, ma rút lui bằng chuyển động đi bộ thật, tối đa 0.8 m/s, theo một cạnh graph không bị chặn về điểm ẩn nấp gần nhất; nó không thể tấn công trong lúc bị nhìn. Level author phải nối mỗi điểm xuất hiện với ít nhất một điểm ẩn nấp hợp lệ để có đường rút lui. Khi toàn thân đã bị che và ngoài vùng nhìn, ma có thể chọn lại điểm ẩn nấp theo luật phía trên. Lượt săn luôn phát dấu hiệu âm thanh và/hoặc ánh sáng khi ma còn cách ít nhất 5 m; không thể bắt người chơi trước khi đã trôi qua ít nhất 3 giây từ cảnh báo và ma vào bán kính 1.1 m. Người chơi có thể chạy, dùng cửa mở/đóng hoặc giữ tầm nhìn để buộc ma lùi lại. Lần gặp đầu ở giếng là hướng dẫn không thể gây chết; săn thật bắt đầu sau checkpoint giếng. Không dùng jumpscare không dấu hiệu.
 
 Độ khó tăng theo khu vực nhưng không đổi ngưỡng công bằng: ở giếng chỉ có một lần gặp scripted không gây chết; tại sân đình mở săn thật với hai đường ẩn nấp hợp lệ; ở bờ ao mở toàn bộ graph tuyến, cho ma tiếp cận từ nhiều hướng và có thể săn lại sau khi người chơi thoát. Mỗi lượt săn vẫn giữ cảnh báo ≥5 m, thời gian tối thiểu 3 giây và bán kính bắt 1.1 m.
 
@@ -74,9 +74,9 @@ Tầm nhìn tới ma dùng kiểm tra nhiều điểm hình học trên đầu, 
 
 ## Nền tảng và cách chia mốc
 
-- Giữ TypeScript, Three.js, Vite, Electron và pipeline offline hiện tại. Tạo runtime mới trong `src/ma-giau-lac/`; chỉ tái sử dụng module cũ ở ranh giới thuần điều khiển/đèn pin/Three.js đã kiểm tra, không import `content.ts`, `Rules`, save hay UI Chú Bảy. Entry `index.html` trỏ riêng vào runtime mới. App ID, tên cửa sổ, installer và save namespace đổi sang MA GIẤU — LẠC.
-- Các file nguồn Chú Bảy được giữ ngoài entry và bundle như tư liệu hoàn tác cho tới khi bản mới qua kiểm thử và installer; không có màn chơi, lời thoại, asset hoặc luồng Continue Chú Bảy trong sản phẩm mới. Không sửa/xóa/ghi đè ZIP 0.1.0 cũ, ZIP nguồn V2 hoặc các thư mục `release/uncle-bay/**`. Việc dọn tư liệu nguồn chỉ làm sau khi kiểm chứng build mới.
-- **Mốc 1 — Vertical slice mở đầu:** màn hình MA GIẤU — LẠC, cảnh xe chết máy/cổng tre, điều khiển FPS hiện hành, mục tiêu/hướng dẫn rõ và đoạn đường đầu tiên. Không đưa story Chú Bảy vào UI mới.
+- Giữ TypeScript, Three.js, Vite, Electron và pipeline offline hiện tại. Tạo runtime độc lập trong `src/ma-giau-lac/` (bao gồm cả bộ điều khiển FPS và đèn pin 3D vật lý). Entry `index.html` trỏ riêng vào runtime mới. App ID, tên cửa sổ, installer và save namespace dùng `MA GIẤU — LẠC`.
+- Không còn bất kỳ mã nguồn, màn chơi, lời thoại, asset hoặc luồng Continue của game cũ trong sản phẩm.
+- **Mốc 1 — Vertical slice mở đầu:** màn hình MA GIẤU — LẠC, cảnh xe chết máy/cổng tre, điều khiển FPS hiện hành, mục tiêu/hướng dẫn rõ và đoạn đường đầu tiên.
 - **Mốc 2 — Nhà có cửa, ma và ba dấu mốc:** tuyến làng, nhà hai phòng với cửa thật, luật ma và lần săn đầu; giếng, sân đình, bờ ao theo thứ tự; checkpoint và Retry được kiểm tra.
 - **Mốc 3 — Cao trào, reveal, kết thúc và âm thanh:** miếu, chọn tên có manh mối, lượt săn khi trả lời sai, kết thúc đạt được qua gameplay, âm thanh/subtitles và flow về menu.
 - **Mốc 4 — Tích hợp và phát hành Windows:** kiểm tra playthrough, hiệu năng, offline assets, build/installer mới ở thư mục MA GIẤU riêng; chỉ sau mốc này cân nhắc dọn tư liệu legacy.
@@ -85,7 +85,7 @@ Mỗi trong bốn mốc có phạm vi tệp và tiêu chí nghiệm thu riêng. 
 
 ## Phần để người triển khai quyết định
 
-- Tỷ lệ low-poly/stylized, bảng màu, thiết kế model ma và ánh sáng theo hướng kinh dị quê Việt xưa, tránh photorealism hoặc jumpscare liên tục. Lấy chất lượng hình khối, ánh sáng và bố cục cảnh từ các ảnh Three.js hiện có `src/core/first-hub.png` và `src/uncle-bay/flashlight/images/art-polish/after-2026-11-29T09-58-28-542Z/gameplay/03-house-torch-on.png` làm tham chiếu hình ảnh; không nhập runtime/story/asset cũ vào game mới.
+- Tỷ lệ low-poly/stylized, bảng màu, thiết kế model ma và ánh sáng theo hướng kinh dị quê Việt xưa, tránh photorealism hoặc jumpscare liên tục. Lấy chất lượng hình khối, ánh sáng và bố cục cảnh rõ ràng trong Three.js làm chuẩn hiển thị; không nhập runtime/story/asset cũ vào game mới.
 - Cụ thể hóa cấu trúc data/state sau khi đọc đủ ràng buộc của hệ thống save, checkpoint và world hiện tại.
 - Chọn kỹ thuật pathfinding/line-of-sight phù hợp Three.js và collider hiện có, ưu tiên ổn định frame rate.
 - Giữ nguồn tài nguyên offline và bảo đảm cửa sổ/điều khiển dùng được bằng bàn phím/chuột.

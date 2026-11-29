@@ -4,6 +4,7 @@ import type { GameUI, InteractionAction, UICallbacks, UISnapshot } from '../cont
 const ACTION_LABELS: Record<InteractionAction, string> = {
   inspect: 'Quan sát',
   open: 'Mở cửa',
+  close: 'Đóng cửa',
   use: 'Sử dụng',
 };
 

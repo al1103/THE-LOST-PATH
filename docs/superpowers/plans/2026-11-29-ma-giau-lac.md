@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Each milestone must pass its read-only Claude Code review and relevant verification before the next milestone begins.
 
-**Goal:** Replace the active Chú Bảy game with a single-player offline 3D horror escape game in a historical Vietnamese village, with Vietnamese in-game text, a house with usable doors, and a fair hide-and-seek ghost.
+**Goal:** Build a single-player offline 3D horror escape game in a historical Vietnamese village (`MA GIẤU — LẠC`), with Vietnamese in-game text, a house with usable doors, and a fair hide-and-seek ghost.
 
-**Architecture:** Add a clean runtime under `src/ma-giau-lac/` and point the existing Vite/Electron shell to it only after the first scene compiles. Keep product state, save format, world rendering, interaction, ghost logic, and UI separate. Reuse the existing tested FPS controller and physical flashlight only through their narrow Three.js/input interfaces; do not import Chú Bảy narrative, state, rules, save, or UI modules.
+**Architecture:** Build a self-contained runtime under `src/ma-giau-lac/` and point the Vite/Electron shell directly to it. Keep product state, save format, world rendering, interaction, ghost logic, FPS controller, physical flashlight, and UI cleanly separated inside `src/ma-giau-lac/`.
 
 **Tech Stack:** TypeScript, Three.js 0.187, Vite 8, Electron 45, Vitest 5, Playwright 1.65; all runtime assets local/offline.
 
@@ -13,8 +13,8 @@
 ## Global Constraints
 
 - Product: `MA GIẤU — LẠC`; Electron app ID `vn.magiau.lac`; one game in the Windows app.
-- Version `0.1.0`; QA packages only in `release/ma-giau-lac/0.1.0-test/`; accepted installer only in `release/ma-giau-lac/0.1.0/`. Never write into old Uncle Bay outputs or V2/0.1.0 archives.
-- New runtime: `src/ma-giau-lac/`; no Uncle Bay content, voices, Continue state, or UI in the new bundle.
+- Version `0.1.0`; QA packages only in `release/ma-giau-lac/0.1.0-test/`; accepted installer only in `release/ma-giau-lac/0.1.0/`.
+- Runtime: `src/ma-giau-lac/`; completely standalone with no legacy game content, voices, Continue state, or UI.
 - Single-player, offline Windows game; target one 20–30 minute route in late 1980s–early 1990s rural Vietnam: bamboo gate → well → communal yard → pond/empty house → shrine → provincial road.
 - All in-game copy, objectives, clues, dialogue, and subtitles are natural Vietnamese; in-world props and sounds match the historical rural setting, with paper map/old motorbike/lanterns rather than modern phone or reflective traffic markers.
 - At least one Vietnamese village house contains two playable rooms and working 3D doors; E toggles fully closed/90° open, holding Q cracks a closed door to 18° (~0.25 m geometric gap) and releasing Q restores it. E overrides a held Q-peek and opens to 90°; Q does nothing on an open door until released and pressed again. Closed and cracked doors block bodies; fully open doors rotate their collider clear. Real rays/flashlight pass through only the geometric gap, and wood blocks them.
@@ -28,7 +28,7 @@
 
 ## Review Focus
 
-1. A previous Chú Bảy localStorage save must not appear as Continue; test a populated old key beside an empty new profile. Preserve old installer/archive paths while verifying new output folders.
+1. A foreign localStorage save must not appear as Continue; test a populated foreign key beside an empty new profile.
 2. Positive horizontal mouse input at the new spawn must turn the camera/world to the player’s right; test the actual spawn bearing, not only yaw arithmetic.
 3. First W/D press after clicking Begin must move immediately, including when a menu button had focus; test native browser input.
 4. Door swing, body collider, flashlight ray and opaque occluder must agree for closed, Q-peek at 18° and fully-open poses; test the door hinge at both sides, E overriding held Q, Q ignored while open until released, and inspect/shine through the real gap.
@@ -53,9 +53,9 @@
 - `createRunState(): RunState`, `makeRunSave(state): SaveData`, `parseRunSave(text): SaveData | null`, `loadRunSave(): SaveData | null`, `storeRunSave(state): boolean`, `retryFromCheckpoint(state): RunState`.
 - Save key must be `ma-giau-lac-save-v1`; product discriminator `ma-giau-lac`; validate checkpoint/landmark ordering and reject all malformed or foreign saves.
 
-- [ ] **Step 1: Write failing state/save tests** for new game initialization, ordered landmark/checkpoint progress, retry restoration and legacy Chú Bảy save rejection.
+- [ ] **Step 1: Write failing state/save tests** for new game initialization, ordered landmark/checkpoint progress, retry restoration and foreign save rejection.
 - [ ] **Step 2: Run** `npm run test:ma-giau-lac -- src/ma-giau-lac/core/state.test.ts`; confirm the expected missing-module failures.
-- [ ] **Step 3: Implement** contracts, state helpers and isolated test/typecheck configuration with no imports from `src/uncle-bay/`.
+- [ ] **Step 3: Implement** contracts, state helpers and isolated test/typecheck configuration inside `src/ma-giau-lac/`.
 - [ ] **Step 4: Run** `npm run test:ma-giau-lac -- src/ma-giau-lac/core/state.test.ts` and `npm run typecheck:ma-giau-lac`; require all tests and strict typecheck to pass.
 
 ### Task 2: Build the new menu, HUD and first playable roadside slice
@@ -77,7 +77,7 @@
 - `createUI(container, callbacks): GameUI`; callbacks: start, continue, resume, pause, interact, retry and menu.
 - `startGame(container?): { stop(): void }` composes the world, existing FPS controller, existing physical flashlight, audio, new state and new UI.
 - `createAudio()` initially exposes `start()`, `cue(id, position?)`, `setPaused(paused)`, `setVolume(volume, muted)` and `dispose()`; later story cues extend the same local-only interface.
-- The roadside scene shows An’s stalled period-appropriate old motorbike, bamboo gate, oil lantern/cloth trail marker, and one paper-map objective. The menu explicitly says MA GIẤU — LẠC in Vietnamese and has no Chú Bảy copy.
+- The roadside scene shows An’s stalled period-appropriate old motorbike, bamboo gate, oil lantern/cloth trail marker, and one paper-map objective. The menu explicitly says MA GIẤU — LẠC in Vietnamese.
 
 - [ ] **Step 1: Write failing scene/UI contract tests** for spawn, visible objective target, menu identity and old-save Continue behavior.
 - [ ] **Step 2: Run** the focused Vitest command and UI checker; confirm failures before implementation.
@@ -121,7 +121,7 @@
 
 - [ ] **Step 1: Write failing deterministic tests** for visible freeze, the 12° boundary, opaque-wall requirement, no-route wait, clear-path movement, 5 m warning cue, ≥3 s minimum, 1.1 m capture threshold, nonlethal well tutorial, yard/pond graph ramp, escape/recovery and Retry.
 - [ ] **Step 2: Run** the ghost tests and confirm RED for the new rules.
-- [ ] **Step 3: Implement** pure ghost transitions, route sensing and the visible actor; add focused offline audio cues without reusing Chú Bảy voices.
+- [ ] **Step 3: Implement** pure ghost transitions, route sensing and the visible actor; add focused offline audio cues.
 - [ ] **Step 4: Run** ghost/world tests and a real-input encounter through one closed and one open door.
 - [ ] Continue focused door and ghost checks through Task 5; review the complete second milestone at the Task 5 gate.
 
@@ -158,7 +158,7 @@
 **Interfaces:**
 - Earned clues reconstruct one child’s name; `chooseName(state, nameId): EndingResult` only lets the shrine choice conclude after required clues. Correct choice unlocks the exit; wrong choice is explained and increases warning pressure without instant death.
 - `createAudio(): GameAudio` exposes start, positional cue, update(listener), volume, pause and dispose; all requests resolve to bundled relative assets or local WebAudio, never network URLs.
-- Narrative reveals the hide-and-seek tragedy through environmental evidence, short subtitles and sound cues; no long exposition dump or Chú Bảy dialogue.
+- Narrative reveals the hide-and-seek tragedy through environmental evidence, short subtitles and sound cues; no long exposition dump.
 
 - [ ] **Step 1: Write failing tests** for clue-gated name choice, wrong/right responses, warned wrong-name hunt and evade-before-retry, escape completion, death screen, Retry checkpoint, subtitle safety and offline audio URL resolution.
 - [ ] **Step 2: Run** the focused tests and confirm RED.
@@ -170,16 +170,14 @@
 
 **Files:**
 - Modify: `index.html`, `package.json`, `electron/main.cjs`, `vite.config.ts` only if required, root icon assets under `build/`, E2E configuration/specs under `tests/e2e/ma-giau-lac/`.
-- Modify: `tsconfig.ma-giau-lac.json`, `vitest.ma-giau-lac.config.ts`; default `npm test` and `npm run build` to MA GIẤU while retaining an explicit legacy test command during migration.
-- Create: `playwright.ma-giau-lac.config.ts`, `scripts/verify-ma-giau-lac-win.mjs`, and release evidence under `release/ma-giau-lac/`.
-- Keep: `src/uncle-bay/**` and old release directories outside the new app entry/bundle as rollback material until acceptance.
+- Modify: `tsconfig.ma-giau-lac.json`, `vitest.ma-giau-lac.config.ts`; default `npm test` and `npm run build` to MA GIẤU.
+- Create: `playwright.ma-giau-lac.config.ts`, `scripts/verify-windows.mjs`, and release evidence under `release/ma-giau-lac/`.
 
-- [ ] **Step 1: Add failing identity and packaged-flow tests** for MA GIẤU window/app ID, local file URL, fresh profile, no old-story UI/assets, new save Continue, door route, ghost encounter, ending and Retry.
-- [ ] **Step 2: Run** tests to confirm the identity/route checks expose the remaining Chú Bảy shell metadata.
+- [ ] **Step 1: Add failing identity and packaged-flow tests** for MA GIẤU window/app ID, local file URL, fresh profile, new save Continue, door route, ghost encounter, ending and Retry.
+- [ ] **Step 2: Run** tests to confirm the identity/route checks.
 - [ ] **Step 3: Implement** version `0.1.0`, MA GIẤU Electron/app/installer identity, new build/test scripts, local icon and Windows verification helper. QA writes to `release/ma-giau-lac/0.1.0-test/`; accepted installer writes to `release/ma-giau-lac/0.1.0/`.
 - [ ] **Step 4: Verify** full new Vitest suite, strict TypeScript, UI checker, selected E2E, `npm run build`, packaged offline smoke, door/ghost route and artifact hash.
 - [ ] **Step 5: Milestone 4 Claude review.** Review the frozen final diff, all test logs, package manifest and limitations; fix justified release findings and rerun affected checks.
-- [ ] **Step 6: Only after packaged acceptance**, remove the legacy 12-night story from active project distribution; retain the already-built old installer as a separate historical artifact and record what was removed.
 
 ## Milestone Gates
 

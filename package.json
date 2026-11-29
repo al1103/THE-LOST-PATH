@@ -1,20 +1,20 @@
 {
-  "name": "chu-bay-twelve-nights",
-  "version": "0.3.0",
+  "name": "ma-giau-lac",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
-  "description": "A first-person Vietnamese countryside horror game in twelve nights",
-  "author": "Chu Bay Game Project",
+  "description": "MA GIẤU — LẠC: game kinh dị góc nhìn thứ nhất trong làng quê Việt Nam xưa",
+  "author": "Ma Giau Lac Project",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit -p tsconfig.uncle-bay.json && vite build",
+    "build": "tsc --noEmit -p tsconfig.ma-giau-lac.json && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "vitest run --config vitest.uncle-bay.config.ts",
-    "test:legacy": "vitest run --config vitest.uncle-bay.config.ts",
+    "test": "vitest run --config vitest.ma-giau-lac.config.ts",
     "test:ma-giau-lac": "vitest run --config vitest.ma-giau-lac.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.ma-giau-lac.json",
     "typecheck:ma-giau-lac": "tsc --noEmit -p tsconfig.ma-giau-lac.json",
-    "test:e2e": "playwright test --config playwright.uncle-bay.config.ts",
+    "test:e2e": "playwright test --config playwright.ma-giau-lac.config.ts",
     "test:e2e:ma-giau-lac": "playwright test --config playwright.ma-giau-lac.config.ts",
     "verify:win": "node scripts/verify-windows.mjs",
     "app": "electron .",
@@ -22,23 +22,23 @@
     "pack:win": "npm run build && electron-builder --win --dir --x64"
   },
   "build": {
-    "appId": "vn.chubay.twelvenights",
-    "productName": "Chú Bảy - Mười Hai Đêm",
+    "appId": "vn.magiau.lac",
+    "productName": "MA GIAU - LAC",
     "directories": {
-      "output": "release/uncle-bay/0.3.0"
+      "output": "release/ma-giau-lac/0.1.0"
     },
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "build/uncle-bay-icon.png",
+      "build/icon.png",
       "package.json"
     ],
     "asar": true,
     "win": {
       "target": "nsis",
-      "icon": "build/uncle-bay-icon.ico",
+      "icon": "build/icon.ico",
       "signExecutable": false,
-      "artifactName": "Chu-Bay-12-Dem-Setup-${version}.${ext}"
+      "artifactName": "Ma-Giau-Lac-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

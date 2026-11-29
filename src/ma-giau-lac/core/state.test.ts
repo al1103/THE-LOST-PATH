@@ -61,9 +61,9 @@ describe('MA GIẤU — LẠC run state and save', () => {
     }))).toBeNull();
   });
 
-  it('rejects malformed saves and old Chú Bảy save data', () => {
+  it('rejects malformed saves and foreign product save data', () => {
     expect(parseRunSave('{broken')).toBeNull();
-    expect(parseRunSave(JSON.stringify({ product: 'chu-bay-twelve-nights', version: 3, state: {} }))).toBeNull();
+    expect(parseRunSave(JSON.stringify({ product: 'foreign-horror-game', version: 3, state: {} }))).toBeNull();
   });
 
   it('stores and loads only from the new product save key', () => {
@@ -71,7 +71,7 @@ describe('MA GIẤU — LẠC run state and save', () => {
 
     expect(storeRunSave(state)).toBe(true);
     expect(values.has(SAVE_KEY)).toBe(true);
-    expect(values.has('chu-bay-twelve-nights-save-v3')).toBe(false);
+    expect(values.has('foreign-horror-save-v1')).toBe(false);
     expect(loadRunSave()).toEqual(makeRunSave(state));
   });
 

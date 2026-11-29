@@ -36,7 +36,7 @@ export interface SaveData {
   state: RunState;
 }
 
-export type InteractionAction = 'inspect' | 'open' | 'use';
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
 
 export interface PlayerSpawn {
   position: [number, number, number];
@@ -57,6 +57,40 @@ export interface InteractionTarget {
 export interface WorldContext {
   state: Readonly<RunState>;
   time: number;
+  peekingDoorId?: DoorId | null;
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
 }
 
 export interface GameWorld {

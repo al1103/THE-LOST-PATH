@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { createAudio } from './audio';
-import type { GameAudio, GameSettings, GameUI, InteractionTarget, RunState, UISnapshot } from './contracts';
+import type { GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
-import { advancePlayer, PlayerController } from '../uncle-bay/core/player';
-import { createFlashlight } from '../uncle-bay/flashlight';
+import { advancePlayer, PlayerController } from './core/player';
+import { createFlashlight } from './flashlight';
 import { createUI } from './ui';
 import { createWorld } from './world';
 
@@ -124,7 +124,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     },
     onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
     onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
-    onInteract(action?: 'inspect' | 'open' | 'use') {
+    onInteract(action?: InteractionAction) {
       if (!isPlaying() || !promptTarget || !action || !promptTarget.actions.includes(action)) return;
       if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
         state.clues.push('paper-map');

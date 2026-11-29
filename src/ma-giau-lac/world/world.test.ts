@@ -119,6 +119,25 @@ describe('MA GIẤU roadside world', () => {
     }
   });
 
+  it('uses worn surface texture and a caged oil lantern instead of a glowing placeholder shape', () => {
+    const world = createWorld();
+    try {
+      const named = new Map<string, THREE.Object3D>();
+      world.scene.traverse(object => named.set(object.name, object));
+      const plaster = named.get('house-front-wall-left') as THREE.Mesh;
+      const roofTile = named.get('house-roof-tile--1-0-0') as THREE.Mesh;
+      expect((plaster.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((roofTile.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect(named.has('house-porch-oil-lantern-cage')).toBe(true);
+      expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
+      expect(named.has('house-porch-oil-lantern-flame')).toBe(true);
+      expect(named.has('house-porch-oil-lantern-glow')).toBe(true);
+      expect(named.has('house-porch-oil-lantern-placeholder')).toBe(false);
+    } finally {
+      world.dispose();
+    }
+  });
+
   it('publishes finite world-space colliders and mesh occluders for body and flashlight tests', () => {
     const world = createWorld();
     try {

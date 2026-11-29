@@ -1,7 +1,0 @@
-Vietnamese synthetic dialogue baked locally with Meta MMS, facebook/mms-tts-vie.
-Model: https://huggingface.co/facebook/mms-tts-vie
-Model card license: CC-BY-NC 4.0. See model card before commercial redistribution/use.
-Text: original fictional Uncle Bay / Twelve Nights dialogue authored for this project.
-Not a human actor recording or a clone of an identifiable person.
-Model weights and Python are not included or required by the installed game.
-Original procedural ambience/household effects: scripts/generate-uncle-bay-sfx.py.

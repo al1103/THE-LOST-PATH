@@ -1,8 +1,8 @@
 {
-  "purpose": "Chu Bay0.3 Chief+five original Leads; useful autonomous workers allowed under Leads with registered exact scopes; original UUIDs preserved.",
+  "purpose": "MA GIẤU — LẠC 0.1.0 Chief + five Leads; original UUIDs preserved.",
   "workspace": "C:/Users/phamt/Documents/game",
-  "phase": "uncle-bay-implementation",
-  "gameBrief": "CHÚ BẢY — MƯỜI HAI ĐÊM: Tú, căn nhà Việt Nam lúc02:00, tay phải/đèn pin3D vật lý,12đêm chơi thật,Windows offline0.3.0.",
+  "phase": "ma-giau-lac-implementation",
+  "gameBrief": "MA GIẤU — LẠC: An lạc đường ở làng quê Việt Nam xưa, góc nhìn thứ nhất, tay phải cầm đèn pin 3D vật lý, nhà có cửa thật và thực thể trốn tìm công bằng, Windows offline 0.1.0.",
   "coordinator": {
     "id": "01a225d5-bee1-70e2-9fd6-9f76b21ea098",
     "name": "Game kinh dị 3D — 00 Chief",
@@ -41,45 +41,13 @@
       "instructions": "docs/agents/05-qa-tester.md"
     }
   ],
-  "workers": [
-    {
-      "code": "06",
-      "id": "01a2269e-5a31-7852-8aef-8ae9e9a61184",
-      "name": "Content Improvement Specialist",
-      "role": "Content Improvement Specialist",
-      "level": "worker",
-      "parentLead": "01a225c9-2f3c-75a3-8cc5-f21f0b0637b2",
-      "parentLeadCode": "01",
-      "taskId": "UB-06-CONTENT-REVIEW",
-      "instructions": "docs/coordination/UB-06-CONTENT-REVIEW.md",
-      "writePaths": [
-        "docs/uncle-bay/content-improvement-review.md"
-      ],
-      "status": "Done"
-    },
-    {
-      "code": "07",
-      "id": "01a227d7-ff24-7283-854d-0d620494f1f3",
-      "name": "Spatial Layout & 3D Visual Design Specialist",
-      "role": "Environment Composition Designer",
-      "level": "worker",
-      "parentLead": "01a225c9-2efe-7e30-8275-94d4aced0fd5",
-      "parentLeadCode": "03",
-      "taskId": "UB-07-VISUAL-DESIGN",
-      "threadId": "01a227d7-ff24-7283-854d-0d620494f1f3",
-      "instructions": "docs/agents/07-visual-designer.md",
-      "writePaths": [
-        "docs/coordination/UB-07-VISUAL-ARRANGEMENT-REVIEW.md"
-      ],
-      "status": "Done"
-    }
-  ],
+  "workers": [],
   "workerPolicy": {
-    "authority": "User authorizes useful specialist workers under Leads; current addition07 is bounded read-only design review",
-    "mode": "Useful autonomous Lead delegation; no routine reapproval",
+    "authority": "Leads may delegate bounded tasks to registered workers with non-overlapping file leases",
+    "mode": "Autonomous Lead delegation with Chief registration",
     "registration": "UUID/parent/task/brief/files/deps/AC/handoff before writes; one writer per file",
-    "currentExtraWorkers": 2,
+    "currentExtraWorkers": 0,
     "workerCap": null,
-    "rootCurrentResponsibilities": "Installations/shared dependencies/build/packaging/release"
+    "rootCurrentResponsibilities": "Installations/shared dependencies/audio/build/packaging/release"
   }
 }

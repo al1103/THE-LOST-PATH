@@ -5,11 +5,11 @@
 
 ## Feedback và quyết định
 
-1. **Danh tính sản phẩm, entry và save Chú Bảy còn nhập nhằng.** Chấp nhận. Thiết kế nay chỉ rõ app ID `vn.magiau.lac`, tên sản phẩm mới, runtime riêng `src/ma-giau-lac/`, save namespace mới, entry riêng; nguồn Chú Bảy không được bundle hay xuất hiện trong Continue.
+1. **Danh tính sản phẩm, entry và save cũ còn nhập nhằng.** Chấp nhận. Thiết kế nay chỉ rõ app ID `vn.magiau.lac`, tên sản phẩm mới, runtime riêng `src/ma-giau-lac/`, save namespace mới, entry riêng; nguồn cũ không được bundle hay xuất hiện trong Continue.
 2. **“Không bị nhìn” cần định nghĩa để tránh ma bật ra trước mặt.** Chấp nhận. Ma chỉ chuyển giữa các điểm ẩn nấp đã author khi nằm ngoài camera frustum cộng vùng đệm 12° và bị vật cản thật che hoàn toàn; không có điểm hợp lệ thì chờ. Mốc AI phải kiểm thử biên tầm nhìn, collider và destination.
 3. **Tương tác kết thúc chưa cụ thể.** Chấp nhận. Người chơi ghép tên qua manh mối rồi chọn một trong ba tên tại bài vị ở miếu; sai tên được cảnh báo, đúng tên hoàn tất.
 4. **Thứ tự các dấu mốc chưa rõ.** Chấp nhận. Ba mốc giếng → sân đình → bờ ao theo tuyến tính; chỉ có lựa chọn đường vòng cục bộ.
-5. **Ước lượng AI thiếu thực tế.** Chấp nhận. Thiết kế ghi rõ đây là hệ thống AI/đường đi mới, tách thành mốc độc lập và không coi AI Chú Bảy là sẵn có.
+5. **Ước lượng AI thiếu thực tế.** Chấp nhận. Thiết kế ghi rõ đây là hệ thống AI/đường đi mới, tách thành mốc độc lập và không coi AI cũ là sẵn có.
 
 Claude không sửa file. Các nội dung đã xử lý được đưa vào thiết kế; không còn câu hỏi review nào cần người dùng quyết định ngoài việc duyệt thiết kế tổng thể.
 

@@ -1,192 +1,28 @@
 {
-  "schemaVersion": 2,
-  "scope": "UNCLE-BAY-0.3.0",
-  "archive": "release/Twelve-Final-Doors-Source-0.2.0-in-progress.zip",
-  "immutablePaths": [
-    "release/Twelve-Final-Doors-Setup-0.1.0.exe",
-    "release/Twelve-Final-Doors-Source-0.1.0.zip",
-    "release/Twelve-Final-Doors-Source-0.2.0-in-progress.zip"
-  ],
-  "frozenLegacy": [
-    "src/contracts.ts",
-    "src/main.ts",
-    "src/content/**",
-    "src/core/**",
-    "src/player/**",
-    "src/world/**",
-    "src/ui/**",
-    "tests/state.test.ts",
-    "tests/content.test.ts",
-    "tests/e2e/v2/**",
-    "docs/chapters/**",
-    "docs/game-design/**",
-    "docs/qa/v1/**",
-    "docs/qa/v2/**"
-  ],
-  "leases": [
-    {
-      "id": "UB-00",
-      "owner": "00",
-      "paths": [
-        "TEAM.md",
-        "agents.json",
-        "ORCHESTRATION.md",
-        "docs/agents/**",
-        "docs/coordination/**"
-      ],
-      "exclude": [
-        "docs/coordination/UNCLE-BAY-CONTRACT.md",
-        "docs/coordination/UB-07-VISUAL-ARRANGEMENT-REVIEW.md"
-      ]
-    },
-    {
-      "id": "UB-01",
-      "owner": "01",
-      "paths": [
-        "src/uncle-bay/content.ts",
-        "docs/uncle-bay/**"
-      ],
-      "exclude": [
-        "docs/uncle-bay/content-improvement-review.md"
-      ]
-    },
-    {
-      "id": "UB-02",
-      "owner": "02",
-      "paths": [
-        "src/uncle-bay/contracts.ts",
-        "src/uncle-bay/main.ts",
-        "src/uncle-bay/core/**",
-        "tests/uncle-bay-state.test.ts",
-        "docs/coordination/UNCLE-BAY-CONTRACT.md"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-03",
-      "owner": "03",
-      "paths": [
-        "src/uncle-bay/world/**"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-04",
-      "owner": "04",
-      "paths": [
-        "src/uncle-bay/flashlight/**",
-        "src/uncle-bay/ui/**"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-05",
-      "owner": "05",
-      "paths": [
-        "tests/uncle-bay-*.test.ts",
-        "tests/e2e/uncle-bay/**",
-        "docs/qa/uncle-bay/**",
-        "README.md"
-      ],
-      "exclude": [
-        "tests/uncle-bay-state.test.ts",
-        "docs/qa/uncle-bay/RELEASE*.md",
-        "README.md"
-      ],
-      "taskScopes": [
-        {
-          "taskId": "UB-05-SAVE-PREFIX-AUDIT",
-          "kind": "test-only",
-          "paths": [
-            "tests/uncle-bay-save-prefix.test.ts",
-            "docs/qa/uncle-bay/save-prefix-audit.log",
-            "docs/qa/uncle-bay/save-prefix-audit.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "UB-ROOT",
-      "owner": "root",
-      "paths": [
-        "package.json",
-        "package-lock.json",
-        "index.html",
-        "AGENTS.md",
-        "tsconfig.uncle-bay.json",
-        "vitest.uncle-bay.config.ts",
-        "playwright.uncle-bay.config.ts",
-        "vite.config.*",
-        "electron/**",
-        "scripts/**",
-        "build/**",
-        "dist/**",
-        "src/uncle-bay/audio.ts",
-        "src/uncle-bay/audio-durations.json",
-        "public/uncle-bay/audio/**",
-        "release/uncle-bay/0.3.0/**",
-        "docs/qa/uncle-bay/RELEASE*.md",
-        "docs/UNCLE-BAY-SPEC.md",
-        "docs/UNCLE-BAY-PLAN.md",
-        "docs/UNCLE-BAY-ART-POLISH.md"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-06",
-      "owner": "06",
-      "threadId": "01a2269e-5a31-7852-8aef-8ae9e9a61184",
-      "parentLead": "01",
-      "paths": [
-        "docs/uncle-bay/content-improvement-review.md"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-07",
-      "owner": "07",
-      "threadId": "01a227d7-ff24-7283-854d-0d620494f1f3",
-      "parentLead": "03",
-      "taskId": "UB-07-VISUAL-DESIGN",
-      "paths": [
-        "docs/coordination/UB-07-VISUAL-ARRANGEMENT-REVIEW.md"
-      ],
-      "exclude": [],
-      "status": "Done"
-    },
-    {
-      "id": "UB-02-CHARACTER",
-      "owner": "02",
-      "parentLead": "03",
-      "taskId": "UB-02-CHARACTER-MODEL",
-      "paths": [
-        "src/uncle-bay/art/uncle-bay-model.ts"
-      ],
-      "exclude": []
-    },
-    {
-      "id": "UB-01-README-03",
-      "owner": "01",
-      "parentLead": "05",
-      "taskId": "UB-01-README-03",
-      "threadId": "01a225c9-2f3c-75a3-8cc5-f21f0b0637b2",
-      "paths": [
-        "README.md"
-      ],
-      "exclude": [],
-      "status": "active",
-      "authority": "05 explicit no-write ACK; docs-only sole-writer lease. Current user steering keeps README exclusive to01 during ongoing native QA;05 does not write this file."
-    }
-  ],
-  "readOnlyAssignments": [
-    {
-      "taskId": "UB-02-N3-NAV-DIAG",
-      "owner": "02",
-      "parentLead": "05",
-      "writePaths": [],
-      "status": "active",
-      "inputs": "Frozen world59117/player plus timestamped QA logs/helper snapshot",
-      "limits": "No source/helper/profile/browser/tests/build; thread proposal only"
-    }
-  ]
+  "product": "ma-giau-lac",
+  "version": "0.1.0",
+  "leases": {
+    "00": ["TEAM.md", "agents.json", "ORCHESTRATION.md", "docs/coordination/**", "docs/agents/**"],
+    "01": ["docs/superpowers/**"],
+    "02": ["src/ma-giau-lac/contracts.ts", "src/ma-giau-lac/main.ts", "src/ma-giau-lac/core/**"],
+    "03": ["src/ma-giau-lac/world/**"],
+    "04": ["src/ma-giau-lac/flashlight/**", "src/ma-giau-lac/ui/**"],
+    "05": ["tests/e2e/ma-giau-lac/**", "docs/qa/ma-giau-lac/**"],
+    "root": [
+      "package.json",
+      "package-lock.json",
+      "index.html",
+      "vite.config.ts",
+      "tsconfig.ma-giau-lac.json",
+      "vitest.ma-giau-lac.config.ts",
+      "playwright.ma-giau-lac.config.ts",
+      "src/ma-giau-lac/audio/**",
+      "electron/**",
+      "scripts/**",
+      "build/**",
+      "public/**",
+      "dist/**",
+      "release/ma-giau-lac/**"
+    ]
+  }
 }

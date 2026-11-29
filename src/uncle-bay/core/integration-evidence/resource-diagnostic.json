@@ -1,7 +1,0 @@
-{
-  "scope": "Fresh source-entry menu network diagnosis after the initial integration smoke; no journey rerun",
-  "entry": "/src/uncle-bay/main.ts",
-  "observedWith": "Chrome CDP Log.entryAdded and Network.responseReceived",
-  "networkErrors": [{ "url": "http://127.0.0.1:5174/favicon.ico", "status": 404 }],
-  "note": "Initial smoke recorded two generic console 404 lines without locations. This later minimal reproduction identified the favicon request. All eight initial-smoke audio URLs returned 200."
-}

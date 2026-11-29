@@ -22,6 +22,7 @@ export function createWorld(): GameWorld {
 
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
   const boxGeometries = new Map<string, THREE.BoxGeometry>();
   const colliders: THREE.Box3[] = [];
   const occluders: THREE.Object3D[] = [];
@@ -45,6 +46,39 @@ export function createWorld(): GameWorld {
     const material = new THREE.MeshStandardMaterial({ color, roughness: .88, metalness: 0, ...options });
     materials.add(material);
     return material;
+  }
+  function surfaceTexture(name: string, size: number, pattern: 'plaster' | 'timber' | 'clay' | 'earth', repeat: [number, number]) {
+    const pixels = new Uint8Array(size * size * 4);
+    let seed = name.split('').reduce((value, char) => (value * 33 + char.charCodeAt(0)) >>> 0, 2166136261);
+    const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      let value = 239 + (random() - .5) * (pattern === 'earth' ? 50 : 18);
+      if (pattern === 'plaster') {
+        const crack = (x % 47 === 4 && y % 41 > 12 && y % 41 < 33) || (y % 53 === 18 && x % 47 > 4 && x % 47 < 15);
+        if (crack) value -= 28;
+        if ((x + 3 * y) % 71 === 0) value -= 34;
+      } else if (pattern === 'timber') {
+        value += Math.sin(x * .73) * 5 + Math.sin(x * .21 + y * .06) * 3;
+        if (x % 39 === 2 && y % 97 > 20 && y % 97 < 68) value -= 28;
+      } else if (pattern === 'clay') {
+        const edge = x < 2 || x >= size - 2 || y < 2 || y >= size - 3;
+        const rib = x % 16 === 0 || x % 16 === 1;
+        if (edge) value -= 34;
+        else if (rib) value -= 19;
+        else value += Math.sin(y * .36) * 5;
+      } else if (random() > .997) value -= 58;
+      const shade = Math.round(THREE.MathUtils.clamp(value, 0, 255));
+      const i = (y * size + x) * 4;
+      pixels[i] = shade; pixels[i + 1] = shade; pixels[i + 2] = shade; pixels[i + 3] = 255;
+    }
+    const texture = new THREE.DataTexture(pixels, size, size, THREE.RGBAFormat);
+    texture.name = `${name}-wear`;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping; texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(...repeat); texture.magFilter = THREE.LinearFilter; texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true; texture.anisotropy = 4; texture.needsUpdate = true;
+    textures.add(texture);
+    return texture;
   }
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = scene, opaque = true) {
     const object = new THREE.Mesh(geometry, material);
@@ -74,17 +108,36 @@ export function createWorld(): GameWorld {
     return object;
   }
 
-  const ground = standard(0x26342e, { roughness: 1 });
-  const lane = standard(0x524b3d, { roughness: 1 });
-  const packedEarth = standard(0x655641, { roughness: 1 });
-  const plaster = standard(0xb5ad93, { roughness: .98 });
+  function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
+    const lantern = new THREE.Group();
+    lantern.name = `${name}-cage`;
+    lantern.position.set(...position);
+    parent.add(lantern);
+    cylinder(`${name}-base`, .12, .13, .065, [0, -.15, 0], iron, lantern, 8);
+    cylinder(`${name}-upper-cap`, .08, .13, .07, [0, .15, 0], iron, lantern, 8);
+    const glass = box(`${name}-glass`, [.16, .22, .16], [0, 0, 0], lanternPane, lantern);
+    glass.castShadow = false; glass.receiveShadow = false;
+    for (const x of [-.085, .085]) for (const z of [-.085, .085]) {
+      box(`${name}-cage-post-${x}-${z}`, [.018, .25, .018], [x, 0, z], dullChrome, lantern);
+    }
+    const flame = mesh(`${name}-flame`, own(new THREE.ConeGeometry(.036, .12, 5)), lanternGlass, lantern);
+    flame.position.set(0, -.01, 0); flame.castShadow = false;
+    const handle = mesh(`${name}-handle`, own(new THREE.TorusGeometry(.105, .012, 5, 14, Math.PI)), dullChrome, lantern);
+    handle.rotation.z = Math.PI; handle.position.y = .205;
+    return lantern;
+  }
+
+  const ground = standard(0x26342e, { roughness: 1, map: surfaceTexture('village-ground', 64, 'earth', [5, 5]) });
+  const lane = standard(0x524b3d, { roughness: 1, map: surfaceTexture('packed-earth-lane', 96, 'earth', [5, 8]) });
+  const packedEarth = standard(0x655641, { roughness: 1, map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+  const plaster = standard(0xb5ad93, { roughness: .98, map: surfaceTexture('limewashed-plaster', 96, 'plaster', [2, 1]) });
   const plasterShadow = standard(0x82745d, { roughness: 1 });
-  const wood = standard(0x4b3022, { roughness: .92 });
-  const woodLight = standard(0x806044, { roughness: .9 });
+  const wood = standard(0x4b3022, { roughness: .92, map: surfaceTexture('aged-timber-dark', 96, 'timber', [1, 3]) });
+  const woodLight = standard(0x806044, { roughness: .9, map: surfaceTexture('aged-timber-light', 96, 'timber', [1, 3]) });
   const bamboo = standard(0x607246, { roughness: .9 });
   const bambooLight = standard(0x8b9661, { roughness: .84 });
-  const roof = standard(0x753d31, { roughness: .9 });
-  const roofLight = standard(0x9d5940, { roughness: .83 });
+  const roof = standard(0x753d31, { roughness: .9, map: surfaceTexture('old-clay-roof', 64, 'clay', [1, 1]) });
+  const roofLight = standard(0x9d5940, { roughness: .83, map: surfaceTexture('old-clay-roof-light', 64, 'clay', [1, 1]) });
   const iron = standard(0x303d3d, { roughness: .58, metalness: .66 });
   const dullChrome = standard(0x9b8c63, { roughness: .34, metalness: .77 });
   const bikePaint = standard(0x637352, { roughness: .48, metalness: .36 });
@@ -94,6 +147,7 @@ export function createWorld(): GameWorld {
   const fadedRedCloth = standard(0x87453a, { roughness: 1, side: THREE.DoubleSide });
   const fadedBlueCloth = standard(0x4c5960, { roughness: 1, side: THREE.DoubleSide });
   const lanternGlass = standard(0xffc56e, { color: 0xffbf5d, emissive: 0xff9d3a, emissiveIntensity: 1.5, roughness: .32 });
+  const lanternPane = standard(0xe5bf79, { roughness: .28, transparent: true, opacity: .38, side: THREE.DoubleSide });
   const foliage = standard(0x273e32, { roughness: 1 });
   const foliageLight = standard(0x435b3b, { roughness: 1 });
   const waterMaterial = standard(0x173c48, { color: 0x173c48, roughness: .34, metalness: .24, transparent: true, opacity: .78, side: THREE.DoubleSide });
@@ -149,13 +203,10 @@ export function createWorld(): GameWorld {
   }
   // The open center is 2.84 m wide; only the gate wings and fence sit outside the road.
   box('gate-crossbar-lantern-hanger', [3.7, .085, .08], [0, 2.83, -1.35], bamboo, gate);
-  cylinder('gate-hanging-lantern-cage', .09, .14, .32, [0, 2.55, -1.35], iron, gate, 7);
-  const gateLamp = mesh('gate-warm-lantern', own(new THREE.OctahedronGeometry(.13, 0)), lanternGlass, gate);
-  gateLamp.position.set(0, 2.52, -1.35);
+  const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.52, -1.35], gate);
   const gateGlow = new THREE.PointLight(0xffb45d, 11, 7, 2);
   gateGlow.name = 'gate-lantern-glow';
-  gateGlow.position.copy(gateLamp.position);
-  gate.add(gateGlow);
+  gateLamp.add(gateGlow);
 
   const bike = new THREE.Group();
   bike.name = 'stalled-motorcycle';
@@ -246,7 +297,8 @@ export function createWorld(): GameWorld {
   for (const side of [-1, 1]) {
     const windowX = side * 2.02;
     box(`house-front-window-recess-${side}`, [.78, .82, .035], [windowX, 1.42, houseFrontZ + .14], wood, house);
-    box(`house-front-window-shutter-${side}`, [.58, .62, .05], [windowX, 1.43, houseFrontZ + .19], plasterShadow, house);
+    box(`house-front-window-shutter-${side}`, [.58, .62, .05], [windowX, 1.43, houseFrontZ + .19], wood, house);
+    for (const edge of [-1, 1]) box(`house-front-window-frame-${side}-${edge}`, [.055, .73, .09], [windowX + edge * .34, 1.43, houseFrontZ + .22], woodLight, house);
     for (let slat = 0; slat < 4; slat++) box(`house-front-window-slat-${side}-${slat}`, [.56, .055, .025], [windowX, 1.18 + slat * .16, houseFrontZ + .225], woodLight, house);
   }
   for (const side of [-1, 1]) {
@@ -289,12 +341,10 @@ export function createWorld(): GameWorld {
   ridgeCap.rotation.x = H / 2;
   box('house-eave-fascia-front', [5.95, .13, .14], [0, 2.32, houseFrontZ + .51], wood, house);
 
-  const porchLamp = mesh('house-porch-oil-lantern', own(new THREE.OctahedronGeometry(.14, 0)), lanternGlass, house);
-  porchLamp.position.set(0, 2.04, houseFrontZ + .25);
+  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0, 2.04, houseFrontZ + .25], house);
   const porchLight = new THREE.PointLight(0xffa94f, 15, 8, 2);
-  porchLight.name = 'house-oil-lantern-glow';
-  porchLight.position.copy(porchLamp.position);
-  house.add(porchLight);
+  porchLight.name = 'house-porch-oil-lantern-glow';
+  porchLamp.add(porchLight);
   box('house-clay-water-jar', [.42, .58, .42], [-1.35, .29, houseFrontZ + .72], standard(0x744c37, { roughness: .95 }), house);
   cylinder('house-jar-neck', .12, .18, .13, [-1.35, .64, houseFrontZ + .72], wood, house, 9);
   box('house-low-stool-seat', [.48, .11, .42], [1.28, .36, houseFrontZ + .70], woodLight, house);
@@ -329,19 +379,13 @@ export function createWorld(): GameWorld {
     const knot = mesh(`route-marker-cloth-knot-${name}`, own(new THREE.SphereGeometry(.045, 6, 5)), material, marker);
     knot.position.set(side * .20, 1.46, .12);
   }
-  const oilLantern = new THREE.Group();
-  oilLantern.name = 'route-marker-oil-lantern';
-  oilLantern.position.set(0, .96, .17);
-  marker.add(oilLantern);
-  cylinder('route-marker-lantern-glass', .08, .10, .24, [0, 0, 0], lanternGlass, oilLantern, 8);
-  cylinder('route-marker-lantern-top', .11, .06, .08, [0, .16, 0], iron, oilLantern, 8);
-  cylinder('route-marker-lantern-base', .10, .12, .07, [0, -.15, 0], iron, oilLantern, 8);
-  const lanternHandle = mesh('route-marker-lantern-handle', own(new THREE.TorusGeometry(.105, .012, 5, 12, H)), dullChrome, oilLantern);
-  lanternHandle.rotation.x = H / 2;
-  lanternHandle.position.y = .21;
+  const markerLantern = new THREE.Group();
+  markerLantern.name = 'route-marker-oil-lantern';
+  markerLantern.position.set(0, .96, .17);
+  marker.add(markerLantern);
+  const oilLantern = buildOilLantern('route-marker-oil-lantern', [0, 0, 0], markerLantern);
   const markerGlow = new THREE.PointLight(0xffa64c, 9, 6, 2);
   markerGlow.name = 'route-marker-oil-lantern-glow';
-  markerGlow.position.set(0, 0, .25);
   oilLantern.add(markerGlow);
   for (const side of [-1, 1]) cylinder(`route-marker-well-stone-${side}`, .24, .27, .20, [side * .68, .10, .2], plasterShadow, marker, 7);
 
@@ -423,8 +467,10 @@ export function createWorld(): GameWorld {
       scene.clear();
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
+      for (const texture of textures) texture.dispose();
       geometries.clear();
       materials.clear();
+      textures.clear();
       boxGeometries.clear();
       colliders.length = 0;
       occluders.length = 0;
