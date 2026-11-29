@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OutlineEffect } from 'three/examples/jsm/effects/OutlineEffect.js';
 import { createAudio } from './audio';
 import type { GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
@@ -43,8 +44,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1;
+  renderer.toneMapping = THREE.NoToneMapping;
+  const effect = new OutlineEffect(renderer, {
+    defaultThickness: 0.0034,
+    defaultColor: [0.03, 0.024, 0.018],
+    defaultAlpha: 1,
+    defaultKeepAlive: false,
+  });
 
   const world = createWorld();
   const player = new PlayerController();
@@ -176,7 +182,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
 
   const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
   const resize = () => {
-    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    effect.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
     player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
     player.camera.updateProjectionMatrix();
   };
@@ -235,7 +241,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     } else promptTarget = undefined;
     audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
     ui.update(snapshot());
-    renderer.render(world.scene, player.camera);
+    effect.render(world.scene, player.camera);
     frameId = requestAnimationFrame(frame);
   }
 

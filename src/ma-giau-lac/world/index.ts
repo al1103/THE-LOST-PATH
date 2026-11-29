@@ -42,6 +42,7 @@ export function createWorld(): GameWorld {
   const occluders: THREE.Object3D[] = [];
   const targets: InteractionTarget[] = [];
   const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+  const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
   const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number }> = [];
   let disposed = false;
 
@@ -60,8 +61,26 @@ export function createWorld(): GameWorld {
     return geometry;
   }
 
-  function standard(color: number, options: THREE.MeshStandardMaterialParameters = {}) {
-    const material = new THREE.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0, ...options });
+  function createToonGradient() {
+    const shades = new Uint8Array([
+      32, 30, 28, 255,
+      118, 114, 108, 255,
+      235, 230, 220, 255,
+    ]);
+    const gradient = new THREE.DataTexture(shades, 3, 1, THREE.RGBAFormat);
+    gradient.colorSpace = THREE.SRGBColorSpace;
+    gradient.minFilter = THREE.NearestFilter;
+    gradient.magFilter = THREE.NearestFilter;
+    gradient.generateMipmaps = false;
+    gradient.needsUpdate = true;
+    textures.add(gradient);
+    return gradient;
+  }
+
+  const toonGradient = createToonGradient();
+
+  function toon(color: number, options: THREE.MeshToonMaterialParameters = {}) {
+    const material = new THREE.MeshToonMaterial({ color, gradientMap: toonGradient, ...options });
     materials.add(material);
     return material;
   }
@@ -205,43 +224,41 @@ export function createWorld(): GameWorld {
     return object;
   }
 
-  const ground = standard(0x23291f, { roughness: 1, map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
-  const lane = standard(0x4b3f30, { roughness: 1, map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
-  const packedEarth = standard(0x5c4c38, { roughness: 1, map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
-  const mudWall = standard(0x7c684d, { roughness: 0.99, map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
-  const mudWallDark = standard(0x594936, { roughness: 1, map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
-  const mossyBase = standard(0x3b382a, { roughness: 1, map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
-  const wattleMat = standard(0x6d583b, { roughness: 0.97, map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
-  const wood = standard(0x433022, { roughness: 0.96, map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
-  const woodLight = standard(0x695039, { roughness: 0.94, map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
-  const bamboo = standard(0x585c3b, { roughness: 0.93, map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
-  const bambooDry = standard(0x7d734e, { roughness: 0.91, map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
-  const thatchMain = standard(0x6d5d41, { roughness: 0.99, map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
-  const thatchDark = standard(0x514531, { roughness: 1, map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
-  const thatchDry = standard(0x82704f, { roughness: 0.98, map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
-  const rustedIron = standard(0x3a2e26, { roughness: 0.86, metalness: 0.22 });
-  const tarnishedBrass = standard(0x6a573b, { roughness: 0.72, metalness: 0.28 });
-  const hempRope = standard(0x746346, { roughness: 1 });
-  const parchment = standard(0xa89268, { roughness: 0.98, side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
-  const ink = standard(0x2e251c, { roughness: 1 });
-  const fadedRedCloth = standard(0x6f392f, { roughness: 1, side: THREE.DoubleSide });
-  const fadedIndigoCloth = standard(0x383e42, { roughness: 1, side: THREE.DoubleSide });
-  const lanternFlameMat = standard(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55, roughness: 0.4 });
-  const lanternPane = standard(0xc9a165, { roughness: 0.52, transparent: true, opacity: 0.34, side: THREE.DoubleSide });
-  const foliage = standard(0x233326, { roughness: 1 });
-  const foliageLight = standard(0x3a4b31, { roughness: 1 });
-  const bananaLeaf = standard(0x465836, { roughness: 0.97, side: THREE.DoubleSide });
-  const clayJar = standard(0x5e3b2b, { roughness: 0.95, map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
-  const sootStone = standard(0x2a2824, { roughness: 1 });
-  const waterMaterial = standard(0x162e31, {
-    color: 0x162e31,
-    roughness: 0.38,
-    metalness: 0.16,
+  const ground = toon(0x2b3326, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+  const lane = toon(0x554736, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+  const packedEarth = toon(0x68563f, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+  const mudWall = toon(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
+  const mudWallDark = toon(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
+  const mossyBase = toon(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+  const wattleMat = toon(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
+  const wood = toon(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
+  const woodLight = toon(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
+  const bamboo = toon(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
+  const bambooDry = toon(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
+  const thatchMain = toon(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDark = toon(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDry = toon(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
+  const rustedIron = toon(0x43352c);
+  const tarnishedBrass = toon(0x756042);
+  const hempRope = toon(0x7f6c4d);
+  const parchment = toon(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
+  const ink = toon(0x2e251c);
+  const fadedRedCloth = toon(0x7b4035, { side: THREE.DoubleSide });
+  const fadedIndigoCloth = toon(0x41484d, { side: THREE.DoubleSide });
+  const lanternFlameMat = toon(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+  const lanternPane = toon(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+  const foliage = toon(0x293b2c);
+  const foliageLight = toon(0x425538);
+  const bananaLeaf = toon(0x4f633e, { side: THREE.DoubleSide });
+  const clayJar = toon(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
+  const sootStone = toon(0x312e29);
+  const waterMaterial = toon(0x1d3a3e, {
+    color: 0x1d3a3e,
     transparent: true,
-    opacity: 0.8,
+    opacity: 0.82,
     side: THREE.DoubleSide,
   });
-  const reedMaterial = standard(0x666943, { roughness: 1 });
+  const reedMaterial = toon(0x70744b);
 
   function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
     const lantern = new THREE.Group();
@@ -253,6 +270,7 @@ export function createWorld(): GameWorld {
     const glass = box(`${name}-glass`, [0.15, 0.22, 0.15], [0, 0, 0], lanternPane, lantern);
     glass.castShadow = false;
     glass.receiveShadow = false;
+    glass.userData.outlineParameters = { visible: false };
     for (const x of [-0.082, 0.082]) {
       for (const z of [-0.082, 0.082]) {
         box(`${name}-cage-post-${x}-${z}`, [0.016, 0.25, 0.016], [x, 0, z], rustedIron, lantern);
@@ -261,6 +279,7 @@ export function createWorld(): GameWorld {
     const flame = mesh(`${name}-flame`, own(new THREE.ConeGeometry(0.036, 0.12, 5)), lanternFlameMat, lantern, false);
     flame.position.set(0, -0.01, 0);
     flame.castShadow = false;
+    flame.userData.outlineParameters = { visible: false };
     const handle = mesh(`${name}-handle`, own(new THREE.TorusGeometry(0.105, 0.011, 5, 12, Math.PI)), tarnishedBrass, lantern, false);
     handle.rotation.z = Math.PI;
     handle.position.y = 0.205;
@@ -381,14 +400,13 @@ export function createWorld(): GameWorld {
       for (const leaf of gateLeaves) leaf.dispose();
     },
   };
-  targets.push({
-    id: 'village-gate',
-    label: 'Cổng phên tre đầu xóm',
-    actions: ['open'],
-    object: gateDoors,
-    position: new THREE.Vector3(0, 1, -1.35),
-    reach: 2.45,
-  });
+  const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
+    const target: InteractionTarget = { id, label, actions: ['open'], object, position, reach };
+    targets.push(target);
+    doorTargets[id] = target;
+    return target;
+  };
+  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
 
   const cart = new THREE.Group();
   cart.name = 'broken-wooden-cart';
@@ -548,17 +566,59 @@ export function createWorld(): GameWorld {
   box('house-front-door-frame-right', [0.09, doorHeight, 0.18], [doorWidth / 2 + 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
   box('house-front-door-frame-header', [doorWidth + 0.22, 0.11, 0.2], [0, doorHeight + 0.17, houseFrontZ + 0.06], wood, house);
   box('house-front-door-threshold', [doorWidth + 0.14, 0.12, 0.22], [0, 0.18, houseFrontZ + 0.06], wood, house);
-  box('house-front-door-leaf', [doorWidth - 0.1, doorHeight - 0.12, 0.08], [0, (doorHeight - 0.12) / 2 + 0.18, houseFrontZ + 0.09], woodLight, house, true);
-  for (let plank = 0; plank < 5; plank++) {
-    box(
-      `house-front-door-plank-${plank}`,
-      [0.175, doorHeight - 0.18, 0.025],
-      [-0.36 + plank * 0.18, (doorHeight - 0.12) / 2 + 0.18, houseFrontZ + 0.135],
-      plank % 2 ? wood : woodLight,
-      house,
-    );
-  }
-  box('house-front-door-wooden-latch', [0.28, 0.055, 0.045], [0.28, 1.02, houseFrontZ + 0.16], wood, house);
+  const frontDoor = createDoor({
+    parent: house,
+    id: 'house-front',
+    position: [0, 0.18, houseFrontZ + 0.09],
+    width: doorWidth - 0.1,
+    height: doorHeight - 0.12,
+    thickness: 0.08,
+    swingDirection: -1,
+    hinge: 'left',
+    material: woodLight,
+    handleMaterial: rustedIron,
+    colliders,
+    occluders,
+  });
+  doorRuntimes['house-front'] = frontDoor;
+  house.updateWorldMatrix(true, false);
+  addDoorTarget(
+    'house-front',
+    'Cửa gỗ trước nhà',
+    frontDoor.group,
+    house.localToWorld(new THREE.Vector3(0, 1.04, houseFrontZ + 0.02)),
+    2.25,
+  );
+
+  const interiorPartitionZ = -0.62;
+  const interiorDoorWidth = 0.98;
+  const interiorLeftWidth = (wallWidth - interiorDoorWidth) / 2;
+  box('house-interior-partition-left', [interiorLeftWidth, 1.86, 0.16], [-interiorDoorWidth / 2 - interiorLeftWidth / 2, 1.02, interiorPartitionZ], mudWallDark, house, true);
+  box('house-interior-partition-right', [interiorLeftWidth, 1.86, 0.16], [interiorDoorWidth / 2 + interiorLeftWidth / 2, 1.02, interiorPartitionZ], mudWallDark, house, true);
+  box('house-interior-partition-lintel', [interiorDoorWidth, 0.46, 0.16], [0, 1.72, interiorPartitionZ], mudWallDark, house, true);
+  const innerDoor = createDoor({
+    parent: house,
+    id: 'inner-room',
+    position: [0, 0.12, interiorPartitionZ],
+    width: interiorDoorWidth - 0.08,
+    height: 1.58,
+    thickness: 0.07,
+    swingDirection: 1,
+    hinge: 'right',
+    material: wood,
+    handleMaterial: rustedIron,
+    colliders,
+    occluders,
+  });
+  doorRuntimes['inner-room'] = innerDoor;
+  house.updateWorldMatrix(true, false);
+  addDoorTarget(
+    'inner-room',
+    'Cửa ngăn phòng trong',
+    innerDoor.group,
+    house.localToWorld(new THREE.Vector3(0, 0.92, interiorPartitionZ + 0.05)),
+    2.15,
+  );
 
   for (const side of [-1, 1]) {
     const windowX = side * 1.98;
@@ -919,6 +979,13 @@ export function createWorld(): GameWorld {
   function update(_dt: number, context?: WorldContext) {
     if (disposed) return;
     const t = context?.time ?? 0;
+    for (const id of ['village-gate', 'house-front', 'inner-room'] as const) {
+      const runtime = doorRuntimes[id];
+      if (!runtime) continue;
+      runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
+      const target = doorTargets[id];
+      if (target) target.actions = context?.state?.doors?.[id]?.open ? ['close'] : ['open'];
+    }
     for (const item of lanternLights) {
       item.light.intensity = item.base + Math.sin(t * 6.3 + item.phase) * 0.45 + Math.sin(t * 13.7 + item.phase * 1.7) * 0.22;
     }

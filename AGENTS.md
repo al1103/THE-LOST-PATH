@@ -39,21 +39,21 @@ Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents
    - Thực thể trốn tìm chỉ đổi chỗ khi cả 4 điểm mẫu bị che kín và nằm ngoài frustum + `12°`; bị nhìn thì dừng tối đa `2 s` rồi lùi bộ `≤ 0.8 m/s`; cảnh báo săn `≥ 5 m` và tối thiểu `3 s` trước khi bắt ở `≤ 1.1 m` khi khuất tầm nhìn.
    - Giải phóng sạch 100% `BufferGeometry`, `Material`, `Texture`, `AudioContext` và `EventListener` trong `dispose()` / `stop()`.
    - Offline tuyệt đối dưới `file://`, không gọi mạng ngoài ở runtime, không viết comment thừa trong code.
-   - **Phong cách hình ảnh bắt buộc là cel-shading phẳng + viền mực đen (xem Mục 4). TUYỆT ĐỐI không dùng PBR tả thực (`MeshStandardMaterial`), không `ACESFilmicToneMapping`.**
+   - **Phong cách hình ảnh: KHỚP đúng các khung mẫu trong `docs/art-reference/` (3D stylized tối–ấm, nghèo–cũ thôn quê thập niên 1900: mái lá, tường đất loang, bàn thờ, đèn dầu/nến; cảnh vật bóng đổ MỀM tả thực không khí + VIỀN nét cho nhân vật/đồ vật chính). GIỮ renderer PBR hiện có (`MeshStandardMaterial` + tone mapping ấm); KHÔNG dùng `NoToneMapping`. Nghiệm thu bằng ẢNH CHỤP so với khung mẫu, không phải grep. Xem Mục 4.**
 3. **Bàn giao bằng bằng chứng thật (`docs/coordination/HANDOFF-TEMPLATE.md`):**
    - Mọi báo cáo hoàn tất phải kèm lệnh đã chạy thực tế (`npm run typecheck`, `npm test`, `check-ui.mjs`, `test:e2e`) với Exit `0`.
    - Không qua mốc mới nếu `07` (cho Gate 2–3), `05` (QA) và `08` (Gate Reviewer độc lập) chưa xác nhận sạch lỗi `P0`/`P1` theo `docs/QUALITY-GATES.md`.
    - Trong cửa sổ `SOURCE FREEZE` (E2E hành trình hoặc đóng gói Windows), mọi nhóm ngừng sửa mã nguồn để bảo toàn hiệu lực bằng chứng kiểm thử.
 
-## 4. Phong cách Hình ảnh Bắt buộc (Cel-Shading + Viền Mực)
+## 4. Phong cách Hình ảnh Bắt buộc (Khớp Khung Mẫu — 3D Không khí, Nghèo–Cũ Thôn quê 1900s)
 
-> **Đây là bất biến nghệ thuật của dự án, ngang hàng với các bất biến vật lý/công bằng ở Mục 3.** Mọi lớp hiển thị PHẢI ra "truyện tranh / viền mực", KHÔNG được ra ảnh thật mượt. Khi sửa `src/ma-giau-lac/main.ts`, `world/**`, `flashlight/**`, `ui/**` phải giữ đúng 5 điều sau. Chỉ đổi lớp hiển thị; không đụng gameplay, cửa 3D bản lề, đèn pin, save `ma-giau-lac-save-v1`, hay quy tắc dispose.
+> **Bất biến nghệ thuật, ngang hàng các bất biến ở Mục 3. Đích duy nhất là KHỚP các khung mẫu trong [`docs/art-reference/`](docs/art-reference/README.md) — KHÔNG "đoán theo chữ".** Đọc khung mẫu: 3D stylized **tối–ấm**, làng quê Việt nghèo cũ (mái lá, tường đất loang lổ, bàn thờ, đèn dầu/nến); **cảnh vật bóng đổ MỀM, tả thực không khí** (KHÔNG phẳng kiểu cel); **nhân vật và vài đồ vật chính có VIỀN nét** tô phẳng. Đây là look lai: *môi trường mềm + nhân vật có viền*. KHÔNG phải photoreal VFX, cũng KHÔNG phải cel phẳng + viền mực mọi thứ. Chỉ đổi lớp hiển thị; không đụng gameplay, cửa 3D, đèn pin, save `ma-giau-lac-save-v1`, hay quy tắc dispose.
 
-1. **Tone mapping — CẤM `ACESFilmicToneMapping`.** Trong `main.ts` dùng `renderer.toneMapping = THREE.NoToneMapping`, giữ `outputColorSpace = THREE.SRGBColorSpace`. (ACES làm mượt chuyển sắc → mất chất phẳng.)
-2. **Vật liệu — CẤM `MeshStandardMaterial`/`MeshPhysicalMaterial`.** Dùng `MeshToonMaterial` với một `gradientMap` là `DataTexture` 2–4 bậc, `minFilter = magFilter = THREE.NearestFilter`, `needsUpdate = true`. Bỏ `roughness`/`metalness`. Áp cho toàn bộ `world/`, `world/doors.ts`, `flashlight/`.
-3. **Viền mực đen — bắt buộc có outline.** Dùng `OutlineEffect` từ `three/examples/jsm/effects/OutlineEffect.js` (bundle qua Vite, **không CDN** vì chạy offline). Trong vòng lặp render gọi `effect.render(scene, camera)` thay cho `renderer.render(scene, camera)`. Nếu cần nét mực trong lòng vật thể, thêm post-process Sobel qua `EffectComposer` cũng được bundle offline.
-4. **Ánh sáng gom bậc rõ:** 1 `AmbientLight`/`HemisphereLight` nền mạnh + đúng 1 `DirectionalLight` hướng chính; hạn chế nhiều point light mềm làm nhòe bậc Toon. Không khí kinh dị tối giữ bằng `gradientMap` ít bậc và vùng tối, không phải bằng PBR.
-5. **Tiêu chí nghiệm thu (đưa vào bằng chứng handoff):** `npm run typecheck` và `npm run build` Exit `0`; `grep` toàn repo **0 kết quả** `MeshStandardMaterial` và `ACESFilmic` trong runtime; render thật 1 khung hình thấy **bề mặt phẳng theo bậc + có nét viền đen quanh vật thể**. Còn chuyển sắc mượt hoặc không có viền = CHƯA ĐẠT, bị `08` chặn.
+1. **GIỮ renderer PBR hiện có** — `MeshStandardMaterial` + `renderer.toneMapping` ấm (`ACESFilmicToneMapping` hoặc `AgXToneMapping`), `outputColorSpace = THREE.SRGBColorSpace`. **TUYỆT ĐỐI không `NoToneMapping`** (mất chất ấm–tối). Không cần đổi sang `MeshToonMaterial`: bóng mềm của PBR mới ra đúng cảnh vật trong khung mẫu.
+2. **"Giống" nằm ở ART, không ở shader:** texture tường đất mốc/loang, mái lá, gỗ cũ mòn bẩn; palette **bạc màu, nâu–vàng nến, bão hoà thấp**; ánh sáng **tối chủ đạo, nguồn nến/đèn dầu ấm (`PointLight` warm)**, bóng đổ mềm. Đừng để cảnh sáng đều, sạch, hay bão hoà cao.
+3. **Viền nét CHỈ cho nhân vật & đồ vật chính:** thêm `OutlineEffect` (bundle offline) hoặc inverted-hull, áp riêng cho nhân vật và vật thể tương tác — **KHÔNG viền toàn cảnh**. Đây là nét "vẽ" thấy quanh "CÁI BÓNG"/đồ vật trong khung mẫu.
+4. **Không khí kinh dị:** `THREE.Fog`/`FogExp2` ấm-tối, **vignette + grain nhẹ** (post nhẹ, bundle offline), bụi lơ lửng. Tối là chủ đạo; nến là nguồn sáng kể chuyện.
+5. **Nghiệm thu = SO ẢNH, KHÔNG grep:** chụp màn hình gameplay (`node scripts/capture-worlds.mjs` hoặc ảnh từ `npm run verify:win`) rồi đặt **cạnh từng khung** trong `docs/art-reference/`. Agent `08` + QA `05` + người dùng xác nhận **khớp không khí / ánh sáng / texture / viền nhân vật** mới qua. Lệch rõ (quá sáng, quá sạch, quá bão hoà, mất viền nhân vật, mất chất nến) = CHƯA ĐẠT, `08` chặn. Vì là đích THỊ GIÁC, tiêu chí này KHÔNG thay bằng grep từ khóa được.
 
 ## 5. Ngôn ngữ
 

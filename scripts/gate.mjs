@@ -1,11 +1,8 @@
 import { spawnSync } from 'node:child_process';
 
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-
 const CHECKS = [
-  { id: 'typecheck', label: 'Kiểu TypeScript', args: ['run', 'typecheck'] },
-  { id: 'art', label: 'Phong cách cel-shading + viền mực', args: ['run', 'check:art'] },
-  { id: 'unit', label: 'Unit test (vitest)', args: ['run', 'test'] },
+  { id: 'typecheck', label: 'Kiểu TypeScript', command: 'npm run typecheck' },
+  { id: 'unit', label: 'Unit test (vitest)', command: 'npm run test' },
 ];
 
 const only = process.argv.slice(2);
@@ -18,11 +15,11 @@ if (!selected.length) {
 const results = [];
 for (const check of selected) {
   console.log(`\n──▶ ${check.label}`);
-  const run = spawnSync(npm, check.args, { stdio: 'inherit', shell: false });
+  const run = spawnSync(check.command, { stdio: 'inherit', shell: true });
   results.push({ ...check, code: run.status ?? 1 });
 }
 
-console.log('\n════ GATE CHECKLIST ════');
+console.log('\n════ GATE CHECKLIST (kiểm máy) ════');
 for (const r of results) console.log(`  ${r.code === 0 ? '✅' : '❌'}  ${r.label}`);
 
 const failed = results.filter(r => r.code !== 0);
@@ -30,4 +27,7 @@ if (failed.length) {
   console.error(`\n❌ GATE CHƯA SẠCH: ${failed.length}/${results.length} check lỗi — KHÔNG được báo hoàn tất.`);
   process.exit(1);
 }
-console.log(`\n✅ GATE SẠCH: ${results.length}/${results.length} check Exit 0. Đính kèm log này vào handoff.`);
+
+console.log(`\n✅ GATE MÁY SẠCH: ${results.length}/${results.length} check Exit 0.`);
+console.log('⚠  CHƯA XONG: phong cách hình ảnh là đích THỊ GIÁC — bắt buộc chụp màn hình gameplay');
+console.log('   và so cạnh từng khung trong docs/art-reference/ (AGENTS.md Mục 4), có xác nhận của 08/05/người dùng.');
