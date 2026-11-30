@@ -749,8 +749,8 @@ describe('MA GIẤU 1900s thatched-village world', () => {
         expect(flame.geometry.parameters.height).toBeCloseTo(0.09, 6);
         expect(flame.position.y).toBeCloseTo(1.355, 6);
         expect(flame.position.y - flame.geometry.parameters.height / 2).toBeCloseTo(1.31, 6);
-        expect(flame.material.emissiveIntensity).toBe(2.4);
-        expect(flame.material.emissive.getHex()).toBe(0xff8a24);
+        expect(flame.material.emissiveIntensity).toBe(4.8);
+        expect(flame.material.emissive.getHex()).toBe(0xffae34);
         expect(flame.material.transparent).toBe(false);
         expect(flame.material.opacity).toBe(1);
         expect(flame.userData.outlineParameters.visible).toBe(false);
@@ -764,19 +764,19 @@ describe('MA GIẤU 1900s thatched-village world', () => {
         expect(oil.geometry.parameters.height).toBeCloseTo(0.12, 6);
       }
       expect(glow.parent).toBe(altar);
-      expect(glow.position.toArray()).toEqual([0, 1.38, 0.12]);
-      expect(glow.intensity).toBe(8.5);
-      expect(glow.distance).toBe(2.8);
-      expect(glow.decay).toBe(2);
+      expect(glow.position.toArray()).toEqual([0, 1.42, 0.25]);
+      expect(glow.intensity).toBe(12);
+      expect(glow.distance).toBe(6.5);
+      expect(glow.decay).toBe(1.4);
       expect(glow.castShadow).toBe(false);
       let lightCount = 0;
       world.scene.traverse(object => { if (object instanceof THREE.PointLight) lightCount++; });
       expect(lightCount).toBe(6);
       for (let frame = 0; frame < 180; frame++) {
         world.update(1 / 60, { state: { phase: 'playing' } as never, time: frame / 60 });
-        expect(glow.intensity).toBeCloseTo(8.5 + Math.sin(frame / 60 * 6.3 + 2.6) * 0.45 + Math.sin(frame / 60 * 13.7 + 2.6 * 1.7) * 0.22, 8);
-        expect(glow.intensity).toBeGreaterThanOrEqual(8.5 - 0.67);
-        expect(glow.intensity).toBeLessThanOrEqual(8.5 + 0.67);
+        expect(glow.intensity).toBeCloseTo(12 + Math.sin(frame / 60 * 6.3 + 2.6) * 0.45 + Math.sin(frame / 60 * 13.7 + 2.6 * 1.7) * 0.22, 8);
+        expect(glow.intensity).toBeGreaterThanOrEqual(12 - 0.67);
+        expect(glow.intensity).toBeLessThanOrEqual(12 + 0.67);
       }
       const altarMaterialDispose = vi.spyOn(flames[0].material, 'dispose');
       world.dispose();

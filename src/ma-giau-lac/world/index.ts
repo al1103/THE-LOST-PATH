@@ -61,7 +61,7 @@ export function createWorld(): GameWorld {
     return geometry;
   }
 
-  const toonSteps = new Uint8Array([60, 140, 230]);
+  const toonSteps = new Uint8Array([85, 165, 240]);
   const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
   toonRamp.minFilter = THREE.NearestFilter;
   toonRamp.magFilter = THREE.NearestFilter;
@@ -314,7 +314,10 @@ export function createWorld(): GameWorld {
   const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
   const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
-  const altarFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 2.4 });
+  const altarFlameMat = matte(0xffe49e, { color: 0xffe49e, emissive: 0xffae34, emissiveIntensity: 4.8 });
+  const candleWaxMat = matte(0xf0ead8);
+  const candleCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff6d1 });
+  materials.add(candleCoreMat);
   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
   const foliage = matte(0x293b2c);
   const foliageLight = matte(0x425538);
@@ -362,8 +365,8 @@ export function createWorld(): GameWorld {
     return lantern;
   }
 
-  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.14));
-  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.24);
+  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.38));
+  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.52);
   moon.name = 'pale-1900s-moonlight';
   moon.position.set(-6, 13.5, 9);
   moon.castShadow = true;
@@ -802,18 +805,26 @@ export function createWorld(): GameWorld {
     cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
   }
   for (const candleX of [-0.5, 0.5]) {
-    const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+    const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.026, 0.03, candleHeight, 8)), candleWaxMat, altar);
     candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+    const waxCollar = mesh(`house-altar-candle-collar-${candleX}`, own(new THREE.CylinderGeometry(0.032, 0.028, 0.016, 8)), candleWaxMat, altar);
+    waxCollar.position.set(candleX, candleFlameBaseY - 0.008, -0.04);
+    const wick = mesh(`house-altar-candle-wick-${candleX}`, own(new THREE.CylinderGeometry(0.003, 0.003, 0.016, 4)), ink, altar, false);
+    wick.position.set(candleX, candleFlameBaseY + 0.006, -0.04);
     const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
     candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
     candleFlame.castShadow = false;
     candleFlame.userData.outlineParameters = { visible: false };
+    const flameCore = mesh(`house-altar-candle-core-${candleX}`, own(new THREE.ConeGeometry(0.016, candleFlameHeight * 0.55, 5)), candleCoreMat, altar, false);
+    flameCore.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.35, -0.04);
+    flameCore.castShadow = false;
+    flameCore.userData.outlineParameters = { visible: false };
   }
-  const altarGlow = new THREE.PointLight(0xffa44c, 8.5, 2.8, 2);
+  const altarGlow = new THREE.PointLight(0xffad58, 12.0, 6.5, 1.4);
   altarGlow.name = 'house-altar-candle-glow';
-  altarGlow.position.set(0, 1.38, 0.12);
+  altarGlow.position.set(0, 1.42, 0.25);
   altar.add(altarGlow);
-  lanternLights.push({ light: altarGlow, base: 8.5, phase: 2.6 });
+  lanternLights.push({ light: altarGlow, base: 12.0, phase: 2.6 });
 
   box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
@@ -835,11 +846,11 @@ export function createWorld(): GameWorld {
     box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
   }
 
-  const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
+  const interiorGlow = new THREE.PointLight(0xffb46b, 10.5, 10.0, 1.4);
   interiorGlow.name = 'house-interior-ambient-glow';
-  interiorGlow.position.set(0, 2.35, 0.2);
+  interiorGlow.position.set(0, 2.45, -0.4);
   house.add(interiorGlow);
-  lanternLights.push({ light: interiorGlow, base: 7.5, phase: 1.1 });
+  lanternLights.push({ light: interiorGlow, base: 10.5, phase: 1.1 });
 
   const hauntedAlcove = new THREE.Group();
   hauntedAlcove.name = 'house-haunted-alcove';
@@ -964,11 +975,14 @@ export function createWorld(): GameWorld {
   box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofFrontZ - 0.02], bamboo, house);
   box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofBackZ - 0.02], bamboo, house);
 
-  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
-  const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);
+  const porchLampX = porchColumnInnerX + 0.36;
+  const porchLampZ = houseFrontZ + 0.58;
+  const porchLamp = buildOilLantern('house-porch-oil-lantern', [porchLampX, porchBeamY - 0.36, porchLampZ], house);
+  cylinder('house-porch-oil-lantern-hanger', 0.008, 0.008, 0.18, [porchLampX, porchBeamY - 0.12, porchLampZ], rustedIron, house, 6);
+  const porchLight = new THREE.PointLight(0xff9c3f, 7.5, 7.2, 1.5);
   porchLight.name = 'house-porch-oil-lantern-glow';
   porchLamp.add(porchLight);
-  lanternLights.push({ light: porchLight, base: 12.5, phase: 1.9 });
+  lanternLights.push({ light: porchLight, base: 7.5, phase: 1.9 });
 
   const jarProfile = [
     new THREE.Vector2(0.13, 0.01),

@@ -13,7 +13,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const paint = agedPaint();
-  const toonSteps = new Uint8Array([60, 140, 230]);
+  const toonSteps = new Uint8Array([85, 165, 240]);
   const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
   toonRamp.minFilter = THREE.NearestFilter;
   toonRamp.magFilter = THREE.NearestFilter;
@@ -225,7 +225,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
   glassMesh.userData.outlineParameters = { visible: false };
 
-  const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.27, 0.42, 2.1);
+  const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.36, 0.65, 1.6);
   light.name = 'torch-lens-spotlight';
   light.position.set(0, 0, 0);
   lens.add(light);

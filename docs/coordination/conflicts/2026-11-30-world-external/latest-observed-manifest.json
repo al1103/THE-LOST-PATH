@@ -1,0 +1,21 @@
+{
+  "observedUTC": "2026-11-30T09:40:34.327520+00:00",
+  "files": [
+    {
+      "path": "src/ma-giau-lac/world/index.ts",
+      "before": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "current": "ca1dc58f3c6a95d4b6e9bc4cc3d3dbee18084e81dc2372fffe3b862d7d79ae9a",
+      "mtime_ns": 1796031487206060450,
+      "snapshot": "docs/coordination/conflicts/2026-11-30-world-external/index-ca1dc58f3c6a.ts",
+      "baseline": "docs/coordination/visual-review/mgl-vis-01/gate03i-handoff/index.ts.after"
+    },
+    {
+      "path": "src/ma-giau-lac/world/world.test.ts",
+      "before": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "current": "2d0333cfe8f316b7e7d19851702e07f23662431626c326c1109cdd9c01789fba",
+      "mtime_ns": 1796031533214177094,
+      "snapshot": "docs/coordination/conflicts/2026-11-30-world-external/world.test-2d0333cfe8f3.ts",
+      "baseline": "docs/coordination/visual-review/mgl-vis-01/gate03i-handoff/world.test.ts.after"
+    }
+  ]
+}

@@ -158,8 +158,8 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         vec3 graded = mix(desat * 0.92, sepiaTone, smoothstep(0.03, 0.55, luma));
 
         vec2 centered = vUv - 0.5;
-        float vignette = smoothstep(0.95, 0.25, dot(centered, centered) * 1.25);
-        graded *= mix(0.65, 1.0, vignette);
+        float vignette = smoothstep(0.98, 0.28, dot(centered, centered) * 1.15);
+        graded *= mix(0.78, 1.0, vignette);
 
         float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
         float celLuma = 0.0012;
