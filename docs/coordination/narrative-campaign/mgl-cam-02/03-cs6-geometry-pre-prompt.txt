@@ -1,0 +1,41 @@
+Bạn là reviewer độc lập, chỉ đọc. Hãy review đúng phần sắp làm dưới đây theo yêu cầu dự án MA GIẤU — LẠC: kiểm tra điểm mơ hồ, dữ liệu thiếu, rủi ro hình học/ánh sáng/công bằng, tiêu chí nghiệm thu còn thiếu; kết luận cuối cùng đúng một trong PASS hoặc BLOCKED. Không sửa tệp, không dùng tool, không yêu cầu ảnh và không suy diễn rằng geometry chưa có là đã tồn tại.
+
+TASK: MGL-CAM-02-03/07-CS6-PROOF
+Phạm vi: đề xuất read-only cho Lead 03 + Auditor 07 về ba cận độc lập của cutscene CS6 trong đặc tả CAM-02:
+A = chốt/cầu ở trạng thái thực;
+B = dấu nước + cửa gian ngoài nhà ao;
+C = đèn dầu + mép lối sang miếu.
+Không triển khai scene/runtime/contracts/UI/audio, không ghi src/world, không thay đổi CAM-02 spec. Không có ảnh gửi trong review này. Nếu thiếu hình học hoặc source provenance không đủ, phải BLOCKED thay vì chấp nhận shot giả.
+
+Đặc tả đầu vào:
+- docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md, §2.2 và §8.
+- CAM-02 outline v2 đã Claude PRE PASS, SHA256 d47ffbb819b004f15d0ec4e9c1a88191bece8a16db1142550b7879c80ba3141f.
+- CAM-02 detailed spec SHA256 3f776c3abf96598e17564dc7de4ad1c90ed8b7dd3a05c41499cbf1a5014944c.
+- §8 yêu cầu ba cận A/B/C nối bằng cut/crossfade, không pan/drone liên tục; không mở cửa/hạ cầu/đổi hình học; camera không xoay đầu An; phải đo primary và fallback cục bộ trên geometry thật với cửa/cầu, actor/occluder, F-off, pin yếu, beam khác hướng. Nếu primary/fallback sai hoặc thiếu sáng thật thì track bị chặn và đổi shot rồi PRE lại.
+
+Source snapshot read-only tại checkout hiện tại:
+- src/ma-giau-lac/world/index.ts: SHA256 BD74F8BACC2BDC7EFE623A42B297458E3025B4ADB1CA20907D6D5BF6E625514A, commit 5bc01c0 (fix(world): move village-well route marker out of the house side wall), mtime ổn định qua hai lần hash cách nhau 2 giây.
+- src/ma-giau-lac/world/world.test.ts: SHA256 2DF9978C985B598E3A6CAE250B84F7AC89726C277C908FC00CCCCDCEB1620E53.
+- src/ma-giau-lac/world/doors.ts: SHA256 6D610D03F71467F7E2111A62BCED0A228A86998E235B7A1671C4AC645058FCB0.
+- src/ma-giau-lac/flashlight/index.ts: SHA256 64F18C037715D13896BDBCF419D55EA9EED11B64F3E3102027EDB7088B653BF4.
+- Hai lượt hash read-only đều ổn định; các hash này khác snapshot xung đột cũ ca1dc58f nên mọi bằng chứng cũ phải bị coi là không đại diện cho source hiện tại. Không dùng kết quả kiểm thử/ảnh của source hash cũ để ký shot.
+
+Dữ liệu hình học/ánh sáng quan sát được từ source hiện tại:
+1) House thật có group village-house ở (3.8,0,-7.7), rotation (0.012,0,-0.026), wall width 7.4, depth 6.6, local front z=2.4, back z=-4.2, porch local z=2.92, door id house-front, các object house-front-door-leaf, house-front-porch, house-porch-oil-lantern-glow, house-ancestral-altar-shelf, house-altar-candle-glow. Có cửa trước thật và collider/occluder của cửa.
+2) Pond group pond-side-verge ở (-7.4,0,-10.2); bank 5.7×5.0 xoay -0.12; water plane 3.65×2.9 tại local (0.15,0.025,-0.1). Có pond-water, reed/lily; đây là nước mặt, không phải dấu nước trên nhà.
+3) Đèn hiện hữu: porch oil lantern point light base 7.5, range 7.2; interior ambient point light base 10.5, range 10; altar candle glow base 12, range 6.5; route-marker lantern base 8.5, range 5.4 (flicker/update có thể đổi intensity). Không được tự bật đèn pin, đổi pin, tăng ambient hoặc dựng studio light cho shot.
+4) rg/đọc source không thấy object/ID nào cho bridge, chốt của bến, shrine/miếu, hoặc path/bờ miếu; chỉ có village-gate latch và house altar. Không có dedicated water-mark object trên facade/house; house-water-jar-water chỉ là nước trong chum. Không có cutscene/cinematic runtime hoặc shot-camera API trong src/ma-giau-lac hiện tại.
+5) Current runtime vẫn là lát cắt world: contracts chỉ có DoorId village-gate/house-front và checkpoint shrine; không có CS6 eligibility/pose/visibility/replay. Đây là dữ liệu để xác định giới hạn đo, không phải yêu cầu triển khai trong task này.
+
+Proposal cần đánh giá:
+- A primary/fallback: BLOCKED vì thiếu geometry chốt/cầu bến và trạng thái/collider/occluder để chứng minh. Không được dùng village-gate latch thay cho chốt/cầu.
+- B primary/fallback: house/door/porch tồn tại, nhưng thiếu water-mark và chưa có shot camera/route gian ngoài được chứng minh; chỉ có thể ghi là candidate cần geometry/runtime sau này, chưa PASS. Fallback ngoài hiên/door-jamb chỉ được giữ vai trò gợi căn nhà nếu sau này có mark thật và đo lại.
+- C primary/fallback: porch/route-marker/altar lights tồn tại nhưng không có shrine/miếu hoặc mép path sang miếu; không được suy diễn marker lantern là miếu. Không thể giữ vai trò mở câu hỏi về bờ miếu, nên BLOCKED.
+- Vì mỗi track phải có fallback cục bộ cùng vai trò, không fallback chung; không có track nào được ký PASS hiện tại.
+- Đề xuất điều kiện mở lại: source freeze trên đúng hash mới; 03 tạo/được bàn giao geometry thật cho bến, dấu nước và mép lối/miếu theo lease riêng; 07 kiểm tra Box3/occluder/raycast và state cửa/cầu; sau đó đo primary/fallback ở F-off, pin yếu, beam lệch và ghi pose vào/ra, cửa/cầu, actor/occluder, ánh sáng. Nếu thiếu sáng hoặc primary/fallback không hợp lệ thì đổi shot và PRE lại.
+
+Hãy trả lời theo cấu trúc:
+1. Scope fidelity.
+2. Findings, phân loại BLOCKER/IMPORTANT/MINOR.
+3. Có thể đo gì ngay từ source hiện tại và cái gì không được giả định.
+4. Kết luận cuối đúng một dòng PASS hoặc BLOCKED.

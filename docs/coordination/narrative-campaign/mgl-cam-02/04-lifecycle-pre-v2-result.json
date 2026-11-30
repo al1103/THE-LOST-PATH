@@ -1,0 +1,22 @@
+{
+  "task": "MGL-CAM-02 / 02 Lifecycle v2",
+  "proposal": "04-lifecycle-pre-v2-proposal.md",
+  "prompt": "04-lifecycle-pre-v2-prompt.txt",
+  "response": "04-lifecycle-pre-v2-response.jsonl",
+  "stderr": "04-lifecycle-pre-v2-stderr.txt",
+  "proposalSha256": "4142841347909d5d3aa3c47adcc137a13f3ef40a5f4033ea968eb5a0e929d1bd",
+  "promptSha256": "c16d4c59c284557d79ab64e14e0202d659dfce3b26c8ad279e7e0b8d48da37f5",
+  "responseSha256": "cc26b2e021ea9b873c93228bd52b30561564379bd1c8142d802873ee895eb6b4",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "claudeExitCode": 1,
+  "model": "claude-sonnet-5",
+  "apiKeySource": "none",
+  "cliVersion": "2.1.332",
+  "retries": 10,
+  "conclusion": "BLOCKED",
+  "reason": "Claude CLI login route refused API connections through all 10 retries (ECONNREFUSED); no reviewer judgment was generated.",
+  "sourceWrite": false,
+  "completedAt": "2026-11-30T18:58:42.3219007Z",
+  "review": "04-lifecycle-pre-v2-review.md",
+  "reviewSha256": "3a251c507253626c8eaabeafae06c543bbfe954a0ec0f8c01a97341b93181160"
+}

@@ -1,0 +1,42 @@
+{
+  "task": "MGL-CAM-02-03/07-CS6-PROOF",
+  "date": "2026-12-01",
+  "source": {
+    "worldIndex": "BD74F8BACC2BDC7EFE623A42B297458E3025B4ADB1CA20907D6D5BF6E625514A",
+    "worldTest": "2DF9978C985B598E3A6CAE250B84F7AC89726C277C908FC00CCCCDCEB1620E53",
+    "doors": "6D610D03F71467F7E2111A62BCED0A228A86998E235B7A1671C4AC645058FCB0",
+    "flashlight": "64F18C037715D13896BDBCF419D55EA9EED11B64F3E3102027EDB7088B653BF4",
+    "hashStableAcrossTwoSecondRead": true
+  },
+  "proposal": {
+    "conclusion": "BLOCKED",
+    "tracks": {
+      "CS6-A": "BLOCKED: bridge/latch geometry, state, collider and occluder absent",
+      "CS6-B": "BLOCKED: house/door exists but water-mark and shot proof absent",
+      "CS6-C": "BLOCKED: lamps exist but shrine/path geometry absent"
+    }
+  },
+  "claude": {
+    "attempts": [
+      {
+        "env": "ANTHROPIC_API_KEY present",
+        "exitCode": 1,
+        "conclusion": null,
+        "error": "API Error: Connection refused (ECONNREFUSED)"
+      },
+      {
+        "env": "ANTHROPIC_API_KEY removed in child process",
+        "exitCode": 1,
+        "conclusion": null,
+        "error": "API Error: Connection refused (ECONNREFUSED)"
+      }
+    ],
+    "reviewStatus": "NO_CLAUDE_CONCLUSION"
+  },
+  "artifacts": {
+    "proposalSha256": "C493C6F838C944B43226736B46A4FA7B0AA7D8EBA1BD9581E5FA01F363125FDF",
+    "promptSha256": "2405650628C8A8EE2EF8D1B7E44AF31E34289C9B22E6545BC11CDF7ED79F5309",
+    "responseSha256": "DBD11C1918CA5129037817E62130BCF2B9C71982F7679782DABB4D2F94625C0E",
+    "stderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  }
+}

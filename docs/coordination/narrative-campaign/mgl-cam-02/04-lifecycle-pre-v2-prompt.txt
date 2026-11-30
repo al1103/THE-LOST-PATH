@@ -1,0 +1,189 @@
+Bạn là Claude reviewer độc lập chỉ đọc cho PRE kỹ thuật của MA GIẤU — LẠC. Không tool, không sửa tệp. Đọc proposal bên dưới và kết luận tường minh PASS hoặc BLOCKED cho đúng phạm vi, không mặc định kế thừa lần review trước.
+
+Phạm vi: MGL-CAM-02 / Lead 02 Lifecycle v2 — pending mission-open chờ safe window, campaign event-source CS1–CS8, migration save v1, input/pause/clock ownership, exact pose/FOV restore, skip/replay/Continue/Retry, save failure, viewmodel-only visibility, Q/E handoff.
+
+Nguồn nền và hash đã đọc:
+- cutscene spec SHA256 `3f776c3abbf96598e17564dc7de4ad1c90ed8b7dd3a05c41499cbf1a5014944c`;
+- CAM-01 campaign SHA256 `47cd76411e9c8f97ffcc5c195111ef025fddb79cfe91415bafba5fc6a9b2fe40`;
+- architecture SHA256 `6f35fdc4ae48bc8b261b4688a697baf1eba3afd380309acb1e3f157cce68e87e`;
+- contracts/state/main/world/flashlight/audio hashes được ghi đầy đủ trong proposal.
+
+Bối cảnh implementation quan trọng: current source không có `core/ghost.ts` hoặc `world/ghost-actor.ts`; GhostState chỉ phase+anchor và không có hunt clocks/API. Checkpoint được cập nhật trực tiếp khi clue được lấy; không có tutorial-opportunity receipt, mission-complete fields, resolved-name hay exit-crossing event. Do đó proposal yêu cầu fail-closed ghost API và migration continuity blocker thay vì suy diễn từ `hidden`, clue, checkpoint, position hoặc phase ending.
+
+Hãy đánh giá riêng:
+1. Pending auto event có thật sự không capture input, pause gameplay, reset ma hay freeze danger clocks đến khi safe? Predicate `canYieldPresentation()` có đủ authoritative/fail-closed và test bao gồm hidden-with-active-timer, warning/approaching/exposed/caught, transition-pending, death/retry không?
+2. CS1–CS8 evidence mapping khớp CAM-01 §3–10 không? Phân biệt clue, tutorial, route boundary, no-hunt, resolved name và exit thật? Có event nào được suy ra từ checkpoint/clue/location đơn lẻ không?
+3. Legacy migration có giữ nguyên clue/checkpoint/phase, không mark historical completed/open/seen/resolved, không queue Continue, nhưng vẫn cho gameplay resume và retained clue không cần thu lại? Có blocker nào khiến design cần quyết định sản phẩm trước code? Không yêu cầu agent bịa route/UX khi spec chưa định nghĩa.
+4. Save-before-event/seen claim và storage failure có tránh start mà chưa persist, tránh auto retry mỗi frame, giữ gameplay bình thường và tránh movie loop không?
+5. Rà time consumers: world absolute context.time, main cumulative time/stepTime, player advancePlayer(elapsed), flashlight context.time; đóng băng chỉ active session và tránh catch-up sau resume?
+6. Input Q/E, skip first frame, held key, focus/pointer lock, replay, death/retry và viewmodel-only restore có leakage/mutation nào?
+7. Test acceptance có chứng minh an toàn phần 02 trước khi giao consumer không?
+
+Nêu blocker rõ; nếu legacy continuity hoặc ghost neutrality không thể được đảm bảo từ dữ liệu/runtime mô tả, kết luận BLOCKED và yêu cầu chốt chủ sở hữu/đầu vào cụ thể. PASS chỉ cho phép 02 triển khai phần lifecycle đúng thứ tự dependency trong proposal; không cấp quyền ghi source hiện tại, UI/audio/world, không thay PRE riêng của 01/03/04/06/07/05, QA/Gate hoặc visual review. Cuối phản hồi ghi đúng một dòng `PASS` hoặc `BLOCKED`.
+
+Proposal SHA256: `4142841347909d5d3aa3c47adcc137a13f3ef40a5f4033ea968eb5a0e929d1bd`
+--- BEGIN PROPOSAL ---# MGL-CAM-02 / Lead 02 Lifecycle — PRE proposal v2
+
+- **Scope:** Contract/lifecycle design only: mission-open proof events, pending auto-cutscenes with a danger-safe window, v1 save migration, input ownership, simulation pause, pose/projection restoration, skip/replay, Continue/Retry, viewmodel visibility, Q/E handoff, storage failure, and absolute-time consumers.
+- **Owner:** `02` for shared campaign/lifecycle contracts and runtime. `01` owns campaign prerequisites/objective meaning; `03` emits geometry boundary evidence; `07` audits the evidence; `04` owns viewmodel/UI adaptation; `06` owns cutscene audio. No source implementation is authorized by this PRE.
+- **Read-only input hashes (SHA256):**
+  - `docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md` — `3f776c3abbf96598e17564dc7de4ad1c90ed8b7dd3a05c41499cbf1a5014944c`
+  - `docs/superpowers/specs/2026-11-30-ma-giau-lac-campaign.md` — `47cd76411e9c8f97ffcc5c195111ef025fddb79cfe91415bafba5fc6a9b2fe40`
+  - `docs/ARCHITECTURE.md` — `6f35fdc4ae48bc8b261b4688a697baf1eba3afd380309acb1e3f157cce68e87e`
+  - `src/ma-giau-lac/contracts.ts` — `e71eb993fbc1311e36945676a16bb67309ff9f925f6524442959ed64ef3dbae3`
+  - `src/ma-giau-lac/core/state.ts` — `e79eee840a426d9c16c1d636dacb93031665ef73c694e41aebe0ba924c9125ce`
+  - `src/ma-giau-lac/core/progression.ts` — `6c406069216955b345bd812a189b8e7f20a090669d4971df40a6e71cba021f72`
+  - `src/ma-giau-lac/core/player.ts` — `a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9`
+  - `src/ma-giau-lac/core/door-input.ts` — `cc4d727d964bf9170ef87632b7fad80fd2da59c5c0ddbc672541ae67b4f0df8a`
+  - `src/ma-giau-lac/main.ts` — `f4cbc921385b1f3b1f236b65f48ef5196dde0be47559d4f8e483b7de0355119d`
+  - `src/ma-giau-lac/world/index.ts` — `bd74f8bacc2bdc7efe623a42b297458e3025b4adb1ca20907d6d5bf6e625514a`
+  - `src/ma-giau-lac/flashlight/index.ts` — `64f18c037715d13896bdbcf419d55ea9eed11b64f3e3102027edb7088b653bf4`
+  - `src/ma-giau-lac/audio/index.ts` — `0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21`
+- **Current implementation facts:** `RunState` has only `GamePhase`, landmark/clue/checkpoint, doors, `GhostState`, playtime and death reason. `GhostState` is only `{phase, anchorId}`; phases are `hidden | approaching | warning | exposed | caught`. `core/ghost.ts` and `world/ghost-actor.ts` are absent from this checkout even though architecture describes their planned roles. Thus a safe-window predicate cannot infer that `hidden` means all hunt clocks ended. `collectStoryClue()` immediately appends clue+landmark and advances checkpoint; it does not prove tutorial delivery, no-active-hunt, boundary crossing, resolved name or exit trigger. `RunState` has no campaign mission, tutorial-proof, active-hunt timer, resolved-name or exit-crossing fields.
+
+## 1. Campaign transition and event ownership
+
+Do not infer mission unlock/completion from landmark clue IDs, `checkpoint`, player position alone, proximity, or a camera/door mesh state. Do not poll positions in `main.ts` and invent a mission event. `01` supplies the semantic prerequisite definitions from CAM-01; `03` supplies one-shot, geometry-backed `boundary-crossed` evidence for actual route boundaries; `07` audits the evidence/route; `02` is the sole owner of a pure, monotonic reducer that validates prerequisite facts, persists the transition, records the mission-open receipt, and emits `mission-opened` once.
+
+Keep separate evidence concepts:
+
+- **Objective evidence:** clue already collected, tutorial opportunity actually supplied (not successfully performed), no-active-hunt confirmed by the AI runtime, resolved-name event, and other CAM-01 conditions. Existing legacy clues are preserved but never stand in for absent tutorial/hunt/route evidence.
+- **Boundary evidence:** an actual crossing/contact event emitted by `03` from validated geometry, with a stable boundary ID and direction. Being inside the region or spawning near it is not a crossing.
+- **Progression receipt:** `02` accepted an ordered combination of the needed objective and boundary evidence; only this creates a mission completion/open receipt. Duplicate, early, out-of-order and Retry/Continue replays are idempotent/no-op.
+
+Mission IDs correspond to the eight CAM-01 units, not the three landmark IDs: `gate`, `well`, `communal-yard`, `back-alley`, `pond-house`, `pond-bank`, `shrine`, `exit`. CS IDs map one-to-one to those actual mission-open receipts. Proposed source mapping:
+
+| Cutscene | Mission-open proof generated by `02` from CAM-01 §3–10 | Boundary evidence source |
+| --- | --- | --- |
+| CS1 | Fresh new-run start only, after gate mission initializes. No menu, Continue, Retry, or legacy adoption event. | None; one explicit fresh-start signal. |
+| CS2 | Mission 1 completion: player crosses the real gate by a valid route; opens `well`. | `03`: real gate exit crossing. |
+| CS3 | Mission 2 completion: well clue exists **and** tutorial opportunity was actually supplied **and** valid communal-yard boundary is crossed; nonlethal condition is retained. | `03`: yard boundary. `01`: tutorial/clue prerequisite definition. |
+| CS4 | Mission 3 completion: yard clue exists, no active hunt is authoritatively confirmed, and player crosses the actual rear gate/lane into back-alley. | `03`: rear gate/lane crossing. `02`: no-hunt check. |
+| CS5 | Mission 4 completion: valid route reaches pond-house porch (no shortcut checkbox or fake barrier). | `03`: porch boundary after `01`'s mission condition is met. |
+| CS6 | Mission 5 completion: pond clue exists, no active hunt is authoritatively confirmed, and valid rear-door/bank crossing occurs. | `03`: rear-door/bank boundary. `02`: no-hunt check. |
+| CS7 | Mission 6 completion: valid route crosses to the shrine bank/mission boundary. No clue-count shortcut. | `03`: shrine boundary. |
+| CS8 | Mission 7 completion only after correct-name resolution and actual gameplay opening of the exit gate; the CS still does not end the game. | `02` receives the resolved-name and gate-open gameplay events; `03` later emits the actual exit crossing for ending. |
+
+The physical names are descriptive; `03` and `07` must PRE/audit stable boundary IDs and actual geometry separately. `02` must use only the approved boundary contracts, not `world` object names as an implicit contract. Current source has none of these campaign events, so implementation requires ordered PRE/handoffs for `01`, `03`, `07` before consumer wiring.
+
+## 2. Pending auto-play and authoritative safe window
+
+A validated mission-open event becomes an in-memory `pendingAuto` item only after the mission-open receipt itself is committed. Pending is metadata only: no input capture, camera swap, audio pause, clock pause, ghost reset, held-key clear, or reduced `dt`. The player continues ordinary gameplay, danger clocks and route control while pending. Evaluate safe eligibility at the end of the normal simulation tick, after the authoritative ghost update has published its current safety state.
+
+The safe predicate is conceptually:
+
+```ts
+pendingAuto !== null
+&& state.phase === 'playing'
+&& inputOwner === 'gameplay'
+&& !readerOpen && !pauseMenuOpen && !otherModalOpen && cutsceneSession === null
+&& ghostRuntime.canYieldPresentation() === true
+```
+
+`ghostRuntime.canYieldPresentation()` is a required 02-owned AI API/contract for this integration, not an API that exists today. It may return true only when the AI state machine authoritatively guarantees all of the following at that exact frame boundary:
+
+- no active pursuit/hunt or pending relocation/approach transition;
+- no warning event or unelapsed 3-second warning interval;
+- no exposed/being-observed freeze or retreat timer that must continue to reflect what the player sees;
+- no capture/reachability countdown or other danger-clock accumulator active;
+- no hidden phase masking a live hunt timer. `GhostPhase === 'hidden'` alone is explicitly insufficient unless the eventual AI contract proves and tests `hidden => no active danger timer`.
+
+Expose a typed reason for diagnostic/tests, e.g. `neutral | approach | hunt | warning | exposed | retreat | capture | transition-pending`; consumers use the boolean, they do not read timer internals. If the runtime cannot prove neutrality, return false (fail closed). Do not call an API that clears, restarts, teleports, or freezes the ghost merely to obtain true.
+
+When false, keep pending and keep every normal gameplay update running. When true, claim and persist the seen flag (see §4) before the first cinematic frame. Only after persistence succeeds may 02 snapshot/clear input and switch to the presentation session; at that point it may pause all dangerous clocks together. During the active session the world, AI, player, doors, flashlight charge and every danger accumulator receive zero gameplay dt and a frozen absolute gameplay time. On resume re-evaluate from the same neutral AI state; the movie must not mutate AI phase or timers.
+
+Use a single bounded in-memory queue for unique mission-open receipts emitted in the current live run, in mission order; it is never serialized and is never reconstructed on Continue/migration. Re-evaluate the head at safe frame boundaries. If player dies before an item starts, discard pending items for that life and do not auto-enqueue them on Retry; mission-open receipts remain, so user can explicitly replay after safe. This avoids freezing a hunt and avoids replay loops after death/save while authentic events in the current run can still wait for a safe window. CS1 is fresh-start-only. Replay uses the same safe predicate and cannot create/open mission events.
+
+### Current-source limit / implementation blocker to close
+
+There is no ghost AI code or safe-window API in current runtime. `GhostPhase` contains `approaching`, `warning`, `exposed`, `caught`, but only the phase and anchor are observable. It would be unsound to code `ghost.phase === 'hidden'` as the sole predicate unless the newly implemented AI contract and tests establish that invariant for every timer. The first runtime implementation must define/implement `canYieldPresentation()` with AI and add its tests before enabling any auto cutscene; until that PRE/dependency is available, return false and let gameplay run. Do not simulate or clear a hunt in cutscene code.
+
+## 3. Legacy SaveData v1 migration — preserve, do not guess mission completion
+
+Keep `SAVE_KEY = ma-giau-lac-save-v1`, `product = ma-giau-lac`, `version = 1`; do not add a key, accept foreign data or infer resolved status. Parse/validate the old RunState fields exactly as before, then normalize legacy saves into a campaign-bearing in-memory/save shape with a `legacyUnreconciled` marker. Do not retrofit `completedMissions` from the checkpoint table proposed in v1.
+
+For a legacy state whose old schema is valid, retain the legacy fields and add a lineage/reconciliation envelope, not an invented mission cursor:
+
+```ts
+campaign = {
+  origin: 'legacy-unreconciled',
+  completedMissions: [],       // no historical mission completions synthesized
+  reconciledMissions: [],      // only exact post-migration transition proofs
+  openedMissions: [],          // only mission-open events emitted after migration
+  seenCutscenes: [],
+  resolvedName: null,
+}
+```
+
+Keep every legacy field byte/semantically unchanged: `phase`, ordered `completedLandmarks`, `clues` including map, exact `checkpoint` (including `shrine`), door states, ghost phase/anchor, play time and death reason. Parse/normalize/load/Continue/spawn restore/checkpoint restore emit no mission-open event and no movie is queued. Do not mark old cutscenes seen or replayable from clues/checkpoint; manual replay is available only for a mission with a valid `openedMissions` receipt. Since pre-CAM02 runs had no CAM02 movie and no mission-open ledger, migrated saves initially have no such receipt. This avoids inventing watch history or unlock history.
+
+The legacy envelope is not a progression lock. It distinguishes “unknown historical campaign receipts” from a fresh campaign while keeping all earned clues/checkpoint playable. `completedMissions` is not populated during migration and remains empty for that legacy lineage; `reconciledMissions` can only gain an ID after a real, post-migration `02` reducer transition has checked the exact CAM-01 prerequisites using retained clue facts plus currently observed tutorial/no-hunt/boundary/resolved/exit evidence. In legacy mode, this evidence ledger may be sparse because earlier transitions are unknown; it must never infer missing earlier completions just to satisfy a fresh-run prefix. A post-migration `mission-opened` event is emitted only for the specific next gameplay segment whose full conditions are freshly proven. It records that mission for manual replay and one-shot auto eligibility, not earlier ones. Thus a saved clue can satisfy the clue part of an objective without making the mission complete; no clue needs to be recollected. If tutorial opportunity, hunt-neutrality or a boundary was never recorded, offer the missing gameplay opportunity on a valid route and require actual proof. `pendingAuto` can only originate from these new receipts, never from loading old progress.
+
+Do not infer a current/recovery mission from location or checkpoint alone. Continue restores the existing gameplay checkpoint/spawn according to the separately reviewed campaign checkpoint resolver and preserves clues; it does not reset to fresh. The campaign HUD/recovery objective should derive from retained objectives and explicitly missing proof, without representing that hint as completion or a movie unlock. The saved checkpoint `pond`/`shrine` is preserved but is not enough to synthesize the back-alley/house/bank/shrine transition event or any cutscene receipt.
+
+A checkpoint such as `shrine` only proves the old validator accepted all three landmark clues; it is **not** evidence of a correct name, resolved ghost, opened exit, completed shrine mission or CS8 eligibility. Preserve `checkpoint: 'shrine'`, set `resolvedName: null`, do not open/resolve the exit and emit no CS7/CS8 on Continue. The old `phase:'ending'` is also insufficient to synthesize a resolved-name receipt absent an independent validated legacy field; preserve the legacy value, but require an actual post-migration name/readiness/gameplay event before CS8 or ending progression can become eligible.
+
+**Compatibility blocker to resolve before implementation:** legacy saves lack stored mission receipts, tutorial-opportunity delivery, no-active-hunt proof, route-boundary crossings and resolved-name. CAM-01 does not define the migration recovery UX/routes for each checkpoint. `01/02` must define how the player can continue from the preserved checkpoint with already-earned clues while missing evidence is re-established without forcing clue recollection; `03/07` must prove those routes are physically reachable. If any checkpoint cannot reach its next missing proof, or the campaign HUD cannot represent the unreconciled state without falsely marking a mission complete, stop this migration implementation for an explicit product decision. Do not silently discard clue/checkpoint, reset to fresh, infer completions, queue a movie, or invent teleport/door mechanics.
+
+For saves that already contain a valid CAM-02 campaign object, validate exact mission ID sets, ordering, lineage rules, seenCutscenes ⊆ openedMissions, and resolved-name consistency. Fresh lineage uses a strict completed-mission prefix; legacy lineage uses unique `reconciledMissions` issued only by post-migration proof events and may be sparse because historical receipts are unknown. An open receipt never itself implies the mission is complete. Unknown/duplicate/future/inconsistent data is rejected, not downgraded to legacy. Legacy normalization is allowed only when the campaign object is absent and the old schema validates; save version/discriminator/key stay unchanged.
+
+## 4. Save-before-start, failure and replay policy
+
+Mission progress/open receipt and `seenCutscenes` are persistent state; `pendingAuto`, presentation camera, pose snapshot and event queue are runtime-only. A mission transition must persist its completed/open receipt under the normal campaign save transaction before emitting the one-shot `mission-opened` event. If that write fails, do not emit the event or hold gameplay; retain a pending transition candidate, keep play running, and retry only on a deliberate persistence attempt (e.g. later objective/checkpoint save or an explicit UI retry), never every RAF.
+
+At the first safe boundary for auto-play, atomically append the matching ID to `seenCutscenes` and persist it **before** changing input ownership, pausing audio/clocks or rendering a cinematic frame. If storage returns false/throws, do not start the session; retain `pendingAuto`, leave gameplay/input/danger normal, expose one concise save-failure message, and do not spin/retry each frame. Retry the claim only on a later explicit save attempt. Once the claim commits, a camera/session failure still leaves the film marked seen so Continue/Retry cannot auto-loop; cleanup and return gameplay. Manual replay is user-initiated and does not mutate campaign progress or seen flags; it is allowed only for a persisted or current-session valid `openedMissions` receipt and the same safe window. A migration-only save with no such receipt has no replay action for guessed future/legacy missions.
+
+If a fresh runtime crashes after claim but before the first visible frame, Continue does not auto-play; the opened mission is available for manual replay. This is the explicit at-most-once tradeoff to prevent camera/save loops. Replay errors never reopen or alter the mission.
+
+## 5. Session/input ownership, snapshot, pause and restore
+
+`RunState.phase` remains the gameplay/menu/death phase; presentation session is orthogonal and non-serializable. Use an `inputOwner` gate (`gameplay | cutscene | ui`) shared by high-level `main.ts` keys and `PlayerController.attach()`; `state.phase==='playing'` alone is no longer sufficient to enable gameplay input. Pending is not an owner.
+
+At actual safe start, capture one exact snapshot: `player.pose()` (camera position, yaw, pitch, crouching), camera `fov`, `zoom`, `aspect`, `near`, `far`, focus ownership, pointer-lock ownership, viewmodel geometry visibility, and active Q/peek info for validation only. Then consume the initiating key, clear player keys/tapped keys/queued mouse deltas, set `qHeld=false`, clear peek intent, detach pointer lock if owned, and make presentation camera separate from `player.camera`. Keep door/torch/world state unchanged. On finish/skip/error, idempotently stop temporary audio/listeners/camera, restore exact per-object viewmodel visibility and projection, call `player.reset(snapshot.pose)`, restore focus and prior pointer-lock only if gameplay still owns input, set `previous=performance.now()`, then resume normal AI/time/audio. There must be no movement/bob/look frame between restoration and gameplay. Keys held before/during skip, keyup arriving late, UI click, pointer/mouse and keyboard skip all must be consumed so no E/Q/F/J/movement/selection leaks into the first gameplay frame.
+
+During an active session, set `gameplayActive=false` for all update paths, keep `RunState.phase` untouched, use `dt=0` for player/world/ghost/flashlight and freeze absolute gameplay `time`; pause existing gameplay audio and run only the presentation clock/audio. Do not use this gate while merely pending. `world.update(0, {time: frozenTime})` is needed because its `_dt` controls door tween but its absolute `context.time` independently animates lantern flicker, candles, embers and incense smoke. `main.ts`'s cumulative `time` drives flashlight sway/replacement and world time; `stepTime` drives footsteps. `PlayerController.advancePlayer` currently consumes uncapped `elapsed`, so it must not be called during the session; reset frame baseline on return to avoid a catch-up step. The current flashlight implementation uses `context.time` for animation and ignores `_dt` for its clock; freeze that context time too. There is no present ghost/battery survival clock implementation, but any later AI/charge timers must use the same gameplayActive gate, never wall-clock time.
+
+## 6. Q-peek/E handoff and viewmodel boundary
+
+Q-peek/E are live only under gameplay input ownership. If a pending auto waits while the player is holding Q, gameplay keeps behaving normally until safe; at actual start, clear `qHeld` and peek intent without changing `DoorState`. With `dt=0`, the door mesh holds its exact current angle during the movie; after restore, it animates according to actual door state and released Q. E/Q pressed during movie are consumed; no forced close/open/reacquisition occurs. The next fresh Q/E input after the first normal update reacquires the actual visible leaf under existing reach/occlusion checks.
+
+02 must request a 04-owned viewmodel API like `captureViewmodelVisibility()` / `setViewmodelGeometryVisible()`. It may hide only tagged hand and torch-shell geometry. Do not set `group.visible=false`, since `FlashlightRig.group` includes the real `SpotLight`, beam/dust and lens; do not hide world, ghost, blockers or real light/beam. Preserve flashlight on/off, charge/cells and beam direction; restore each original child visibility on every exit path. The renderer/layer implementation remains a separate 04 PRE.
+
+## 7. Replay, death, Retry, Continue and pending queue
+
+- Retry preserves mission receipts, clues, checkpoint, seen flags and resolved fact; existing transient door/ghost reset follows current state rules. It never synthesizes `mission-opened` and never re-arms an auto-play already opened in this live run.
+- Continue validates/migrates and restores gameplay. It emits no mission-open event, reconstructs no pending queue and never auto-plays, even when the save has opened-but-unseen missions. User may choose Replay only for explicitly recorded opened missions once the ghost safe gate is true.
+- If death (`dead`) occurs while auto events are pending, discard that live-run queue. Do not store it. The opened receipts remain, so Retry does not replay. The user can manually replay when safe.
+- A live queue may contain only unique, newly persisted mission-open receipts in order from the current foreground run. It is not serialized, not repopulated from migration, and dies on Continue/Retry. Each pending item waits without holding input and is revalidated against current phase/modal/AI safety at the start boundary.
+- `caught`, `dead`, `ending`, UI pause, reader/modal, another session or any non-neutral danger disallows Replay/auto-start; no automatic resume/unpause of a previous UI context.
+
+## 8. Required test/acceptance matrix before consumers
+
+Pure 02 tests first, no renderer dependency:
+
+1. Each CS mapping accepts only the explicit ordered objective+boundary evidence in table; duplicate, early, out-of-order, position-only, clue-only and checkpoint-only events do nothing. Fresh CS1 is one-shot; Retry/Continue never emit open events.
+2. Safe predicate matrix: `approaching`, `warning`, `exposed`, `caught`, warning timer active with hidden presentation phase, capture pending, relocation pending => false. Only explicit authoritative neutral/no-clock state => true. Unknown/unavailable AI safety API => false.
+3. Pending in `approaching/warning/exposed`: state phase remains playing, input remains gameplay-owned, `time/world/player/ghost/door/torch clocks continue normally`, warning ≥3 s cannot be consumed/frozen, no reset/clear/teleport; when AI transitions itself to neutral, start exactly once at next boundary. If death occurs first, pending clears; Retry/Continue do not replay but manual Replay can be offered only if mission receipt exists and safety returns.
+4. Storage failure on mission-open transaction emits no event; storage failure on seen-claim does not start/pause/input-lock and does not trigger per-frame retries; later explicit save attempt can succeed once; crash after successful claim/Continue does not auto-play. Session constructor/renderer error after claim cleans up and does not replay automatically.
+5. Migration fixtures for every legacy checkpoint `gate/well/communal-yard/pond/shrine`, every clue prefix and optional map preserve all old fields exactly; normalize to `legacy-unreconciled` with `completedMissions=[]`, `reconciledMissions=[]`, `openedMissions=[]`, `seenCutscenes=[]`, `resolvedName=null`, and emit no mission event on parse/Continue. In particular, `pond` does not complete pond-house/bank; `shrine` does not infer correct name, shrine completion or exit/CS8. Malformed foreign/inconsistent saves remain rejected. New-schema round-trip and exact SAVE_KEY/product/version still hold.
+6. Legacy recovery tests prove gameplay resumes at the preserved checkpoint and clue interactions remain repeats/retained (no clue collection is repeated or removed). Newly observed post-migration objective+boundary proofs can advance the legacy evidence ledger sparsely and open only the corresponding next valid segment; absent tutorial/no-hunt/route evidence is supplied/observed on a valid route. `03/07/05` must prove checkpoint-by-checkpoint recovery routes. If any checkpoint cannot regain missing evidence while preserving earned clues/checkpoint, block migration implementation for an explicit product decision.
+7. Snapshot test all eight pose/projection/focus/pointer-lock/viewmodel combinations; skip at first/intermediate/last frame, focus loss, pointer-lock denial, render/audio error; no input leak, door/ghost mutations or dt/time jumps. `world.update(0)` receives frozen absolute `time`, not a moving `performance.now` value; lantern/candle/incense/flashlight animations resume without elapsed jump.
+8. Replay allowed only for opened receipt and safe window; does not mutate mission/seen/clues/checkpoint/resolved. No replay while hunt, reader, paused, dead, ending, or another session; replay disposal does not dispose world/flashlight/audio master.
+
+## 9. Ordered implementation dependencies and explicit limits
+
+1. `02` + `01`: review mission facts/event contract and evidence sources from CAM-01 §3–10; no mission event from `checkpoint` alone.
+2. `02` + AI owner: add authoritative `canYieldPresentation` API and safe-window tests before lifecycle can launch any automatic movie. Current checkout cannot satisfy this API yet.
+3. `03` then `07`: PRE stable physical boundary proofs/recovery routes; provide event source for 02, not progress mutation.
+4. `02`: contract/reducer/migration tests, grep consumers, complete project checks; only then lifecycle consumer wiring in `main.ts`.
+5. `04`/`06`: their own PRE and handoff for visibility/skip/focus/reduced motion and audio. `05`/`07`/`08` review stable source/freeze later.
+
+**PRE scope:** This proposal does not edit the approved CAM-01/CAM-02 specs, `src/**`, UI, audio, world, tests, config, or release. It does not claim QA/Gate/visual/audio pass. Potential blockers are explicitly the missing neutral-AI contract and proving valid legacy-save recovery routes; if either cannot be solved in its owner PRE, stop that dependent implementation rather than infer state.
+
+
+
+
+
+
+--- END PROPOSAL ---
+

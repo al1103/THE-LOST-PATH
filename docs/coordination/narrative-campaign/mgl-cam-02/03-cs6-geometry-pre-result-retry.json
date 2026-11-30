@@ -1,0 +1,15 @@
+{
+  "task": "MGL-CAM-02-03/07-CS6-PROOF",
+  "proposal": "03-cs6-geometry-pre-proposal.md",
+  "prompt": "03-cs6-geometry-pre-prompt.txt",
+  "response": "03-cs6-geometry-pre-response-retry.jsonl",
+  "review": "03-cs6-geometry-pre-review-retry.md",
+  "proposalSha256": "c493c6f838c944b43226736b46a4fa7b0aa7d8eba1bd9581e5fa01f363125fdf",
+  "promptSha256": "2405650628c8a8ee2ef8d1b7e44af31e34289c9b22e6545bc11cdf7ed79f5309",
+  "responseSha256": "b00a6765ea5a44e9d6b97cb76366d20e99cf5d60322849fed54c07d1f5c32ecc",
+  "reviewSha256": "2511ab5fb76ceaabaa9faefd0b7eeb099750409b23c24cafebe858a889b62c65",
+  "claudeExitCode": 0,
+  "conclusion": "BLOCKED",
+  "reason": "See full Claude review artifact.",
+  "credentialRoute": "Claude Code account login/session (OAuth); inherited ANTHROPIC_API_KEY removed only from child process to ensure account login was used; no API key supplied."
+}

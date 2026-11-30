@@ -1,0 +1,18 @@
+{
+  "task": "MGL-CAM-02 / 02 Lifecycle",
+  "proposal": "03-lifecycle-pre-proposal.md",
+  "prompt": "03-lifecycle-pre-prompt.txt",
+  "response": "03-lifecycle-pre-response.jsonl",
+  "stderr": "03-lifecycle-pre-stderr.txt",
+  "proposalSha256": "a9a19917aa5e70733b5e5bd0b2c215e5d25cf2b02eabf26a6b237b77de45199f",
+  "promptSha256": "e40cbd3d8e1c849ea49ebefb5e0332682fb370046e660a5e7dc138aea7d422bd",
+  "responseSha256": "712cb15171c62b80b13450cae32fcf9d38e477c7f3688f8de01ad57a25264fc4",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "claudeExitCode": 1,
+  "apiKeySource": "login-route",
+  "command": "claude -p --tools \"\" --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format stream-json --verbose",
+  "conclusion": "BLOCKED",
+  "reason": "Claude CLI completed 10 API retries and returned API Error: Connection refused (ECONNREFUSED); no technical PASS/BLOCKED judgment was produced.",
+  "sourceWrite": false,
+  "completedAt": "2026-11-30T17:37:07.3292450Z"
+}

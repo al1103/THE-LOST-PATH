@@ -20,3 +20,15 @@
 1. Hoàn thiện tích hợp hai cửa nhà bỏ trống (`world/doors.ts` → `world/index.ts` & phím `Q`/`E` trong `main.ts`) thuộc `MGL-03-DOORS`.
 2. Triển khai `MGL-04-GHOST` (`core/ghost.ts` + `world/ghost-actor.ts`) và `MGL-05-ROUTE` (`content/route.ts` + `core/progression.ts`).
 3. Chạy kiểm toán không gian `07` (`MGL-AUDIT-SPATIAL`) và cổng nghiệm thu `Gate 2` (`05` + `08`).
+
+## 4. Tiến độ CAM-02 (2026-11-30)
+
+- Claude PRE đã PASS outline CAM-02 v2 recovered, SHA256 d47ffbb819b004f15d0ec4e9c1a88191bece8a16db1142550b7879c80ba3141f.
+- Đã giao Lead 01 viết spec cutscene chi tiết trong docs/superpowers; chưa cho phép code/runtime/asset/audio.
+- Runtime thư mục chính vẫn STOPWRITE vì world/index.ts và world/world.test.ts đổi ngoài phiên; không dùng kết quả cũ để ký Gate hoặc QA hiện hành.
+
+## 5. CAM-02 technical PRE (2026-12-01)
+
+- Lifecycle: Claude qua login CLI đã trả **BLOCKED**; cần predicate safe-window chặn cutscene trong lúc ghost hunt/warning/exposure active, đồng thời bảo toàn auto-cutscene đang chờ và kiểm thử nhánh đó. Không có runtime write.
+- CS6 A/B/C: Claude PRE **BLOCKED** vì source hiện không có hình học cầu/chốt bến, dấu nước trên nhà và miếu/mép lối tương ứng. Cần source geometry thật và đo shot/các fallback sau khi source ổn định.
+- Main checkout tiếp tục STOPWRITE runtime; worktree dự kiến trong ledger không tồn tại ở host này. Không có source implementation hoặc Gate PASS.

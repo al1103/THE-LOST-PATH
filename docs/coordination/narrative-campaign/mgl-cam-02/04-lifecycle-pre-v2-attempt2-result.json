@@ -1,0 +1,19 @@
+{
+  "task": "MGL-CAM-02 / 02 Lifecycle",
+  "proposal": "04-lifecycle-pre-v2-proposal.md",
+  "prompt": "04-lifecycle-pre-v2-prompt.txt",
+  "response": "04-lifecycle-pre-v2-attempt2.jsonl",
+  "review": "04-lifecycle-pre-v2-attempt2-review.md",
+  "proposalSha256": "4142841347909d5d3aa3c47adcc137a13f3ef40a5f4033ea968eb5a0e929d1bd",
+  "promptSha256": "c16d4c59c284557d79ab64e14e0202d659dfce3b26c8ad279e7e0b8d48da37f5",
+  "responseSha256": "0ca66d96b3e7af8e25c7e6cd9412066961038c8bf5e1da913ed84231b8978de7",
+  "reviewSha256": "49b6699691a7885eec7a219f5f613a350cf1c31cf3c545cef9fd328ab3a6628a",
+  "credentialRoute": "Claude Code logged-in account session; no API key supplied; inherited API-key env removed only in child process",
+  "model": "claude-sonnet-5",
+  "sessionId": "b9c3bd48-2d5f-4e0d-a565-d1af3c4d8362",
+  "terminalReason": "completed",
+  "isError": false,
+  "exitCode": 0,
+  "conclusion": "PASS",
+  "scope": "Lifecycle contract proposal only. Does not grant runtime integration, ghost API, legacy recovery-route, geometry, UI, audio, QA, visual, or Gate approval."
+}

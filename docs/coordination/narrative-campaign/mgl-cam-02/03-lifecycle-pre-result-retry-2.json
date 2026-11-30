@@ -1,0 +1,18 @@
+{
+  "task": "MGL-CAM-02 / 02 Lifecycle",
+  "proposal": "03-lifecycle-pre-proposal.md",
+  "prompt": "03-lifecycle-pre-prompt.txt",
+  "response": "03-lifecycle-pre-response-retry-2.jsonl",
+  "review": "03-lifecycle-pre-review-retry-2.md",
+  "proposalSha256": "a9a19917aa5e70733b5e5bd0b2c215e5d25cf2b02eabf26a6b237b77de45199f",
+  "promptSha256": "e40cbd3d8e1c849ea49ebefb5e0332682fb370046e660a5e7dc138aea7d422bd",
+  "responseSha256": "3ffd7b8dd67f4f52748fb0d84f19038ab8f829b227fddcef220982f3b8504205",
+  "reviewSha256": "7ce830bf9ebe0c77e1918d3091022cdb0d55ca8bc665ab43dac106fff6f5621d",
+  "credentialRoute": "Claude Code account login/session (OAuth); inherited ANTHROPIC_API_KEY removed only from child process to ensure account login was used; no API key supplied.",
+  "model": "claude-sonnet-5",
+  "sessionId": "ed6bbbd3-934f-4612-aadc-27f635e18a07",
+  "terminalReason": "completed",
+  "isError": false,
+  "conclusion": "BLOCKED",
+  "reason": "Auto-play guard does not exclude active ghost hunt/warning/exposure; holding danger clocks during a cinematic could create unfairness. Add an explicit safe-window predicate and acceptance test before implementation."
+}
