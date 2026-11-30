@@ -11,6 +11,7 @@ Thư mục `docs/` chỉ chứa tài liệu chính thức của sản phẩm **M
 5. Đặc tả & Kế hoạch triển khai:
    - [2026-11-29-ma-giau-lac-design.md](superpowers/specs/2026-11-29-ma-giau-lac-design.md)
    - [2026-11-29-ma-giau-lac.md](superpowers/plans/2026-11-29-ma-giau-lac.md)
+   - [Nội dung truyện, ba vật chứng và câu đố tên (2026-11-30)](superpowers/specs/2026-11-30-ma-giau-lac-narrative.md) — bản khôi phục đã qua `01 ↔ 09` và Claude `PASS`; [bằng chứng](coordination/MGL-NAR-01-CLAUDE-REVIEW.md). Chưa tích hợp runtime hoặc ký Gate.
 6. Hướng dẫn chuyên môn riêng của từng Agent trong `docs/agents/`.
 
 ## 2. Cấu trúc thư mục `docs/`

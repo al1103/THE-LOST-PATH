@@ -1,0 +1,25 @@
+PRE-REVIEW RIÊNG MGL-VIS-01B5 — bỏ geometry nhà tranh xa cũ, thay bằng kiến trúc bê tông bỏhoang, owner03 chỉworld/index.ts/world.test.ts sauB4. Claudeđộclập,chỉđọcstdin,khôngtool/sửatệp,tiếngViệttốiđa450từ. Userđãdừngchụpgửiảnhmới,nên reviewđềxuấtmã/hìnhhọc,khôngkývisualPASS/Gate.
+AGENTSyêucầuvĩnhviễnbỏnhàtranhváchđất,runtimestill3distant-village-hut-{0,1,2}: wallmudWallDarkbox[3.6,1.55,2.8]và2máiConeGeometrythatchDark/Main. Đây làphầnviphạmkiếntrúcđãđo/tìmthấy,khôngphảiđổitruyện.
+Cáchlàm: thaytoànbộhìnhnhàxabađiểmhiệntạiởx[-9.8,9.8,11.4],z[-18.8,-21.1,-23.4]bằngsilhouette nhàđổnátbêtông/vôicũ: tườngcaokhoảng2.8–3m cộtvuôngvàđếđáloe,máidốctamgiáctối/ngảlệchcóxàgỗlộ,ôcửatối/gỗváncũ. Chỉ3nhàxa,ngân sáchvừaphải,dùngchunggeometries/materials,proceduraloffline,khôngtảitexture. Khôngnếnbóngshadowcasterlightmới;giữsceneambient/fog/flashlight/chiaroscuro. Khôngcòngánmái/nhàbằngmudWall/thatchmaterials;thatchvẫnhợplýởđốngrơmnôngnghiệphoặcbótrêngxekhôngphảinhà,khôngxóadữliệurơmtoàncảnh.
+Tênexternalgiữdistant-village-hut-*nếuchưacầnđổi,nếumuốnđổithìrgtoànsrc/testsconsumer;khôngđổiinteractionIDs/door/save.Groundfoundation/tườngnóccùnghệtham số,precisefootground<=.01m trênmặtđấtthực tế(xzngoàilane_groundy-.065),mái/ridgeliềnkhôngbay,nềnchônđấtđỡcột,khôngđècâylớnvàthực vật làblockmassvôlý.
+Vìcảnhcóthểđibộtới,phảithêmcollider/occluderđúngkhốiĐẶC/tườngcóthậtsaucuốitransforms,khôngchỉvisualcollisionoff. Nếunhàkhôngtruycậpcóthểsolidmasscollider vừafootprintkhôngănrađườngnhưnggiữsilhouettecửakínthực,chứkhôngbảocóentrynhưngAABBchặntrống. Khôngthêmtuyến/nhàtươngtáccầnchơihayđổilevellayoutgate. Kiểmđườnglàng>=.9vàđườngdoorvẫnqua,collidersfiniteđúngtransform.
+Nghiệmthu: testmesh actualmaterial/geometrykhôngcònthatch/mudarchitecture(đừngchỉasserttên),3cụmcộtđá+mái2dốcđượcsupport,nócliền,disposedallgeometry/material/texturequaown,khôngnetwork,fulltypecheck/tests/UIcheckerExit0. Khôngchụp/gửiảnhmới,khôngcoitests/nghetextlàvisualPASS.
+Chốt PRE_REVIEW_MGL_VIS_01B5: PASS/BLOCKED vàcácđiềukiệncụthểtrongphạmvi,khônghỏiuserđổiphongcáchvìđãquyđịnh.
+MÃHIỆNTẠI:
+  for (let distant = 0; distant < 3; distant++) {
+    const x = distant === 1 ? -9.8 : 9.8 + distant * 0.8;
+    const z = -18.8 - distant * 2.3;
+    const hut = new THREE.Group();
+    hut.name = `distant-village-hut-${distant}`;
+    hut.position.set(x, -0.065, z);
+    hut.rotation.y = (distant - 1) * 0.22;
+    scene.add(hut);
+    box(`distant-village-hut-wall-${distant}`, [3.6, 1.55, 2.8], [0, 0.78, 0], mudWallDark, hut);
+    const lowerCap = mesh(`distant-village-hut-thatch-lower-${distant}`, own(new THREE.ConeGeometry(2.85, 0.95, 4)), thatchDark, hut);
+    lowerCap.position.set(0, 1.78, 0);
+    lowerCap.rotation.y = H / 4;
+    const upperCap = mesh(`distant-village-hut-thatch-upper-${distant}`, own(new THREE.ConeGeometry(2.15, 0.85, 4)), thatchMain, hut);
+    upperCap.position.set(0, 2.22, 0);
+    upperCap.rotation.y = H / 4;
+  }
+

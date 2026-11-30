@@ -26,6 +26,7 @@ Giữ nguyên UUID của `00 Coordinator` và 5 Lead nòng cốt (`01`–`05`), 
 | `06` | Soundscape & Offline Audio Specialist | `docs/agents/06-audio-specialist.md` | `src/ma-giau-lac/audio/**`, `public/ma-giau-lac/audio/**` |
 | `07` | Spatial Geometry & Fairness Auditor *(Read-only)* | `docs/agents/07-spatial-fairness-auditor.md` | Chỉ ghi báo cáo kiểm toán `docs/reviews/ma-giau-lac/spatial-audit-*.md` |
 | `08` | Independent Milestone Gate Reviewer *(Read-only)* | `docs/agents/08-gate-reviewer.md` | Chỉ ghi biên bản cổng mốc `docs/reviews/ma-giau-lac/milestone-*-review.md` |
+| `09` | Narrative Critic & Devil's Advocate *(Read-only)* | `docs/agents/09-narrative-critic.md` | Chỉ ghi biên bản phản biện cốt truyện `docs/reviews/ma-giau-lac/narrative-debate-*.md` |
 | `Root` | Platform, Packaging & Build Owner | `TEAM.md` | `package.json`, `package-lock.json`, `index.html`, `vite.config.ts`, `*.config.ts`, `tsconfig*.json`, `electron/**`, `scripts/**`, `build/**`, `dist/**`, `release/ma-giau-lac/**`, `.claude/agents/**` |
 
 Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents/mgl-*.md` để gọi trực tiếp khi kiểm tra hoặc triển khai theo từng mảng.
@@ -51,6 +52,29 @@ Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents
    - Mọi báo cáo hoàn tất phải kèm lệnh đã chạy thực tế (`npm run typecheck`, `npm test`, `check-ui.mjs`, `test:e2e`) với Exit `0`.
    - Không qua mốc mới nếu `07` (cho Gate 2–3), `05` (QA) và `08` (Gate Reviewer độc lập) chưa xác nhận sạch lỗi `P0`/`P1` theo `docs/QUALITY-GATES.md`.
    - Trong cửa sổ `SOURCE FREEZE` (E2E hành trình hoặc đóng gói Windows), mọi nhóm ngừng sửa mã nguồn để bảo toàn hiệu lực bằng chứng kiểm thử.
+
+### Claude review trước khi làm từng phần của spec
+
+- Trước khi giao việc hoặc bắt đầu một phần, agent phụ trách phải gửi **đúng phần sắp làm** cho một phiên Claude độc lập: tên mục hoặc Task ID, yêu cầu, cách làm dự kiến, ràng buộc và tiêu chí nghiệm thu. Nếu đang soạn spec mới, gửi dàn ý của phần đó trước khi viết chi tiết. Riêng phần **cốt truyện chính / manh mối / câu đố bài vị** (không áp dụng cho text HUD nhỏ), `01` (Tác giả) và `09` (Phản biện cốt truyện) tranh biện **tối đa 2 vòng** đến khi `09` chấm `READY_FOR_CLAUDE` (sau vòng 2 nếu chỉ còn khác biệt gu văn phong thì `00` hoặc người dùng chốt) rồi mới gửi Claude duyệt. Review toàn bộ spec hoặc review phần trước không thay cho bước này.
+- Gửi nội dung trên qua stdin cho `claude -p --tools "" --strict-mcp-config --disable-slash-commands` để Claude chỉ nhận xét, không sửa tệp. Yêu cầu Claude chỉ ra điểm mơ hồ, rủi ro, tiêu chí còn thiếu và kết luận `PASS` hoặc `BLOCKED` cho đúng phần đó.
+- Chỉ triển khai khi Claude trả `PASS` cho bản hiện tại. Nếu `BLOCKED`, sửa đề xuất và gửi lại; nếu không gọi được Claude hoặc không có kết luận rõ, dừng phần đó và báo người dùng, không tự duyệt. Nếu đổi phạm vi, cách làm hoặc tiêu chí đã duyệt, phải gửi lại trước khi tiếp tục.
+- `00` ghi mục đã review, kết luận thực tế và góp ý đã xử lý vào `docs/coordination/TASK-LEDGER.md` trước khi giao triển khai. Bước này không thay thế QA và review cuối mốc.
+
+### Tự động triển khai sau khi Claude duyệt
+
+- **Claude trả `PASS` cho đúng phần và phiên bản hiện tại thì agent phải tự động làm tiếp, không hỏi lại người dùng có muốn triển khai hay tiếp tục không.** `00` ghi kết quả review, giao đúng chủ sở hữu lease; agent triển khai, chạy kiểm tra, sửa lỗi và bàn giao bằng bằng chứng thật. Không dừng công việc chỉ để báo đã có `PASS` hoặc chờ thêm một câu xác nhận.
+- Sau khi hoàn tất một phần, tự tiếp tục phần kế tiếp trong phạm vi công việc người dùng đã giao. Nếu còn phụ thuộc hoặc Gate chưa đạt, chủ động hoàn thành phần còn thiếu và thực hiện review/QA cần thiết theo đúng thứ tự; không coi Claude `PASS` là thay thế chữ ký Gate, kiểm thử hoặc quyền ghi tệp.
+- Các lựa chọn triển khai thông thường và vòng sửa → review lại → kiểm tra được thực hiện tự động. Chỉ hỏi người dùng khi có vướng mắc thực sự cần quyết định của họ theo các quy tắc hiện hành, chẳng hạn xung đột ghi đè chưa được phân xử hoặc thông tin bắt buộc không thể tự xác minh; phải nêu rõ điểm đang chặn, không hỏi xác nhận chung chung.
+
+### Vòng chất lượng hình ảnh bắt buộc cho từng phần
+
+- **Chỉ đạo mới nhất của người dùng ngày 2026-11-30 cho lượt làm hiện tại: “không cần chụp gửi nữa”.** Từ chỉ đạo này dừng chụp và gửi ảnh mới; tiếp tục tự động bằng Claude review đề xuất/mã, kiểm tra hình học, gameplay và tests. Giữ bằng chứng ảnh đã có; không ghi nhận `PASS` thị giác mới khi chưa xem ảnh. Ngoại lệ này ưu tiên hơn yêu cầu chụp/gửi ảnh mặc định dưới đây và không yêu cầu hỏi lại người dùng.
+- Với mỗi phần cảnh/model, `00` giao phạm vi nhỏ, rõ ràng cho đúng chủ sở hữu: ví dụ cổng tre/xe kéo, nhà/cột/mái, nội thất/bàn thờ, môi trường/ánh sáng hoặc tay/đèn pin. Thực hiện liên tục từng phần theo phụ thuộc, không chờ người dùng nhắc hay xác nhận giữa các phần.
+- Sau mỗi phần và mỗi lần sửa ảnh hưởng hiển thị, chụp **gameplay MA GIẤU — LẠC đang chạy thật** bằng pipeline render, hậu kỳ, camera và đèn pin của game. Chụp tổng thể ở tầm mắt người chơi và cận/góc khác đủ để thấy phần vừa làm; không dùng ảnh game cũ, ảnh mockup hoặc render riêng với ánh sáng khác để thay bằng chứng.
+- Gửi **nội dung ảnh thực tế** cùng tiêu chí của phần đó cho Claude độc lập review chỉ đọc. Có thể gửi ảnh qua các khối image trong stdin `--input-format stream-json`, giữ `--tools "" --strict-mcp-config --disable-slash-commands`. Đường dẫn ảnh hoặc mô tả bằng chữ đơn thuần không chứng minh Claude đã nhìn ảnh; nếu không truyền/đọc được ảnh thì báo đúng giới hạn, không ghi `PASS` thị giác.
+- Claude phải đánh giá hình khối/tỷ lệ, mốc nứt/sờn cũ, tiếp xúc/chồng lấn nhìn thấy, bố cục/lối đi, không khí ma mị và phong cách **viền mực toàn cảnh, cel-shading phẳng, chiaroscuro, đèn pin chủ đạo, sepia→đen**; chỉ rõ lỗi theo ảnh/góc chụp, mức độ, tiêu chí sửa và kết luận `PASS` hoặc `BLOCKED` cho đúng phần. Không chỉ grep shader hay dựa vào tests xanh để kết luận model/hình ảnh đạt.
+- Nếu `BLOCKED`, tự chuyển lỗi về đúng người viết, sửa → kiểm tra liên quan → chụp lại → gửi Claude review ảnh mới; lặp đến khi đạt tiêu chí của phần. Khi `PASS`, tự làm phần tiếp theo đã được giao. Không sửa ảnh để che lỗi, hạ tiêu chí hoặc coi một phần được duyệt là toàn cảnh/toàn game đã đạt.
+- Lưu ảnh, phiên bản/hash nguồn và ảnh, prompt, phản hồi Claude cùng kết quả kiểm tra vào hồ sơ QA/điều phối theo lease. Nếu nguồn đổi trong lúc chụp/review, bằng chứng không còn áp dụng cho bản mới: xác minh lại trước khi dùng kết luận. Review hình ảnh từng phần bổ sung cho QA/kiểm toán/Gate; không tự thay chữ ký nghiệm thu mốc.
 
 ## 4. Phong cách Hình ảnh Bắt buộc (3D Toon / Graphic-Novel Kinh dị — Cập nhật 2026-11-30)
 

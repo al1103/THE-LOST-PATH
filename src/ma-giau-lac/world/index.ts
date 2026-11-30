@@ -347,15 +347,19 @@ export function createWorld(): GameWorld {
       nodeRing.rotation.x = H / 2;
       nodeRing.position.set(x, 0.624 + ringIdx * 0.702, -1.35);
     }
-    for (let section = 0; section < 3; section++) {
+    const fenceSectionCount = side === 1 ? 2 : 3;
+    const fenceSlatCount = side === 1 ? 5 : 9;
+    const fenceRailLength = side === 1 ? 1.65 : 3.5;
+    const fenceRailCenterZ = side === 1 ? fenceSpineZ - 0.625 : fenceSpineZ - 1.1;
+    for (let section = 0; section < fenceSectionCount; section++) {
       const z = fenceSpineZ - section * 1.25;
       const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [side * 1.62, 0.61, z], bamboo, gate, 7, true);
       fPost.rotation.z = (section % 2 ? 1 : -1) * 0.035;
     }
     for (let rail = 0; rail < 2; rail++) {
-      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, 3.5], [side * 1.62, 0.42 + rail * 0.54, fenceSpineZ - 1.1], bambooDry, gate, true);
+      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, fenceRailLength], [side * 1.62, 0.42 + rail * 0.54, fenceRailCenterZ], bambooDry, gate, true);
     }
-    for (let slat = 0; slat < 9; slat++) {
+    for (let slat = 0; slat < fenceSlatCount; slat++) {
       const z = fenceSpineZ + 0.35 - slat * 0.42;
       const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [side * 1.62, 0.59, z], bamboo, gate, 6, true);
       picket.rotation.x = ((slat % 3) - 1) * 0.03;
@@ -447,7 +451,7 @@ export function createWorld(): GameWorld {
 
   const cart = new THREE.Group();
   cart.name = 'broken-wooden-cart';
-  cart.position.set(-1.04, 0, 0.94);
+  cart.position.set(-1.5, 0, 0.94);
   cart.rotation.set(0.05, -0.16, -0.07);
   scene.add(cart);
   box('cart-bed-frame', [0.84, 0.09, 1.34], [0, 0.52, 0.08], wood, cart);
@@ -503,6 +507,32 @@ export function createWorld(): GameWorld {
     sp.rotation.x = (spoke / 4) * H;
   }
 
+  const cartGroundY = 0.055;
+  cart.updateWorldMatrix(true, true);
+  cart.position.y += cartGroundY - new THREE.Box3().setFromObject(leftWheel, true).min.y;
+  cart.updateWorldMatrix(true, true);
+  const fallenWheelPosition = fallenWheel.getWorldPosition(new THREE.Vector3());
+  fallenWheelPosition.y += cartGroundY - new THREE.Box3().setFromObject(fallenWheel, true).min.y;
+  fallenWheel.position.copy(cart.worldToLocal(fallenWheelPosition));
+  clampSegment(
+    new THREE.Vector3(-0.51, 0.38, 0.12),
+    new THREE.Vector3(0.34, 0.38, 0.12),
+    0.04,
+    0.04,
+    wood,
+    'cart-broken-axle',
+    cart,
+    own,
+    true,
+    occluders,
+  );
+  box('cart-axle-bearing', [0.13, 0.14, 0.12], [-0.36, 0.43, 0.12], wood, cart);
+  const supportTop = cart.localToWorld(new THREE.Vector3(0.34, 0.48, 0.12));
+  const supportHeight = supportTop.y - cartGroundY;
+  const support = box('cart-broken-frame-rest', [0.1, supportHeight, 0.12], [0, 0, 0], woodLight, cart);
+  support.position.copy(cart.worldToLocal(new THREE.Vector3(supportTop.x, cartGroundY + supportHeight / 2, supportTop.z)));
+  support.quaternion.copy(cart.quaternion).invert();
+
   const basket = cylinder('cart-woven-bamboo-basket', 0.26, 0.19, 0.32, [0.14, 0.74, 0.38], wattleMat, cart, 9);
   basket.rotation.z = -0.14;
   const strawBundle = cylinder('cart-straw-sheaf', 0.16, 0.19, 0.56, [-0.16, 0.72, 0.34], thatchDry, cart, 7);
@@ -512,12 +542,21 @@ export function createWorld(): GameWorld {
   const note = mesh('map-note', own(new THREE.BoxGeometry(0.33, 0.24, 0.014)), parchment, cart);
   note.position.set(-0.08, 0.61, -0.26);
   note.rotation.set(-H / 2 + 0.06, 0.12, -0.09);
+  const cartDeckVertex = new THREE.Vector3();
+  for (const object of [basket, strawBundle, note]) {
+    object.updateMatrix();
+    const vertices = object.geometry.getAttribute('position');
+    let lowestPoint = Infinity;
+    for (let vertex = 0; vertex < vertices.count; vertex++) {
+      lowestPoint = Math.min(lowestPoint, cartDeckVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+    }
+    object.position.y += 0.5925 - lowestPoint;
+  }
   for (let mark = 0; mark < 3; mark++) {
-    const line = box(`map-note-handwriting-${mark}`, [0.2 - mark * 0.03, 0.006, 0.008], [-0.08, 0.621, -0.31 + mark * 0.055], ink, cart);
-    line.rotation.y = 0.12;
+    box(`map-note-handwriting-${mark}`, [0.2 - mark * 0.03, 0.008, 0.002], [0, 0.06 - mark * 0.055, 0.008], ink, note);
   }
   const mapPosition = new THREE.Vector3();
-  note.updateWorldMatrix(true, false);
+  cart.updateWorldMatrix(true, true);
   note.getWorldPosition(mapPosition);
   targets.push({
     id: 'map-note',
@@ -540,16 +579,31 @@ export function createWorld(): GameWorld {
   const houseDepth = 6.6;
   const houseFrontZ = 2.4;
   const houseBackZ = houseFrontZ - houseDepth;
+  const houseCenterZ = (houseFrontZ + houseBackZ) / 2;
+  const floorTop = 0.2;
+  const porchTop = 0.16;
+  const wallThickness = 0.22;
+  const roofOverhang = 0.55;
+  const roofEaveY = 3.08;
+  const roofPeakY = 4.55;
+  const roofHalfRun = wallWidth / 2 + roofOverhang;
+  const roofRise = roofPeakY - roofEaveY;
+  const gableSlopeAngle = Math.atan2(roofRise, roofHalfRun);
+  const roofSlopeLength = Math.hypot(roofHalfRun, roofRise);
+  const roofLengthZ = houseDepth + wallThickness + roofOverhang * 2;
+  const roofFrontZ = houseCenterZ + roofLengthZ / 2;
+  const roofBackZ = houseCenterZ - roofLengthZ / 2;
+  const porchBeamY = roofEaveY + 0.04;
   const doorWidth = 1.08;
   const doorHeight = 2.42;
   const leftWidth = (wallWidth - doorWidth) / 2;
   const porchColumnOuterX = wallWidth * 0.4696;
   const porchColumnInnerX = wallWidth * 0.1811;
 
-  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.22, houseDepth + 0.46], [0, 0.09, 0], concreteDark, house);
+  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.5, houseDepth + 0.46], [0, floorTop - 0.25, houseCenterZ], concreteDark, house);
   box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], concreteWall, house, true);
   for (const side of [-1, 1]) {
-    box(`house-side-wall-${side}`, [0.22, wallHeight, houseDepth], [side * (wallWidth / 2 - 0.11), wallHeight / 2 + 0.12, 0], concreteWall, house, true);
+    box(`house-side-wall-${side}`, [wallThickness, wallHeight, houseDepth], [side * (wallWidth / 2 - wallThickness / 2), wallHeight / 2 + 0.12, houseCenterZ], concreteWall, house, true);
   }
   const frontWallOuterX = wallWidth / 2 - 0.27;
   const frontWallInnerX = doorWidth / 2 + 0.13;
@@ -591,14 +645,17 @@ export function createWorld(): GameWorld {
   porch.name = 'house-front-porch';
   porch.position.set(0, 0, houseFrontZ + 0.52);
   house.add(porch);
-  box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.16, 1.15], [0, 0.08, 0], concreteDark, porch);
+  box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.42, 1.15], [0, porchTop - 0.21, 0], concreteDark, porch);
+  const porchPostBottom = porchTop + 0.02;
+  const porchCapitalY = porchBeamY - 0.08;
+  const porchPostTop = porchCapitalY + 0.02;
   for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
-    box(`house-porch-post-${colX}`, [0.22, 2.88, 0.22], [colX, 1.62, 0.06], concretePillar, porch, true);
-    cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, 0.22, 0.06], concreteWall, porch, 8);
-    box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, 3.04, 0.06], concreteDark, porch);
+    box(`house-porch-post-${colX}`, [0.22, porchPostTop - porchPostBottom, 0.22], [colX, (porchPostBottom + porchPostTop) / 2, 0.06], concretePillar, porch, true);
+    cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, porchTop + 0.11, 0.06], concreteWall, porch, 8);
+    box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, porchCapitalY, 0.06], concreteDark, porch);
   }
-  box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, 3.12, 0.06], concreteDark, porch);
-  box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, 3.2, 0.24], concreteMold, porch);
+  box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, porchBeamY, 0.06], concreteDark, porch);
+  box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, porchBeamY, roofFrontZ + 0.08 - porch.position.z], concreteMold, porch);
 
   const altar = new THREE.Group();
   altar.name = 'house-ancestral-altar-shelf';
@@ -768,35 +825,43 @@ export function createWorld(): GameWorld {
   const roofGroup = new THREE.Group();
   roofGroup.name = 'house-thatch-roof';
   house.add(roofGroup);
-  const gableSlopeAngle = 0.34;
-  const roofPeakY = 4.28;
-  const roofLengthZ = houseDepth + 1.55;
-  const roofSlopeWidth = wallWidth * 0.61;
-  const roofRafterLength = wallWidth * 0.59;
-  const roofLateralOffset = wallWidth * 0.284;
+  const ridgeOverlap = 0.04;
+  const roofThickness = 0.14;
+  const rafterThickness = 0.11;
+  const rafterInset = (roofThickness + rafterThickness) / 2 - 0.02;
+  const roofCenterY = (roofPeakY + roofEaveY) / 2;
   for (const side of [-1, 1]) {
-    const sagShift = side === 1 ? -0.16 : 0;
-    const slope = box(`house-thatch-base-${side}`, [roofSlopeWidth, 0.14, roofLengthZ], [side * roofLateralOffset, 3.68 + sagShift, 0.18], concreteMold, roofGroup);
-    slope.rotation.z = -side * gableSlopeAngle + (side === 1 ? -0.05 : 0);
+    const slope = box(`house-thatch-base-${side}`, [roofSlopeLength + ridgeOverlap, roofThickness, roofLengthZ], [side * roofHalfRun / 2, roofCenterY, houseCenterZ], concreteMold, roofGroup);
+    slope.rotation.z = -side * gableSlopeAngle;
     for (let rafter = -2; rafter <= 2; rafter++) {
-      const sag = side === 1 && rafter === 1 ? -0.22 : 0;
       const rMesh = box(
         `house-roof-rafter-${side}-${rafter}`,
-        [roofRafterLength, 0.11, 0.1],
-        [side * (roofLateralOffset - 0.03), 3.56 + sag, 0.18 + rafter * 1.35],
+        [roofSlopeLength + ridgeOverlap, rafterThickness, 0.1],
+        [side * (roofHalfRun / 2 - Math.sin(gableSlopeAngle) * rafterInset), roofCenterY - Math.cos(gableSlopeAngle) * rafterInset, houseCenterZ + rafter * (roofLengthZ - 0.24) / 4],
         wood,
         roofGroup,
       );
-      rMesh.rotation.z = -side * gableSlopeAngle + (sag !== 0 ? 0.1 : 0);
+      rMesh.rotation.z = -side * gableSlopeAngle;
     }
   }
-  box('house-thatch-ridge-bundle', [0.24, 0.22, roofLengthZ + 0.12], [0, roofPeakY, 0.18], concreteDark, roofGroup);
+  box('house-thatch-ridge-bundle', [0.24, 0.22, roofLengthZ + 0.12], [0, roofPeakY, houseCenterZ], concreteDark, roofGroup);
+  clampSegment(
+    new THREE.Vector3(2.7, roofPeakY - roofRise * 2.7 / roofHalfRun - 0.14, houseCenterZ + (roofLengthZ - 0.24) / 4),
+    new THREE.Vector3(3.35, roofPeakY - roofRise * 3.35 / roofHalfRun - 0.38, houseCenterZ + (roofLengthZ - 0.24) / 4 + 0.06),
+    0.035,
+    0.045,
+    wood,
+    'house-roof-sag-splinter',
+    roofGroup,
+    own,
+  );
   const collapseHole = mesh('house-roof-collapse-hole', own(new THREE.CircleGeometry(0.42, 7)), charScar, roofGroup, false);
-  collapseHole.position.set(1.4, 3.4, 1.0);
-  collapseHole.rotation.set(-H / 2 - gableSlopeAngle, 0, 0);
+  const roofNormal = new THREE.Vector3(Math.sin(gableSlopeAngle), Math.cos(gableSlopeAngle), 0);
+  collapseHole.position.set(1.4, roofPeakY - roofRise * 1.4 / roofHalfRun, houseCenterZ + 0.8).addScaledVector(roofNormal, roofThickness / 2 + 0.002);
+  collapseHole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), roofNormal);
   collapseHole.castShadow = false;
-  box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseFrontZ + 0.62], bamboo, house);
-  box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseBackZ - 0.62], bamboo, house);
+  box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofFrontZ - 0.02], bamboo, house);
+  box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofBackZ - 0.02], bamboo, house);
 
   const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
   const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);

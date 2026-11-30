@@ -42,6 +42,54 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     }
   });
 
+  it('keeps the spawn approach clear while the grounded cart stays solid and its paper remains reachable', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const cart = world.scene.getObjectByName('broken-wooden-cart')!;
+      const cartBounds = new THREE.Box3().setFromObject(cart);
+      const gate = world.targets.find(target => target.id === 'village-gate')!;
+      const note = world.targets.find(target => target.id === 'map-note')!;
+      expect(cartBounds.max.x).toBeLessThanOrEqual(-0.45);
+      expect(1.265 - cartBounds.max.x).toBeGreaterThanOrEqual(0.9);
+
+      const player = new PlayerController();
+      player.reset(world.spawn);
+      player.keys.add('KeyW');
+      for (let i = 0; i < 50; i++) advancePlayer(player, 0.05, world.colliders, true);
+      expect(player.camera.position.z).toBeLessThan(0.1);
+      expect(player.camera.position.distanceTo(gate.position)).toBeLessThanOrEqual(gate.reach!);
+      expect(player.camera.position.distanceTo(note.position)).toBeLessThanOrEqual(note.reach!);
+      expect(note.position.distanceTo(note.object.getWorldPosition(new THREE.Vector3()))).toBeLessThan(0.00001);
+
+      const solid = new PlayerController();
+      solid.reset({ position: [cartBounds.getCenter(new THREE.Vector3()).x, 1.6, 2.6], yaw: 0, pitch: 0, crouching: false });
+      solid.keys.add('KeyW');
+      for (let i = 0; i < 60; i++) advancePlayer(solid, 0.05, world.colliders, true);
+      expect(solid.camera.position.z).toBeGreaterThanOrEqual(cartBounds.max.z + 0.23 - 0.001);
+
+      for (const name of ['cart-wooden-wheel-left', 'cart-broken-wheel-right', 'cart-broken-frame-rest']) {
+        const support = world.scene.getObjectByName(name)!;
+        expect(Math.abs(new THREE.Box3().setFromObject(support, true).min.y - 0.055)).toBeLessThanOrEqual(0.01);
+      }
+      const lowestDeckPoint = (object: THREE.Mesh) => {
+        object.updateMatrix();
+        const positions = object.geometry.getAttribute('position');
+        const vertex = new THREE.Vector3();
+        let minimum = Infinity;
+        for (let index = 0; index < positions.count; index++) {
+          minimum = Math.min(minimum, vertex.fromBufferAttribute(positions, index).applyMatrix4(object.matrix).y);
+        }
+        return minimum;
+      };
+      for (const name of ['map-note', 'cart-woven-bamboo-basket', 'cart-straw-sheaf']) {
+        expect(Math.abs(lowestDeckPoint(world.scene.getObjectByName(name) as THREE.Mesh) - 0.5925)).toBeLessThanOrEqual(0.01);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
   it('builds an impoverished 1900s thatched-roof earthen cottage with exposed wattle, bamboo shutters, and rustic porch props', () => {
     const world = createWorld();
     try {
@@ -91,6 +139,100 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(eave.position.z).toBeGreaterThan(wall.position.z + 0.4);
       expect([...named.keys()].filter(name => /^house-roof-rafter-/.test(name)).length).toBeGreaterThanOrEqual(10);
       expect([...named.keys()].filter(name => /^house-thatch-layer-/.test(name)).length).toBe(0);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('seals the rear house corners, supports its feet, and joins both roof slopes and rafters to one ridge', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const house = world.scene.getObjectByName('village-house')!;
+      const inverseHouse = house.matrixWorld.clone().invert();
+      const boundsInHouse = (object: THREE.Object3D) => {
+        const bounds = new THREE.Box3();
+        const vertex = new THREE.Vector3();
+        object.traverse(child => {
+          if (!(child instanceof THREE.Mesh)) return;
+          const positions = child.geometry.getAttribute('position');
+          const matrix = inverseHouse.clone().multiply(child.matrixWorld);
+          for (let index = 0; index < positions.count; index++) {
+            bounds.expandByPoint(vertex.fromBufferAttribute(positions, index).applyMatrix4(matrix));
+          }
+        });
+        return bounds;
+      };
+      const named = (name: string) => world.scene.getObjectByName(name)!;
+      const floor = boundsInHouse(named('house-earthen-mound-plinth'));
+      const rear = boundsInHouse(named('house-back-wall'));
+      const front = boundsInHouse(named('house-front-wall-left'));
+      for (const side of [-1, 1]) {
+        const wall = boundsInHouse(named(`house-side-wall-${side}`));
+        expect(wall.min.z).toBeLessThanOrEqual(rear.max.z + 0.01);
+        expect(wall.max.z).toBeGreaterThanOrEqual(front.min.z - 0.01);
+        const origin = house.localToWorld(new THREE.Vector3(side * 2, 1.4, -3.7));
+        const direction = new THREE.Vector3(side, 0, 0).transformDirection(house.matrixWorld);
+        const hits = new THREE.Raycaster(origin, direction, 0, 2).intersectObjects(world.occluders, true);
+        expect(hits[0]?.object.name).toBe(`house-side-wall-${side}`);
+      }
+      expect(rear.min.z - floor.min.z).toBeGreaterThanOrEqual(0.02);
+      expect(floor.max.z - front.max.z).toBeGreaterThanOrEqual(0.02);
+      house.traverse(object => {
+        if (!object.name.startsWith('house-altar-leg-')) return;
+        const foot = boundsInHouse(object);
+        expect(foot.min.x - floor.min.x).toBeGreaterThanOrEqual(0.02);
+        expect(floor.max.x - foot.max.x).toBeGreaterThanOrEqual(0.02);
+        expect(foot.min.z - floor.min.z).toBeGreaterThanOrEqual(0.02);
+        expect(floor.max.z - foot.max.z).toBeGreaterThanOrEqual(0.02);
+      });
+      for (const name of ['house-earthen-mound-plinth', 'house-porch-rammed-earth-step']) {
+        const slab = named(name) as THREE.Mesh<THREE.BoxGeometry>;
+        const { width, height, depth } = slab.geometry.parameters;
+        for (const x of [-width / 2, width / 2]) {
+          for (const z of [-depth / 2, depth / 2]) {
+            expect(slab.localToWorld(new THREE.Vector3(x, -height / 2, z)).y).toBeLessThan(-0.065);
+          }
+        }
+        const slabWorld = new THREE.Box3().setFromObject(slab);
+        expect(world.colliders.some(collider => collider.equals(slabWorld))).toBe(false);
+      }
+      const porch = boundsInHouse(named('house-porch-rammed-earth-step'));
+      const cot = boundsInHouse(named('house-bamboo-cot'));
+      const jar = boundsInHouse(named('house-clay-water-jar'));
+      house.traverse(object => {
+        if (!object.name.startsWith('house-porch-post-')) return;
+        const post = boundsInHouse(object);
+        const foot = boundsInHouse(named(object.name.replace('house-porch-post-', 'house-porch-foot-stone-')));
+        expect(foot.min.y - porch.max.y).toBeGreaterThanOrEqual(-0.025);
+        expect(foot.min.y - porch.max.y).toBeLessThanOrEqual(0.01);
+        expect(post.min.y).toBeLessThanOrEqual(foot.max.y + 0.01);
+        expect(post.intersectsBox(cot) || post.intersectsBox(jar)).toBe(false);
+        expect(foot.intersectsBox(cot) || foot.intersectsBox(jar)).toBe(false);
+      });
+      const ridge = boundsInHouse(named('house-thatch-ridge-bundle'));
+      const ridgeEnds: THREE.Vector3[] = [];
+      for (const side of [-1, 1]) {
+        const slope = named(`house-thatch-base-${side}`) as THREE.Mesh<THREE.BoxGeometry>;
+        const slopeBounds = boundsInHouse(slope);
+        expect(rear.min.z - slopeBounds.min.z).toBeGreaterThanOrEqual(0.4);
+        expect(slopeBounds.max.z - front.max.z).toBeGreaterThanOrEqual(0.4);
+        const end = house.worldToLocal(slope.localToWorld(new THREE.Vector3(-side * slope.geometry.parameters.width / 2, 0, 0)));
+        expect(ridge.containsPoint(end)).toBe(true);
+        ridgeEnds.push(end);
+        for (let index = -2; index <= 2; index++) {
+          const rafter = named(`house-roof-rafter-${side}-${index}`) as THREE.Mesh<THREE.BoxGeometry>;
+          for (const direction of [-1, 1]) {
+            const end = slope.worldToLocal(rafter.localToWorld(new THREE.Vector3(direction * rafter.geometry.parameters.width / 2, rafter.geometry.parameters.height / 2, 0)));
+            expect(end.y + slope.geometry.parameters.height / 2).toBeCloseTo(0.02, 4);
+          }
+        }
+      }
+      const overlap = ridgeEnds[0]!.x - ridgeEnds[1]!.x;
+      expect(overlap).toBeGreaterThanOrEqual(0.03);
+      expect(overlap).toBeLessThanOrEqual(0.05);
+      expect(named('house-eave-fascia-timber-front').position.y).toBeCloseTo(named('house-eave-fascia-back').position.y, 5);
+      expect(named('house-eave-fascia-timber-front').position.y).toBeCloseTo(named('house-porch-bamboo-purlin').position.y, 5);
     } finally {
       world.dispose();
     }

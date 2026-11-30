@@ -1,0 +1,117 @@
+Bạn là Claude reviewer độc lập, chỉ đọc, không dùng tool và không sửa tệp. Trả lời tiếng Việt.
+MGL-VIS-01: user yêu cầu tự động sửa từng phần hình ảnh, chụp gameplay thật, Claude nhìn ảnh rồi PASS/BLOCKED, tự làm tiếp.
+Hai ảnh đính kèm là gameplay thật MA GIẤU — LẠC, đầu xóm: ảnh 05 ở spawn nhìn cổng/xe kéo/nhà; ảnh 06 đi bộ W 1.8s tới cổng. Flashlight đang bật. Runtime source hashes được ghi kèm. Không phải preview legacy.
+A. Hãy nhận xét trực tiếp những chi tiết NHÌN THẤY trong hai ảnh để chứng minh đã nhận nội dung ảnh: tỷ lệ, tạo hình cổng/xe kéo, ma mị, viền mực toàn cảnh, cel-shading phẳng 2–4 bậc, đèn pin chủ đạo và palette sepia→đen. Chỉ ra lỗi có vị trí ảnh, mức độ P0/P1/P2 và tiêu chí sửa. Chưa thấy chi tiết nào thì ghi chưa đủ bằng chứng, không suy đoán. Kết luận VISUAL_BASELINE: PASS hoặc BLOCKED, đây không phải Gate toàn game.
+B. PRE-REVIEW riêng đúng phần tiếp theo MGL-VIS-01A — sửa resize framebuffer (owner02, chỉ main.ts): đã tái hiện từ gameplay 1200×2029 sang1280×800, màn 3D đen trong khi HUD còn; console GL_INVALID_FRAMEBUFFER_OPERATION: Attachments are not all the same size. Sau reload ở1280×800 cảnh trở lại.
+Cách làm dự kiến: rà pipeline EffectComposer (có2 render targets, depthTexture), sửa vòng đời đồng bộ color/depth/normal và uniform tham chiếu đúng buffer mỗi frame/khi resize; khởi tạo ShaderPass tránh clone texture render-target. Không đổi shader phong cách ở phần A này. Không đổi gameplay/camera-pose/door angles/colliders/occluders,save,offline. Không thêm debug runtime hoặc đổi contract. Dispose sạch toàn bộ tài nguyên mới/cũ đúng ownership.
+Tiêu chí: ảnh thực ở1280×800→960×640→1280×800 vẫn có cảnh/viền/đèn, HUD bình thường; không GL/framebuffer warning mới; cảnh không lệch depth khi di chuyển; typecheck,29 tests,UI checker đềuExit0; QA điều khiển/cửa E/Q được; ghi hash+ảnh trước/sau. Không coi fix kỹ thuật là visualPASS.
+Hãy nhận diện điểm mơ hồ/rủi ro/thiếu tiêu chí và kết luận PRE_REVIEW_MGL_VIS_01A: PASS hoặc BLOCKED. Nếu PASS có điều kiện, các điều kiện phải nêu cụ thể để triển khai. Chỉ review đề xuất, không cần tool để tự kiểm mã. Dưới đây là đoạn mã thực hiện tại.
+
+  player.reset(world.spawn);
+  world.scene.add(player.camera);
+  const flashlight = createFlashlight(player.camera, world.scene);
+
+  const drawingSize = new THREE.Vector2();
+  renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+  renderer.getDrawingBufferSize(drawingSize);
+  const initialW = Math.max(1, drawingSize.x);
+  const initialH = Math.max(1, drawingSize.y);
+
+  const beautyDepth = new THREE.DepthTexture(initialW, initialH, THREE.UnsignedIntType);
+  beautyDepth.minFilter = THREE.NearestFilter;
+  beautyDepth.magFilter = THREE.NearestFilter;
+  const beautyTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: beautyDepth,
+  });
+  const normalTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+  });
+  const normalMaterial = new THREE.MeshNormalMaterial();
+
+  const composer = new EffectComposer(renderer, beautyTarget);
+  composer.setPixelRatio(1);
+  composer.setSize(initialW, initialH);
+  composer.addPass(new RenderPass(world.scene, player.camera));
+
+  const inkSepiaPass = new ShaderPass({
+    uniforms: {
+      tDiffuse: { value: null },
+      tNormal: { value: normalTarget.texture },
+      tDepth: { value: beautyDepth },
+      uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
+      uCameraNear: { value: player.camera.near },
+      uCameraFar: { value: player.camera.far },
+      uOutlineThickness: { value: 2.6 },
+      uNormalThreshold: { value: 0.3 },
+      uDepthThreshold: { value: 0.012 },
+    },
+    vertexShader: `
+
+
+  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const resize = () => {
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.getDrawingBufferSize(drawingSize);
+    const w = Math.max(1, drawingSize.x);
+    const h = Math.max(1, drawingSize.y);
+    composer.setSize(w, h);
+    normalTarget.setSize(w, h);
+    inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
+    player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
+    player.camera.updateProjectionMatrix();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+
+        obj.visible = false;
+        hiddenForOutline.push(obj);
+      }
+    });
+    world.scene.overrideMaterial = normalMaterial;
+    renderer.setRenderTarget(normalTarget);
+    renderer.clear();
+    renderer.render(world.scene, player.camera);
+    world.scene.overrideMaterial = previousOverride;
+    for (const obj of hiddenForOutline) obj.visible = true;
+    renderer.setRenderTarget(null);
+    inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
+    inkSepiaPass.uniforms.tDepth.value = beautyTarget.depthTexture;
+    composer.render();
+    frameId = requestAnimationFrame(frame);
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      inkSepiaPass.dispose();
+      composer.dispose();
+      beautyDepth.dispose();
+      beautyTarget.dispose();
+      normalTarget.dispose();
+      normalMaterial.dispose();
+      renderer.dispose();
+      canvas.remove();
+      overlay.remove();

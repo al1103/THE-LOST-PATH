@@ -1,0 +1,121 @@
+PRE-REVIEW RIÊNG MGL-VIS-01B3 — kết cấu nhà/cột/mái. Claude độc lập, chỉđọcstdin, khôngtool/khôngsửatệp; trảlời tiếngViệt tốiđa600từ. Userđãyêucầutựlàmliêntục vàdừngchụp/gửiảnhmới;AGENTSđãghingoạilệ. Review kếhoạchmã/hìnhhọc,khôngkývisualPASS/Gate.
+Owner03 chỉworld/index.ts vàworld.test.ts, triểnkhaiSAUB2xe/cổngxong. B2táchtácvụvàtestsriêng;khôngsửaA/B1mainhayflashlight.
+ĐúngphầnB3: sửa nền/tườngbên/máinóc/đà hiên củaNHÀCHÍNH. Hiện frontZ=2.4,backZ=-4.2,depth6.6 nhưng tườngbêndàidepth đặtcenter0→hở.79m ởtườngsau;plinthcũngcenter0→chânbànthờsaunằmngoàinền;mái center.18dài8.15thòtrướcthiếuphủsau,nóc4.28khôngnối2slopeend4.43/4.38,thanhhiên2tầngy2.63và3.2rối.
+Cáchlàm: tham số hóa houseCenterZ=(front+back)/2=-.9, floorTop/porchTop vàroofOverhang,roofEaveY/ridgeY; tườngbên/nềncenterZthốngnhất,backwall/frontdoorGIỮpose/tên/ID,roofcover cảfront/back+cóoverhang>=.4m. Giữparenthousetransform[3.8,0,-7.7],rotation[.012,0,-.026]đểkhôngđổiposecửa; giữnhàbỏhoangxiêunhẹ/cộtsờnmốc/chânbệđáloe,khôngtrởlạimái tranh.
+Roof2slope dựngtừcùngridge/eaverun: slopeLength=hypot(run,rise),angle=atan2(rise,run),centershalfway,raftertheocùnghệđiểmđỡ;chừaoverlapmỏngvớinócđểkhônghởnứtngoàichủđích. Giữmái/kèolệchmộtphầncókiểmsoát,bốtrívếtrui gãy/sagriêngmàkhôngtáchcảnóc. Fascia/đàfrontbackdựatheoeaveY,loạibỏcảmgiác2tầngthấpcaongẫunhiên; giữtênhoặccậpnhậtHẾTconsumerworld/testsđược03sởhữunếucần.
+Nền/hiên cómặttrênnhưhiệnđểkhôngđổichơi,nhưngtăngphầnchônmóngxuốngđấtđủbùparenttiltđểkhôngbayởmép;khôngbậtcolliderchomặtsàn/bậc> .12. Chânbệ/cột dựatrênmặtđỡhiên,tiếpxúc<=.01m,phầncộtchôntrongđếlàtiếpxúckếtcấuchủđíchkhôngphảixungđộtđồnộithất. Khôngdờialtar/jar/cotpháclearance;altarcontacttrênkệsửariêngB4. Mọi transformxongmớichốtcolliders,khôngthêmdebugAPI;own/disposechuẩn.
+Nghiệmthuđịnhlượng: tườngbênnốitườngsau/frontđúngsai số<=.01m,wall/altar-rearlegs footprinttrênnềnít nhất.02m margin,nóc/phủmáisau/phía trước>=.4m,hệrafter-endđỡ/roofkhônghởngoàichủđích>.01,khôngđècot/jar,đườngcửaopen>=.9m vàPlayerControllerđi qua;mesh-door/collider/occluder0/18/90khôngđổi,raycastregressionkhôngthủngtườngmới;geometry/materials/texturesdispose100%,testsfinitebounds.Typecheck,toànbộtests,UIcheckerExit0. Khôngchụp/gửiảnhmới,khôngcoitests làvisualPASS.
+Nêucácrủiro/mơhồ/tiêuchíthiếuvàchốt PRE_REVIEW_MGL_VIS_01B3: PASS/BLOCKED. Kíchthướcnóc/eavengưỡnglàquyếtđịnhtriểnkhaitronghệtham sốvàràngbuộc,khôngcầnhỏiuser. Khônggộptexture/altar/nhàxavàoB3.
+MÃ THỰC HIỆN TẠI:
+  const house = new THREE.Group();
+  house.name = 'village-house';
+  house.position.set(3.8, 0, -7.7);
+  house.rotation.set(0.012, 0, -0.026);
+  scene.add(house);
+  const wallHeight = 3.05;
+  const wallWidth = 7.4;
+  const houseDepth = 6.6;
+  const houseFrontZ = 2.4;
+  const houseBackZ = houseFrontZ - houseDepth;
+  const doorWidth = 1.08;
+  const doorHeight = 2.42;
+  const leftWidth = (wallWidth - doorWidth) / 2;
+  const porchColumnOuterX = wallWidth * 0.4696;
+  const porchColumnInnerX = wallWidth * 0.1811;
+
+  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.22, houseDepth + 0.46], [0, 0.09, 0], concreteDark, house);
+  box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], concreteWall, house, true);
+  for (const side of [-1, 1]) {
+    box(`house-side-wall-${side}`, [0.22, wallHeight, houseDepth], [side * (wallWidth / 2 - 0.11), wallHeight / 2 + 0.12, 0], concreteWall, house, true);
+  }
+  const frontWallOuterX = wallWidth / 2 - 0.27;
+  const frontWallInnerX = doorWidth / 2 + 0.13;
+  const frontWallSpan = frontWallOuterX - frontWallInnerX;
+  const frontWallCenterX = (frontWallOuterX + frontWallInnerX) / 2;
+  box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-exposed-wattle-left', [0.78, 0.68, 0.03], [-1.72, 1.12, houseBackZ + 0.12], concreteMold, house);
+  box('house-exposed-wattle-right', [0.72, 0.62, 0.03], [1.56, 0.96, houseBackZ + 0.12], concreteMold, house);
+
+  box('house-fire-scorch-scar-back', [1.9, 2.1, 0.015], [-0.4, 1.3, houseBackZ + 0.135], charScar, house, false);
+  box('house-fire-scorch-scar-side', [0.015, 1.5, 2.2], [wallWidth / 2 - 0.1, 0.95, -0.4], charScar, house, false);
+  for (let strand = 0; strand < 6; strand++) {
+    const vx = -wallWidth / 2 + 0.3 + strand * 0.42;
+    const vine = clampSegment(
+      new THREE.Vector3(vx, 0.12, houseBackZ + 0.14),
+      new THREE.Vector3(vx + (strand % 2 ? 0.22 : -0.18), 2.4 - (strand % 3) * 0.3, houseBackZ + 0.13),
+      0.012,
+      0.022,
+      deadVine,
+      `house-dead-vine-${strand}`,
+      house,
+      own,
+      false,
+    );
+    vine.castShadow = false;
+  }
+  for (const [cx, cz, rot] of [
+    [-wallWidth / 2 + 0.22, houseBackZ + 0.16, 0.2],
+    [wallWidth / 2 - 0.22, houseFrontZ + 0.08, -0.35],
+  ] as const) {
+    const web = mesh(`house-cobweb-${cx}`, own(new THREE.CircleGeometry(0.34, 7)), cobweb, house, false);
+    web.position.set(cx, wallHeight + 0.02, cz);
+    web.rotation.set(-H / 2, 0, rot);
+    web.castShadow = false;
+  }
+
+  const porch = new THREE.Group();
+  porch.name = 'house-front-porch';
+  porch.position.set(0, 0, houseFrontZ + 0.52);
+  house.add(porch);
+  box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.16, 1.15], [0, 0.08, 0], concreteDark, porch);
+  for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
+    box(`house-porch-post-${colX}`, [0.22, 2.88, 0.22], [colX, 1.62, 0.06], concretePillar, porch, true);
+    cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, 0.22, 0.06], concreteWall, porch, 8);
+    box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, 3.04, 0.06], concreteDark, porch);
+  }
+  box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, 3.12, 0.06], concreteDark, porch);
+  box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, 3.2, 0.24], concreteMold, porch);
+
+  const altar = new THREE.Group();
+  altar.name = 'house-ancestral-altar-shelf';
+
+
+  const roofGroup = new THREE.Group();
+  roofGroup.name = 'house-thatch-roof';
+  house.add(roofGroup);
+  const gableSlopeAngle = 0.34;
+  const roofPeakY = 4.28;
+  const roofLengthZ = houseDepth + 1.55;
+  const roofSlopeWidth = wallWidth * 0.61;
+  const roofRafterLength = wallWidth * 0.59;
+  const roofLateralOffset = wallWidth * 0.284;
+  for (const side of [-1, 1]) {
+    const sagShift = side === 1 ? -0.16 : 0;
+    const slope = box(`house-thatch-base-${side}`, [roofSlopeWidth, 0.14, roofLengthZ], [side * roofLateralOffset, 3.68 + sagShift, 0.18], concreteMold, roofGroup);
+    slope.rotation.z = -side * gableSlopeAngle + (side === 1 ? -0.05 : 0);
+    for (let rafter = -2; rafter <= 2; rafter++) {
+      const sag = side === 1 && rafter === 1 ? -0.22 : 0;
+      const rMesh = box(
+        `house-roof-rafter-${side}-${rafter}`,
+        [roofRafterLength, 0.11, 0.1],
+        [side * (roofLateralOffset - 0.03), 3.56 + sag, 0.18 + rafter * 1.35],
+        wood,
+        roofGroup,
+      );
+      rMesh.rotation.z = -side * gableSlopeAngle + (sag !== 0 ? 0.1 : 0);
+    }
+  }
+  box('house-thatch-ridge-bundle', [0.24, 0.22, roofLengthZ + 0.12], [0, roofPeakY, 0.18], concreteDark, roofGroup);
+  const collapseHole = mesh('house-roof-collapse-hole', own(new THREE.CircleGeometry(0.42, 7)), charScar, roofGroup, false);
+  collapseHole.position.set(1.4, 3.4, 1.0);
+  collapseHole.rotation.set(-H / 2 - gableSlopeAngle, 0, 0);
+  collapseHole.castShadow = false;
+  box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseFrontZ + 0.62], bamboo, house);
+  box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseBackZ - 0.62], bamboo, house);
+
+  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
+  const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);
+  porchLight.name = 'house-porch-oil-lantern-glow';
+  porchLamp.add(porchLight);
+  lanternLights.push({ light: porchLight, base: 12.5, phase: 1.9 });

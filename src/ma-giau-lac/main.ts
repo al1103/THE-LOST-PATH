@@ -81,15 +81,16 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   const normalMaterial = new THREE.MeshNormalMaterial();
 
   const composer = new EffectComposer(renderer, beautyTarget);
+  const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
   composer.setPixelRatio(1);
   composer.setSize(initialW, initialH);
   composer.addPass(new RenderPass(world.scene, player.camera));
 
-  const inkSepiaPass = new ShaderPass({
+  const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
     uniforms: {
       tDiffuse: { value: null },
       tNormal: { value: normalTarget.texture },
-      tDepth: { value: beautyDepth },
+      tDepth: { value: composer.readBuffer.depthTexture },
       uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
       uCameraNear: { value: player.camera.near },
       uCameraFar: { value: player.camera.far },
@@ -159,11 +160,24 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         float vignette = smoothstep(0.95, 0.25, dot(centered, centered) * 1.25);
         graded *= mix(0.65, 1.0, vignette);
 
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
         vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
         gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
       }
     `,
-  });
+  }));
   composer.addPass(inkSepiaPass);
   const audio: GameAudio = createAudio();
   const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
@@ -310,6 +324,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     const w = Math.max(1, drawingSize.x);
     const h = Math.max(1, drawingSize.y);
     composer.setSize(w, h);
+    for (const depth of beautyDepths) {
+      if (depth.image.width !== w || depth.image.height !== h) {
+        depth.image.width = w;
+        depth.image.height = h;
+        depth.needsUpdate = true;
+      }
+    }
     normalTarget.setSize(w, h);
     inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
     player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
@@ -390,7 +411,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     for (const obj of hiddenForOutline) obj.visible = true;
     renderer.setRenderTarget(null);
     inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
-    inkSepiaPass.uniforms.tDepth.value = beautyTarget.depthTexture;
+    inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
     composer.render();
     frameId = requestAnimationFrame(frame);
   }
@@ -413,8 +434,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       ui.dispose();
       inkSepiaPass.dispose();
       composer.dispose();
-      beautyDepth.dispose();
-      beautyTarget.dispose();
+      for (const depth of beautyDepths) depth.dispose();
       normalTarget.dispose();
       normalMaterial.dispose();
       renderer.dispose();

@@ -44,10 +44,55 @@ function checkAgentReviews() {
   return ok ? 0 : 1;
 }
 
+function checkNarrativeGuards() {
+  const reviewDir = resolve(process.cwd(), 'docs/reviews/ma-giau-lac');
+  let ok = true;
+
+  if (existsSync(reviewDir)) {
+    const debates = readdirSync(reviewDir).filter(name => /^narrative-debate-.*\.md$/.test(name)).sort();
+    for (const file of debates) {
+      const body = readFileSync(resolve(reviewDir, file), 'utf8');
+      const rounds = body.match(/^#{2,3}\s*(Vòng|Round)\s+\d+/gmi) ?? [];
+      if (rounds.length > 2) {
+        console.error(`  ❌ ${file} vượt giới hạn tối đa 2 vòng phản biện (${rounds.length} vòng) — 00/người dùng phải chốt ngay.`);
+        ok = false;
+      } else {
+        console.log(`  ✅ ${file}: ${rounds.length}/2 vòng hợp lệ.`);
+      }
+    }
+  }
+
+  const hudFiles = [resolve(process.cwd(), 'src/ma-giau-lac/main.ts')];
+  const contentDir = resolve(process.cwd(), 'src/ma-giau-lac/content');
+  if (existsSync(contentDir)) {
+    for (const entry of readdirSync(contentDir)) {
+      if (entry.endsWith('.ts') && !entry.endsWith('.test.ts')) hudFiles.push(resolve(contentDir, entry));
+    }
+  }
+
+  const maxHudChars = 160;
+  for (const file of hudFiles) {
+    if (!existsSync(file)) continue;
+    const text = readFileSync(file, 'utf8');
+    const matches = [...text.matchAll(/(?:_OBJECTIVE\s*=\s*|ui\.toast\()\s*(['"`])((?:\\.|(?!\1).)*)\1/g)];
+    for (const match of matches) {
+      const value = match[2];
+      if (value.length > maxHudChars) {
+        console.error(`  ❌ Chuỗi HUD/toast quá dài (${value.length} > ${maxHudChars} ký tự) trong ${file}: "${value.slice(0, 60)}..."`);
+        ok = false;
+      }
+    }
+  }
+
+  if (ok) console.log(`  ✅ Độ dài HUD/toast đạt chuẩn (≤ ${maxHudChars} ký tự) và không vượt trần 2 vòng phản biện.`);
+  return ok ? 0 : 1;
+}
+
 const CHECKS = [
   { id: 'typecheck', label: 'Kiểu TypeScript (02/chung)', command: 'npm run typecheck' },
   { id: 'unit', label: 'Unit test & Test chéo 02×03 (vitest)', command: 'npm test' },
   { id: 'ui', label: 'Hợp đồng UI tiếng Việt (04)', command: 'node src/ma-giau-lac/ui/check-ui.mjs' },
+  { id: 'narrative', label: 'Giới hạn vòng phản biện 01×09 & độ dài HUD', run: checkNarrativeGuards },
   { id: 'e2e', label: 'Hành trình E2E thật (05)', command: 'npm run test:e2e' },
   { id: 'reviews', label: 'Biên bản kiểm toán 07 & cổng mốc 08', run: checkAgentReviews },
 ];

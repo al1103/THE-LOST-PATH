@@ -92,6 +92,19 @@
       "writePaths": [
         "docs/reviews/ma-giau-lac/milestone-*-review.md"
       ]
+    },
+    {
+      "code": "09",
+      "id": "01a22810-4b16-7a04-9c14-9d70e5040009",
+      "name": "Narrative Critic & Storyline Devil's Advocate",
+      "role": "Read-Only Storyline, Clue Logic & Horror Pacing Critic (01 ↔ 09 before Claude)",
+      "mode": "read-only-critic",
+      "reportsTo": "00",
+      "instructions": "docs/agents/09-narrative-critic.md",
+      "claudeSubagent": ".claude/agents/mgl-narrative-critic.md",
+      "writePaths": [
+        "docs/reviews/ma-giau-lac/narrative-debate-*.md"
+      ]
     }
   ],
   "governancePolicy": {
