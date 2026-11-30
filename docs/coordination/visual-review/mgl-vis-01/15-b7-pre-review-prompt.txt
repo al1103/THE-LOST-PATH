@@ -1,0 +1,367 @@
+You are an independent PRE-IMPLEMENTATION reviewer. No tools are available. Do not output fake Tool/Read/Grep calls, do not promise future inspection. All necessary code and evidence are supplied. Review ONLY the named part/current proposal. Identify ambiguity, risks, missing criteria and return an explicit final PASS or BLOCKED for implementing this proposal. Images will be reviewed by the implementing coordinator, not Claude. Do not claim visual PASS or milestone acceptance. Runtime is an offline Three.js first-person horror game. Preserve contracts, save key, ghost fairness, real 0/18/90 hinged doors and collider/occluder sync, resource disposal. Fullsize viewmodel only; no scaling workaround. Reply in Vietnamese, concise.
+
+PART MGL-VIS-01B7: fix user-visible vegetation/prop penetration of main house and unreadable altar candles. Writer03 only world/index.ts + world.test.ts. No gameplay, global shader, ambient or flashlight changes. Current world SHA256 9881c66c447d16f5ee0e41bccbcde32dfeeb48ad159e00e2b7bfa12f018c4a19.
+ACTUAL diagnosis: banana-by-house at (7.4,-.065,-9.5): trunk and 8 leaves intersect right wall, leaf penetrates1.256m inside. yard-old-haystack at(8.1,-.065,-6.2):27 triangle intersections, .104m into room. lane-right-fruit-tree at(9.4,-.065,-9.8): canopy roof/rafter intersections. Tested in-memory new locations: banana(10.3,-.065,-9.5), haystack(9.4,-.065,-5.4), tree(10.5,-.065,-12.3). All disjoint each other, distant houses, route/guideposts; house-frame bounding gap .831/.383/.808m respectively, minimum target .25m. Preserve names, geometry, ids, existing house/doors positions. Add actual geometry triangle-vs-house wall/roof/rafter regression and AABB clearance tests incl route/distant houses/neighbor props.
+CANDLE change: two altar flames currently radius.022 height.06 and shared emissive1.55 material. Make altar-only opaque warm emissive material at2.4 (ordinary local tuning range2.2–2.6), flame radius.034 (range.032–.035), height.09; bottom stays exactly candle top1.31 in altar-local; keep no outline on flame. Existing PointLight only, raise base3.6→8.5 and range4.2→2.8, altar-local position(0,1.38,.12); keep existing flicker amplitude.67 and decay2; no extra lights, no change global ambient/interior/porch lights or postprocess. Track/dispose new material once. Test contact support and light values/disposal.
+Acceptance: no triangle penetration or new invalid overlaps, minimum.25m house envelope clearance, route >=.90 remains; two flames visibly read as candles, surrounding altar props/nearby wall readable warmly at doorway and ~1m with flashlight off, flashlight still primary on / rest of house near-black. Coordinator captures real running gameplay on/off at same pose and personally opens images, no Claude images; fail→03 local-tune→retest→new images. Full project typecheck/test/UI/diff and independent07 re-audit, QA05 +08 still required. No claim tests=visualPASS.
+CURRENT relevant code:
+
+LINES171-210
+171:         } else if (pattern === 'wattle') {
+172:           const slatX = x % 16;
+173:           const slatY = y % 16;
+174:           const over = ((Math.floor(x / 16) + Math.floor(y / 16)) & 1) === 0;
+175:           const gap = slatX < 2 || slatY < 2;
+176:           let v = gap ? 78 : over ? 196 + Math.sin(y * 0.5) * 14 : 164 + Math.sin(x * 0.5) * 14;
+177:           v += grain * 0.45;
+178:           r = v * 1.04;
+179:           g = v * 0.92;
+180:           b = v * 0.71;
+181:         } else if (pattern === 'timber') {
+182:           const plankEdge = x % 24 === 0 || x % 24 === 1;
+183:           const ring = Math.sin(x * 0.85 + Math.sin(y * 0.08) * 2.4) * 16;
+184:           const rot = y > size * 0.78 ? -(y - size * 0.78) * 1.6 : 0;
+185:           const v = 188 + ring + rot + (plankEdge ? -48 : 0) + grain * 0.5;
+186:           r = v * 1.02;
+187:           g = v * 0.9;
+188:           b = v * 0.76;
+189:         } else if (pattern === 'concrete') {
+190:           const noise = concreteNoise(x, y);
+191:           const mold = THREE.MathUtils.smoothstep(noise, 0.38, 0.7);
+192:           let wet = 0;
+193:           for (const streak of wetStreaks) {
+194:             const offset = (concreteNoise(x + 17, y + 31) - 0.5) * size * 0.06;
+195:             const distance = Math.abs(wrap(x - streak.x - offset + period / 2, period) - period / 2);
+196:             const vertical = Math.abs(wrap(y - streak.y + period / 2, period) - period / 2) / period;
+197:             wet += Math.exp(-((distance / streak.width) ** 2)) * THREE.MathUtils.smoothstep(0.38 - vertical, 0, 0.25);
+198:           }
+199:           const v = 199 + (noise - 0.5) * 30 + grain * 0.12 - mold * 91 - wet * 22 - cracks![wrap(y, period) * size + wrap(x, period)] * 48;
+200:           r = v * 0.96;
+201:           g = v * 0.94;
+202:           b = v * 0.88 - mold * 3;
+203:         } else {
+204:           const puddle = Math.sin(x * 0.13) * Math.cos(y * 0.15) > 0.66 ? -36 : 0;
+205:           const pebble = random() > 0.985 ? 36 : random() < 0.015 ? -44 : 0;
+206:           const v = 184 + grain + puddle + pebble;
+207:           r = v * 1.01;
+208:           g = v * 0.93;
+209:           b = v * 0.8;
+210:         }
+LINES291-367
+291:   const ground = matte(0x11110f, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+292:   const lane = matte(0x1c1915, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+293:   const packedEarth = matte(0x28241e, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+294:   const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
+295:   const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
+296:   const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+297:   const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 256, 'concrete', [1, 1]) });
+298:   const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 256, 'concrete', [1, 1]) });
+299:   const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 128, 'concrete', [1, 1]) });
+300:   const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 128, 'concrete', [1, 1]) });
+301:   const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
+302:   const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
+303:   const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
+304:   const bamboo = matte(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
+305:   const bambooDry = matte(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
+306:   const thatchMain = matte(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
+307:   const thatchDark = matte(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
+308:   const thatchDry = matte(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
+309:   const rustedIron = matte(0x43352c);
+310:   const tarnishedBrass = matte(0x756042);
+311:   const hempRope = matte(0x7f6c4d);
+312:   const parchment = matte(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
+313:   const ink = matte(0x2e251c);
+314:   const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
+315:   const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
+316:   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+317:   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+318:   const foliage = matte(0x293b2c);
+319:   const foliageLight = matte(0x425538);
+320:   const bananaLeaf = matte(0x4f633e, { side: THREE.DoubleSide });
+321:   const clayJar = matte(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
+322:   const sootStone = matte(0x312e29);
+323:   const waterMaterial = matte(0x1d3a3e, {
+324:     color: 0x1d3a3e,
+325:     transparent: true,
+326:     opacity: 0.82,
+327:     side: THREE.DoubleSide,
+328:   });
+329:   const reedMaterial = matte(0x70744b);
+330:   const charScar = matte(0x100e0c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
+331:   const deadVine = matte(0x241f16);
+332:   const cobweb = matte(0xd7dbd1, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+333:   const shroudCloth = matte(0x45433e, { side: THREE.DoubleSide, map: surfaceTexture('torn-burial-shroud', 64, 'daub', [1, 2]) });
+334:   const boardedPlankMat = matte(0x241d15, { map: surfaceTexture('nailed-boarded-plank', 64, 'timber', [1, 1]) });
+335:   const ashPile = matte(0x191713);
+336:   const haunterGlint = matte(0x8fffc4, { color: 0x274436, emissive: 0x3fffa0, emissiveIntensity: 2.1 });
+337: 
+338:   function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
+339:     const lantern = new THREE.Group();
+340:     lantern.name = `${name}-cage`;
+341:     lantern.position.set(...position);
+342:     parent.add(lantern);
+343:     cylinder(`${name}-base`, 0.11, 0.13, 0.065, [0, -0.15, 0], rustedIron, lantern, 8);
+344:     cylinder(`${name}-upper-cap`, 0.075, 0.13, 0.075, [0, 0.15, 0], rustedIron, lantern, 8);
+345:     const glass = box(`${name}-glass`, [0.15, 0.22, 0.15], [0, 0, 0], lanternPane, lantern);
+346:     glass.castShadow = false;
+347:     glass.receiveShadow = false;
+348:     glass.userData.outlineParameters = { visible: false };
+349:     for (const x of [-0.082, 0.082]) {
+350:       for (const z of [-0.082, 0.082]) {
+351:         box(`${name}-cage-post-${x}-${z}`, [0.016, 0.25, 0.016], [x, 0, z], rustedIron, lantern);
+352:       }
+353:     }
+354:     const flame = mesh(`${name}-flame`, own(new THREE.ConeGeometry(0.036, 0.12, 5)), lanternFlameMat, lantern, false);
+355:     flame.position.set(0, -0.01, 0);
+356:     flame.castShadow = false;
+357:     flame.userData.outlineParameters = { visible: false };
+358:     const handle = mesh(`${name}-handle`, own(new THREE.TorusGeometry(0.105, 0.011, 5, 12, Math.PI)), tarnishedBrass, lantern, false);
+359:     handle.rotation.z = Math.PI;
+360:     handle.position.y = 0.205;
+361:     return lantern;
+362:   }
+363: 
+364:   scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.14));
+365:   const moon = new THREE.DirectionalLight(0xb2c4dc, 0.24);
+366:   moon.name = 'pale-1900s-moonlight';
+367:   moon.position.set(-6, 13.5, 9);
+LINES701-825
+701:   ] as const) {
+702:     const web = mesh(`house-cobweb-${cx}`, own(new THREE.CircleGeometry(0.34, 7)), cobweb, house, false);
+703:     web.position.set(cx, wallHeight + 0.02, cz);
+704:     web.rotation.set(-H / 2, 0, rot);
+705:     web.castShadow = false;
+706:   }
+707: 
+708:   const porch = new THREE.Group();
+709:   porch.name = 'house-front-porch';
+710:   porch.position.set(0, 0, houseFrontZ + 0.52);
+711:   house.add(porch);
+712:   box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.42, 1.15], [0, porchTop - 0.21, 0], concreteDark, porch);
+713:   const porchPostBottom = porchTop + 0.02;
+714:   const porchCapitalY = porchBeamY - 0.08;
+715:   const porchPostTop = porchCapitalY + 0.02;
+716:   for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
+717:     box(`house-porch-post-${colX}`, [0.22, porchPostTop - porchPostBottom, 0.22], [colX, (porchPostBottom + porchPostTop) / 2, 0.06], concretePillar, porch, true);
+718:     cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, porchTop + 0.11, 0.06], concreteWall, porch, 8);
+719:     box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, porchCapitalY, 0.06], concreteDark, porch);
+720:   }
+721:   box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, porchBeamY, 0.06], concreteDark, porch);
+722:   box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, porchBeamY, roofFrontZ + 0.08 - porch.position.z], concreteMold, porch);
+723: 
+724:   const altar = new THREE.Group();
+725:   altar.name = 'house-ancestral-altar-shelf';
+726:   altar.position.set(0, floorTop, houseBackZ + 0.52);
+727:   house.add(altar);
+728:   const shelfTopY = 0.95;
+729:   const shelfThickness = 0.06;
+730:   const altarLegHeight = shelfTopY - shelfThickness;
+731:   const altarVertex = new THREE.Vector3();
+732:   function restOnAltar(object: THREE.Mesh, surfaceY: number) {
+733:     object.updateMatrix();
+734:     const vertices = object.geometry.getAttribute('position');
+735:     let lowestPoint = Infinity;
+736:     for (let vertex = 0; vertex < vertices.count; vertex++) {
+737:       lowestPoint = Math.min(lowestPoint, altarVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+738:     }
+739:     object.position.y += surfaceY - lowestPoint;
+740:   }
+741:   box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
+742:   for (const lx of [-0.6, 0.6]) {
+743:     for (const lz of [-0.22, 0.22]) {
+744:       box(`house-altar-leg-${lx}-${lz}`, [0.06, altarLegHeight, 0.06], [lx, altarLegHeight / 2, lz], wood, altar);
+745:     }
+746:   }
+747:   const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+748:   altarCloth.rotation.x = -0.32;
+749:   altarCloth.position.set(0, shelfTopY - 0.15 * Math.cos(0.32), 0.3 + 0.15 * Math.sin(0.32));
+750:   const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
+751:   mirrorFrame.rotation.z = 0.05;
+752:   restOnAltar(mirrorFrame, shelfTopY);
+753:   const mirrorArchShape = new THREE.Shape();
+754:   mirrorArchShape.moveTo(-0.23, 0);
+755:   mirrorArchShape.absarc(0, 0, 0.23, H, 0, true);
+756:   mirrorArchShape.closePath();
+757:   const mirrorArchGeometry = own(new THREE.ExtrudeGeometry(mirrorArchShape, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }));
+758:   mirrorArchGeometry.translate(0, 0, -0.03);
+759:   const mirrorArch = mesh('house-altar-mirror-arch', mirrorArchGeometry, wood, mirrorFrame);
+760:   mirrorArch.position.y = 0.3;
+761:   const tabletBaseHeight = 0.045;
+762:   box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], wood, altar);
+763:   const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
+764:   ancestorTablet.position.set(0.32, 1.22, -0.18);
+765:   ancestorTablet.rotation.set(0, 0, -0.07);
+766:   restOnAltar(ancestorTablet, shelfTopY + tabletBaseHeight - 0.005);
+767:   for (let line = 0; line < 4; line++) {
+768:     box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [(line - 1.5) * 0.055, 0, 0.002], ink, ancestorTablet);
+769:   }
+770:   const trayHeight = 0.035;
+771:   box('house-altar-offering-tray', [0.3, trayHeight, 0.18], [0, shelfTopY + trayHeight / 2, 0.2], woodLight, altar);
+772:   for (const fruit of [-0.09, 0, 0.09]) {
+773:     const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
+774:     fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+775:     restOnAltar(fruitMesh, shelfTopY + trayHeight);
+776:   }
+777:   cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, shelfTopY + 0.04, 0.0], sootStone, altar, 10);
+778:   for (let stick = 0; stick < 5; stick++) {
+779:     const angle = (stick / 5) * H * 2;
+780:     const incenseStick = cylinder(
+781:       `house-altar-incense-stick-${stick}`,
+782:       0.004,
+783:       0.004,
+784:       0.26,
+785:       [Math.cos(angle) * 0.03, 1.12, Math.sin(angle) * 0.03],
+786:       bambooDry,
+787:       altar,
+788:       4,
+789:       false,
+790:     );
+791:     incenseStick.rotation.z = Math.sin(angle) * 0.1;
+792:     incenseStick.rotation.x = Math.cos(angle) * 0.1;
+793:     restOnAltar(incenseStick, shelfTopY + 0.025);
+794:   }
+795:   const candleHolderHeight = 0.22;
+796:   const candleHeight = 0.14;
+797:   const candleFlameHeight = 0.06;
+798:   for (const chanDenX of [-0.5, 0.5]) {
+799:     cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
+800:   }
+801:   for (const candleX of [-0.5, 0.5]) {
+802:     const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+803:     candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+804:     const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.022, 0.06, 5)), lanternFlameMat, altar, false);
+805:     candleFlame.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight + candleFlameHeight / 2, -0.04);
+806:     candleFlame.castShadow = false;
+807:     candleFlame.userData.outlineParameters = { visible: false };
+808:   }
+809:   const altarGlow = new THREE.PointLight(0xffa44c, 3.6, 4.2, 2);
+810:   altarGlow.name = 'house-altar-candle-glow';
+811:   altarGlow.position.set(0, 1.25, 0.15);
+812:   altar.add(altarGlow);
+813:   lanternLights.push({ light: altarGlow, base: 3.6, phase: 2.6 });
+814: 
+815:   box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
+816:   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+817:   tippedUrn.rotation.z = 1.25;
+818:   restOnAltar(tippedUrn, shelfTopY);
+819:   const shroudShape = new THREE.Shape();
+820:   shroudShape.moveTo(-0.32, 0);
+821:   shroudShape.lineTo(0.32, 0);
+822:   shroudShape.lineTo(0.27, -0.58);
+823:   shroudShape.lineTo(0.14, -0.46);
+824:   shroudShape.lineTo(0.03, -0.64);
+825:   shroudShape.lineTo(-0.11, -0.44);
+LINES1089-1175
+1089:     const stem = cylinder(`pond-reed-${reed}`, 0.022, 0.04, 0.62 + (reed % 4) * 0.1, [x, 0.31, z], reedMaterial, pond, 5);
+1090:     stem.rotation.z = Math.sin(a) * -0.19;
+1091:   }
+1092:   for (let lily = 0; lily < 4; lily++) {
+1093:     const pad = mesh(`pond-lily-pad-${lily}`, own(new THREE.CircleGeometry(0.25 + lily * 0.018, 7)), foliageLight, pond, false);
+1094:     pad.rotation.x = -H / 2;
+1095:     pad.position.set(-0.75 + lily * 0.48, 0.095, -0.48 + (lily % 2) * 0.62);
+1096:   }
+1097: 
+1098:   function haystack(name: string, x: number, z: number) {
+1099:     const group = new THREE.Group();
+1100:     group.name = name;
+1101:     group.position.set(x, -0.065, z);
+1102:     scene.add(group);
+1103:     cylinder(`${name}-pole`, 0.055, 0.07, 2.45, [0, 1.22, 0], bambooDry, group, 6, true);
+1104:     cylinder(`${name}-lower`, 0.92, 0.78, 0.95, [0, 0.48, 0], thatchDark, group, 10, true);
+1105:     cylinder(`${name}-middle`, 0.72, 0.95, 0.88, [0, 1.22, 0], thatchMain, group, 10);
+1106:     const cap = mesh(`${name}-cap`, own(new THREE.ConeGeometry(0.76, 0.78, 10)), thatchDry, group);
+1107:     cap.position.set(0, 1.92, 0);
+1108:     return group;
+1109:   }
+1110:   haystack('yard-old-haystack', 8.1, -6.2);
+1111: 
+1112:   function tree(name: string, x: number, z: number, height: number, broad = false) {
+1113:     const group = new THREE.Group();
+1114:     group.name = name;
+1115:     group.position.set(x, -0.065, z);
+1116:     scene.add(group);
+1117:     cylinder(`${name}-trunk`, 0.16, 0.29, height * 0.58, [0, height * 0.29, 0], wood, group, 7, true);
+1118:     const crown = new THREE.Group();
+1119:     crown.name = `${name}-leaf-crown`;
+1120:     crown.position.y = height * 0.55;
+1121:     group.add(crown);
+1122:     const crownGeo = own(new THREE.IcosahedronGeometry(broad ? 1.15 : 0.91, 1));
+1123:     for (let puff = 0; puff < 5; puff++) {
+1124:       const angle = (puff / 5) * H * 2;
+1125:       const leaf = mesh(`${name}-canopy-${puff}`, crownGeo, puff % 2 ? foliageLight : foliage, crown);
+1126:       leaf.position.set(Math.cos(angle) * 0.47, (puff % 2) * 0.25, Math.sin(angle) * 0.42);
+1127:       leaf.scale.set(broad ? 1.0 : 0.84, 0.7, broad ? 0.82 : 0.76);
+1128:     }
+1129:     return group;
+1130:   }
+1131: 
+1132:   const bananaLeafShape = new THREE.Shape();
+1133:   bananaLeafShape.moveTo(0, 0);
+1134:   bananaLeafShape.bezierCurveTo(0.34, 0.2, 1.0, 0.14, 1.48, 0);
+1135:   bananaLeafShape.bezierCurveTo(1.0, -0.14, 0.34, -0.2, 0, 0);
+1136:   const bananaLeafGeometry = own(new THREE.ShapeGeometry(bananaLeafShape, 6));
+1137:   function bananaPlant(name: string, x: number, z: number, height: number) {
+1138:     const plant = new THREE.Group();
+1139:     plant.name = name;
+1140:     plant.position.set(x, -0.065, z);
+1141:     scene.add(plant);
+1142:     cylinder(`${name}-trunk`, 0.14, 0.22, height * 0.72, [0, height * 0.36, 0], foliageLight, plant, 8);
+1143:     for (let leaf = 0; leaf < 8; leaf++) {
+1144:       const blade = mesh(`${name}-blade-${leaf}`, bananaLeafGeometry, leaf % 2 ? foliageLight : bananaLeaf, plant, false);
+1145:       blade.position.set(0, height * 0.68 + (leaf % 3) * 0.045, 0);
+1146:       blade.rotation.y = (leaf / 8) * H * 2;
+1147:       blade.rotation.z = -0.12 - (leaf % 3) * 0.1;
+1148:       blade.scale.setScalar(0.82 + (leaf % 3) * 0.1);
+1149:     }
+1150:     return plant;
+1151:   }
+1152: 
+1153:   for (let stone = 0; stone < 5; stone++) {
+1154:     const step = cylinder(
+1155:       `house-yard-stepping-stone-${stone}`,
+1156:       0.22,
+1157:       0.28,
+1158:       0.08,
+1159:       [2.32 + stone * 0.27, 0.035, -2.7 - stone * 0.68],
+1160:       mossyBase,
+1161:       scene,
+1162:       7,
+1163:     );
+1164:     step.rotation.y = stone * 0.18;
+1165:   }
+1166: 
+1167:   tree('pond-banyan-silhouette', -10.5, -12.7, 5.2, true);
+1168:   tree('lane-left-fruit-tree', -4.4, -6.4, 4.2, true);
+1169:   tree('lane-right-fruit-tree', 9.4, -9.8, 4.5, true);
+1170:   tree('distant-bamboo-shadow', -5.5, -18.3, 5.6);
+1171:   bananaPlant('banana-by-house', 7.4, -9.5, 3.1);
+1172:   bananaPlant('banana-by-pond', -5.5, -9.4, 2.7);
+1173: 
+1174:   const distantFootGeometry = own(new THREE.CylinderGeometry(0.15, 0.23, 0.26, 4));
+1175:   const distantWallWidth = 3.4;
+LINES1251-1330
+1251:   return {
+1252:     scene,
+1253:     spawn,
+1254:     targets,
+1255:     colliders,
+1256:     occluders,
+1257:     update,
+1258:     dispose() {
+1259:       if (disposed) return;
+1260:       disposed = true;
+1261:       for (const door of Object.values(doorRuntimes)) door?.dispose();
+1262:       scene.clear();
+1263:       for (const geometry of geometries) geometry.dispose();
+1264:       for (const material of materials) material.dispose();
+1265:       for (const texture of textures) texture.dispose();
+1266:       geometries.clear();
+1267:       materials.clear();
+1268:       textures.clear();
+1269:       boxGeometries.clear();
+1270:       colliders.length = 0;
+1271:       occluders.length = 0;
+1272:       targets.length = 0;
+1273:     },
+1274:   };
+1275: }

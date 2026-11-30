@@ -1,0 +1,13 @@
+{
+  "baseline_origin": "docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-prompt.txt",
+  "baseline_sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+  "restore_only": "src/ma-giau-lac/flashlight/index.ts",
+  "delete_only": [
+    "src/ma-giau-lac/flashlight/contact.ts",
+    "src/ma-giau-lac/flashlight/contact.test.ts"
+  ],
+  "preserve_tests": [
+    "flashlight.test.ts",
+    "composition.test.ts"
+  ]
+}

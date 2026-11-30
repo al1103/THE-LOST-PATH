@@ -1,0 +1,97 @@
+--- src/ma-giau-lac/world/world.test.ts.before
++++ src/ma-giau-lac/world/world.test.ts
+@@ -439,6 +439,94 @@
+       expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
+       expect(named.has('house-porch-oil-lantern-flame')).toBe(true);
+       expect(named.has('house-porch-oil-lantern-glow')).toBe(true);
++    } finally {
++      world.dispose();
++    }
++  });
++
++  it.each([2, 4, 10, 30, 60])('hits the exact closed gate seam after 2.2 logical seconds walking from spawn at %i FPS', fps => {
++    const world = createWorld();
++    try {
++      const gate = world.targets.find(target => target.id === 'village-gate')!;
++      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
++      const player = new PlayerController();
++      player.reset(world.spawn);
++      player.keys.add('KeyW');
++      let remaining = 2.2;
++      while (remaining > Number.EPSILON) {
++        const elapsed = Math.min(1 / fps, remaining);
++        advancePlayer(player, elapsed, world.colliders, true);
++        remaining -= elapsed;
++      }
++      expect(player.camera.position.x).toBe(0);
++      expect(player.camera.position.y).toBe(1.6);
++      expect(player.camera.position.z).toBeCloseTo(0.44, 12);
++      expect(player.yaw).toBe(0);
++      expect(player.pitch).toBe(0);
++      world.scene.updateMatrixWorld(true);
++      const bounds = leaves.map(leaf => new THREE.Box3().setFromObject(leaf, true));
++      expect(bounds[0].max.x === 0).toBe(true);
++      expect(bounds[1].min.x === 0).toBe(true);
++      const ray = new THREE.Raycaster();
++      ray.setFromCamera(new THREE.Vector2(0, 0), player.camera);
++      ray.far = 2.5;
++      const hits = ray.intersectObject(gate.object, true);
++      expect(new Set(hits.map(hit => hit.object))).toEqual(new Set(leaves));
++      for (const hit of hits) {
++        expect(hit.object.visible).toBe(true);
++        expect(hit.distance).toBeLessThanOrEqual(gate.reach!);
++      }
++    } finally {
++      world.dispose();
++    }
++  });
++
++  it('keeps actual gate panels, stable colliders, and opaque leaves synchronized at 0, 18, and 90 degrees', () => {
++    const world = createWorld();
++    try {
++      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
++      const pivots = ['left', 'right'].map(side => world.scene.getObjectByName(`door-village-gate-${side}`)!);
++      const colliders = leaves.map(leaf => world.colliders.find(collider => collider.equals(new THREE.Box3().setFromObject(leaf)))!);
++      const colliderRefs = [...world.colliders];
++      const occluderRefs = [...world.occluders];
++      const ray = new THREE.Raycaster(new THREE.Vector3(0, 1.6, 0.44), new THREE.Vector3(0, 0, -1), 0, 2.5);
++      const passage = new THREE.Box3(new THREE.Vector3(-0.45, 0.2, -1.5), new THREE.Vector3(0.45, 1.7, -1.2));
++      expect(colliders.every(Boolean)).toBe(true);
++      for (const degrees of [0, 18, 90]) {
++        const state = { phase: 'playing', doors: {
++          'village-gate': { open: degrees === 90 }, 'house-front': { open: false },
++        } } as never;
++        for (let frame = 0; frame < 600; frame++) world.update(1 / 60, {
++          state, peekingDoorId: degrees === 18 ? 'village-gate' : null, time: frame / 60,
++        });
++        expect(world.colliders).toHaveLength(colliderRefs.length);
++        expect(world.occluders).toHaveLength(occluderRefs.length);
++        colliderRefs.forEach((collider, index) => expect(world.colliders[index]).toBe(collider));
++        occluderRefs.forEach((occluder, index) => expect(world.occluders[index]).toBe(occluder));
++        for (let index = 0; index < leaves.length; index++) {
++          const leaf = leaves[index];
++          expect(pivots[index].rotation.y).toBeCloseTo(THREE.MathUtils.degToRad(degrees * (index === 0 ? 1 : -1)), 12);
++          leaf.updateMatrix();
++          expect(leaf.matrixWorld.equals(new THREE.Matrix4().multiplyMatrices(leaf.parent!.matrixWorld, leaf.matrix))).toBe(true);
++          expect(colliders[index].equals(new THREE.Box3().setFromObject(leaf, true))).toBe(true);
++          expect(world.occluders.filter(object => object === leaf)).toHaveLength(1);
++        }
++        expect(colliders.some(collider => collider.intersectsBox(passage))).toBe(degrees !== 90);
++        const hits = ray.intersectObjects(leaves);
++        if (degrees === 0) {
++          expect(new Set(hits.map(hit => hit.object))).toEqual(new Set(leaves));
++          expect(colliders[0].max.x === 0).toBe(true);
++          expect(colliders[1].min.x === 0).toBe(true);
++        } else {
++          expect(hits).toHaveLength(0);
++        }
++        const player = new PlayerController();
++        player.reset({ position: [0, 1.6, -0.5], yaw: 0, pitch: 0, crouching: false });
++        player.keys.add('KeyW');
++        for (let frame = 0; frame < 80; frame++) advancePlayer(player, 0.05, world.colliders, true);
++        if (degrees === 90) expect(player.camera.position.z).toBeLessThan(-2.5);
++        else expect(player.camera.position.z).toBeGreaterThan(-1.35);
++      }
+     } finally {
+       world.dispose();
+     }

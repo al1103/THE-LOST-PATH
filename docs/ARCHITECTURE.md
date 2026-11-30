@@ -38,6 +38,14 @@ src/ma-giau-lac/
 - `world/`, `flashlight/`, `ui/`, `audio/` chỉ giao tiếp với nhau thông qua `main.ts` và kiểu dữ liệu trong `contracts.ts`.
 - **Cấm tuyệt đối** import bất kỳ tệp nào nằm ngoài `src/ma-giau-lac/` (trừ thư viện `three`).
 
+### 2.1. Hợp đồng truyện và tiến trình vật chứng — MGL-NAR-02A
+
+- `contracts.ts` định nghĩa `StoryClueId`, `RunClueId`, `LANDMARK_CLUES`, `ClueDefinition`, `NameChoiceId` và `NameChoiceDefinition`. Ba vật chứng lần lượt là `clue-well-youngest` tại `well`, `clue-yard-household` tại `communal-yard`, `clue-pond-brothers` tại `pond`. `paper-map` là họa đồ tùy chọn, không phải vật chứng thứ tư và không khóa việc đọc giấy giếng.
+- `core/progression.ts` xuất `collectStoryClue(state, id)`. Hàm sao chép độc lập state, không sửa đầu vào; kiểm tra phase trước, rồi đã nhận, rồi dấu mốc kế tiếp. Kết quả là `unavailable`, `repeat`, `collected` hoặc `out-of-order`. Chỉ `collected` thêm đúng một vật chứng, một dấu mốc và cập nhật checkpoint tương ứng; dấu mốc cuối là `pond`, không tự chuyển sang `shrine`. Hàm không chứa văn bản hiển thị, DOM, Three.js, âm thanh hoặc tác dụng phụ.
+- Save giữ nguyên khóa `ma-giau-lac-save-v1`, product và version `1`. `completedLandmarks` phải là tiền tố đúng thứ tự; tập story clue phải khớp chính xác các dấu mốc ấy, không thiếu, thừa, lạ hoặc trùng. Thứ tự trong mảng `clues` không quyết định tiến trình; `paper-map` có thể có hoặc không và ở bất kỳ vị trí nào. Save gate do bản runtime trước tạo vẫn hợp lệ; không chuyển ID ngoại lai thành vật chứng.
+- `cloneRunState()` được xuất từ `core/state.ts` để progression dùng lại; state không import ngược progression. Retry giữ vật chứng, dấu mốc, checkpoint và thời gian đã kiếm, đồng thời đặt lại cửa, nguy hiểm tạm và lý do chết. Vị trí hồi sinh đúng checkpoint, reader/nhật ký, tương tác vật chứng, ma, miếu và kết thúc vẫn cần các phần tích hợp cùng kiểm thử riêng; tầng dữ liệu này không chứng minh hành trình đã hoạt động hoặc Gate đã đạt.
+- Các lựa chọn tên chỉ có ID và nhãn; dữ liệu cho UI không mang `isCorrect`. Văn bản thuần dữ liệu thuộc `content/**` do `01` sở hữu sau khi hợp đồng đã chốt. Không truyền toàn bộ nội dung chưa mở khóa vào snapshot hiển thị.
+
 ## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
 
 | Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |

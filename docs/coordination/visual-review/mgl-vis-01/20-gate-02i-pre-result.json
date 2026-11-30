@@ -1,0 +1,125 @@
+{
+  "exitCode": 0,
+  "results": [
+    {
+      "duration_api_ms": 124074,
+      "stop_reason": "end_turn",
+      "session_id": "6cad458a-84e6-442a-9266-113e7eabe56c",
+      "total_cost_usd": 0.3700948,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 68038,
+        "cache_read_input_tokens": 8744,
+        "output_tokens": 9619,
+        "output_tokens_details": {
+          "thinking_tokens": 7216
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 68038,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 9619,
+            "cache_read_input_tokens": 8744,
+            "cache_creation_input_tokens": 68038,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 68038
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 9619,
+          "cacheReadInputTokens": 8744,
+          "cacheCreationInputTokens": 68038,
+          "webSearchRequests": 0,
+          "costUSD": 0.3700948,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "thinkingTokens": 7216,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 68038,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 1,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "# Đánh giá độc lập PRE — MGL-GATE-02I\n\n**Kết luận: PASS** (có điều kiện — xem các điểm bắt buộc làm rõ bên dưới trước khi triển khai).\n\n## Đối chiếu nguồn\n\nHash `main.ts` và `contracts.ts` dán kèm khớp với SHA nêu trong proposal (`7c9038b...`, `e693001...`). `world/index.ts` dán kèm là `b48d40ce...` — đúng là hash SAU-03I được proposal xác nhận là nguồn hiện tại (proposal có nói rõ hash `0bc7052f...` trong mục 1 là dữ liệu chẩn đoán TRƯỚC-03I, không phải nguồn dùng để triển khai — điểm này nhất quán, không phải lỗi). Cấu trúc `doors.ts`/`world/index.ts` khớp với giả định của API (occluder là `panel` mesh con của `leafGroup` bên trong `group` — `group` chính là `target.object` cho `house-front`, còn với `village-gate` `target.object` là `gateDoors` (cha của cả hai `group`) nên phép duyệt \"leaf là descendant của intent.object\" hoạt động đúng với cả hai dạng.\n\n## Điểm mạnh\n\n- API `resolvePeekTarget`/`PeekIntent`/`PeekContext` tách bạch, không đụng DOM/world/UI, chỉ nhận tham chiếu qua context — đúng ranh giới lease.\n- Quy tắc \"chỉ giữ lại target đã Q nhận từ exact findTarget, không tự acquire mới từ proximity\" được đặc tả rõ và nhất quán với hành vi Q hiện có trong `main.ts` (`peekingDoorId = promptTarget.id` chỉ khi đã có `promptTarget` từ ray thật).\n- Dùng **min riêng từng leaf**, không union Box3 — đúng, vì union sẽ lấp khoảng trống giữa hai cánh cổng và làm sai kết quả \"trong khe nhưng không trong hitbox nào\".\n- Bộ test cases liệt kê (qHeld=false, non-playing, open, target removed/replaced, hidden ancestor, detached, action thiếu, occluder bị xoá, eye non-finite, các chuỗi acquire→peek→open→invalid...) khá đầy đủ, bao được phần lớn nhánh invalid thực tế.\n- Phần 6 không che giấu giới hạn đã biết (aim center vào physical leaf sau khi mở 90°) mà giao đúng cho QA/E2E xem xét riêng, không mở rộng phạm vi 02I để \"fix\" bằng proxy/sticky-target — đúng tinh thần AGENTS.md.\n- Probe reach (`/tmp/mgl-gate-peek-reach-probe.json`) dùng `createWorld` thật, không mock hitbox mới, và các ca boundary ±1e-6 cho thấy ngưỡng `<=` hoạt động đúng ý đồ.\n\n## Điểm mơ hồ / rủi ro cần làm rõ trước khi code (không đủ nghiêm trọng để BLOCKED nhưng PHẢI chốt cách hiểu)\n\n1. **Vị trí validate trong vòng frame bị diễn đạt mâu thuẫn.** Mục 4 ghi \"Mỗi frame trước world.update và sau movement: validate intent\" — nhưng trong `main.ts` hiện tại, thứ tự thật trong `frame()` là `world.update(...)` → `advancePlayer` (movement) → `flashlight.update` → tính `promptTarget`. Không có một điểm nào vừa \"trước world.update\" vừa \"sau movement\" trong cùng một frame. Cách hiểu hợp lý nhất (và khớp với cách `peekingDoorId` hiện đang là biến đóng gói cập nhật bất đồng bộ qua keydown/keyup) là: validate **ngay sau `advancePlayer`/`flashlight.update`, trước khi gán `promptTarget`**, dùng pose mới nhất; kết quả hợp lệ/không hợp lệ cập nhật biến `peekIntent`/`peekingDoorId` dùng cho lệnh gọi `world.update` của **frame kế tiếp** (độ trễ 1 frame ~16ms, không ảnh hưởng vì góc cửa đang được `damp` nội suy). Đề nghị ghi rõ cách hiểu này vào ledger trước khi `02` triển khai, để tránh người viết chọn đặt validate ở một vị trí khác (ví dụ trước `world.update` dùng pose cũ của frame trước) dẫn đến hành vi sai lệch tinh vi khó phát hiện qua test.\n2. **Occlusion do hình học khác (không phải chính cửa) không được kiểm.** Spec chỉ kiểm ancestor-visibility của leaf, không kiểm xem có vật thể khác (tường, cổng...) chắn đường ngắm giữa `eye` và leaf hay không. Với bán kính reach 2.45 m và bố cục hiện tại rủi ro này gần như không khai thác được, nhưng nên ghi nhận là giới hạn đã chấp nhận (not a raycast-based \"line of sight\" check), để không bị hiểu nhầm là lỗ hổng bỏ sót khi QA đối chiếu.\n3. **Độ trễ một frame giữa \"giữ Q\" và khi world.update áp dụng `peekingDoorId`** nên được nêu tường minh trong tiêu chí nghiệm thu unit test (ví dụ: test \"frame đầu tiên sau keydown Q, trước khi world.update chạy lại, góc cửa chưa đổi\" hay tương đương) để không bị xem là bug khi review ảnh/video sau này.\n\n## Những gì proposal làm đúng và không cần thay đổi\n\nPhạm vi ghi (`main.ts` + file mới `core/door-input.ts`/`.test.ts`), writer order (03 xong trước, 02 sau, 05 QA sau cùng trên SOURCE FREEZE), ràng buộc không đụng `findTarget`/ray chung/ngưỡng cửa, và việc không serialize `peekIntent` vào save đều phù hợp bất biến ở `docs/ARCHITECTURE.md` và nguyên tắc single-writer.\n\n**Tóm lại:** `00`/`02` có thể tự động triển khai theo proposal này, nhưng trước khi viết code phải chốt cách hiểu điểm (1) ở trên (vị trí validate trong vòng frame) và ghi lại quyết định đó vào `TASK-LEDGER.md` cùng kết luận PASS, vì đây là phần duy nhất đủ mơ hồ để hai người triển khai có thể hiểu khác nhau.",
+      "ttft_ms": 90444,
+      "type": "result",
+      "duration_ms": 124280,
+      "uuid": "12d66636-4771-4223-a260-719b1d23bad5",
+      "ttft_stream_ms": 934,
+      "time_to_request_ms": 77,
+      "first_content_frame_ms": 935,
+      "queued_turn_count": 0,
+      "result_index": 0,
+      "model_usage_since_last_result": {
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 9619,
+          "cacheReadInputTokens": 8744,
+          "cacheCreationInputTokens": 68038,
+          "webSearchRequests": 0,
+          "costUSD": 0.3700948,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "thinkingTokens": 7216,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 68038,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "credential_expires_at": "2026-12-29T01:38:25.750Z"
+    }
+  ]
+}

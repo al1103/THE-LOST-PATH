@@ -1,0 +1,52 @@
+{
+  "before": {
+    "sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "mtime_ns": 1796029267033295036
+  },
+  "after": {
+    "sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "mtime_ns": 1796029267033295036
+  },
+  "results": [
+    {
+      "name": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7981536670122296
+    },
+    {
+      "name": "npm-test",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 6.293422290997114
+    },
+    {
+      "name": "ui",
+      "command": [
+        "node",
+        "src/ma-giau-lac/ui/check-ui.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2051707499776967
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03546049998840317
+    }
+  ],
+  "old_tests_hashes_preserved": true,
+  "contact_files_absent": true
+}

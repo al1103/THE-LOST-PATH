@@ -1,0 +1,2329 @@
+{
+  "time": "2026-11-30T08:14:11.343Z",
+  "hashes": {
+    "src/ma-giau-lac/world/index.ts": "0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561",
+    "src/ma-giau-lac/world/doors.ts": "9053af3bedc7b6d7b0b04140619ba84e31ed1b4e26bdf73e25b44c5df784de32",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+  },
+  "checks": [
+    {
+      "label": "B2 straight W reaches inspect/open",
+      "pass": true
+    },
+    {
+      "label": "B2 cart-to-opposite-post clearance >= .90",
+      "pass": true,
+      "clearance": 1.744986
+    },
+    {
+      "label": "B2 central approach 0.90m unobstructed before gate",
+      "pass": true
+    },
+    {
+      "label": "B2 ground cart-wooden-wheel-left",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 ground cart-broken-wheel-right",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 ground cart-broken-frame-rest",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 deck map-note",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 deck cart-woven-bamboo-basket",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 deck cart-straw-sheaf",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B2 cart physical collider blocks approach",
+      "pass": true,
+      "stoppedZ": 2.015,
+      "expectedMinZ": 2.00915
+    },
+    {
+      "label": "B3 side-wall rear/front join -1",
+      "pass": true,
+      "wall": {
+        "min": [
+          -3.7,
+          0.12,
+          -4.2
+        ],
+        "max": [
+          -3.48,
+          3.17,
+          2.4
+        ]
+      },
+      "rearJoin": 0.11,
+      "frontJoin": 0.11
+    },
+    {
+      "label": "B3 rear-corner ray blocked -1",
+      "pass": true,
+      "hit": "house-side-wall--1"
+    },
+    {
+      "label": "B3 roof overhang front/rear >= .40 -1",
+      "pass": true,
+      "rear": 0.55,
+      "front": 0.55
+    },
+    {
+      "label": "B3 side-wall rear/front join 1",
+      "pass": true,
+      "wall": {
+        "min": [
+          3.48,
+          0.12,
+          -4.2
+        ],
+        "max": [
+          3.7,
+          3.17,
+          2.4
+        ]
+      },
+      "rearJoin": 0.11,
+      "frontJoin": 0.11
+    },
+    {
+      "label": "B3 rear-corner ray blocked 1",
+      "pass": true,
+      "hit": "house-side-wall-1"
+    },
+    {
+      "label": "B3 roof overhang front/rear >= .40 1",
+      "pass": true,
+      "rear": 0.55,
+      "front": 0.55
+    },
+    {
+      "label": "B3 all foundation bottom corners buried house-earthen-mound-plinth",
+      "pass": true,
+      "y": [
+        -0.144557,
+        -0.229275,
+        -0.348879,
+        -0.433597
+      ]
+    },
+    {
+      "label": "B3 all foundation bottom corners buried house-porch-rammed-earth-step",
+      "pass": true,
+      "y": [
+        -0.185872,
+        -0.199671,
+        -0.390194,
+        -0.403994
+      ]
+    },
+    {
+      "label": "B3 column+foot no cot/jar overlap house-porch-post--3.4750400000000004",
+      "pass": true
+    },
+    {
+      "label": "B3 base grounded/column seated house-porch-post--3.4750400000000004",
+      "pass": true,
+      "baseToPorch": -0.02,
+      "columnEmbed": 0.22
+    },
+    {
+      "label": "B3 column+foot no cot/jar overlap house-porch-post--1.34014",
+      "pass": true
+    },
+    {
+      "label": "B3 base grounded/column seated house-porch-post--1.34014",
+      "pass": true,
+      "baseToPorch": -0.02,
+      "columnEmbed": 0.22
+    },
+    {
+      "label": "B3 column+foot no cot/jar overlap house-porch-post-1.34014",
+      "pass": true
+    },
+    {
+      "label": "B3 base grounded/column seated house-porch-post-1.34014",
+      "pass": true,
+      "baseToPorch": -0.02,
+      "columnEmbed": 0.22
+    },
+    {
+      "label": "B3 column+foot no cot/jar overlap house-porch-post-3.4750400000000004",
+      "pass": true
+    },
+    {
+      "label": "B3 base grounded/column seated house-porch-post-3.4750400000000004",
+      "pass": true,
+      "baseToPorch": -0.02,
+      "columnEmbed": 0.22
+    },
+    {
+      "label": "B3 roof tip enters ridge -1",
+      "pass": true,
+      "tip": [
+        0.018901,
+        4.556538,
+        -0.9
+      ]
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,-2,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,-2,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,0,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,0,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,2,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 -1,2,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 roof tip enters ridge 1",
+      "pass": true,
+      "tip": [
+        -0.018901,
+        4.556538,
+        -0.9
+      ]
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,-2,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,-2,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,0,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,0,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,2,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 rafter bearing overlap .02 1,2,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B3 slope ridge overlap .03-.05",
+      "pass": true,
+      "overlap": 0.037803
+    },
+    {
+      "label": "B4 foot floor -0.6,-0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 leg tabletop -0.6,-0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 foot floor -0.6,0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 leg tabletop -0.6,0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 foot floor 0.6,-0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 leg tabletop 0.6,-0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 foot floor 0.6,0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 leg tabletop 0.6,0.22",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-offering-tray",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-incense-bowl",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-ash-pile",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-fallen-urn",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-tablet-base",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-mirror-frame",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-candle-holder--0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 support house-altar-candle-holder-0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-incense-bowl",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-ash-pile",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-fallen-urn",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-tablet-base",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-mirror-frame",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-offering-tray / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-ash-pile",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-fallen-urn",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-tablet-base",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-mirror-frame",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-incense-bowl / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-ash-pile / house-altar-fallen-urn",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-ash-pile / house-altar-tablet-base",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-ash-pile / house-altar-mirror-frame",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-ash-pile / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-ash-pile / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-fallen-urn / house-altar-tablet-base",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-fallen-urn / house-altar-mirror-frame",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-fallen-urn / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-fallen-urn / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-tablet-base / house-altar-mirror-frame",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-tablet-base / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-tablet-base / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-mirror-frame / house-altar-candle-holder--0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-mirror-frame / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 separate props house-altar-candle-holder--0.5 / house-altar-candle-holder-0.5",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B4 candle on holder -0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 flame on candle -0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 candle/flame coaxial -0.5",
+      "pass": true
+    },
+    {
+      "label": "B4 candle on holder 0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 flame on candle 0.5",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 candle/flame coaxial 0.5",
+      "pass": true
+    },
+    {
+      "label": "B4 fruit on tray -0.09",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 fruit footprint on tray -0.09",
+      "pass": true
+    },
+    {
+      "label": "B4 fruit on tray 0",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 fruit footprint on tray 0",
+      "pass": true
+    },
+    {
+      "label": "B4 fruit on tray 0.09",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 fruit footprint on tray 0.09",
+      "pass": true
+    },
+    {
+      "label": "B4 shroud no mirror/tablet overlap",
+      "pass": true
+    },
+    {
+      "label": "B4 tablet seated in base",
+      "pass": true,
+      "gap": -0.005
+    },
+    {
+      "label": "B4 glyph parent 0",
+      "pass": true
+    },
+    {
+      "label": "B4 glyph parent 1",
+      "pass": true
+    },
+    {
+      "label": "B4 glyph parent 2",
+      "pass": true
+    },
+    {
+      "label": "B4 glyph parent 3",
+      "pass": true
+    },
+    {
+      "label": "B4 mirror arch supported",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 shroud attached rail",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 rail covers shroud",
+      "pass": true
+    },
+    {
+      "label": "B4 cloth upper edge tabletop",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B4 cloth at front edge",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "Door mesh collider occluder closed house-front-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder closed village-gate-left-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder closed village-gate-right-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "House body closed",
+      "pass": true,
+      "stopped": [
+        3.8,
+        1.6,
+        -4.885
+      ]
+    },
+    {
+      "label": "Door mesh collider occluder peek house-front-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder peek village-gate-left-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder peek village-gate-right-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "House body peek",
+      "pass": true,
+      "stopped": [
+        3.8,
+        1.6,
+        -4.57
+      ]
+    },
+    {
+      "label": "Door mesh collider occluder open house-front-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder open village-gate-left-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "Door mesh collider occluder open village-gate-right-door-leaf",
+      "pass": true
+    },
+    {
+      "label": "House body open",
+      "pass": true,
+      "stopped": [
+        3.8,
+        1.6,
+        -10.825
+      ]
+    },
+    {
+      "label": "House peek gap ray passes actual geometry",
+      "pass": true
+    },
+    {
+      "label": "House peek wooden part blocks ray",
+      "pass": true,
+      "hit": "house-front-door-leaf"
+    },
+    {
+      "label": "House closed gap sample blocked",
+      "pass": true,
+      "hit": "house-front-door-leaf"
+    },
+    {
+      "label": "B3 open door clearance >= .90",
+      "pass": true,
+      "clearance": 0.99
+    },
+    {
+      "label": "Gate open walkthrough",
+      "pass": true,
+      "stopped": [
+        0,
+        1.6,
+        -4.325
+      ]
+    },
+    {
+      "label": "Gate peek blocks player",
+      "pass": true,
+      "stopped": [
+        0,
+        1.6,
+        -1.085
+      ]
+    },
+    {
+      "label": "B5 no mud or thatch materials 0",
+      "pass": true,
+      "forbidden": []
+    },
+    {
+      "label": "B5 no mud or thatch materials 1",
+      "pass": true,
+      "forbidden": []
+    },
+    {
+      "label": "B5 no mud or thatch materials 2",
+      "pass": true,
+      "forbidden": []
+    },
+    {
+      "label": "B5 exact fixed pose 0",
+      "pass": true
+    },
+    {
+      "label": "B5 no lane overlap 0",
+      "pass": true,
+      "laneGapX": 5.351685
+    },
+    {
+      "label": "B5 no main house overlap 0",
+      "pass": true
+    },
+    {
+      "label": "B5 no tree overlap 0",
+      "pass": true,
+      "treeOverlaps": []
+    },
+    {
+      "label": "B5 houses separate 0/1",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B5 houses separate 0/2",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B5 foundation buried 0",
+      "pass": true,
+      "foundation": {
+        "min": [
+          -1.9,
+          -0.22,
+          -1.52
+        ],
+        "max": [
+          1.9,
+          0,
+          1.52
+        ]
+      }
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-wall-0",
+      "pass": true,
+      "bounds": {
+        "min": [
+          7.879099,
+          -0.065,
+          -20.342067
+        ],
+        "max": [
+          11.720901,
+          2.785,
+          -17.257933
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-wall-0",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-0--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          8.200469,
+          -0.065,
+          -20.715745
+        ],
+        "max": [
+          8.835327,
+          0.195,
+          -20.080887
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-0--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-0--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          8.422368,
+          0.075,
+          -20.493846
+        ],
+        "max": [
+          8.613428,
+          2.875,
+          -20.302786
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-0--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-0--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          7.641801,
+          -0.065,
+          -18.217448
+        ],
+        "max": [
+          8.276659,
+          0.195,
+          -17.582589
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-0--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-0--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          7.8637,
+          0.075,
+          -17.995549
+        ],
+        "max": [
+          8.05476,
+          2.875,
+          -17.804488
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-0--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-0-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          11.323341,
+          -0.065,
+          -20.017411
+        ],
+        "max": [
+          11.958199,
+          0.195,
+          -19.382552
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-0-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-0-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          11.54524,
+          0.075,
+          -19.795512
+        ],
+        "max": [
+          11.7363,
+          2.875,
+          -19.604451
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-0-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-0-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          10.764673,
+          -0.065,
+          -17.519113
+        ],
+        "max": [
+          11.399531,
+          0.195,
+          -16.884255
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-0-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-0-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          10.986572,
+          0.075,
+          -17.297214
+        ],
+        "max": [
+          11.177632,
+          2.875,
+          -17.106154
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-0-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-closed-door-0",
+      "pass": true,
+      "bounds": {
+        "min": [
+          9.526122,
+          -0.065,
+          -17.628923
+        ],
+        "max": [
+          10.318842,
+          2.035,
+          -17.400665
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-closed-door-0",
+      "pass": true
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-0--1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-0--1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-0-1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-0-1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 gabled roof pair 0",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-wall-0",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-0--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-0--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-0-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-0-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-0--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-0-1",
+      "pass": true
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0--1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0--1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0--1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0--1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-0--1",
+      "pass": true,
+      "tip": [
+        0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-0--1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0-1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0-1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0-1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-0-1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-0-1",
+      "pass": true,
+      "tip": [
+        -0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-0-1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 primitive budget <=26 0",
+      "pass": true
+    },
+    {
+      "label": "B5 exact fixed pose 1",
+      "pass": true
+    },
+    {
+      "label": "B5 no lane overlap 1",
+      "pass": true,
+      "laneGapX": 5.658954
+    },
+    {
+      "label": "B5 no main house overlap 1",
+      "pass": true
+    },
+    {
+      "label": "B5 no tree overlap 1",
+      "pass": true,
+      "treeOverlaps": []
+    },
+    {
+      "label": "B5 houses separate 1/2",
+      "pass": true,
+      "overlap": null
+    },
+    {
+      "label": "B5 foundation buried 1",
+      "pass": true,
+      "foundation": {
+        "min": [
+          -1.9,
+          -0.22,
+          -1.52
+        ],
+        "max": [
+          1.9,
+          0,
+          1.52
+        ]
+      }
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-wall-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -11.5,
+          -0.065,
+          -22.3
+        ],
+        "max": [
+          -8.1,
+          2.785,
+          -19.9
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-wall-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-1--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -11.725269,
+          -0.065,
+          -22.705269
+        ],
+        "max": [
+          -11.074731,
+          0.195,
+          -22.054731
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-1--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-1--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -11.48,
+          0.075,
+          -22.46
+        ],
+        "max": [
+          -11.32,
+          2.875,
+          -22.3
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-1--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-1--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -11.725269,
+          -0.065,
+          -20.145269
+        ],
+        "max": [
+          -11.074731,
+          0.195,
+          -19.494731
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-1--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-1--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -11.48,
+          0.075,
+          -19.9
+        ],
+        "max": [
+          -11.32,
+          2.875,
+          -19.74
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-1--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-1-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -8.525269,
+          -0.065,
+          -22.705269
+        ],
+        "max": [
+          -7.874731,
+          0.195,
+          -22.054731
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-1-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-1-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -8.28,
+          0.075,
+          -22.46
+        ],
+        "max": [
+          -8.12,
+          2.875,
+          -22.3
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-1-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-1-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -8.525269,
+          -0.065,
+          -20.145269
+        ],
+        "max": [
+          -7.874731,
+          0.195,
+          -19.494731
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-1-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-1-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -8.28,
+          0.075,
+          -19.9
+        ],
+        "max": [
+          -8.12,
+          2.875,
+          -19.74
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-1-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-closed-door-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -9.8,
+          -0.065,
+          -19.9
+        ],
+        "max": [
+          -9,
+          2.035,
+          -19.845
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-closed-door-1",
+      "pass": true
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-1--1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-1--1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-1-1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-1-1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 gabled roof pair 1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-wall-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-1--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-1--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-1-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-1-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1--1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1--1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1--1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1--1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-1--1",
+      "pass": true,
+      "tip": [
+        0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-1--1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1-1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1-1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1-1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-1-1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-1-1",
+      "pass": true,
+      "tip": [
+        -0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-1-1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 primitive budget <=26 1",
+      "pass": true
+    },
+    {
+      "label": "B5 exact fixed pose 2",
+      "pass": true
+    },
+    {
+      "label": "B5 no lane overlap 2",
+      "pass": true,
+      "laneGapX": 6.951685
+    },
+    {
+      "label": "B5 no main house overlap 2",
+      "pass": true
+    },
+    {
+      "label": "B5 no tree overlap 2",
+      "pass": true,
+      "treeOverlaps": []
+    },
+    {
+      "label": "B5 foundation buried 2",
+      "pass": true,
+      "foundation": {
+        "min": [
+          -1.9,
+          -0.22,
+          -1.52
+        ],
+        "max": [
+          1.9,
+          0,
+          1.52
+        ]
+      }
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-wall-2",
+      "pass": true,
+      "bounds": {
+        "min": [
+          9.479099,
+          -0.065,
+          -24.942067
+        ],
+        "max": [
+          13.320901,
+          2.785,
+          -21.857933
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-wall-2",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-2--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          9.241801,
+          -0.065,
+          -24.617411
+        ],
+        "max": [
+          9.876659,
+          0.195,
+          -23.982552
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-2--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-2--1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          9.4637,
+          0.075,
+          -24.395512
+        ],
+        "max": [
+          9.65476,
+          2.875,
+          -24.204451
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-2--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-2--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          9.800469,
+          -0.065,
+          -22.119113
+        ],
+        "max": [
+          10.435327,
+          0.195,
+          -21.484255
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-2--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-2--1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          10.022368,
+          0.075,
+          -21.897214
+        ],
+        "max": [
+          10.213428,
+          2.875,
+          -21.706154
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-2--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-2-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          12.364673,
+          -0.065,
+          -25.315745
+        ],
+        "max": [
+          12.999531,
+          0.195,
+          -24.680887
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-2-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-2-1--1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          12.586572,
+          0.075,
+          -25.093846
+        ],
+        "max": [
+          12.777632,
+          2.875,
+          -24.902786
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-2-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-foot-2-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          12.923341,
+          -0.065,
+          -22.817448
+        ],
+        "max": [
+          13.558199,
+          0.195,
+          -22.182589
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-foot-2-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-post-2-1-1",
+      "pass": true,
+      "bounds": {
+        "min": [
+          13.14524,
+          0.075,
+          -22.595549
+        ],
+        "max": [
+          13.3363,
+          2.875,
+          -22.404488
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-post-2-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 transformed collider distant-village-hut-closed-door-2",
+      "pass": true,
+      "bounds": {
+        "min": [
+          11.661876,
+          -0.065,
+          -22.403507
+        ],
+        "max": [
+          12.454596,
+          2.035,
+          -22.175249
+        ]
+      }
+    },
+    {
+      "label": "B5 solid occluder distant-village-hut-closed-door-2",
+      "pass": true
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-2--1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-2--1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-2-1--1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 foot foundation distant-village-hut-foot-2-1-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 gabled roof pair 2",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-wall-2",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-2--1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-2--1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-2-1--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-post-2-1-1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-2--1",
+      "pass": true
+    },
+    {
+      "label": "B5 actual toon ramp distant-village-hut-roof-2-1",
+      "pass": true
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2--1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2--1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2--1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2--1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-2--1",
+      "pass": true,
+      "tip": [
+        0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-2--1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2-1--1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2-1--1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2-1-1,-1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 rafter bearing .02 distant-village-hut-rafter-2-1-1,1",
+      "pass": true,
+      "gap": 0
+    },
+    {
+      "label": "B5 roof ridge continuous distant-village-hut-roof-2-1",
+      "pass": true,
+      "tip": [
+        -0.01854,
+        3.857502,
+        0
+      ]
+    },
+    {
+      "label": "B5 roof front/back overhang >= .4 distant-village-hut-roof-2-1",
+      "pass": true,
+      "rear": 0.45,
+      "front": 0.45
+    },
+    {
+      "label": "B5 primitive budget <=26 2",
+      "pass": true
+    },
+    {
+      "label": "B5 shared geometry/material wall-0/wall-1/wall-2",
+      "pass": true
+    },
+    {
+      "label": "B5 shared geometry/material roof-0--1/roof-1--1/roof-2--1",
+      "pass": true
+    },
+    {
+      "label": "B5 shared geometry/material foot-0--1--1/foot-1--1--1/foot-2--1--1",
+      "pass": true
+    },
+    {
+      "label": "Dispose geometry exactly once",
+      "pass": true,
+      "count": 255
+    },
+    {
+      "label": "Dispose material exactly once",
+      "pass": true,
+      "count": 41
+    },
+    {
+      "label": "Dispose texture exactly once",
+      "pass": true,
+      "count": 23
+    },
+    {
+      "label": "Dispose clears world collections",
+      "pass": true
+    }
+  ],
+  "metrics": {
+    "B2": {
+      "approach": [
+        0,
+        1.6,
+        -0.1
+      ],
+      "noteDistance": 1.931358,
+      "gateDistance": 1.386542,
+      "cartColliderBounds": {
+        "min": [
+          -2.092516,
+          0.004997,
+          -0.381049
+        ],
+        "max": [
+          -0.479986,
+          1.085344,
+          1.77915
+        ]
+      },
+      "cartExactGeometryBounds": {
+        "min": [
+          -2.067512,
+          0.055,
+          -0.370698
+        ],
+        "max": [
+          -0.529847,
+          1.054826,
+          1.77915
+        ]
+      },
+      "cartToRightPost": 1.744986
+    },
+    "B3": {
+      "housePose": {
+        "position": [
+          3.8,
+          0,
+          -7.7
+        ],
+        "rotation": [
+          0.012,
+          0,
+          -0.026
+        ]
+      },
+      "floor": {
+        "min": [
+          -3.93,
+          -0.3,
+          -4.43
+        ],
+        "max": [
+          3.93,
+          0.2,
+          2.63
+        ]
+      },
+      "rear": {
+        "min": [
+          -3.7,
+          0.12,
+          -4.31
+        ],
+        "max": [
+          3.7,
+          3.17,
+          -4.09
+        ]
+      },
+      "front": {
+        "min": [
+          -3.43,
+          0.12,
+          2.29
+        ],
+        "max": [
+          -0.67,
+          3.17,
+          2.51
+        ]
+      },
+      "porch": {
+        "min": [
+          -3.93,
+          -0.26,
+          2.345
+        ],
+        "max": [
+          3.93,
+          0.16,
+          3.495
+        ]
+      }
+    },
+    "B4": {
+      "altarPose": [
+        0,
+        0.2,
+        -3.68
+      ],
+      "tabletop": {
+        "min": [
+          -0.71,
+          0.89,
+          -0.3
+        ],
+        "max": [
+          0.71,
+          0.95,
+          0.3
+        ]
+      }
+    },
+    "doors": [
+      {
+        "mode": "closed",
+        "doors": [
+          {
+            "leaf": "house-front-door-leaf",
+            "degrees": 0,
+            "bounds": {
+              "min": [
+                3.314845,
+                0.136829,
+                -5.24817
+              ],
+              "max": [
+                4.354307,
+                2.462322,
+                -5.14028
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-left-door-leaf",
+            "degrees": 0,
+            "bounds": {
+              "min": [
+                -1.42,
+                0,
+                -1.385
+              ],
+              "max": [
+                0,
+                2.44,
+                -1.315
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-right-door-leaf",
+            "degrees": 0,
+            "bounds": {
+              "min": [
+                0,
+                0,
+                -1.385
+              ],
+              "max": [
+                1.42,
+                2.44,
+                -1.315
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          }
+        ],
+        "housePlayer": [
+          3.8,
+          1.6,
+          -4.885
+        ]
+      },
+      {
+        "mode": "peek",
+        "doors": [
+          {
+            "leaf": "house-front-door-leaf",
+            "degrees": -18,
+            "bounds": {
+              "min": [
+                3.302489,
+                0.134787,
+                -5.245911
+              ],
+              "max": [
+                4.318715,
+                2.461977,
+                -4.83971
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-left-door-leaf",
+            "degrees": 0,
+            "bounds": {
+              "min": [
+                -1.42,
+                0,
+                -1.385
+              ],
+              "max": [
+                0,
+                2.44,
+                -1.315
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-right-door-leaf",
+            "degrees": 0,
+            "bounds": {
+              "min": [
+                0,
+                0,
+                -1.385
+              ],
+              "max": [
+                1.42,
+                2.44,
+                -1.315
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          }
+        ],
+        "housePlayer": [
+          3.8,
+          1.6,
+          -4.57
+        ]
+      },
+      {
+        "mode": "open",
+        "doors": [
+          {
+            "leaf": "house-front-door-leaf",
+            "degrees": -90,
+            "bounds": {
+              "min": [
+                3.274859,
+                0.149985,
+                -5.20788
+              ],
+              "max": [
+                3.414625,
+                2.462881,
+                -4.200335
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-left-door-leaf",
+            "degrees": 90,
+            "bounds": {
+              "min": [
+                -1.455,
+                0,
+                -2.77
+              ],
+              "max": [
+                -1.385,
+                2.44,
+                -1.35
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          },
+          {
+            "leaf": "village-gate-right-door-leaf",
+            "degrees": -90,
+            "bounds": {
+              "min": [
+                1.385,
+                0,
+                -2.77
+              ],
+              "max": [
+                1.455,
+                2.44,
+                -1.35
+              ]
+            },
+            "colliderMatches": true,
+            "occluderPresent": true
+          }
+        ],
+        "housePlayer": [
+          3.8,
+          1.6,
+          -10.825
+        ]
+      }
+    ],
+    "B5-0": {
+      "position": [
+        9.8,
+        -0.065,
+        -18.8
+      ],
+      "rotationY": -0.22,
+      "bounds": {
+        "min": [
+          7.301685,
+          -0.285,
+          -20.888382
+        ],
+        "max": [
+          12.298315,
+          3.875,
+          -16.711618
+        ]
+      },
+      "meshes": 23,
+      "mainWalls": [
+        {
+          "name": "distant-village-hut-wall-0",
+          "box": {
+            "min": [
+              7.879099,
+              -0.065,
+              -20.342067
+            ],
+            "max": [
+              11.720901,
+              2.785,
+              -17.257933
+            ]
+          }
+        }
+      ],
+      "ridgeTips": [
+        [
+          0.01854,
+          3.857502,
+          0
+        ],
+        [
+          -0.01854,
+          3.857502,
+          0
+        ]
+      ]
+    },
+    "B5-1": {
+      "position": [
+        -9.8,
+        -0.065,
+        -21.1
+      ],
+      "rotationY": 0,
+      "bounds": {
+        "min": [
+          -11.991046,
+          -0.285,
+          -22.79
+        ],
+        "max": [
+          -7.608954,
+          3.875,
+          -19.41
+        ]
+      },
+      "meshes": 23,
+      "mainWalls": [
+        {
+          "name": "distant-village-hut-wall-1",
+          "box": {
+            "min": [
+              -11.5,
+              -0.065,
+              -22.3
+            ],
+            "max": [
+              -8.1,
+              2.785,
+              -19.9
+            ]
+          }
+        }
+      ],
+      "ridgeTips": [
+        [
+          0.01854,
+          3.857502,
+          0
+        ],
+        [
+          -0.01854,
+          3.857502,
+          0
+        ]
+      ]
+    },
+    "B5-2": {
+      "position": [
+        11.4,
+        -0.065,
+        -23.4
+      ],
+      "rotationY": 0.22,
+      "bounds": {
+        "min": [
+          8.901685,
+          -0.285,
+          -25.488382
+        ],
+        "max": [
+          13.898315,
+          3.875,
+          -21.311618
+        ]
+      },
+      "meshes": 23,
+      "mainWalls": [
+        {
+          "name": "distant-village-hut-wall-2",
+          "box": {
+            "min": [
+              9.479099,
+              -0.065,
+              -24.942067
+            ],
+            "max": [
+              13.320901,
+              2.785,
+              -21.857933
+            ]
+          }
+        }
+      ],
+      "ridgeTips": [
+        [
+          0.01854,
+          3.857502,
+          0
+        ],
+        [
+          -0.01854,
+          3.857502,
+          0
+        ]
+      ]
+    }
+  },
+  "failed": [],
+  "total": 297,
+  "sourceStable": true
+}

@@ -1,0 +1,13 @@
+src/ma-giau-lac/flashlight/index.ts:2:import { createContactSolver } from './contact';
+src/ma-giau-lac/flashlight/index.ts:304:  const contactPose = createContactSolver(group, camera, beam, opaqueVisible);
+src/ma-giau-lac/flashlight/contact.ts:11:export class FlashlightContactError extends Error {
+src/ma-giau-lac/flashlight/contact.ts:12:  constructor() { super('FLASHLIGHT_CONTACT_BLOCKED: no verified full-size readable pose'); this.name = 'FlashlightContactError'; }
+src/ma-giau-lac/flashlight/contact.ts:15:export function createContactSolver(group: THREE.Group, camera: THREE.PerspectiveCamera, beam: THREE.Mesh, opaque: (object: THREE.Object3D) => boolean) {
+src/ma-giau-lac/flashlight/contact.ts:124:    const report=(kind: string,candidates: number,planes: number,status='safe') => { group.userData.flashlightContact={status,kind,candidates,planes,raycasts,totalMs:performance.now()-started}; };
+src/ma-giau-lac/flashlight/contact.ts:133:    if (insideSolid) { cached=false; report('inside-solid',0,0,'blocked'); throw new FlashlightContactError(); }
+src/ma-giau-lac/flashlight/contact.ts:193:    throw new FlashlightContactError();
+src/ma-giau-lac/flashlight/contact.test.ts:5:import { FlashlightContactError } from './contact';
+src/ma-giau-lac/flashlight/contact.test.ts:53:          const elapsed=performance.now()-start,report=rig.group.userData.flashlightContact;
+src/ma-giau-lac/flashlight/contact.test.ts:55:        }catch(error){failures.push({pitch,yaw,distance,corner,eye,error:String(error),report:rig.group.userData.flashlightContact});}
+src/ma-giau-lac/flashlight/contact.test.ts:66:    try{expect(()=>rig.update(0,{...context,occluders:[solid]})).toThrow(FlashlightContactError);expect(rig.group.userData.flashlightContact.status).toBe('blocked');}
+src/ma-giau-lac/flashlight/contact.test.ts:74:    const update=(label:string)=>{const started=performance.now();try{rig.update(0,{...context,crouching:player.crouching,occluders:world.occluders});const elapsed=performance.now()-started;const report=rig.group.userData.flashlightContact;(profiles[report.kind]??=[]).push(elapsed);samples.push({label,...report,updateMs:elapsed,position:player.camera.position.toArray(),pitch:player.pitch});passed++;}catch(error){failures.push({label,error:String(error),pose:player.pose(),report:rig.group.userData.flashlightContact});}};

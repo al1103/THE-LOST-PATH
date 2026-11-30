@@ -1,0 +1,799 @@
+{
+  "time": "2026-11-30T08:13:10.018Z",
+  "hashes": {
+    "/Users/tuanpa/Documents/THE-LOST-PATH/src/ma-giau-lac/world/index.ts": "0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561",
+    "/tmp/mgl-b7-world-before.ts": "9881c66c447d16f5ee0e41bccbcde32dfeeb48ad159e00e2b7bfa12f018c4a19",
+    "/Users/tuanpa/Documents/THE-LOST-PATH/src/ma-giau-lac/world/doors.ts": "9053af3bedc7b6d7b0b04140619ba84e31ed1b4e26bdf73e25b44c5df784de32"
+  },
+  "checks": [
+    {
+      "label": "Independent SAT agrees with Three oracle before",
+      "pass": true,
+      "triangles": 13944,
+      "structures": [
+        "house-back-wall",
+        "house-side-wall--1",
+        "house-side-wall-1",
+        "house-front-wall-left",
+        "house-front-wall-right",
+        "house-eave-fascia-front",
+        "house-thatch-base--1",
+        "house-roof-rafter--1--2",
+        "house-roof-rafter--1--1",
+        "house-roof-rafter--1-0",
+        "house-roof-rafter--1-1",
+        "house-roof-rafter--1-2",
+        "house-thatch-base-1",
+        "house-roof-rafter-1--2",
+        "house-roof-rafter-1--1",
+        "house-roof-rafter-1-0",
+        "house-roof-rafter-1-1",
+        "house-roof-rafter-1-2",
+        "house-thatch-ridge-bundle",
+        "house-eave-fascia-timber-front",
+        "house-eave-fascia-back"
+      ],
+      "disagreements": 0
+    },
+    {
+      "label": "B7 exact approved position banana-by-house",
+      "pass": true
+    },
+    {
+      "label": "B7 SAT no structure penetration banana-by-house",
+      "pass": true
+    },
+    {
+      "label": "B7 complete-house envelope gap >= .25 banana-by-house",
+      "pass": true
+    },
+    {
+      "label": "B7 no neighbor overlap banana-by-house",
+      "pass": true
+    },
+    {
+      "label": "B7 five corridors clear of relocation banana-by-house",
+      "pass": true
+    },
+    {
+      "label": "B7 exact approved position yard-old-haystack",
+      "pass": true
+    },
+    {
+      "label": "B7 SAT no structure penetration yard-old-haystack",
+      "pass": true
+    },
+    {
+      "label": "B7 complete-house envelope gap >= .25 yard-old-haystack",
+      "pass": true
+    },
+    {
+      "label": "B7 no neighbor overlap yard-old-haystack",
+      "pass": true
+    },
+    {
+      "label": "B7 five corridors clear of relocation yard-old-haystack",
+      "pass": true
+    },
+    {
+      "label": "B7 exact approved position lane-right-fruit-tree",
+      "pass": true
+    },
+    {
+      "label": "B7 SAT no structure penetration lane-right-fruit-tree",
+      "pass": true
+    },
+    {
+      "label": "B7 complete-house envelope gap >= .25 lane-right-fruit-tree",
+      "pass": true
+    },
+    {
+      "label": "B7 no neighbor overlap lane-right-fruit-tree",
+      "pass": true
+    },
+    {
+      "label": "B7 five corridors clear of relocation lane-right-fruit-tree",
+      "pass": true
+    },
+    {
+      "label": "Independent SAT agrees with Three oracle current",
+      "pass": true,
+      "triangles": 13944,
+      "structures": [
+        "house-back-wall",
+        "house-side-wall--1",
+        "house-side-wall-1",
+        "house-front-wall-left",
+        "house-front-wall-right",
+        "house-eave-fascia-front",
+        "house-thatch-base--1",
+        "house-roof-rafter--1--2",
+        "house-roof-rafter--1--1",
+        "house-roof-rafter--1-0",
+        "house-roof-rafter--1-1",
+        "house-roof-rafter--1-2",
+        "house-thatch-base-1",
+        "house-roof-rafter-1--2",
+        "house-roof-rafter-1--1",
+        "house-roof-rafter-1-0",
+        "house-roof-rafter-1-1",
+        "house-roof-rafter-1-2",
+        "house-thatch-ridge-bundle",
+        "house-eave-fascia-timber-front",
+        "house-eave-fascia-back"
+      ],
+      "disagreements": 0
+    },
+    {
+      "label": "B7 previous penetration reproduced banana-by-house",
+      "pass": true,
+      "hits": [
+        {
+          "structure": "house-side-wall-1",
+          "hits": 58
+        }
+      ]
+    },
+    {
+      "label": "B7 previous penetration reproduced yard-old-haystack",
+      "pass": true,
+      "hits": [
+        {
+          "structure": "house-side-wall-1",
+          "hits": 27
+        }
+      ]
+    },
+    {
+      "label": "B7 previous penetration reproduced lane-right-fruit-tree",
+      "pass": true,
+      "hits": [
+        {
+          "structure": "house-thatch-base-1",
+          "hits": 10
+        },
+        {
+          "structure": "house-roof-rafter-1--1",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "label": "B7 route width >= .90 spawn-to-turn",
+      "pass": true,
+      "box": {
+        "min": [
+          -0.45,
+          0.2,
+          -4
+        ],
+        "max": [
+          0.45,
+          2.1,
+          4.4
+        ]
+      },
+      "frame": "world",
+      "width": 0.9
+    },
+    {
+      "label": "B7 route width >= .90 front-house-turn",
+      "pass": true,
+      "box": {
+        "min": [
+          -0.45,
+          0.2,
+          -3.85
+        ],
+        "max": [
+          4.25,
+          2.1,
+          -2.95
+        ]
+      },
+      "frame": "world",
+      "width": 0.8999999999999999
+    },
+    {
+      "label": "B7 route width >= .90 through-house",
+      "pass": true,
+      "box": {
+        "min": [
+          -0.45,
+          0.25,
+          -2.6
+        ],
+        "max": [
+          0.45,
+          2.1,
+          3.5
+        ]
+      },
+      "frame": "house",
+      "width": 0.9
+    },
+    {
+      "label": "B7 route width >= .90 left-marker-bypass",
+      "pass": true,
+      "box": {
+        "min": [
+          -1.55,
+          0.2,
+          -13
+        ],
+        "max": [
+          -0.65,
+          2.1,
+          -3.6
+        ]
+      },
+      "frame": "world",
+      "width": 0.9
+    },
+    {
+      "label": "B7 route width >= .90 right-marker-bypass",
+      "pass": true,
+      "box": {
+        "min": [
+          0.95,
+          0.2,
+          -13
+        ],
+        "max": [
+          1.85,
+          2.1,
+          -3.6
+        ]
+      },
+      "frame": "world",
+      "width": 0.9000000000000001
+    },
+    {
+      "label": "B7 object count and names unchanged",
+      "pass": true
+    },
+    {
+      "label": "B7 geometry unchanged outside two flame meshes",
+      "pass": true,
+      "unexpectedGeometry": []
+    },
+    {
+      "label": "B7 transforms only approved objects",
+      "pass": true,
+      "unexpectedLocal": [],
+      "unexpectedWorld": []
+    },
+    {
+      "label": "B7 materials/textures unchanged outside altar flames",
+      "pass": true,
+      "unexpectedMaterial": []
+    },
+    {
+      "label": "B7 spawn and targets unchanged",
+      "pass": true
+    },
+    {
+      "label": "B7 occluder inventory unchanged",
+      "pass": true
+    },
+    {
+      "label": "B7 collider count unchanged",
+      "pass": true
+    },
+    {
+      "label": "B7 collider changes only moved primitive bounds",
+      "pass": true,
+      "movedColliders": 3,
+      "unexpectedColliders": []
+    },
+    {
+      "label": "B7 flame supported and sized house-altar-candle-flame--0.5",
+      "pass": true,
+      "bounds": {
+        "min": [
+          -0.5323359221220012,
+          1.3099999982118609,
+          -0.06750657871365462
+        ],
+        "max": [
+          -0.4676640778779979,
+          1.4000000017881395,
+          -0.005999998152255159
+        ]
+      }
+    },
+    {
+      "label": "B7 altar-only opaque emissive house-altar-candle-flame--0.5",
+      "pass": true
+    },
+    {
+      "label": "B7 flame supported and sized house-altar-candle-flame-0.5",
+      "pass": true,
+      "bounds": {
+        "min": [
+          0.4676640778779979,
+          1.3099999982118606,
+          -0.06750657871365462
+        ],
+        "max": [
+          0.5323359221220012,
+          1.4000000017881393,
+          -0.005999998152255159
+        ]
+      }
+    },
+    {
+      "label": "B7 altar-only opaque emissive house-altar-candle-flame-0.5",
+      "pass": true
+    },
+    {
+      "label": "B7 one new material shared by two flames",
+      "pass": true
+    },
+    {
+      "label": "B7 oil flames unchanged at 1.55",
+      "pass": true,
+      "names": [
+        "gate-warm-lantern-flame",
+        "house-porch-oil-lantern-flame",
+        "route-marker-oil-lantern-flame"
+      ]
+    },
+    {
+      "label": "B7 exactly six existing point lights",
+      "pass": true
+    },
+    {
+      "label": "B7 all other lights unchanged",
+      "pass": true,
+      "globalLightChanges": []
+    },
+    {
+      "label": "B7 existing altar glow parameters",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 0",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 0.1",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 0.27",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 0.55",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 1",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 2",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 3.14159",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 6.25",
+      "pass": true
+    },
+    {
+      "label": "B7 flicker unchanged time 10",
+      "pass": true
+    },
+    {
+      "label": "B7 all actual resources disposed exactly once",
+      "pass": true,
+      "geometry": 255,
+      "materials": 41,
+      "textures": 23
+    },
+    {
+      "label": "B7 new altar material disposed exactly once",
+      "pass": true
+    },
+    {
+      "label": "B7 dispose clears collections",
+      "pass": true
+    },
+    {
+      "label": "B7 source stable before/after",
+      "pass": true
+    }
+  ],
+  "previous": {
+    "metrics": [
+      {
+        "name": "banana-by-house",
+        "position": [
+          7.4,
+          -0.065,
+          -9.5
+        ],
+        "worldBounds": {
+          "min": [
+            6.071218015866783,
+            -0.06500005626678473,
+            -10.932965805604585
+          ],
+          "max": [
+            8.604872576000037,
+            2.167000056266785,
+            -8.295127423999963
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            2.2244581865113,
+            0.0011135830787971646,
+            -3.2526301210894477
+          ],
+          "max": [
+            4.754478605902007,
+            2.241870043516789,
+            -0.6178566359613276
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": -2.0673248672550866,
+        "triangleHits": [
+          {
+            "structure": "house-side-wall-1",
+            "hits": 58
+          }
+        ],
+        "neighborOverlaps": [
+          "lane-right-fruit-tree"
+        ],
+        "routeHits": []
+      },
+      {
+        "name": "yard-old-haystack",
+        "position": [
+          8.1,
+          -0.065,
+          -6.2
+        ],
+        "worldBounds": {
+          "min": [
+            7.196496284008026,
+            -0.07000002384185788,
+            -7.149999988079071
+          ],
+          "max": [
+            9.003503715991974,
+            2.380000023841858,
+            -5.250000011920929
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            3.376202249426836,
+            0.0476288866088278,
+            0.5413806182851761
+          ],
+          "max": [
+            5.182782107540361,
+            2.510373375271764,
+            2.441243796086627
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": -0.9155808043395504,
+        "triangleHits": [
+          {
+            "structure": "house-side-wall-1",
+            "hits": 27
+          }
+        ],
+        "neighborOverlaps": [],
+        "routeHits": []
+      },
+      {
+        "name": "lane-right-fruit-tree",
+        "position": [
+          9.4,
+          -0.065,
+          -9.8
+        ],
+        "worldBounds": {
+          "min": [
+            7.869762036485634,
+            -0.0649999475479126,
+            -11.142443717293641
+          ],
+          "max": [
+            11.019999976158143,
+            3.4649999833106997,
+            -8.45755628270636
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            3.999971428382911,
+            0.04729519683940908,
+            -3.4711151702452523
+          ],
+          "max": [
+            7.155566434509404,
+            3.592539556628073,
+            -0.7894209732340455
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": -0.2918116253834757,
+        "triangleHits": [
+          {
+            "structure": "house-thatch-base-1",
+            "hits": 10
+          },
+          {
+            "structure": "house-roof-rafter-1--1",
+            "hits": 2
+          }
+        ],
+        "neighborOverlaps": [
+          "banana-by-house"
+        ],
+        "routeHits": []
+      }
+    ],
+    "triangleTests": 13944,
+    "structureCount": 21
+  },
+  "current": {
+    "metrics": [
+      {
+        "name": "banana-by-house",
+        "position": [
+          10.3,
+          -0.065,
+          -9.5
+        ],
+        "worldBounds": {
+          "min": [
+            8.971218015866784,
+            -0.06500005626678473,
+            -10.932965805604585
+          ],
+          "max": [
+            11.504872576000036,
+            2.167000056266785,
+            -8.295127423999963
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            5.123478041727991,
+            0.07650508829925906,
+            -3.2526301210894477
+          ],
+          "max": [
+            7.653498461118699,
+            2.3172615487372505,
+            -0.6178566359613276
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": 0.8316949879616047,
+        "triangleHits": [],
+        "neighborOverlaps": [],
+        "routeHits": []
+      },
+      {
+        "name": "yard-old-haystack",
+        "position": [
+          9.4,
+          -0.065,
+          -5.4
+        ],
+        "worldBounds": {
+          "min": [
+            8.496496284008026,
+            -0.07000002384185788,
+            -6.349999988079071
+          ],
+          "max": [
+            10.303503715991974,
+            2.380000023841858,
+            -4.450000011920929
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            4.675513308289479,
+            0.09102160366652268,
+            1.3413230189763734
+          ],
+          "max": [
+            6.482093166403003,
+            2.553766092329459,
+            3.241186196777824
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": 0.3837302545230923,
+        "triangleHits": [],
+        "neighborOverlaps": [],
+        "routeHits": []
+      },
+      {
+        "name": "lane-right-fruit-tree",
+        "position": [
+          10.5,
+          -0.065,
+          -12.3
+        ],
+        "worldBounds": {
+          "min": [
+            8.969762036485633,
+            -0.0649999475479126,
+            -13.642443717293641
+          ],
+          "max": [
+            12.119999976158143,
+            3.4649999833106997,
+            -10.95755628270636
+          ]
+        },
+        "houseFrameBounds": {
+          "min": [
+            5.100379542732386,
+            0.045902833861917625,
+            -5.970935172405242
+          ],
+          "max": [
+            8.255974548858877,
+            3.5911471936505817,
+            -3.289240975394035
+          ]
+        },
+        "houseEnvelopeMaxX": 4.291783053766387,
+        "clearance": 0.8085964889659998,
+        "triangleHits": [],
+        "neighborOverlaps": [],
+        "routeHits": []
+      }
+    ],
+    "triangleTests": 13944,
+    "structureCount": 21
+  },
+  "candleMetrics": [
+    {
+      "name": "house-altar-candle-flame--0.5",
+      "bounds": {
+        "min": [
+          -0.5323359221220012,
+          1.3099999982118609,
+          -0.06750657871365462
+        ],
+        "max": [
+          -0.4676640778779979,
+          1.4000000017881395,
+          -0.005999998152255159
+        ]
+      },
+      "center": [
+        -0.5,
+        1.355,
+        -0.04
+      ],
+      "radius": 0.034,
+      "emissive": 2.4
+    },
+    {
+      "name": "house-altar-candle-flame-0.5",
+      "bounds": {
+        "min": [
+          0.4676640778779979,
+          1.3099999982118606,
+          -0.06750657871365462
+        ],
+        "max": [
+          0.5323359221220012,
+          1.4000000017881393,
+          -0.005999998152255159
+        ]
+      },
+      "center": [
+        0.5,
+        1.355,
+        -0.04
+      ],
+      "radius": 0.034,
+      "emissive": 2.4
+    }
+  ],
+  "routeBoxes": [
+    {
+      "name": "spawn-to-turn",
+      "box": {
+        "min": [
+          -0.45,
+          0.2,
+          -4
+        ],
+        "max": [
+          0.45,
+          2.1,
+          4.4
+        ]
+      },
+      "frame": "world"
+    },
+    {
+      "name": "front-house-turn",
+      "box": {
+        "min": [
+          -0.45,
+          0.2,
+          -3.85
+        ],
+        "max": [
+          4.25,
+          2.1,
+          -2.95
+        ]
+      },
+      "frame": "world"
+    },
+    {
+      "name": "through-house",
+      "box": {
+        "min": [
+          -0.45,
+          0.25,
+          -2.6
+        ],
+        "max": [
+          0.45,
+          2.1,
+          3.5
+        ]
+      },
+      "frame": "house"
+    },
+    {
+      "name": "left-marker-bypass",
+      "box": {
+        "min": [
+          -1.55,
+          0.2,
+          -13
+        ],
+        "max": [
+          -0.65,
+          2.1,
+          -3.6
+        ]
+      },
+      "frame": "world"
+    },
+    {
+      "name": "right-marker-bypass",
+      "box": {
+        "min": [
+          0.95,
+          0.2,
+          -13
+        ],
+        "max": [
+          1.85,
+          2.1,
+          -3.6
+        ]
+      },
+      "frame": "world"
+    }
+  ],
+  "total": 55,
+  "failed": [],
+  "sourceStable": true
+}

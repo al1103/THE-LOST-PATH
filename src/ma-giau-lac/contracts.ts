@@ -3,6 +3,31 @@ import type * as THREE from 'three';
 export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
 export type LandmarkId = typeof LANDMARK_ORDER[number];
 
+export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+export type StoryClueId = typeof STORY_CLUE_IDS[number];
+export type RunClueId = 'paper-map' | StoryClueId;
+
+export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+  well: 'clue-well-youngest',
+  'communal-yard': 'clue-yard-household',
+  pond: 'clue-pond-brothers',
+};
+
+export interface ClueDefinition {
+  id: StoryClueId;
+  landmark: LandmarkId;
+  text: readonly string[];
+  journal: string;
+}
+
+export const NAME_CHOICE_IDS = ['name-tran-van-lam', 'name-tran-van-loc', 'name-le-van-lam'] as const;
+export type NameChoiceId = typeof NAME_CHOICE_IDS[number];
+
+export interface NameChoiceDefinition {
+  id: NameChoiceId;
+  label: string;
+}
+
 export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
 export type CheckpointId = typeof CHECKPOINT_ORDER[number];
 
@@ -22,7 +47,7 @@ export interface GhostState {
 export interface RunState {
   phase: GamePhase;
   completedLandmarks: LandmarkId[];
-  clues: string[];
+  clues: RunClueId[];
   checkpoint: CheckpointId;
   doors: Record<DoorId, DoorState>;
   ghost: GhostState;

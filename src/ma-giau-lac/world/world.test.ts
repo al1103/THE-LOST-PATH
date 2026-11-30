@@ -233,6 +233,169 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(overlap).toBeLessThanOrEqual(0.05);
       expect(named('house-eave-fascia-timber-front').position.y).toBeCloseTo(named('house-eave-fascia-back').position.y, 5);
       expect(named('house-eave-fascia-timber-front').position.y).toBeCloseTo(named('house-porch-bamboo-purlin').position.y, 5);
+      const openDoors = { phase: 'playing', doors: { 'village-gate': { open: true }, 'house-front': { open: true } } } as never;
+      for (let frame = 0; frame < 120; frame++) world.update(1 / 60, { state: openDoors, time: frame / 60 });
+      const openLeaf = boundsInHouse(named('house-front-door-leaf'));
+      const rightFrame = boundsInHouse(named('house-front-door-frame-right'));
+      expect(rightFrame.min.x - openLeaf.max.x).toBeGreaterThanOrEqual(0.9);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('supports altar props in the tilted tabletop frame and seats each candle on its fixed holder', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (name: string) => world.scene.getObjectByName(name)!;
+      const altar = named('house-ancestral-altar-shelf');
+      const house = named('village-house');
+      const boundsIn = (object: THREE.Object3D, frame: THREE.Object3D = altar) => {
+        const bounds = new THREE.Box3();
+        const inverse = frame.matrixWorld.clone().invert();
+        const vertex = new THREE.Vector3();
+        object.traverse(child => {
+          if (!(child instanceof THREE.Mesh)) return;
+          const positions = child.geometry.getAttribute('position');
+          const transform = inverse.clone().multiply(child.matrixWorld);
+          for (let index = 0; index < positions.count; index++) {
+            bounds.expandByPoint(vertex.fromBufferAttribute(positions, index).applyMatrix4(transform));
+          }
+        });
+        return bounds;
+      };
+      const shelf = boundsIn(named('house-altar-shelf-top'));
+      const floor = boundsIn(named('house-earthen-mound-plinth'), house);
+      const contact = (bottom: number, top: number) => expect(Math.abs(bottom - top)).toBeLessThanOrEqual(0.01);
+      for (const x of [-0.6, 0.6]) {
+        for (const z of [-0.22, 0.22]) {
+          const leg = named(`house-altar-leg-${x}-${z}`);
+          contact(boundsIn(leg, house).min.y, floor.max.y);
+          contact(boundsIn(leg).max.y, shelf.min.y);
+        }
+      }
+      for (const x of [-0.5, 0.5]) {
+        const holder = named(`house-altar-candle-holder-${x}`);
+        const candle = named(`house-altar-candle-${x}`);
+        const flame = named(`house-altar-candle-flame-${x}`);
+        const holderPosition = altar.worldToLocal(holder.getWorldPosition(new THREE.Vector3()));
+        const candlePosition = altar.worldToLocal(candle.getWorldPosition(new THREE.Vector3()));
+        const flamePosition = altar.worldToLocal(flame.getWorldPosition(new THREE.Vector3()));
+        expect(holderPosition.x).toBeCloseTo(x, 5);
+        expect(holderPosition.z).toBeCloseTo(-0.04, 5);
+        expect(Math.hypot(candlePosition.x - holderPosition.x, candlePosition.z - holderPosition.z)).toBeLessThanOrEqual(0.005);
+        expect(Math.hypot(flamePosition.x - candlePosition.x, flamePosition.z - candlePosition.z)).toBeLessThanOrEqual(0.005);
+        contact(boundsIn(holder).min.y, shelf.max.y);
+        contact(boundsIn(candle).min.y, boundsIn(holder).max.y);
+        contact(boundsIn(flame).min.y, boundsIn(candle).max.y);
+      }
+      for (const name of ['house-altar-offering-tray', 'house-altar-incense-bowl', 'house-altar-ash-pile', 'house-altar-fallen-urn', 'house-altar-tablet-base', 'house-altar-mirror-frame']) {
+        contact(boundsIn(named(name)).min.y, shelf.max.y);
+      }
+      const tray = boundsIn(named('house-altar-offering-tray'));
+      const bowl = boundsIn(named('house-altar-incense-bowl'));
+      expect(tray.intersectsBox(bowl)).toBe(false);
+      for (const x of [-0.09, 0, 0.09]) {
+        const fruit = boundsIn(named(`house-altar-offering-fruit-${x}`));
+        contact(fruit.min.y, tray.max.y);
+        expect(fruit.min.x).toBeGreaterThanOrEqual(tray.min.x);
+        expect(fruit.max.x).toBeLessThanOrEqual(tray.max.x);
+        expect(fruit.min.z).toBeGreaterThanOrEqual(tray.min.z);
+        expect(fruit.max.z).toBeLessThanOrEqual(tray.max.z);
+      }
+      for (let index = 0; index < 5; index++) {
+        const stick = boundsIn(named(`house-altar-incense-stick-${index}`));
+        expect(stick.min.y).toBeGreaterThan(shelf.max.y);
+        expect(stick.min.y).toBeLessThan(bowl.max.y);
+      }
+      const tablet = named('house-altar-ancestor-tablet');
+      contact(boundsIn(tablet).min.y, boundsIn(named('house-altar-tablet-base')).max.y);
+      for (let index = 0; index < 4; index++) expect(named(`house-altar-ancestor-tablet-glyph-${index}`).parent).toBe(tablet);
+      const mirror = named('house-altar-mirror-frame') as THREE.Mesh<THREE.BoxGeometry>;
+      const arch = named('house-altar-mirror-arch');
+      contact(boundsIn(arch, mirror).min.y, mirror.geometry.parameters.height / 2);
+      const shroud = boundsIn(named('house-altar-torn-shroud'));
+      expect(shroud.intersectsBox(boundsIn(tablet))).toBe(false);
+      expect(shroud.intersectsBox(boundsIn(mirror))).toBe(false);
+      const rail = boundsIn(named('house-altar-shroud-rail'));
+      contact(shroud.max.y, rail.getCenter(new THREE.Vector3()).y);
+      expect(rail.min.x).toBeLessThanOrEqual(shroud.min.x);
+      expect(rail.max.x).toBeGreaterThanOrEqual(shroud.max.x);
+      const cloth = boundsIn(named('house-altar-shelf-cloth'));
+      contact(cloth.max.y, shelf.max.y);
+      contact(cloth.min.z, shelf.max.z);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('replaces distant thatched huts with shared concrete architecture and transformed solid colliders', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (name: string) => world.scene.getObjectByName(name)!;
+      const houses: THREE.Box3[] = [];
+      const meshes: THREE.Mesh[] = [];
+      const lane = new THREE.Box3(new THREE.Vector3(-1.95, -0.065, -26), new THREE.Vector3(1.95, 2, 6));
+      for (let index = 0; index < 3; index++) {
+        const hut = named(`distant-village-hut-${index}`);
+        const primitives: THREE.Mesh[] = [];
+        hut.traverse(object => { if (object instanceof THREE.Mesh) primitives.push(object); });
+        meshes.push(...primitives);
+        expect(primitives).toHaveLength(23);
+        expect(primitives.length).toBeLessThanOrEqual(24);
+        expect(hut.position.toArray()).toEqual([index === 1 ? -9.8 : 9.8 + index * 0.8, -0.065, -18.8 - index * 2.3]);
+        expect(hut.rotation.y).toBeCloseTo((index - 1) * 0.22, 5);
+        const bounds = new THREE.Box3().setFromObject(hut, true);
+        expect(bounds.intersectsBox(lane)).toBe(false);
+        for (const other of houses) expect(bounds.intersectsBox(other)).toBe(false);
+        houses.push(bounds);
+        for (const other of ['village-house', 'distant-bamboo-shadow', 'pond-banyan-silhouette', 'lane-left-fruit-tree', 'lane-right-fruit-tree']) {
+          expect(bounds.intersectsBox(new THREE.Box3().setFromObject(named(other), true)), `${hut.name} overlaps ${other}`).toBe(false);
+        }
+        const wall = named(`distant-village-hut-wall-${index}`) as THREE.Mesh;
+        expect(wall.material).toBe((named('house-front-wall-left') as THREE.Mesh).material);
+        expect(wall.geometry).toBe((named('distant-village-hut-wall-0') as THREE.Mesh).geometry);
+        for (const solid of [wall, ...primitives.filter(object => /-(foot|post|closed-door)-/.test(object.name))]) {
+          const box = new THREE.Box3().setFromObject(solid);
+          expect(world.colliders.some(collider => collider.min.distanceTo(box.min) + collider.max.distanceTo(box.max) < 0.00001)).toBe(true);
+          expect(world.occluders).toContain(solid);
+        }
+        const inverse = hut.matrixWorld.clone().invert();
+        const boxInHut = (object: THREE.Mesh) => {
+          object.geometry.computeBoundingBox();
+          return object.geometry.boundingBox!.clone().applyMatrix4(inverse.clone().multiply(object.matrixWorld));
+        };
+        const wallBox = boxInHut(wall);
+        const ridge = boxInHut(named(`distant-village-hut-ridge-${index}`) as THREE.Mesh);
+        for (const sideX of [-1, 1]) {
+          for (const sideZ of [-1, 1]) {
+            const foot = named(`distant-village-hut-foot-${index}-${sideX}-${sideZ}`);
+            expect(Math.abs(new THREE.Box3().setFromObject(foot, true).min.y + 0.065)).toBeLessThanOrEqual(0.01);
+          }
+          const roof = named(`distant-village-hut-roof-${index}-${sideX}`) as THREE.Mesh<THREE.BoxGeometry>;
+          expect(roof.geometry).not.toBeInstanceOf(THREE.ConeGeometry);
+          expect(roof.material).toBe((named('house-thatch-base--1') as THREE.Mesh).material);
+          const roofBox = boxInHut(roof);
+          expect(wallBox.min.z - roofBox.min.z).toBeGreaterThanOrEqual(0.4);
+          expect(roofBox.max.z - wallBox.max.z).toBeGreaterThanOrEqual(0.4);
+          const endpoint = hut.worldToLocal(roof.localToWorld(new THREE.Vector3(-sideX * roof.geometry.parameters.width / 2, 0, 0)));
+          expect(ridge.containsPoint(endpoint)).toBe(true);
+          for (const end of [-1, 1]) {
+            const rafter = named(`distant-village-hut-rafter-${index}-${sideX}-${end}`) as THREE.Mesh<THREE.BoxGeometry>;
+            const top = roof.worldToLocal(rafter.localToWorld(new THREE.Vector3(0, rafter.geometry.parameters.height / 2, 0)));
+            expect(top.y + roof.geometry.parameters.height / 2).toBeCloseTo(0.02, 4);
+          }
+        }
+        const wallBounds = new THREE.Box3().setFromObject(wall);
+        const player = new PlayerController();
+        player.reset({ position: [wallBounds.getCenter(new THREE.Vector3()).x, 1.6, wallBounds.max.z + 1], yaw: 0, pitch: 0, crouching: false });
+        player.keys.add('KeyW');
+        for (let frame = 0; frame < 45; frame++) advancePlayer(player, 0.05, world.colliders, true);
+        expect(player.camera.position.z).toBeGreaterThanOrEqual(wallBounds.max.z + 0.23 - 0.001);
+      }
+      expect(new Set(meshes.filter(object => /-foot-/.test(object.name)).map(object => object.geometry)).size).toBe(1);
+      expect(new Set(meshes.filter(object => /-roof-/.test(object.name)).map(object => object.geometry)).size).toBe(1);
     } finally {
       world.dispose();
     }
@@ -276,6 +439,94 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
       expect(named.has('house-porch-oil-lantern-flame')).toBe(true);
       expect(named.has('house-porch-oil-lantern-glow')).toBe(true);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it.each([2, 4, 10, 30, 60])('hits the exact closed gate seam after 2.2 logical seconds walking from spawn at %i FPS', fps => {
+    const world = createWorld();
+    try {
+      const gate = world.targets.find(target => target.id === 'village-gate')!;
+      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+      const player = new PlayerController();
+      player.reset(world.spawn);
+      player.keys.add('KeyW');
+      let remaining = 2.2;
+      while (remaining > Number.EPSILON) {
+        const elapsed = Math.min(1 / fps, remaining);
+        advancePlayer(player, elapsed, world.colliders, true);
+        remaining -= elapsed;
+      }
+      expect(player.camera.position.x).toBe(0);
+      expect(player.camera.position.y).toBe(1.6);
+      expect(player.camera.position.z).toBeCloseTo(0.44, 12);
+      expect(player.yaw).toBe(0);
+      expect(player.pitch).toBe(0);
+      world.scene.updateMatrixWorld(true);
+      const bounds = leaves.map(leaf => new THREE.Box3().setFromObject(leaf, true));
+      expect(bounds[0].max.x === 0).toBe(true);
+      expect(bounds[1].min.x === 0).toBe(true);
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(0, 0), player.camera);
+      ray.far = 2.5;
+      const hits = ray.intersectObject(gate.object, true);
+      expect(new Set(hits.map(hit => hit.object))).toEqual(new Set(leaves));
+      for (const hit of hits) {
+        expect(hit.object.visible).toBe(true);
+        expect(hit.distance).toBeLessThanOrEqual(gate.reach!);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('keeps actual gate panels, stable colliders, and opaque leaves synchronized at 0, 18, and 90 degrees', () => {
+    const world = createWorld();
+    try {
+      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+      const pivots = ['left', 'right'].map(side => world.scene.getObjectByName(`door-village-gate-${side}`)!);
+      const colliders = leaves.map(leaf => world.colliders.find(collider => collider.equals(new THREE.Box3().setFromObject(leaf)))!);
+      const colliderRefs = [...world.colliders];
+      const occluderRefs = [...world.occluders];
+      const ray = new THREE.Raycaster(new THREE.Vector3(0, 1.6, 0.44), new THREE.Vector3(0, 0, -1), 0, 2.5);
+      const passage = new THREE.Box3(new THREE.Vector3(-0.45, 0.2, -1.5), new THREE.Vector3(0.45, 1.7, -1.2));
+      expect(colliders.every(Boolean)).toBe(true);
+      for (const degrees of [0, 18, 90]) {
+        const state = { phase: 'playing', doors: {
+          'village-gate': { open: degrees === 90 }, 'house-front': { open: false },
+        } } as never;
+        for (let frame = 0; frame < 600; frame++) world.update(1 / 60, {
+          state, peekingDoorId: degrees === 18 ? 'village-gate' : null, time: frame / 60,
+        });
+        expect(world.colliders).toHaveLength(colliderRefs.length);
+        expect(world.occluders).toHaveLength(occluderRefs.length);
+        colliderRefs.forEach((collider, index) => expect(world.colliders[index]).toBe(collider));
+        occluderRefs.forEach((occluder, index) => expect(world.occluders[index]).toBe(occluder));
+        for (let index = 0; index < leaves.length; index++) {
+          const leaf = leaves[index];
+          expect(pivots[index].rotation.y).toBeCloseTo(THREE.MathUtils.degToRad(degrees * (index === 0 ? 1 : -1)), 12);
+          leaf.updateMatrix();
+          expect(leaf.matrixWorld.equals(new THREE.Matrix4().multiplyMatrices(leaf.parent!.matrixWorld, leaf.matrix))).toBe(true);
+          expect(colliders[index].equals(new THREE.Box3().setFromObject(leaf, true))).toBe(true);
+          expect(world.occluders.filter(object => object === leaf)).toHaveLength(1);
+        }
+        expect(colliders.some(collider => collider.intersectsBox(passage))).toBe(degrees !== 90);
+        const hits = ray.intersectObjects(leaves);
+        if (degrees === 0) {
+          expect(new Set(hits.map(hit => hit.object))).toEqual(new Set(leaves));
+          expect(colliders[0].max.x === 0).toBe(true);
+          expect(colliders[1].min.x === 0).toBe(true);
+        } else {
+          expect(hits).toHaveLength(0);
+        }
+        const player = new PlayerController();
+        player.reset({ position: [0, 1.6, -0.5], yaw: 0, pitch: 0, crouching: false });
+        player.keys.add('KeyW');
+        for (let frame = 0; frame < 80; frame++) advancePlayer(player, 0.05, world.colliders, true);
+        if (degrees === 90) expect(player.camera.position.z).toBeLessThan(-2.5);
+        else expect(player.camera.position.z).toBeGreaterThan(-1.35);
+      }
     } finally {
       world.dispose();
     }
@@ -391,6 +642,216 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(ray.intersectObject(wall!, true).length).toBeGreaterThan(0);
     } finally {
       world.dispose();
+    }
+  });
+
+  it('keeps relocated vegetation and hay clear of the house triangles, neighbors and five walkable routes', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (name: string) => {
+        const object = world.scene.getObjectByName(name);
+        if (!object) throw new Error(`Missing spatial audit object ${name}`);
+        return object;
+      };
+      const house = named('village-house');
+      const houseInverse = house.matrixWorld.clone().invert();
+      const boundsIn = (object: THREE.Object3D, frame = new THREE.Matrix4()) => {
+        const bounds = new THREE.Box3();
+        const point = new THREE.Vector3();
+        object.traverse(child => {
+          if (!(child instanceof THREE.Mesh)) return;
+          const positions = child.geometry.getAttribute('position');
+          const matrix = frame.clone().multiply(child.matrixWorld);
+          for (let index = 0; index < positions.count; index++) bounds.expandByPoint(point.fromBufferAttribute(positions, index).applyMatrix4(matrix));
+        });
+        return bounds;
+      };
+      const box = (min: [number, number, number], max: [number, number, number]) => new THREE.Box3(new THREE.Vector3(...min), new THREE.Vector3(...max));
+      const routes = [
+        { name: 'main-lane-spawn-to-house-turn', box: box([-0.45, 0.2, -4], [0.45, 2.1, 4.4]), frame: new THREE.Matrix4() },
+        { name: 'house-front-turn', box: box([-0.45, 0.2, -3.85], [4.25, 2.1, -2.95]), frame: new THREE.Matrix4() },
+        { name: 'house-door-to-interior', box: box([-0.45, 0.25, -2.6], [0.45, 2.1, 3.5]), frame: houseInverse },
+        { name: 'lane-left-bypass-marker', box: box([-1.55, 0.2, -13], [-0.65, 2.1, -3.6]), frame: new THREE.Matrix4() },
+        { name: 'lane-right-bypass-marker', box: box([0.95, 0.2, -13], [1.85, 2.1, -3.6]), frame: new THREE.Matrix4() },
+      ];
+      const moved = [
+        { name: 'banana-by-house', position: [10.3, -0.065, -9.5] },
+        { name: 'yard-old-haystack', position: [9.4, -0.065, -5.4] },
+        { name: 'lane-right-fruit-tree', position: [10.5, -0.065, -12.3] },
+      ];
+      const neighbors = [
+        'pond-banyan-silhouette', 'lane-left-fruit-tree', 'distant-bamboo-shadow', 'banana-by-pond',
+        'route-marker-well', 'broken-wooden-cart', 'pond-side-verge',
+        'distant-village-hut-0', 'distant-village-hut-1', 'distant-village-hut-2',
+      ];
+      const structures: THREE.Mesh[] = [];
+      house.traverse(object => {
+        if (object instanceof THREE.Mesh && object.geometry instanceof THREE.BoxGeometry && /wall|thatch-base|roof-rafter|eave/.test(object.name)) structures.push(object);
+      });
+      expect(structures.length).toBeGreaterThan(15);
+      const houseBounds = boundsIn(house, houseInverse);
+      for (const entry of moved) {
+        const group = named(entry.name);
+        expect(group.position.toArray()).toEqual(entry.position);
+        expect(boundsIn(group, houseInverse).min.x - houseBounds.max.x).toBeGreaterThanOrEqual(0.25);
+        const worldBounds = boundsIn(group);
+        for (const neighbor of [...neighbors, ...moved.filter(other => other.name !== entry.name).map(other => other.name)]) {
+          expect(worldBounds.intersectsBox(boundsIn(named(neighbor))), `${entry.name} overlaps ${neighbor}`).toBe(false);
+        }
+        for (const route of routes) {
+          const size = route.box.getSize(new THREE.Vector3());
+          expect(Math.min(size.x, size.z)).toBeGreaterThanOrEqual(0.9 - 0.000001);
+          expect(boundsIn(group, route.frame).intersectsBox(route.box), `${entry.name} blocks ${route.name}`).toBe(false);
+        }
+        for (const structure of structures) {
+          structure.geometry.computeBoundingBox();
+          const localBox = structure.geometry.boundingBox!;
+          let triangleHits = 0;
+          group.traverse(object => {
+            if (!(object instanceof THREE.Mesh)) return;
+            const transform = structure.matrixWorld.clone().invert().multiply(object.matrixWorld);
+            const positions = object.geometry.getAttribute('position');
+            const indices = object.geometry.index;
+            const triangle = new THREE.Triangle();
+            const count = indices ? indices.count : positions.count;
+            for (let index = 0; index < count; index += 3) {
+              triangle.a.fromBufferAttribute(positions, indices ? indices.getX(index) : index).applyMatrix4(transform);
+              triangle.b.fromBufferAttribute(positions, indices ? indices.getX(index + 1) : index + 1).applyMatrix4(transform);
+              triangle.c.fromBufferAttribute(positions, indices ? indices.getX(index + 2) : index + 2).applyMatrix4(transform);
+              if (localBox.intersectsTriangle(triangle)) triangleHits++;
+            }
+          });
+          expect(triangleHits, `${entry.name} penetrates ${structure.name}`).toBe(0);
+        }
+      }
+      for (const name of ['lane-right-fruit-tree-trunk', 'yard-old-haystack-pole', 'yard-old-haystack-lower']) {
+        const bounds = new THREE.Box3().setFromObject(named(name));
+        expect(world.colliders.some(collider => collider.min.distanceTo(bounds.min) + collider.max.distanceTo(bounds.max) < 0.00001)).toBe(true);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('uses supported altar-only candle flames and one warm local light without changing oil lamps', () => {
+    const world = createWorld();
+    try {
+      const named = (name: string) => world.scene.getObjectByName(name)!;
+      const altar = named('house-ancestral-altar-shelf');
+      const glow = named('house-altar-candle-glow') as THREE.PointLight;
+      const oilFlames = ['gate-warm-lantern-flame', 'house-porch-oil-lantern-flame', 'route-marker-oil-lantern-flame'].map(name => named(name) as THREE.Mesh<THREE.ConeGeometry, THREE.MeshToonMaterial>);
+      const flames = [-0.5, 0.5].map(x => named(`house-altar-candle-flame-${x}`) as THREE.Mesh<THREE.ConeGeometry, THREE.MeshToonMaterial>);
+      expect(flames[0].material).toBe(flames[1].material);
+      for (const flame of flames) {
+        expect(flame.parent).toBe(altar);
+        expect(flame.geometry.parameters.radius).toBeCloseTo(0.034, 6);
+        expect(flame.geometry.parameters.height).toBeCloseTo(0.09, 6);
+        expect(flame.position.y).toBeCloseTo(1.355, 6);
+        expect(flame.position.y - flame.geometry.parameters.height / 2).toBeCloseTo(1.31, 6);
+        expect(flame.material.emissiveIntensity).toBe(2.4);
+        expect(flame.material.emissive.getHex()).toBe(0xff8a24);
+        expect(flame.material.transparent).toBe(false);
+        expect(flame.material.opacity).toBe(1);
+        expect(flame.userData.outlineParameters.visible).toBe(false);
+        expect(world.occluders).not.toContain(flame);
+        for (const oil of oilFlames) expect(flame.material).not.toBe(oil.material);
+      }
+      for (const oil of oilFlames) {
+        expect(oil.material).toBe(oilFlames[0].material);
+        expect(oil.material.emissiveIntensity).toBe(1.55);
+        expect(oil.geometry.parameters.radius).toBeCloseTo(0.036, 6);
+        expect(oil.geometry.parameters.height).toBeCloseTo(0.12, 6);
+      }
+      expect(glow.parent).toBe(altar);
+      expect(glow.position.toArray()).toEqual([0, 1.38, 0.12]);
+      expect(glow.intensity).toBe(8.5);
+      expect(glow.distance).toBe(2.8);
+      expect(glow.decay).toBe(2);
+      expect(glow.castShadow).toBe(false);
+      let lightCount = 0;
+      world.scene.traverse(object => { if (object instanceof THREE.PointLight) lightCount++; });
+      expect(lightCount).toBe(6);
+      for (let frame = 0; frame < 180; frame++) {
+        world.update(1 / 60, { state: { phase: 'playing' } as never, time: frame / 60 });
+        expect(glow.intensity).toBeCloseTo(8.5 + Math.sin(frame / 60 * 6.3 + 2.6) * 0.45 + Math.sin(frame / 60 * 13.7 + 2.6 * 1.7) * 0.22, 8);
+        expect(glow.intensity).toBeGreaterThanOrEqual(8.5 - 0.67);
+        expect(glow.intensity).toBeLessThanOrEqual(8.5 + 0.67);
+      }
+      const altarMaterialDispose = vi.spyOn(flames[0].material, 'dispose');
+      world.dispose();
+      world.dispose();
+      expect(altarMaterialDispose).toHaveBeenCalledTimes(1);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('creates deterministic opaque periodic concrete maps without repeated halves and disposes each shared map once', () => {
+    const first = createWorld();
+    const second = createWorld();
+    const maps = (scene: THREE.Scene) => {
+      const found = new Set<THREE.DataTexture>();
+      scene.traverse(object => {
+        if (!(object instanceof THREE.Mesh)) return;
+        for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+          const map = (material as THREE.MeshToonMaterial).map;
+          if (map instanceof THREE.DataTexture && /concrete|column-weather/.test(map.name)) found.add(map);
+        }
+      });
+      return [...found].sort((a, b) => a.name.localeCompare(b.name));
+    };
+    try {
+      const textures = maps(first.scene);
+      const copies = maps(second.scene);
+      expect(textures).toHaveLength(4);
+      expect(copies.map(map => map.name)).toEqual(textures.map(map => map.name));
+      for (let index = 0; index < textures.length; index++) {
+        const map = textures[index];
+        const { data, width, height } = map.image;
+        expect(map.format).toBe(THREE.RGBAFormat);
+        expect(map.repeat.toArray()).toEqual([1, 1]);
+        expect(map.wrapS).toBe(THREE.RepeatWrapping);
+        expect(map.wrapT).toBe(THREE.RepeatWrapping);
+        expect(width).toBe(height);
+        expect(width).toBeLessThanOrEqual(map.name.includes('column') ? 128 : 256);
+        expect(data).toBeInstanceOf(Uint8Array);
+        if (!(data instanceof Uint8Array)) throw new Error('Concrete map must contain RGBA bytes');
+        expect(data.length).toBe(width * height * 4);
+        expect(Array.from(data).every(Number.isFinite)).toBe(true);
+        expect(data).toEqual(copies[index].image.data);
+        let sum = 0;
+        let squareSum = 0;
+        let horizontalDifference = 0;
+        let verticalDifference = 0;
+        let seamDifference = 0;
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const offset = (y * width + x) * 4;
+            expect(data[offset + 3]).toBe(255);
+            sum += data[offset];
+            squareSum += data[offset] ** 2;
+            if (x < width / 2) horizontalDifference += Math.abs(data[offset] - data[(y * width + x + width / 2) * 4]);
+            if (y < height / 2) verticalDifference += Math.abs(data[offset] - data[((y + height / 2) * width + x) * 4]);
+          }
+          for (let channel = 0; channel < 4; channel++) {
+            seamDifference += Math.abs(data[y * width * 4 + channel] - data[(y * width + width - 1) * 4 + channel]);
+            seamDifference += Math.abs(data[y * 4 + channel] - data[((height - 1) * width + y) * 4 + channel]);
+          }
+        }
+        const count = width * height;
+        expect(squareSum / count - (sum / count) ** 2).toBeGreaterThan(30);
+        expect(horizontalDifference / (count / 2)).toBeGreaterThan(5);
+        expect(verticalDifference / (count / 2)).toBeGreaterThan(5);
+        expect(seamDifference).toBe(0);
+      }
+      const disposeSpies = textures.map(map => vi.spyOn(map, 'dispose'));
+      first.dispose();
+      first.dispose();
+      expect(disposeSpies.every(spy => spy.mock.calls.length === 1)).toBe(true);
+    } finally {
+      first.dispose();
+      second.dispose();
     }
   });
 

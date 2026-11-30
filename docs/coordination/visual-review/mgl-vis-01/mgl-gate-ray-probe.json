@@ -1,0 +1,1079 @@
+[
+  {
+    "fps": 60,
+    "frames": 132,
+    "logicalSeconds": 2.199999999999997,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.44000000000000883
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158436,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579588,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158436,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579588,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.023445916040316872,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.023445916040316872,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063376,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831824,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063376,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831824,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.44000000000000883
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767203,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.08782319819161422,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ]
+    },
+    "gateChildren": [
+      {
+        "name": "door-village-gate-left",
+        "bounds": [
+          -1.444373197928071,
+          -2.8610229518832853e-8,
+          -1.3850000001490117,
+          -2.1457672083613488e-8,
+          2.4400000286102292,
+          -1.2132754820585252
+        ]
+      },
+      {
+        "name": "door-village-gate-right",
+        "bounds": [
+          2.1457672083613488e-8,
+          -2.8610229518832853e-8,
+          -1.3850000001490117,
+          1.444373197928071,
+          2.4400000286102292,
+          -1.2132754820585252
+        ]
+      }
+    ]
+  },
+  {
+    "fps": 30,
+    "frames": 66,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.440000000000003
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.023445916040316803,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031679,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.046891832080633605,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831802,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.046891832080633605,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831802,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.440000000000003
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767172,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.08782319819161388,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 10,
+    "frames": 22,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.44000000000000583
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.023445916040316844,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063369,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.046891832080633675,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.44000000000000583
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767187,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.0878231981916141,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 4,
+    "frames": 9,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.4400000000000053
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.4400000000000053
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767185,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.087823198191614,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 2,
+    "frames": 5,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.4400000000000053
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.4400000000000053
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767185,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.087823198191614,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 1,
+    "frames": 3,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        2.2400000000000038
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [],
+      "0.005": [],
+      "-0.01": [],
+      "0.01": [],
+      "-0.02": [],
+      "0.02": [],
+      "-0.04": [],
+      "0.04": []
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          2.2400000000000038
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": null,
+      "hits": []
+    }
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "probe",
+    "command": [
+      "node",
+      "/tmp/mgl-gate03i-5x2h4jr1/actual-world-probe.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 1.758,
+    "tail": "   {\n          \"name\": \"village-gate-left-door-leaf\",\n          \"distance\": 1.754999999850994,\n          \"inReach\": true\n        },\n        {\n          \"name\": \"village-gate-right-door-leaf\",\n          \"distance\": 1.754999999850994,\n          \"inReach\": true\n        }\n      ]\n    },\n    {\n      \"fps\": 10,\n      \"eye\": [\n        0,\n        1.6,\n        0.4400000000000064\n      ],\n      \"yaw\": 0,\n      \"pitch\": 0,\n      \"hits\": [\n        {\n          \"name\": \"village-gate-left-door-leaf\",\n          \"distance\": 1.7549999998509949,\n          \"inReach\": true\n        },\n        {\n          \"name\": \"village-gate-right-door-leaf\",\n          \"distance\": 1.7549999998509949,\n          \"inReach\": true\n        }\n      ]\n    },\n    {\n      \"fps\": 30,\n      \"eye\": [\n        0,\n        1.6,\n        0.44000000000000306\n      ],\n      \"yaw\": 0,\n      \"pitch\": 0,\n      \"hits\": [\n        {\n          \"name\": \"village-gate-left-door-leaf\",\n          \"distance\": 1.7549999998509913,\n          \"inReach\": true\n        },\n        {\n          \"name\": \"village-gate-right-door-leaf\",\n          \"distance\": 1.7549999998509913,\n          \"inReach\": true\n        }\n      ]\n    },\n    {\n      \"fps\": 60,\n      \"eye\": [\n        0,\n        1.6,\n        0.44000000000000344\n      ],\n      \"yaw\": 0,\n      \"pitch\": 0,\n      \"hits\": [\n        {\n          \"name\": \"village-gate-left-door-leaf\",\n          \"distance\": 1.754999999850992,\n          \"inReach\": true\n        },\n        {\n          \"name\": \"village-gate-right-door-leaf\",\n          \"distance\": 1.754999999850992,\n          \"inReach\": true\n        }\n      ]\n    }\n  ],\n  \"afterPhases\": [\n    {\n      \"phase\": \"closed\",\n      \"degrees\": [\n        0,\n        0\n      ],\n      \"colliderSync\": [\n        true,\n        true\n      ],\n      \"centerHitCount\": 2,\n      \"passageBlocked\": true,\n      \"walkEndZ\": -1.0400000000000005\n    },\n    {\n      \"phase\": \"q220ms\",\n      \"degrees\": [\n        17.172733380317204,\n        -17.172733380317204\n      ],\n      \"colliderSync\": [\n        true,\n        true\n      ],\n      \"centerHitCount\": 0,\n      \"passageBlocked\": true,\n      \"walkEndZ\": -1.0850000000000004\n    },\n    {\n      \"phase\": \"peek18\",\n      \"degrees\": [\n        17.999999999999993,\n        -17.999999999999993\n      ],\n      \"colliderSync\": [\n        true,\n        true\n      ],\n      \"centerHitCount\": 0,\n      \"passageBlocked\": true,\n      \"walkEndZ\": -1.0850000000000004\n    },\n    {\n      \"phase\": \"open90\",\n      \"degrees\": [\n        89.99999999999994,\n        -89.99999999999994\n      ],\n      \"colliderSync\": [\n        true,\n        true\n      ],\n      \"centerHitCount\": 0,\n      \"passageBlocked\": false,\n      \"walkEndZ\": -4.324999999999996\n    }\n  ]\n}\n"
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "seconds": 0.662,
+    "tail": "\n> ma-giau-lac@0.1.0 typecheck\n> tsc --noEmit -p tsconfig.ma-giau-lac.json\n\n"
+  },
+  {
+    "name": "unit",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 5.843,
+    "tail": "\n> ma-giau-lac@0.1.0 test\n> vitest run --config vitest.ma-giau-lac.config.ts\n\n\n RUN  v5.1.2 /Users/tuanpa/Documents/THE-LOST-PATH\n\n\n Test Files  9 passed (9)\n      Tests  116 passed (116)\n   Start at  16:18:09\n   Duration  5.19s (tests 83%, transform 9%, import 7%, worker 1%)\n\n"
+  },
+  {
+    "name": "ui",
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 0.089,
+    "tail": "MA GI\u1ea4U \u2014 L\u1ea0C UI contract checks passed (labels, phase actions, snapshot fields, accessibility and offline styling).\n"
+  },
+  {
+    "name": "diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "seconds": 0.025,
+    "tail": ""
+  }
+]

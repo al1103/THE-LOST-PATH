@@ -6,6 +6,7 @@ import { createAudio } from './audio';
 import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
 import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
 import { createFlashlight } from './flashlight';
 import { createUI } from './ui';
 import { createWorld } from './world';
@@ -200,19 +201,43 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
   let promptTarget: InteractionTarget | undefined;
   let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
   let ui!: GameUI;
 
   const isPlaying = () => state.phase === 'playing';
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
   const releaseInput = () => {
     player.clear();
-    peekingDoorId = null;
+    qHeld = false;
+    clearPeek();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
   };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
   const save = () => {
     canContinue = storeRunSave(state) || !!loadRunSave();
     if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
   };
   const begin = (nextState: RunState) => {
+    qHeld = false;
+    clearPeek();
     state = nextState;
     state.phase = 'playing';
     canvas.focus({ preventScroll: true });
@@ -232,7 +257,6 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       audio.setPaused(false);
       audio.cue('engine-stall', world.spawn.position);
     }
-    peekingDoorId = null;
     world.update(0, { state, time, peekingDoorId });
     world.scene.updateMatrixWorld(true);
     save();
@@ -256,10 +280,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
     onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
     onInteract(action?: InteractionAction) {
-      if (!isPlaying() || !promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (!isPlaying()) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
       if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
         state.doors[promptTarget.id].open = action === 'open';
-        peekingDoorId = null;
+        clearPeek();
         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
         save();
       } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
@@ -272,8 +298,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       }
     },
     onRetry() {
-      if (state.phase !== 'dead') return;
-      begin(retryFromCheckpoint(state));
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
     },
     onMenu() {
       if (state.phase !== 'menu') save();
@@ -298,10 +323,17 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     if (!isPlaying() || isControl(event.target)) return;
     if (event.code === 'KeyE') {
       event.preventDefault();
+      promptTarget = currentTarget();
       if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
     } else if (event.code === 'KeyQ') {
       event.preventDefault();
-      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) peekingDoorId = promptTarget.id;
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
     } else if (event.code === 'KeyF') {
       event.preventDefault();
       torch.on = !torch.on;
@@ -314,7 +346,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   }
 
   const onKeyUp = (event: KeyboardEvent) => {
-    if (event.code === 'KeyQ') peekingDoorId = null;
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
   };
 
   const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
@@ -391,8 +423,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     world.scene.updateMatrixWorld(true);
 
     if (isPlaying()) {
-      promptTarget = findTarget(player.camera, world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
-    } else promptTarget = undefined;
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
     audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
     ui.update(snapshot());
     const previousOverride = world.scene.overrideMaterial;

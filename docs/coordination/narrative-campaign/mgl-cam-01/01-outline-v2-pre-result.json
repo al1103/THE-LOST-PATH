@@ -1,0 +1,126 @@
+{
+  "exitCode": 0,
+  "outlineSHA": "ca8d3e9d974b1fe5e5299477a0469a18d42704e6d12b804e68afb5010532f098",
+  "results": [
+    {
+      "duration_api_ms": 114636,
+      "stop_reason": "end_turn",
+      "session_id": "2fceca0b-2e16-4688-84e2-9155c959d740",
+      "total_cost_usd": 0.24821880000000002,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 39924,
+        "cache_read_input_tokens": 8744,
+        "output_tokens": 8677,
+        "output_tokens_details": {
+          "thinking_tokens": 4935
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 39924,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 8677,
+            "cache_read_input_tokens": 8744,
+            "cache_creation_input_tokens": 39924,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 39924
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 8677,
+          "cacheReadInputTokens": 8744,
+          "cacheCreationInputTokens": 39924,
+          "webSearchRequests": 0,
+          "costUSD": 0.24821880000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "thinkingTokens": 4935,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 39924,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 1,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "# Review PRE — MGL-CAM-01 v2 (chỉ dàn ý, chưa viết spec chi tiết)\n\nVai trò: reviewer đọc-only. Không tool, không giả định ngoài văn bản đã cho. Đánh giá từng phần SẮP VIẾT theo đúng yêu cầu — PASS/BLOCKED riêng, không gộp.\n\n## Kiểm tra nền trước khi vào từng phần\n\n- Biên bản `01↔09` đã đóng đúng 2 vòng, không vượt giới hạn quy trình `AGENTS.md` mục \"Claude review trước khi làm từng phần\".\n- Outline v2 không mâu thuẫn với bất biến `ARCHITECTURE.md`/`QUALITY-GATES.md` được liệt kê ở đầu bài (save key, cửa 0/18/90°, 4-điểm-mẫu+frustum12°, dừng≤2s/lùi≤0.8m/s, cảnh báo≥5m/≥3s/bắt≤1.1m, art, offline/dispose). Mọi phần triển khai thật (schema, runtime, geometry, audio) đều được nêu rõ là \"chưa làm, cần PRE riêng\" — đúng yêu cầu scope.\n\n---\n\n## CAM-01.0 — Cấu trúc / mở nhiệm vụ / hợp đồng phụ thuộc\n\nRõ ràng: 8 khu, mô hình \"mở nhiệm vụ chính tuần tự nhưng được khám phá địa hình sớm\", tách biệt với checkpoint/schema (giao `02` review riêng, không nhồi vào 3 `LandmarkId`).\n\n**Điểm cần làm rõ trong spec chi tiết (không chặn PRE này):** outline chưa định nghĩa cơ chế kỹ thuật phân biệt \"đã mở nhiệm vụ chính\" với \"chỉ đang đứng trong địa hình khu sau\" — việc này được giao đúng cho `02`, chấp nhận được ở mức dàn ý.\n\n**Kết luận: PASS** (cho đúng việc viết outline → spec cấu trúc, không cho state/schema).\n\n## CAM-01.1 — Cổng tre\n\nMục tiêu/cách làm/hoàn tất/ràng buộc đầy đủ, một hướng dẫn mỗi lúc, họa đồ không là khóa bắt buộc, có đường quay lại xe.\n\n**Kết luận: PASS.**\n\n## CAM-01.2 — Giếng\n\nC1 đã đóng rõ: `CPwell` không tự bật săn chết; toàn màn 2 nonlethal kể cả làm sai/đi nhanh. Tutorial không ép chờ/làm đúng.\n\n**Điểm cần làm rõ trong spec:** \"cơ hội thấy nhìn thẳng ngăn bước tiến\" là mô tả định tính — spec chi tiết cần nói cụ thể điều kiện trigger tutorial (vị trí/khoảng cách) để `02` không tự suy diễn khác với ý đồ.\n\n**Kết luận: PASS.**\n\n## CAM-01.3 — Sân đình\n\nGắn đúng điều kiện mở săn chết với C1 (hoàn tất màn 2 + cơ hội hướng dẫn + vào màn 3, không kích chỉ vì có giấy giếng). Hoàn tất → khu sau rõ, đi sớm không nhảy tiến trình.\n\n**Điểm cần làm rõ:** \"hướng tiếp cận dễ nhận biết lần đầu\" dùng từ ngữ mơ hồ — cần cụ thể hóa (loại cue nào) khi viết spec, không phải lỗi chặn ở mức dàn ý.\n\n**Kết luận: PASS.**\n\n## CAM-01.4 — Ngõ sau đình\n\nChặn đường thẳng bằng **tường sập thật** (không phải rào ảo) buộc tìm tuyến vòng — đúng tinh thần \"khó bằng đường đi, không khóa giả\". Hoàn tất/đi tắt/checkpoint-đề-xuất đều nêu rõ ràng buộc \"chỉ là đề xuất, chờ `02`\".\n\n**Kết luận: PASS.**\n\n## CAM-01.5 — Nhà bên ao\n\nGiữ đúng giấy thứ ba/lời dặn Văn Lộc-Văn Lâm từ spec nền; UI không chọn tên hộ người chơi. Câu móc đã đổi theo C2, không hứa trước một tuyến điều tra mới.\n\n**Điểm cần làm rõ:** reading giấy UI có thể xảy ra trong lúc gần phạm vi săn (ví dụ nếu người chơi đọc giấy ngay khi lượt săn vừa kết thúc chưa hẳn an toàn) — tiêu chí \"đọc không chết do khóa điều khiển\" kế thừa từ spec nền mục 7, nhưng spec chi tiết của phần này cần nhắc lại tường minh cho đúng vị trí đọc giấy nhà ao, không chỉ dựa vào suy luận từ tài liệu khác.\n\n**Kết luận: PASS** (đây chỉ là nhắc nhở bổ sung, không phải thiếu sót chặn).\n\n## CAM-01.6 — Bến ao (phần rủi ro nhất, đã qua C2)\n\nĐây là phần `09` từng CHALLENGE kỹ nhất. Outline v2 đáp ứng đúng tiêu chí đóng của C2: không thêm thủ phạm/vật chứng thứ tư/tên đầy đủ/cảnh chết; dư âm chỉ \"trình bày lại sự thật cũ\" (người lớn tưởng hai anh em đã đi cùng), có chữ khi tắt tiếng, xem lại được, không khóa bằng nghe/chờ. Hạ cầu dùng chốt sẵn tại chỗ, không đi tìm phụ tùng/QTE — tránh rủi ro kéo dài vô nghĩa mà `09` từng nêu.\n\n**Điểm cần làm rõ trong spec/triển khai riêng:**\n- Góc nhìn \"ngược nối nhà ao→đình, lộ gian trong khuất phía sau\" là một hiệu ứng camera/hình học — cần `07` kiểm tính khả thi khi vào spec dựng cảnh, outline mới chỉ mô tả ý đồ.\n- Chưa có thoại/chữ cụ thể cho dư âm (đúng theo yêu cầu \"chưa thêm thoại/clue literal\") — khi viết, phải tự PRE riêng câu chữ trước khi sản xuất, đúng như outline đã tự nhận.\n- Cần xác nhận rõ trong spec: phát hiện bến có bắt buộc phải kích hoạt trước khi sang miếu hay chỉ là nội dung tùy chọn đi qua được — outline nói \"mở nhiệm vụ miếu\" xảy ra \"sau khi xem bờ miếu\", ngụ ý phát hiện nằm trên tuyến bắt buộc đi qua chứ không phải nhánh phụ; nên nói thẳng điều này bằng một câu trong spec để tránh hiểu lầm giữa `01`/`03`/`06`.\n\n**Kết luận: PASS**, với các điểm trên là yêu cầu làm rõ ở bước viết spec/scene, không phải lý do BLOCKED ở mức dàn ý (đúng như `09` đã đóng C2).\n\n## CAM-01.7 — Miếu\n\nKhớp hoàn toàn với spec nền mục 7 đã duyệt trước (readiness check đồng nhất cho cả ba tên, sai→săn chuẩn, đúng→mở cổng+nhiệm vụ 8, không đáp án/vật phẩm mới, Retry giữ trạng thái resolved).\n\n**Kết luận: PASS.**\n\n## CAM-01.8 — Lối ra\n\nKhông khóa/câu đố mới, không săn trả đũa sau kết thúc, ending chỉ sau khi resolved + qua trigger cổng thật, Continue/Retry dùng checkpoint màn 7. Đúng yêu cầu \"gọi đúng mở lối, không thêm nhiệm vụ trước cổng thật cho ending\".\n\n**Kết luận: PASS.**\n\n---\n\n## Rủi ro/mơ hồ xuyên suốt cần ghi vào spec chi tiết (không chặn PRE này)\n\n1. \"Mở nhiệm vụ chính\" vs \"vào địa hình sớm\" cần cơ chế cụ thể từ `02`, chưa có ở mức dàn ý — chấp nhận được vì đã bàn giao đúng lease.\n2. An toàn đọc-giấy khi gần phạm vi săn (mục 5 \"không còn lượt săn đang hoạt động\") cần nói rõ hơn ở từng khu khi viết spec, kế thừa nguyên tắc ở spec nền mục 7 nhưng chưa lặp lại tường minh cho khu mới.\n3. Cụm \"hướng tiếp cận dễ nhận biết\" (màn 3) mơ hồ, cần cụ thể hóa khi viết spec.\n4. Bến ao: thứ tự bắt buộc/tùy chọn của phát hiện camera cần nói rõ một câu trong spec để tránh hiểu sai giữa các Lead tiêu thụ.\n5. 40–60 phút vẫn là mục tiêu thăm dò chưa đo — không dùng làm lý do thêm nội dung.\n\nKhông phần nào trong tám phần thiếu đến mức không thể soạn thiết kế an toàn; các điểm trên là góp ý cần đưa vào spec, không phải lỗ hổng chặn ở mức dàn ý.\n\n---\n\n## KẾT LUẬN TỔNG\n\n**PASS cho `MGL-CAM-01 v2`** — đúng phạm vi xin duyệt: `01` được viết spec chiến dịch tám màn theo outline này (giữ spec truyện cũ, dữ liệu NAR02A/B làm nền), tích hợp đúng 5 điểm rủi ro nêu trên vào bản spec. PASS này **không** thay cho: PRE riêng của checkpoint/schema/migration (`02`), PRE riêng của cảnh/thoại/âm thanh bến ao (`01`/`06`), QA (`05`), kiểm toán hình học (`07`), hay chữ ký Gate (`08`). Nếu đổi phạm vi/cách làm/tiêu chí so với outline đã duyệt ở trên, phải gửi lại Claude review trước khi tiếp tục.",
+      "ttft_ms": 64522,
+      "type": "result",
+      "duration_ms": 114981,
+      "uuid": "ab71711e-b625-49e2-bfb2-a7678e4e33ee",
+      "ttft_stream_ms": 1073,
+      "time_to_request_ms": 131,
+      "first_content_frame_ms": 1073,
+      "queued_turn_count": 0,
+      "result_index": 0,
+      "model_usage_since_last_result": {
+        "claude-sonnet-5": {
+          "inputTokens": 2,
+          "outputTokens": 8677,
+          "cacheReadInputTokens": 8744,
+          "cacheCreationInputTokens": 39924,
+          "webSearchRequests": 0,
+          "costUSD": 0.24821880000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "thinkingTokens": 4935,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 39924,
+          "canonicalModel": "claude-sonnet-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "credential_expires_at": "2026-12-29T01:38:25.750Z"
+    }
+  ]
+}

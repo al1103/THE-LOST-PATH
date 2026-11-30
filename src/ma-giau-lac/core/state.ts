@@ -1,4 +1,5 @@
 import {
+  LANDMARK_CLUES,
   LANDMARK_ORDER,
   type CheckpointId,
   type DoorId,
@@ -38,7 +39,7 @@ export function createRunState(): RunState {
   };
 }
 
-function cloneRunState(state: RunState): RunState {
+export function cloneRunState(state: RunState): RunState {
   return {
     ...state,
     completedLandmarks: [...state.completedLandmarks],
@@ -86,6 +87,9 @@ function isRunState(value: unknown): value is RunState {
   const completed = value.completedLandmarks;
   if (!completed.every((item, index) => item === LANDMARK_ORDER[index])) return false;
   if (!isStringArray(value.clues) || new Set(value.clues).size !== value.clues.length) return false;
+  const expectedClues = (completed as LandmarkId[]).map(id => LANDMARK_CLUES[id]);
+  const storyClues = value.clues.filter(id => id !== 'paper-map');
+  if (storyClues.length !== expectedClues.length || !expectedClues.every(id => storyClues.includes(id))) return false;
   if (typeof value.checkpoint !== 'string') return false;
   const checkpoint = value.checkpoint as CheckpointId;
   const expected = expectedCheckpoint(completed as LandmarkId[]);

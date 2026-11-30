@@ -88,6 +88,57 @@ export function createWorld(): GameWorld {
       return seed / 4294967296;
     };
 
+    const concreteLayers = pattern === 'concrete'
+      ? [3, 6, 12].map(cells => ({ cells, values: Array.from({ length: cells * cells }, random) }))
+      : [];
+    const period = size - 1;
+    const wrap = (value: number, length: number) => ((value % length) + length) % length;
+    const concreteNoise = (x: number, y: number) => {
+      let total = 0;
+      for (let octave = 0; octave < concreteLayers.length; octave++) {
+        const { cells, values } = concreteLayers[octave];
+        const u = wrap(x / period * cells, cells);
+        const v = wrap(y / period * cells, cells);
+        const ix = Math.floor(u);
+        const iy = Math.floor(v);
+        const tx = u - ix;
+        const ty = v - iy;
+        const sx = tx * tx * (3 - 2 * tx);
+        const sy = ty * ty * (3 - 2 * ty);
+        const at = (dx: number, dy: number) => values[wrap(iy + dy, cells) * cells + wrap(ix + dx, cells)];
+        total += THREE.MathUtils.lerp(THREE.MathUtils.lerp(at(0, 0), at(1, 0), sx), THREE.MathUtils.lerp(at(0, 1), at(1, 1), sx), sy) * 0.5 ** octave;
+      }
+      return total / 1.75;
+    };
+    const cracks = pattern === 'concrete' ? new Float32Array(size * size) : undefined;
+    const wetStreaks = pattern === 'concrete'
+      ? Array.from({ length: 3 }, () => ({ x: random() * period, y: random() * period, width: size * (0.012 + random() * 0.018) }))
+      : [];
+    if (cracks) {
+      const mark = (x: number, y: number) => {
+        const px = wrap(Math.round(x), period);
+        const py = wrap(Math.round(y), period);
+        cracks[py * size + px] = 1;
+      };
+      const walk = (startX: number, startY: number, initialAngle: number, steps: number, branch: boolean) => {
+        let x = startX;
+        let y = startY;
+        let angle = initialAngle;
+        for (let step = 0; step < steps; step++) {
+          angle += (random() - 0.5) * 0.9;
+          const length = size * (0.018 + random() * 0.026);
+          const dx = Math.cos(angle) * length;
+          const dy = Math.sin(angle) * length;
+          const samples = Math.ceil(length * 2);
+          for (let sample = 0; sample <= samples; sample++) mark(x + dx * sample / samples, y + dy * sample / samples);
+          x += dx;
+          y += dy;
+          if (branch && (step === 5 || step === 10)) walk(x, y, angle + (random() > 0.5 ? 0.8 : -0.8), 5, false);
+        }
+      };
+      for (let line = 0; line < 2; line++) walk(random() * period, random() * period, 0.8 + random() * 1.5, 17, true);
+    }
+
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         let r = 212;
@@ -136,15 +187,19 @@ export function createWorld(): GameWorld {
           g = v * 0.9;
           b = v * 0.76;
         } else if (pattern === 'concrete') {
-          const damp = Math.max(0, (y - size * 0.62) / (size * 0.38));
-          const blobA = Math.sin(x * 0.11 + 0.5) * Math.cos(y * 0.12 - 0.4);
-          const blobB = Math.sin(x * 0.23 - 1.2) * Math.sin(y * 0.19 + 0.9);
-          const mold = THREE.MathUtils.smoothstep(blobA * 0.65 + blobB * 0.35, 0.15, 0.72);
-          const streak = Math.sin(x * 0.32 + Math.sin(y * 0.07) * 1.2) * 10;
-          let v = 186 + grain * 0.55 + streak - damp * 46 - mold * 96;
+          const noise = concreteNoise(x, y);
+          const mold = THREE.MathUtils.smoothstep(noise, 0.38, 0.7);
+          let wet = 0;
+          for (const streak of wetStreaks) {
+            const offset = (concreteNoise(x + 17, y + 31) - 0.5) * size * 0.06;
+            const distance = Math.abs(wrap(x - streak.x - offset + period / 2, period) - period / 2);
+            const vertical = Math.abs(wrap(y - streak.y + period / 2, period) - period / 2) / period;
+            wet += Math.exp(-((distance / streak.width) ** 2)) * THREE.MathUtils.smoothstep(0.38 - vertical, 0, 0.25);
+          }
+          const v = 199 + (noise - 0.5) * 30 + grain * 0.12 - mold * 91 - wet * 22 - cracks![wrap(y, period) * size + wrap(x, period)] * 48;
           r = v * 0.96;
           g = v * 0.94;
-          b = v * 0.88 - damp * 6;
+          b = v * 0.88 - mold * 3;
         } else {
           const puddle = Math.sin(x * 0.13) * Math.cos(y * 0.15) > 0.66 ? -36 : 0;
           const pebble = random() > 0.985 ? 36 : random() < 0.015 ? -44 : 0;
@@ -159,6 +214,15 @@ export function createWorld(): GameWorld {
         pixels[i + 1] = Math.round(THREE.MathUtils.clamp(g, 0, 255));
         pixels[i + 2] = Math.round(THREE.MathUtils.clamp(b, 0, 255));
         pixels[i + 3] = 255;
+      }
+    }
+
+    if (pattern === 'concrete') {
+      for (let index = 0; index < size; index++) {
+        for (let channel = 0; channel < 4; channel++) {
+          pixels[(index * size + period) * 4 + channel] = pixels[index * size * 4 + channel];
+          pixels[(period * size + index) * 4 + channel] = pixels[index * 4 + channel];
+        }
       }
     }
 
@@ -230,10 +294,10 @@ export function createWorld(): GameWorld {
   const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
   const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
   const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
-  const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 128, 'concrete', [2, 2]) });
-  const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 128, 'concrete', [2, 2]) });
-  const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 96, 'concrete', [2, 1]) });
-  const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 96, 'concrete', [1, 3]) });
+  const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 256, 'concrete', [1, 1]) });
+  const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 256, 'concrete', [1, 1]) });
+  const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 128, 'concrete', [1, 1]) });
+  const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 128, 'concrete', [1, 1]) });
   const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
   const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
   const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
@@ -250,6 +314,7 @@ export function createWorld(): GameWorld {
   const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
   const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+  const altarFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 2.4 });
   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
   const foliage = matte(0x293b2c);
   const foliageLight = matte(0x425538);
@@ -398,12 +463,13 @@ export function createWorld(): GameWorld {
   gateDoors.name = 'village-gate-hinged-panels';
   gateDoors.position.set(0, 0, -1.35);
   scene.add(gateDoors);
+  const gateLeafWidth = Math.fround(1.42);
   const gateLeaves = [
     createDoor({
       parent: gateDoors,
       id: 'village-gate-left',
-      position: [-0.71, 0, 0],
-      width: 1.42,
+      position: [-gateLeafWidth / 2, 0, 0],
+      width: gateLeafWidth,
       height: 2.44,
       thickness: 0.07,
       swingDirection: 1,
@@ -416,8 +482,8 @@ export function createWorld(): GameWorld {
     createDoor({
       parent: gateDoors,
       id: 'village-gate-right',
-      position: [0.71, 0, 0],
-      width: 1.42,
+      position: [gateLeafWidth / 2, 0, 0],
+      width: gateLeafWidth,
       height: 2.44,
       thickness: 0.07,
       swingDirection: -1,
@@ -659,32 +725,58 @@ export function createWorld(): GameWorld {
 
   const altar = new THREE.Group();
   altar.name = 'house-ancestral-altar-shelf';
-  altar.position.set(0, 0.16, houseBackZ + 0.52);
+  altar.position.set(0, floorTop, houseBackZ + 0.52);
   house.add(altar);
-  box('house-altar-shelf-top', [1.42, 0.06, 0.6], [0, 0.92, 0], woodLight, altar, true);
+  const shelfTopY = 0.95;
+  const shelfThickness = 0.06;
+  const altarLegHeight = shelfTopY - shelfThickness;
+  const altarVertex = new THREE.Vector3();
+  function restOnAltar(object: THREE.Mesh, surfaceY: number) {
+    object.updateMatrix();
+    const vertices = object.geometry.getAttribute('position');
+    let lowestPoint = Infinity;
+    for (let vertex = 0; vertex < vertices.count; vertex++) {
+      lowestPoint = Math.min(lowestPoint, altarVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+    }
+    object.position.y += surfaceY - lowestPoint;
+  }
+  box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
   for (const lx of [-0.6, 0.6]) {
     for (const lz of [-0.22, 0.22]) {
-      box(`house-altar-leg-${lx}-${lz}`, [0.06, 0.9, 0.06], [lx, 0.45, lz], wood, altar);
+      box(`house-altar-leg-${lx}-${lz}`, [0.06, altarLegHeight, 0.06], [lx, altarLegHeight / 2, lz], wood, altar);
     }
   }
   const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
   altarCloth.rotation.x = -0.32;
-  altarCloth.position.set(0, 0.84, 0.3);
+  altarCloth.position.set(0, shelfTopY - 0.15 * Math.cos(0.32), 0.3 + 0.15 * Math.sin(0.32));
   const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
   mirrorFrame.rotation.z = 0.05;
-  cylinder('house-altar-mirror-arch', 0.23, 0.23, 0.06, [-0.3, 1.56, -0.17], wood, altar, 10);
+  restOnAltar(mirrorFrame, shelfTopY);
+  const mirrorArchShape = new THREE.Shape();
+  mirrorArchShape.moveTo(-0.23, 0);
+  mirrorArchShape.absarc(0, 0, 0.23, H, 0, true);
+  mirrorArchShape.closePath();
+  const mirrorArchGeometry = own(new THREE.ExtrudeGeometry(mirrorArchShape, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }));
+  mirrorArchGeometry.translate(0, 0, -0.03);
+  const mirrorArch = mesh('house-altar-mirror-arch', mirrorArchGeometry, wood, mirrorFrame);
+  mirrorArch.position.y = 0.3;
+  const tabletBaseHeight = 0.045;
+  box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], wood, altar);
   const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
   ancestorTablet.position.set(0.32, 1.22, -0.18);
   ancestorTablet.rotation.set(0, 0, -0.07);
+  restOnAltar(ancestorTablet, shelfTopY + tabletBaseHeight - 0.005);
   for (let line = 0; line < 4; line++) {
-    box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [0.26 + line * 0.055, 1.22, -0.174], ink, altar);
+    box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [(line - 1.5) * 0.055, 0, 0.002], ink, ancestorTablet);
   }
-  box('house-altar-offering-tray', [0.3, 0.035, 0.22], [0, 1.0, 0.18], woodLight, altar);
+  const trayHeight = 0.035;
+  box('house-altar-offering-tray', [0.3, trayHeight, 0.18], [0, shelfTopY + trayHeight / 2, 0.2], woodLight, altar);
   for (const fruit of [-0.09, 0, 0.09]) {
     const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
     fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+    restOnAltar(fruitMesh, shelfTopY + trayHeight);
   }
-  cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, 0.99, 0.0], sootStone, altar, 10);
+  cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, shelfTopY + 0.04, 0.0], sootStone, altar, 10);
   for (let stick = 0; stick < 5; stick++) {
     const angle = (stick / 5) * H * 2;
     const incenseStick = cylinder(
@@ -700,27 +792,33 @@ export function createWorld(): GameWorld {
     );
     incenseStick.rotation.z = Math.sin(angle) * 0.1;
     incenseStick.rotation.x = Math.cos(angle) * 0.1;
+    restOnAltar(incenseStick, shelfTopY + 0.025);
   }
+  const candleHolderHeight = 0.22;
+  const candleHeight = 0.14;
+  const candleFlameHeight = 0.09;
+  const candleFlameBaseY = shelfTopY + candleHolderHeight + candleHeight;
   for (const chanDenX of [-0.5, 0.5]) {
-    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, 0.22, [chanDenX, 1.04, -0.04], tarnishedBrass, altar, 8);
+    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
   }
   for (const candleX of [-0.5, 0.5]) {
     const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
-    candle.position.set(candleX, 1.02, 0.02);
-    const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.022, 0.06, 5)), lanternFlameMat, altar, false);
-    candleFlame.position.set(candleX, 1.12, 0.02);
+    candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+    const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
+    candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
     candleFlame.castShadow = false;
     candleFlame.userData.outlineParameters = { visible: false };
   }
-  const altarGlow = new THREE.PointLight(0xffa44c, 3.6, 4.2, 2);
+  const altarGlow = new THREE.PointLight(0xffa44c, 8.5, 2.8, 2);
   altarGlow.name = 'house-altar-candle-glow';
-  altarGlow.position.set(0, 1.25, 0.15);
+  altarGlow.position.set(0, 1.38, 0.12);
   altar.add(altarGlow);
-  lanternLights.push({ light: altarGlow, base: 3.6, phase: 2.6 });
+  lanternLights.push({ light: altarGlow, base: 8.5, phase: 2.6 });
 
-  box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, 0.935, 0.1], ashPile, altar);
+  box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
   tippedUrn.rotation.z = 1.25;
+  restOnAltar(tippedUrn, shelfTopY);
   const shroudShape = new THREE.Shape();
   shroudShape.moveTo(-0.32, 0);
   shroudShape.lineTo(0.32, 0);
@@ -731,8 +829,11 @@ export function createWorld(): GameWorld {
   shroudShape.lineTo(-0.24, -0.6);
   shroudShape.closePath();
   const altarShroud = mesh('house-altar-torn-shroud', own(new THREE.ShapeGeometry(shroudShape, 4)), shroudCloth, altar);
-  altarShroud.position.set(0.02, 1.58, -0.17);
-  altarShroud.rotation.x = -0.1;
+  altarShroud.position.set(0.02, 1.7, -0.29);
+  box('house-altar-shroud-rail', [0.68, 0.016, 0.025], [0.02, 1.7, -0.29], wood, altar);
+  for (const hookX of [-0.25, 0.25]) {
+    box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
+  }
 
   const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
   interiorGlow.name = 'house-interior-ambient-glow';
@@ -1009,7 +1110,7 @@ export function createWorld(): GameWorld {
     cap.position.set(0, 1.92, 0);
     return group;
   }
-  haystack('yard-old-haystack', 8.1, -6.2);
+  haystack('yard-old-haystack', 9.4, -5.4);
 
   function tree(name: string, x: number, z: number, height: number, broad = false) {
     const group = new THREE.Group();
@@ -1068,11 +1169,25 @@ export function createWorld(): GameWorld {
 
   tree('pond-banyan-silhouette', -10.5, -12.7, 5.2, true);
   tree('lane-left-fruit-tree', -4.4, -6.4, 4.2, true);
-  tree('lane-right-fruit-tree', 9.4, -9.8, 4.5, true);
+  tree('lane-right-fruit-tree', 10.5, -12.3, 4.5, true);
   tree('distant-bamboo-shadow', -5.5, -18.3, 5.6);
-  bananaPlant('banana-by-house', 7.4, -9.5, 3.1);
+  bananaPlant('banana-by-house', 10.3, -9.5, 3.1);
   bananaPlant('banana-by-pond', -5.5, -9.4, 2.7);
 
+  const distantFootGeometry = own(new THREE.CylinderGeometry(0.15, 0.23, 0.26, 4));
+  const distantWallWidth = 3.4;
+  const distantWallDepth = 2.4;
+  const distantWallHeight = 2.85;
+  const distantPostX = distantWallWidth / 2 - 0.1;
+  const distantPostZ = distantWallDepth / 2 + 0.08;
+  const distantRoofRun = distantWallWidth / 2 + 0.45;
+  const distantRoofLengthZ = distantWallDepth + 0.9;
+  const distantEaveY = 2.98;
+  const distantRidgeY = 3.85;
+  const distantRoofRise = distantRidgeY - distantEaveY;
+  const distantRoofAngle = Math.atan2(distantRoofRise, distantRoofRun);
+  const distantSlopeLength = Math.hypot(distantRoofRun, distantRoofRise) + 0.04;
+  const distantRoofCenterY = (distantRidgeY + distantEaveY) / 2;
   for (let distant = 0; distant < 3; distant++) {
     const x = distant === 1 ? -9.8 : 9.8 + distant * 0.8;
     const z = -18.8 - distant * 2.3;
@@ -1081,13 +1196,37 @@ export function createWorld(): GameWorld {
     hut.position.set(x, -0.065, z);
     hut.rotation.y = (distant - 1) * 0.22;
     scene.add(hut);
-    box(`distant-village-hut-wall-${distant}`, [3.6, 1.55, 2.8], [0, 0.78, 0], mudWallDark, hut);
-    const lowerCap = mesh(`distant-village-hut-thatch-lower-${distant}`, own(new THREE.ConeGeometry(2.85, 0.95, 4)), thatchDark, hut);
-    lowerCap.position.set(0, 1.78, 0);
-    lowerCap.rotation.y = H / 4;
-    const upperCap = mesh(`distant-village-hut-thatch-upper-${distant}`, own(new THREE.ConeGeometry(2.15, 0.85, 4)), thatchMain, hut);
-    upperCap.position.set(0, 2.22, 0);
-    upperCap.rotation.y = H / 4;
+    box(`distant-village-hut-foundation-${distant}`, [distantWallWidth + 0.4, 0.22, distantWallDepth + 0.64], [0, -0.11, 0], concreteDark, hut);
+    const wall = box(`distant-village-hut-wall-${distant}`, [distantWallWidth, distantWallHeight, distantWallDepth], [0, distantWallHeight / 2, 0], concreteWall, hut);
+    const solids: THREE.Object3D[] = [wall];
+    for (const sideX of [-1, 1]) {
+      for (const sideZ of [-1, 1]) {
+        const foot = mesh(`distant-village-hut-foot-${distant}-${sideX}-${sideZ}`, distantFootGeometry, concreteDark, hut);
+        foot.position.set(sideX * distantPostX, 0.13, sideZ * distantPostZ);
+        foot.rotation.y = H / 4;
+        const post = box(`distant-village-hut-post-${distant}-${sideX}-${sideZ}`, [0.16, 2.8, 0.16], [sideX * distantPostX, 1.54, sideZ * distantPostZ], concretePillar, hut);
+        solids.push(foot, post);
+      }
+    }
+    for (const side of [-1, 1]) {
+      box(`distant-village-hut-header-${distant}-${side}`, [distantWallWidth + 0.08, 0.22, 0.18], [0, 2.99, side * distantPostZ], wood, hut);
+      const slope = box(`distant-village-hut-roof-${distant}-${side}`, [distantSlopeLength, 0.12, distantRoofLengthZ], [side * distantRoofRun / 2, distantRoofCenterY, 0], concreteMold, hut);
+      slope.rotation.z = -side * distantRoofAngle;
+      for (const end of [-1, 1]) {
+        const rafter = box(`distant-village-hut-rafter-${distant}-${side}-${end}`, [distantSlopeLength, 0.1, 0.1], [side * (distantRoofRun / 2 - Math.sin(distantRoofAngle) * 0.09), distantRoofCenterY - Math.cos(distantRoofAngle) * 0.09, end * distantPostZ], wood, hut);
+        rafter.rotation.z = -side * distantRoofAngle;
+      }
+    }
+    box(`distant-village-hut-ridge-${distant}`, [0.2, 0.18, distantRoofLengthZ + 0.08], [0, distantRidgeY, 0], concreteDark, hut);
+    const closedDoor = box(`distant-village-hut-closed-door-${distant}`, [0.8, 2.1, 0.055], [0.4, 1.05, distantWallDepth / 2 + 0.0275], wood, hut);
+    solids.push(closedDoor);
+    box(`distant-village-hut-boarded-window-${distant}`, [0.65, 0.68, 0.045], [-0.8, 1.5, distantWallDepth / 2 + 0.03], charScar, hut);
+    for (const board of [-1, 1]) {
+      const plank = box(`distant-village-hut-window-board-${distant}-${board}`, [0.72, 0.1, 0.04], [-0.8, 1.5 + board * 0.23, distantWallDepth / 2 + 0.065], woodLight, hut);
+      plank.rotation.z = board * 0.07;
+    }
+    hut.updateWorldMatrix(true, true);
+    for (const solid of solids) colliders.push(new THREE.Box3().setFromObject(solid));
   }
 
   function update(_dt: number, context?: WorldContext) {

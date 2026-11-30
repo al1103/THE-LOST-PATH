@@ -107,6 +107,7 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
   const actionContainer = value('prompt-actions');
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   let lastPhase: UISnapshot['state']['phase'] | undefined;
+  let lastPromptSignature: string | null = null;
 
   function handleClick(event: MouseEvent) {
     const target = event.target;
@@ -151,16 +152,20 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
       const prompt = snapshot.prompt;
       value('prompt').hidden = !prompt;
       value('target-label').textContent = prompt?.label ?? '';
-      actionContainer.replaceChildren();
-      for (const action of prompt?.actions ?? []) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'mgl-interact-button';
-        button.dataset.uiAction = 'interact';
-        button.dataset.interactionAction = action;
-        button.setAttribute('aria-label', `${prompt?.label ?? 'Mục tiêu'}: ${ACTION_LABELS[action]} (E)`);
-        button.innerHTML = `<kbd aria-hidden="true">E</kbd><span>${ACTION_LABELS[action]}</span>`;
-        actionContainer.append(button);
+      const promptSignature = prompt ? JSON.stringify([prompt.target, prompt.label, prompt.actions]) : null;
+      if (promptSignature !== lastPromptSignature) {
+        lastPromptSignature = promptSignature;
+        actionContainer.replaceChildren();
+        for (const action of prompt?.actions ?? []) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'mgl-interact-button';
+          button.dataset.uiAction = 'interact';
+          button.dataset.interactionAction = action;
+          button.setAttribute('aria-label', `${prompt?.label ?? 'Mục tiêu'}: ${ACTION_LABELS[action]} (E)`);
+          button.innerHTML = `<kbd aria-hidden="true">E</kbd><span>${ACTION_LABELS[action]}</span>`;
+          actionContainer.append(button);
+        }
       }
 
       value('death-reason').textContent = snapshot.state.deathReason || 'Lần này chưa thoát được. Hãy thử lại từ điểm kiểm tra.';

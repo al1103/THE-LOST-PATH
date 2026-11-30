@@ -35,14 +35,50 @@
     #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
     .tag {
       position: absolute; transform: translate(-50%, -100%);
-      background: rgba(12, 11, 9, 0.86); border: 1px solid rgba(232, 184, 109, 0.55);
-      color: #f3ead3; padding: 2px 6px; border-radius: 4px; font-size: 11px; white-space: nowrap;
+      background: rgba(12, 11, 9, 0.88); border: 1px solid rgba(232, 184, 109, 0.55);
+      color: #f3ead3; padding: 2px 7px; border-radius: 4px; font-size: 11px; white-space: nowrap;
     }
+    .tag.working { border-color: #ffd43b; box-shadow: 0 0 10px rgba(255, 212, 59, 0.35); }
+    .tag.done { border-color: #51cf66; }
+    .bubble {
+      position: absolute; transform: translate(-50%, -100%);
+      background: rgba(24, 21, 16, 0.92); border: 1px solid rgba(232, 184, 109, 0.45);
+      color: #e8dfc8; padding: 3px 7px; border-radius: 6px; font-size: 10px; max-width: 190px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -24px;
+    }
+    .badge {
+      margin-left: auto; font-size: 10px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); color: #9c9382; flex-shrink: 0;
+    }
+    .badge.working { background: rgba(255, 212, 59, 0.2); color: #ffd43b; }
+    .badge.done { background: rgba(81, 207, 102, 0.18); color: #69db7c; }
+    #live-bar {
+      position: fixed; top: 14px; right: 14px; background: rgba(14, 13, 11, 0.9);
+      border: 1px solid rgba(212, 174, 106, 0.35); border-radius: 8px; padding: 8px 12px;
+      font-size: 11px; color: #dcd3be; width: 350px;
+    }
+    #live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #51cf66; margin-right: 6px; }
+    #chat-feed {
+      position: fixed; top: 62px; right: 14px; width: 350px; max-height: 310px;
+      background: rgba(14, 13, 11, 0.88); border: 1px solid rgba(212, 174, 106, 0.3);
+      border-radius: 8px; padding: 10px; overflow-y: auto; backdrop-filter: blur(6px);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .feed-title { font-size: 11px; font-weight: 700; color: #e8b86d; letter-spacing: 0.05em; }
+    .msg {
+      background: rgba(255, 255, 255, 0.03); border-left: 2px solid #e8b86d;
+      padding: 5px 7px; border-radius: 4px; font-size: 11px; cursor: pointer;
+    }
+    .msg:hover { background: rgba(232, 184, 109, 0.12); }
+    .msg-head { font-weight: 700; color: #ffd43b; margin-bottom: 2px; font-size: 10px; }
+    .msg-body { color: #dcd3be; line-height: 1.35; }
     #hint { position: fixed; bottom: 12px; right: 14px; background: rgba(14, 13, 11, 0.82); padding: 6px 10px; border-radius: 5px; font-size: 11px; color: #bdb29e; }
   </style>
 </head>
 <body>
   <div id="labels"></div>
+  <div id="live-bar"><span id="live-dot"></span><span id="live-text">Đang đồng bộ TASK-LEDGER.md...</span></div>
+  <div id="chat-feed"><div class="feed-title">HỘI THOẠI AGENT (TRỰC TIẾP)</div><div id="chat-items"></div></div>
   <div id="panel">
     <h1>MA GIẤU — LẠC · 3D INSPECTOR</h1>
     <div class="sub">Quan sát mô hình 3D, Box3 colliders & vị trí làm việc của 10 Agent (00–09)</div>
@@ -50,7 +86,8 @@
       <button id="btn-light" class="active">Đèn soi: Bật</button>
       <button id="btn-doors">Mở tất cả cửa</button>
       <button id="btn-colliders">Hiện Colliders</button>
-      <button id="btn-reset">Góc nhìn tổng</button>
+      <button id="btn-links" class="active">Tương tác 3D</button>
+      <button id="btn-reset" style="grid-column: span 2;">Góc nhìn tổng</button>
     </div>
     <div class="agent-list" id="agent-list"></div>
   </div>
@@ -62,17 +99,30 @@
     import { createWorld } from '/src/ma-giau-lac/world/index.ts';
 
     const AGENTS = [
-      { code: '00', name: 'Coordinator', role: 'Điều phối & Source Freeze', pos: [0, 4.6, 2.2], color: 0xf5c469 },
-      { code: '01', name: 'Narrative Lead', role: 'Cốt truyện & Manh mối', pos: [-0.7, 1.3, 0.9], color: 0xe68a5c },
-      { code: '09', name: 'Narrative Critic', role: 'Phản biện cốt truyện', pos: [0.6, 1.3, 0.9], color: 0xf06595 },
-      { code: '02', name: 'Gameplay & AI', role: 'Player & Ghost AI', pos: [0, 1.3, 4.2], color: 0x51cf66 },
-      { code: '03', name: '3D & Doors Lead', role: 'Nhà cột bê tông & Cửa', pos: [3.8, 1.3, -3.6], color: 0x339af0 },
-      { code: '04', name: 'UI & Flashlight', role: 'Tay đèn pin & HUD', pos: [1.3, 1.3, 2.3], color: 0xffd43b },
-      { code: '05', name: 'QA & Release', role: 'Playthrough & E2E', pos: [0.8, 1.3, -2.5], color: 0x20c997 },
-      { code: '06', name: 'Audio Specialist', role: 'Âm thanh làng quê', pos: [-5.8, 1.2, -9.2], color: 0x845ef7 },
-      { code: '07', name: 'Spatial Auditor', role: 'Kiểm toán Box3 & lối đi', pos: [3.8, 1.3, -5.1], color: 0xff922b },
-      { code: '08', name: 'Gate Reviewer', role: 'Nghiệm thu Gate 1–4', pos: [-2.4, 1.3, -5.8], color: 0xff6b6b },
+      { code: '00', name: 'Coordinator', role: 'Điều phối & Source Freeze', workPos: [0, 3.6, 1.8], restPos: [-6.8, 0.05, 4.8], color: 0xf5c469 },
+      { code: '01', name: 'Narrative Lead', role: 'Cốt truyện & Manh mối', workPos: [-0.7, 0.05, 0.8], restPos: [-5.6, 0.05, 4.8], color: 0xe68a5c },
+      { code: '09', name: 'Narrative Critic', role: 'Phản biện cốt truyện', workPos: [0.5, 0.05, 0.8], restPos: [-4.4, 0.05, 4.8], color: 0xf06595 },
+      { code: '02', name: 'Gameplay & AI', role: 'Player & Ghost AI', workPos: [0.2, 0.05, 1.6], restPos: [-6.8, 0.05, 3.4], color: 0x51cf66 },
+      { code: '03', name: '3D & Doors Lead', role: 'Nhà cột bê tông & Cửa', workPos: [3.8, 0.05, -3.6], restPos: [-5.6, 0.05, 3.4], color: 0x339af0 },
+      { code: '04', name: 'UI & Flashlight', role: 'Tay đèn pin & HUD', workPos: [1.3, 0.05, -1.2], restPos: [-4.4, 0.05, 3.4], color: 0xffd43b },
+      { code: '05', name: 'QA & Release', role: 'Playthrough & E2E', workPos: [0.8, 0.05, -2.5], restPos: [-6.8, 0.05, 2.0], color: 0x20c997 },
+      { code: '06', name: 'Audio Specialist', role: 'Âm thanh làng quê', workPos: [-5.8, 0.05, -9.2], restPos: [-5.6, 0.05, 2.0], color: 0x845ef7 },
+      { code: '07', name: 'Spatial Auditor', role: 'Kiểm toán Box3 & lối đi', workPos: [3.8, 0.05, -5.1], restPos: [-4.4, 0.05, 2.0], color: 0xff922b },
+      { code: '08', name: 'Gate Reviewer', role: 'Nghiệm thu Gate 1–4', workPos: [-1.5, 0.05, -2.0], restPos: [-5.6, 0.05, 0.6], color: 0xff6b6b },
     ];
+
+    const TASK_SPOTS = {
+      'MGL-03-DOORS': [3.8, 0.05, -4.3],
+      'MGL-VIS-01A': [0.2, 0.05, 1.8],
+      'MGL-VIS-01B': [1.6, 0.05, -1.4],
+      'MGL-GATE-1': [-1.4, 0.05, -1.8],
+      'MGL-GATE-2': [2.4, 0.05, -4.5],
+      'MGL-04-GHOST': [-4.8, 0.05, -8.5],
+      'MGL-05-ROUTE': [-0.6, 0.05, 0.7],
+      'MGL-AUDIT-SPATIAL': [3.8, 0.05, -5.2],
+      'MGL-NAR-01': [-0.6, 0.05, 0.8],
+      'MGL-06-SHRINE': [-6.0, 0.05, -9.5],
+    };
 
     const world = createWorld();
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -106,9 +156,54 @@
     const listRoot = document.getElementById('agent-list');
     const agentMarkers = [];
 
+    const KEYWORD_OBJECTS = [
+      { re: /bàn thờ|altar/i, name: 'house-ancestral-altar-shelf', offset: [0, 0, 0.85] },
+      { re: /cây đa|cây|tree/i, name: 'lane-left-fruit-tree', offset: [0.9, 0, 0.9] },
+      { re: /xe kéo|cart|họa đồ/i, name: 'broken-wooden-cart', offset: [0.9, 0, 0.6] },
+      { re: /cửa|door/i, name: 'house-front-door-frame-left', offset: [0.55, 0, 1.0] },
+      { re: /nhà|cột|mái/i, name: 'village-house', offset: [0, 0, 3.6] },
+      { re: /cổng|gate/i, name: 'gate-post--1', offset: [1.35, 0, 0.9] },
+      { re: /ao|pond/i, name: 'pond-water', offset: [1.6, 0, 1.4] },
+      { re: /giếng|well/i, name: 'route-marker-well', offset: [0.8, 0, 0.8] },
+    ];
+
+    const worldProbe = new THREE.Vector3();
+    function resolveTaskSpot(row, agent) {
+      if (row.desc) {
+        for (const rule of KEYWORD_OBJECTS) {
+          if (!rule.re.test(row.desc)) continue;
+          const obj = world.scene.getObjectByName(rule.name);
+          if (obj) {
+            obj.getWorldPosition(worldProbe);
+            return [worldProbe.x + rule.offset[0], 0.05, worldProbe.z + rule.offset[2]];
+          }
+        }
+      }
+      return TASK_SPOTS[row.id] ?? agent.workPos;
+    }
+
+    const restPad = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.8, 5.2),
+      new THREE.MeshBasicMaterial({ color: 0x1b222c, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+    );
+    restPad.rotation.x = -Math.PI / 2;
+    restPad.position.set(-5.6, 0.02, 2.7);
+    world.scene.add(restPad);
+    const restBorder = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(3.8, 0.04, 5.2)),
+      new THREE.LineBasicMaterial({ color: 0x5c6b7a }),
+    );
+    restBorder.position.set(-5.6, 0.03, 2.7);
+    world.scene.add(restBorder);
+
+    const restTag = document.createElement('div');
+    restTag.className = 'tag';
+    restTag.textContent = 'KHU VỰC NGHỈ (IDLE)';
+    labelsRoot.append(restTag);
+
     for (const agent of AGENTS) {
       const group = new THREE.Group();
-      group.position.set(...agent.pos);
+      group.position.set(...agent.restPos);
       const body = new THREE.Mesh(
         new THREE.CapsuleGeometry(0.18, 0.55, 6, 12),
         new THREE.MeshBasicMaterial({ color: agent.color }),
@@ -116,7 +211,7 @@
       body.position.y = 0.45;
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(0.26, 0.34, 24),
-        new THREE.MeshBasicMaterial({ color: agent.color, side: THREE.DoubleSide }),
+        new THREE.MeshBasicMaterial({ color: agent.color, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.03;
@@ -126,20 +221,222 @@
       const tag = document.createElement('div');
       tag.className = 'tag';
       tag.textContent = `${agent.code} · ${agent.name}`;
-      labelsRoot.append(tag);
-      agentMarkers.push({ agent, group, tag });
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.style.display = 'none';
+      labelsRoot.append(tag, bubble);
+      agentMarkers.push({
+        agent,
+        group,
+        tag,
+        bubble,
+        targetPos: new THREE.Vector3(...agent.restPos),
+      });
+
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'Nghỉ';
 
       const item = document.createElement('button');
       item.className = 'agent-item';
       item.innerHTML = `<span class="dot" style="background:#${agent.color.toString(16).padStart(6, '0')}"></span>
         <span class="code">${agent.code}</span>
         <span class="meta"><span class="name">${agent.name}</span><span class="scope">${agent.role}</span></span>`;
+      item.append(badge);
       item.onclick = () => {
-        controls.target.set(agent.pos[0], agent.pos[1] + 0.5, agent.pos[2]);
-        camera.position.set(agent.pos[0] + 2.6, agent.pos[1] + 2.1, agent.pos[2] + 3.4);
+        const p = group.position;
+        controls.target.set(p.x, p.y + 0.5, p.z);
+        camera.position.set(p.x + 2.6, p.y + 2.1, p.z + 3.4);
       };
       listRoot.append(item);
+      agentMarkers[agentMarkers.length - 1].badge = badge;
+      agentMarkers[agentMarkers.length - 1].ring = ring;
+      agentMarkers[agentMarkers.length - 1].state = 'pending';
+      agentMarkers[agentMarkers.length - 1].task = '';
     }
+
+    const interactionGroup = new THREE.Group();
+    world.scene.add(interactionGroup);
+    const activeBeams = [];
+
+    function rebuildBeams(pairs) {
+      while (interactionGroup.children.length) {
+        const child = interactionGroup.children.pop();
+        child.geometry?.dispose?.();
+        child.material?.dispose?.();
+      }
+      activeBeams.length = 0;
+      const byCode = new Map(agentMarkers.map(m => [m.agent.code, m]));
+      for (const { from, to, color } of pairs) {
+        const a = byCode.get(from);
+        const b = byCode.get(to);
+        if (!a || !b) continue;
+        const p0 = new THREE.Vector3(a.group.position.x, a.group.position.y + 0.7, a.group.position.z);
+        const p2 = new THREE.Vector3(b.group.position.x, b.group.position.y + 0.7, b.group.position.z);
+        const mid = p0.clone().add(p2).multiplyScalar(0.5);
+        mid.y += 0.9;
+        const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
+        const line = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)),
+          new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.75 }),
+        );
+        const packet = new THREE.Mesh(
+          new THREE.SphereGeometry(0.08, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xffe066 }),
+        );
+        interactionGroup.add(line, packet);
+        activeBeams.push({ from: a, to: b, curve, line, packet });
+      }
+    }
+
+    const liveText = document.getElementById('live-text');
+    const chatItems = document.getElementById('chat-items');
+    function focusAgent(code) {
+      const m = agentMarkers.find(x => x.agent.code === code);
+      if (!m) return;
+      const p = m.group.position;
+      controls.target.set(p.x, p.y + 0.5, p.z);
+      camera.position.set(p.x + 2.6, p.y + 2.1, p.z + 3.4);
+    }
+
+    async function syncLiveLedger() {
+      try {
+        const [ledgerRes, debateRes, spatialRes, gateRes] = await Promise.all([
+          fetch('/docs/coordination/TASK-LEDGER.md', { cache: 'no-store' }),
+          fetch('/docs/reviews/ma-giau-lac/narrative-debate-2026-11-30.md', { cache: 'no-store' }).catch(() => null),
+          fetch('/docs/reviews/ma-giau-lac/spatial-audit-m2.md', { cache: 'no-store' }).catch(() => null),
+          fetch('/docs/reviews/ma-giau-lac/milestone-2-review.md', { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!ledgerRes.ok) return;
+        const md = await ledgerRes.text();
+        const rows = [];
+        for (const line of md.split('\n')) {
+          if (!line.startsWith('| `MGL-')) continue;
+          const cols = line.split('|').map(s => s.trim());
+          if (cols.length < 8) continue;
+          rows.push({
+            id: cols[1].replace(/`/g, ''),
+            owner: cols[3],
+            reviewer: cols[4],
+            desc: cols[5],
+            status: cols[7].replace(/`/g, ''),
+          });
+        }
+
+        const beamPairs = [];
+        const seenPairs = new Set();
+        const active = [];
+        for (const m of agentMarkers) {
+          const mine = rows.filter(r => r.owner.includes(m.agent.code));
+          const cur = mine.find(r => /In Progress|Baseline|Fix|Ready/i.test(r.status));
+          const done = mine.length > 0 && mine.every(r => /Done|PASS/i.test(r.status));
+          m.state = cur ? 'working' : done ? 'done' : 'pending';
+          m.task = cur ? cur.id : '';
+          m.badge.className = `badge ${m.state}`;
+          m.badge.textContent = cur ? cur.id : done ? 'Xong' : 'Nghỉ';
+          m.tag.className = `tag ${m.state}`;
+          m.tag.textContent = cur ? `${m.agent.code} · ${cur.id}` : `${m.agent.code} · Nghỉ`;
+          if (cur) {
+            const spot = resolveTaskSpot(cur, m.agent);
+            m.targetPos.set(spot[0], spot[1], spot[2]);
+            active.push(`${m.agent.code}:${cur.id}`);
+          } else {
+            m.targetPos.set(...m.agent.restPos);
+          }
+        }
+
+        for (const row of rows) {
+          if (!/In Progress|Baseline|Fix|Ready|Design PASS/i.test(row.status)) continue;
+          const owners = row.owner.match(/\b0\d\b/g) ?? [];
+          const reviewers = row.reviewer.match(/\b0\d\b/g) ?? [];
+          for (const o of owners) {
+            for (const rv of reviewers) {
+              if (o === rv) continue;
+              const key = `${o}->${rv}`;
+              if (seenPairs.has(key)) continue;
+              seenPairs.add(key);
+              const color = agentMarkers.find(m => m.agent.code === o)?.agent.color ?? 0xffd43b;
+              beamPairs.push({ from: o, to: rv, color });
+            }
+          }
+        }
+        rebuildBeams(beamPairs);
+
+        const debateOk = debateRes?.ok ? await debateRes.text() : '';
+        const spatialOk = spatialRes?.ok ? await spatialRes.text() : '';
+        const gateOk = gateRes?.ok ? await gateRes.text() : '';
+        const speech = new Map();
+        const feed = [];
+
+        if (debateOk) {
+          const challenges = [...debateOk.matchAll(/`\[(CHALLENGE-[^\]]+)\]`\s*([^\n]+)/g)].slice(0, 2);
+          for (const ch of challenges) {
+            feed.push({ from: '09', to: '01', text: `[${ch[1]}] ${ch[2].replace(/\*\*/g, '')}` });
+          }
+          if (debateOk.includes('READY_FOR_CLAUDE')) {
+            feed.push({ from: '01', to: '09', text: 'Đã sửa đủ 8 điểm, rút gọn HUD ≤ 140 ký tự.' });
+            feed.push({ from: '09', to: '00', text: 'Chốt Vòng 2: READY_FOR_CLAUDE — đủ điều kiện gửi Claude.' });
+          }
+          speech.set('09', debateOk.includes('READY_FOR_CLAUDE') ? '09→00: READY_FOR_CLAUDE' : '09→01: Đang phản biện...');
+          speech.set('01', '01→09: Đã sửa spec xong');
+        }
+        if (spatialOk) {
+          const cleared = spatialOk.includes('CLEARED');
+          speech.set('07', cleared ? '07→03: Thông thủy đạt (CLEARED)' : '07→03: Đang đo Box3...');
+          feed.push({
+            from: '07',
+            to: '03',
+            text: cleared
+              ? 'CLEARED: Nền/thềm bỏ collider chặn, thông thủy cửa 0.99 m / 0.905 m.'
+              : 'Đang kiểm toán tọa độ & Box3 lối vào nhà.',
+          });
+        }
+        if (gateOk) {
+          const pass = gateOk.includes('PASS') && !gateOk.includes('BLOCKED');
+          speech.set('08', pass ? '08→00: Gate PASS' : '08→00: BLOCKED (chờ E2E/Gate 2)');
+          feed.push({
+            from: '08',
+            to: '00',
+            text: pass ? 'Gate Review: PASS.' : 'Gate Review: UI & 07 đạt, còn thiếu AI Ma & E2E Gate 2.',
+          });
+        }
+        for (const row of rows) {
+          if (!/In Progress|Baseline|Fix|Ready/i.test(row.status)) continue;
+          const owners = row.owner.match(/\b0\d\b/g) ?? [];
+          const reviewers = row.reviewer.match(/\b0\d\b/g) ?? [];
+          if (owners[0]) {
+            feed.push({
+              from: owners[0],
+              to: reviewers[0] ?? '00',
+              text: `${row.id}: ${row.desc.slice(0, 88)}${row.desc.length > 88 ? '…' : ''}`,
+            });
+          }
+        }
+
+        chatItems.innerHTML = '';
+        for (const msg of feed) {
+          const el = document.createElement('div');
+          el.className = 'msg';
+          el.innerHTML = `<div class="msg-head">Agent ${msg.from} → Agent ${msg.to}</div><div class="msg-body"></div>`;
+          el.querySelector('.msg-body').textContent = msg.text;
+          el.onclick = () => focusAgent(msg.from);
+          chatItems.append(el);
+        }
+
+        for (const m of agentMarkers) {
+          m.speech = speech.get(m.agent.code) || (m.task ? `Đang xử lý ${m.task}` : '');
+        }
+
+        const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+        liveText.textContent = active.length
+          ? `LIVE (${nowStr}) · Đang chạy: ${active.join(', ')} (${beamPairs.length} luồng)`
+          : `LIVE (${nowStr}) · Đã đồng bộ (${rows.length} tasks)`;
+      } catch {
+        liveText.textContent = 'Không đọc được TASK-LEDGER.md';
+      }
+    }
+    syncLiveLedger();
+    setInterval(syncLiveLedger, 1500);
 
     let bright = true;
     let doorsOpen = false;
@@ -166,6 +463,14 @@
       showColliders = !showColliders;
       colliderGroup.visible = showColliders;
       btnColliders.classList.toggle('active', showColliders);
+    };
+
+    let showLinks = true;
+    const btnLinks = document.getElementById('btn-links');
+    btnLinks.onclick = () => {
+      showLinks = !showLinks;
+      interactionGroup.visible = showLinks;
+      btnLinks.classList.toggle('active', showLinks);
     };
 
     document.getElementById('btn-reset').onclick = () => {
@@ -196,17 +501,64 @@
         },
       });
 
+      proj.set(-5.6, 0.25, 2.7).project(camera);
+      if (proj.z > 1) {
+        restTag.style.display = 'none';
+      } else {
+        restTag.style.display = 'block';
+        restTag.style.left = `${(proj.x * 0.5 + 0.5) * window.innerWidth}px`;
+        restTag.style.top = `${(-proj.y * 0.5 + 0.5) * window.innerHeight}px`;
+      }
+
       for (let i = 0; i < agentMarkers.length; i++) {
-        const { agent, group, tag } = agentMarkers[i];
-        group.position.y = agent.pos[1] + Math.sin(now * 0.002 + i) * 0.06;
+        const m = agentMarkers[i];
+        const { group, tag, bubble, state, ring, speech, targetPos } = m;
+        const swayX = state === 'working' ? Math.sin(now * 0.0018 + i) * 0.28 : 0;
+        const swayZ = state === 'working' ? Math.cos(now * 0.0015 + i) * 0.22 : 0;
+        const goalX = targetPos.x + swayX;
+        const goalZ = targetPos.z + swayZ;
+        group.position.x += (goalX - group.position.x) * Math.min(1, dt * 3.5);
+        group.position.z += (goalZ - group.position.z) * Math.min(1, dt * 3.5);
+        const bobAmp = state === 'working' ? 0.1 : 0.015;
+        const bobSpeed = state === 'working' ? 0.007 : 0.0015;
+        const targetY = targetPos.y + Math.sin(now * bobSpeed + i) * bobAmp;
+        group.position.y += (targetY - group.position.y) * Math.min(1, dt * 6);
+        const pulse = state === 'working' ? 1 + Math.sin(now * 0.008) * 0.22 : 0.85;
+        ring.scale.set(pulse, pulse, 1);
+        ring.material.opacity = state === 'working' ? 1 : 0.35;
         proj.set(group.position.x, group.position.y + 1.05, group.position.z).project(camera);
         if (proj.z > 1) {
           tag.style.display = 'none';
+          bubble.style.display = 'none';
         } else {
+          const sx = (proj.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-proj.y * 0.5 + 0.5) * window.innerHeight;
           tag.style.display = 'block';
-          tag.style.left = `${(proj.x * 0.5 + 0.5) * window.innerWidth}px`;
-          tag.style.top = `${(-proj.y * 0.5 + 0.5) * window.innerHeight}px`;
+          tag.style.left = `${sx}px`;
+          tag.style.top = `${sy}px`;
+          if (showLinks && speech) {
+            bubble.style.display = 'block';
+            bubble.textContent = speech;
+            bubble.style.left = `${sx}px`;
+            bubble.style.top = `${sy}px`;
+          } else {
+            bubble.style.display = 'none';
+          }
         }
+      }
+
+      for (let i = 0; i < activeBeams.length; i++) {
+        const beam = activeBeams[i];
+        const p0 = new THREE.Vector3(beam.from.group.position.x, beam.from.group.position.y + 0.7, beam.from.group.position.z);
+        const p2 = new THREE.Vector3(beam.to.group.position.x, beam.to.group.position.y + 0.7, beam.to.group.position.z);
+        const mid = p0.clone().add(p2).multiplyScalar(0.5);
+        mid.y += 0.9;
+        beam.curve.v0.copy(p0);
+        beam.curve.v1.copy(mid);
+        beam.curve.v2.copy(p2);
+        beam.line.geometry.setFromPoints(beam.curve.getPoints(24));
+        const t = (now * 0.00055 + i * 0.23) % 1;
+        beam.packet.position.copy(beam.curve.getPoint(t));
       }
 
       controls.update();

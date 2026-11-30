@@ -1,0 +1,1288 @@
+{
+  "baseline": {
+    "0.23": {
+      "area": 0.7847385428212235,
+      "bounds": [
+        [
+          -0.5694770856424468,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "counts": {
+        "right-palm-forearm": 29,
+        "right-index-finger": 241,
+        "right-middle-finger": 241,
+        "right-ring-finger": 241,
+        "right-little-finger": 107,
+        "torch-aged-metal-barrel": 46,
+        "torch-head-shoulder": 80,
+        "torch-head-rim": 49,
+        "torch-head-protective-lip": 56
+      },
+      "meshAreas": {
+        "right-palm-forearm": 0.2984819232635015,
+        "right-index-finger": 0.2055746260519851,
+        "right-middle-finger": 0.2765266524971113,
+        "right-ring-finger": 0.25647147985564916,
+        "right-little-finger": 0.08713005234748891,
+        "torch-aged-metal-barrel": 0.43758664040175355,
+        "torch-head-shoulder": 0.08771296190101284,
+        "torch-head-rim": 0.05946417691659344,
+        "torch-head-protective-lip": 0.03696217509447474
+      }
+    },
+    "0.325": {
+      "area": 0.4554455536026254,
+      "bounds": [
+        [
+          0.006127168373336132,
+          -1
+        ],
+        [
+          1,
+          0.8330133961191041
+        ]
+      ],
+      "counts": {
+        "right-palm-forearm": 34,
+        "right-index-finger": 241,
+        "right-middle-finger": 241,
+        "right-ring-finger": 241,
+        "right-little-finger": 210,
+        "torch-aged-metal-barrel": 62,
+        "torch-head-shoulder": 150,
+        "torch-head-rim": 125,
+        "torch-head-protective-lip": 175
+      },
+      "meshAreas": {
+        "right-palm-forearm": 0.17098038822645256,
+        "right-index-finger": 0.05752370153466038,
+        "right-middle-finger": 0.073013419889446,
+        "right-ring-finger": 0.07337949225060621,
+        "right-little-finger": 0.05391235420633568,
+        "torch-aged-metal-barrel": 0.2983111660747976,
+        "torch-head-shoulder": 0.08087943454562593,
+        "torch-head-rim": 0.07110990267309882,
+        "torch-head-protective-lip": 0.058513972655250227
+      }
+    }
+  },
+  "results": [
+    {
+      "c": {
+        "x": -0.1,
+        "y": 0.1,
+        "z": -0.15,
+        "pitch": 1.55,
+        "yaw": 1,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.43760663141658346,
+          "bounds": [
+            [
+              -1,
+              0.12478673716683306
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 14,
+            "right-index-finger": 82,
+            "right-middle-finger": 113,
+            "right-ring-finger": 132,
+            "right-little-finger": 144,
+            "torch-aged-metal-barrel": 62
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.12489910125166609,
+            "right-index-finger": 0.02044866424926992,
+            "right-middle-finger": 0.04559056233540103,
+            "right-ring-finger": 0.054023160841404176,
+            "right-little-finger": 0.04851020553325919,
+            "torch-aged-metal-barrel": 0.23672779748627018,
+            "torch-head-shoulder": 0,
+            "torch-head-rim": 0,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.6827399043186799,
+          "bounds": [
+            [
+              -0.9844954123133494,
+              -0.3761481131826898
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 80,
+            "right-index-finger": 238,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 124,
+            "torch-head-shoulder": 107,
+            "torch-head-rim": 64,
+            "torch-head-protective-lip": 77
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.449710359252716,
+            "right-index-finger": 0.0533778900577711,
+            "right-middle-finger": 0.0615279095417673,
+            "right-ring-finger": 0.0568885681671693,
+            "right-little-finger": 0.045846208869251906,
+            "torch-aged-metal-barrel": 0.3167277256665429,
+            "torch-head-shoulder": 0.05778763934928744,
+            "torch-head-rim": 0.04888338860580261,
+            "torch-head-protective-lip": 0.035867452307161804
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.05,
+        "pitch": 1.3,
+        "yaw": 0,
+        "roll": 0.2
+      },
+      "scores": [
+        {
+          "area": 0.46100417187045567,
+          "bounds": [
+            [
+              0.07799165625908869,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 12,
+            "right-index-finger": 227,
+            "right-middle-finger": 213,
+            "right-ring-finger": 198,
+            "right-little-finger": 186,
+            "torch-aged-metal-barrel": 44,
+            "torch-head-shoulder": 74,
+            "torch-head-rim": 37,
+            "torch-head-protective-lip": 33
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.09946425425421396,
+            "right-index-finger": 0.15322770961947077,
+            "right-middle-finger": 0.1393499514496958,
+            "right-ring-finger": 0.10293290536255563,
+            "right-little-finger": 0.07985779182675047,
+            "torch-aged-metal-barrel": 0.3635272224199268,
+            "torch-head-shoulder": 0.08241558741784064,
+            "torch-head-rim": 0.04234701360891496,
+            "torch-head-protective-lip": 0.016925609646750134
+          }
+        },
+        {
+          "area": 0.40134658988270916,
+          "bounds": [
+            [
+              0.16631733528881595,
+              -1
+            ],
+            [
+              1,
+              0.9256564007924969
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 29,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 239,
+            "right-little-finger": 231,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.11828173155805145,
+            "right-index-finger": 0.05569129835158658,
+            "right-middle-finger": 0.06252695332392674,
+            "right-ring-finger": 0.05987156043859476,
+            "right-little-finger": 0.043945583132807754,
+            "torch-aged-metal-barrel": 0.24108393562929614,
+            "torch-head-shoulder": 0.08623397525547383,
+            "torch-head-rim": 0.0757837982476279,
+            "torch-head-protective-lip": 0.06163828733352268
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.1,
+        "pitch": 1.55,
+        "yaw": 0,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.46811562763224046,
+          "bounds": [
+            [
+              0.06376874473551906,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 16,
+            "right-index-finger": 241,
+            "right-middle-finger": 235,
+            "right-ring-finger": 231,
+            "right-little-finger": 231,
+            "torch-aged-metal-barrel": 48,
+            "torch-head-shoulder": 65,
+            "torch-head-rim": 7
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.13324867594295942,
+            "right-index-finger": 0.13895664629037083,
+            "right-middle-finger": 0.11079026192894285,
+            "right-ring-finger": 0.0807125794107613,
+            "right-little-finger": 0.08929399680832519,
+            "torch-aged-metal-barrel": 0.31722331016553784,
+            "torch-head-shoulder": 0.06498717623314637,
+            "torch-head-rim": 0.009387069319027814,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.42252209636410326,
+          "bounds": [
+            [
+              0.15495580727179348,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 35,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 115,
+            "torch-head-protective-lip": 158
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.1377486891569821,
+            "right-index-finger": 0.04748708612463751,
+            "right-middle-finger": 0.046580574113673154,
+            "right-ring-finger": 0.036999390156365934,
+            "right-little-finger": 0.03132925021725766,
+            "torch-aged-metal-barrel": 0.20579906469145726,
+            "torch-head-shoulder": 0.08379806071020386,
+            "torch-head-rim": 0.06927194453301493,
+            "torch-head-protective-lip": 0.0551739261454711
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.05,
+        "pitch": 1,
+        "yaw": 0,
+        "roll": -0.4
+      },
+      "scores": [
+        {
+          "area": 0.5002684677736555,
+          "bounds": [
+            [
+              -0.0005369355473110096,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 22,
+            "right-index-finger": 204,
+            "right-middle-finger": 205,
+            "right-ring-finger": 204,
+            "right-little-finger": 103,
+            "torch-aged-metal-barrel": 42,
+            "torch-head-shoulder": 72,
+            "torch-head-rim": 47,
+            "torch-head-protective-lip": 52
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.20330219601865424,
+            "right-index-finger": 0.21615928639826323,
+            "right-middle-finger": 0.29319596181550284,
+            "right-ring-finger": 0.30036905979995915,
+            "right-little-finger": 0.13408872973340188,
+            "torch-aged-metal-barrel": 0.049554903858577415,
+            "torch-head-shoulder": 0.07318158779783131,
+            "torch-head-rim": 0.05433955191794002,
+            "torch-head-protective-lip": 0.032996219792058704
+          }
+        },
+        {
+          "area": 0.40381046435431234,
+          "bounds": [
+            [
+              0.12830662311326443,
+              -1
+            ],
+            [
+              1,
+              0.8529931513144073
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 32,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 233,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.13796758294432257,
+            "right-index-finger": 0.06872815902065327,
+            "right-middle-finger": 0.08919491914817324,
+            "right-ring-finger": 0.09471916309488693,
+            "right-little-finger": 0.07212870779423666,
+            "torch-aged-metal-barrel": 0.25863026918952897,
+            "torch-head-shoulder": 0.08366515998633212,
+            "torch-head-rim": 0.07468964392600567,
+            "torch-head-protective-lip": 0.0606383474380743
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.05,
+        "pitch": 1,
+        "yaw": 0,
+        "roll": 0.2
+      },
+      "scores": [
+        {
+          "area": 0.5013038210747254,
+          "bounds": [
+            [
+              -0.002607642149450857,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 9,
+            "right-index-finger": 220,
+            "right-middle-finger": 199,
+            "right-ring-finger": 179,
+            "right-little-finger": 105,
+            "torch-aged-metal-barrel": 40,
+            "torch-head-shoulder": 71,
+            "torch-head-rim": 46,
+            "torch-head-protective-lip": 52
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.1047222864423143,
+            "right-index-finger": 0.217334019878827,
+            "right-middle-finger": 0.25853964840761595,
+            "right-ring-finger": 0.24147518483776267,
+            "right-little-finger": 0.14494026280225406,
+            "torch-aged-metal-barrel": 0.04937983389895973,
+            "torch-head-shoulder": 0.07345333997794537,
+            "torch-head-rim": 0.05471926270621677,
+            "torch-head-protective-lip": 0.03352301641122907
+          }
+        },
+        {
+          "area": 0.4036700969126255,
+          "bounds": [
+            [
+              0.12793113845227372,
+              -1
+            ],
+            [
+              1,
+              0.8515514758602973
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 26,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 232,
+            "right-little-finger": 210,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.12847879940921997,
+            "right-index-finger": 0.07189422707891698,
+            "right-middle-finger": 0.09029237641230015,
+            "right-ring-finger": 0.09024213494078182,
+            "right-little-finger": 0.0747127274101999,
+            "torch-aged-metal-barrel": 0.2582482649543884,
+            "torch-head-shoulder": 0.08346495358950101,
+            "torch-head-rim": 0.07448259986211986,
+            "torch-head-protective-lip": 0.060485513528105765
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.15,
+        "pitch": 1.55,
+        "yaw": 0,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5179874025715431,
+          "bounds": [
+            [
+              -0.03597480514308605,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 29,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 48,
+            "torch-head-shoulder": 35
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.23823054865083199,
+            "right-index-finger": 0.10553509648870749,
+            "right-middle-finger": 0.08328328310720412,
+            "right-ring-finger": 0.0557717916009817,
+            "right-little-finger": 0.05217807327495737,
+            "torch-aged-metal-barrel": 0.20781871630921991,
+            "torch-head-shoulder": 0.03568544765893293,
+            "torch-head-rim": 0,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.44899319635834195,
+          "bounds": [
+            [
+              0.10201360728331613,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 49,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 146,
+            "torch-head-rim": 94,
+            "torch-head-protective-lip": 116
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.18456990557325398,
+            "right-index-finger": 0.04140769715861129,
+            "right-middle-finger": 0.0387330110070883,
+            "right-ring-finger": 0.029171701891707286,
+            "right-little-finger": 0.023630949288155116,
+            "torch-aged-metal-barrel": 0.1591861979789043,
+            "torch-head-shoulder": 0.07729849657030845,
+            "torch-head-rim": 0.05419632786081808,
+            "torch-head-protective-lip": 0.04139706771436359
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": -0.1,
+        "z": -0.15,
+        "pitch": 1.55,
+        "yaw": 0,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5210020833823605,
+          "bounds": [
+            [
+              -0.04200416676472099,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 21,
+            "right-index-finger": 241,
+            "right-middle-finger": 236,
+            "right-ring-finger": 183,
+            "right-little-finger": 53,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 101,
+            "torch-head-protective-lip": 115
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.09759034844805811,
+            "right-index-finger": 0.08050073017203602,
+            "right-middle-finger": 0.10447090908077998,
+            "right-ring-finger": 0.05793105187818636,
+            "right-little-finger": 0.015970047662615613,
+            "torch-aged-metal-barrel": 0.10865622389894919,
+            "torch-head-shoulder": 0.17734931200069132,
+            "torch-head-rim": 0.11247509269589841,
+            "torch-head-protective-lip": 0.08107035044866251
+          }
+        },
+        {
+          "area": 0.34755726581219143,
+          "bounds": [
+            [
+              0.10201360728331613,
+              -1
+            ],
+            [
+              1,
+              0.5481627277701804
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 30,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 232,
+            "right-little-finger": 100,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.09449264196244889,
+            "right-index-finger": 0.02420971792271928,
+            "right-middle-finger": 0.03636875411954199,
+            "right-ring-finger": 0.039457686264805156,
+            "right-little-finger": 0.013938051351245385,
+            "torch-aged-metal-barrel": 0.09426749785495794,
+            "torch-head-shoulder": 0.06186709094739929,
+            "torch-head-rim": 0.04819882583904968,
+            "torch-head-protective-lip": 0.037541819677384826
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0.1,
+        "z": -0.05,
+        "pitch": 1.3,
+        "yaw": -0.5,
+        "roll": 0.2
+      },
+      "scores": [
+        {
+          "area": 0.5219572066881877,
+          "bounds": [
+            [
+              -0.043914413376375375,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 8,
+            "right-index-finger": 59,
+            "right-middle-finger": 114,
+            "right-ring-finger": 144,
+            "right-little-finger": 194,
+            "torch-aged-metal-barrel": 44
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.2053701688054121,
+            "right-index-finger": 0.03549309534806911,
+            "right-middle-finger": 0.07369154250852239,
+            "right-ring-finger": 0.1207867597231122,
+            "right-little-finger": 0.1702717717159322,
+            "torch-aged-metal-barrel": 0.5219572066881877,
+            "torch-head-shoulder": 0,
+            "torch-head-rim": 0,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.35557831787911554,
+          "bounds": [
+            [
+              0.2888433642417689,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 31,
+            "right-index-finger": 241,
+            "right-middle-finger": 240,
+            "right-ring-finger": 238,
+            "right-little-finger": 238,
+            "torch-aged-metal-barrel": 106,
+            "torch-head-shoulder": 120,
+            "torch-head-rim": 77,
+            "torch-head-protective-lip": 104
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.10425159847150522,
+            "right-index-finger": 0.07310234938977044,
+            "right-middle-finger": 0.09201290366211906,
+            "right-ring-finger": 0.0931185959679474,
+            "right-little-finger": 0.08359507353816449,
+            "torch-aged-metal-barrel": 0.29526891656322746,
+            "torch-head-shoulder": 0.06674785537746646,
+            "torch-head-rim": 0.057392705680358036,
+            "torch-head-protective-lip": 0.04558226629804777
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0.1,
+        "z": -0.1,
+        "pitch": 1.55,
+        "yaw": -0.5,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5317800116561608,
+          "bounds": [
+            [
+              -0.0635600233123218,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 24,
+            "right-index-finger": 64,
+            "right-middle-finger": 151,
+            "right-ring-finger": 230,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 62
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.21951394954638415,
+            "right-index-finger": 0.03249176467584785,
+            "right-middle-finger": 0.07681480395973668,
+            "right-ring-finger": 0.12623026094997616,
+            "right-little-finger": 0.11841761489605838,
+            "torch-aged-metal-barrel": 0.4091220913491332,
+            "torch-head-shoulder": 0,
+            "torch-head-rim": 0,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.4122756399365991,
+          "bounds": [
+            [
+              0.17544872012680182,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 49,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 124,
+            "torch-head-shoulder": 110,
+            "torch-head-rim": 60,
+            "torch-head-protective-lip": 72
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.1653595378284075,
+            "right-index-finger": 0.06279956484459849,
+            "right-middle-finger": 0.06359567793814018,
+            "right-ring-finger": 0.05652168703791434,
+            "right-little-finger": 0.04442215413108498,
+            "torch-aged-metal-barrel": 0.24304135831550924,
+            "torch-head-shoulder": 0.053623572343315454,
+            "torch-head-rim": 0.039231557827559334,
+            "torch-head-protective-lip": 0.027459359655995514
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.1,
+        "pitch": 1.55,
+        "yaw": -0.5,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5365720481452717,
+          "bounds": [
+            [
+              -0.07314409629054337,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 8,
+            "right-index-finger": 211,
+            "right-middle-finger": 223,
+            "right-ring-finger": 235,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 52,
+            "torch-head-shoulder": 72,
+            "torch-head-rim": 35,
+            "torch-head-protective-lip": 31
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.21301500981482854,
+            "right-index-finger": 0.09173874218703444,
+            "right-middle-finger": 0.11514973119688061,
+            "right-ring-finger": 0.13932246289017466,
+            "right-little-finger": 0.13795973231156383,
+            "torch-aged-metal-barrel": 0.5365720481452717,
+            "torch-head-shoulder": 0.062081974726611595,
+            "torch-head-rim": 0.028359962060919848,
+            "torch-head-protective-lip": 0.01025304377772679
+          }
+        },
+        {
+          "area": 0.404627205799783,
+          "bounds": [
+            [
+              0.17054300669078962,
+              -1
+            ],
+            [
+              1,
+              0.9512872110968792
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 26,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.10766852162120306,
+            "right-index-finger": 0.04372212702208465,
+            "right-middle-finger": 0.05620304654982693,
+            "right-ring-finger": 0.06135128183919812,
+            "right-little-finger": 0.059425056700035464,
+            "torch-aged-metal-barrel": 0.19409478778719613,
+            "torch-head-shoulder": 0.0917577733778496,
+            "torch-head-rim": 0.08231310830966009,
+            "torch-head-protective-lip": 0.06821222562475554
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": -0.1,
+        "y": 0.1,
+        "z": -0.1,
+        "pitch": 1.3,
+        "yaw": 1,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5575897092216926,
+          "bounds": [
+            [
+              -1,
+              -0.11517941844338524
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 18,
+            "right-index-finger": 123,
+            "right-middle-finger": 145,
+            "right-ring-finger": 157,
+            "right-little-finger": 166,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 4
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.32071006851476946,
+            "right-index-finger": 0.041529933527449374,
+            "right-middle-finger": 0.0659798703133351,
+            "right-ring-finger": 0.07720152341646848,
+            "right-little-finger": 0.07441001239928395,
+            "torch-aged-metal-barrel": 0.3621105459917555,
+            "torch-head-shoulder": 0.0016305023119354716,
+            "torch-head-rim": 0.0000026708344425692113,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.7828877294538658,
+          "bounds": [
+            [
+              -0.8024648906339319,
+              -0.7373713818714591
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 86,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 124,
+            "torch-head-shoulder": 131,
+            "torch-head-rim": 86,
+            "torch-head-protective-lip": 112
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.5636922444460624,
+            "right-index-finger": 0.06428297255743337,
+            "right-middle-finger": 0.07541242955129222,
+            "right-ring-finger": 0.07455653490398274,
+            "right-little-finger": 0.06505192701199809,
+            "torch-aged-metal-barrel": 0.37153304750256855,
+            "torch-head-shoulder": 0.07106763213256151,
+            "torch-head-rim": 0.0648678087495399,
+            "torch-head-protective-lip": 0.05271829197569331
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": -0.1,
+        "y": 0,
+        "z": -0.05,
+        "pitch": 1,
+        "yaw": 0,
+        "roll": 0.2
+      },
+      "scores": [
+        {
+          "area": 0.5818490534418578,
+          "bounds": [
+            [
+              -1,
+              -1
+            ],
+            [
+              0.16369810688371558,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 21,
+            "right-index-finger": 173,
+            "right-middle-finger": 149,
+            "right-ring-finger": 129,
+            "right-little-finger": 62,
+            "torch-aged-metal-barrel": 40,
+            "torch-head-shoulder": 71,
+            "torch-head-rim": 46,
+            "torch-head-protective-lip": 52
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.5818490534418578,
+            "right-index-finger": 0.16184707592281058,
+            "right-middle-finger": 0.18083203216221688,
+            "right-ring-finger": 0.15044406950951245,
+            "right-little-finger": 0.07023450042482161,
+            "torch-aged-metal-barrel": 0.05393507045772858,
+            "torch-head-shoulder": 0.0762846400873557,
+            "torch-head-rim": 0.05911115862249942,
+            "torch-head-protective-lip": 0.03544418079436553
+          }
+        },
+        {
+          "area": 0.9257757379301487,
+          "bounds": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              0.8515514758602973
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 37,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.3318805647488535,
+            "right-index-finger": 0.06520745894973368,
+            "right-middle-finger": 0.08142777090650156,
+            "right-ring-finger": 0.09093545437125133,
+            "right-little-finger": 0.08543303205520304,
+            "torch-aged-metal-barrel": 0.3576102032902476,
+            "torch-head-shoulder": 0.07855774355650134,
+            "torch-head-rim": 0.07058284768930372,
+            "torch-head-protective-lip": 0.05849859014141081
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": 0,
+        "pitch": 1.55,
+        "yaw": 0.5,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5866245210921798,
+          "bounds": [
+            [
+              -0.1732490421843595,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 12,
+            "right-index-finger": 226,
+            "right-middle-finger": 199,
+            "right-ring-finger": 172,
+            "right-little-finger": 79,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 115,
+            "torch-head-rim": 62,
+            "torch-head-protective-lip": 73
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.11310932542521374,
+            "right-index-finger": 0.18367553748950968,
+            "right-middle-finger": 0.1572065736473092,
+            "right-ring-finger": 0.120259627679574,
+            "right-little-finger": 0.046204730808144585,
+            "torch-aged-metal-barrel": 0.3626248093625053,
+            "torch-head-shoulder": 0.1338328152359026,
+            "torch-head-rim": 0.08529465918648953,
+            "torch-head-protective-lip": 0.05470155815172965
+          }
+        },
+        {
+          "area": 0.4171515767285072,
+          "bounds": [
+            [
+              0.04390084555413995,
+              -1
+            ],
+            [
+              1,
+              0.7452230756140839
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 29,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 232,
+            "right-little-finger": 164,
+            "torch-aged-metal-barrel": 62,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 125,
+            "torch-head-protective-lip": 175
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.12619697672477787,
+            "right-index-finger": 0.06438882846342772,
+            "right-middle-finger": 0.07656828204553945,
+            "right-ring-finger": 0.0750132015969684,
+            "right-little-finger": 0.045418691334434484,
+            "torch-aged-metal-barrel": 0.22119402799470456,
+            "torch-head-shoulder": 0.07775026739440374,
+            "torch-head-rim": 0.06522040440269065,
+            "torch-head-protective-lip": 0.05022330912926292
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": -0.1,
+        "y": 0.1,
+        "z": -0.1,
+        "pitch": 1.55,
+        "yaw": 1,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5882288248746769,
+          "bounds": [
+            [
+              -1,
+              -0.17645764974935377
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 26,
+            "right-index-finger": 105,
+            "right-middle-finger": 133,
+            "right-ring-finger": 152,
+            "right-little-finger": 169,
+            "torch-aged-metal-barrel": 62
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.30926451674759275,
+            "right-index-finger": 0.03672537331511766,
+            "right-middle-finger": 0.061602775309252226,
+            "right-ring-finger": 0.0697477841388945,
+            "right-little-finger": 0.0674685274420551,
+            "torch-aged-metal-barrel": 0.3785703799187321,
+            "torch-head-shoulder": 0,
+            "torch-head-rim": 0,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.7769966305219623,
+          "bounds": [
+            [
+              -0.7357855050969935,
+              -0.7905360500830885
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 92,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 124,
+            "torch-head-shoulder": 132,
+            "torch-head-rim": 86,
+            "torch-head-protective-lip": 109
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.5462339082335881,
+            "right-index-finger": 0.056831826069625384,
+            "right-middle-finger": 0.06438455192889127,
+            "right-ring-finger": 0.06220263856124259,
+            "right-little-finger": 0.05329434967344241,
+            "torch-aged-metal-barrel": 0.34537736017273896,
+            "torch-head-shoulder": 0.07028612700970453,
+            "torch-head-rim": 0.06032024821529351,
+            "torch-head-protective-lip": 0.04741438723141492
+          }
+        }
+      ]
+    },
+    {
+      "c": {
+        "x": 0.05,
+        "y": 0,
+        "z": -0.15,
+        "pitch": 1.55,
+        "yaw": -0.5,
+        "roll": 0.8
+      },
+      "scores": [
+        {
+          "area": 0.5922305885402872,
+          "bounds": [
+            [
+              -0.18446117708057447,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 24,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 68,
+            "torch-head-shoulder": 72,
+            "torch-head-rim": 14
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.35185135716537275,
+            "right-index-finger": 0.08830666328583586,
+            "right-middle-finger": 0.09657222552112094,
+            "right-ring-finger": 0.09400520497917551,
+            "right-little-finger": 0.08070644361003063,
+            "torch-aged-metal-barrel": 0.508553857907047,
+            "torch-head-shoulder": 0.052830939194515564,
+            "torch-head-rim": 0.014452740659643352,
+            "torch-head-protective-lip": 0
+          }
+        },
+        {
+          "area": 0.46944808582289344,
+          "bounds": [
+            [
+              0.06110382835421318,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "counts": {
+            "right-palm-forearm": 41,
+            "right-index-finger": 241,
+            "right-middle-finger": 241,
+            "right-ring-finger": 241,
+            "right-little-finger": 241,
+            "torch-aged-metal-barrel": 70,
+            "torch-head-shoulder": 150,
+            "torch-head-rim": 115,
+            "torch-head-protective-lip": 151
+          },
+          "meshAreas": {
+            "right-palm-forearm": 0.17604847149366415,
+            "right-index-finger": 0.038090537858927534,
+            "right-middle-finger": 0.04738388728669065,
+            "right-ring-finger": 0.049351424647946666,
+            "right-little-finger": 0.04515674993893347,
+            "torch-aged-metal-barrel": 0.2201970736813608,
+            "torch-head-shoulder": 0.08931360904544502,
+            "torch-head-rim": 0.0755701648055209,
+            "torch-head-protective-lip": 0.06018145871646192
+          }
+        }
+      ]
+    }
+  ]
+}

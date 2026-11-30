@@ -1,0 +1,29 @@
+--- src/ma-giau-lac/world/index.ts.before
++++ src/ma-giau-lac/world/index.ts
+@@ -463,12 +463,13 @@
+   gateDoors.name = 'village-gate-hinged-panels';
+   gateDoors.position.set(0, 0, -1.35);
+   scene.add(gateDoors);
++  const gateLeafWidth = Math.fround(1.42);
+   const gateLeaves = [
+     createDoor({
+       parent: gateDoors,
+       id: 'village-gate-left',
+-      position: [-0.71, 0, 0],
+-      width: 1.42,
++      position: [-gateLeafWidth / 2, 0, 0],
++      width: gateLeafWidth,
+       height: 2.44,
+       thickness: 0.07,
+       swingDirection: 1,
+@@ -481,8 +482,8 @@
+     createDoor({
+       parent: gateDoors,
+       id: 'village-gate-right',
+-      position: [0.71, 0, 0],
+-      width: 1.42,
++      position: [gateLeafWidth / 2, 0, 0],
++      width: gateLeafWidth,
+       height: 2.44,
+       thickness: 0.07,
+       swingDirection: -1,

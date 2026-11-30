@@ -1,0 +1,62 @@
+{
+  "events": [
+    {
+      "type": "keydown",
+      "time": 1162.5999999642372
+    },
+    {
+      "type": "keyup",
+      "time": 3379.599999964237
+    }
+  ],
+  "eventDurationMs": 2217,
+  "rafFrames": 133,
+  "fps": 59.99097880018042,
+  "maxFrameGapMs": 16.800000000000182,
+  "firstSample": {
+    "time": 1163.3999999761581,
+    "dt": 0.01659999999999991,
+    "pose": {
+      "position": [
+        0,
+        1.60024249734148,
+        4.370120000000001
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "w": true
+  },
+  "lastSample": {
+    "time": 3365.199999988079,
+    "dt": 0.01659999999999991,
+    "pose": {
+      "position": [
+        0,
+        1.604313221461177,
+        0.4102999999999974
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "w": true
+  },
+  "lastPose": {
+    "position": [
+      0,
+      1.6001362764935696,
+      0.4102999999999974
+    ],
+    "yaw": 0,
+    "pitch": 0,
+    "crouching": false
+  },
+  "integratedPlayerDt": 2.216500000000001,
+  "playerSteps": 133,
+  "promptHidden": true,
+  "promptText": "\n      \n      \n    ",
+  "canvasFocused": true,
+  "errors": []
+}

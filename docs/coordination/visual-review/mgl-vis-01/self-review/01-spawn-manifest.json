@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-30T14:14:36.813268",
+  "sourceBefore": {
+    "src/ma-giau-lac/main.ts": "2bad1b82de35fb8b969b661d867e810408b6f1eada7be6733d5fa8e10a28f1c7",
+    "src/ma-giau-lac/world/index.ts": "11f1dfe3fb164dcc7556e5f8eea81cd46082d1b6306b01f0f5efa6f16ee9c696",
+    "src/ma-giau-lac/flashlight/index.ts": "a9aebbe56fec3f9436656e8d4b13a04c8f99e10021796a3c5e76d00df29ff6a4",
+    "src/ma-giau-lac/ui/index.ts": "6886250b7cd7ab77929fd0bd76f5a387b805056db7cf2c327ffdd4e6b38a7386"
+  },
+  "sourceAfter": {
+    "src/ma-giau-lac/main.ts": "2bad1b82de35fb8b969b661d867e810408b6f1eada7be6733d5fa8e10a28f1c7",
+    "src/ma-giau-lac/world/index.ts": "11f1dfe3fb164dcc7556e5f8eea81cd46082d1b6306b01f0f5efa6f16ee9c696",
+    "src/ma-giau-lac/flashlight/index.ts": "a9aebbe56fec3f9436656e8d4b13a04c8f99e10021796a3c5e76d00df29ff6a4",
+    "src/ma-giau-lac/ui/index.ts": "6886250b7cd7ab77929fd0bd76f5a387b805056db7cf2c327ffdd4e6b38a7386"
+  },
+  "sourceStable": true,
+  "imageSha256": "3656923c5d407ceb79bdead5c8d1265e4a98aae2de0ee8e8166362a71a7cf6dd",
+  "reviewer": "root self-review; no images sent to Claude"
+}

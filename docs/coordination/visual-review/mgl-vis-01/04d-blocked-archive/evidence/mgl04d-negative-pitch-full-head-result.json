@@ -1,0 +1,84 @@
+{
+  "caseCount": 2,
+  "covered": 2,
+  "failedCount": 0,
+  "failed": [],
+  "orientationCount": 405,
+  "anchorRayCount": 70,
+  "projectionChecks": 2668,
+  "minVertex": 0.0009999999999999731,
+  "minLens": 0.058143023645808506,
+  "maxArea": 0.2612907549431823,
+  "minFinger": 164,
+  "minPalm": 14,
+  "elapsedMs": 64.09837499999998,
+  "grip": [
+    0.001987349707633257,
+    -0.018260587705299258,
+    -0.01699999999254942
+  ],
+  "winners": [
+    {
+      "case": {
+        "pitch": -0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": -1,
+        "eye": 1.6
+      },
+      "orientation": 137,
+      "ray": 68,
+      "parameters": {
+        "pitch": -0.8,
+        "yaw": -1.6,
+        "roll": -1.6
+      },
+      "anchor": {
+        "sx": -0.8,
+        "sy": -0.5,
+        "depth": 0.20063146793807154
+      },
+      "area": 0.2612907549431823,
+      "counts": [
+        14,
+        241,
+        234,
+        199,
+        164
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058143023645808506
+    },
+    {
+      "case": {
+        "pitch": -0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": -1,
+        "eye": 0.95
+      },
+      "orientation": 137,
+      "ray": 68,
+      "parameters": {
+        "pitch": -0.8,
+        "yaw": -1.6,
+        "roll": -1.6
+      },
+      "anchor": {
+        "sx": -0.8,
+        "sy": -0.5,
+        "depth": 0.20063146793807154
+      },
+      "area": 0.2612907549431823,
+      "counts": [
+        14,
+        241,
+        234,
+        199,
+        164
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058143023645808506
+    }
+  ]
+}

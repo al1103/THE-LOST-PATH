@@ -1,0 +1,99 @@
+ M AGENTS.md
+ M docs/ARCHITECTURE.md
+ M docs/coordination/TASK-LEDGER.md
+ M docs/coordination/visual-review/mgl-vis-01/baseline-claude-response.jsonl
+ M docs/coordination/visual-review/mgl-vis-01/baseline-review-input.jsonl
+ M scripts/preview-world.html
+ M src/ma-giau-lac/contracts.ts
+ M src/ma-giau-lac/core/state.test.ts
+ M src/ma-giau-lac/core/state.ts
+ M src/ma-giau-lac/flashlight/index.ts
+ M src/ma-giau-lac/main.ts
+ M src/ma-giau-lac/ui/index.ts
+ M src/ma-giau-lac/world/index.ts
+ M src/ma-giau-lac/world/world.test.ts
+?? docs/coordination/narrative-runtime/
+?? docs/coordination/visual-review/mgl-vis-01/04a-torch-before-composition.test.ts
+?? docs/coordination/visual-review/mgl-vis-01/04a-torch-before-composition.ts
+?? docs/coordination/visual-review/mgl-vis-01/10-cart-post-code-insufficient-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/10-cart-post-code-insufficient-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/11-code-and-fixes-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/11-code-and-fixes-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/11-code-and-fixes-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/12-concrete-texture-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/12-concrete-texture-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/12-concrete-texture-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/13-torch-ui-retry-code-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/13-torch-ui-retry-code-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/13-torch-ui-retry-code-review.md
+?? docs/coordination/visual-review/mgl-vis-01/14-near-pose-composition-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/14-near-pose-composition-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/14-near-pose-composition-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review-result.json
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/15-b7-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review-result.json
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/16-04d-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2-result.json
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/17-b7-pre-review-v2.md
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-final-proposal.txt
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-result.json
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/18-04d-pre-review-v2.md
+?? docs/coordination/visual-review/mgl-vis-01/b3-world-snapshot.ts
+?? docs/coordination/visual-review/mgl-vis-01/b4-world-snapshot.ts
+?? docs/coordination/visual-review/mgl-vis-01/b4-world-test-snapshot.ts
+?? docs/coordination/visual-review/mgl-vis-01/b5-world-snapshot.ts
+?? docs/coordination/visual-review/mgl-vis-01/b5-world-test-snapshot.ts
+?? docs/coordination/visual-review/mgl-vis-01/b7-probe.mjs
+?? docs/coordination/visual-review/mgl-vis-01/b7-world-after.ts
+?? docs/coordination/visual-review/mgl-vis-01/b7-world-before.ts
+?? docs/coordination/visual-review/mgl-vis-01/b7-world-test-after.ts
+?? docs/coordination/visual-review/mgl-vis-01/b7-world-test-before.ts
+?? docs/coordination/visual-review/mgl-vis-01/final-checks-result.json
+?? docs/coordination/visual-review/mgl-vis-01/freeze-2-checks-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl-b2-clearance-actual.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl-b6-actual-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl-spatial-vis-01-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl04-composition-probe.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl04d-actual-three-verification-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl04d-actual-three-verification.mjs
+?? docs/coordination/visual-review/mgl-vis-01/mgl04d-final-margin002-readonly.mjs
+?? docs/coordination/visual-review/mgl-vis-01/mgl04d-final-orientation-bank.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-independent-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-independent.mjs
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-leases-verified.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-regression-result.json
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-regression.mjs
+?? docs/coordination/visual-review/mgl-vis-01/mgl07-b7-route-investigation.mjs
+?? docs/coordination/visual-review/mgl-vis-01/self-review/
+?? docs/coordination/visual-review/mgl-vis-01/source-freeze-2-manifest.json
+?? docs/coordination/visual-review/mgl-vis-01/source-freeze-manifest.json
+?? docs/qa/ma-giau-lac/mgl-vis-01-final-e2e/
+?? docs/qa/ma-giau-lac/mgl-vis-01-qa-preflight.md
+?? docs/reviews/ma-giau-lac/milestone-nar-02-data-review.md
+?? docs/reviews/ma-giau-lac/milestone-vis-01-review.md
+?? docs/reviews/ma-giau-lac/narrative-debate-mgl-campaign-01.md
+?? docs/reviews/ma-giau-lac/spatial-audit-vis-01.md
+?? src/ma-giau-lac/content/
+?? src/ma-giau-lac/core/progression.test.ts
+?? src/ma-giau-lac/core/progression.ts
+?? src/ma-giau-lac/flashlight/composition.test.ts
+?? src/ma-giau-lac/flashlight/contact.test.ts
+?? src/ma-giau-lac/flashlight/contact.ts
+?? src/ma-giau-lac/flashlight/flashlight.test.ts
+?? tests/e2e/ma-giau-lac/ui.spec.ts

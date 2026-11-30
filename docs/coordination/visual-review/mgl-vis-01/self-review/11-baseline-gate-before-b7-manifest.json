@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-30T15:03:35.500846",
+  "sourceBefore": {
+    "src/ma-giau-lac/main.ts": "7c9038b501aeafae6c9a753acb8ca2caa47022e24065ff605875ed2acbb70133",
+    "src/ma-giau-lac/world/index.ts": "9881c66c447d16f5ee0e41bccbcde32dfeeb48ad159e00e2b7bfa12f018c4a19",
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/ui/index.ts": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3"
+  },
+  "sourceAfter": {
+    "src/ma-giau-lac/main.ts": "7c9038b501aeafae6c9a753acb8ca2caa47022e24065ff605875ed2acbb70133",
+    "src/ma-giau-lac/world/index.ts": "9881c66c447d16f5ee0e41bccbcde32dfeeb48ad159e00e2b7bfa12f018c4a19",
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/ui/index.ts": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3"
+  },
+  "sourceStable": true,
+  "imageSha256": "871abd8e96234338e9a8f9232e1553ab4afb972115cf579fe7db579c7ec27d74",
+  "browserState": "result: \"{\\\"phase\\\":\\\"playing\\\",\\\"url\\\":\\\"http://127.0.0.1:5173/?review=mgl-vis-final-08d0c174\\\",\\\"viewport\\\":[1280,800],\\\"locked\\\":true}\"\nhelp[1]:\n  Run `chrome-devtools-axi snapshot` to see current page state\n",
+  "reviewer": "root self-review; no images sent to Claude"
+}

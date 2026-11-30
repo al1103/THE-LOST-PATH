@@ -1,0 +1,194 @@
+{
+  "time": "2026-11-30T07:42:30.844Z",
+  "hashes": {
+    "src/ma-giau-lac/world/index.ts": "9881c66c447d16f5ee0e41bccbcde32dfeeb48ad159e00e2b7bfa12f018c4a19",
+    "src/ma-giau-lac/world/doors.ts": "9053af3bedc7b6d7b0b04140619ba84e31ed1b4e26bdf73e25b44c5df784de32",
+    "docs/coordination/visual-review/mgl-vis-01/b5-world-snapshot.ts": "5c0a28ac837e7b5571df09a03d6b44249da047851f6a7a3a147d4dbb42bbedfd"
+  },
+  "checks": [
+    {
+      "label": "B6 concrete maps exist",
+      "pass": true
+    },
+    {
+      "label": "B6 deterministic damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 opaque damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 periodic edges damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 horizontal and vertical halves differ damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 variance damp-moldy-concrete-wear",
+      "pass": true,
+      "std": 24.569369261280624
+    },
+    {
+      "label": "B6 offline repeat1 damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 resolution budget damp-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 deterministic aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 opaque aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 periodic edges aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 horizontal and vertical halves differ aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 variance aged-moldy-concrete-wear",
+      "pass": true,
+      "std": 22.606580813597486
+    },
+    {
+      "label": "B6 offline repeat1 aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 resolution budget aged-moldy-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 deterministic moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 opaque moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 periodic edges moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 horizontal and vertical halves differ moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 variance moss-stained-concrete-wear",
+      "pass": true,
+      "std": 28.131655454852627
+    },
+    {
+      "label": "B6 offline repeat1 moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 resolution budget moss-stained-concrete-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 deterministic concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 opaque concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 periodic edges concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 horizontal and vertical halves differ concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 variance concrete-column-weather-wear",
+      "pass": true,
+      "std": 29.683909468887002
+    },
+    {
+      "label": "B6 offline repeat1 concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 resolution budget concrete-column-weather-wear",
+      "pass": true
+    },
+    {
+      "label": "B6 geometry/transforms/colliders/occluders/targets/spawn match immutable B5",
+      "pass": true,
+      "current": "30043f09ed09725588f39bc3aa614ce69b3e268287074764445eb412e3bfa83e",
+      "baseline": "30043f09ed09725588f39bc3aa614ce69b3e268287074764445eb412e3bfa83e",
+      "objects": 495
+    },
+    {
+      "label": "B6 source stable during independent checks",
+      "pass": true
+    }
+  ],
+  "metrics": [
+    {
+      "name": "damp-moldy-concrete-wear",
+      "width": 256,
+      "height": 256,
+      "std": 24.569369261280624,
+      "mean": 159.6413981119913,
+      "horizontalHalfDifferent": 32059,
+      "verticalHalfDifferent": 31455,
+      "dataHash": "7474e5d8a5cb0c46da755df81b399ddb79086f25c176081147986332c1a4f667",
+      "seamX": true,
+      "seamY": true
+    },
+    {
+      "name": "aged-moldy-concrete-wear",
+      "width": 256,
+      "height": 256,
+      "std": 22.606580813597486,
+      "mean": 157.57321166992676,
+      "horizontalHalfDifferent": 32102,
+      "verticalHalfDifferent": 32127,
+      "dataHash": "9a5b764fa58cc047b202a8e472248cf84e081cbfef656205d3baf651e3c587b0",
+      "seamX": true,
+      "seamY": true
+    },
+    {
+      "name": "moss-stained-concrete-wear",
+      "width": 128,
+      "height": 128,
+      "std": 28.131655454852627,
+      "mean": 152.21120198567843,
+      "horizontalHalfDifferent": 7991,
+      "verticalHalfDifferent": 8091,
+      "dataHash": "6670ec30a1f2f3125b54d0c92f872e0359f16a7601ff5ec503c6a880825d9c7a",
+      "seamX": true,
+      "seamY": true
+    },
+    {
+      "name": "concrete-column-weather-wear",
+      "width": 128,
+      "height": 128,
+      "std": 29.683909468887002,
+      "mean": 148.7459513346317,
+      "horizontalHalfDifferent": 8071,
+      "verticalHalfDifferent": 8014,
+      "dataHash": "399d6b2d3568a8924cd5d913ce742ee7e905cfb433811fa38ad547e040058bd3",
+      "seamX": true,
+      "seamY": true
+    }
+  ],
+  "total": 31,
+  "failed": [],
+  "sourceStable": true
+}

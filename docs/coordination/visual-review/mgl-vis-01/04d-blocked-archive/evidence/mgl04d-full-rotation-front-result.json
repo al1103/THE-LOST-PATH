@@ -1,0 +1,29 @@
+{
+  "caseCount": 1,
+  "covered": 0,
+  "failedCount": 1,
+  "failed": [
+    {
+      "pitch": 0,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": 0,
+      "eye": 1.6
+    }
+  ],
+  "orientationCount": 405,
+  "anchorRayCount": 24,
+  "projectionChecks": 638,
+  "minVertex": null,
+  "minLens": null,
+  "maxArea": 0,
+  "minFinger": null,
+  "minPalm": null,
+  "elapsedMs": 17.319291999999905,
+  "grip": [
+    0.001987349707633257,
+    -0.018260587705299258,
+    -0.01699999999254942
+  ],
+  "winners": []
+}

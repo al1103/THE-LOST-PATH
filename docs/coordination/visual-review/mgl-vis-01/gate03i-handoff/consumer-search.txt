@@ -1,0 +1,53 @@
+tests/e2e/ma-giau-lac/doors.spec.ts:22:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+tests/e2e/ma-giau-lac/doors.spec.ts:27:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+tests/e2e/ma-giau-lac/doors.spec.ts:29:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+tests/e2e/ma-giau-lac/doors.spec.ts:37:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+src/ma-giau-lac/main.ts:36:  return id === 'village-gate' || id === 'house-front';
+src/ma-giau-lac/core/state.test.ts:87:    state.doors['village-gate'].open = true;
+src/ma-giau-lac/core/state.test.ts:99:    expect(retry.doors['village-gate'].open).toBe(false);
+src/ma-giau-lac/core/state.test.ts:103:    expect(state.doors['village-gate'].open).toBe(true);
+src/ma-giau-lac/core/state.test.ts:160:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, doors: { 'village-gate': { open: false } } } }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:169:    save.state.doors['village-gate'].open = true;
+src/ma-giau-lac/core/state.test.ts:184:      state.doors['village-gate'].open = true;
+src/ma-giau-lac/core/state.test.ts:190:      Object.freeze(state.doors['village-gate']);
+src/ma-giau-lac/core/state.test.ts:200:        doors: { 'village-gate': { open: false }, 'house-front': { open: false } },
+src/ma-giau-lac/core/state.test.ts:208:      expect(retry.doors['village-gate']).not.toBe(state.doors['village-gate']);
+tests/e2e/ma-giau-lac/first-slice.spec.ts:52:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+tests/e2e/ma-giau-lac/first-slice.spec.ts:63:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+tests/e2e/ma-giau-lac/ui.spec.ts:39:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+tests/e2e/ma-giau-lac/ui.spec.ts:51:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+tests/e2e/ma-giau-lac/ui.spec.ts:69:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+src/ma-giau-lac/contracts.ts:35:export type DoorId = 'village-gate' | 'house-front';
+src/ma-giau-lac/core/progression.test.ts:9:  Object.freeze(state.doors['village-gate']);
+src/ma-giau-lac/core/progression.test.ts:21:  expect(next.doors['village-gate']).not.toBe(previous.doors['village-gate']);
+src/ma-giau-lac/core/progression.test.ts:117:    result.state.doors['village-gate'].open = true;
+src/ma-giau-lac/world/world.test.ts:51:      const gate = world.targets.find(target => target.id === 'village-gate')!;
+src/ma-giau-lac/world/world.test.ts:236:      const openDoors = { phase: 'playing', doors: { 'village-gate': { open: true }, 'house-front': { open: true } } } as never;
+src/ma-giau-lac/world/world.test.ts:450:      const gate = world.targets.find(target => target.id === 'village-gate')!;
+src/ma-giau-lac/world/world.test.ts:451:      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+src/ma-giau-lac/world/world.test.ts:487:      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+src/ma-giau-lac/world/world.test.ts:488:      const pivots = ['left', 'right'].map(side => world.scene.getObjectByName(`door-village-gate-${side}`)!);
+src/ma-giau-lac/world/world.test.ts:497:          'village-gate': { open: degrees === 90 }, 'house-front': { open: false },
+src/ma-giau-lac/world/world.test.ts:500:          state, peekingDoorId: degrees === 18 ? 'village-gate' : null, time: frame / 60,
+src/ma-giau-lac/world/world.test.ts:538:      const gate = world.targets.find(item => item.id === 'village-gate');
+src/ma-giau-lac/world/world.test.ts:546:        'village-gate': { open: false }, 'house-front': { open: false },
+src/ma-giau-lac/world/world.test.ts:549:      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeCloseTo(0, 3);
+src/ma-giau-lac/world/world.test.ts:554:        'village-gate': { open: true }, 'house-front': { open: false },
+src/ma-giau-lac/world/world.test.ts:557:      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeGreaterThan(1.2);
+src/ma-giau-lac/world/world.test.ts:569:        'village-gate': { open: false }, 'house-front': { open: false },
+src/ma-giau-lac/world/world.test.ts:580:        'village-gate': { open: true }, 'house-front': { open: true },
+src/ma-giau-lac/world/index.ts:394:  gate.name = 'weathered-bamboo-village-gate';
+src/ma-giau-lac/world/index.ts:463:  gateDoors.name = 'village-gate-hinged-panels';
+src/ma-giau-lac/world/index.ts:466:  const gateLeafWidth = Math.fround(1.42);
+src/ma-giau-lac/world/index.ts:470:      id: 'village-gate-left',
+src/ma-giau-lac/world/index.ts:471:      position: [-gateLeafWidth / 2, 0, 0],
+src/ma-giau-lac/world/index.ts:472:      width: gateLeafWidth,
+src/ma-giau-lac/world/index.ts:484:      id: 'village-gate-right',
+src/ma-giau-lac/world/index.ts:485:      position: [gateLeafWidth / 2, 0, 0],
+src/ma-giau-lac/world/index.ts:486:      width: gateLeafWidth,
+src/ma-giau-lac/world/index.ts:497:  doorRuntimes['village-gate'] = {
+src/ma-giau-lac/world/index.ts:516:  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+src/ma-giau-lac/world/index.ts:1235:    for (const id of ['village-gate', 'house-front'] as const) {
+src/ma-giau-lac/core/state.ts:18:const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
+src/ma-giau-lac/core/state.ts:24:    'village-gate': { open: false },
+src/ma-giau-lac/core/state.ts:48:      'village-gate': { ...state.doors['village-gate'] },

@@ -1,0 +1,18 @@
+{
+  "kind": "observed tool-result summary; not a raw terminal log",
+  "source_sha256": {
+    "index.ts": "bc707e520f532c0882a48ef31edd0e2aba7bdc6cd2aa03e966c2af78c93eb953",
+    "contact.ts": "18b056cec0ec7c7082433ef29edbc9f52289a6578799fc3de85c0c7a3325efaf",
+    "contact.test.ts": "349350971914f141611e321aaae809a6688633e3c29689f3771319898634bab1"
+  },
+  "typecheck_exit": 0,
+  "npm_test_exit": 1,
+  "npm_test_passed": 112,
+  "npm_test_total": 113,
+  "failure": "four-wall .23m no verified full-size readable pose",
+  "ui_exit": 0,
+  "diff_check_exit": 0,
+  "runtime_matrix": "660/660 PASS",
+  "runtime_world": "67 PASS,88 invalid-body samples skipped; focused peek/finite-prop coverage incomplete",
+  "status": "BLOCKED: four-wall endpoint and performance budgets"
+}

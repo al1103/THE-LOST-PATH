@@ -1,0 +1,24 @@
+{
+  "verified": 660,
+  "crossed": 0,
+  "lensFailures": 0,
+  "newBlocked": 0,
+  "oldBlocked": 398,
+  "headFailures": 0,
+  "minLens": 0.019999999999999934,
+  "minVertex": 0.0019999999999996965,
+  "maxHeadNdc": 0.9393170117305387,
+  "rayValidatorMs": {
+    "p50": 0.2322079999999005,
+    "p95": 0.49375000000009095,
+    "max": 4.058249999999987
+  },
+  "oracle": {
+    "caseCount": 660,
+    "maxArea": 0.3986092643008119,
+    "minFinger": 100,
+    "minPalm": 10,
+    "orientationCount": 15,
+    "anchorRayCount": 70
+  }
+}
