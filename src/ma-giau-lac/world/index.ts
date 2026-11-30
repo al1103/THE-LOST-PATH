@@ -1163,7 +1163,7 @@ export function createWorld(): GameWorld {
 
   const marker = new THREE.Group();
   marker.name = 'route-marker-well';
-  marker.position.set(0.25, 0, -10.0);
+  marker.position.set(0.25, 0, -12.6);
   scene.add(marker);
   const markerPost = cylinder('route-marker-well-post', 0.055, 0.085, 1.65, [0, 0.83, 0], bambooDry, marker, 7, true);
   markerPost.rotation.z = 0.04;
