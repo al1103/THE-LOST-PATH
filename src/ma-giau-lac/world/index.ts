@@ -45,6 +45,8 @@ export function createWorld(): GameWorld {
   const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
   const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number; flicker?: 'erratic' }> = [];
   const candleFlames: Array<{ flame: THREE.Mesh; core: THREE.Mesh; halo: THREE.Mesh; phase: number }> = [];
+  const incenseEmbers: Array<{ mesh: THREE.Mesh; phase: number }> = [];
+  const incenseSmoke: Array<{ mesh: THREE.Mesh; phase: number; speed: number; baseX: number; baseZ: number }> = [];
   let disposed = false;
 
   function own<T extends THREE.BufferGeometry>(geometry: T): T {
@@ -315,18 +317,59 @@ export function createWorld(): GameWorld {
   const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
   const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
-  const altarFlameMat = matte(0xffe49e, { color: 0xffe49e, emissive: 0xffae34, emissiveIntensity: 4.8 });
+  const altarFlameMat = matte(0xffe49e, { color: 0xffe49e, emissive: 0xffae34, emissiveIntensity: 4.8, depthWrite: false });
   const candleWaxMat = matte(0xf0ead8);
-  const candleCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  function softRadialTexture(innerHex: string, outerHex: string) {
+    const size = 64;
+    const data = new Uint8Array(size * size * 4);
+    const cIn = new THREE.Color(innerHex);
+    const cOut = new THREE.Color(outerHex);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = (x + 0.5) / size * 2 - 1;
+        const dy = (y + 0.5) / size * 2 - 1;
+        const dist = Math.min(1, Math.hypot(dx, dy));
+        const alpha = Math.pow(1 - dist, 2.1);
+        const i = (y * size + x) * 4;
+        data[i] = Math.round(THREE.MathUtils.lerp(cIn.r, cOut.r, dist) * 255);
+        data[i + 1] = Math.round(THREE.MathUtils.lerp(cIn.g, cOut.g, dist) * 255);
+        data[i + 2] = Math.round(THREE.MathUtils.lerp(cIn.b, cOut.b, dist) * 255);
+        data[i + 3] = Math.round(alpha * 255);
+      }
+    }
+    const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    textures.add(tex);
+    return tex;
+  }
+
+  const flameGlowTex = softRadialTexture('#fff3b0', '#ff6a00');
+  const smokeSoftTex = softRadialTexture('#e8e2d5', '#8e887e');
+
+  const candleCoreMat = new THREE.MeshBasicMaterial({ color: 0xffeb85, depthWrite: false });
   materials.add(candleCoreMat);
   const candleHaloMat = new THREE.MeshBasicMaterial({
-    color: 0xffb347,
+    map: flameGlowTex,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.92,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
+    side: THREE.DoubleSide,
   });
   materials.add(candleHaloMat);
+  const altarGoldTrim = matte(0xc49547);
+  const altarRedCloth = matte(0x822c22, { side: THREE.DoubleSide });
+  const incenseEmberMat = new THREE.MeshBasicMaterial({ color: 0xff3b0a, depthWrite: false });
+  materials.add(incenseEmberMat);
+  const incenseSmokeMat = new THREE.MeshBasicMaterial({
+    map: smokeSoftTex,
+    transparent: true,
+    opacity: 0.38,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  materials.add(incenseSmokeMat);
   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
   const foliage = matte(0x293b2c);
   const foliageLight = matte(0x425538);
@@ -752,18 +795,23 @@ export function createWorld(): GameWorld {
     }
     object.position.y += surfaceY - lowestPoint;
   }
-  box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
+  const altarTop = box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
+  altarTop.receiveShadow = false;
+  box('house-altar-front-trim', [1.38, 0.04, 0.03], [0, shelfTopY - 0.08, 0.285], altarGoldTrim, altar);
   for (const lx of [-0.6, 0.6]) {
     for (const lz of [-0.22, 0.22]) {
       box(`house-altar-leg-${lx}-${lz}`, [0.06, altarLegHeight, 0.06], [lx, altarLegHeight / 2, lz], wood, altar);
     }
   }
-  const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+  const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.32)), altarRedCloth, altar);
   altarCloth.rotation.x = -0.32;
-  altarCloth.position.set(0, shelfTopY - 0.15 * Math.cos(0.32), 0.3 + 0.15 * Math.sin(0.32));
+  altarCloth.position.set(0, shelfTopY - 0.16 * Math.cos(0.32), 0.3 + 0.16 * Math.sin(0.32));
+  box('house-altar-cloth-trim', [1.3, 0.025, 0.008], [0, shelfTopY - 0.29, 0.39], altarGoldTrim, altar);
   const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
   mirrorFrame.rotation.z = 0.05;
   restOnAltar(mirrorFrame, shelfTopY);
+  mesh('house-altar-mirror-face', own(new THREE.PlaneGeometry(0.36, 0.5)), parchment, mirrorFrame).position.z = 0.032;
+  box('house-altar-mirror-trim', [0.4, 0.03, 0.015], [0, -0.26, 0.032], altarGoldTrim, mirrorFrame);
   const mirrorArchShape = new THREE.Shape();
   mirrorArchShape.moveTo(-0.23, 0);
   mirrorArchShape.absarc(0, 0, 0.23, H, 0, true);
@@ -773,11 +821,12 @@ export function createWorld(): GameWorld {
   const mirrorArch = mesh('house-altar-mirror-arch', mirrorArchGeometry, wood, mirrorFrame);
   mirrorArch.position.y = 0.3;
   const tabletBaseHeight = 0.045;
-  box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], wood, altar);
+  box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], altarGoldTrim, altar);
   const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
   ancestorTablet.position.set(0.32, 1.22, -0.18);
   ancestorTablet.rotation.set(0, 0, -0.07);
   restOnAltar(ancestorTablet, shelfTopY + tabletBaseHeight - 0.005);
+  box('house-altar-ancestor-tablet-back', [0.34, 0.44, 0.03], [0, 0.01, -0.018], wood, ancestorTablet);
   for (let line = 0; line < 4; line++) {
     box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [(line - 1.5) * 0.055, 0, 0.002], ink, ancestorTablet);
   }
@@ -789,6 +838,7 @@ export function createWorld(): GameWorld {
     restOnAltar(fruitMesh, shelfTopY + trayHeight);
   }
   cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, shelfTopY + 0.04, 0.0], sootStone, altar, 10);
+  cylinder('house-altar-incense-bowl-rim', 0.096, 0.096, 0.016, [0, shelfTopY + 0.08, 0.0], altarGoldTrim, altar, 10);
   for (let stick = 0; stick < 5; stick++) {
     const angle = (stick / 5) * H * 2;
     const incenseStick = cylinder(
@@ -805,33 +855,53 @@ export function createWorld(): GameWorld {
     incenseStick.rotation.z = Math.sin(angle) * 0.1;
     incenseStick.rotation.x = Math.cos(angle) * 0.1;
     restOnAltar(incenseStick, shelfTopY + 0.025);
+    const ember = mesh(`house-altar-incense-ember-${stick}`, own(new THREE.SphereGeometry(0.015, 6, 5)), incenseEmberMat, incenseStick, false);
+    ember.position.set(0, 0.132, 0);
+    ember.castShadow = false;
+    ember.receiveShadow = false;
+    ember.userData.outlineParameters = { visible: false };
+    incenseEmbers.push({ mesh: ember, phase: stick * 1.3 });
+  }
+  for (let puff = 0; puff < 10; puff++) {
+    const baseX = ((puff % 3) - 1) * 0.028;
+    const baseZ = ((puff % 2) - 0.5) * 0.022;
+    const smoke = mesh(`house-altar-incense-smoke-${puff}`, own(new THREE.PlaneGeometry(0.14, 0.18)), incenseSmokeMat, altar, false);
+    smoke.position.set(baseX, shelfTopY + 0.3 + puff * 0.085, baseZ);
+    smoke.castShadow = false;
+    smoke.receiveShadow = false;
+    smoke.userData.outlineParameters = { visible: false };
+    incenseSmoke.push({ mesh: smoke, phase: puff * 0.72, speed: 0.24 + (puff % 3) * 0.04, baseX, baseZ });
   }
   const candleHolderHeight = 0.22;
   const candleHeight = 0.14;
   const candleFlameHeight = 0.09;
   const candleFlameBaseY = shelfTopY + candleHolderHeight + candleHeight;
   for (const chanDenX of [-0.5, 0.5]) {
-    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
+    const holder = cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
+    holder.receiveShadow = false;
   }
   for (const candleX of [-0.5, 0.5]) {
     const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.026, 0.03, candleHeight, 8)), candleWaxMat, altar);
     candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+    candle.receiveShadow = false;
     const waxCollar = mesh(`house-altar-candle-collar-${candleX}`, own(new THREE.CylinderGeometry(0.032, 0.028, 0.016, 8)), candleWaxMat, altar);
     waxCollar.position.set(candleX, candleFlameBaseY - 0.008, -0.04);
+    waxCollar.receiveShadow = false;
     const wick = mesh(`house-altar-candle-wick-${candleX}`, own(new THREE.CylinderGeometry(0.003, 0.003, 0.016, 4)), ink, altar, false);
     wick.position.set(candleX, candleFlameBaseY + 0.006, -0.04);
+    wick.userData.outlineParameters = { visible: false };
     const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
     candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
     candleFlame.castShadow = false;
     candleFlame.receiveShadow = false;
     candleFlame.userData.outlineParameters = { visible: false };
-    const flameCore = mesh(`house-altar-candle-core-${candleX}`, own(new THREE.ConeGeometry(0.022, candleFlameHeight * 0.68, 5)), candleCoreMat, altar, false);
-    flameCore.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.4, -0.04);
+    const flameCore = mesh(`house-altar-candle-core-${candleX}`, own(new THREE.ConeGeometry(0.024, candleFlameHeight * 0.72, 5)), candleCoreMat, altar, false);
+    flameCore.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.42, -0.04);
     flameCore.castShadow = false;
     flameCore.receiveShadow = false;
     flameCore.userData.outlineParameters = { visible: false };
-    const flameHalo = mesh(`house-altar-candle-halo-${candleX}`, own(new THREE.SphereGeometry(0.12, 8, 6)), candleHaloMat, altar, false);
-    flameHalo.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.45, -0.04);
+    const flameHalo = mesh(`house-altar-candle-halo-${candleX}`, own(new THREE.PlaneGeometry(0.26, 0.3)), candleHaloMat, altar, false);
+    flameHalo.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.5, -0.035);
     flameHalo.castShadow = false;
     flameHalo.receiveShadow = false;
     flameHalo.userData.outlineParameters = { visible: false };
@@ -1288,6 +1358,18 @@ export function createWorld(): GameWorld {
       item.core.rotation.z = item.flame.rotation.z;
       const haloScale = 0.92 + Math.sin(t * 8.4 + item.phase) * 0.14;
       item.halo.scale.setScalar(haloScale);
+    }
+    for (const ember of incenseEmbers) {
+      const s = 0.85 + Math.sin(t * 7.2 + ember.phase) * 0.25;
+      ember.mesh.scale.setScalar(s);
+    }
+    for (const puff of incenseSmoke) {
+      const cycle = (t * puff.speed + puff.phase) % 1;
+      puff.mesh.position.y = 1.24 + cycle * 0.92;
+      puff.mesh.position.x = puff.baseX + Math.sin(t * 1.5 + puff.phase * 3) * (0.04 + cycle * 0.08);
+      puff.mesh.position.z = puff.baseZ + Math.cos(t * 1.2 + puff.phase * 2) * (0.03 + cycle * 0.05);
+      const scale = 0.65 + cycle * 1.85;
+      puff.mesh.scale.set(scale, scale * 1.15, scale);
     }
     scene.updateMatrixWorld(true);
   }

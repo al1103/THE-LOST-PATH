@@ -153,9 +153,9 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         vec3 col = max(beauty.rgb, vec3(0.0));
         col = col / (vec3(1.0) + col * 0.35);
         float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-        vec3 desat = mix(col, vec3(luma), 0.30);
-        vec3 sepiaTone = desat * vec3(1.08, 0.96, 0.80);
-        vec3 graded = mix(desat * 0.92, sepiaTone, smoothstep(0.03, 0.55, luma));
+        vec3 desat = mix(col, vec3(luma), 0.18);
+        vec3 sepiaTone = desat * vec3(1.06, 0.96, 0.84);
+        vec3 graded = mix(desat * 0.95, sepiaTone, smoothstep(0.04, 0.55, luma));
 
         vec2 centered = vUv - 0.5;
         float vignette = smoothstep(0.98, 0.28, dot(centered, centered) * 1.15);
