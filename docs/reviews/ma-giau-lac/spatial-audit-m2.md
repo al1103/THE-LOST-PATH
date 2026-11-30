@@ -1,78 +1,156 @@
-# Báo cáo Kiểm toán Không gian 3D & Công bằng — Mốc M2 (`MA GIẤU — LẠC`)
+# Báo cáo Kiểm toán Hình học, Tầm nhìn & Vật liệu — MA GIẤU — LẠC (`M2`)
 
-- **Người kiểm toán:** Agent 07 — Spatial Geometry, Sightline & Fairness Auditor (`01a22810-4b16-7a02-9c12-7b50c3020007`)
-- **Ngày kiểm toán:** 2026-11-30
-- **Phạm vi mã nguồn đã đọc:**
-  - `src/ma-giau-lac/world/index.ts`
-  - `src/ma-giau-lac/world/doors.ts`
-  - `src/ma-giau-lac/core/player.ts`
-  - `src/ma-giau-lac/world/world.test.ts`
-  - `src/ma-giau-lac/world/doors.test.ts`
-- **Lưu ý môi trường thực thi:** Lệnh `npm test` chưa thể chạy trực tiếp trong workspace hiện tại (`sh: vitest: command not found` do chưa cài `node_modules`); toàn bộ số liệu dưới đây được kiểm toán định lượng trực tiếp từ tọa độ, kích thước hình học và logic `Box3` trong mã nguồn.
-- **Kết luận cuối cùng:** **`CLEARED`** *(Không phát hiện lỗi `P0` hoặc `P1`; ghi nhận 4 điểm `P2` ở rìa cảnh để `03` tinh chỉnh).*
+- **Người thực hiện:** Agent 07 — Spatial Geometry, Sightline & Fairness Auditor
+- **Phạm vi kiểm toán:** `src/ma-giau-lac/world/index.ts`, `src/ma-giau-lac/world/doors.ts`, `src/ma-giau-lac/flashlight/index.ts`, `src/ma-giau-lac/main.ts`
+- **Phương pháp:** Đọc trực tiếp toàn bộ mã nguồn và đo đạc `THREE.Box3(..., true)` / thuộc tính `Material` trên runtime Three.js bằng `npx tsx` (81 colliders, 376 occluders).
+- **Kết luận chung:** **`CLEARED`** *(Tái kiểm toán sau vòng sửa: toàn bộ 11 lỗi `P1` và 5 lỗi `P2` đã được khắc phục sạch, 0 lỗi `P0`/`P1` còn tồn đọng).*
 
 ---
 
-## 1. Kiểm toán Lối đi Thông thủy & Collider Nền/Thềm (`spawn` → `inner-room`)
+## 0. Kết quả Tái kiểm toán (Sau vòng sửa)
 
-Tham số người chơi từ `src/ma-giau-lac/core/player.ts`:
-- Bán kính cơ thể: `0.23 m` (đường kính `0.46 m`).
-- Chiều cao mắt đứng: `1.60 m`; cúi: `0.95 m`.
-- Ngưỡng gờ bước qua: `c.max.y <= 0.12 || c.min.y >= height` (chỉ collider có `max.y > 0.12 m` và `min.y < 1.60 m` mới chặn người chơi).
+| Hạng mục | Kết quả đo thực tế sau sửa | Trạng thái |
+| --- | --- | --- |
+| #1 `house-yard-stepping-stone-0..4` | `z ∈ [-4.08, -1.77]`, `min.y = -0.065`, `intersectsPorch = false`, `intersectsPlinth = false` | **FIXED** |
+| #2 `house-door-hanging-shroud` | `z ∈ [2.5744, 2.6056]` (trước mặt tường `z_max = 2.51` và cột cửa `z_max = 2.55`) | **FIXED** |
+| #3 `house-eave-fascia-front` vs `timber` | `z ∈ [3.06, 3.22]` vs `z ∈ [2.92, 3.04]` (tách nhau `0.02 m`, hết Z-fighting) | **FIXED** |
+| #4 Cửa `house-front` khi đóng `0°` | Lá cửa `x ∈ [-0.5644, 0.54]` khớp mép trong khung cửa `±0.54`, hết khe hở `5 cm` | **FIXED** |
+| #5 Đèn dầu cổng & cột chỉ đường | Có `gate-warm-lantern-hanger` (`y ∈ [3.14, 3.32]`) & `route-marker-oil-lantern-hanger` (`y ∈ [1.2061, 1.4835]`) | **FIXED** |
+| #6 Hàng rào tre ngoài lề đường | `bamboo-fence-post-*-1..2`, `slat-*-2..8`: `min.y = -0.067..-0.0658` (lệch `≤ 0.002 m` so với `ground -0.065`) | **FIXED** |
+| #7 Mặt nước ao & lá sen | `pond-earth-bank` `max.y = 0.02`, `pond-water` `y = 0.025` (`Δy = +0.005 m ≤ 0.01 m`), `pond-lily-pad-0` `y = 0.03` | **FIXED** |
+| #8 & #14 Bánh xe kéo (`precise = true`) | `cart-wooden-wheel-left` & `cart-broken-wheel-right`: cả hai có `min.y = 0.0550` (`Δy = 0.000 m` trên `lane 0.055`) | **FIXED** |
+| #9 Vật phát sáng (`lanternFlame`, `haunterGlint`, `torch-emitter`) | Đều có `receiveShadow = false`, `depthWrite = false`, `outlineParameters.visible = false` | **FIXED** |
+| #10 `torch-glass-lens` | Đã loại bỏ hoàn toàn `MeshStandardMaterial` (`0` mesh dùng `MeshStandardMaterial` trong toàn scene) | **FIXED** |
+| #11 `world.dispose()` | Đã gọi `moon.dispose()`, `hemiLight.dispose()`, `item.light.dispose()`, và xóa sạch `lanternLights`/`candleFlames`/`incenseEmbers`/`incenseSmoke` | **FIXED** |
+| #12 `house-front-door-frame` vs `door-post` | `house-door-post-1` dời ra `x ∈ [0.63, 0.79]`, không còn lồng trùng vào khung cửa `[0.54, 0.63]` | **FIXED** |
+| #13 `route-marker-well-stone-1` | `max.x = 0.9932`, lối bên phải tới mép đường `1.95` rộng `0.9568 m ≥ 0.90 m` | **FIXED** |
+| #14 `house-clay-water-jar` | `min.y = 0.1600` (khớp `porchTop = 0.16`, `Δy = 0.000 m`) | **FIXED** |
+| #15 Màu tối `< 0x353535` | `sootStone`, `boardedPlankMat`, `deadVine`, `rubber` đã nâng sáng `≥ 0x353535` | **FIXED** |
+| #16 `canvas` `pointerdown` listener | `main.ts:467` đã gọi `canvas.removeEventListener('pointerdown', onPointerDown)` trong `stop()` | **FIXED** |
 
-| Đoạn tuyến / Điểm nút | Tọa độ thế giới `(x, y, z)` | Yếu tố giới hạn & Collider | Khoảng thông thủy đo được | Yêu cầu | Đánh giá |
+---
+
+## 1. Bảng đo đạc định lượng (`Box3` & Thông thủy — Trước vòng sửa)
+
+### 1.1. Tiếp đất (`min.y` so với mặt đỡ chuẩn)
+
+Mặt đỡ chuẩn: `village-ground` tại `y = -0.065`; `lane-packed-earth` & `lane-left/right-verge` tại `y = 0.055`; trong `village-house` (local): `floorTop = 0.20`, `porchTop = 0.16`, `altar shelfTopY = 0.95` (`1.15` trong local nhà).
+
+| Cụm / Vật thể | Vị trí `(x, y, z)` | `Box3.min.y` đo được | Mặt đỡ (`y`) | Sai số (`Δy`) | Đánh giá |
 | --- | --- | --- | --- | --- | --- |
-| `spawn` → `village-gate` | `(0, 1.6, 4.4)` → `(0, 1.6, -1.35)` | `broken-wooden-cart` ở `(-1.04, 0, 0.94)` (`max.x ≈ 0.00 m`); lối bên phải trống tới trụ cổng `x = +1.24 m` / mép đường `+1.95 m` | **`≥ 1.24 m`** | `≥ 0.90 m` | **ĐẠT** |
-| Cửa `village-gate` (mở `90°`) | `(0, 0..1.88, -1.35)` | Hai trụ `gate-post-±1` (`x = ±1.42`, `r = 0.155`, nghiêng `0.018 rad`) giới hạn lòng cổng ở `x ∈ [-1.24, +1.24]`; hai cánh cửa xoay `±90°` về `z ∈ [-2.77, -1.35]` | **`2.48 m`** (cao `≥ 2.09 m` dưới đèn) | `≥ 0.90 m`, cao `> 1.60 m` | **ĐẠT** |
-| Ngõ hàng rào sau cổng | `z ∈ [-2.25, -5.75]` | Hai hàng rào `bamboo-fence-*` tại `x = ±1.62` (`colliders = true`) | **`3.10 m`** | `≥ 0.90 m` | **ĐẠT** |
-| Đường rẽ vào hiên nhà | `(2.32, 0, -2.7)` → `(3.8, 0, -4.62)` | Đá bước chân `max.y = 0.075 m` (`colliders = false`); hai cột hiên `house-porch-post-±1` tại `x = 3.8 ± 1.66` (`colliders = true`) | **`3.12 m`** | `≥ 0.90 m` | **ĐẠT** |
-| Nền nhà, thềm hiên, ngưỡng cửa | `house` tại `(3.8, 0, -7.7)` | `house-earthen-mound-plinth` (`max.y = 0.20 m`), `house-porch-rammed-earth-step` (`max.y = 0.16 m`), `house-front-door-threshold` (`max.y = 0.24 m`) đều có **`colliders = false`** | Không có `Box3` sàn/thềm `max.y > 0.12 m` chặn lối | Không chặn lối vào nhà | **ĐẠT** |
-| Cửa `house-front` (mở `90°`) | `(3.8, 0.18..1.90, -5.21)` | Khe tường `doorWidth = 1.08 m` (`x_local ∈ [-0.54, +0.54]`); cánh cửa rộng `0.98 m`, dày `0.08 m`, xoay `-90°` nằm ở `x_local ∈ [-0.53, -0.45]`; lintel `min.y = 1.96 m` | **`0.99 m`** (cao `1.96 m`) | `≥ 0.90 m`, cao `> 1.60 m` | **ĐẠT** |
-| Cửa `inner-room` (mở `90°`) | `(3.8, 0.12..1.70, -8.32)` | Khe vách `interiorDoorWidth = 0.98 m` (`x_local ∈ [-0.49, +0.49]`); cánh cửa rộng `0.90 m`, dày `0.07 m`, xoay `+90°` nằm ở `x_local ∈ [+0.415, +0.485]`; lintel `min.y = 1.70 m` | **`0.905 m`** (cao `1.70 m`) | `≥ 0.90 m`, cao `> 1.60 m` | **ĐẠT** |
+| `bamboo-fence-post-*-1..2`, `slat-*-2..8` | `x = ±2.4..±4.9, z = -1.35` | `-0.0020` | `-0.065` (ground) | `+0.063 m` | **Lơ lửng (`P1`)** |
+| `cart-broken-wheel-right` | `[-0.92, 0.005, 1.25]` | `+0.0050` | `+0.055` (lane) | `-0.050 m` | **Chìm vào đường (`P1`)** |
+| `cart-wooden-wheel-left` | `[-1.96, 0.0367, 1.00]` | `+0.0367` | `+0.055` (lane) | `-0.0183 m` | **Chìm nhẹ (`P2`)** |
+| `gate-warm-lantern-cage` | `[0, 2.91, -1.35]` | `max.y = 3.115` | `3.285` (crossbar min) | `-0.170 m` | **Lơ lửng không móc (`P1`)** |
+| `route-marker-oil-lantern-cage` | `[0.25, 0.96, -9.83]` | `max.y = 1.165` | `1.4475` (crossbar min) | `-0.2825 m` | **Lơ lửng không móc (`P1`)** |
+| `pond-water` & `pond-lily-pad-*` | `[-7.4, 0.09, -10.2]` | `+0.0900` | `+0.080` (`pond-earth-bank` max) | `+0.010 m` | **Nổi trên mô đất (`P1`)** |
+| `house-clay-water-jar` | `[-2.85, 0.16, 3.12]` (house) | `+0.1700` (house) | `+0.160` (`porchTop`) | `+0.010 m` | Sát ngưỡng (`P2`) |
+| `house-bamboo-cot` | `[2.4, 0.16, 3.04]` (house) | `+0.1600` (house) | `+0.160` (`porchTop`) | `0.000 m` | Đạt |
+| `house-altar-*` (bình, bát hương, nến, mâm, gương) | `[0, 0.2, -3.68]` (house) | `+1.1500` (house) | `+1.150` (shelf top) | `0.000 m` | Đạt |
+| `yard-old-haystack` | `[9.4, -0.065, -5.4]` | `-0.0700` | `-0.065` (ground) | `-0.005 m` | Đạt (`≤ 0.01 m`) |
+| Trees & Bananas (6 cụm) | Nhiều vị trí | `-0.0650` | `-0.065` (ground) | `0.000 m` | Đạt |
+| `distant-village-hut-0..2` | `z = -18.8..-23.4` | `-0.065` (wall) / `-0.285` (móng) | `-0.065` (ground) | `0.000 m` | Đạt |
+
+### 1.2. Cửa bản lề (`village-gate` & `house-front`)
+
+| Cửa | Trạng thái | Khoảng thông thủy / Khe hở | Va chạm `Box3` & Occluder | Đánh giá |
+| --- | --- | --- | --- | --- |
+| `village-gate` | `0°` (đóng) | Khe giữa 2 cánh `0.000 m` | Chặn kín; `leaf` nằm trong `occluders` | Đạt |
+| `village-gate` | `18°` (hé `Q`) | Khe giữa 2 cánh: `Δx = 0.117 m`, `Δz = 0.439 m` | `Box3` chặn thân (`0.23 m`); ray qua khe xuyên được | Đạt |
+| `village-gate` | `90°` (mở `E`) | Lòng thông thủy `2.77 m ≥ 0.90 m` | `Box3` xoay gọn sang hai bên | Đạt |
+| `house-front` | `0°` (đóng) | **Khe hở `0.05 m` mỗi bên** giữa lá cửa (`0.98 m`) và khung (`1.08 m`) | Tia nhìn/đèn pin lọt khe khi cửa đang đóng! | **Lỗi `P1`** |
+| `house-front` | `18°` (hé `Q`) | Khe mở chéo cạnh cửa–khung `≈ 0.262 m` | Chặn thân (`0.23 m`), tia nhìn qua khe hợp lệ | Đạt |
+| `house-front` | `90°` (mở `E`) | Lòng thông thủy `0.99 m ≥ 0.90 m` | `Box3` xoay gọn ra hiên (`x ∈ [-0.53, -0.45]`) | Đạt |
 
 ---
 
-## 2. Kiểm toán Cửa Bản lề (`0°`, `18°`, `90°`) & Đồng bộ Mesh – `Box3` – `occluders`
+## 2. Danh sách lỗi phát hiện (`P0` / `P1` / `P2`)
 
-Cả 3 cửa dùng chung `createDoor()` (`src/ma-giau-lac/world/doors.ts`):
-- `refreshCollider()` gọi `group.updateWorldMatrix(true, true)` và `collider.setFromObject(panel)` sau mỗi bước `update()`.
-- `spec.colliders` chứa `collider`; `spec.occluders` chứa chính `panel` (`THREE.Mesh`).
+### Mức `P1` — Cần sửa trước khi qua Gate 2/3
 
-| Cửa (`DoorId`) | Kích thước cánh `(W × H × T)` | Trạng thái `0°` (Đóng) | Trạng thái `18°` (Hé `Q`) | Trạng thái `90°` (Mở `E`) | Đồng bộ `colliders` / `occluders` |
-| --- | --- | --- | --- | --- | --- |
-| `village-gate` (2 cánh) | `1.42 × 1.88 × 0.07 m` / cánh | Khép kín `x ∈ [-1.42, +1.42]`, chặn `0.23 m` & raycast | Mỗi cánh mở sâu `0.439 m` theo `-Z`, tạo khe giữa 2 mép `0.139 m`; `Box3` chặn thân người; `panel` cho tia nhìn xuyên khe giữa | Quay `-Z` áp trụ cổng, thông thủy **`2.48 m`** | **ĐẠT** (cả 2 `panel` đều trong `colliders[]` và `occluders[]`) |
-| `house-front` | `0.98 × 1.72 × 0.08 m` | Chắn kín khung `1.08 m`, chặn `0.23 m` & raycast | Dịch chuyển đầu cánh `0.303 m` theo `+Z`, khe mở mép cửa `~0.25–0.318 m`; `Box3` phủ ngang khung chặn thân người; raycast xuyên đúng khe | Xoay `-90°` về `+Z`, thông thủy **`0.99 m`** | **ĐẠT** |
-| `inner-room` | `0.90 × 1.58 × 0.07 m` | Chắn kín khung `0.98 m`, chặn `0.23 m` & raycast | Dịch chuyển đầu cánh `0.278 m` theo `+Z`, khe mở mép cửa `~0.25–0.28 m`; `Box3` chặn thân người; raycast xuyên đúng khe | Xoay `+90°` về `+Z`, thông thủy **`0.905 m`** | **ĐẠT** |
+1. **[P1] Đá bước chân (`house-yard-stepping-stone-2..4`) đâm xuyên bậc hiên và chìm trong nền nhà**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:1257-1269` (giao `03`)
+   - **Chi tiết & Tọa độ:**
+     - `house-porch-rammed-earth-step` chiếm `z ∈ [-5.360, -4.202], y ∈ [-0.404, 0.234]`; `house-earthen-mound-plinth` chiếm `z ∈ [-12.135, -5.067]`.
+     - `house-yard-stepping-stone-2` (`z ∈ [-4.39, -3.70]`) cắt vào mép hiên; `stone-3` (`x ∈ [2.77, 3.51], z ∈ [-5.10, -4.36], max.y = 0.075`) và `stone-4` (`x ∈ [3.03, 3.79], z ∈ [-5.79, -5.03], max.y = 0.075`) **nằm lọt hoàn toàn bên trong khối bậc hiên và nền nhà**, bị chôn vùi không thể nhìn thấy.
+
+2. **[P1] Vải rủ trước cửa (`house-door-hanging-shroud`) cắt xuyên tường và cột cửa nhà**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:1012-1014` (giao `03`)
+   - **Chi tiết & Tọa độ (local nhà):**
+     - `house-door-hanging-shroud` có `Box3` `x ∈ [0.6342, 1.1458], y ∈ [1.62, 2.52], z ∈ [2.4235, 2.5165]`.
+     - `house-front-wall-right` chiếm `x ∈ [0.67, 3.43], z ∈ [2.29, 2.51]` và `house-door-post-1` chiếm `x ∈ [0.51, 0.67], z ∈ [2.37, 2.55]`. Tấm vải bị cắt nửa thân vào mặt tường và cột bê tông.
+
+3. **[P1] Hai thanh diềm mái trước (`house-eave-fascia-front` & `house-eave-fascia-timber-front`) chồng lấn nhau**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:779` và `1062` (giao `03`)
+   - **Chi tiết & Tọa độ (local nhà):**
+     - `house-eave-fascia-front`: `y ∈ [3.05, 3.19], z ∈ [3.06, 3.22]`.
+     - `house-eave-fascia-timber-front`: `y ∈ [3.065, 3.175], z ∈ [2.98, 3.10]`.
+     - Chồng lấn hình học tại `z ∈ [3.06, 3.10]` gây Z-fighting dọc toàn bộ mặt tiền mái hiên.
+
+4. **[P1] Cửa `house-front` hở khe `5 cm` hai bên khi đang đóng (`0°`)**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:718, 964-965, 989-993` (giao `03`)
+   - **Chi tiết:** Khung cửa `house-front-door-frame-left/right` đặt mép trong tại `x = ±0.54` (lọt lòng `1.08 m`), nhưng lá cửa `house-front` chỉ rộng `doorWidth - 0.1 = 0.98 m` (`x ∈ [-0.49, 0.49]`). Khi đóng `0°`, tia nhìn và ánh sáng đèn pin có thể lọt qua khe hở `0.05 m` ở cả hai cạnh bên.
+
+5. **[P1] Hai đèn dầu (`gate-warm-lantern`, `route-marker-oil-lantern`) bay lơ lửng không có móc/dây treo**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:488-491` và `1146, 1166-1170` (giao `03`)
+   - **Chi tiết:**
+     - `gate-warm-lantern-cage` (`max.y = 3.115`) cách `gate-crossbar-lantern-hanger` (`min.y = 3.285`) một khoảng trống **`0.170 m`** không có dây/thanh treo (khác với `house-porch-oil-lantern-hanger` có thanh sắt nối).
+     - `route-marker-oil-lantern-cage` (`max.y = 1.165`) cách `route-marker-well-crossbar` (`min.y = 1.4475`) khoảng trống **`0.2825 m`** không có dây/móc nối.
+
+6. **[P1] Hàng rào tre ngoài lề đường (`bamboo-fence-post-*-1..2`, `slat-*-2..8`) lơ lửng trên mặt đất**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:474-486` (giao `03`)
+   - **Chi tiết:** Các cọc và nan tre đặt ở `min.y ≈ 0.00`, nhưng ngoài phạm vi đường mòn (`|x| > 2.26`) mặt đất `village-ground` nằm ở `y = -0.065`. Các cọc `x = ±2.80, ±4.05` và nan rào ngoài bị **lơ lửng `+0.063 m` (`6.3 cm`)** trên không.
+
+7. **[P1] Mặt nước ao (`pond-water`) và lá sen (`pond-lily-pad-*`) nổi lơ lửng trên mô đất (`pond-earth-bank`)**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:1183-1199` (giao `03`)
+   - **Chi tiết:** `pond-earth-bank` có `max.y = 0.08`, trong khi `pond-water` đặt phẳng ở `y = 0.09` và `pond-lily-pad-*` ở `y = 0.095`, không có lòng trũng hay bờ đắp cao hơn mặt nước (`+0.01 m` nổi trên mô đất).
+
+8. **[P1] Bánh xe gãy (`cart-broken-wheel-right`) chìm `5 cm` xuống mặt đường mòn**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:631-637` (giao `03`)
+   - **Chi tiết:** `cart-broken-wheel-right` có `min.y = 0.005` trên nền đường `lane-packed-earth` (`y = 0.055`), bị chìm `0.050 m` vào mặt đường.
+
+9. **[P1] Vật phát sáng (`lanternFlame`, `haunterGlint`, `torch-emitter`) còn `receiveShadow = true` và `depthWrite: true` nên bị vẽ viền mực đè lên**
+   - **Tệp:** `src/ma-giau-lac/world/index.ts:319, 392, 410-413, 948-951` (giao `03`) và `src/ma-giau-lac/flashlight/index.ts:42, 48, 179` (giao `04`)
+   - **Chi tiết:**
+     - `gate-warm-lantern-flame`, `house-porch-oil-lantern-flame`, `route-marker-oil-lantern-flame` (`lanternFlameMat`) và `house-watching-glint-*` (`haunterGlint`) đều có `receiveShadow = true` (do hàm `mesh()` gán mặc định) và `depthWrite: true` trên vật liệu. Do `main.ts:436-447` chỉ ẩn `outlineParameters.visible === false` khỏi pass `normalTarget` chứ không ẩn khỏi `beautyTarget`, `depthWrite: true` vẫn ghi vào `tDepth` và bị `inkSepiaPass` vẽ viền mực đen đè lên.
+     - `torch-emitter` (`flashlight/index.ts:179`) có `receiveShadow = true`, `depthWrite: true`, và thiếu `userData.outlineParameters = { visible: false }`.
+
+10. **[P1] Còn sót `MeshStandardMaterial` trên thấu kính đèn pin (`torch-glass-lens`)**
+    - **Tệp:** `src/ma-giau-lac/flashlight/index.ts:214-225` (giao `04`)
+    - **Chi tiết:** `glass` vẫn dùng `new THREE.MeshStandardMaterial(...)` thay vì `MeshToonMaterial`/`MeshBasicMaterial`, đồng thời `glassMesh` kế thừa `receiveShadow = true` từ `mesh()`.
+
+11. **[P1] `world.dispose()` chưa gọi `.dispose()` cho `DirectionalLight` (`moon`), `HemisphereLight`, các `PointLight`, và chưa xóa mảng tham chiếu nội bộ**
+    - **Tệp:** `src/ma-giau-lac/world/index.ts:420-430, 1384-1399` (giao `03`)
+    - **Chi tiết:** `world.dispose()` gọi `scene.clear()` nhưng bỏ qua `moon.dispose()` (giải phóng `shadow.map` RenderTarget `1024×1024`), `hemiLight.dispose()`, `item.light.dispose()` cho `lanternLights`, và không `.length = 0` trên `lanternLights`, `candleFlames`, `incenseEmbers`, `incenseSmoke`.
 
 ---
 
-## 3. Kiểm toán Tiếp xúc Mặt đất / Bàn đỡ, Chất cảm 1900 & Đồ thị Thực thể
+### Mức `P2` — Cần dọn sạch để đạt chuẩn hoàn thiện
 
-### 3.1. Tiếp xúc mặt đất / bàn đỡ (chuẩn sai số `≤ 0.01 m`)
-- **Đạt chuẩn (`≤ 0.01 m`):**
-  - `lane-cart-rut-*`: `min.y = 0.052 m` trên mặt đường `lane-packed-earth` (`max.y = 0.055 m`).
-  - `gate-post-*`, `bamboo-fence-*`, `route-marker-well-*`: `min.y = 0.00–0.005 m` cắm vào mặt đường `0.055 m`.
-  - `broken-wooden-cart`: bánh trái (`min.y ≈ -0.022 m`), bánh gãy phải (`min.y ≈ 0.00 m`) và đầu càng xe (`y ≈ 0.056 m`) chạm mặt đường `0.055 m`; `map-note` (`min.y ≈ 0.603 m`) đặt trên mặt ván xe (`0.5925 m`).
-  - `house-clay-water-jar` (`min.y = 0.17 m`) và `house-bamboo-cot` (`min.y = 0.16 m`) tiếp xúc mặt thềm hiên `house-porch-rammed-earth-step` (`max.y = 0.16 m`).
-  - `house-earthen-mound-plinth` (`min.y = -0.02 m`), `house-porch-rammed-earth-step` (`min.y = 0.00 m`), tường nhà (`min.y = 0.12 m` cắm vào nền `0.20 m`).
-- **Sai lệch `P2` ở rìa cảnh (không chặn lối đi / không phá va chạm):** xem mục 4.
+12. **[P2] Khung cửa gỗ (`house-front-door-frame-left/right`) lồng trùng vào cột cửa bê tông (`house-door-post-*`)**
+    - **Tệp:** `src/ma-giau-lac/world/index.ts:961, 964-965` (giao `03`)
+    - **Chi tiết (local nhà):** `house-door-post--1` (`x ∈ [-0.67, -0.51], z ∈ [2.37, 2.55]`) bao trọn `house-front-door-frame-left` (`x ∈ [-0.63, -0.54], z ∈ [2.37, 2.55]`), gây Z-fighting trên mặt trước/sau khung cửa.
 
-### 3.2. Chất cảm năm 1900 & Tầm đọc ban đêm
-- Vật liệu dùng `matte()` với `roughness: 0.94 ≥ 0.85`, `metalness: 0.03`, kết hợp procedural `DataTexture` (`daub`, `thatch`, `wattle`, `timber`, `earth`). Không có vật thể hiện đại hay bề mặt kim loại/nhựa bóng.
-- Tầm đọc trong đêm: từ `spawn` (`z = 4.4`) nhìn thấy trực tiếp đèn dầu cổng làng (`z = -1.35`) và họa đồ giấy dó; qua cổng thấy đèn dầu hiên nhà (`z = -4.96`) và đèn dầu cột chỉ đường có dải vải (`z = -10.0`). **Đạt.**
+13. **[P2] Đá chặn bên cột chỉ đường (`route-marker-well-stone-1`) thu hẹp lối nhìn bên phải đường mòn**
+    - **Tệp:** `src/ma-giau-lac/world/index.ts:1142, 1175-1177` (giao `03`)
+    - **Chi tiết:** `route-marker-well` đặt tại `x = 0.25, z = -10.0`; `route-marker-well-stone-1` chiếm tới `x = 1.1532`, khiến phần đường mòn bên phải (`x = 1.95`) chỉ còn rộng `0.797 m < 0.90 m` (dù không có collider).
 
-### 3.3. Đồ thị Ẩn nấp & Đường rút lui của Thực thể
-- Trong `src/ma-giau-lac/world/` hiện mới có `index.ts` và `doors.ts`; **chưa có** `ghost-actor.ts` hay đồ thị node/edge ẩn nấp của thực thể. Hạng mục này sẽ được kiểm toán chính thức ở mốc tiếp theo khi tích hợp AI thực thể.
+14. **[P2] Chum nước (`house-clay-water-jar`) hở `0.01 m` và bánh trái xe kéo (`cart-wooden-wheel-left`) chìm `0.018 m`**
+    - **Tệp:** `src/ma-giau-lac/world/index.ts:1075, 1085-1086` và `631-634` (giao `03`)
+    - **Chi tiết:** `jarProfile[0].y = 0.01` làm chum cách mặt hiên `0.010 m`; `cart-wooden-wheel-left` có `min.y = 0.0367` trên mặt đường `0.055`.
+
+15. **[P2] Màu tối `< 0x353535` trên một số vật liệu không có texture hoặc chi tiết tay cầm**
+    - **Tệp:** `src/ma-giau-lac/world/index.ts:294-296, 316, 374, 378-379, 387, 390-391` và `src/ma-giau-lac/flashlight/index.ts:38` (giao `03`, `04`)
+    - **Chi tiết:** Ngoài đất/đường/tán cây/chữ viết/vết cháy (`village-ground` `0x11110f`, `lane-packed-earth` `0x1c1915`, `ink` `0x2e251c`, `ashPile` `0x191713`), các vật liệu `sootStone` (`0x312e29` — bát hương, đá chân cổng), `boardedPlankMat` (`0x241d15`), `deadVine` (`0x241f16`), `rubber` (`0x32281f` trên công tắc/gioăng đèn pin) đều `< 0x353535`, dễ bết đen hoàn toàn khi đi qua bảng lượng tử hoá cel-shading trong `inkSepiaPass`.
+
+16. **[P2] `pointerdown` listener trên `canvas` chưa gỡ tường minh trong `main.ts:stop()`**
+    - **Tệp:** `src/ma-giau-lac/main.ts:375, 457-480` (giao `02`)
+    - **Chi tiết:** `canvas.addEventListener('pointerdown', ...)` không lưu handler để gọi `removeEventListener` trong `stop()` trước `canvas.remove()`.
 
 ---
 
-## 4. Danh sách Vấn đề (`P0` / `P1` / `P2`)
+## 3. Phân công xử lý đề xuất cho `00 Coordinator`
 
-- **`P0` (Chặn mốc):** *Không có.*
-- **`P1` (Chặn mốc):** *Không có.*
-- **`P2` (Khuyến nghị sửa để hoàn thiện thẩm mỹ hình học):**
-  1. **`P2-01` — Đống củi hở nền đất:** Trong `src/ma-giau-lac/world/index.ts` dòng 787, `house-firewood-stack` đặt tại local `[-2.35, 0.16, 2.74]` (nằm ngoài mép thềm hiên `x = -2.10` và ngoài mép nền nhà `z = +2.63`), làm đáy hàng củi (`y = 0.158 m`) lơ lửng phía trên mặt đất `village-ground` (`y = -0.065 m`) khoảng `0.22 m`. Đề xuất giao `03`: hạ `y` về `-0.065 m` hoặc dịch vào trong mép nền/hiên (`x = -1.90, z = 2.68`).
-  2. **`P2-02` — Vật thể rìa đất hở `6.5–7.0 cm`:** `village-ground` nằm ở `y = -0.065 m`, nhưng `yard-old-haystack` (`[8.1, 0, -6.2]`, dòng 871), `tree()` (dòng 885), `bananaPlant()` (dòng 910) và `distant-village-hut-*` (dòng 949) đặt gốc ở `y = 0`, khiến `min.y` hở khỏi mặt cỏ `0.065–0.070 m`. Đề xuất giao `03`: đặt `group.position.y = -0.065` cho các cụm ngoài đường đất.
-  3. **`P2-03` — Lá sen nổi nhẹ trên mặt ao:** Trong `src/ma-giau-lac/world/index.ts` dòng 865, `pond-lily-pad-*` đặt ở `y = 0.12 m` trong khi `pond-water` ở `y = 0.09 m` (lệch `0.03 m > 0.01 m`). Đề xuất giao `03`: hạ `pad.position.y` về `0.095 m`.
-  4. **`P2-04` — Tham chiếu đại diện cổng đôi:** `doorRuntimes['village-gate']` (dòng 374–377) chỉ gán `leaf` và `collider` trỏ tới cánh trái `gateLeaves[0]`; không ảnh hưởng `colliders[]` hay `occluders[]` (vì cả 2 cánh đều đã đăng ký), nhưng nên lưu ý nếu có logic đọc trực tiếp `doorRuntimes['village-gate'].collider`.
-
+- **Giao Agent `03` (`world/**`):** Lỗi `P1` #1, #2, #3, #4, #5, #6, #7, #8, #9 (phần `world`), #11 và `P2` #12, #13, #14, #15 (phần `world`).
+- **Giao Agent `04` (`flashlight/**`):** Lỗi `P1` #9 (`torch-emitter`), #10 (`torch-glass-lens`) và `P2` #15 (`rubber`).
+- **Giao Agent `02` (`main.ts`):** Lỗi `P2` #16 (`pointerdown` cleanup).

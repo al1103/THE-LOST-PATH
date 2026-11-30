@@ -35,11 +35,11 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const nail = matte(0xa38268);
   const metal = matte(0x66543e);
   const body = matte(0x765f43, { map: paint });
-  const rubber = matte(0x32281f);
+  const rubber = matte(0x3f362d);
   const sleeve = matte(0x4d392b);
   const seam = matte(0x6b533e);
   const reflector = matte(0xc4af83, { side: THREE.DoubleSide });
-  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0 });
+  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0, depthWrite: false });
 
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
     geometries.add(geometry);
@@ -178,6 +178,8 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
 
   const led = mesh('torch-emitter', new THREE.SphereGeometry(0.006, 10, 6), emitter);
   led.position.z = -0.151;
+  led.receiveShadow = false;
+  led.userData.outlineParameters = { visible: false };
   const switchBase = mesh('torch-switch-bezel', roundedHardware(0.026, 0.039, 0.007, 0.003), metal);
   switchBase.position.set(0, 0.032, -0.048);
   const powerSwitch = mesh('torch-switch', roundedHardware(0.019, 0.028, 0.005, 0.003), rubber);
@@ -211,7 +213,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   lens.name = 'torch-lens-origin';
   lens.position.z = -0.186;
   group.add(lens);
-  const glass = new THREE.MeshStandardMaterial({
+  const glass = new THREE.MeshBasicMaterial({
     color: 0xd9eadc,
     transparent: true,
     opacity: 0.32,
@@ -223,6 +225,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   glassGeometry.rotateX(-Math.PI / 2);
   glassGeometry.translate(0, 0, 0.4);
   const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
+  glassMesh.receiveShadow = false;
   glassMesh.userData.outlineParameters = { visible: false };
 
   const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.36, 0.65, 1.6);

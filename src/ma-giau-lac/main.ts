@@ -368,11 +368,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
     player.camera.updateProjectionMatrix();
   };
+  const onPointerDown = () => canvas.focus({ preventScroll: true });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', blur);
   window.addEventListener('resize', resize);
-  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  canvas.addEventListener('pointerdown', onPointerDown);
   resize();
   audio.setVolume(settings.volume, settings.muted);
 
@@ -463,6 +464,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', blur);
       window.removeEventListener('resize', resize);
+      canvas.removeEventListener('pointerdown', onPointerDown);
       releaseInput();
       flashlight.dispose();
       world.dispose();
