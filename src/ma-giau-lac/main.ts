@@ -151,7 +151,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         edge = clamp(edge, 0.0, 1.0);
 
         vec3 col = max(beauty.rgb, vec3(0.0));
-        col = col / (vec3(1.0) + col * 0.75);
+        col = col / (vec3(1.0) + col * 0.35);
         float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
         vec3 desat = mix(col, vec3(luma), 0.30);
         vec3 sepiaTone = desat * vec3(1.08, 0.96, 0.80);

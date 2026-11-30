@@ -44,6 +44,7 @@ export function createWorld(): GameWorld {
   const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
   const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
   const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number; flicker?: 'erratic' }> = [];
+  const candleFlames: Array<{ flame: THREE.Mesh; core: THREE.Mesh; halo: THREE.Mesh; phase: number }> = [];
   let disposed = false;
 
   function own<T extends THREE.BufferGeometry>(geometry: T): T {
@@ -316,8 +317,16 @@ export function createWorld(): GameWorld {
   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
   const altarFlameMat = matte(0xffe49e, { color: 0xffe49e, emissive: 0xffae34, emissiveIntensity: 4.8 });
   const candleWaxMat = matte(0xf0ead8);
-  const candleCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff6d1 });
+  const candleCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   materials.add(candleCoreMat);
+  const candleHaloMat = new THREE.MeshBasicMaterial({
+    color: 0xffb347,
+    transparent: true,
+    opacity: 0.62,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  materials.add(candleHaloMat);
   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
   const foliage = matte(0x293b2c);
   const foliageLight = matte(0x425538);
@@ -331,7 +340,7 @@ export function createWorld(): GameWorld {
     side: THREE.DoubleSide,
   });
   const reedMaterial = matte(0x70744b);
-  const charScar = matte(0x100e0c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
+  const charScar = matte(0x46423c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
   const deadVine = matte(0x241f16);
   const cobweb = matte(0xd7dbd1, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
   const shroudCloth = matte(0x45433e, { side: THREE.DoubleSide, map: surfaceTexture('torn-burial-shroud', 64, 'daub', [1, 2]) });
@@ -415,22 +424,22 @@ export function createWorld(): GameWorld {
       nodeRing.rotation.x = H / 2;
       nodeRing.position.set(x, 0.624 + ringIdx * 0.702, -1.35);
     }
-    const fenceSectionCount = side === 1 ? 2 : 3;
-    const fenceSlatCount = side === 1 ? 5 : 9;
-    const fenceRailLength = side === 1 ? 1.65 : 3.5;
-    const fenceRailCenterZ = side === 1 ? fenceSpineZ - 0.625 : fenceSpineZ - 1.1;
+    const fenceSectionCount = 3;
+    const fenceSlatCount = 9;
+    const fenceRailLength = 3.5;
+    const fenceRailCenterX = side * 3.15;
     for (let section = 0; section < fenceSectionCount; section++) {
-      const z = fenceSpineZ - section * 1.25;
-      const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [side * 1.62, 0.61, z], bamboo, gate, 7, true);
+      const fx = side * (1.55 + section * 1.25);
+      const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [fx, 0.61, gatePostZ], bamboo, gate, 7, true);
       fPost.rotation.z = (section % 2 ? 1 : -1) * 0.035;
     }
     for (let rail = 0; rail < 2; rail++) {
-      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, fenceRailLength], [side * 1.62, 0.42 + rail * 0.54, fenceRailCenterZ], bambooDry, gate, true);
+      box(`bamboo-fence-rail-${side}-${rail}`, [fenceRailLength, 0.08, 0.08], [fenceRailCenterX, 0.42 + rail * 0.54, gatePostZ], bambooDry, gate, true);
     }
     for (let slat = 0; slat < fenceSlatCount; slat++) {
-      const z = fenceSpineZ + 0.35 - slat * 0.42;
-      const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [side * 1.62, 0.59, z], bamboo, gate, 6, true);
-      picket.rotation.x = ((slat % 3) - 1) * 0.03;
+      const sx = side * (1.65 + slat * 0.375);
+      const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [sx, 0.59, gatePostZ], bamboo, gate, 6, true);
+      picket.rotation.z = ((slat % 3) - 1) * 0.03;
     }
   }
   box('gate-crossbar-lantern-hanger', [3.55, 0.09, 0.09], [0, 3.33, -1.35], bambooDry, gate);
@@ -814,11 +823,19 @@ export function createWorld(): GameWorld {
     const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
     candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
     candleFlame.castShadow = false;
+    candleFlame.receiveShadow = false;
     candleFlame.userData.outlineParameters = { visible: false };
-    const flameCore = mesh(`house-altar-candle-core-${candleX}`, own(new THREE.ConeGeometry(0.016, candleFlameHeight * 0.55, 5)), candleCoreMat, altar, false);
-    flameCore.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.35, -0.04);
+    const flameCore = mesh(`house-altar-candle-core-${candleX}`, own(new THREE.ConeGeometry(0.022, candleFlameHeight * 0.68, 5)), candleCoreMat, altar, false);
+    flameCore.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.4, -0.04);
     flameCore.castShadow = false;
+    flameCore.receiveShadow = false;
     flameCore.userData.outlineParameters = { visible: false };
+    const flameHalo = mesh(`house-altar-candle-halo-${candleX}`, own(new THREE.SphereGeometry(0.12, 8, 6)), candleHaloMat, altar, false);
+    flameHalo.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.45, -0.04);
+    flameHalo.castShadow = false;
+    flameHalo.receiveShadow = false;
+    flameHalo.userData.outlineParameters = { visible: false };
+    candleFlames.push({ flame: candleFlame, core: flameCore, halo: flameHalo, phase: candleX < 0 ? 0.7 : 2.9 });
   }
   const altarGlow = new THREE.PointLight(0xffad58, 12.0, 6.5, 1.4);
   altarGlow.name = 'house-altar-candle-glow';
@@ -1261,6 +1278,16 @@ export function createWorld(): GameWorld {
       } else {
         item.light.intensity = item.base + Math.sin(t * 6.3 + item.phase) * 0.45 + Math.sin(t * 13.7 + item.phase * 1.7) * 0.22;
       }
+    }
+    for (const item of candleFlames) {
+      const sy = 0.9 + Math.sin(t * 9.5 + item.phase) * 0.12 + Math.sin(t * 17.3 + item.phase * 1.4) * 0.06;
+      const sx = 0.95 + Math.cos(t * 11.2 + item.phase) * 0.07;
+      item.flame.scale.set(sx, sy, sx);
+      item.flame.rotation.z = Math.sin(t * 7.8 + item.phase) * 0.08;
+      item.core.scale.set(sx, sy, sx);
+      item.core.rotation.z = item.flame.rotation.z;
+      const haloScale = 0.92 + Math.sin(t * 8.4 + item.phase) * 0.14;
+      item.halo.scale.setScalar(haloScale);
     }
     scene.updateMatrixWorld(true);
   }
