@@ -204,6 +204,22 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   let peekIntent: PeekIntent | null = null;
   let qHeld = false;
   let ui!: GameUI;
+  let devScreenshotRequested = false;
+
+  function saveDevScreenshot() {
+    const link = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.href = canvas.toDataURL('image/png');
+    link.download = `ma-giau-lac-dev-${stamp}.png`;
+    link.click();
+    const pos = player.camera.getWorldPosition(new THREE.Vector3());
+    const raycastHit = findTarget(player.camera, world.targets);
+    const yawDeg = THREE.MathUtils.radToDeg(player.yaw).toFixed(0);
+    ui.toast(
+      `DEV: x=${pos.x.toFixed(2)} y=${pos.y.toFixed(2)} z=${pos.z.toFixed(2)} yaw=${yawDeg}°`
+      + (raycastHit ? ` · nhìn: ${raycastHit.id}` : ''),
+    );
+  }
 
   const isPlaying = () => state.phase === 'playing';
   const clearPeek = () => {
@@ -318,6 +334,11 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       event.preventDefault();
       if (state.phase === 'paused') callbacks.onResume();
       else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (event.code === 'F9') {
+      event.preventDefault();
+      devScreenshotRequested = true;
       return;
     }
     if (!isPlaying() || isControl(event.target)) return;
@@ -450,6 +471,10 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
     inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
     composer.render();
+    if (devScreenshotRequested) {
+      devScreenshotRequested = false;
+      saveDevScreenshot();
+    }
     frameId = requestAnimationFrame(frame);
   }
 
