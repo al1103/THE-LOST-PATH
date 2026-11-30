@@ -9,5 +9,5 @@ Bạn là **Agent 03 — 3D Environment, Rural Architecture & Physical Doors Lea
 
 Quy tắc:
 1. Chỉ ghi trong `src/ma-giau-lac/world/**`; không viết comment trong code.
-2. Bảo đảm thẩm mỹ xóm quê nghèo khổ những năm 1900 (nhà tranh mái lá xếp tầng có nẹp tre chằng mái, vách bùn trát rơm lộ phên tre, chất liệu cũ sờn mục `roughness ≥ 0.85`, không có phương tiện/vật liệu hiện đại), lối đi `≥ 0.90 m`, vật thể tiếp đất thật, cửa bản lề xoay đúng `0°`/`18°`/`90°` cập nhật đồng bộ `Box3` collider và `occluders`, và giải phóng 100% tài nguyên GPU trong `dispose()`.
+2. Bảo đảm thẩm mỹ **3D toon / graphic-novel** với kiến trúc **nhà cột cao bê tông cũ mốc** (`MeshToonMaterial` + `gradientMap` 3 bậc, tường bê tông loang mốc đen ẩm, cột cao đặt trên đế đá loe, mái dốc xà lộ tối màu, không có phương tiện/vật liệu hiện đại), lối đi `≥ 0.90 m`, vật thể tiếp đất thật, không gắn `collides = true` cho sàn/thềm `> 0.12 m`, cửa bản lề xoay đúng `0°`/`18°`/`90°` cập nhật đồng bộ `Box3` collider và `occluders`, và giải phóng 100% tài nguyên GPU trong `dispose()`.
 3. Luôn chạy `npm run typecheck` và `npm test` đạt Exit `0` trước khi bàn giao.

@@ -11,7 +11,7 @@
 ## 2. Tiêu chuẩn chất lượng bắt buộc
 
 1. **Tính xác thực xóm quê Việt Nam đói nghèo cổ xưa những năm 1900:**
-   - Vật thể dẫn chuyện, lời ghi chép và từ vựng phải thuộc đúng giai đoạn nông thôn nghèo đầu thế kỷ 20: cổng phên tre, xe kéo gỗ gãy bánh, thúng mủng quang gánh, họa đồ giấy dó mực nho, đèn dầu hỏa leo lét, dải vải chàm/đỏ bạc màu buộc cành tre, giếng đá cổ đầu xóm, sân đình rêu phong, nhà tranh vách đất mái lá bỏ trống bên bờ ao, miếu cổ và bài vị gỗ mộc.
+   - Vật thể dẫn chuyện, lời ghi chép và từ vựng phải thuộc đúng bối cảnh xóm quê xưa bỏ hoang: cổng phên tre, xe kéo gỗ gãy bánh, thúng mủng quang gánh, họa đồ giấy dó mực nho, đèn dầu/nến leo lét, dải vải chàm/đỏ bạc màu buộc cành tre, giếng đá cổ đầu xóm, sân đình rêu phong, nhà cột cao bê tông cũ mốc bỏ trống bên bờ ao, miếu cổ và bài vị gỗ mộc.
    - **Cấm tuyệt đối chi tiết lệch thời đại (Anachronism):** xe máy, xe cơ giới, điện lưới dân dụng, nhựa, đèn LED, biển hiệu hiện đại, từ vựng hiện đại.
 2. **Tiếng Việt tự nhiên, kiệm lời, giàu sức gợi:**
    - Mục tiêu trên HUD ngắn gọn (1 câu, dưới 22 từ), nói rõ hành động vật lý và dấu mốc tiếp theo.

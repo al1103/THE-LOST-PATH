@@ -19,6 +19,8 @@ export interface DoorRuntime {
   group: THREE.Group;
   leaf: THREE.Mesh;
   collider: THREE.Box3;
+  rightLeaf?: THREE.Mesh;
+  rightCollider?: THREE.Box3;
   update(open: boolean, peeking: boolean, dt: number): void;
   dispose(): void;
 }

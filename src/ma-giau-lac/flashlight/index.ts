@@ -12,15 +12,20 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const paint = agedPaint();
+  const toonSteps = new Uint8Array([60, 140, 230]);
+  const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.needsUpdate = true;
 
   const matte = (color: number, options: THREE.MeshStandardMaterialParameters = {}) => {
+    const { roughness: _r, metalness: _m, ...toonOptions } = options;
     const base = new THREE.Color(color);
-    const material = new THREE.MeshStandardMaterial({
+    const material = new THREE.MeshToonMaterial({
       color,
-      roughness: 0.9,
-      metalness: 0.08,
+      gradientMap: toonRamp,
       emissive: base.clone().multiplyScalar(0.12),
-      ...options,
+      ...toonOptions,
     });
     materials.add(material);
     return material;
@@ -219,7 +224,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
   glassMesh.userData.outlineParameters = { visible: false };
 
-  const light = new THREE.SpotLight(0xffe1b0, 0, 15, 0.26, 0.74, 2);
+  const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.27, 0.42, 2.1);
   light.name = 'torch-lens-spotlight';
   light.position.set(0, 0, 0);
   lens.add(light);
@@ -231,7 +236,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
   light.shadow.camera.near = 0.035;
-  light.shadow.camera.far = 15;
+  light.shadow.camera.far = 20;
   light.shadow.bias = -0.00012;
   light.shadow.normalBias = 0.008;
 
@@ -441,7 +446,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       const enabled = group.visible && context.torch.on && charge > 0;
       const power = enabled ? Math.pow(charge, 0.65) : 0;
       light.visible = enabled;
-      light.intensity = 160 * power;
+      light.intensity = 420 * power;
       emitter.emissiveIntensity = 0.9 * power;
       refreshPose();
       const length = enabled ? clipBeam(context.occluders) : 0;
@@ -466,6 +471,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
       paint.dispose();
+      toonRamp.dispose();
     },
   };
   scene.updateMatrixWorld(true);

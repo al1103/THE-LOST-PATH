@@ -31,8 +31,8 @@ const clampSegment = (
 export function createWorld(): GameWorld {
   const scene = new THREE.Scene();
   scene.name = 'ma-giau-lac-1900s-thatched-hamlet';
-  scene.background = new THREE.Color(0x111513);
-  scene.fog = new THREE.FogExp2(0x161a15, 0.021);
+  scene.background = new THREE.Color(0x020202);
+  scene.fog = new THREE.FogExp2(0x030302, 0.042);
 
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
@@ -43,7 +43,7 @@ export function createWorld(): GameWorld {
   const targets: InteractionTarget[] = [];
   const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
   const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
-  const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number }> = [];
+  const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number; flicker?: 'erratic' }> = [];
   let disposed = false;
 
   function own<T extends THREE.BufferGeometry>(geometry: T): T {
@@ -61,8 +61,16 @@ export function createWorld(): GameWorld {
     return geometry;
   }
 
+  const toonSteps = new Uint8Array([60, 140, 230]);
+  const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.needsUpdate = true;
+  textures.add(toonRamp);
+
   function matte(color: number, options: THREE.MeshStandardMaterialParameters = {}) {
-    const material = new THREE.MeshStandardMaterial({ color, roughness: 0.94, metalness: 0.03, ...options });
+    const { roughness: _r, metalness: _m, ...toonOptions } = options;
+    const material = new THREE.MeshToonMaterial({ color, gradientMap: toonRamp, ...toonOptions });
     materials.add(material);
     return material;
   }
@@ -70,7 +78,7 @@ export function createWorld(): GameWorld {
   function surfaceTexture(
     name: string,
     size: number,
-    pattern: 'daub' | 'thatch' | 'wattle' | 'timber' | 'earth',
+    pattern: 'daub' | 'thatch' | 'wattle' | 'timber' | 'earth' | 'concrete',
     repeat: [number, number],
   ) {
     const pixels = new Uint8Array(size * size * 4);
@@ -127,6 +135,16 @@ export function createWorld(): GameWorld {
           r = v * 1.02;
           g = v * 0.9;
           b = v * 0.76;
+        } else if (pattern === 'concrete') {
+          const damp = Math.max(0, (y - size * 0.62) / (size * 0.38));
+          const blobA = Math.sin(x * 0.11 + 0.5) * Math.cos(y * 0.12 - 0.4);
+          const blobB = Math.sin(x * 0.23 - 1.2) * Math.sin(y * 0.19 + 0.9);
+          const mold = THREE.MathUtils.smoothstep(blobA * 0.65 + blobB * 0.35, 0.15, 0.72);
+          const streak = Math.sin(x * 0.32 + Math.sin(y * 0.07) * 1.2) * 10;
+          let v = 186 + grain * 0.55 + streak - damp * 46 - mold * 96;
+          r = v * 0.96;
+          g = v * 0.94;
+          b = v * 0.88 - damp * 6;
         } else {
           const puddle = Math.sin(x * 0.13) * Math.cos(y * 0.15) > 0.66 ? -36 : 0;
           const pebble = random() > 0.985 ? 36 : random() < 0.015 ? -44 : 0;
@@ -206,12 +224,16 @@ export function createWorld(): GameWorld {
     return object;
   }
 
-  const ground = matte(0x2b3326, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
-  const lane = matte(0x554736, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
-  const packedEarth = matte(0x68563f, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+  const ground = matte(0x11110f, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+  const lane = matte(0x1c1915, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+  const packedEarth = matte(0x28241e, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
   const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
   const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
   const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+  const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 128, 'concrete', [2, 2]) });
+  const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 128, 'concrete', [2, 2]) });
+  const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 96, 'concrete', [2, 1]) });
+  const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 96, 'concrete', [1, 3]) });
   const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
   const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
   const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
@@ -241,6 +263,13 @@ export function createWorld(): GameWorld {
     side: THREE.DoubleSide,
   });
   const reedMaterial = matte(0x70744b);
+  const charScar = matte(0x100e0c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
+  const deadVine = matte(0x241f16);
+  const cobweb = matte(0xd7dbd1, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+  const shroudCloth = matte(0x45433e, { side: THREE.DoubleSide, map: surfaceTexture('torn-burial-shroud', 64, 'daub', [1, 2]) });
+  const boardedPlankMat = matte(0x241d15, { map: surfaceTexture('nailed-boarded-plank', 64, 'timber', [1, 1]) });
+  const ashPile = matte(0x191713);
+  const haunterGlint = matte(0x8fffc4, { color: 0x274436, emissive: 0x3fffa0, emissiveIntensity: 2.1 });
 
   function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
     const lantern = new THREE.Group();
@@ -268,8 +297,8 @@ export function createWorld(): GameWorld {
     return lantern;
   }
 
-  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 1.35));
-  const moon = new THREE.DirectionalLight(0xb2c4dc, 1.75);
+  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.14));
+  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.24);
   moon.name = 'pale-1900s-moonlight';
   moon.position.set(-6, 13.5, 9);
   moon.castShadow = true;
@@ -299,10 +328,14 @@ export function createWorld(): GameWorld {
   const gate = new THREE.Group();
   gate.name = 'weathered-bamboo-village-gate';
   scene.add(gate);
+  const gatePostZ = -1.35;
+  const fenceSpineZ = gatePostZ - 0.8;
   for (const side of [-1, 1]) {
     const x = side * 1.42;
-    const post = cylinder(`gate-post-${side}`, 0.11, 0.155, 2.52, [x, 1.26, -1.35], bambooDry, gate, 8, true);
+    const post = cylinder(`gate-post-${side}`, 0.11, 0.155, 3.28, [x, 1.64, gatePostZ], bambooDry, gate, 8, true);
     post.rotation.z = side * -0.018;
+    cylinder(`gate-post-footing-stone-${side}`, 0.19, 0.24, 0.14, [x, 0.07, gatePostZ], sootStone, gate, 8);
+    cylinder(`gate-post-footing-stone-inner-${side}`, 0.15, 0.19, 0.1, [x, 0.17, gatePostZ], mossyBase, gate, 7);
     for (let ringIdx = 0; ringIdx < 4; ringIdx++) {
       const nodeRing = mesh(
         `gate-post-node-${side}-${ringIdx}`,
@@ -312,30 +345,50 @@ export function createWorld(): GameWorld {
         false,
       );
       nodeRing.rotation.x = H / 2;
-      nodeRing.position.set(x, 0.48 + ringIdx * 0.54, -1.35);
+      nodeRing.position.set(x, 0.624 + ringIdx * 0.702, -1.35);
     }
     for (let section = 0; section < 3; section++) {
-      const z = -2.9 - section * 1.25;
+      const z = fenceSpineZ - section * 1.25;
       const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [side * 1.62, 0.61, z], bamboo, gate, 7, true);
       fPost.rotation.z = (section % 2 ? 1 : -1) * 0.035;
     }
     for (let rail = 0; rail < 2; rail++) {
-      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, 3.5], [side * 1.62, 0.42 + rail * 0.54, -4.0], bambooDry, gate, true);
+      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, 3.5], [side * 1.62, 0.42 + rail * 0.54, fenceSpineZ - 1.1], bambooDry, gate, true);
     }
     for (let slat = 0; slat < 9; slat++) {
-      const z = -2.55 - slat * 0.42;
+      const z = fenceSpineZ + 0.35 - slat * 0.42;
       const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [side * 1.62, 0.59, z], bamboo, gate, 6, true);
       picket.rotation.x = ((slat % 3) - 1) * 0.03;
     }
   }
-  box('gate-crossbar-lantern-hanger', [3.55, 0.09, 0.09], [0, 2.56, -1.35], bambooDry, gate);
-  const gateThatchHood = box('gate-thatch-hood', [3.75, 0.16, 0.72], [0, 2.72, -1.35], thatchDark, gate);
+  box('gate-crossbar-lantern-hanger', [3.55, 0.09, 0.09], [0, 3.33, -1.35], bambooDry, gate);
+  const gateThatchHood = box('gate-thatch-hood', [3.75, 0.16, 0.72], [0, 3.54, -1.35], thatchDark, gate);
   gateThatchHood.rotation.x = 0.08;
-  const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.24, -1.35], gate);
-  const gateGlow = new THREE.PointLight(0xffa447, 9.5, 6.8, 2);
+  const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.91, -1.35], gate);
+  const gateGlow = new THREE.PointLight(0xffa447, 4.0, 5.8, 2);
   gateGlow.name = 'gate-lantern-glow';
   gateLamp.add(gateGlow);
   lanternLights.push({ light: gateGlow, base: 9.5, phase: 0.4 });
+  for (let tassel = 0; tassel < 7; tassel++) {
+    const tx = -1.55 + tassel * 0.52;
+    const strand = cylinder(
+      `gate-straw-tassel-${tassel}`,
+      0.012,
+      0.02,
+      0.26 + (tassel % 3) * 0.05,
+      [tx, 3.09, -1.33],
+      thatchDry,
+      gate,
+      5,
+    );
+    strand.rotation.z = ((tassel % 3) - 1) * 0.06;
+  }
+  const talisman = mesh('gate-paper-talisman-strip', own(new THREE.PlaneGeometry(0.16, 0.42)), parchment, gate);
+  talisman.position.set(0.62, 2.73, -1.31);
+  talisman.rotation.y = 0.1;
+  for (let mark = 0; mark < 2; mark++) {
+    box(`gate-paper-talisman-mark-${mark}`, [0.09, 0.05, 0.006], [0.62, 2.89 - mark * 0.18, -1.304], ink, gate);
+  }
 
   const gateDoors = new THREE.Group();
   gateDoors.name = 'village-gate-hinged-panels';
@@ -347,7 +400,7 @@ export function createWorld(): GameWorld {
       id: 'village-gate-left',
       position: [-0.71, 0, 0],
       width: 1.42,
-      height: 1.88,
+      height: 2.44,
       thickness: 0.07,
       swingDirection: 1,
       hinge: 'left',
@@ -361,7 +414,7 @@ export function createWorld(): GameWorld {
       id: 'village-gate-right',
       position: [0.71, 0, 0],
       width: 1.42,
-      height: 1.88,
+      height: 2.44,
       thickness: 0.07,
       swingDirection: -1,
       hinge: 'right',
@@ -375,6 +428,8 @@ export function createWorld(): GameWorld {
     group: gateDoors,
     leaf: gateLeaves[0]!.leaf,
     collider: gateLeaves[0]!.collider,
+    rightLeaf: gateLeaves[1]!.leaf,
+    rightCollider: gateLeaves[1]!.collider,
     update(open, peeking, dt) {
       for (const leaf of gateLeaves) leaf.update(open, peeking, dt);
     },
@@ -478,76 +533,203 @@ export function createWorld(): GameWorld {
   const house = new THREE.Group();
   house.name = 'village-house';
   house.position.set(3.8, 0, -7.7);
+  house.rotation.set(0.012, 0, -0.026);
   scene.add(house);
-  const wallHeight = 2.18;
-  const wallWidth = 5.8;
-  const houseDepth = 4.8;
+  const wallHeight = 3.05;
+  const wallWidth = 7.4;
+  const houseDepth = 6.6;
   const houseFrontZ = 2.4;
-  const houseBackZ = -2.4;
+  const houseBackZ = houseFrontZ - houseDepth;
   const doorWidth = 1.08;
-  const doorHeight = 1.84;
+  const doorHeight = 2.42;
   const leftWidth = (wallWidth - doorWidth) / 2;
+  const porchColumnOuterX = wallWidth * 0.4696;
+  const porchColumnInnerX = wallWidth * 0.1811;
 
-  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.22, houseDepth + 0.46], [0, 0.09, 0], mossyBase, house, true);
-  box('house-front-wall-left', [leftWidth, wallHeight, 0.22], [-doorWidth / 2 - leftWidth / 2, wallHeight / 2 + 0.12, houseFrontZ], mudWall, house, true);
-  box('house-front-wall-right', [leftWidth, wallHeight, 0.22], [doorWidth / 2 + leftWidth / 2, wallHeight / 2 + 0.12, houseFrontZ], mudWall, house, true);
-  box('house-front-wall-lintel', [doorWidth, wallHeight - doorHeight, 0.22], [0, (doorHeight + wallHeight) / 2 + 0.12, houseFrontZ], mudWallDark, house, true);
-  box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], mudWallDark, house, true);
+  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.22, houseDepth + 0.46], [0, 0.09, 0], concreteDark, house);
+  box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], concreteWall, house, true);
   for (const side of [-1, 1]) {
-    box(`house-side-wall-${side}`, [0.22, wallHeight, houseDepth], [side * (wallWidth / 2 - 0.11), wallHeight / 2 + 0.12, 0], mudWall, house, true);
+    box(`house-side-wall-${side}`, [0.22, wallHeight, houseDepth], [side * (wallWidth / 2 - 0.11), wallHeight / 2 + 0.12, 0], concreteWall, house, true);
   }
+  const frontWallOuterX = wallWidth / 2 - 0.27;
+  const frontWallInnerX = doorWidth / 2 + 0.13;
+  const frontWallSpan = frontWallOuterX - frontWallInnerX;
+  const frontWallCenterX = (frontWallOuterX + frontWallInnerX) / 2;
+  box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-exposed-wattle-left', [0.78, 0.68, 0.03], [-1.72, 1.12, houseBackZ + 0.12], concreteMold, house);
+  box('house-exposed-wattle-right', [0.72, 0.62, 0.03], [1.56, 0.96, houseBackZ + 0.12], concreteMold, house);
 
-  box('house-exposed-wattle-left', [0.88, 0.56, 0.03], [-1.72, 0.78, houseFrontZ + 0.105], wattleMat, house);
-  box('house-exposed-wattle-right', [0.74, 0.48, 0.03], [1.56, 0.64, houseFrontZ + 0.105], wattleMat, house);
-  box('house-damp-stain-left', [leftWidth - 0.1, 0.34, 0.025], [-doorWidth / 2 - leftWidth / 2, 0.32, houseFrontZ + 0.102], mossyBase, house);
-  box('house-damp-stain-right', [leftWidth - 0.1, 0.34, 0.025], [doorWidth / 2 + leftWidth / 2, 0.32, houseFrontZ + 0.102], mossyBase, house);
+  box('house-fire-scorch-scar-back', [1.9, 2.1, 0.015], [-0.4, 1.3, houseBackZ + 0.135], charScar, house, false);
+  box('house-fire-scorch-scar-side', [0.015, 1.5, 2.2], [wallWidth / 2 - 0.1, 0.95, -0.4], charScar, house, false);
+  for (let strand = 0; strand < 6; strand++) {
+    const vx = -wallWidth / 2 + 0.3 + strand * 0.42;
+    const vine = clampSegment(
+      new THREE.Vector3(vx, 0.12, houseBackZ + 0.14),
+      new THREE.Vector3(vx + (strand % 2 ? 0.22 : -0.18), 2.4 - (strand % 3) * 0.3, houseBackZ + 0.13),
+      0.012,
+      0.022,
+      deadVine,
+      `house-dead-vine-${strand}`,
+      house,
+      own,
+      false,
+    );
+    vine.castShadow = false;
+  }
+  for (const [cx, cz, rot] of [
+    [-wallWidth / 2 + 0.22, houseBackZ + 0.16, 0.2],
+    [wallWidth / 2 - 0.22, houseFrontZ + 0.08, -0.35],
+  ] as const) {
+    const web = mesh(`house-cobweb-${cx}`, own(new THREE.CircleGeometry(0.34, 7)), cobweb, house, false);
+    web.position.set(cx, wallHeight + 0.02, cz);
+    web.rotation.set(-H / 2, 0, rot);
+    web.castShadow = false;
+  }
 
   const porch = new THREE.Group();
   porch.name = 'house-front-porch';
-  porch.position.set(0, 0, houseFrontZ + 0.68);
+  porch.position.set(0, 0, houseFrontZ + 0.52);
   house.add(porch);
-  box('house-porch-rammed-earth-step', [4.2, 0.16, 1.42], [0, 0.08, 0], packedEarth, porch, true);
-  for (let cobble = 0; cobble < 9; cobble++) {
-    cylinder(
-      `house-porch-curb-stone-${cobble}`,
-      0.16,
-      0.2,
-      0.17,
-      [-1.84 + cobble * 0.46, 0.085, 0.68],
-      mossyBase,
-      porch,
-      6,
+  box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.16, 1.15], [0, 0.08, 0], concreteDark, porch);
+  for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
+    box(`house-porch-post-${colX}`, [0.22, 2.88, 0.22], [colX, 1.62, 0.06], concretePillar, porch, true);
+    cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, 0.22, 0.06], concreteWall, porch, 8);
+    box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, 3.04, 0.06], concreteDark, porch);
+  }
+  box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, 3.12, 0.06], concreteDark, porch);
+  box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, 3.2, 0.24], concreteMold, porch);
+
+  const altar = new THREE.Group();
+  altar.name = 'house-ancestral-altar-shelf';
+  altar.position.set(0, 0.16, houseBackZ + 0.52);
+  house.add(altar);
+  box('house-altar-shelf-top', [1.42, 0.06, 0.6], [0, 0.92, 0], woodLight, altar, true);
+  for (const lx of [-0.6, 0.6]) {
+    for (const lz of [-0.22, 0.22]) {
+      box(`house-altar-leg-${lx}-${lz}`, [0.06, 0.9, 0.06], [lx, 0.45, lz], wood, altar);
+    }
+  }
+  const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+  altarCloth.rotation.x = -0.32;
+  altarCloth.position.set(0, 0.84, 0.3);
+  const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
+  mirrorFrame.rotation.z = 0.05;
+  cylinder('house-altar-mirror-arch', 0.23, 0.23, 0.06, [-0.3, 1.56, -0.17], wood, altar, 10);
+  const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
+  ancestorTablet.position.set(0.32, 1.22, -0.18);
+  ancestorTablet.rotation.set(0, 0, -0.07);
+  for (let line = 0; line < 4; line++) {
+    box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [0.26 + line * 0.055, 1.22, -0.174], ink, altar);
+  }
+  box('house-altar-offering-tray', [0.3, 0.035, 0.22], [0, 1.0, 0.18], woodLight, altar);
+  for (const fruit of [-0.09, 0, 0.09]) {
+    const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
+    fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+  }
+  cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, 0.99, 0.0], sootStone, altar, 10);
+  for (let stick = 0; stick < 5; stick++) {
+    const angle = (stick / 5) * H * 2;
+    const incenseStick = cylinder(
+      `house-altar-incense-stick-${stick}`,
+      0.004,
+      0.004,
+      0.26,
+      [Math.cos(angle) * 0.03, 1.12, Math.sin(angle) * 0.03],
+      bambooDry,
+      altar,
+      4,
+      false,
     );
+    incenseStick.rotation.z = Math.sin(angle) * 0.1;
+    incenseStick.rotation.x = Math.cos(angle) * 0.1;
   }
-  for (const side of [-1, 1]) {
-    const post = cylinder(`house-porch-post-${side}`, 0.075, 0.095, 1.98, [side * 1.66, 1.09, 0.14], wood, porch, 7, true);
-    post.rotation.z = side * 0.022;
-    cylinder(`house-porch-foot-stone-${side}`, 0.15, 0.18, 0.14, [side * 1.66, 0.18, 0.14], sootStone, porch, 6);
+  for (const chanDenX of [-0.5, 0.5]) {
+    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, 0.22, [chanDenX, 1.04, -0.04], tarnishedBrass, altar, 8);
   }
-  box('house-porch-bamboo-purlin', [3.78, 0.095, 0.1], [0, 2.02, 0.14], bambooDry, porch);
-  const porchThatch = box('house-porch-thatch-canopy', [4.45, 0.22, 1.58], [0, 2.16, 0.02], thatchDark, porch);
-  porchThatch.rotation.x = 0.21;
-  for (let tuft = 0; tuft < 14; tuft++) {
-    const fringe = box(
-      `house-porch-thatch-fringe-${tuft}`,
-      [0.29, 0.09, 0.34],
-      [-1.95 + tuft * 0.3, 1.97 - (tuft % 3) * 0.02, 0.78],
-      tuft % 2 ? thatchMain : thatchDry,
-      porch,
-    );
-    fringe.rotation.x = 0.34;
-    fringe.rotation.z = ((tuft % 3) - 1) * 0.05;
+  for (const candleX of [-0.5, 0.5]) {
+    const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+    candle.position.set(candleX, 1.02, 0.02);
+    const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.022, 0.06, 5)), lanternFlameMat, altar, false);
+    candleFlame.position.set(candleX, 1.12, 0.02);
+    candleFlame.castShadow = false;
+    candleFlame.userData.outlineParameters = { visible: false };
   }
+  const altarGlow = new THREE.PointLight(0xffa44c, 3.6, 4.2, 2);
+  altarGlow.name = 'house-altar-candle-glow';
+  altarGlow.position.set(0, 1.25, 0.15);
+  altar.add(altarGlow);
+  lanternLights.push({ light: altarGlow, base: 3.6, phase: 2.6 });
+
+  box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, 0.935, 0.1], ashPile, altar);
+  const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+  tippedUrn.rotation.z = 1.25;
+  const shroudShape = new THREE.Shape();
+  shroudShape.moveTo(-0.32, 0);
+  shroudShape.lineTo(0.32, 0);
+  shroudShape.lineTo(0.27, -0.58);
+  shroudShape.lineTo(0.14, -0.46);
+  shroudShape.lineTo(0.03, -0.64);
+  shroudShape.lineTo(-0.11, -0.44);
+  shroudShape.lineTo(-0.24, -0.6);
+  shroudShape.closePath();
+  const altarShroud = mesh('house-altar-torn-shroud', own(new THREE.ShapeGeometry(shroudShape, 4)), shroudCloth, altar);
+  altarShroud.position.set(0.02, 1.58, -0.17);
+  altarShroud.rotation.x = -0.1;
+
+  const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
+  interiorGlow.name = 'house-interior-ambient-glow';
+  interiorGlow.position.set(0, 2.35, 0.2);
+  house.add(interiorGlow);
+  lanternLights.push({ light: interiorGlow, base: 7.5, phase: 1.1 });
+
+  const hauntedAlcove = new THREE.Group();
+  hauntedAlcove.name = 'house-haunted-alcove';
+  hauntedAlcove.position.set(2.6, 1.3, houseBackZ + 0.3);
+  house.add(hauntedAlcove);
+  box('house-haunted-alcove-recess', [0.68, 1.0, 0.3], [0, 0, 0], charScar, hauntedAlcove, false);
+  for (const gx of [-0.065, 0.065]) {
+    const glint = mesh(`house-watching-glint-${gx}`, own(new THREE.SphereGeometry(0.018, 6, 5)), haunterGlint, hauntedAlcove, false);
+    glint.position.set(gx, 0.08, 0.1);
+    glint.castShadow = false;
+    glint.userData.outlineParameters = { visible: false };
+  }
+  const watchingGlow = new THREE.PointLight(0x3fffa0, 0.55, 1.4, 2);
+  watchingGlow.name = 'house-watching-eyes-glow';
+  watchingGlow.position.set(0, 0.08, 0.12);
+  hauntedAlcove.add(watchingGlow);
+  lanternLights.push({ light: watchingGlow, base: 0.45, phase: 5.8, flicker: 'erratic' });
 
   for (const side of [-1, 1]) {
-    cylinder(`house-front-structural-post-${side}`, 0.085, 0.105, wallHeight + 0.08, [side * (doorWidth / 2 + leftWidth - 0.06), wallHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house, 7);
-    cylinder(`house-door-post-${side}`, 0.065, 0.08, wallHeight, [side * (doorWidth / 2 + 0.05), wallHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house, 7);
+    box(`house-front-structural-post-${side}`, [0.22, wallHeight + 0.08, 0.22], [side * (wallWidth / 2 - 0.16), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+    box(`house-door-post-${side}`, [0.16, wallHeight, 0.18], [side * (doorWidth / 2 + 0.05), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
   }
-  box('house-front-structural-beam', [wallWidth - 0.12, 0.12, 0.14], [0, wallHeight + 0.14, houseFrontZ + 0.05], wood, house);
+  box('house-front-structural-beam', [wallWidth - 0.08, 0.18, 0.2], [0, wallHeight + 0.14, houseFrontZ + 0.05], concreteDark, house);
   box('house-front-door-frame-left', [0.09, doorHeight, 0.18], [-doorWidth / 2 - 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
   box('house-front-door-frame-right', [0.09, doorHeight, 0.18], [doorWidth / 2 + 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
   box('house-front-door-frame-header', [doorWidth + 0.22, 0.11, 0.2], [0, doorHeight + 0.17, houseFrontZ + 0.06], wood, house);
   box('house-front-door-threshold', [doorWidth + 0.14, 0.12, 0.22], [0, 0.18, houseFrontZ + 0.06], wood, house);
+
+  const boardedWindow = new THREE.Group();
+  boardedWindow.name = 'house-boarded-window';
+  boardedWindow.position.set(-2.6, 1.65, houseBackZ + 0.13);
+  house.add(boardedWindow);
+  box('house-boarded-window-void', [0.6, 0.62, 0.05], [0, 0, -0.02], charScar, boardedWindow);
+  for (let plank = 0; plank < 4; plank++) {
+    const windowPlank = box(
+      `house-boarded-window-plank-${plank}`,
+      [0.72, 0.13, 0.04],
+      [0, -0.3 + plank * 0.2, 0.01],
+      boardedPlankMat,
+      boardedWindow,
+    );
+    windowPlank.rotation.z = (plank % 2 ? 1 : -1) * 0.03;
+    for (const nx of [-0.28, 0.28]) {
+      cylinder(`house-boarded-window-nail-${plank}-${nx}`, 0.01, 0.012, 0.03, [nx, -0.3 + plank * 0.2, 0.035], rustedIron, boardedWindow, 6);
+    }
+  }
+  const crossPlank = box('house-boarded-window-crossbar', [0.14, 0.9, 0.045], [0.18, 0, 0.012], boardedPlankMat, boardedWindow);
+  crossPlank.rotation.z = -0.5;
   const frontDoor = createDoor({
     parent: house,
     id: 'house-front',
@@ -563,6 +745,17 @@ export function createWorld(): GameWorld {
     occluders,
   });
   doorRuntimes['house-front'] = frontDoor;
+  const doorShroudShape = new THREE.Shape();
+  doorShroudShape.moveTo(-0.26, 0);
+  doorShroudShape.lineTo(0.26, 0);
+  doorShroudShape.lineTo(0.2, -0.82);
+  doorShroudShape.lineTo(0.08, -0.6);
+  doorShroudShape.lineTo(-0.05, -0.9);
+  doorShroudShape.lineTo(-0.18, -0.58);
+  doorShroudShape.closePath();
+  const doorShroud = mesh('house-door-hanging-shroud', own(new THREE.ShapeGeometry(doorShroudShape, 4)), shroudCloth, house, false);
+  doorShroud.position.set(doorWidth / 2 + 0.35, doorHeight + 0.1, houseFrontZ + 0.07);
+  doorShroud.rotation.y = 0.18;
   house.updateWorldMatrix(true, false);
   addDoorTarget(
     'house-front',
@@ -572,167 +765,41 @@ export function createWorld(): GameWorld {
     2.25,
   );
 
-  const interiorPartitionZ = -0.62;
-  const interiorDoorWidth = 0.98;
-  const interiorLeftWidth = (wallWidth - interiorDoorWidth) / 2;
-  box('house-interior-partition-left', [interiorLeftWidth, 1.96, 0.16], [-interiorDoorWidth / 2 - interiorLeftWidth / 2, 0.98, interiorPartitionZ], mudWallDark, house, true);
-  box('house-interior-partition-right', [interiorLeftWidth, 1.96, 0.16], [interiorDoorWidth / 2 + interiorLeftWidth / 2, 0.98, interiorPartitionZ], mudWallDark, house, true);
-  box('house-interior-partition-lintel', [interiorDoorWidth, 0.26, 0.16], [0, 1.83, interiorPartitionZ], mudWallDark, house, true);
-  const innerDoor = createDoor({
-    parent: house,
-    id: 'inner-room',
-    position: [0, 0.12, interiorPartitionZ],
-    width: interiorDoorWidth - 0.08,
-    height: 1.58,
-    thickness: 0.07,
-    swingDirection: 1,
-    hinge: 'right',
-    material: wood,
-    handleMaterial: rustedIron,
-    colliders,
-    occluders,
-  });
-  doorRuntimes['inner-room'] = innerDoor;
-  house.updateWorldMatrix(true, false);
-  addDoorTarget(
-    'inner-room',
-    'Cửa ngăn phòng trong',
-    innerDoor.group,
-    house.localToWorld(new THREE.Vector3(0, 0.92, interiorPartitionZ + 0.05)),
-    2.15,
-  );
-
-  for (const side of [-1, 1]) {
-    const windowX = side * 1.98;
-    box(`house-front-window-opening-${side}`, [0.74, 0.72, 0.06], [windowX, 1.34, houseFrontZ + 0.11], sootStone, house);
-    for (let bar = 0; bar < 5; bar++) {
-      cylinder(`house-front-window-bamboo-bar-${side}-${bar}`, 0.014, 0.016, 0.68, [windowX - 0.24 + bar * 0.12, 1.34, houseFrontZ + 0.13], bamboo, house, 5);
-    }
-    const shutter = box(`house-front-bamboo-shutter-${side}`, [0.78, 0.74, 0.04], [windowX, 1.56, houseFrontZ + 0.28], wattleMat, house);
-    shutter.rotation.x = -0.48;
-    clampSegment(
-      new THREE.Vector3(windowX + side * 0.24, 1.02, houseFrontZ + 0.13),
-      new THREE.Vector3(windowX + side * 0.24, 1.42, houseFrontZ + 0.42),
-      0.015,
-      0.018,
-      bambooDry,
-      `house-window-prop-stick-${side}`,
-      house,
-      own,
-      false,
-    );
-  }
-
-  const gableShape = new THREE.Shape();
-  gableShape.moveTo(-houseDepth / 2, 0);
-  gableShape.lineTo(houseDepth / 2, 0);
-  gableShape.lineTo(0, 1.26);
-  gableShape.closePath();
-  const gableGeometry = own(new THREE.ShapeGeometry(gableShape));
-  const frontGable = mesh('house-front-gable-fill', gableGeometry, wattleMat, house);
-  frontGable.rotation.y = -H / 2;
-  frontGable.position.set(-wallWidth / 2 - 0.02, wallHeight + 0.12, 0);
-  const backGable = mesh('house-back-gable-fill', gableGeometry, wattleMat, house);
-  backGable.rotation.y = H / 2;
-  backGable.position.set(wallWidth / 2 + 0.02, wallHeight + 0.12, 0);
-
   const roofGroup = new THREE.Group();
   roofGroup.name = 'house-thatch-roof';
   house.add(roofGroup);
-  const slopeAngle = 0.54;
-  const ridgeY = 3.62;
-  const roofSpanX = 6.65;
+  const gableSlopeAngle = 0.34;
+  const roofPeakY = 4.28;
+  const roofLengthZ = houseDepth + 1.55;
+  const roofSlopeWidth = wallWidth * 0.61;
+  const roofRafterLength = wallWidth * 0.59;
+  const roofLateralOffset = wallWidth * 0.284;
   for (const side of [-1, 1]) {
-    const baseDeck = box(`house-thatch-base-${side}`, [roofSpanX, 0.26, 3.55], [0, 2.74, side * 1.46], thatchDark, roofGroup);
-    baseDeck.rotation.x = side * slopeAngle;
-    for (let tier = 0; tier < 7; tier++) {
-      const along = 0.28 + tier * 0.52;
-      const z = side * Math.cos(slopeAngle) * along;
-      const y = ridgeY - Math.sin(slopeAngle) * along + 0.08;
-      const mat = tier === 0 ? thatchDark : tier % 2 ? thatchDry : thatchMain;
-      for (let seg = 0; seg < 8; seg++) {
-        const x = -roofSpanX / 2 + (seg + 0.5) * (roofSpanX / 8);
-        const jitterY = (((tier + seg) % 3) - 1) * 0.024;
-        const jitterZ = (((tier * 3 + seg) % 3) - 1) * 0.02;
-        const bundle = box(
-          `house-thatch-layer-${side}-${tier}-${seg}`,
-          [roofSpanX / 8 + 0.09, 0.19 + (tier >= 5 ? 0.05 : 0), 0.78],
-          [x, y + jitterY, z + jitterZ],
-          mat,
-          roofGroup,
-        );
-        bundle.rotation.x = side * (slopeAngle + (((seg + tier) % 3) - 1) * 0.03);
-        bundle.rotation.z = (((seg * 5 + tier) % 3) - 1) * 0.025;
-      }
-    }
-    for (let eaveIdx = 0; eaveIdx < 15; eaveIdx++) {
-      const x = -roofSpanX / 2 + 0.24 + eaveIdx * 0.44;
-      const eaveTuft = box(
-        `house-thatch-eave-tuft-${side}-${eaveIdx}`,
-        [0.36, 0.1, 0.46],
-        [x, 1.78 - (eaveIdx % 3) * 0.03, side * 3.18],
-        eaveIdx % 3 === 0 ? thatchDark : thatchDry,
+    const sagShift = side === 1 ? -0.16 : 0;
+    const slope = box(`house-thatch-base-${side}`, [roofSlopeWidth, 0.14, roofLengthZ], [side * roofLateralOffset, 3.68 + sagShift, 0.18], concreteMold, roofGroup);
+    slope.rotation.z = -side * gableSlopeAngle + (side === 1 ? -0.05 : 0);
+    for (let rafter = -2; rafter <= 2; rafter++) {
+      const sag = side === 1 && rafter === 1 ? -0.22 : 0;
+      const rMesh = box(
+        `house-roof-rafter-${side}-${rafter}`,
+        [roofRafterLength, 0.11, 0.1],
+        [side * (roofLateralOffset - 0.03), 3.56 + sag, 0.18 + rafter * 1.35],
+        wood,
         roofGroup,
       );
-      eaveTuft.rotation.x = side * (slopeAngle + 0.16);
-      eaveTuft.rotation.z = ((eaveIdx % 3) - 1) * 0.06;
+      rMesh.rotation.z = -side * gableSlopeAngle + (sag !== 0 ? 0.1 : 0);
     }
-    for (let binder = 0; binder < 5; binder++) {
-      const x = -2.4 + binder * 1.2;
-      clampSegment(
-        new THREE.Vector3(x, ridgeY + 0.18, side * 0.1),
-        new THREE.Vector3(x + (binder % 2 ? 0.18 : -0.18), 1.88, side * 3.08),
-        0.032,
-        0.04,
-        bambooDry,
-        `house-thatch-hold-pole-${side}-${binder}`,
-        roofGroup,
-        own,
-        false,
-      );
-    }
-    const crossPole = box(`house-thatch-cross-pole-${side}`, [roofSpanX - 0.3, 0.055, 0.055], [0, 2.38, side * 2.32], bambooDry, roofGroup);
-    crossPole.rotation.x = side * slopeAngle;
   }
-  for (const endSide of [-1, 1]) {
-    const hip = mesh(`house-thatch-hip-end-${endSide}`, own(new THREE.ConeGeometry(2.15, 1.55, 4)), thatchMain, roofGroup);
-    hip.position.set(endSide * (wallWidth / 2 - 0.18), 2.68, 0);
-    hip.scale.set(0.62, 1, 1.48);
-    hip.rotation.y = H / 4;
-    hip.rotation.z = -endSide * 0.28;
-  }
-  const ridgeBundle = cylinder('house-thatch-ridge-bundle', 0.22, 0.24, roofSpanX - 1.1, [0, ridgeY + 0.12, 0], thatchDry, roofGroup, 9);
-  ridgeBundle.rotation.z = H / 2;
-  for (let tie = 0; tie < 6; tie++) {
-    const x = -2.25 + tie * 0.9;
-    clampSegment(
-      new THREE.Vector3(x, ridgeY + 0.34, -0.28),
-      new THREE.Vector3(x, ridgeY - 0.06, 0.34),
-      0.025,
-      0.028,
-      bambooDry,
-      `house-ridge-cross-pin-${tie}`,
-      roofGroup,
-      own,
-      false,
-    );
-    clampSegment(
-      new THREE.Vector3(x + 0.04, ridgeY + 0.34, 0.28),
-      new THREE.Vector3(x + 0.04, ridgeY - 0.06, -0.34),
-      0.025,
-      0.028,
-      bambooDry,
-      `house-ridge-cross-pin-b-${tie}`,
-      roofGroup,
-      own,
-      false,
-    );
-  }
-  box('house-eave-fascia-front', [6.1, 0.11, 0.12], [0, 2.02, houseFrontZ + 0.62], bamboo, house);
-  box('house-eave-fascia-back', [6.1, 0.11, 0.12], [0, 2.02, houseBackZ - 0.62], bamboo, house);
+  box('house-thatch-ridge-bundle', [0.24, 0.22, roofLengthZ + 0.12], [0, roofPeakY, 0.18], concreteDark, roofGroup);
+  const collapseHole = mesh('house-roof-collapse-hole', own(new THREE.CircleGeometry(0.42, 7)), charScar, roofGroup, false);
+  collapseHole.position.set(1.4, 3.4, 1.0);
+  collapseHole.rotation.set(-H / 2 - gableSlopeAngle, 0, 0);
+  collapseHole.castShadow = false;
+  box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseFrontZ + 0.62], bamboo, house);
+  box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, 2.63, houseBackZ - 0.62], bamboo, house);
 
-  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 1.78, houseFrontZ + 0.34], house);
-  const porchLight = new THREE.PointLight(0xff9c3f, 12.5, 7.5, 2);
+  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
+  const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);
   porchLight.name = 'house-porch-oil-lantern-glow';
   porchLamp.add(porchLight);
   lanternLights.push({ light: porchLight, base: 12.5, phase: 1.9 });
@@ -749,16 +816,16 @@ export function createWorld(): GameWorld {
     new THREE.Vector2(0.14, 0.68),
   ];
   const jar = mesh('house-clay-water-jar', own(new THREE.LatheGeometry(jarProfile, 12)), clayJar, house);
-  jar.position.set(-1.52, 0.16, houseFrontZ + 0.72);
+  jar.position.set(-2.85, 0.16, houseFrontZ + 0.72);
   const jarWater = mesh('house-water-jar-water', own(new THREE.CircleGeometry(0.13, 10)), waterMaterial, house, false);
   jarWater.rotation.x = -H / 2;
-  jarWater.position.set(-1.52, 0.76, houseFrontZ + 0.72);
+  jarWater.position.set(-2.85, 0.76, houseFrontZ + 0.72);
   const ladleCup = mesh('house-coconut-ladle', own(new THREE.SphereGeometry(0.075, 8, 6, 0, H * 2, 0, H * 0.6)), wood, house);
-  ladleCup.position.set(-1.42, 0.84, houseFrontZ + 0.72);
+  ladleCup.position.set(-2.75, 0.84, houseFrontZ + 0.72);
   ladleCup.rotation.z = 0.4;
   clampSegment(
-    new THREE.Vector3(-1.42, 0.85, houseFrontZ + 0.72),
-    new THREE.Vector3(-1.12, 0.96, houseFrontZ + 0.82),
+    new THREE.Vector3(-2.75, 0.85, houseFrontZ + 0.72),
+    new THREE.Vector3(-2.45, 0.96, houseFrontZ + 0.82),
     0.01,
     0.012,
     bambooDry,
@@ -770,7 +837,7 @@ export function createWorld(): GameWorld {
 
   const cot = new THREE.Group();
   cot.name = 'house-bamboo-cot';
-  cot.position.set(1.26, 0.16, houseFrontZ + 0.64);
+  cot.position.set(2.4, 0.16, houseFrontZ + 0.64);
   cot.rotation.y = -0.04;
   house.add(cot);
   for (let slat = 0; slat < 6; slat++) {
@@ -784,7 +851,7 @@ export function createWorld(): GameWorld {
 
   const firewood = new THREE.Group();
   firewood.name = 'house-firewood-stack';
-  firewood.position.set(-2.35, 0.16, houseFrontZ + 0.34);
+  firewood.position.set(-2.2, 0.16, 2.68);
   house.add(firewood);
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 4 - row; col++) {
@@ -834,7 +901,7 @@ export function createWorld(): GameWorld {
   markerLantern.position.set(0, 0.96, 0.17);
   marker.add(markerLantern);
   const oilLantern = buildOilLantern('route-marker-oil-lantern', [0, 0, 0], markerLantern);
-  const markerGlow = new THREE.PointLight(0xff9b3d, 8.5, 6, 2);
+  const markerGlow = new THREE.PointLight(0xff9b3d, 3.6, 5.4, 2);
   markerGlow.name = 'route-marker-oil-lantern-glow';
   oilLantern.add(markerGlow);
   lanternLights.push({ light: markerGlow, base: 8.5, phase: 3.1 });
@@ -862,13 +929,13 @@ export function createWorld(): GameWorld {
   for (let lily = 0; lily < 4; lily++) {
     const pad = mesh(`pond-lily-pad-${lily}`, own(new THREE.CircleGeometry(0.25 + lily * 0.018, 7)), foliageLight, pond, false);
     pad.rotation.x = -H / 2;
-    pad.position.set(-0.75 + lily * 0.48, 0.12, -0.48 + (lily % 2) * 0.62);
+    pad.position.set(-0.75 + lily * 0.48, 0.095, -0.48 + (lily % 2) * 0.62);
   }
 
   function haystack(name: string, x: number, z: number) {
     const group = new THREE.Group();
     group.name = name;
-    group.position.set(x, 0, z);
+    group.position.set(x, -0.065, z);
     scene.add(group);
     cylinder(`${name}-pole`, 0.055, 0.07, 2.45, [0, 1.22, 0], bambooDry, group, 6, true);
     cylinder(`${name}-lower`, 0.92, 0.78, 0.95, [0, 0.48, 0], thatchDark, group, 10, true);
@@ -882,7 +949,7 @@ export function createWorld(): GameWorld {
   function tree(name: string, x: number, z: number, height: number, broad = false) {
     const group = new THREE.Group();
     group.name = name;
-    group.position.set(x, 0, z);
+    group.position.set(x, -0.065, z);
     scene.add(group);
     cylinder(`${name}-trunk`, 0.16, 0.29, height * 0.58, [0, height * 0.29, 0], wood, group, 7, true);
     const crown = new THREE.Group();
@@ -907,7 +974,7 @@ export function createWorld(): GameWorld {
   function bananaPlant(name: string, x: number, z: number, height: number) {
     const plant = new THREE.Group();
     plant.name = name;
-    plant.position.set(x, 0, z);
+    plant.position.set(x, -0.065, z);
     scene.add(plant);
     cylinder(`${name}-trunk`, 0.14, 0.22, height * 0.72, [0, height * 0.36, 0], foliageLight, plant, 8);
     for (let leaf = 0; leaf < 8; leaf++) {
@@ -946,7 +1013,7 @@ export function createWorld(): GameWorld {
     const z = -18.8 - distant * 2.3;
     const hut = new THREE.Group();
     hut.name = `distant-village-hut-${distant}`;
-    hut.position.set(x, 0, z);
+    hut.position.set(x, -0.065, z);
     hut.rotation.y = (distant - 1) * 0.22;
     scene.add(hut);
     box(`distant-village-hut-wall-${distant}`, [3.6, 1.55, 2.8], [0, 0.78, 0], mudWallDark, hut);
@@ -961,7 +1028,7 @@ export function createWorld(): GameWorld {
   function update(_dt: number, context?: WorldContext) {
     if (disposed) return;
     const t = context?.time ?? 0;
-    for (const id of ['village-gate', 'house-front', 'inner-room'] as const) {
+    for (const id of ['village-gate', 'house-front'] as const) {
       const runtime = doorRuntimes[id];
       if (!runtime) continue;
       runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
@@ -969,7 +1036,13 @@ export function createWorld(): GameWorld {
       if (target) target.actions = context?.state?.doors?.[id]?.open ? ['close'] : ['open'];
     }
     for (const item of lanternLights) {
-      item.light.intensity = item.base + Math.sin(t * 6.3 + item.phase) * 0.45 + Math.sin(t * 13.7 + item.phase * 1.7) * 0.22;
+      if (item.flicker === 'erratic') {
+        const pulse = Math.sin(t * 2.1 + item.phase) * Math.sin(t * 9.3 + item.phase * 2.3);
+        const surge = pulse > 0.72 ? 1 : 0;
+        item.light.intensity = item.base * surge * (0.6 + Math.sin(t * 31.0 + item.phase) * 0.4);
+      } else {
+        item.light.intensity = item.base + Math.sin(t * 6.3 + item.phase) * 0.45 + Math.sin(t * 13.7 + item.phase * 1.7) * 0.22;
+      }
     }
     scene.updateMatrixWorld(true);
   }

@@ -14,7 +14,7 @@ import {
 export const SAVE_KEY = 'ma-giau-lac-save-v1';
 const PRODUCT_ID = 'ma-giau-lac';
 const SAVE_VERSION = 1;
-const DOOR_IDS: DoorId[] = ['village-gate', 'house-front', 'inner-room'];
+const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
 const GAME_PHASES: GamePhase[] = ['menu', 'playing', 'paused', 'dead', 'ending'];
 const GHOST_PHASES: GhostPhase[] = ['hidden', 'approaching', 'warning', 'exposed', 'caught'];
 
@@ -22,7 +22,6 @@ function freshDoors(): Record<DoorId, DoorState> {
   return {
     'village-gate': { open: false },
     'house-front': { open: false },
-    'inner-room': { open: false },
   };
 }
 
@@ -47,7 +46,6 @@ function cloneRunState(state: RunState): RunState {
     doors: {
       'village-gate': { ...state.doors['village-gate'] },
       'house-front': { ...state.doors['house-front'] },
-      'inner-room': { ...state.doors['inner-room'] },
     },
     ghost: { ...state.ghost },
   };

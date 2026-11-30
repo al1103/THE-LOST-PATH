@@ -7,7 +7,7 @@ export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
 export type CheckpointId = typeof CHECKPOINT_ORDER[number];
 
 export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
-export type DoorId = 'village-gate' | 'house-front' | 'inner-room';
+export type DoorId = 'village-gate' | 'house-front';
 export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
 
 export interface DoorState {

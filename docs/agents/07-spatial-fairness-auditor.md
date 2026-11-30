@@ -18,7 +18,7 @@
 2. **Kiểm toán Lối đi, Tiếp đất & Thẩm mỹ Xóm tranh Nghèo năm 1900:**
    - Đo khoảng thông thủy nhỏ nhất trên toàn tuyến (`gate` → `well` → `communal-yard` → `pond`/nhà tranh → `shrine`): bắt buộc `≥ 0.90 m`.
    - Rà soát tọa độ `min.y` của mọi vật thể tĩnh so với mặt sàn/mặt bàn đỡ bên dưới: sai số tiếp xúc `≤ 0.01 m` (không có vật thể bay lơ lửng hoặc chìm nửa thân xuống đất).
-   - Kiểm tra chất cảm cũ kỹ năm 1900: vách bùn rơm, phên tre, mái lá nhiều tầng có nẹp tre, gỗ mộc sờn tối (`roughness ≥ 0.85`), không lẫn vật thể cơ giới hay bề mặt phẳng sạch hiện đại.
+   - Kiểm tra chất cảm cũ mốc & phong cách 3D toon: tường bê tông/vôi loang mốc đen, cột cao đặt trên đế đá loe, mái dốc xà lộ tối màu (không còn mái lá xơ xác), `MeshToonMaterial` + `gradientMap` 3 bậc, không lẫn vật thể cơ giới hay bề mặt phẳng sạch hiện đại.
    - Kiểm tra tầm đọc trong đêm: từ mỗi dấu mốc luôn nhìn thấy gợi ý hướng đi tiếp theo (đèn dầu/dải vải/cổng) mà không cần bật bản đồ ngoài.
 3. **Kiểm toán Đồ thị Ẩn nấp & Công bằng của Thực thể:**
    - Mọi node trong đồ thị ma đều nằm ngoài vùng kẹt tường, có ít nhất 1 cạnh rút lui hợp lệ không xuyên `occluders` đặc.

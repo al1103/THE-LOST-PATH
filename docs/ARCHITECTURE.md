@@ -15,9 +15,9 @@ src/ma-giau-lac/
 │   ├── progression.ts    # Kiểm soát thứ tự 3 dấu mốc (well -> communal-yard -> pond) & mở khóa miếu
 │   ├── ghost.ts          # Máy trạng thái thực thể trốn tìm thuần hàm (deterministic, không phụ thuộc DOM)
 │   └── ending.ts         # Kiểm tra ghép tên bài vị có điều kiện manh mối & xử lý chọn sai
-├── world/                # (03) Cảnh 3D Three.js xóm nghèo năm 1900, nhà tranh vách đất 2 phòng, cửa bản lề & actor ma
+├── world/                # (03) Cảnh 3D Three.js xóm quê bỏ hoang, nhà cột cao bê tông cũ mốc, mái dốc xà lộ, cửa bản lề & actor ma
 │   ├── index.ts          # createWorld(): scene, spawn, targets, colliders[], occluders[], update(), dispose()
-│   ├── geometry.ts       # Hàm dựng hình học nhà tranh mái lá, vách bùn phên tre & nông cụ năm 1900
+│   ├── geometry.ts       # Hàm dựng hình học nhà cột cao bê tông cũ mốc, mái dốc xà lộ & đạo cụ làng quê
 │   ├── doors.ts          # createDoor(): bản lề thật 0° / 18° / 90°, cập nhật Box3 collider & occluders trực tiếp
 │   └── ghost-actor.ts    # Hình khối 3D của thực thể, điểm lấy mẫu tầm nhìn (đầu, thân, hai vai)
 ├── flashlight/           # (04) Tay áo nâu sồng + đèn đồng/thiếc rỉ cổ xưa gắn camera
@@ -57,8 +57,8 @@ src/ma-giau-lac/
 
 1. **Giải phóng tài nguyên đầy đủ (`dispose()`):** Mọi `BufferGeometry`, `Material`, `Texture`, `SpotLight`, `AudioContext` và `addEventListener` (`window`, `document`, `canvas`) phải được thu hồi triệt để trong `dispose()` / `stop()`.
 2. **Offline 100%:** Không gọi `http://` hay `https://` ở runtime (kể cả Google Fonts, CDN icon, telemetry). Mọi đường dẫn tài nguyên tĩnh phải tương đối theo `import.meta.env.BASE_URL` hoặc `document.baseURI` để chạy dưới `file://` trong `app.asar`.
-3. **Bối cảnh & Thẩm mỹ Làng quê Nghèo khổ Cổ xưa những năm 1900:**
-   - Kiến trúc chủ đạo là **nhà tranh vách đất mái lá**: tường bùn nhào rơm khô nứt nẻ, ẩm rêu chân tường, tróc mảng lộ cốt phên tre đan (`wattle-and-daub`); mái lợp lá tranh/rơm rạ dày xếp nhiều tầng sụp thấp, xơ xác ám khói bếp, có nẹp tre chằng mái; cửa ván gỗ tạp xỉn màu chốt gỗ/sắt rỉ và cửa sổ liếp tre chống gậy.
-   - Đạo cụ đúng đời sống bần nông năm 1900: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, chõng tre, chum sành gáo dừa, cây rơm, bó củi khô, đèn dầu leo lét.
-   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng, mái ngói đỏ hiện đại, tường sơn phẳng tươi hoặc thiết bị điện tử hiện đại.
-   - Mọi vật liệu 3D phải có độ nhám cao (`roughness ≥ 0.85` cho gỗ/đất/lá), có procedural wear/grime/soot/moss texture để model trông cũ kỹ, sờn mục đúng chất xưa.
+3. **Bối cảnh & Thẩm mỹ 3D Toon / Graphic-Novel & Nhà cột cao Bê tông cũ mốc:**
+   - Kiến trúc chủ đạo là **nhà cột cao bê tông cũ mốc**: tường bê tông/vôi xám kem loang lổ các vết mốc đen ẩm, cột vuông cao đặt trên đế đá loe đáy, mái dốc tam giác tối màu với xà kèo lộ bên dưới (không dựng mái lá rơm rạ xơ xác), cửa ván gỗ xỉn màu chốt sắt rỉ.
+   - Đạo cụ đúng đời sống làng quê xưa: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, phản/chõng tre, chum sành, bàn thờ với nến/đèn dầu leo lét.
+   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng hoặc thiết bị điện tử hiện đại.
+   - Mọi vật liệu 3D dùng **`MeshToonMaterial` + `gradientMap` 3 bậc (`NearestFilter`)**, kết hợp texture loang mốc/sờn cũ và hậu kỳ **viền mực đen toàn cảnh (Sobel normal+depth) + bảng màu sepia→đen (`NoToneMapping`)**.

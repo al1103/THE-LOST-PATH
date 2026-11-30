@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
+import { PlayerController, advancePlayer } from '../core/player';
 import { createWorld } from './index';
 
 describe('MA GIẤU 1900s thatched-village world', () => {
@@ -52,8 +53,6 @@ describe('MA GIẤU 1900s thatched-village world', () => {
         'house-thatch-roof',
         'house-thatch-ridge-bundle',
         'house-exposed-wattle-left',
-        'house-front-bamboo-shutter--1',
-        'house-front-bamboo-shutter-1',
         'house-bamboo-cot',
         'house-firewood-stack',
         'house-front-door-frame-left',
@@ -63,12 +62,14 @@ describe('MA GIẤU 1900s thatched-village world', () => {
         expect(named.has(name), `missing 1900s cottage feature: ${name}`).toBe(true);
       }
       expect(named.has('house-roof-tiles')).toBe(false);
+      expect([...named.keys()].filter(name => name.startsWith('house-porch-post-')).length).toBe(4);
+      expect([...named.keys()].filter(name => name.startsWith('house-porch-foot-stone-')).length).toBe(4);
 
       const wall = named.get('house-front-wall-left') as THREE.Mesh;
-      const wallMat = wall.material as THREE.MeshStandardMaterial;
-      expect(wallMat).toBeInstanceOf(THREE.MeshStandardMaterial);
+      const wallMat = wall.material as THREE.MeshToonMaterial;
+      expect(wallMat).toBeInstanceOf(THREE.MeshToonMaterial);
       expect(wallMat.map).toBeInstanceOf(THREE.Texture);
-      expect(wallMat.roughness).toBeGreaterThan(0.5);
+      expect(wallMat.gradientMap).toBeInstanceOf(THREE.DataTexture);
 
       world.scene.updateMatrixWorld(true);
       const porch = named.get('house-front-porch')!.getWorldPosition(new THREE.Vector3());
@@ -80,17 +81,16 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     }
   });
 
-  it('uses multi-tiered overhanging thatch bundles lashed down with bamboo hold-down poles', () => {
+  it('builds a tall-pillared moldy concrete house with clean gabled roof and exposed rafters', () => {
     const world = createWorld();
     try {
       const named = new Map<string, THREE.Object3D>();
       world.scene.traverse(object => named.set(object.name, object));
-      const eave = named.get('house-eave-fascia-front')!;
+      const eave = named.get('house-eave-fascia-timber-front')!;
       const wall = named.get('house-front-wall-left')!;
       expect(eave.position.z).toBeGreaterThan(wall.position.z + 0.4);
-      expect([...named.keys()].filter(name => /^house-thatch-layer-/.test(name)).length).toBeGreaterThanOrEqual(80);
-      expect([...named.keys()].filter(name => /^house-thatch-eave-tuft-/.test(name)).length).toBeGreaterThanOrEqual(20);
-      expect([...named.keys()].filter(name => /^house-thatch-hold-pole-/.test(name)).length).toBeGreaterThanOrEqual(8);
+      expect([...named.keys()].filter(name => /^house-roof-rafter-/.test(name)).length).toBeGreaterThanOrEqual(10);
+      expect([...named.keys()].filter(name => /^house-thatch-layer-/.test(name)).length).toBe(0);
     } finally {
       world.dispose();
     }
@@ -110,8 +110,8 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const cloth = [...named.entries()].filter(([name]) => name.startsWith('route-marker-cloth-strip-'));
       expect(cloth.length).toBeGreaterThanOrEqual(2);
       for (const [, object] of cloth) {
-        const material = (object as THREE.Mesh).material as THREE.MeshStandardMaterial;
-        expect(material).toBeInstanceOf(THREE.MeshStandardMaterial);
+        const material = (object as THREE.Mesh).material as THREE.MeshToonMaterial;
+        expect(material).toBeInstanceOf(THREE.MeshToonMaterial);
         expect(material.emissive.getHex()).toBe(0x000000);
       }
     } finally {
@@ -125,11 +125,11 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const named = new Map<string, THREE.Object3D>();
       world.scene.traverse(object => named.set(object.name, object));
       const daub = named.get('house-front-wall-left') as THREE.Mesh;
-      const thatch = named.get('house-thatch-layer--1-1-0') as THREE.Mesh;
+      const roof = named.get('house-thatch-base--1') as THREE.Mesh;
       const wattle = named.get('house-exposed-wattle-left') as THREE.Mesh;
-      expect((daub.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((thatch.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
-      expect((wattle.material as THREE.MeshStandardMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((daub.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((roof.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
+      expect((wattle.material as THREE.MeshToonMaterial).map).toBeInstanceOf(THREE.Texture);
       expect(named.has('house-porch-oil-lantern-cage')).toBe(true);
       expect(named.has('house-porch-oil-lantern-glass')).toBe(true);
       expect(named.has('house-porch-oil-lantern-flame')).toBe(true);
@@ -146,11 +146,11 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       const front = world.targets.find(item => item.id === 'house-front');
       expect(gate?.actions).toEqual(['open']);
       expect(front?.actions).toEqual(['open']);
-      expect(world.scene.getObjectByName('house-interior-partition-left')).toBeDefined();
-      expect(world.targets.some(item => item.id === 'inner-room')).toBe(true);
+      expect(world.scene.getObjectByName('house-interior-partition-left')).toBeUndefined();
+      expect(world.targets.some(item => item.id === 'inner-room')).toBe(false);
 
       const closedGate = { phase: 'playing', doors: {
-        'village-gate': { open: false }, 'house-front': { open: false }, 'inner-room': { open: false },
+        'village-gate': { open: false }, 'house-front': { open: false },
       } } as never;
       world.update(0, { state: closedGate, time: 0 });
       expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeCloseTo(0, 3);
@@ -158,12 +158,74 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(true);
 
       const openGate = { phase: 'playing', doors: {
-        'village-gate': { open: true }, 'house-front': { open: false }, 'inner-room': { open: false },
+        'village-gate': { open: true }, 'house-front': { open: false },
       } } as never;
       for (let i = 0; i < 120; i++) world.update(1 / 60, { state: openGate, time: i / 60 });
       expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeGreaterThan(1.2);
       expect(gate?.actions).toEqual(['close']);
       expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(false);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('blocks closed or peeking doors for PlayerController while allowing walkthrough when open', () => {
+    const world = createWorld();
+    try {
+      const closedGate = { phase: 'playing', doors: {
+        'village-gate': { open: false }, 'house-front': { open: false },
+      } } as never;
+      world.update(0, { state: closedGate, time: 0 });
+
+      const blockedPlayer = new PlayerController();
+      blockedPlayer.reset({ position: [0, 1.6, -0.5], yaw: 0, pitch: 0, crouching: false });
+      blockedPlayer.keys.add('KeyW');
+      for (let i = 0; i < 60; i++) advancePlayer(blockedPlayer, 1 / 20, world.colliders, true);
+      expect(blockedPlayer.camera.position.z).toBeGreaterThan(-1.35);
+
+      const openHouse = { phase: 'playing', doors: {
+        'village-gate': { open: true }, 'house-front': { open: true },
+      } } as never;
+      for (let i = 0; i < 120; i++) world.update(1 / 60, { state: openHouse, time: i / 60 });
+
+      const gatePlayer = new PlayerController();
+      gatePlayer.reset({ position: [0, 1.6, -0.5], yaw: 0, pitch: 0, crouching: false });
+      gatePlayer.keys.add('KeyW');
+      for (let i = 0; i < 80; i++) advancePlayer(gatePlayer, 1 / 20, world.colliders, true);
+      expect(gatePlayer.camera.position.z).toBeLessThan(-2.5);
+
+      const housePlayer = new PlayerController();
+      housePlayer.reset({ position: [3.8, 1.6, -3.4], yaw: 0, pitch: 0, crouching: false });
+      housePlayer.keys.add('KeyW');
+      for (let i = 0; i < 90; i++) advancePlayer(housePlayer, 1 / 20, world.colliders, true);
+
+      expect(housePlayer.camera.position.z).toBeLessThan(-8.8);
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('rebuilds the main house as a haunted, ominous ruin with scorch marks, dead vines, a boarded window, and a watching glint', () => {
+    const world = createWorld();
+    try {
+      const named = new Map<string, THREE.Object3D>();
+      world.scene.traverse(object => named.set(object.name, object));
+      const house = named.get('village-house')!;
+      expect(Math.abs(house.rotation.z)).toBeGreaterThan(0);
+      expect(named.has('house-fire-scorch-scar-back')).toBe(true);
+      expect(named.has('house-fire-scorch-scar-side')).toBe(true);
+      expect([...named.keys()].filter(name => name.startsWith('house-dead-vine-')).length).toBeGreaterThanOrEqual(4);
+      expect([...named.keys()].filter(name => name.startsWith('house-cobweb-')).length).toBeGreaterThanOrEqual(2);
+      expect(named.has('house-boarded-window')).toBe(true);
+      expect([...named.keys()].filter(name => name.startsWith('house-boarded-window-plank-')).length).toBeGreaterThanOrEqual(4);
+      expect(named.has('house-altar-torn-shroud')).toBe(true);
+      expect(named.has('house-door-hanging-shroud')).toBe(true);
+      expect(named.has('house-haunted-alcove')).toBe(true);
+      expect([...named.keys()].filter(name => name.startsWith('house-watching-glint-')).length).toBe(2);
+      expect(named.has('house-roof-collapse-hole')).toBe(true);
+
+      world.scene.updateMatrixWorld(true);
+      expect(named.get('house-front-door-frame-left')).toBeDefined();
     } finally {
       world.dispose();
     }
@@ -181,9 +243,9 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(world.occluders.length).toBeGreaterThanOrEqual(8);
       expect(world.occluders.every(object => object instanceof THREE.Mesh)).toBe(true);
       world.scene.updateMatrixWorld(true);
-      const wall = world.occluders.find(object => object.name === 'house-front-wall-right');
+      const wall = world.occluders.find(object => object.name === 'house-back-wall');
       expect(wall).toBeDefined();
-      const ray = new THREE.Raycaster(new THREE.Vector3(5.5, 1.3, -2), new THREE.Vector3(0, 0, -1), 0, 10);
+      const ray = new THREE.Raycaster(new THREE.Vector3(5.5, 1.3, -2), new THREE.Vector3(0, 0, -1), 0, 12);
       expect(ray.intersectObject(wall!, true).length).toBeGreaterThan(0);
     } finally {
       world.dispose();
