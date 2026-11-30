@@ -360,6 +360,7 @@ export function createWorld(): GameWorld {
   materials.add(candleHaloMat);
   const altarGoldTrim = matte(0xc49547);
   const altarRedCloth = matte(0x822c22, { side: THREE.DoubleSide });
+  const altarMirrorGlass = matte(0x4d564f, { color: 0x4d564f, emissive: 0x2a3a34, emissiveIntensity: 0.6 });
   const incenseEmberMat = new THREE.MeshBasicMaterial({ color: 0xff3b0a, depthWrite: false });
   materials.add(incenseEmberMat);
   const incenseSmokeMat = new THREE.MeshBasicMaterial({
@@ -738,6 +739,20 @@ export function createWorld(): GameWorld {
   const frontWallCenterX = (frontWallOuterX + frontWallInnerX) / 2;
   box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
   box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(-roofHalfRun, 0);
+  gableShape.lineTo(roofHalfRun, 0);
+  gableShape.lineTo(0, roofRise);
+  gableShape.closePath();
+  const gableGeometry = own(new THREE.ExtrudeGeometry(gableShape, { depth: wallThickness, bevelEnabled: false, curveSegments: 1 }));
+  gableGeometry.translate(0, 0, -wallThickness / 2);
+  for (const [gableName, gableZ] of [
+    ['house-gable-end-back', houseBackZ],
+    ['house-gable-end-front', houseFrontZ],
+  ] as const) {
+    const gableEnd = mesh(gableName, gableGeometry, concreteWall, house);
+    gableEnd.position.set(0, roofEaveY, gableZ);
+  }
   box('house-exposed-wattle-left', [0.78, 0.68, 0.03], [-1.72, 1.12, houseBackZ + 0.12], concreteMold, house);
   box('house-exposed-wattle-right', [0.72, 0.62, 0.03], [1.56, 0.96, houseBackZ + 0.12], concreteMold, house);
 
@@ -816,7 +831,9 @@ export function createWorld(): GameWorld {
   const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
   mirrorFrame.rotation.z = 0.05;
   restOnAltar(mirrorFrame, shelfTopY);
-  mesh('house-altar-mirror-face', own(new THREE.PlaneGeometry(0.36, 0.5)), parchment, mirrorFrame).position.z = 0.032;
+  const mirrorFace = mesh('house-altar-mirror-face', own(new THREE.PlaneGeometry(0.36, 0.5)), altarMirrorGlass, mirrorFrame);
+  mirrorFace.position.z = 0.045;
+  mirrorFace.receiveShadow = false;
   box('house-altar-mirror-trim', [0.4, 0.03, 0.015], [0, -0.26, 0.032], altarGoldTrim, mirrorFrame);
   const mirrorArchShape = new THREE.Shape();
   mirrorArchShape.moveTo(-0.23, 0);
