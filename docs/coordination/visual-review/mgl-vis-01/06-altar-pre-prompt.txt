@@ -1,0 +1,85 @@
+PRE-REVIEW MGL-VIS-01B4 — vật thờ và tiếp xúc mặt bàn, chỉ nhà chính. Claude độc lập chỉ đọc stdin, khôngtool/khôngsửa. Trảlời tiếngViệt tốiđa550từ. User yêu cầu tựlàmliêntục và “không cần chụp gửi nữa”; AGENTSđãngoạilệkhôngảnhmới. Chỉreviewđềxuấtmã+hìnhhọc,khôngkývisualPASS/Gate.
+Owner03 chỉworld/index.ts +world.test.ts; bắtđầuSAUB3kếtcấuđượcbàn giao. Khôngsửanền/mái/B2xe/main/flashlight/nhàxa. Giữtoàn bộname/IDđãcóvàaltarởgianchínhváchtrongcùng,khôngtạonarrative/interactionmới.
+Audit hiện: altar groupy.16,trongaltarspace tabletop topY=.95 (shelfcenter.92height.06); traybottom.9825→hở.0325;tabletbottom~.9801→hở.0301;holdercenter1.04height.22bottom.93chônvàocạnhbàn,nếncenter1.02height.14lạiởz.02trongkhiholderz-.04→nếnnằmbêncạnhvàxuyênheightchânđèn. Ashpilecenter.935height.015lạinằmtrongmặtbàn;urnnghêngđochưađượcbùminY.B3sẽđảmbảonềnphủ4chânaltarvớifloorToprõ.
+Cáchlàm: dùng tham số altarFloor/shelfTopY=.95 (local), chuyểnaltar groupY lênđúngmặtđỡsànđể4legfeetcontact;mọivậtthờ suyra vịtrítừshelfTopY. Mâmđặtđáy=.95,quảđặtlênmâm;bát hươngbase=.95,nhangcóđầucắmvàobátnhưngkhôngxuyênmặtbàn. Holderbase=.95; nếncùngtrụcXZcủaholder vàbottomtrênholdertop;ngọnlửabottomtiếpđỉnhnến,khôngđổilightbaseintensity/hunt/audio.
+Tablet làplane nghiêngcầnbệgỗtốiđỡthật (1boxnhỏ)đặtlênbàn,đáytabletđúngbệ,sắpchữtheotransformcủatablet đểkhôngnổihayxuyên. Mirrorframe/archđúngmặtđỡ/chiềudựngkhôngbay;cho phépchỉnharchorientation/hìnhkhối trongđúngvậtthờđãcó,nocreativenewprops. Ashpileđặttrênbàn,urnnghiêngđượcground bằngprecisevertexbounds.Draped/tornclothgiữmàu/nhịpthởnhẹđãcó,khôngchekíntoànbộbàivịhoặccắmquađồcúng(nếuoverlapvôlýthìdờivềváchsaucóđiểmmócthật,còngiữtrongaltar). Khôngtăngchi tiếtlượngmeshkhôngcần,texturegeometrymaterialsđượcsởhữuown/disposehiệncó.
+Nghiệmthu: đo precise mesh bounds trongCHUNGhệtọađộaltar/house (mặtbànvànghêcùngtilt,khôngdùngworldAABBminYđểsaisochuẩnmặtphẳngnghiêng);gap/penetrationmặtđỡ<=.01m,holder/candleflameđúngtrụcvàtiếpxúc. Overlapcóýnghĩanhangcắmbát/châncộtcắmđế/phầnbàivịcắmvàobệphảighi rõ đểkhôngfalsepositive. CácvậtđứngriêngkhôngAABBoverlapvôlý,altar4legsđềutrênnền,shelf khôngđèworldwall/cửa,lốivào>=.9m vàdoorregressionvẫnxanh. Thêmregression supportgapsvàholder/candlekhôngchỉasserttên/positioncứng;fulltypecheck/tests/UIcheckerExit0. Khôngchụp/gửiảnhmới,khôngđổitruyện/manhmối.
+Nêumơhồ/rủiro/tiêuchícònthiếu;chốt PRE_REVIEW_MGL_VIS_01B4: PASShoặcBLOCKED. Implementertựchọnthamsố theođúngràngbuộc,khônghỏiuserlại.
+MÃ HIỆN TẠI:
+  const altar = new THREE.Group();
+  altar.name = 'house-ancestral-altar-shelf';
+  altar.position.set(0, 0.16, houseBackZ + 0.52);
+  house.add(altar);
+  box('house-altar-shelf-top', [1.42, 0.06, 0.6], [0, 0.92, 0], woodLight, altar, true);
+  for (const lx of [-0.6, 0.6]) {
+    for (const lz of [-0.22, 0.22]) {
+      box(`house-altar-leg-${lx}-${lz}`, [0.06, 0.9, 0.06], [lx, 0.45, lz], wood, altar);
+    }
+  }
+  const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+  altarCloth.rotation.x = -0.32;
+  altarCloth.position.set(0, 0.84, 0.3);
+  const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
+  mirrorFrame.rotation.z = 0.05;
+  cylinder('house-altar-mirror-arch', 0.23, 0.23, 0.06, [-0.3, 1.56, -0.17], wood, altar, 10);
+  const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
+  ancestorTablet.position.set(0.32, 1.22, -0.18);
+  ancestorTablet.rotation.set(0, 0, -0.07);
+  for (let line = 0; line < 4; line++) {
+    box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [0.26 + line * 0.055, 1.22, -0.174], ink, altar);
+  }
+  box('house-altar-offering-tray', [0.3, 0.035, 0.22], [0, 1.0, 0.18], woodLight, altar);
+  for (const fruit of [-0.09, 0, 0.09]) {
+    const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
+    fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+  }
+  cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, 0.99, 0.0], sootStone, altar, 10);
+  for (let stick = 0; stick < 5; stick++) {
+    const angle = (stick / 5) * H * 2;
+    const incenseStick = cylinder(
+      `house-altar-incense-stick-${stick}`,
+      0.004,
+      0.004,
+      0.26,
+      [Math.cos(angle) * 0.03, 1.12, Math.sin(angle) * 0.03],
+      bambooDry,
+      altar,
+      4,
+      false,
+    );
+    incenseStick.rotation.z = Math.sin(angle) * 0.1;
+    incenseStick.rotation.x = Math.cos(angle) * 0.1;
+  }
+  for (const chanDenX of [-0.5, 0.5]) {
+    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, 0.22, [chanDenX, 1.04, -0.04], tarnishedBrass, altar, 8);
+  }
+  for (const candleX of [-0.5, 0.5]) {
+    const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+    candle.position.set(candleX, 1.02, 0.02);
+    const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.022, 0.06, 5)), lanternFlameMat, altar, false);
+    candleFlame.position.set(candleX, 1.12, 0.02);
+    candleFlame.castShadow = false;
+    candleFlame.userData.outlineParameters = { visible: false };
+  }
+  const altarGlow = new THREE.PointLight(0xffa44c, 3.6, 4.2, 2);
+  altarGlow.name = 'house-altar-candle-glow';
+  altarGlow.position.set(0, 1.25, 0.15);
+  altar.add(altarGlow);
+  lanternLights.push({ light: altarGlow, base: 3.6, phase: 2.6 });
+
+  box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, 0.935, 0.1], ashPile, altar);
+  const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+  tippedUrn.rotation.z = 1.25;
+  const shroudShape = new THREE.Shape();
+  shroudShape.moveTo(-0.32, 0);
+  shroudShape.lineTo(0.32, 0);
+  shroudShape.lineTo(0.27, -0.58);
+  shroudShape.lineTo(0.14, -0.46);
+  shroudShape.lineTo(0.03, -0.64);
+  shroudShape.lineTo(-0.11, -0.44);
+  shroudShape.lineTo(-0.24, -0.6);
+  shroudShape.closePath();
+  const altarShroud = mesh('house-altar-torn-shroud', own(new THREE.ShapeGeometry(shroudShape, 4)), shroudCloth, altar);
+  altarShroud.position.set(0.02, 1.58, -0.17);
+  altarShroud.rotation.x = -0.1;
+

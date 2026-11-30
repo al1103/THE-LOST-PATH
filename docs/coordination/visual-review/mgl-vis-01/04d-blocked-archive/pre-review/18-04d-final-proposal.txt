@@ -1,0 +1,59 @@
+PRE_MGL_VIS_04D — ĐỀ XUẤT CUỐI CHỈ MÃ, CHƯA TRIỂN KHAI RUNTIME
+Ngày 2026-11-30. Agent 04. Xin Claude chỉ đọc, chỉ ra mơ hồ/rủi ro/thiếu nghiệm thu và kết luận PASS hoặc BLOCKED cho đúng bản này. Không gửi ảnh Claude. Root tự xem gameplay sau triển khai. User đã cho phép tự tiếp tục sau PRE PASS, không cần hỏi lại.
+
+SOURCE/PRECONDITION
+Runtime src/ma-giau-lac/flashlight/index.ts giữ SHA256 08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce. Chưa sửa mã sau khi 08 bắt P1. Các script dưới /tmp là prototype độc lập trên geometry thật của source này. P1 tái hiện actual PlayerController: camera [0,1.6,0], pitch +.4, tường mặt z=-.325 =>4340 vertex xuyên,4213 trong frustum,lens z=-.750993 vì không có endpoint nên trả base BLOCKED. P1 ảnh C: head/lens cắt đỉnh và thân/tay quá lớn; bbox .461 không phải visual PASS.
+
+PHẠM VI MỚI (THAY TOÀN BỘ PLAN 27 CANDIDATE/Y-OFFSET TRƯỚC)
+Chỉ flashlight/**. Không sửa main/contracts/world/UI, camera, gameplay/save, geometry/model proportions, scale (luôn1), charge/toggle/crouch/replacement, ánh sáng gắn lens, clipBeam/dispose. Giữ far pose và animation cơ bản. Contact solver đổi sang tìm endpoint rời rạc theo quaternion và độ sâu giải bằng bất đẳng thức; không giữ Euler binary search cũ. Đổi epsilon nội bộ hull như giải thích bên dưới; không nới bất biến no-cross/lens>=.018. Không dùng partial-head tier.
+
+EXACT ORIENTATION BANK: Euler XYZ rad, chỉ chuyển thành quaternion một lần (không lerp Euler):
+[(.4,1.6,-2.8),(0,0,-1.6),(0,.8,-1.6),(-.8,1.6,-.8),(-.4,.8,-1.6),(.4,0,-.8),(.8,0,1.6),(-.4,0,-1.6),(-.4,-.8,0),(-.4,1.6,-2),(0,1.2,-2.8),(0,-1.6,0),(-.8,-1.6,-.8),(-.8,-1.6,-1.6),(1.6,0,2.4)].
+Canonical JSON: /tmp/mgl04d-final-orientation-bank.json, SHA c1624d2cab18e8cc30a90ecc85da4b348fb5c0888d180238cb9e2d17cd3442ae.
+
+EXACT ANCHOR RAYS: sx∈[.55,.75,.8,.35,.15,-.15,-.35,-.55,-.75,-.8], sy∈[-.1,-.2,-.25,-.3,-.4,-.5,-.6], tất cả70 tích Descartes. T=tan(fov/2), A=aspect hiện tại, ray r=(sx*T*A,sy*T,-1). Depth d∈[.06,.4]m, không phải mốc .23/.325: .23 và .325 LUÔN là khoảng cách camera→mặt tường đo bằng mét.
+Grip anchor g lấy trung bình center AABB thật của4 finger, sau chuyển object-local→group-local: g=[.001987349707633257,-.018260587705299258,-.01699999999254942] với source hiện tại. Tư thế local của geometry là p(v)=q*(v-g)+r*d. Do đó group.position=r*d-q*g; group.quaternion=q. Không scale.
+Công thức Y chính xác thay công thức Y-grid trước: groupLocalY=sy*d*T-(q*g).y. Depth d được giải từ các constraints bên dưới, KHÔNG giả d là khoảng cách wall. Với camera worldQuaternion Qc, vị trí world của grip là cameraPosition+Qc*(r*d). Component world-Y offset là (Qc*r).y*d-(Qworld*g).y; nếu chỉ có camera pitch p/yaw ngang thì Y=d*(sin(p)+sy*T*cos(p))-(Qworld*g).y. Không clamp Y độc lập vì sẽ phá endpoint đã giải; floor/occluder+frustum validation quyết định endpoint hợp lệ.
+
+FRAMES/QUATERNIONS, KHÔNG NỘI SUY
+Thử15 bank quaternion trong camera-local frame trước. Nếu chưa có PASS, thử world-up frame cho tối đa2 contact headings ngang: θ=atan2(normal.x,normal.z) của2 mặt cản ngang gần nhất khác hướng. qLocal=inverse(Qc)*Ry(θ)*qBank; qWorld=Ry(θ)*qBank. Normal gần như thẳng đứng của floor không tạo heading. Tổng tối đa45 orientations×70 anchor rays=3150 depth intervals, hữu hạn, không while vô hạn. Giữ lại theta/frame vừa thắng để ưu tiên ở lần tìm kế, nhưng vẫn kiểm như mọi candidate.
+Mỗi frame chỉ hiển thị endpoint ĐÃ QUA final validator. Không slerp, không Euler lerp, không binary search đường chuyển; hai endpoint SAFE không suy ra đoạn nối SAFE. Có thể đổi pose một bước ở contact; root sẽ review động tác/cổ tay và hướng beam thật. Không có claim continuity từ phép đo tĩnh.
+
+ACTIVE PLANES VÀ DEPTH INEQUALITY
+Prototype dùng mặt phẳng chính xác của mesh fixtures. Khi triển khai, lấy contact planes từ raycast geometry thật trong context.occluders: camera→187 clearance samples của base/current rig; lấy first opaque hit mỗi ray, normal=face.normal qua normalMatrix(mesh.matrixWorld), normalize và đảo dấu hướng về camera. Plane n·p+b>=0 biểu diễn phía camera, trong camera-local frame: n=worldNormal qua inverse camera rotation, b=worldNormal·(cameraPosition-hit.point). Dedupe normals dot>=.995 và b chênh<=.01m, giữ mặt gần hơn; chọn tối đa2 planes ngang gần nhất + mặt đỡ/floor gần nhất nếu có hit. Đây chỉ là bộ constraints bảo thủ để tìm endpoint; không được thay final exact occluder/raycast check. Plane hữu hạn bị kéo dài vô hạn có thể làm mất lời giải ở props nhỏ: phải kiểm ở actual world, không xem oracle plane là đảm bảo mọi scene.
+Với H={q*(h-g)} từ186 convex-hull vertices thật, L=q*(lens-g), n_j và b_j:
+  n_j·r*d >= .002-b_j-min_h(n_j·h)
+  n_j·r*d >= .020-b_j-n_j·L
+Hull mục tiêu cách mặt .002m, lens solve .020m (bất biến user chỉ cần lens>=.018).
+Head constraints bao shoulder/rim/protective lip/glass thật. Cho a∈[(1,0,.94*T*A),(-1,0,.94*T*A),(0,1,.94*T),(0,-1,.94*T),(0,0,1)], maxHead=max a·q*(headVertex-g):
+  a·r*d <= -maxHead (4frustum sides)
+  r.z*d <= -.036-maxHeadZ (head ahead of camera near .035 by1mm)
+Giao tất cả với [.06,.4]. Với a*d<=b: a>eps hạ upper b/a; a<-eps nâng lower b/a; |a|<=eps,b<0 =>empty. Không chia cho số gần0. Chọn upper depth của khoảng hợp lệ, không thêm min-clamp vượt tường. Sau apply luôn kiểm lại mesh thật/occluders; nếu fail tiếp tục candidate khác. Khi candidate đụng mặt chưa có trong constraints, plane đó chỉ được dùng cho lần tìm hữu hạn tiếp theo/QA, không tự tuyên bố endpoint hợp lệ.
+
+MARGIN THAY ĐỔI, SO THẬT VỚI OLD blocked()
+Old blocked kéo camera→mọi hull sample thêm .020m. Đây là biên conservative nội bộ, không phải invariant user. Oracle mới dùng minwhole-geometry .002m; thử .003m thì 658/660, còn2cornerfail nên không gọi .003 PASS. Final ray validator đề xuất: gần1e-5; lens sample far=distance+.018; mọi hull sample khác far=distance+.001. Mục tiêu geometry thật no-cross có cushion2mm và lens20mm solver/18mm validator. Không gọi old blocked PASS: actual old .020 extension loại398/660 endpoint mới; actual new asymmetric extension loại0/660. Cần Claude review rõ việc đổi internal margin này.
+
+FINAL VALIDATOR/READABILITY (MỌI DISPLAYED ENDPOINT)
+Refresh current camera/occluder world matrices, apply group pose rồi updateWorldMatrix trước mọi đọc. Full opaque raycast validator bỏ chính rig và material không opaque như quy tắc hiện có. Head/rim/glass mọi vertex thật ở camera near..far và NDCx/y trong[-.94,.94]; lens center cùng phạm vi. Project vertex thật palm+4fingers+barrel+head/rim, clamp vào NDC, đo bbox bảo thủ nhất quán với baseline04A: area<=.40viewport. Palm>=8vertex trong frustum; từng4finger>=100vertex và bbox>=1024px ở1280x800. Các viewport khác: giữ area ratio và ngưỡng diện tích quy đổi theo tỷ lệ pixel viewport; source/runtime phải dùng camera FOV/aspect thực. Kiểm thật ánh sáng vẫn đúng lens, lens chống xuyên, không đổi scale/model. Không gọi số đo thay visual PASS.
+
+CACHE/SEARCH TRIGGER
+Mỗi update tính far/base animation như cũ. Nếu base PASS full current validator thì dùng base và reset contact cache. Base fail: apply cached camera-local endpoint vào CURRENT camera và reverify CURRENT occluders + frustum + materials + projection; chỉ cache token/camera pose cũ không đủ. Cache PASS thì dùng, không search. Cache fail/absent mới search bank/frames/anchor/depth interval. Chi phí cheap head/depth/support reject trước full raycast. Candidate phải full-validate sau apply cuối; chỉ cache kết quả cuối PASS.
+Zero valid endpoint không được gán lại blocked base hay dán nhãn SAFE. Đây là blocking failure của implementation/domain verification, không phải fallback được chấp nhận. Chưa có proof toán học liên tục cho mọi arbitrary opaque geometry;660fixture không thay actual-world sweep. Không được merge/chốt D nếu branch này reachable trong supported gameplay. Nếu gặp actual-world no-result, giữ D BLOCKED và bổ sung solver/pose sau review; không hide hand/scale/camera tweak, không hạ validation. Cần reviewer xem đây là điều kiện nghiệm thu, KHÔNG phải tuyên bố runtime đã có total solver.
+
+READONLY EVIDENCE — CÙNG METRIC/GEOMETRY
+Prototype /tmp/mgl04d-final-margin002-readonly.mjs SHA6551b7dbaef20299987015cb1b51cc9d5e317ebe4b48e3964754da281a731407, result /tmp/mgl04d-final-margin002-result.json. Actual mesh+PlayerController verifier /tmp/mgl04d-actual-three-verification.mjs SHA6c43eba93f2d5956d343a870b1eeed6702e9c43ee11e828455e99891f0d5a650, result /tmp/mgl04d-actual-three-verification-result.json.
+660=11camera pitch[0,±.2,±.4,±.8,±1.2,±1.4]×5wall yaw[0,±pi/8,±pi/4]×2camera-face distances[.23,.325]×3corner[none,left,right]×2eye[1.6,.95]. Walls actual BoxGeometry(8,8,.07), closest face at normal distance d; floor actual BoxGeometry(8,.07,8) topY=.055. Reconstruct proposed endpoint on actual PlayerController camera + createFlashlight geometry4386vertices, no mocks. 660/660 verified: crossed0,lensFailures0,newBlocked0,oldBlocked398,headFailures0. minVertex=.0019999999999996965; minLens=.019999999999999934; maxHeadNDC=.9393170117305387. Oracle maxcoverage=.3986092643008119,minfinger100,minpalm10; eachfingerbbox>=1024px. Normalfront .23: coverage .3663851723, depth .1612855098, fingers241/235/171/100,palm18,headFULL. Normalfront .325: coverage .1628036118, depth .2562855098, fingers241/241/224/149,palm19,headFULL. Đây là endpoint proposal feasibility, CHƯA runtime implementation PASS.
+
+COST, KHÔNG NHẬP NHẰNG
+Actual new-ray validator trên fixtures: p50 .232208ms,p95 .493750ms,max4.05825ms. Chỉ validator, KHÔNG phải tổng search, KHÔNG phải actual-world budget. Oracle toàn660 425.666ms tổng, 29874 full projection evaluations; mean không thay p95/max. Max3150 candidate intervals/search + tối đa3150 final validation attempts theo giới hạn pool là theoretical bound, không gọi realtime target PASS.
+Sau triển khai phải instrument riêng: cold first-contact/plane gathering, full search, cache-hit verify, no-contact; đo p50/p95/max ở actual-world scene và source-stable scripted camera movement. Báo mọi spike, frame drop và số candidate/occluder. Mục tiêu incremental typical<=4ms và p95 không quá2×baseline; nếu vượt chưa chốt, tối ưu cache/cheap rejects giữ validator rồi kiểm lại/review scope nếu đổi algorithm.
+
+REGRESSION/GATE
+Giữ23physics cũ+2composition, thêm matrix660actual tests, old08specificrepros, doorclosed/peek/open, finiteprops/floor, camera/yaw/crouch/viewport, far/reset/toggle/replacement/dispose. Full typecheck/test/UI/diffcheck. Actual-world sweep cần độc lập07/08 và QA05/sourcefreeze sau nguồn ổn định. Root chụp+tựxem front.23/.325, ±pitch đến±1.4, angled/corners/far: model tay/cổ tay không vặn/ngược, head không cắt, beam hướng hợp lý, toon/sepia/no clipping. Metrics không thay visual PASS.
+
+RADIUS BẰNG CHỨNG CŨ — KHÔNG BẢO LÃNH BANK MỚI
+qWorldEuler(1.1,0,-.13),radiusXZactual4386vertices,rowsx[-.075,-.1,-.125],columnsz[-.02,0,.02]:
+[.207716214839,.200236417533,.194682705184]
+[.196436184376,.183419935975,.172438465417]
+[.215434930304,.203963198961,.194915619610]
+Seed(-.125,-.02)>.21 không có cushion.02; bảngkhôngápdụng15orientationmới. Script/tmp/mgl04d-radius-readonly.mjs SHAff89d57d664a960d543e4d741e0c39c365a6fde2908b0dcac88254a8e1f5c6b2.

@@ -1,4 +1,5 @@
 import {
+  LANDMARK_CLUES,
   LANDMARK_ORDER,
   type CheckpointId,
   type DoorId,
@@ -14,7 +15,7 @@ import {
 export const SAVE_KEY = 'ma-giau-lac-save-v1';
 const PRODUCT_ID = 'ma-giau-lac';
 const SAVE_VERSION = 1;
-const DOOR_IDS: DoorId[] = ['village-gate', 'house-front', 'inner-room'];
+const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
 const GAME_PHASES: GamePhase[] = ['menu', 'playing', 'paused', 'dead', 'ending'];
 const GHOST_PHASES: GhostPhase[] = ['hidden', 'approaching', 'warning', 'exposed', 'caught'];
 
@@ -22,7 +23,6 @@ function freshDoors(): Record<DoorId, DoorState> {
   return {
     'village-gate': { open: false },
     'house-front': { open: false },
-    'inner-room': { open: false },
   };
 }
 
@@ -39,7 +39,7 @@ export function createRunState(): RunState {
   };
 }
 
-function cloneRunState(state: RunState): RunState {
+export function cloneRunState(state: RunState): RunState {
   return {
     ...state,
     completedLandmarks: [...state.completedLandmarks],
@@ -47,7 +47,6 @@ function cloneRunState(state: RunState): RunState {
     doors: {
       'village-gate': { ...state.doors['village-gate'] },
       'house-front': { ...state.doors['house-front'] },
-      'inner-room': { ...state.doors['inner-room'] },
     },
     ghost: { ...state.ghost },
   };
@@ -88,6 +87,9 @@ function isRunState(value: unknown): value is RunState {
   const completed = value.completedLandmarks;
   if (!completed.every((item, index) => item === LANDMARK_ORDER[index])) return false;
   if (!isStringArray(value.clues) || new Set(value.clues).size !== value.clues.length) return false;
+  const expectedClues = (completed as LandmarkId[]).map(id => LANDMARK_CLUES[id]);
+  const storyClues = value.clues.filter(id => id !== 'paper-map');
+  if (storyClues.length !== expectedClues.length || !expectedClues.every(id => storyClues.includes(id))) return false;
   if (typeof value.checkpoint !== 'string') return false;
   const checkpoint = value.checkpoint as CheckpointId;
   const expected = expectedCheckpoint(completed as LandmarkId[]);

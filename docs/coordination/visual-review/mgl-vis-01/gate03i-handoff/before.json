@@ -1,0 +1,10 @@
+{
+  "src/ma-giau-lac/world/index.ts": {
+    "sha256": "0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561",
+    "mtime_ns": 1796026151363530266
+  },
+  "src/ma-giau-lac/world/world.test.ts": {
+    "sha256": "14ac7850a3d417c7f991d45f7664ec9ff49ac84632b4e76f7e5381cbd016f233",
+    "mtime_ns": 1796026151365079236
+  }
+}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ConvexHull } from 'three/addons/math/ConvexHull.js';
 import type { FlashlightContext, FlashlightRig } from '../contracts';
 import { agedPaint, curledFinger, fingerNail, loft, roundedHardware, thumbSkin } from './geometry';
 
@@ -12,15 +13,20 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const paint = agedPaint();
+  const toonSteps = new Uint8Array([85, 165, 240]);
+  const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.needsUpdate = true;
 
   const matte = (color: number, options: THREE.MeshStandardMaterialParameters = {}) => {
+    const { roughness: _r, metalness: _m, ...toonOptions } = options;
     const base = new THREE.Color(color);
-    const material = new THREE.MeshStandardMaterial({
+    const material = new THREE.MeshToonMaterial({
       color,
-      roughness: 0.9,
-      metalness: 0.08,
+      gradientMap: toonRamp,
       emissive: base.clone().multiplyScalar(0.12),
-      ...options,
+      ...toonOptions,
     });
     materials.add(material);
     return material;
@@ -29,11 +35,11 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const nail = matte(0xa38268);
   const metal = matte(0x66543e);
   const body = matte(0x765f43, { map: paint });
-  const rubber = matte(0x32281f);
+  const rubber = matte(0x3f362d);
   const sleeve = matte(0x4d392b);
   const seam = matte(0x6b533e);
   const reflector = matte(0xc4af83, { side: THREE.DoubleSide });
-  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0 });
+  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0, depthWrite: false });
 
   function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
     geometries.add(geometry);
@@ -172,6 +178,8 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
 
   const led = mesh('torch-emitter', new THREE.SphereGeometry(0.006, 10, 6), emitter);
   led.position.z = -0.151;
+  led.receiveShadow = false;
+  led.userData.outlineParameters = { visible: false };
   const switchBase = mesh('torch-switch-bezel', roundedHardware(0.026, 0.039, 0.007, 0.003), metal);
   switchBase.position.set(0, 0.032, -0.048);
   const powerSwitch = mesh('torch-switch', roundedHardware(0.019, 0.028, 0.005, 0.003), rubber);
@@ -205,7 +213,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   lens.name = 'torch-lens-origin';
   lens.position.z = -0.186;
   group.add(lens);
-  const glass = new THREE.MeshStandardMaterial({
+  const glass = new THREE.MeshBasicMaterial({
     color: 0xd9eadc,
     transparent: true,
     opacity: 0.32,
@@ -217,9 +225,10 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   glassGeometry.rotateX(-Math.PI / 2);
   glassGeometry.translate(0, 0, 0.4);
   const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
+  glassMesh.receiveShadow = false;
   glassMesh.userData.outlineParameters = { visible: false };
 
-  const light = new THREE.SpotLight(0xffe1b0, 0, 15, 0.26, 0.74, 2);
+  const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.36, 0.65, 1.6);
   light.name = 'torch-lens-spotlight';
   light.position.set(0, 0, 0);
   lens.add(light);
@@ -230,8 +239,8 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   light.target = target;
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
-  light.shadow.camera.near = 0.035;
-  light.shadow.camera.far = 15;
+  light.shadow.camera.near = 0.005;
+  light.shadow.camera.far = 20;
   light.shadow.bias = -0.00012;
   light.shadow.normalBias = 0.008;
 
@@ -270,22 +279,34 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   const probe = new THREE.Vector3();
   const basePosition = new THREE.Vector3();
   const baseRotation = new THREE.Euler();
-  const clearances = [new THREE.Vector3(0, 0, -0.186)];
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    clearances.push(new THREE.Vector3(Math.cos(a) * 0.059, Math.sin(a) * 0.059, -0.188));
-  }
-  for (const z of [-0.075, 0.055]) {
-    for (const x of [0.03, 0.1]) {
-      for (const y of [-0.055, 0.05]) clearances.push(new THREE.Vector3(x, y, z));
+  const hullPoints: THREE.Vector3[] = [];
+  group.updateWorldMatrix(true, true);
+  const toLocal = group.matrixWorld.clone().invert();
+  group.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || object === beam) return;
+    const positions = object.geometry.getAttribute('position');
+    const transform = new THREE.Matrix4().multiplyMatrices(toLocal, object.matrixWorld);
+    for (let index = 0; index < positions.count; index++) {
+      hullPoints.push(new THREE.Vector3().fromBufferAttribute(positions, index).applyMatrix4(transform));
     }
+  });
+  const hull = new ConvexHull().setFromPoints(hullPoints);
+  const hullVertices = new Set<THREE.Vector3>();
+  for (const face of hull.faces) {
+    let edge = face.edge;
+    do {
+      hullVertices.add(edge.head().point);
+      edge = edge.next;
+    } while (edge !== face.edge);
   }
-  for (const name of ['right-palm-forearm', 'right-sleeve-cuff', 'right-sleeve-stitched-seam']) {
-    const positions = (group.getObjectByName(name) as THREE.Mesh).geometry.getAttribute('position');
-    for (let i = 0; i < positions.count; i += 2) {
-      if (positions.getZ(i) > 0.14) clearances.push(new THREE.Vector3().fromBufferAttribute(positions, i));
-    }
-  }
+  const clearances = [new THREE.Vector3(0, 0, -0.186), ...hullVertices];
+  const contactCandidates = [
+    { x: 0.08, y: -0.105, z: -0.17, pitch: 0, yaw: 0, roll: -0.13 },
+    { x: 0.05, y: 0, z: -0.05, pitch: 1.3, yaw: 0, roll: 0.2 },
+    { x: -0.016, y: -0.02, z: -0.07, pitch: 1.05, yaw: 0.3, roll: -0.13 },
+    { x: 0.015, y: -0.02, z: -0.07, pitch: 1.05, yaw: -0.3, roll: -0.13 },
+    { x: 0, y: 0, z: -0.07, pitch: 1.1, yaw: 0, roll: -0.65 },
+  ];
 
   let disposed = false;
   let initialized = false;
@@ -330,54 +351,51 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     for (const object of occluders) {
       if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
     }
-    function place(amount: number, sign = 1, compact = false) {
-      const x = compact ? (sign > 0 ? 0.085 : -0.03) : sign > 0 ? 0.08 : -0.045;
-      const y = compact ? (sign > 0 ? -0.07 : -0.04) : -0.105;
-      const z = compact ? (sign > 0 ? -0.1 : -0.18) : -0.17;
-      const angle = baseRotation.y;
+    function place(amount: number, candidate: (typeof contactCandidates)[number]) {
       group.position.set(
-        THREE.MathUtils.lerp(basePosition.x, x, amount),
-        THREE.MathUtils.lerp(basePosition.y, y, amount),
-        THREE.MathUtils.lerp(basePosition.z, z, amount),
+        THREE.MathUtils.lerp(basePosition.x, candidate.x, amount),
+        THREE.MathUtils.lerp(basePosition.y, candidate.y, amount),
+        THREE.MathUtils.lerp(basePosition.z, candidate.z, amount),
       );
       group.rotation.set(
-        baseRotation.x,
-        THREE.MathUtils.lerp(baseRotation.y, angle, amount),
-        THREE.MathUtils.lerp(baseRotation.z, -0.13, amount),
+        THREE.MathUtils.lerp(baseRotation.x, candidate.pitch, amount),
+        THREE.MathUtils.lerp(baseRotation.y, candidate.yaw, amount),
+        THREE.MathUtils.lerp(baseRotation.z, candidate.roll, amount),
       );
       group.updateWorldMatrix(true, true);
     }
-    function blocked(amount: number, sign = 1, compact = false) {
-      place(amount, sign, compact);
+    function blocked(amount: number, candidate: (typeof contactCandidates)[number]) {
+      place(amount, candidate);
       for (const clearance of clearances) {
         probe.copy(clearance).applyMatrix4(group.matrixWorld).sub(cameraOrigin);
         const distance = probe.length();
-        if (distance < 0.025) continue;
+        if (distance < 0.0001) continue;
         probe.multiplyScalar(1 / distance);
-        raycaster.near = 0.012;
-        raycaster.far = distance + 0.018;
+        raycaster.near = 0.00001;
+        raycaster.far = distance + 0.02;
         raycaster.set(cameraOrigin, probe);
         hits.length = 0;
         raycaster.intersectObjects(occluders, true, hits);
-        if (firstOpaqueDistance() < distance + 0.018) return true;
+        if (firstOpaqueDistance() < distance + 0.02) return true;
       }
       return false;
     }
-    if (!blocked(0)) return;
-    let sign = 1;
-    let compact = false;
-    if (blocked(1)) {
-      compact = true;
-      if (blocked(1, 1, true) && !blocked(1, -1, true)) sign = -1;
+    if (!blocked(0, contactCandidates[0])) return;
+    const candidate = contactCandidates.find(item => !blocked(1, item));
+    if (!candidate) {
+      group.position.copy(basePosition);
+      group.rotation.copy(baseRotation);
+      group.updateWorldMatrix(true, true);
+      return;
     }
     let low = 0;
     let high = 1;
-    for (let step = 0; step < 7; step++) {
+    for (let step = 0; step < 8; step++) {
       const mid = (low + high) / 2;
-      if (blocked(mid, sign, compact)) low = mid;
+      if (blocked(mid, candidate)) low = mid;
       else high = mid;
     }
-    place(Math.min(1, high + 0.012), sign, compact);
+    if (blocked(high, candidate)) place(1, candidate);
   }
 
   function clipBeam(occluders: THREE.Object3D[]) {
@@ -385,7 +403,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     for (const object of occluders) {
       if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
     }
-    raycaster.near = 0.018;
+    raycaster.near = 0.00001;
     raycaster.far = length;
     for (let sample = 0; sample < 13; sample++) {
       if (sample === 0) localRay.set(0, 0, -1);
@@ -400,7 +418,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       raycaster.intersectObjects(occluders, true, hits);
       for (const hit of hits) {
         if (opaqueVisible(hit.object)) {
-          length = Math.min(length, Math.max(0.025, hit.distance - 0.03));
+          length = Math.min(length, Math.max(0, hit.distance - 0.03));
           break;
         }
       }
@@ -441,7 +459,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       const enabled = group.visible && context.torch.on && charge > 0;
       const power = enabled ? Math.pow(charge, 0.65) : 0;
       light.visible = enabled;
-      light.intensity = 160 * power;
+      light.intensity = 420 * power;
       emitter.emissiveIntensity = 0.9 * power;
       refreshPose();
       const length = enabled ? clipBeam(context.occluders) : 0;
@@ -466,6 +484,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();
       paint.dispose();
+      toonRamp.dispose();
     },
   };
   scene.updateMatrixWorld(true);

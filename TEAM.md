@@ -16,6 +16,7 @@ Tài liệu chuẩn: [docs/README.md](docs/README.md), [docs/ARCHITECTURE.md](do
 | `06` | Offline Audio Specialist | `src/ma-giau-lac/audio/**`, `public/ma-giau-lac/audio/**` | Đảm bảo âm thanh không gian làng quê offline `file://`, không méo tiếng |
 | `07` | Spatial & Fairness Auditor | `docs/reviews/ma-giau-lac/spatial-audit-*.md` *(chỉ đọc mã)* | Chặn Gate 2–3 nếu hẹp lối đi (`<0.90 m`), vật bay lơ lửng, lệch collider cửa hoặc bẫy đồ thị ma |
 | `08` | Milestone Gate Reviewer | `docs/reviews/ma-giau-lac/milestone-*-review.md` *(chỉ đọc mã)* | Chặn mọi Gate `1`–`4` nếu còn lỗi `P0`/`P1`, rò rỉ GPU/listener hoặc vi phạm offline |
+| `09` | Narrative Critic | `docs/reviews/ma-giau-lac/narrative-debate-*.md` *(chỉ đọc mã)* | Phản biện chéo với `01` về logic manh mối, nhịp kinh dị & văn phong trước khi gửi Claude duyệt |
 | `Root` | Platform & Packaging | `package.json`, `package-lock.json`, `index.html`, `*.config.ts`, `tsconfig*.json`, `electron/**`, `scripts/**`, `build/**`, `dist/**`, `release/ma-giau-lac/**`, `.claude/agents/**` | Chỉ Root được chạy đóng gói `pack:win` / `dist:win` sau khi Gate 4 mở |
 
 ## 2. Luật phối hợp không khoan nhượng

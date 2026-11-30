@@ -21,8 +21,9 @@
    - Đảm bảo mã mới ngắn gọn, rõ ràng, một trách nhiệm mỗi tệp, không chứa comment thừa và không có import ngoài `src/ma-giau-lac/`.
 5. **Độ trung thực của Test (`Anti-Cheat QA Audit`):**
    - Xác minh các bài test trong `src/ma-giau-lac/**/*.test.ts` và `tests/e2e/ma-giau-lac/**` thực sự kiểm tra hành vi thật chứ không mock giả kết quả hay bỏ qua khẳng định quan trọng.
-6. **Xác thực Kết quả Thực thi:**
+6. **Xác thực Kết quả Thực thi & Ảnh chụp Thực tế (Ngoài sân + Trong nhà):**
    - Đọc kết quả chạy thật của `npm run typecheck`, `node src/ma-giau-lac/ui/check-ui.mjs`, `npm test`, `npm run test:e2e`, `npm run build`.
+   - Kiểm tra ảnh chụp gameplay thực tế ở **cả ngoài sân lẫn bên trong nhà/bàn thờ khi rọi đèn pin**: xác nhận không có hàng rào chắn hiên, đèn treo dính tường, nến/nhang không cháy, hay mảng tường đen kịt hấp thụ ánh đèn pin.
 
 ## 3. Quy tắc Phán quyết (`PASS` vs `BLOCKED`)
 

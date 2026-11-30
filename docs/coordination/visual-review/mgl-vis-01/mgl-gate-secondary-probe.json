@@ -1,0 +1,114 @@
+{
+  "actualPhases": {
+    "closed": [
+      {
+        "yaw": 0,
+        "target": null,
+        "hits": []
+      },
+      {
+        "yaw": -0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-right-plank-0",
+            "distance": 1.7401747649434505
+          },
+          {
+            "name": "village-gate-right-door-leaf",
+            "distance": 1.7571960373326514
+          }
+        ]
+      },
+      {
+        "yaw": 0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-left-plank-4",
+            "distance": 1.7401747649434505
+          },
+          {
+            "name": "village-gate-left-door-leaf",
+            "distance": 1.757196037332651
+          }
+        ]
+      }
+    ],
+    "peek220ms": [
+      {
+        "yaw": 0,
+        "target": null,
+        "hits": []
+      },
+      {
+        "yaw": -0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-right-plank-0",
+            "distance": 2.1439623620074832
+          },
+          {
+            "name": "village-gate-right-door-leaf",
+            "distance": 2.1615065573133196
+          }
+        ]
+      },
+      {
+        "yaw": 0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-left-plank-4",
+            "distance": 2.1439623620074832
+          },
+          {
+            "name": "village-gate-left-door-leaf",
+            "distance": 2.161506557313319
+          }
+        ]
+      }
+    ]
+  },
+  "floatWidthCandidate": {
+    "width": 1.4199999570846558,
+    "centerHits": [
+      {
+        "name": "probe-left-door-leaf",
+        "distance": 1.7549999998509882
+      },
+      {
+        "name": "probe-right-door-leaf",
+        "distance": 1.7549999998509882
+      }
+    ],
+    "colliders": [
+      {
+        "min": [
+          -1.4199999570846558,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          0,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      },
+      {
+        "min": [
+          0,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          1.4199999570846558,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      }
+    ],
+    "occluderCount": 2
+  }
+}

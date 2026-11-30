@@ -1,0 +1,204 @@
+
+Running 10 tests using 1 worker
+
+(node:65164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/10] tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted
+  1) tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md
+
+
+(node:65165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors
+  2) tests/e2e/ma-giau-lac/first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/first-slice-starts-the-Vie-d6cf8-menu-without-runtime-errors/error-context.md
+
+
+(node:65167) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:22:1 › does not offer a foreign legacy save as Continue
+  3) tests/e2e/ma-giau-lac/first-slice.spec.ts:22:1 › does not offer a foreign legacy save as Continue 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/first-slice-does-not-offer-a-foreign-legacy-save-as-Continue/error-context.md
+
+
+(node:65211) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects malformed JSON as Continue
+  4) tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects malformed JSON as Continue ───────────
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/first-slice-rejects-malformed-JSON-as-Continue/error-context.md
+
+
+(node:65212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects a foreign product under the current save key as Continue
+  5) tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects a foreign product under the current save key as Continue 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/first-slice-rejects-a-fore-8f72c-urrent-save-key-as-Continue/error-context.md
+
+
+(node:65214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:44:1 › continues a gate state earned through real gameplay after reload
+  6) tests/e2e/ma-giau-lac/first-slice.spec.ts:44:1 › continues a gate state earned through real gameplay after reload 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/first-slice-continues-a-ga-1c598--real-gameplay-after-reload/error-context.md
+
+
+(node:65215) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[7/10] tests/e2e/ma-giau-lac/rendering.spec.ts:3:1 › renders the lit scene through successive viewport changes without framebuffer failures
+  7) tests/e2e/ma-giau-lac/rendering.spec.ts:3:1 › renders the lit scene through successive viewport changes without framebuffer failures 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/rendering-renders-the-lit--44a9a-ithout-framebuffer-failures/error-context.md
+
+
+(node:65217) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[8/10] tests/e2e/ma-giau-lac/rendering.spec.ts:28:1 › F changes the actual lit scene and keyboard and mouse input remain usable
+  8) tests/e2e/ma-giau-lac/rendering.spec.ts:28:1 › F changes the actual lit scene and keyboard and mouse input remain usable 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/rendering-F-changes-the-ac-d7204-d-mouse-input-remain-usable/error-context.md
+
+
+(node:65218) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/10] tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter
+  9) tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/ui-keeps-the-real-gate-act-35b54-mes-and-opens-it-with-Enter/error-context.md
+
+
+(node:65220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/10] tests/e2e/ma-giau-lac/ui.spec.ts:42:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint
+  10) tests/e2e/ma-giau-lac/ui.spec.ts:42:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint 
+
+    Error: browserType.launch: Executable doesn't exist at /Users/tuanpa/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../tmp/mgl-vis-qa-results/ui-activates-paused-Retry--fa6cc--the-earned-gate-checkpoint/error-context.md
+
+
+  10 failed
+    tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+    tests/e2e/ma-giau-lac/first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors 
+    tests/e2e/ma-giau-lac/first-slice.spec.ts:22:1 › does not offer a foreign legacy save as Continue 
+    tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects malformed JSON as Continue ────────────
+    tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects a foreign product under the current save key as Continue 
+    tests/e2e/ma-giau-lac/first-slice.spec.ts:44:1 › continues a gate state earned through real gameplay after reload 
+    tests/e2e/ma-giau-lac/rendering.spec.ts:3:1 › renders the lit scene through successive viewport changes without framebuffer failures 
+    tests/e2e/ma-giau-lac/rendering.spec.ts:28:1 › F changes the actual lit scene and keyboard and mouse input remain usable 
+    tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+    tests/e2e/ma-giau-lac/ui.spec.ts:42:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint 

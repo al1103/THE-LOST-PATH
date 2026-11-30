@@ -44,6 +44,9 @@
     "08": [
       "docs/reviews/ma-giau-lac/milestone-*-review.md"
     ],
+    "09": [
+      "docs/reviews/ma-giau-lac/narrative-debate-*.md"
+    ],
     "root": [
       "package.json",
       "package-lock.json",

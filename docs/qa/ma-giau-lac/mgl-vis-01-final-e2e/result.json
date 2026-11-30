@@ -1,0 +1,11 @@
+{
+  "command": "MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config /tmp/mgl-vis-qa.config.ts --workers=1",
+  "startedUTC": "2026-11-30T07:50:30.728810+00:00",
+  "finishedUTC": "2026-11-30T07:50:35.957005+00:00",
+  "playwrightExitCode": 1,
+  "sourceUnchanged": true,
+  "testsUnchanged": true,
+  "configUnchanged": true,
+  "beforeManifestMismatches": [],
+  "afterManifestMismatches": []
+}

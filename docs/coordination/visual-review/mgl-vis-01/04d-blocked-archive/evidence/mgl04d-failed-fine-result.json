@@ -1,0 +1,279 @@
+{
+  "caseCount": 16,
+  "covered": 6,
+  "failedCount": 10,
+  "failed": [
+    {
+      "pitch": 0,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 1.6
+    },
+    {
+      "pitch": 0,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 0.95
+    },
+    {
+      "pitch": 0,
+      "yaw": 0.39269908169872414,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 1.6
+    },
+    {
+      "pitch": 0,
+      "yaw": 0.39269908169872414,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 0.95
+    },
+    {
+      "pitch": 0.2,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 1.6
+    },
+    {
+      "pitch": 0.2,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 0.95
+    },
+    {
+      "pitch": -0.2,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 1.6
+    },
+    {
+      "pitch": -0.2,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 0.95
+    },
+    {
+      "pitch": 0.4,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 1.6
+    },
+    {
+      "pitch": 0.4,
+      "yaw": 0,
+      "distance": 0.23,
+      "corner": -1,
+      "eye": 0.95
+    }
+  ],
+  "orientationCount": 864,
+  "anchorRayCount": 70,
+  "projectionChecks": 27756,
+  "minVertex": 0.0009999999999999731,
+  "minLens": 0.058231088612936355,
+  "maxArea": 0.391239192726575,
+  "minFinger": 100,
+  "minPalm": 17,
+  "elapsedMs": 451.0079999999999,
+  "grip": [
+    0.001987349707633257,
+    -0.018260587705299258,
+    -0.01699999999254942
+  ],
+  "winners": [
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": 0,
+        "eye": 1.6
+      },
+      "orientation": 77,
+      "ray": 15,
+      "parameters": {
+        "pitch": -0.4,
+        "yaw": 1.6,
+        "roll": -2
+      },
+      "anchor": {
+        "sx": 0.8,
+        "sy": -0.2,
+        "depth": 0.15958344750937692
+      },
+      "area": 0.38332043972954966,
+      "counts": [
+        18,
+        241,
+        235,
+        172,
+        100
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058231088612936355
+    },
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": 0,
+        "eye": 0.95
+      },
+      "orientation": 77,
+      "ray": 15,
+      "parameters": {
+        "pitch": -0.4,
+        "yaw": 1.6,
+        "roll": -2
+      },
+      "anchor": {
+        "sx": 0.8,
+        "sy": -0.2,
+        "depth": 0.15958344750937692
+      },
+      "area": 0.38332043972954966,
+      "counts": [
+        18,
+        241,
+        235,
+        172,
+        100
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058231088612936355
+    },
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": 1,
+        "eye": 1.6
+      },
+      "orientation": 77,
+      "ray": 15,
+      "parameters": {
+        "pitch": -0.4,
+        "yaw": 1.6,
+        "roll": -2
+      },
+      "anchor": {
+        "sx": 0.8,
+        "sy": -0.2,
+        "depth": 0.15958344750937692
+      },
+      "area": 0.38332043972954966,
+      "counts": [
+        18,
+        241,
+        235,
+        172,
+        100
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058231088612936355
+    },
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": 0,
+        "distance": 0.23,
+        "corner": 1,
+        "eye": 0.95
+      },
+      "orientation": 77,
+      "ray": 15,
+      "parameters": {
+        "pitch": -0.4,
+        "yaw": 1.6,
+        "roll": -2
+      },
+      "anchor": {
+        "sx": 0.8,
+        "sy": -0.2,
+        "depth": 0.15958344750937692
+      },
+      "area": 0.38332043972954966,
+      "counts": [
+        18,
+        241,
+        235,
+        172,
+        100
+      ],
+      "minVertexClearance": 0.0009999999999999731,
+      "minLensClearance": 0.058231088612936355
+    },
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": -0.39269908169872414,
+        "distance": 0.23,
+        "corner": 1,
+        "eye": 1.6
+      },
+      "orientation": 241,
+      "ray": 4,
+      "parameters": {
+        "pitch": 0,
+        "yaw": 1.2,
+        "roll": -2.8
+      },
+      "anchor": {
+        "sx": 0.55,
+        "sy": -0.4,
+        "depth": 0.13991201223157768
+      },
+      "area": 0.391239192726575,
+      "counts": [
+        17,
+        239,
+        232,
+        226,
+        167
+      ],
+      "minVertexClearance": 0.0010000000000000286,
+      "minLensClearance": 0.05854800883927183
+    },
+    {
+      "case": {
+        "pitch": 0.2,
+        "yaw": -0.39269908169872414,
+        "distance": 0.23,
+        "corner": 1,
+        "eye": 0.95
+      },
+      "orientation": 241,
+      "ray": 4,
+      "parameters": {
+        "pitch": 0,
+        "yaw": 1.2,
+        "roll": -2.8
+      },
+      "anchor": {
+        "sx": 0.55,
+        "sy": -0.4,
+        "depth": 0.13991201223157768
+      },
+      "area": 0.391239192726575,
+      "counts": [
+        17,
+        239,
+        232,
+        226,
+        167
+      ],
+      "minVertexClearance": 0.0010000000000000286,
+      "minLensClearance": 0.05854800883927183
+    }
+  ]
+}

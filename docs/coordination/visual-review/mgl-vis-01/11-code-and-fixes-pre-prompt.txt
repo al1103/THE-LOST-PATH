@@ -1,0 +1,937 @@
+Bạn là reviewer độc lập chỉ đọc. KHÔNG có công cụ nào khả dụng; không gọi hoặc in Tool/Grep/Read giả. Mọi nội dung cần đánh giá được cung cấp dưới đây; hãy đánh giá trực tiếp và trả lời kết luận hiện tại, không hứa sẽ kiểm tra repo. Không sửa tệp. Tiếng Việt, tối đa 1000 từ. Không ảnh trong yêu cầu này: người dùng muốn agent tự xem ảnh; bạn chỉ review mã/đề xuất, không ký visual/Gate. Cho mỗi Task ID bên dưới, chỉ rõ PASS hoặc BLOCKED và lý do cụ thể. PASS có điều kiện triển khai được phải ghi điều kiện hữu hạn.
+
+TASK 1: POST_CODE_MGL_VIS_01B2. Phản hồi trước không có verdict, chỉ in Tool Grep giả nên không được tính PASS. Hãy review snapshot và test dưới đây độc lập:
+POST-CODE-REVIEW MGL-VIS-01B2 — chỉxe/lốicổng. Claudeđộclậpchỉđọcstdin,khôngtool/chỉnhsửa;tiếngViệttốiđa500từ. Userkhôngcầnchụpgửiảnhmới;chỉduyệtmã/tínhđúngbằngđo,test,khôngvisualPASS/Gate.
+B2đãprePASScóđiềukiện reachgiấy<=2.2m,cổng<=2.45m,lốitrống>=.9m,tiếpxúcground<=.01. Owner03chốtworldsha2bf1f7e46876b4eee71cfa264d16353d50a859ef82ec5e8c42a4e1a55e5fd3d6,testbd272cdbe588d742bdc9ba14409a02ce86e584aeefce64f5c202b39e35919de5. SnapshotbấtbiếnđanggửinênphầnB3đangsửakhôngảnhhưởngreviewB2.
+SốđothậtcreateWorld+PlayerController:W2.5stừspawn[0,1.6,4.4]đến[0,1.6,-.1];giấy1.9314m,raycastgiấy/chữ1.917–1.918m;cổng1.3865m;lốixe→cột1.745m;2wheel+chânchốngminY=.055đúnglane;giấy/thúng/bórơmđáy0.5925trênsànxe trongcartspace;target meshworldpos=0error;directbodycollisionvẫnbịcản. Typecheck30testsUIcheckerdiffcheckExit0;00tựtypecheck/testsExit0trướcsupportrefinecuối. B2giữnamesIDs/door/fencedeltacũ/main.
+Yêucầureviewđoạncartvàtesthồi quy, chỉralỗilogic/security? Khôngcầnhypotheticalfarfetched. Kiểmpreciseboundschokhốixoay,quaternionchânchốngvàmaptargettiming,propskhôngbay,disposeown. Nếuđúngchốt POST_CODE_REVIEW_MGL_VIS_01B2: PASS; nếucònchặnthìBLOCKEDvàđúnglỗicụthể. Khôngkếtluậntừảnhvìkhôngảnhmới.
+MÃB2CHỐT:
+  const cart = new THREE.Group();
+  cart.name = 'broken-wooden-cart';
+  cart.position.set(-1.5, 0, 0.94);
+  cart.rotation.set(0.05, -0.16, -0.07);
+  scene.add(cart);
+  box('cart-bed-frame', [0.84, 0.09, 1.34], [0, 0.52, 0.08], wood, cart);
+  for (let plank = 0; plank < 4; plank++) {
+    box(
+      `cart-bed-plank-${plank}`,
+      [0.18, 0.035, 1.28],
+      [-0.285 + plank * 0.19, 0.575, 0.08],
+      plank % 2 ? woodLight : wood,
+      cart,
+    );
+  }
+  for (const side of [-1, 1]) {
+    box(`cart-side-rail-${side}`, [0.055, 0.24, 1.26], [side * 0.41, 0.69, 0.08], wattleMat, cart);
+    clampSegment(
+      new THREE.Vector3(side * 0.36, 0.51, -0.52),
+      new THREE.Vector3(side * 0.29, 0.16, -1.28),
+      0.032,
+      0.04,
+      bambooDry,
+      `cart-pull-shaft-${side}`,
+      cart,
+      own,
+      true,
+      occluders,
+    );
+  }
+  box('cart-pull-crossbar', [0.66, 0.05, 0.05], [0, 0.17, -1.26], woodLight, cart);
+
+  const wheelRimGeo = own(new THREE.TorusGeometry(0.36, 0.042, 6, 14));
+  const leftWheel = new THREE.Group();
+  leftWheel.name = 'cart-wooden-wheel-left';
+  leftWheel.position.set(-0.48, 0.38, 0.12);
+  cart.add(leftWheel);
+  const leftRim = mesh('cart-wheel-rim-left', wheelRimGeo, wood, leftWheel);
+  leftRim.rotation.y = H / 2;
+  const leftHub = cylinder('cart-wheel-hub-left', 0.075, 0.075, 0.14, [0, 0, 0], rustedIron, leftWheel, 8);
+  leftHub.rotation.z = H / 2;
+  for (let spoke = 0; spoke < 6; spoke++) {
+    const sp = box(`cart-wheel-spoke-left-${spoke}`, [0.03, 0.68, 0.035], [0, 0, 0], woodLight, leftWheel);
+    sp.rotation.x = (spoke / 6) * H;
+  }
+
+  const fallenWheel = new THREE.Group();
+  fallenWheel.name = 'cart-broken-wheel-right';
+  fallenWheel.position.set(0.62, 0.08, 0.22);
+  fallenWheel.rotation.set(0.12, 0.3, 1.38);
+  cart.add(fallenWheel);
+  const rightRim = mesh('cart-wheel-rim-right', wheelRimGeo, wood, fallenWheel);
+  rightRim.rotation.y = H / 2;
+  for (let spoke = 0; spoke < 4; spoke++) {
+    const sp = box(`cart-wheel-spoke-right-${spoke}`, [0.03, 0.64, 0.035], [0, 0, 0], woodLight, fallenWheel);
+    sp.rotation.x = (spoke / 4) * H;
+  }
+
+  const cartGroundY = 0.055;
+  cart.updateWorldMatrix(true, true);
+  cart.position.y += cartGroundY - new THREE.Box3().setFromObject(leftWheel, true).min.y;
+  cart.updateWorldMatrix(true, true);
+  const fallenWheelPosition = fallenWheel.getWorldPosition(new THREE.Vector3());
+  fallenWheelPosition.y += cartGroundY - new THREE.Box3().setFromObject(fallenWheel, true).min.y;
+  fallenWheel.position.copy(cart.worldToLocal(fallenWheelPosition));
+  clampSegment(
+    new THREE.Vector3(-0.51, 0.38, 0.12),
+    new THREE.Vector3(0.34, 0.38, 0.12),
+    0.04,
+    0.04,
+    wood,
+    'cart-broken-axle',
+    cart,
+    own,
+    true,
+    occluders,
+  );
+  box('cart-axle-bearing', [0.13, 0.14, 0.12], [-0.36, 0.43, 0.12], wood, cart);
+  const supportTop = cart.localToWorld(new THREE.Vector3(0.34, 0.48, 0.12));
+  const supportHeight = supportTop.y - cartGroundY;
+  const support = box('cart-broken-frame-rest', [0.1, supportHeight, 0.12], [0, 0, 0], woodLight, cart);
+  support.position.copy(cart.worldToLocal(new THREE.Vector3(supportTop.x, cartGroundY + supportHeight / 2, supportTop.z)));
+  support.quaternion.copy(cart.quaternion).invert();
+
+  const basket = cylinder('cart-woven-bamboo-basket', 0.26, 0.19, 0.32, [0.14, 0.74, 0.38], wattleMat, cart, 9);
+  basket.rotation.z = -0.14;
+  const strawBundle = cylinder('cart-straw-sheaf', 0.16, 0.19, 0.56, [-0.16, 0.72, 0.34], thatchDry, cart, 7);
+  strawBundle.rotation.x = H / 2 - 0.2;
+  strawBundle.rotation.z = 0.28;
+
+  const note = mesh('map-note', own(new THREE.BoxGeometry(0.33, 0.24, 0.014)), parchment, cart);
+  note.position.set(-0.08, 0.61, -0.26);
+  note.rotation.set(-H / 2 + 0.06, 0.12, -0.09);
+  const cartDeckVertex = new THREE.Vector3();
+  for (const object of [basket, strawBundle, note]) {
+    object.updateMatrix();
+    const vertices = object.geometry.getAttribute('position');
+    let lowestPoint = Infinity;
+    for (let vertex = 0; vertex < vertices.count; vertex++) {
+      lowestPoint = Math.min(lowestPoint, cartDeckVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+    }
+    object.position.y += 0.5925 - lowestPoint;
+  }
+  for (let mark = 0; mark < 3; mark++) {
+    box(`map-note-handwriting-${mark}`, [0.2 - mark * 0.03, 0.008, 0.002], [0, 0.06 - mark * 0.055, 0.008], ink, note);
+  }
+  const mapPosition = new THREE.Vector3();
+  cart.updateWorldMatrix(true, true);
+  note.getWorldPosition(mapPosition);
+  targets.push({
+    id: 'map-note',
+    label: 'Tờ họa đồ giấy dó ố vàng',
+    actions: ['inspect'],
+    object: note,
+    position: mapPosition,
+    reach: 2.2,
+  });
+  cart.updateWorldMatrix(true, true);
+  colliders.push(new THREE.Box3().setFromObject(cart));
+
+
+TEST:
+  it('keeps the spawn approach clear while the grounded cart stays solid and its paper remains reachable', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const cart = world.scene.getObjectByName('broken-wooden-cart')!;
+      const cartBounds = new THREE.Box3().setFromObject(cart);
+      const gate = world.targets.find(target => target.id === 'village-gate')!;
+      const note = world.targets.find(target => target.id === 'map-note')!;
+      expect(cartBounds.max.x).toBeLessThanOrEqual(-0.45);
+      expect(1.265 - cartBounds.max.x).toBeGreaterThanOrEqual(0.9);
+
+      const player = new PlayerController();
+      player.reset(world.spawn);
+      player.keys.add('KeyW');
+      for (let i = 0; i < 50; i++) advancePlayer(player, 0.05, world.colliders, true);
+      expect(player.camera.position.z).toBeLessThan(0.1);
+      expect(player.camera.position.distanceTo(gate.position)).toBeLessThanOrEqual(gate.reach!);
+      expect(player.camera.position.distanceTo(note.position)).toBeLessThanOrEqual(note.reach!);
+      expect(note.position.distanceTo(note.object.getWorldPosition(new THREE.Vector3()))).toBeLessThan(0.00001);
+
+      const solid = new PlayerController();
+      solid.reset({ position: [cartBounds.getCenter(new THREE.Vector3()).x, 1.6, 2.6], yaw: 0, pitch: 0, crouching: false });
+      solid.keys.add('KeyW');
+      for (let i = 0; i < 60; i++) advancePlayer(solid, 0.05, world.colliders, true);
+      expect(solid.camera.position.z).toBeGreaterThanOrEqual(cartBounds.max.z + 0.23 - 0.001);
+
+      for (const name of ['cart-wooden-wheel-left', 'cart-broken-wheel-right', 'cart-broken-frame-rest']) {
+        const support = world.scene.getObjectByName(name)!;
+        expect(Math.abs(new THREE.Box3().setFromObject(support, true).min.y - 0.055)).toBeLessThanOrEqual(0.01);
+      }
+      const lowestDeckPoint = (object: THREE.Mesh) => {
+        object.updateMatrix();
+        const positions = object.geometry.getAttribute('position');
+        const vertex = new THREE.Vector3();
+        let minimum = Infinity;
+        for (let index = 0; index < positions.count; index++) {
+          minimum = Math.min(minimum, vertex.fromBufferAttribute(positions, index).applyMatrix4(object.matrix).y);
+        }
+        return minimum;
+      };
+      for (const name of ['map-note', 'cart-woven-bamboo-basket', 'cart-straw-sheaf']) {
+        expect(Math.abs(lowestDeckPoint(world.scene.getObjectByName(name) as THREE.Mesh) - 0.5925)).toBeLessThanOrEqual(0.01);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
+
+
+TASK 2: PRE_MGL_VIS_04A. Owner04 chỉ sửa flashlight/index.ts và thêm flashlight/*.test.ts. Audit Three thật: camera dừng cách mặt tường .23m (Player radius .23) nhưng lens sâu .286m, 702 vertex đầu đèn xuyên tường; endpoint compact vẫn blocked nhưng code vẫn binary search giả định high an toàn. Cam .30m/lens cách .014m nhưng ray.near .018 bỏ qua mặt và beam dài12m. Kế hoạch: kiểm endpoint safe thật, chỉ binary search nếu high đã được chứng minh safe. Thêm các pose thu TOÀN rig về camera/đổi hướng nếu cần; không ẩn tay, không chỉ dời spotlight, không đổi material.side toàn world. Hữu hạn candidate được đánh giá clearance thật; cả trường hợp không có candidate an toàn phải xử lý bảo thủ không trả pose xuyên tường. Giữ palm/fingers trong frustum, far pose không đổi. Clip ray near epsilon nhỏ, length=max(0,nearestHit-safety), không min clamp vượt tường; light vẫn gắn lens, charge/intensity/direction xa không đổi. Có thể giảm shadow near từ .02 xuống .005 nếu cần nhưng phải test. Regression actual Three+PlayerController tại .23/.24/.25/.30/.325/.4m, tường front-facing có thickness.07, tường nghiêng và corner: vertex đầu đèn/hand front không xuyên, lens minclearance .018; beam không vượt nearest wall; far pose/toggle/crouch/replace/dispose không đổi. Có thể dùng candidate positions/rotations và cải thiện sample phủ hull trong scope, không thay hình tạo tay/ngón. Chỉ triển khai sau PASS. Mã hiện tại liên quan:
+  beam.userData.outlineParameters = { visible: false };
+
+  const origin = new THREE.Vector3();
+  const direction = new THREE.Vector3();
+  const localRay = new THREE.Vector3();
+  const quaternion = new THREE.Quaternion();
+  const raycaster = new THREE.Raycaster();
+  const hits: THREE.Intersection[] = [];
+  const cameraOrigin = new THREE.Vector3();
+  const probe = new THREE.Vector3();
+  const basePosition = new THREE.Vector3();
+  const baseRotation = new THREE.Euler();
+  const clearances = [new THREE.Vector3(0, 0, -0.186)];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    clearances.push(new THREE.Vector3(Math.cos(a) * 0.059, Math.sin(a) * 0.059, -0.188));
+  }
+  for (const z of [-0.075, 0.055]) {
+    for (const x of [0.03, 0.1]) {
+      for (const y of [-0.055, 0.05]) clearances.push(new THREE.Vector3(x, y, z));
+    }
+  }
+  for (const name of ['right-palm-forearm', 'right-sleeve-cuff', 'right-sleeve-stitched-seam']) {
+    const positions = (group.getObjectByName(name) as THREE.Mesh).geometry.getAttribute('position');
+    for (let i = 0; i < positions.count; i += 2) {
+      if (positions.getZ(i) > 0.14) clearances.push(new THREE.Vector3().fromBufferAttribute(positions, i));
+    }
+  }
+
+  let disposed = false;
+  let initialized = false;
+  let animationTime = 0;
+
+  function belongsToRig(object: THREE.Object3D) {
+    for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+      if (node === group) return true;
+    }
+    return false;
+  }
+
+  function opaqueVisible(object: THREE.Object3D) {
+    for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+      if (!node.visible) return false;
+    }
+    if (belongsToRig(object)) return false;
+    const material = (object as THREE.Mesh).material;
+    if (!material) return false;
+    return (Array.isArray(material) ? material : [material]).some(item => item.visible && (!item.transparent || item.opacity >= 0.95));
+  }
+
+  function refreshPose() {
+    lens.updateWorldMatrix(true, false);
+    lens.getWorldPosition(origin);
+    lens.getWorldQuaternion(quaternion);
+    direction.set(0, 0, -1).applyQuaternion(quaternion).normalize();
+  }
+
+  function firstOpaqueDistance() {
+    for (const hit of hits) {
+      if (opaqueVisible(hit.object)) return hit.distance;
+    }
+    return Infinity;
+  }
+
+  function contactPose(occluders: THREE.Object3D[]) {
+    if (!occluders.length) return;
+    basePosition.copy(group.position);
+    baseRotation.copy(group.rotation);
+    camera.getWorldPosition(cameraOrigin);
+    for (const object of occluders) {
+      if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
+    }
+    function place(amount: number, sign = 1, compact = false) {
+      const x = compact ? (sign > 0 ? 0.085 : -0.03) : sign > 0 ? 0.08 : -0.045;
+      const y = compact ? (sign > 0 ? -0.07 : -0.04) : -0.105;
+      const z = compact ? (sign > 0 ? -0.1 : -0.18) : -0.17;
+      const angle = baseRotation.y;
+      group.position.set(
+        THREE.MathUtils.lerp(basePosition.x, x, amount),
+        THREE.MathUtils.lerp(basePosition.y, y, amount),
+        THREE.MathUtils.lerp(basePosition.z, z, amount),
+      );
+      group.rotation.set(
+        baseRotation.x,
+        THREE.MathUtils.lerp(baseRotation.y, angle, amount),
+        THREE.MathUtils.lerp(baseRotation.z, -0.13, amount),
+      );
+      group.updateWorldMatrix(true, true);
+    }
+    function blocked(amount: number, sign = 1, compact = false) {
+      place(amount, sign, compact);
+      for (const clearance of clearances) {
+        probe.copy(clearance).applyMatrix4(group.matrixWorld).sub(cameraOrigin);
+        const distance = probe.length();
+        if (distance < 0.025) continue;
+        probe.multiplyScalar(1 / distance);
+        raycaster.near = 0.012;
+        raycaster.far = distance + 0.018;
+        raycaster.set(cameraOrigin, probe);
+        hits.length = 0;
+        raycaster.intersectObjects(occluders, true, hits);
+        if (firstOpaqueDistance() < distance + 0.018) return true;
+      }
+      return false;
+    }
+    if (!blocked(0)) return;
+    let sign = 1;
+    let compact = false;
+    if (blocked(1)) {
+      compact = true;
+      if (blocked(1, 1, true) && !blocked(1, -1, true)) sign = -1;
+    }
+    let low = 0;
+    let high = 1;
+    for (let step = 0; step < 7; step++) {
+      const mid = (low + high) / 2;
+      if (blocked(mid, sign, compact)) low = mid;
+      else high = mid;
+    }
+    place(Math.min(1, high + 0.012), sign, compact);
+  }
+
+  function clipBeam(occluders: THREE.Object3D[]) {
+    let length = 12;
+    for (const object of occluders) {
+      if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
+    }
+    raycaster.near = 0.018;
+    raycaster.far = length;
+    for (let sample = 0; sample < 13; sample++) {
+      if (sample === 0) localRay.set(0, 0, -1);
+      else {
+        const a = (((sample - 1) % 6) / 6) * Math.PI * 2;
+        const radius = sample <= 6 ? 0.085 : 0.16;
+        localRay.set(Math.cos(a) * Math.sin(radius), Math.sin(a) * Math.sin(radius), -Math.cos(radius));
+      }
+      localRay.applyQuaternion(quaternion).normalize();
+      raycaster.set(origin, localRay);
+      hits.length = 0;
+      raycaster.intersectObjects(occluders, true, hits);
+      for (const hit of hits) {
+        if (opaqueVisible(hit.object)) {
+          length = Math.min(length, Math.max(0.025, hit.distance - 0.03));
+          break;
+        }
+      }
+    }
+    return length;
+  }
+
+  const rig: FlashlightRig = {
+    group,
+    lens,
+    light,
+    update(_dt: number, context: FlashlightContext) {
+      if (disposed) return;
+      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead';
+      if (context.phase === 'playing' || !initialized) {
+        animationTime = context.time;
+        const moving = context.walking && !context.reducedMotion;
+        const sway = moving ? (context.sprinting ? 0.006 : 0.003) : 0;
+        const frequency = context.sprinting ? 12 : 8;
+        const replacementAge = context.time - context.torch.replacedAt;
+        const replace =
+          context.torch.replacedAt > 0 && replacementAge >= 0 && replacementAge < 0.65
+            ? Math.sin((replacementAge / 0.65) * Math.PI)
+            : 0;
+        group.position.set(
+          0.285 + Math.sin(animationTime * frequency * 0.5) * sway,
+          -0.235 + Math.sin(animationTime * frequency) * sway - (context.crouching ? 0.018 : 0) - replace * 0.035,
+          -0.53 + replace * 0.015,
+        );
+        group.rotation.set(0, 0, -0.13 + Math.sin(animationTime * frequency * 0.5) * sway);
+      }
+      const toggleAge = animationTime - context.torch.toggledAt;
+      const press = context.torch.toggledAt > 0 && toggleAge >= 0 && toggleAge < 0.22 ? Math.sin((toggleAge / 0.22) * Math.PI) : 0;
+      thumb.rotation.x = -0.04 * press;
+      powerSwitch.position.y = 0.037 - 0.0018 * press;
+      if (context.phase === 'playing' || !initialized) contactPose(context.occluders);
+      const charge = Number.isFinite(context.torch.charge) ? THREE.MathUtils.clamp(context.torch.charge, 0, 1) : 0;
+      const enabled = group.visible && context.torch.on && charge > 0;
+      const power = enabled ? Math.pow(charge, 0.65) : 0;
+      light.visible = enabled;
+      light.intensity = 420 * power;
+      emitter.emissiveIntensity = 0.9 * power;
+      refreshPose();
+      const length = enabled ? clipBeam(context.occluders) : 0;
+      beam.visible = enabled && length > 0.08;
+      beam.scale.setScalar(Math.max(0.001, length));
+      beamMaterial.uniforms.uLength.value = length;
+      beamMaterial.uniforms.uPower.value = power;
+      beamMaterial.uniforms.uTime.value = animationTime;
+      initialized = true;
+    },
+    getLensPose() {
+      refreshPose();
+      return { position: [origin.x, origin.y, origin.z], direction: [direction.x, direction.y, direction.z] };
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      light.visible = false;
+      light.intensity = 0;
+      group.removeFromParent();
+      light.dispose();
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      paint.dispose();
+      toonRamp.dispose();
+    },
+
+TASK 3: PRE_MGL_VIS_04B. Owner04 chỉ ui/index.ts. Runtime gọi ui.update mọi frame; actionContainer.replaceChildren vô điều kiện làm node button focused bị xóa. Kế hoạch cache signature gồm prompt targetID + label + ordered actions, chỉ rebuild container khi signature thay đổi; identical prompt giữ DOM identity/focus. Null prompt phải xóa đúng và reset cache; label/action/target đổi phải cập nhật aria và action thật. Không đổi nội dung/ngôn ngữ/style/callback. Hãy xem Prompt shape trong contracts rồi điều chỉnh field thật (id hay targetId); không sửa contracts. Root/05 E2E riêng bên dưới. Mã hiện tại:
+import './style.css';
+import type { GameUI, InteractionAction, UICallbacks, UISnapshot } from '../contracts';
+
+const ACTION_LABELS: Record<InteractionAction, string> = {
+  inspect: 'Quan sát',
+  open: 'Mở cửa',
+  close: 'Đóng cửa',
+  use: 'Sử dụng',
+};
+
+const MARKUP = `
+  <section class="mgl-screen mgl-menu" data-panel="menu" aria-labelledby="mgl-title" hidden>
+    <div class="mgl-menu-card">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> HỒ SƠ ĐÊM · 01</p>
+      <h1 id="mgl-title">MA GIẤU — LẠC</h1>
+      <p class="mgl-lede">Con đường lạ dừng lại bên cổng tre. Trong xóm vắng, có tiếng trẻ con đang đếm.</p>
+      <div class="mgl-menu-actions" role="group" aria-label="Bắt đầu hoặc tiếp tục trò chơi">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="start">Bắt đầu</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="continue" aria-describedby="mgl-continue-hint">Tiếp tục</button>
+      </div>
+      <p class="mgl-button-hint" id="mgl-continue-hint" data-value="continue-hint">Chưa có điểm kiểm tra để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title">ĐIỀU KHIỂN</p>
+      <p class="mgl-controls-copy">WASD di chuyển <span aria-hidden="true">·</span> Chuột nhìn quanh <span aria-hidden="true">·</span> Shift chạy <span aria-hidden="true">·</span> E tương tác</p>
+      <p class="mgl-controls-copy">F bật/tắt đèn pin <span aria-hidden="true">·</span> Q hé cửa <span aria-hidden="true">·</span> R thay pin <span aria-hidden="true">·</span> J nhật ký <span aria-hidden="true">·</span> Esc tạm dừng</p>
+      <p class="mgl-offline-note">TRẢI NGHIỆM NGOẠI TUYẾN</p>
+    </div>
+  </section>
+
+  <section class="mgl-hud" data-panel="playing" aria-label="Thông tin trong trò chơi" hidden>
+    <header class="mgl-objective" aria-labelledby="mgl-objective-label">
+      <p class="mgl-eyebrow" id="mgl-objective-label">MỤC TIÊU HIỆN TẠI</p>
+      <p class="mgl-objective-text" data-value="objective"></p>
+    </header>
+    <div class="mgl-hud-topline" aria-hidden="true"><span data-value="title">MA GIẤU — LẠC</span><span class="mgl-live-mark">ĐANG THEO DÕI</span></div>
+    <div class="mgl-prompt" data-value="prompt" aria-live="polite" aria-atomic="true" hidden>
+      <p class="mgl-prompt-label" data-value="target-label"></p>
+      <div class="mgl-prompt-actions" data-value="prompt-actions"></div>
+    </div>
+    <aside class="mgl-controls" aria-label="Phím điều khiển">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span>
+      <span>Chuột nhìn quanh</span>
+      <span><kbd>Shift</kbd> Chạy</span>
+      <span><kbd>E</kbd> Tương tác</span>
+      <span><kbd>Q</kbd> Hé cửa khi đang nhìn cửa</span>
+      <span><kbd>F</kbd> Đèn pin</span>
+      <span><kbd>Esc</kbd> Tạm dừng</span>
+    </aside>
+    <button class="mgl-pause-button" type="button" data-ui-action="pause" aria-label="Tạm dừng trò chơi">Tạm dừng</button>
+    <p class="mgl-message" data-value="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="paused" aria-labelledby="mgl-pause-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TẠM DỪNG</p>
+      <h2 id="mgl-pause-title">Làng vẫn im lặng.</h2>
+      <p class="mgl-dialog-copy">Tiến độ được giữ tại điểm kiểm tra gần nhất.</p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Tùy chọn tạm dừng">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="resume">Tiếp tục chơi</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+      <p class="mgl-button-hint">Nhấn Esc để tiếp tục.</p>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="dead" aria-labelledby="mgl-dead-title" hidden>
+    <div class="mgl-dialog" role="alert">
+      <p class="mgl-eyebrow mgl-eyebrow-danger"><span class="mgl-mark" aria-hidden="true"></span> BỊ TÌM THẤY</p>
+      <h2 id="mgl-dead-title">Đêm chưa kết thúc.</h2>
+      <p class="mgl-dialog-copy" data-value="death-reason"></p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Thử lại hoặc thoát">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="ending" aria-labelledby="mgl-ending-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TRỜI SẮP SÁNG</p>
+      <h2 id="mgl-ending-title">Con đường đã mở.</h2>
+      <p class="mgl-dialog-copy">Đêm giữ lại những điều An đã tìm thấy.</p>
+      <button class="mgl-button mgl-button-primary" type="button" data-ui-action="menu">Về màn hình chính</button>
+    </div>
+  </section>
+
+  <p class="mgl-toast" data-value="toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+`;
+
+export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI {
+  const root = document.createElement('div');
+  root.className = 'mgl-ui';
+  root.innerHTML = MARKUP;
+  container.append(root);
+
+  const panel = (name: string) => root.querySelector<HTMLElement>(`[data-panel="${name}"]`)!;
+  const value = (name: string) => root.querySelector<HTMLElement>(`[data-value="${name}"]`)!;
+  const panels = {
+    menu: panel('menu'),
+    playing: panel('playing'),
+    paused: panel('paused'),
+    dead: panel('dead'),
+    ending: panel('ending'),
+  };
+  const continueButton = root.querySelector<HTMLButtonElement>('[data-ui-action="continue"]')!;
+  const actionContainer = value('prompt-actions');
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastPhase: UISnapshot['state']['phase'] | undefined;
+
+  function handleClick(event: MouseEvent) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('button[data-ui-action]');
+    if (!button || button.disabled) return;
+    switch (button.dataset.uiAction) {
+      case 'start': callbacks.onStart(); break;
+      case 'continue': callbacks.onContinue(); break;
+      case 'resume': callbacks.onResume(); break;
+      case 'pause': callbacks.onPause(); break;
+      case 'retry': callbacks.onRetry(); break;
+      case 'menu': callbacks.onMenu(); break;
+      case 'interact': {
+        const action = button.dataset.interactionAction as InteractionAction | undefined;
+        if (action && Object.hasOwn(ACTION_LABELS, action)) callbacks.onInteract(action);
+        break;
+      }
+    }
+  }
+
+  root.addEventListener('click', handleClick);
+
+  return {
+    update(snapshot: UISnapshot) {
+      const phase = snapshot.state.phase;
+      root.dataset.phase = phase;
+      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = phase !== name;
+
+      if (phase !== lastPhase && phase !== 'playing') {
+        panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
+      }
+      lastPhase = phase;
+
+      continueButton.disabled = !snapshot.canContinue;
+      continueButton.setAttribute('aria-disabled', String(!snapshot.canContinue));
+      value('continue-hint').textContent = snapshot.canContinue
+        ? 'Tiếp tục sẽ mở điểm kiểm tra đã lưu.'
+        : 'Chưa có điểm kiểm tra để tiếp tục.';
+      value('title').textContent = snapshot.title.trim() || 'MA GIẤU — LẠC';
+      value('objective').textContent = snapshot.objective.trim() || 'Quan sát con đường phía trước.';
+      const prompt = snapshot.prompt;
+      value('prompt').hidden = !prompt;
+      value('target-label').textContent = prompt?.label ?? '';
+      actionContainer.replaceChildren();
+      for (const action of prompt?.actions ?? []) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'mgl-interact-button';
+        button.dataset.uiAction = 'interact';
+        button.dataset.interactionAction = action;
+        button.setAttribute('aria-label', `${prompt?.label ?? 'Mục tiêu'}: ${ACTION_LABELS[action]} (E)`);
+        button.innerHTML = `<kbd aria-hidden="true">E</kbd><span>${ACTION_LABELS[action]}</span>`;
+        actionContainer.append(button);
+      }
+
+      value('death-reason').textContent = snapshot.state.deathReason || 'Lần này chưa thoát được. Hãy thử lại từ điểm kiểm tra.';
+      const message = value('message');
+      message.textContent = snapshot.message ?? '';
+      message.hidden = !snapshot.message;
+    },
+
+    toast(message: string) {
+      const toast = value('toast');
+      toast.textContent = message;
+      toast.hidden = !message;
+      if (toastTimer) clearTimeout(toastTimer);
+      if (message) toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    },
+
+    dispose() {
+      root.removeEventListener('click', handleClick);
+      if (toastTimer) clearTimeout(toastTimer);
+      root.remove();
+    },
+  };
+}
+CONTRACTS:
+import type * as THREE from 'three';
+
+export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
+export type LandmarkId = typeof LANDMARK_ORDER[number];
+
+export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
+export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+
+export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
+export type DoorId = 'village-gate' | 'house-front';
+export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
+
+export interface DoorState {
+  open: boolean;
+}
+
+export interface GhostState {
+  phase: GhostPhase;
+  anchorId: string | null;
+}
+
+export interface RunState {
+  phase: GamePhase;
+  completedLandmarks: LandmarkId[];
+  clues: string[];
+  checkpoint: CheckpointId;
+  doors: Record<DoorId, DoorState>;
+  ghost: GhostState;
+  playTimeSeconds: number;
+  deathReason: string | null;
+}
+
+export interface SaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  state: RunState;
+}
+
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
+
+export interface PlayerSpawn {
+  position: [number, number, number];
+  yaw: number;
+  pitch: number;
+  crouching: boolean;
+}
+
+export interface InteractionTarget {
+  id: string;
+  label: string;
+  actions: InteractionAction[];
+  object: THREE.Object3D;
+  position: THREE.Vector3;
+  reach?: number;
+}
+
+export interface WorldContext {
+  state: Readonly<RunState>;
+  time: number;
+  peekingDoorId?: DoorId | null;
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
+}
+
+export interface GameWorld {
+  scene: THREE.Scene;
+  spawn: PlayerSpawn;
+  targets: InteractionTarget[];
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+  update(dt: number, context: WorldContext): void;
+  dispose(): void;
+}
+
+export interface GameSettings {
+  volume: number;
+  muted: boolean;
+  sensitivity: number;
+  reducedMotion: boolean;
+}
+
+export interface InteractionPrompt {
+  target: string;
+  label: string;
+  actions: InteractionAction[];
+}
+
+export interface UISnapshot {
+  state: Readonly<RunState>;
+  settings: GameSettings;
+  canContinue: boolean;
+  title: string;
+  objective: string;
+  prompt?: InteractionPrompt;
+  message?: string;
+}
+
+export interface UICallbacks {
+  onStart(): void;
+  onContinue(): void;
+  onResume(): void;
+  onPause(): void;
+  onInteract(action?: InteractionAction): void;
+  onRetry(): void;
+  onMenu(): void;
+}
+
+export interface GameUI {
+  update(snapshot: UISnapshot): void;
+  toast(message: string): void;
+  dispose(): void;
+}
+
+export type AudioCueId = 'engine-stall' | 'night-ambience' | 'footstep' | 'interact' | 'torch-toggle' | 'map-found';
+
+export interface GameAudio {
+  start(): Promise<void> | void;
+  cue(id: AudioCueId, position?: [number, number, number]): void;
+  setPaused(paused: boolean): void;
+  setVolume(volume: number, muted: boolean): void;
+  dispose(): void;
+}
+
+
+TASK 4: PRE_MGL_VIS_02R. Owner02 chỉ main.ts + nếu cần core/state.test.ts để chứng minh retry function nhận paused. UI có Retry trong paused nhưng onRetry guard dead-only, vô hiệu. Sửa surgical guard cho phép dead hoặc paused, begin(retryFromCheckpoint(state)) giữ nguyên. Không đổi save schema/key, checkpoint hoặc luật gameplay. Giữ clue đã earn; doors/torch spawn theo checkpoint cùng logic Retry dead. Global grep callback consumers và full typecheck/tests. Runtime E2E thực qua paused Retry bên dưới. Mã:
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    peekingDoorId = null;
+    world.update(0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh);
+    },
+    onContinue() {
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state));
+    },
+    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying() || !promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        peekingDoorId = null;
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save();
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (state.phase !== 'dead') return;
+      begin(retryFromCheckpoint(state));
+    },
+    onMenu() {
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+
+  function onKeyDown(event: KeyboardEvent) {
+CORESTATE:
+import {
+  LANDMARK_ORDER,
+  type CheckpointId,
+  type DoorId,
+  type DoorState,
+  type GamePhase,
+  type GhostPhase,
+  type GhostState,
+  type LandmarkId,
+  type RunState,
+  type SaveData,
+} from '../contracts';
+
+export const SAVE_KEY = 'ma-giau-lac-save-v1';
+const PRODUCT_ID = 'ma-giau-lac';
+const SAVE_VERSION = 1;
+const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
+const GAME_PHASES: GamePhase[] = ['menu', 'playing', 'paused', 'dead', 'ending'];
+const GHOST_PHASES: GhostPhase[] = ['hidden', 'approaching', 'warning', 'exposed', 'caught'];
+
+function freshDoors(): Record<DoorId, DoorState> {
+  return {
+    'village-gate': { open: false },
+    'house-front': { open: false },
+  };
+}
+
+export function createRunState(): RunState {
+  return {
+    phase: 'menu',
+    completedLandmarks: [],
+    clues: [],
+    checkpoint: 'gate',
+    doors: freshDoors(),
+    ghost: { phase: 'hidden', anchorId: null },
+    playTimeSeconds: 0,
+    deathReason: null,
+  };
+}
+
+function cloneRunState(state: RunState): RunState {
+  return {
+    ...state,
+    completedLandmarks: [...state.completedLandmarks],
+    clues: [...state.clues],
+    doors: {
+      'village-gate': { ...state.doors['village-gate'] },
+      'house-front': { ...state.doors['house-front'] },
+    },
+    ghost: { ...state.ghost },
+  };
+}
+
+export function makeRunSave(state: RunState): SaveData {
+  return { product: PRODUCT_ID, version: SAVE_VERSION, state: cloneRunState(state) };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(item => typeof item === 'string' && item.length > 0);
+}
+
+function isDoorState(value: unknown): value is DoorState {
+  return isRecord(value) && typeof value.open === 'boolean';
+}
+
+function isGhostState(value: unknown): value is GhostState {
+  return isRecord(value)
+    && typeof value.phase === 'string'
+    && GHOST_PHASES.includes(value.phase as GhostPhase)
+    && (value.anchorId === null || typeof value.anchorId === 'string');
+}
+
+function expectedCheckpoint(completed: LandmarkId[]): CheckpointId | null {
+  if (completed.length === 0) return 'gate';
+  return completed[completed.length - 1] ?? 'gate';
+}
+
+function isRunState(value: unknown): value is RunState {
+  if (!isRecord(value)) return false;
+  if (typeof value.phase !== 'string' || !GAME_PHASES.includes(value.phase as GamePhase)) return false;
+  if (!Array.isArray(value.completedLandmarks) || value.completedLandmarks.length > LANDMARK_ORDER.length) return false;
+  const completed = value.completedLandmarks;
+  if (!completed.every((item, index) => item === LANDMARK_ORDER[index])) return false;
+  if (!isStringArray(value.clues) || new Set(value.clues).size !== value.clues.length) return false;
+  if (typeof value.checkpoint !== 'string') return false;
+  const checkpoint = value.checkpoint as CheckpointId;
+  const expected = expectedCheckpoint(completed as LandmarkId[]);
+  if (checkpoint !== expected && !(checkpoint === 'shrine' && completed.length === LANDMARK_ORDER.length)) return false;
+  const doors = value.doors;
+  if (!isRecord(doors) || !DOOR_IDS.every(id => isDoorState(doors[id]))) return false;
+  if (!isGhostState(value.ghost)) return false;
+  if (typeof value.playTimeSeconds !== 'number' || !Number.isFinite(value.playTimeSeconds) || value.playTimeSeconds < 0) return false;
+  return value.deathReason === null || typeof value.deathReason === 'string';
+}
+
+export function parseRunSave(text: string): SaveData | null {
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (!isRecord(parsed) || parsed.product !== PRODUCT_ID || parsed.version !== SAVE_VERSION || !isRunState(parsed.state)) return null;
+    return { product: PRODUCT_ID, version: SAVE_VERSION, state: cloneRunState(parsed.state) };
+  } catch {
+    return null;
+  }
+}
+
+export function loadRunSave(): SaveData | null {
+  try {
+    const text = globalThis.localStorage?.getItem(SAVE_KEY);
+    return text === null || text === undefined ? null : parseRunSave(text);
+  } catch {
+    return null;
+  }
+}
+
+export function storeRunSave(state: RunState): boolean {
+  try {
+    globalThis.localStorage?.setItem(SAVE_KEY, JSON.stringify(makeRunSave(state)));
+    return !!globalThis.localStorage;
+  } catch {
+    return false;
+  }
+}
+
+export function retryFromCheckpoint(state: RunState): RunState {
+  const retry = cloneRunState(state);
+  retry.phase = 'playing';
+  retry.doors = freshDoors();
+  retry.ghost = { phase: 'hidden', anchorId: null };
+  retry.deathReason = null;
+  return retry;
+}
+
+
+TASK 5: PRE_MGL_VIS_QA_UI. Owner05 tests/e2e/ma-giau-lac/**, chỉ sau04B/02R fix; không runtime/config. Bổ sung vào E2E đã pre-PASS (09-qa-pre-review.md): (1) Start đi W đến cổng thật, focus prompt Mở cửa bằng DOM focus (chỉ điều hướng, không state mutation), lưu ElementHandle, đợi 2 RAF+200ms rồi12RAF, assert cùng node connected/focused; Enter kích hoạt mở cửa thật/save.open=true. (2) Pause qua Escape sau khi mở cổng đã earn, Tab từ Resume sang Retry, giữ focus qua12RAF, Enter; assert paused ẩn, playing hiện, canvas focused và save doors reset closed trong cùng checkpoint gate. Chỉ đọc save, không giả checkpoint. Không ảnh/trace/video trong suite này, root chụp ảnh thật tự xem riêng. Tất cả final E2E chỉ chạy sau SOURCE FREEZE; reuse Vite5173. Không tự ký Gate.
+
+Trả lời đúng 5 dòng verdict có ID trước, sau đó nhận xét thiết yếu. Không gọi tool hoặc để verdict đến lượt sau. Không coi thiếu repo access là blocker vì toàn bộ mã cần thiết đã cung cấp. Nếu thật sự thiếu dữ kiện cần thiết hãy nêu cụ thể; tránh suy đoán lỗi vô căn cứ.

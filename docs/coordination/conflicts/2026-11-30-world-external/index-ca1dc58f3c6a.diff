@@ -1,0 +1,50 @@
+--- docs/coordination/visual-review/mgl-vis-01/gate03i-handoff/index.ts.after
++++ src/ma-giau-lac/world/index.ts
+@@ -809,11 +809,11 @@
+     candleFlame.castShadow = false;
+     candleFlame.userData.outlineParameters = { visible: false };
+   }
+-  const altarGlow = new THREE.PointLight(0xffa44c, 8.5, 2.8, 2);
++  const altarGlow = new THREE.PointLight(0xffad58, 12.0, 6.5, 1.4);
+   altarGlow.name = 'house-altar-candle-glow';
+-  altarGlow.position.set(0, 1.38, 0.12);
++  altarGlow.position.set(0, 1.42, 0.25);
+   altar.add(altarGlow);
+-  lanternLights.push({ light: altarGlow, base: 8.5, phase: 2.6 });
++  lanternLights.push({ light: altarGlow, base: 12.0, phase: 2.6 });
+ 
+   box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
+   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+@@ -835,11 +835,11 @@
+     box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
+   }
+ 
+-  const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
++  const interiorGlow = new THREE.PointLight(0xffb46b, 10.5, 10.0, 1.4);
+   interiorGlow.name = 'house-interior-ambient-glow';
+-  interiorGlow.position.set(0, 2.35, 0.2);
++  interiorGlow.position.set(0, 2.45, -0.4);
+   house.add(interiorGlow);
+-  lanternLights.push({ light: interiorGlow, base: 7.5, phase: 1.1 });
++  lanternLights.push({ light: interiorGlow, base: 10.5, phase: 1.1 });
+ 
+   const hauntedAlcove = new THREE.Group();
+   hauntedAlcove.name = 'house-haunted-alcove';
+@@ -964,11 +964,14 @@
+   box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofFrontZ - 0.02], bamboo, house);
+   box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofBackZ - 0.02], bamboo, house);
+ 
+-  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
+-  const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);
++  const porchLampX = -porchColumnInnerX - 0.18;
++  const porchLampZ = houseFrontZ + 0.58;
++  const porchLamp = buildOilLantern('house-porch-oil-lantern', [porchLampX, porchBeamY - 0.36, porchLampZ], house);
++  cylinder('house-porch-oil-lantern-hanger', 0.008, 0.008, 0.18, [porchLampX, porchBeamY - 0.12, porchLampZ], rustedIron, house, 6);
++  const porchLight = new THREE.PointLight(0xff9c3f, 7.5, 7.2, 1.5);
+   porchLight.name = 'house-porch-oil-lantern-glow';
+   porchLamp.add(porchLight);
+-  lanternLights.push({ light: porchLight, base: 12.5, phase: 1.9 });
++  lanternLights.push({ light: porchLight, base: 7.5, phase: 1.9 });
+ 
+   const jarProfile = [
+     new THREE.Vector2(0.13, 0.01),

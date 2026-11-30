@@ -1,0 +1,336 @@
+Bạn là Claude reviewer độc lập của MA GIẤU — LẠC. Chỉ đọc văn bản qua stdin, không dùng công cụ hoặc sửa tệp. Đây là review bản THIẾT KẾ NỘI DUNG, chưa phải nghiệm thu code/ảnh/âm thanh hay ký Gate.
+Task MGL-NAR-01: spec truyện, 3 vật chứng liên kết, lời Việt, câu đố tên và kết thúc. Dàn ý đã được Claude PASS trước viết. Sau đó 01↔09 phản biện, bản chốt và biên bản được cung cấp bên dưới.
+Hãy kiểm tra: 1) chuỗi suy luận đủ và duy nhất, từng mảnh cần thiết, không spoiler; 2) nhân quả, thời gian, vì sao vật chứng/bài vị tồn tại; 3) văn Việt tự nhiên, 1–2 câu≤140 ký tự mỗi toast/nhắc, mỗi HUD<22 từ, phân biệt bản đọc giấy dài với toast; 4) không đưa cơ chế mới hoặc softlock chưa có cách giải vào nhánh tên sai; 5) bối cảnh nhà cột bê tông cũ mốc, mái dốc xà lộ tối, xe kéo gỗ, giấy dó, đèn dầu và phong cách toon/sepia→đen; 6) tách thiết kế với runtime chưa có, không vượt Gate2 đang BLOCKED.
+Bất biến: tuyến gate→well→communal-yard→pond/nhà2phòng→shrine→exit; 3 clues phải theo thứ tự; đủ3 mới chọn tên; sai tên dùng săn chuẩn, khoá chọn đến khi thực sự thoát, không bắt tức thời; đúng tên mở cổng, đi qua cổng mới ending; giếng tutorial không chết. Ma: 4 điểm che kín+ngoài frustum12° mới đổi chỗ, bị nhìn dừng tối đa2s rồi lùi≤0.8m/s nếu có đường, không tấn công lúc bị nhìn. Săn cảnh báo≥5m,≥3s, bắt≤1.1m khi khuất. Cửa0/18/90°, E huỷQ, Q bỏ qua khi mở. Save ma-giau-lac-save-v1 không đổi. Không thay đổi các ngưỡng này.
+Chỉ báo lỗi có căn cứ thuộc spec với mục/dòng nếu có, nguyên nhân và tiêu chí sửa. Phân biệt lỗi chặn với gợi ý văn phong. Không đòi triển khai runtime/ảnh/audio trong task thiết kế. Không coi tests/typecheck là chứng minh chất lượng truyện. Kết luận cuối phải là PASS hoặc BLOCKED cho bản nội dung này; nếu PASS ghi rõ không phải nghiệm thu gameplay/Gate.
+
+
+BẢN SPEC CHỐT, SHA256 27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6
+001: # MA GIẤU — LẠC: nội dung truyện, vật chứng và lời hiển thị
+002: 
+003: - **Task:** `MGL-NAR-01` · Ngày: 2026-11-30 · Chủ trì: Lead `01`.
+004: - **Trạng thái:** Bản thiết kế để review; chưa được đưa vào game, chưa ký duyệt Gate nào.
+005: - **Đầu vào:** Dàn ý riêng của task đã được Claude review `PASS`, ghi trong `docs/coordination/TASK-LEDGER.md` trước khi viết.
+006: - **Phạm vi:** Truyện, câu chữ và điều kiện tiết lộ; không thay runtime, hợp đồng, save, cảnh hay âm thanh.
+007: 
+008: ## 1. Ý tưởng và thứ tự tài liệu
+009: 
+010: An bước qua cổng tre để tìm đường ra khỏi xóm. Trong những căn nhà tối, một đứa trẻ vẫn đếm cho cuộc trốn tìm không ai quay lại kết thúc. Muốn mở lối ra, An phải tìm đúng đứa đang trốn, ghép tên thật của nó từ ba vật chứng và gọi tên ấy tại miếu.
+011: 
+012: Nỗi sợ đi từ cảm giác có người cùng đường đến nhận ra tiếng đếm đang chờ chính mình. Điểm kết là một lời đáp muộn, kiệm lời, không có bài giảng về sự tích.
+013: 
+014: Đây là câu chuyện hư cấu của game. Tên người, xóm và luật hồn ma không đại diện cho một tín ngưỡng hay nghi thức phổ quát của người Việt.
+015: 
+016: `AGENTS.md` hiện hành và `docs/ARCHITECTURE.md` có ưu tiên khi khác với bản thiết kế/kế hoạch 29/11. Bản bổ sung này dùng **nhà cột cao bê tông cũ mốc nứt trên đế đá loe, mái dốc xà lộ tối màu xiêu vẹo**, cổng tre mục, xe kéo gỗ gãy, giấy dó và đèn dầu.
+017: 
+018: Lớp hình ảnh: 3D toon / graphic-novel kinh dị; viền mực đen toàn cảnh, sáng tối thành mảng, đèn pin chủ đạo, sepia ở vùng sáng rồi gần đen ngoài chùm đèn. Những mô tả này là yêu cầu cho triển khai sau, chưa phải bằng chứng hình ảnh đã đạt.
+019: 
+020: Danh sách phải rà để loại khỏi chỉ dẫn dựng cảnh và chữ mới: nhà tranh, mái rơm làm kiến trúc chủ đạo, vách bùn trát rơm, xe máy/xe cơ giới, chrome bóng, nhựa, biển điện, đèn LED, PBR mềm. Việc liệt kê tại đây là checklist cấm, không phải đạo cụ yêu cầu.
+021: 
+022: ## 2. Sự thật dành riêng cho người thiết kế
+023: 
+024: **Không đưa nguyên mục này vào HUD, nhật ký hoặc lời mở đầu.**
+025: 
+026: Đứa trẻ là **Trần Văn Lâm**, tên ở nhà **Cò**, em út của Văn Lộc. Hai anh em chơi trốn tìm gần giếng. Cò chạy về căn nhà bên ao, trốn dưới phản gian trong trong lúc anh còn đếm ngoài sân.
+027: 
+028: Đêm ấy nước dâng. Người lớn lo đưa người ra đình, tưởng hai anh em đã đi cùng nhau. Cò vẫn chờ anh tìm; khi nước vào nhà, không ai quay lại kịp. Người sống từng biết tên thật của nó và đã lập bài vị. Rồi xóm tản mác; nước và thời gian xóa mất nét tên trên gỗ, không còn ai ở lại gọi đứa đang trốn. Tên đã mất nét ở hiện tại, không phải người trong xóm chưa từng biết tên.
+029: 
+030: Thực thể lặp cả hai vai: nó đếm như người anh rồi lại chờ như đứa em đang trốn, kéo người lạc đường vào vai người đi tìm. Nó vừa mong được gọi đúng tên, vừa không cho ai bỏ đi trước lúc tìm thấy mình. Chọn sai khiến nó cảm thấy mình lại bị quên; chọn đúng chấm dứt cuộc chơi, mở cổng ra đường lớn.
+031: 
+032: Không dựng cái chết của trẻ trên màn hình. Dấu nước cũ, phản gỗ và những câu chữ đứt quãng gợi sự việc; không có cảnh bạo lực hay xác trẻ để thay cho kể chuyện.
+033: 
+034: Ba vật chứng là ba lần kiểm tra/đọc ở dấu mốc, không thêm kho đồ, chìa khóa, vật phẩm hiến tế hoặc nhiệm vụ phụ. Họa đồ ở mở đầu chỉ chỉ đường, không phải vật chứng ghép tên thứ tư.
+035: 
+036: ## 3. Nhịp tuyến và cách đặt cảnh
+037: 
+038: Mốc 20–30 phút là **mục tiêu thiết kế chưa đo bằng playtest**. Khoảng thời gian dưới đây dành cho tìm đường, quan sát và tránh ma, không phải yêu cầu khóa người chơi chờ hết giờ hoặc kéo dài câu thoại.
+039: 
+040: | Khu / nhịp dự kiến | Hành động và hình ảnh chủ đạo | Điều được tiết lộ | Âm thanh/phụ đề dự kiến |
+041: | --- | --- | --- | --- |
+042: | `gate` · 2–3 phút | Đọc họa đồ trên xe kéo gỗ gãy; qua cổng tre theo dải vải | Có giếng làng; chưa biết tên hay tai nạn | Tiếng đếm nhỏ; phụ đề `[Tiếng trẻ đếm ở cuối ngõ]` |
+043: | `well` · 4–5 phút | Rọi dưới gờ giếng, đọc mảnh giấy, quan sát bóng trẻ trong lần hướng dẫn | Đứa đang chơi là Cò, con út; chưa biết họ/tên thật | Câu trẻ `Cò trốn kỹ lắm.` cùng phụ đề và mảnh giấy có chữ Cò |
+044: | `communal-yard` · 4–6 phút | Đọc tờ tìm trẻ ở mái hiên đình; có vòng tránh quanh sân | Cò thuộc nhà họ Trần, bên ao; có người từng tìm nó | Ván hiên kêu; nhịp săn có tín hiệu chữ và âm thanh |
+045: | `pond` / nhà · 5–8 phút | Qua hiên cột mốc; mở cửa, đọc giấy trên phản gian trong | Tên hai anh em và thứ bậc; dấu nước gợi chuyện đã xảy ra | Một giọt nước lặp lại, rồi ngừng khi đọc xong; không thay cảnh báo săn |
+046: | `shrine` · 3–5 phút | Xem ba vật chứng đã có, chọn tên ở bài vị | Ghép đủ danh tính, đối diện chuyện bị bỏ quên | Đúng: tiếng đếm dừng; sai: dùng cảnh báo săn chuẩn |
+047: | `exit` · 2–3 phút | Rời miếu theo đèn dầu, đi qua cổng đã mở | Cuộc chơi kết thúc khi An thật sự ra khỏi xóm | Gió và tiếng bước chân; câu đáp cuối chỉ hiện sau khi qua cổng |
+048: 
+049: Tổng nhịp dự kiến là 20–30 phút. Lượt chọn sai, chết hoặc đọc lại có thể làm dài hơn; không cam kết thời lượng cho từng người chơi.
+050: 
+051: Mỗi đoạn chỉ có một hướng tiến chính, được dẫn bằng đèn dầu thấp và dải vải bạc màu. Đường vòng dùng cho quan sát/rút lui phải nối trở lại tuyến; không giấu manh mối bắt buộc trong nhánh không có dấu hiệu.
+052: 
+053: Nhà bên ao có hai phòng chơi được: gian ngoài với bàn thờ leo lét, gian trong có phản và giấy ghi hai anh em. Chữ trên giấy phải đọc được ở lớp đọc văn bản; không buộc giải nét mực nhỏ trên texture trong bóng tối.
+054: 
+055: Vệt nước trên cột và chân phản là nền kể chuyện, không được tự tính thành clue mới. Không cần nhìn đúng một góc camera hoặc nghe một tiếng rất nhỏ để ghi nhận dấu mốc.
+056: 
+057: Mọi tiếng, phụ đề, cảnh và tương tác mới trong bảng là **đề xuất chưa sản xuất**. Nội dung người chơi thấy được quy định tiếp ở mục 4–7.
+058: 
+059: ## 4. Ba vật chứng và suy luận tên
+060: 
+061: Các ID dưới đây là **ID đề xuất thiết kế**, chưa thêm vào `contracts.ts` hay `RunState`. Lead `02` phải chốt tương thích trước khi Lead `01` tạo dữ liệu runtime.
+062: 
+063: | Dấu mốc | ID đề xuất | Vật mang tin / điều kiện được đọc và nhận | Thông tin riêng |
+064: | --- | --- | --- | --- |
+065: | `well` | `clue-well-youngest` | Mảnh giấy gấp mắc dưới gờ giếng khô; đọc khi giếng là mốc kế tiếp | Cò là người em út trong cuộc chơi |
+066: | `communal-yard` | `clue-yard-household` | Tờ tìm trẻ dưới hiên đình; phải hoàn tất giếng | Cò thuộc họ Trần, nhà bên ao |
+067: | `pond` | `clue-pond-brothers` | Giấy ghi hai anh em trên phản gian trong; phải hoàn tất sân đình | Văn Lộc là anh, Văn Lâm là em |
+068: 
+069: ### 4.1. Chữ trên vật chứng
+070: 
+071: Mỗi khối trích dẫn là toàn bộ chữ đọc được của đúng vật chứng, chỉ hiện ở lớp đọc chủ động hoặc nhật ký sau khi đủ điều kiện. Không đổ cả khối lên toast/HUD lúc người chơi di chuyển. Toast nhận giấy chỉ dùng câu `Đã ghi lại lời trên giấy.` Chỗ rách và vết ẩm không che chữ bắt buộc để suy luận.
+072: 
+073: **Giếng — mảnh giấy của hai anh em:**
+074: 
+075: > Cò là út, được trốn trước.
+076: > Anh đếm đủ rồi phải tìm em.
+077: 
+078: Lúc đọc lần đầu, bóng trẻ ở xa nói `Cò trốn kỹ lắm.` Phụ đề phải hiện cả khi tắt tiếng; câu này xác nhận Cò là đứa đang chơi, không chứa thông tin ghép tên ngoài vật chứng giếng.
+079: 
+080: **Sân đình — tờ tìm trẻ:**
+081: 
+082: > Tìm thằng Cò, con nhà họ Trần, ở bên ao.
+083: > Nhà họ Lê đã đủ người. Nhà họ Trần còn thiếu một đứa.
+084: 
+085: Tờ giấy nằm dưới mái hiên, chữ tìm trẻ còn rõ. Nhà họ Lê là chi tiết dễ lẫn với lựa chọn sai tại miếu, đồng thời có câu loại trừ ngay trên cùng tờ giấy.
+086: 
+087: **Nhà bên ao — giấy ghi hai anh em:**
+088: 
+089: > Văn Lộc, nhớ trông em Văn Lâm.
+090: > Nước lên thì dắt em đi cùng, đừng để em ở lại.
+091: 
+092: Giấy không có họ; nguồn nhà họ Trần là vật chứng sân đình và việc lần đúng đường tới căn nhà bên ao. Không thêm bảng tên đầy đủ ngoài cửa hoặc chữ đáp án trên bàn thờ.
+093: 
+094: ### 4.2. Nhật ký sau khi nhận từng vật chứng
+095: 
+096: | Đã nhận | Một mục nhật ký được thêm | Điều chưa được nói |
+097: | --- | --- | --- |
+098: | Chỉ giếng | `Cò là em út. Nó vẫn đợi người đi tìm.` | Họ Trần, Văn Lâm, nhà bên ao và chuyện nước dâng |
+099: | Giếng + sân đình | `Cò thuộc nhà họ Trần, ở bên ao. Tờ tìm trẻ vẫn còn đó.` | Tên thật, tên người anh và lời giải cuối |
+100: | Đủ ba | `Văn Lộc là anh, Văn Lâm là em. Cò là em út nhà họ Trần.` | Không tự chọn đáp án thay người chơi |
+101: 
+102: Các mục cũ vẫn xem lại được; không thay chữ của vật chứng bằng tóm tắt chưa đủ nghĩa. Bảng này là quy tắc hiển thị cho triển khai sau, không xác nhận đã có màn nhật ký trong game.
+103: 
+104: ### 4.3. Ba lựa chọn và bảng loại trừ dành cho tác giả/QA
+105: 
+106: Tên và ID đề xuất tại miếu: `name-tran-van-lam` → **Trần Văn Lâm**; `name-tran-van-loc` → **Trần Văn Lộc**; `name-le-van-lam` → **Lê Văn Lâm**.
+107: 
+108: | Lựa chọn | Giếng: cần người em út | Sân đình: cần nhà họ Trần | Nhà ao: tên người em là Văn Lâm | Kết luận |
+109: | --- | --- | --- | --- | --- |
+110: | Trần Văn Lâm | Khớp khi nối với giấy hai anh em | Khớp | Khớp | Đáp án duy nhất |
+111: | Trần Văn Lộc | Không khớp: Văn Lộc là anh | Khớp | Không phải tên người em | Loại bằng liên kết giếng + nhà ao |
+112: | Lê Văn Lâm | Có thể cùng tên gọi | Sai họ; tờ tìm trẻ nói nhà họ Lê đã đủ | Chỉ trùng phần tên, không chứng minh đúng nhà | Loại bằng vật chứng sân đình |
+113: 
+114: Chuỗi suy luận: **Cò = em út** → **Cò thuộc nhà họ Trần bên ao** → **người em trong nhà ấy = Văn Lâm** → **Trần Văn Lâm**.
+115: 
+116: Không vật chứng riêng nào cho cả họ tên đứa trẻ. Giếng + sân đình chưa cho tên thật; giếng + nhà ao chưa cho họ; sân đình + nhà ao chưa xác định Cò là người anh hay em. Khi chưa đủ ba, hệ thống cũng chưa cho chốt tên.
+117: 
+118: Hai tên sai có căn cứ trong chữ đã đọc: người anh cùng họ và người cùng phần tên nhưng khác nhà. Không đưa thêm truyền thuyết hoặc đáp án bí mật ngoài ba vật chứng để phân xử.
+119: 
+120: ## 5. Mục tiêu, phản hồi và ranh giới tiết lộ
+121: 
+122: Các dòng trong cột **Chữ hiển thị** là câu chữ đề xuất nguyên văn. Mỗi mục tiêu HUD có một câu, dưới 22 từ; điều kiện bên trái chỉ dành cho người triển khai. Mỗi toast, lời thoại/phụ đề hoặc nhắc ngắn có tối đa 1–2 câu và không quá 140 ký tự; toàn văn vật chứng ở lớp đọc riêng theo mục 4.1.
+123: 
+124: | Điều kiện | Chữ hiển thị trên HUD |
+125: | --- | --- |
+126: | Mới bắt đầu, chưa xem họa đồ | `Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.` |
+127: | Đã xem họa đồ | `Theo dải vải tới giếng đá cuối ngõ.` |
+128: | Đã tới giếng, chưa đọc giấy | `Soi dưới gờ giếng để tìm mảnh giấy.` |
+129: | Hoàn tất giếng | `Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.` |
+130: | Hoàn tất sân đình | `Tới căn nhà bên ao, tìm lời nhắn trong gian trong.` |
+131: | Hoàn tất bờ ao | `Theo dải vải tới miếu, gọi đúng tên đứa trẻ.` |
+132: | Chọn sai, đang bị săn | `Rời miếu, giữ khoảng cách và quan sát những lối nó có thể tới.` |
+133: | Đã thoát lượt săn do chọn sai | `Trở lại miếu, đọc lại ba vật chứng trước khi gọi tên.` |
+134: | Chọn đúng, chưa ra khỏi xóm | `Theo ngọn đèn dầu tới cổng, ra khỏi xóm.` |
+135: 
+136: Họa đồ mở đầu chỉ có câu: `Qua cổng tre, men lối có vải buộc mà tới giếng đá.` Không liệt kê miếu, tên trẻ, nước dâng hoặc lời giải trên họa đồ/HUD đầu game.
+137: 
+138: | Tình huống tương tác | Phản hồi ngắn |
+139: | --- | --- |
+140: | Đọc lại giấy đã nhận | `Đã ghi lại rồi. Có thể xem lại lời trên giấy.` |
+141: | Tới sân đình trước khi xong giếng | `Mình còn bỏ sót dấu ở giếng. Phải quay lại xem trước.` |
+142: | Tới nhà ao trước khi xong sân đình | `Chưa biết đây là nhà ai. Hãy tìm dấu ở sân đình trước.` |
+143: | Đã nhận đủ ba, quay lại vật chứng | `Ba mảnh đã đủ. Cần gọi tên ở miếu.` |
+144: 
+145: Phản hồi sai thứ tự là lời tự nhắc của An, không được mở khối chữ vật chứng, cấp clue hoặc ghi checkpoint tương lai. Độ rõ/texture của giấy giữ nguyên qua checkpoint; không diễn tả giấy tự hết nhòe sau khi tới giếng. Không dùng cảnh báo sai thứ tự để tiết lộ tên.
+146: 
+147: Mỗi dấu mốc được ghi đúng một lần khi tương tác hợp lệ hoàn tất. Checkpoint đi tuần tự `gate` → `well` → `communal-yard` → `pond`; Retry giữ manh mối đã kiếm tại checkpoint, không cấp trước chữ của khu sau.
+148: 
+149: Khóa lưu vẫn là `ma-giau-lac-save-v1`. Danh sách clue/ID và cách ghi trạng thái sẽ do `02` kiểm tra với save parser hiện hành; tài liệu này không tự mở rộng định dạng lưu.
+150: 
+151: ## 6. Nhịp ma và câu hướng dẫn công bằng
+152: 
+153: Giếng có một lần gặp hướng dẫn không gây chết, kể cả người chơi chưa hiểu. Câu hướng dẫn hiện lúc thực thể được giới thiệu:
+154: 
+155: > Nhìn thẳng vào nó để chặn bước tiến. Nhìn lâu, nó sẽ tìm đường lùi.
+156: 
+157: Đây là hướng dẫn thao tác, không phải lời của đứa trẻ. Không dạy quay lưng để ma tự biến mất, không hứa nhìn một lần là an toàn mãi.
+158: 
+159: Sau checkpoint giếng mới cho săn gây chết. Sân đình có hai tuyến tiếp cận hợp lệ, nhà ao mở nhịp săn nhiều hướng; mức căng tăng bằng bố cục và khoảng nghỉ, không rút các ngưỡng công bằng.
+160: 
+161: | Trạng thái / tín hiệu đề xuất | Chữ người chơi thấy |
+162: | --- | --- |
+163: | Cảnh báo săn bắt đầu | `[Tiếng chân dừng ngoài khoảng tối]` và `Nó đang tới. Tìm khoảng trống để lùi.` |
+164: | Bị nhìn liên tục, thực thể lùi | `[Tiếng chân lùi xa]` nếu có tiếng tương ứng; không báo giả khi nó chưa lùi |
+165: | Săn kết thúc do cơ chế xác nhận | `Tiếng chân đã xa. Có thể trở lại lối cũ.` |
+166: 
+167: Âm thanh không là kênh duy nhất: chữ cảnh báo và hình ảnh thực thể giúp người tắt tiếng vẫn hiểu. Chỉ ghi hướng âm trong phụ đề nếu hệ thống thật sự xác định đúng hướng; không dùng phụ đề như radar xuyên tường.
+168: 
+169: Luật giữ nguyên: bốn điểm mẫu đầu/thân/hai vai; đổi chỗ chỉ khi che kín toàn bộ và ngoài frustum +12°; nhìn thấy bất cứ điểm nào thì ngừng tiến. Bị nhìn, nó đứng tối đa 2 giây rồi lùi bộ tối đa 0.8 m/s theo đường hợp lệ; không có đường thì chờ, không tấn công lúc bị nhìn.
+170: 
+171: Mỗi lượt săn báo từ khoảng cách ít nhất 5 m, không bắt trong tối thiểu 3 giây sau cảnh báo, chỉ bắt khi cách tối đa 1.1 m và khuất tầm nhìn. Không để lời thoại/cảnh dựng bỏ qua các điều kiện này.
+172: 
+173: Cửa đóng 0°, hé 18° khi giữ Q, mở 90° bằng E; E hủy Q và mở thẳng 90°. Q bị bỏ qua khi cửa mở; muốn hé lại phải đóng, nhả rồi giữ Q. Mesh/collider/occluder cùng tư thế; người và ma không qua cửa đóng/hé, tia qua khe thật; ma không tự thao tác cửa.
+174: 
+175: Không có câu khẳng định một căn phòng/cánh cửa là nơi trú tuyệt đối. Đóng cửa chỉ chặn cạnh đường đi đó; không tự kết thúc săn hoặc mở lại lựa chọn ở miếu.
+176: 
+177: ## 7. Miếu, chọn tên, chết và kết thúc
+178: 
+179: Đây là nội dung dự kiến cho Mốc 3; **chưa được triển khai trước khi Gate 2 được ký lại**. Bài vị có vùng tên đã mất nét bởi nước/thời gian như sự thật tác giả ở mục 2; không còn chữ đủ để đọc ra đáp án, không thêm tương tác phục hồi chữ. Ba tên chỉ hiện trong giao diện chọn sau khi đủ vật chứng; không khắc sẵn đáp án đúng lên mesh.
+180: 
+181: | Điều kiện | Chữ hiển thị / hành vi yêu cầu |
+182: | --- | --- |
+183: | Chưa đủ ba vật chứng | `Chưa đủ dấu để biết tên. Hãy lần tiếp những gì đã tìm thấy.` · Chưa có nút chốt tên |
+184: | Đủ vật chứng, không săn | `Đứa đang trốn tên là gì?` · Hiện ba tên đúng như mục 4.3 và lựa chọn `Để sau` |
+185: | Chưa sẵn sàng nhận lựa chọn, áp dụng cả ba tên | `Chưa thể gọi tên lúc này. Hãy lùi ra lối thoáng rồi trở lại.` · Không đánh giá, tiêu thụ hoặc lưu đáp án |
+186: | Chọn sai | `Không phải tên em.` · Đóng lựa chọn và yêu cầu một lượt săn có cảnh báo |
+187: | Tương tác miếu khi lượt săn chưa kết thúc | `Nó còn ở gần. Chưa thể gọi tên lần nữa.` · Không được gửi đáp án khác |
+188: | Chọn đúng | An: `Trần Văn Lâm. Tôi tìm thấy em rồi.` · Mở cổng thoát, chưa chuyển màn kết |
+189: | Đọc lại bài vị sau chọn đúng | `Tiếng đếm đã dứt. Cổng ra khỏi xóm đã mở.` |
+190: | Bị bắt | `Nó tới gần khi khuất khỏi tầm mắt.` · Hiện `Thử lại` và `Về màn đầu` |
+191: | Retry | `Trở lại dấu mốc vừa qua. Những gì đã tìm thấy vẫn còn.` |
+192: | Đi qua cổng sau chọn đúng | Trẻ: `Lần này... có người tìm em.` · Sau đó hiện kết thúc |
+193: | Màn kết | `MA GIẤU — LẠC` / `An đã ra khỏi xóm. Tiếng đếm không theo sang bên kia cổng.` |
+194: 
+195: Trước khi đánh giá đúng/sai, hệ thống kiểm tra cùng một điều kiện sẵn sàng nhận lựa chọn cho cả ba tên: hậu quả săn chuẩn phải có thể thực hiện hợp lệ tại vị trí/cấu hình hiện tại. Kiểm tra này không dùng tên vừa bấm hoặc kết quả so đáp án, nên không làm phép thử miễn phí để tìm tên đúng. Cách cụ thể do `02` chốt tại phần gameplay được review riêng, không tự thêm luật AI hay timeout trong tài liệu truyện.
+196: 
+197: Nếu chưa sẵn sàng, phản hồi giống nhau cho ba tên, không ghi đáp án, không phát câu đúng/sai, không bắt đầu khóa chờ săn. Người chơi vẫn có thể đóng lớp chọn, điều khiển, rút lui và trở lại thử; không thể mắc trạng thái khóa vĩnh viễn vì một lượt săn chưa bắt đầu.
+198: 
+199: Chỉ sau khi qua kiểm tra sẵn sàng mới nhận lựa chọn. Sai tên tái dùng **cơ chế săn chuẩn tại mục 6**, không có nhánh bắt tức thời hoặc biến ma tới sát người; không rút cự ly/thời gian để ép cảnh diễn ra. `02/03` phải bảo đảm có hệ quả hợp lệ và đường rút lui cho các cấu hình tương tác được hỗ trợ; nếu chưa chứng minh được thì phần chọn tên chưa đủ điều kiện nghiệm thu.
+200: 
+201: Nút chọn chỉ mở lại khi `02` xác nhận lượt săn đã kết thúc bằng trạng thái hệ thống. Mất tiếng chân, đóng cửa, nhìn thẳng một lần hoặc chỉ đứng ngoài miếu không tự là điều kiện thoát. Nếu chết thì đi qua Retry, không cho thử tên ngay trên màn chết.
+202: 
+203: Chọn đúng kết thúc lượt tìm tên, không bắt người chơi trả lời thêm hoặc trả vật phẩm chưa từng được giới thiệu. Chỉ sau khi An qua vùng cổng thoát hợp lệ mới chuyển phase kết thúc; nút chọn đúng không tự dịch chuyển An.
+204: 
+205: Hai câu thoại cuối dùng phụ đề dù không có giọng thu âm. Không dùng thời gian đọc phụ đề để khóa điều khiển nguy hiểm; trạng thái đúng/sai phải có phản hồi chữ khi âm thanh bị tắt.
+206: 
+207: ## 8. Bàn giao triển khai và tiêu chí nghiệm thu
+208: 
+209: Thứ tự dưới đây là điểm đồng bộ, không phải giấy phép làm vượt Gate:
+210: 
+211: 1. `01` bàn giao bản chữ và bảng suy luận; `00` lưu kết quả review riêng của phần này. Mọi đổi phạm vi/cơ chế phải review lại trước làm.
+212: 2. `02` sau khi được mở phần tương ứng chốt ID/kiểu dữ liệu, thứ tự tiến trình, save/Retry, lựa chọn và tín hiệu săn; liệt kê toàn bộ nơi dùng trong `src/ma-giau-lac/**` và `tests/**` trước thay hợp đồng.
+213: 3. `01` mới chuyển bản chữ sang dữ liệu thuần `content/**` theo hợp đồng đã chốt; `03` sau đó đặt vật chứng/target/đường đi, không giấu chữ hoặc tạo va chạm mới ngoài kiểm định.
+214: 4. `04` nối HUD, đọc giấy, nhật ký và lựa chọn theo trạng thái; `06` nối âm thanh/phụ đề tương ứng. Không giả định các chức năng này đã có sẵn.
+215: 5. `07` kiểm không gian/đường ma, `05` chơi hành trình phím chuột thật và nhánh sai/chết/Retry; `08` review độc lập ở đúng Gate, không dùng bản spec này thay chữ ký.
+216: 
+217: Riêng chống kẹt ở miếu: `02` đặc tả điều kiện sẵn sàng đồng nhất trước so đáp án và các trạng thái nhận/từ chối; `03` cung cấp điểm xuất phát, đường săn/rút lui và cấu hình cửa hỗ trợ; `07` kiểm tính hợp lệ hình học/graph. `05` phải thử các vị trí tương tác và cấu hình cửa được hỗ trợ: chưa sẵn sàng thì cả ba tên cùng bị từ chối, không lộ đúng/sai và còn điều khiển/rút lui/thử lại; đã nhận tên sai thì săn bắt đầu có cảnh báo chuẩn và mở lại lựa chọn sau khi thực sự thoát hoặc Retry. Đây là bằng chứng bắt buộc trước nghiệm thu runtime, không phải kết quả đã có.
+218: 
+219: Checklist review nội dung:
+220: 
+221: - [ ] Ba vật chứng duy nhất, thứ tự cố định, mỗi mảnh thêm một mối nối riêng; tên và ID thống nhất toàn văn.
+222: - [ ] Chứng minh Trần Văn Lâm đúng, Trần Văn Lộc/Lê Văn Lâm sai bằng bảng 4.3; không cần đoán ngoài văn bản.
+223: - [ ] Không có vật chứng riêng lẻ chứa đầy đủ họ tên; không nhắc tên thật, nước dâng hoặc nơi cuối trong lời mở đầu.
+224: - [ ] HUD mỗi câu dưới 22 từ; toast/nhắc/thoại ngắn tối đa 1–2 câu, ≤140 ký tự; giấy đầy đủ chỉ ở lớp đọc/nhật ký. Dấu tiếng Việt và cách gọi anh/em/Cò nhất quán.
+225: - [ ] Người tắt tiếng vẫn giải được và nhận cảnh báo; người đọc lại không bị cấp trùng hoặc lộ clue tương lai.
+226: - [ ] Kiến trúc/đạo cụ theo AGENTS mới; các chi tiết cấm tại mục 1 chỉ xuất hiện trong checklist loại trừ.
+227: - [ ] Tutorial không chết, hướng dẫn nhìn đúng cơ chế; sai tên không phá cảnh báo/cự ly/thời gian săn.
+228: - [ ] Miếu kiểm sẵn sàng giống nhau trước đánh giá cả ba tên, từ chối không tiết lộ đáp án/khóa vĩnh viễn; `02/03/05/07` chứng minh không kẹt khi nhận tên sai.
+229: - [ ] Đúng tên chỉ mở cổng; qua cổng mới ending; Retry giữ đúng phần đã kiếm.
+230: 
+231: Trước báo cáo tích hợp runtime, phải chạy `npm run typecheck`, `npm test`, `node src/ma-giau-lac/ui/check-ui.mjs` và E2E phù hợp, kèm Exit thực. Ảnh gameplay phải được đối chiếu theo phong cách mới; grep/typecheck không chứng minh chất lượng hình ảnh.
+232: 
+233: Đối với **bản tài liệu này**, typecheck/unit/UI checker chỉ xác nhận nền mã không hỏng. Chưa có E2E truyện, ảnh cảnh mới, âm thanh hoàn chỉnh hoặc số đo thời lượng. Gate 2 vẫn chờ hoàn thiện và tái kiểm theo ledger; không ghi Mốc 3 hay phát hành là hoàn tất.
+
+BIÊN BẢN 01 ↔ 09
+# Phản biện 01 ↔ 09 — MGL-NAR-01
+
+- **Người phản biện:** `09`, UUID vai trò `01a22810-4b16-7a04-9c14-9d70e5040009`.
+- **Phạm vi:** `docs/superpowers/specs/2026-11-30-ma-giau-lac-narrative.md`, cốt truyện chính, chuỗi vật chứng và câu đố bài vị. Chỉ ghi biên bản này theo lease `09`; không sửa spec/runtime.
+- **Ngày:** 2026-11-30. Tối đa 2 vòng, sau đó `00` chốt nếu chỉ còn khác biệt gu văn phong. Không thay review Claude hoặc ký Gate.
+
+## Vòng 1 — CHALLENGE
+
+**Bản đọc:** SHA256 `12e3b64bded3fde4818387eb2aa01c2ce62e3fc1b68b325a7acc93c58f7b2973` (226 dòng).
+
+### Các điểm đã đạt
+
+- Chuỗi suy luận có một đáp án: Cò là em út → thuộc nhà họ Trần → em tên Văn Lâm → Trần Văn Lâm. Trần Văn Lộc bị loại bởi quan hệ anh/em; Lê Văn Lâm bị loại bởi họ. Không mảnh riêng nào chứa đủ họ tên đáp án.
+- Bỏ bất cứ một mảnh nào cũng thiếu quan hệ cần thiết: giếng + đình chưa có tên; giếng + nhà chưa có họ; đình + nhà chưa xác định Cò là anh hay em. Cổng đủ ba vật chứng có cơ sở, không chỉ chặn đoán bằng luật tùy tiện.
+- Nhật ký chỉ hiện thông tin đã có; giới thiệu không tiết lộ tên/nước dâng. Chi tiết dấu nước và câu cuối tiết chế, không dùng xác trẻ/jumpscare làm lời giải.
+- Bối cảnh và bảng màu theo hướng nhà cột bê tông mốc/toon mới; tài liệu nói rõ cảnh, vật chứng và âm thanh chưa triển khai. Không đòi chứng minh ảnh cho một bản chữ.
+- Chín mục tiêu HUD đều ngắn; các câu nhắc/thoại tại mục 5–7 dưới 140 ký tự. Khối đọc vật chứng cần phân biệt với toast, xem C5.
+- Các ngưỡng ma/cửa/save giữ nguyên; giếng không gây chết; chọn đúng còn phải đi tới cổng thoát.
+
+### C1 — CHALLENGE bắt buộc: nguyên nhân bài vị trống chưa khớp người trong xóm biết danh tính
+
+**Vị trí:** mục 2, dòng 26–30; liên hệ tờ tìm trẻ/giấy hai anh em tại mục 4.1 và bài vị mục 7.
+
+Người làng biết nhà họ Trần, biết hai anh em, còn để lại văn bản ghi cả Văn Lộc/Văn Lâm. Chỉ nói họ gọi bằng tên ở nhà chưa giải thích được vì sao bài vị bỏ trống tên. Lỗ hổng nằm trong sự thật tác giả, dù người chơi chưa cần nghe giải thích.
+
+**Tiêu chí đóng:** nêu một nguyên nhân cụ thể, gọn, không cần thêm vật phẩm/nhánh truyện: ví dụ bài vị vốn có tên nhưng nét tên đã mất bởi nước/thời gian, hoặc là tấm gỗ chưa kịp đề trước khi xóm bỏ đi. Cập nhật đồng bộ mô tả “trống tên”, động cơ hồn ma và hình ảnh miếu; giữ người chơi tự ghép tên từ ba vật chứng, không bổ sung clue thứ tư. Không cần kể toàn bộ nguyên nhân trên HUD.
+
+### C2 — CHALLENGE bắt buộc: giấy nhòe không thể tự rõ lại chỉ vì đã tới giếng
+
+**Vị trí:** mục 4.1 dòng 71, 85; mục 5 dòng 142–146.
+
+Văn bản vừa yêu cầu chữ tìm trẻ “còn rõ”, chữ bắt buộc không bị ẩm che, vừa lấy “Tờ giấy đã nhòe” làm lý do chưa đọc trước giếng. Nếu sau checkpoint giếng cùng tờ giấy thành đọc được mà không có tác động, người chơi thấy khóa tiến trình giả và vật chứng không nhất quán.
+
+**Tiêu chí đóng:** bỏ lý do nhòe hoặc giải thích bằng một điều kiện có thật thuộc tuyến đã được duyệt. Giữ điều kiện nhận tuần tự và không spoiler; không thêm cơ chế khôi phục giấy/phép thuật mới chỉ để vá câu này. Có thể dùng một lời tự nhắc trung tính quay lại dấu còn thiếu và quy định rõ không thay texture/độ rõ của giấy theo checkpoint.
+
+### C3 — CHALLENGE bắt buộc: chờ lượt săn sau sai tên có thể khóa lựa chọn vĩnh viễn
+
+**Vị trí:** mục 7 dòng 195–197; tiêu chí bàn giao mục 8.
+
+Luật “chưa có điểm/đường hợp lệ thì giữ khóa lựa chọn và chờ” bảo vệ công bằng tức thời nhưng chưa bảo vệ khả năng hoàn tất. Một cấu hình cửa hoặc vị trí người chơi có thể khiến không có lượt săn nào bắt đầu, nên cũng không có trạng thái kết thúc để mở khóa. Đây là thiếu tiêu chí thiết kế/QA, không yêu cầu `01` tự viết AI mới.
+
+**Tiêu chí đóng:** ghi ràng buộc chống kẹt và giao đúng `02/03/05/07`: chỉ chấp nhận một lựa chọn khi hệ thống có thể thực hiện hệ quả săn hợp lệ; kiểm tra tính sẵn sàng phải áp dụng như nhau cho ba tên, trước khi đánh giá đúng/sai để không thành phép thử đáp án miễn phí. Nếu chưa sẵn sàng thì không tiêu thụ đáp án/ghi khóa săn vĩnh viễn, người chơi còn đường điều khiển/rút lui/thử lại; cách cụ thể do `02` chốt ở phần gameplay được review sau. Nghiệm thu phải bao gồm chọn sai tại các vị trí tương tác/cấu hình cửa hợp lệ, chứng minh săn bắt đầu có cảnh báo và lựa chọn mở lại sau thoát hoặc Retry; không cần bịa timeout hay hạ ngưỡng 5 m/3 s.
+
+### C4 — CHALLENGE văn phong, không chặn riêng: giấy nhà ao hơi giống lời giải soạn cho người chơi
+
+**Vị trí:** mục 4.1 dòng 89–91.
+
+“Văn Lộc là anh. Văn Lâm là em.” đủ logic nhưng ít giống một lời nhắn người trong nhà cần viết. Có thể chuyển sang cách người lớn dặn anh trông em, giữ nguyên phần tên có chữ Văn và quan hệ anh/em. Tờ tìm trẻ lặp nhà họ Trần/nhà họ Lê khá lộ dụng ý distractor; `01` có thể bảo vệ vì chủ đích dễ đọc, không bắt buộc thêm người/đạo cụ. Không đổi đáp án hoặc số vật chứng.
+
+### C5 — CHALLENGE trình bày, dễ đóng: phân biệt giấy đọc với nhắc đang di chuyển
+
+**Vị trí:** mục 4.1 và quy tắc chữ mục 5, checklist mục 8.
+
+Khối nhà ao có ba câu, trong khi hồ sơ `09` giới hạn mỗi toast/nhắc đang chơi 1–2 câu, ≤140 ký tự. Bản hiện tại đã nói “lớp đọc văn bản” nên đây chưa phải lỗi UI thật. Cần ghi rõ toàn văn giấy chỉ ở lớp đọc chủ động/nhật ký; toast chỉ báo đã ghi và không tự đổ cả khối ba câu lên HUD. Thêm giới hạn 140 ký tự/1–2 câu cho nhắc/thoại ngắn vào checklist, giữ HUD dưới22 từ như cũ.
+
+### C6 — Góp ý nhỏ, không chặn riêng: ai đang đếm?
+
+**Vị trí:** premise mục 1 và sự thật mục 2.
+
+Lâm là đứa trốn còn người anh đếm; hiện tại tiếng Lâm đếm có thể là nó lặp cả hai vai để kéo An vào cuộc chơi. Một câu trong sự thật tác giả xác nhận điều này sẽ nối premise và biến cố rõ hơn. Không cần thêm lời giảng cho người chơi.
+
+## Bàn giao vòng 1
+
+- **Kết luận:** `CHALLENGE`; chưa `READY_FOR_CLAUDE`. Chuyển `01` xử lý C1–C3, trả lời/chỉnh C4–C6 rồi `09` kiểm vòng 2. Đây là phản biện bản chữ, không phải phát hiện lỗi runtime đã tái hiện.
+- **Lệnh chạy thực tế:** `npm run typecheck` Exit `0`; `npm test` Exit `0` (5 tệp, 29 tests); `node src/ma-giau-lac/ui/check-ui.mjs` Exit `0`. Các lệnh chỉ xác nhận nền mã, không chứng minh chất lượng truyện.
+- **Giới hạn:** Không chạy E2E/đo thời lượng/chụp cảnh mới vì chỉ thêm báo cáo đọc spec; chưa có tích hợp nội dung để kiểm thực chiến. Không mở Gate 2/3.
+- **Đầu vào vòng 2:** bản spec sửa bởi `01`, phản hồi từng mã C1–C6, hash bản mới; `09` chỉ cập nhật biên bản này rồi chốt hoặc chuyển bất đồng văn phong cho `00`.
+
+## Vòng 2 — READY_FOR_CLAUDE
+
+**Bản chốt đã đọc:** SHA256 `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6` (233 dòng). `09` đối chiếu trực tiếp toàn văn bản sửa, không chỉ dựa trên lời bàn giao của `01`.
+
+| Mã | Kết quả đối chiếu | Quyết định |
+| --- | --- | --- |
+| C1 | Mục 2 dòng 28 xác nhận người sống từng biết tên/lập bài vị; sau xóm tản mác, nước/thời gian xóa nét tên. Mục 7 dòng 179 đồng bộ vùng tên mất nét, không có chữ đáp án hoặc tương tác phục hồi mới. | Đóng: nhân quả được nối, vẫn chỉ ba vật chứng. |
+| C2 | Mục 5 dòng 141 đổi sang lời tự nhắc quay lại giếng; dòng 145 giữ độ rõ/texture nguyên qua checkpoint, không tự hết nhòe. | Đóng: không còn mâu thuẫn trạng thái vật chứng. |
+| C3 | Mục 7 dòng 185, 195–201 kiểm sẵn sàng đồng nhất trước so đáp án, chưa sẵn thì không tiêu thụ/lưu/lộ đúng sai hoặc khóa chờ săn. Người chơi còn điều khiển/rút lui/thử lại. Dòng 199, mục 8 dòng 217 và checklist dòng 228 giao `02/03/05/07` chứng minh khả năng bắt đầu/thoát săn ở các cấu hình hỗ trợ. | Đóng ở phạm vi thiết kế: tiêu chí chống kẹt và chống thử miễn phí đã rõ; chưa tuyên bố runtime hết kẹt. |
+| C4 | Giấy nhà ao dòng 89–90 chuyển thành lời dặn Văn Lộc trông em Văn Lâm, vẫn giữ quan hệ cần suy luận và chữ Văn. Tờ tìm trẻ giữ câu đối chiếu họ Lê/họ Trần để dễ đọc. | Chấp nhận lựa chọn tác giả; sự lặp họ có chủ đích giúp đọc trong tối, không phải lỗi logic hay lý do kéo thêm vòng. |
+| C5 | Mục 4.1 dòng 71 tách lớp đọc/nhật ký khỏi toast và cho câu nhận giấy riêng; mục 5 dòng 122 và checklist dòng 224 ghi 1–2 câu, ≤140 ký tự cho nhắc/thoại ngắn, HUD dưới22 từ. | Đóng: không đổ toàn văn giấy lên HUD đang di chuyển. |
+| C6 | Mục 2 dòng 30 xác nhận hồn lặp cả vai đếm của anh lẫn vai trốn của em; không thêm lời giảng cho người chơi. | Đóng: premise khớp biến cố gốc. |
+
+### Kết luận chốt
+
+**`READY_FOR_CLAUDE`** cho đúng bản spec có hash trên. Đã hết các CHALLENGE bắt buộc của vòng 1; không còn bất đồng văn phong cần chặn hoặc mở vòng 3. Chuỗi Cò/em út → nhà họ Trần → Văn Lâm vẫn cho một đáp án, không có vật chứng đơn lẻ chứa đủ họ tên.
+
+`00` có thể gửi toàn văn bản này cùng ràng buộc/biên bản phản biện cho Claude review `PASS`/`BLOCKED`. Đây là cho phép chuyển bước review bản thiết kế, **không phải Claude PASS, ký Gate, nghiệm thu AI/miếu/ảnh/audio hoặc cho phép tích hợp vượt Gate 2**.
+
+### Kiểm chứng và bàn giao vòng 2
+
+- Đã kiểm tra bằng lệnh Python đọc spec: đúng 9 mục tiêu HUD, tối đa 14 từ/câu; các chuỗi ngắn trong bảng mục 5–7 không quá 140 ký tự — Exit `0`.
+- Typecheck, 29 tests và UI checker đã chạy Exit `0` trong vòng 1; vòng 2 chỉ có sửa tài liệu, không chạy lại để làm bằng chứng giả cho chất lượng truyện. Không có E2E nội dung/ảnh mới/đo thời lượng; các mục đó vẫn chờ runtime ở đúng Gate.
+- Chỉ cập nhật biên bản này theo lease `09`, không sửa spec hay tệp cấu hình của phiên khác. Hash spec được kiểm lại ngay trước ghi; báo cáo vòng 1 được đọc lại trước khi bổ sung vòng 2.
+- Bàn giao cho `00`: lưu kết luận/hash này trong ledger, gửi Claude bản đã chốt. Nếu Claude nêu điểm cụ thể cần sửa, chuyển đúng `01` xử lý và review lại phần thay đổi theo quy định; không coi vòng tranh biện này thay thế Claude hoặc QA.

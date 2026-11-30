@@ -1,0 +1,94 @@
+[
+  {
+    "path": "before.json",
+    "sha256": "9323d8432dc5f6ca1636821458fc9adcced994861a8d3131b0b5c214d169f7e4"
+  },
+  {
+    "path": "world.test.ts.before",
+    "sha256": "14ac7850a3d417c7f991d45f7664ec9ff49ac84632b4e76f7e5381cbd016f233"
+  },
+  {
+    "path": "ui.log",
+    "sha256": "d29b5f71e571ae9068f0fa1c40d77f70c25ef614eef747bd7b1a037c6761639c"
+  },
+  {
+    "path": "world.test.ts.git-final.diff",
+    "sha256": "548c839c42452beaf0a8af56928afecce8ef05dedf65b70d2c5587ede901370f"
+  },
+  {
+    "path": "index.ts.before",
+    "sha256": "0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561"
+  },
+  {
+    "path": "world.test.ts.diff",
+    "sha256": "7e532d8418b5889b98b2e0277f386cf16e6d7ff926ce99e2c278554d6098df1a"
+  },
+  {
+    "path": "after-write.json",
+    "sha256": "91a11cf29b1bd75c784f4ef6b2395e355b6dfa6447ef1f09a7d097618f1fc028"
+  },
+  {
+    "path": "probe.log",
+    "sha256": "07511e110af23792548870327073fc1cd336d5c132a3bc4b3ff298f64d1b2780"
+  },
+  {
+    "path": "typecheck.log",
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632"
+  },
+  {
+    "path": "consumer-search.txt",
+    "sha256": "1216f6eae6e79d90ea5299305f1a67576dc57b1c3bd040cc06792b8e3fbc777f"
+  },
+  {
+    "path": "baseline.diff",
+    "sha256": "f5c7deade9df50ceedb2ce8bc0f160179eef677e0578ef98e1f0901776b8ce5e"
+  },
+  {
+    "path": "index.ts.after",
+    "sha256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8"
+  },
+  {
+    "path": "index.ts.diff",
+    "sha256": "f933d57940a469eb619f5adffa0e8f3a567cfdba1d75396c7d3f69f1c43ac83d"
+  },
+  {
+    "path": "checks.json",
+    "sha256": "053ad9ac59aaa5badbbc22e236f12a0963e0855570037d7d035cca38df424469"
+  },
+  {
+    "path": "world.test.ts.after",
+    "sha256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50"
+  },
+  {
+    "path": "actual-world-probe.mjs",
+    "sha256": "23e1ddb24e957d054ebf7dffa24553b81116d813772279a897072551e75590cb"
+  },
+  {
+    "path": "unit.log",
+    "sha256": "129690e443cce52153fb2c87df5e2ae76b814b536582c1942fbd25f3246fcbc9"
+  },
+  {
+    "path": "implementation.diff",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "final-guard.json",
+    "sha256": "f4a0effd24b013a586c8d9d9508f1c96bf046849cca7dd40110c1cf4335015bb"
+  },
+  {
+    "path": "actual-world-probe.json",
+    "sha256": "0248dffe66d52d62b2cf75fd8c1d3c4410394ecacc8d9825869d574c60412f45"
+  },
+  {
+    "path": "SHA256SUMS",
+    "sha256": "a555eb3ebac6912c35790750fbc1e05eb7cc780c3161f3363416cda6be00a529"
+  },
+  {
+    "path": "index.ts.git-final.diff",
+    "sha256": "6013419b00e659db37fe5e264a56aaf6aa0df96ae159561fc9ec51bc1b900635"
+  },
+  {
+    "path": "diff.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

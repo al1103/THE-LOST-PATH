@@ -1,0 +1,1107 @@
+{
+  "passed": 67,
+  "skipped": 88,
+  "failed": 0,
+  "failures": [],
+  "occluders": 362,
+  "profiles": {
+    "no-contact": {
+      "count": 24,
+      "p50": 5.940291999999317,
+      "p95": 9.664667000000918,
+      "max": 14.215000000000146
+    },
+    "cold": {
+      "count": 9,
+      "p50": 10.043083000000479,
+      "p95": 12.826249999998254,
+      "max": 12.826249999998254
+    },
+    "search": {
+      "count": 2,
+      "p50": 12.69170799999847,
+      "p95": 12.69170799999847,
+      "max": 12.69170799999847
+    },
+    "cache": {
+      "count": 32,
+      "p50": 5.629000000000815,
+      "p95": 8.599624999998923,
+      "max": 10.200041000000056
+    }
+  },
+  "samples": [
+    {
+      "label": "spawn-walk-0",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 12.845792000000074,
+      "updateMs": 14.215000000000146,
+      "position": [
+        0,
+        1.6,
+        4.3100000000000005
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-4",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 7.32837500000096,
+      "updateMs": 8.376666000000114,
+      "position": [
+        0,
+        1.6,
+        3.950000000000001
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-8",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.695542000001296,
+      "updateMs": 5.700250000001688,
+      "position": [
+        0,
+        1.6,
+        3.5900000000000016
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-12",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 6.2757500000006985,
+      "updateMs": 7.224665999998251,
+      "position": [
+        0,
+        1.6,
+        3.230000000000002
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-16",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.6704159999972035,
+      "updateMs": 5.648457999999664,
+      "position": [
+        0,
+        1.6,
+        2.8700000000000028
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-20",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 8.734457999998995,
+      "updateMs": 9.664667000000918,
+      "position": [
+        0,
+        1.6,
+        2.5100000000000033
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-24",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 7.034708999999566,
+      "updateMs": 8.463500000001659,
+      "position": [
+        0,
+        1.6,
+        2.150000000000004
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-28",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.25354100000186,
+      "updateMs": 4.843291999997746,
+      "position": [
+        0,
+        1.6,
+        1.7900000000000045
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-32",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.5115829999995185,
+      "updateMs": 5.940291999999317,
+      "position": [
+        0,
+        1.6,
+        1.430000000000005
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-36",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 5.445917000000918,
+      "updateMs": 5.9533749999973224,
+      "position": [
+        0,
+        1.6,
+        1.0700000000000056
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-40",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.130708000000595,
+      "updateMs": 4.540957999997772,
+      "position": [
+        0,
+        1.6,
+        0.7100000000000054
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-44",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 5.713167000001704,
+      "updateMs": 6.5020409999997355,
+      "position": [
+        0,
+        1.6,
+        0.3500000000000053
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-48",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.523624999997992,
+      "updateMs": 5.500332999999955,
+      "position": [
+        0,
+        1.6,
+        -0.009999999999994721
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-52",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 6.317833000000974,
+      "updateMs": 7.000166999998328,
+      "position": [
+        0,
+        1.6,
+        -0.3699999999999947
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-56",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 8.743666999998823,
+      "updateMs": 9.866249999999127,
+      "position": [
+        0,
+        1.6,
+        -0.7299999999999949
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-60",
+      "status": "safe",
+      "kind": "search",
+      "candidates": 2,
+      "planes": 1,
+      "raycasts": 376,
+      "totalMs": 7.394666000000143,
+      "updateMs": 7.7543339999974705,
+      "position": [
+        0,
+        1.6,
+        -1.044999999999995
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-64",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 7.065667000002577,
+      "updateMs": 7.497709000002942,
+      "position": [
+        0,
+        1.6,
+        -1.044999999999995
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-68",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.5060000000012224,
+      "updateMs": 3.826500000002852,
+      "position": [
+        0,
+        1.6,
+        -1.044999999999995
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-72",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.2387500000004366,
+      "updateMs": 3.5455000000001746,
+      "position": [
+        0,
+        1.6,
+        -1.044999999999995
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "spawn-walk-76",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 7.7479999999995925,
+      "updateMs": 8.379457999999431,
+      "position": [
+        0,
+        1.6,
+        -1.044999999999995
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-0",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.8795419999987644,
+      "updateMs": 4.421875,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 6.0899590000008175,
+      "updateMs": 6.630249999998341,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 0.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6--0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 5.396625000001222,
+      "updateMs": 5.862707999996928,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": -0.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 5.737207999998645,
+      "updateMs": 6.457083000001148,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 0.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6--0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.5200410000034026,
+      "updateMs": 3.914082999999664,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": -0.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.8884170000019367,
+      "updateMs": 5.166583999998693,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 0.8
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6--0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 5.804500000002008,
+      "updateMs": 6.28858400000172,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": -0.8
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-1.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.3575419999979204,
+      "updateMs": 3.7344999999986612,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 1.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6--1.2",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 8.291957999997976,
+      "updateMs": 8.768207999997685,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": -1.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6-1.4",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 8.125166000001627,
+      "updateMs": 10.018791999998939,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": 1.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-1.6--1.4",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.966291000000638,
+      "updateMs": 5.515250000000378,
+      "position": [
+        3.8345761041183497,
+        1.6,
+        -4.834250974621513
+      ],
+      "pitch": -1.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-0",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 10.142041999999492,
+      "updateMs": 12.826249999998254,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-0.2",
+      "status": "safe",
+      "kind": "search",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 475,
+      "totalMs": 12.158625000000029,
+      "updateMs": 12.69170799999847,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 0.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95--0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 4.358917000001384,
+      "updateMs": 5.629000000000815,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": -0.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 5.96833400000105,
+      "updateMs": 6.543459000000439,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 0.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95--0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.3806660000009288,
+      "updateMs": 3.7694589999991877,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": -0.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 6.776874999999563,
+      "updateMs": 7.333582999999635,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 0.8
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95--0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 212,
+      "totalMs": 4.216625000000931,
+      "updateMs": 4.65008300000045,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": -0.8
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-1.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.807708000000275,
+      "updateMs": 5.220666000001074,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 1.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95--1.2",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 5.619582999999693,
+      "updateMs": 6.724500000000262,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": -1.2
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95-1.4",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 9.414709000000585,
+      "updateMs": 10.106292000000394,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": 1.4
+    },
+    {
+      "label": "closed-house-front-door-leaf-0.95--1.4",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.596750000000611,
+      "updateMs": 5.039291000000958,
+      "position": [
+        3.8345761041183497,
+        0.95,
+        -4.834250974621513
+      ],
+      "pitch": -1.4
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-0",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 9.435915999998542,
+      "updateMs": 10.043083000000479,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 4.073499999998603,
+      "updateMs": 4.647042000000511,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 0.2
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6--0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 6.695625000000291,
+      "updateMs": 7.36674999999741,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": -0.2
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.1874170000010054,
+      "updateMs": 3.618125000000873,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 0.4
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6--0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 7.869750000001659,
+      "updateMs": 8.599624999998923,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": -0.4
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 4.452750000000378,
+      "updateMs": 4.9750829999975394,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 0.8
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6--0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 5.9103329999998095,
+      "updateMs": 7.316792000001442,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": -0.8
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-1.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 4.655917000000045,
+      "updateMs": 5.269791000002442,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 1.2
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6--1.2",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.124833000001672,
+      "updateMs": 5.453582999998616,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": -1.2
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6-1.4",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 9.1248749999977,
+      "updateMs": 9.666874999998981,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": 1.4
+    },
+    {
+      "label": "open-house-front-door-leaf-1.6--1.4",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 5.127250000001368,
+      "updateMs": 5.748916000000463,
+      "position": [
+        2.984863899777004,
+        1.6,
+        -4.703994794763691
+      ],
+      "pitch": -1.4
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-0",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 8.170333999998547,
+      "updateMs": 8.93866700000217,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 6.465208000001439,
+      "updateMs": 7.093124999999418,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 0.2
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95--0.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.564125000000786,
+      "updateMs": 3.9876249999979336,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": -0.2
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 9.199124999999185,
+      "updateMs": 10.200041000000056,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 0.4
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95--0.4",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 3.3497089999982563,
+      "updateMs": 3.7988750000004075,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": -0.4
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 7.5144580000014685,
+      "updateMs": 8.374166999998124,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 0.8
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95--0.8",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 4.213875000001281,
+      "updateMs": 4.6840420000007725,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": -0.8
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-1.2",
+      "status": "safe",
+      "kind": "cache",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 188,
+      "totalMs": 6.680415999999241,
+      "updateMs": 7.462250000000495,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 1.2
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95--1.2",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 4.401499999999942,
+      "updateMs": 4.910666999996465,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": -1.2
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95-1.4",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 1,
+      "planes": 1,
+      "raycasts": 375,
+      "totalMs": 9.683624999997846,
+      "updateMs": 10.180207999997947,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": 1.4
+    },
+    {
+      "label": "open-house-front-door-leaf-0.95--1.4",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 3.4310829999994894,
+      "updateMs": 3.8269170000021404,
+      "position": [
+        2.984863899777004,
+        0.95,
+        -4.703994794763691
+      ],
+      "pitch": -1.4
+    },
+    {
+      "label": "resize-1",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 5.551167000001442,
+      "updateMs": 6.354583000000275,
+      "position": [
+        0,
+        1.6,
+        4.4
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "resize-1.7777777777777777",
+      "status": "safe",
+      "kind": "no-contact",
+      "candidates": 0,
+      "planes": 0,
+      "raycasts": 187,
+      "totalMs": 3.183499999999185,
+      "updateMs": 3.550209000000905,
+      "position": [
+        0,
+        1.6,
+        4.4
+      ],
+      "pitch": 0
+    },
+    {
+      "label": "resize-0.75",
+      "status": "safe",
+      "kind": "cold",
+      "candidates": 3,
+      "planes": 0,
+      "raycasts": 374,
+      "totalMs": 12.416083000000071,
+      "updateMs": 12.776582999998936,
+      "position": [
+        0,
+        1.6,
+        4.4
+      ],
+      "pitch": 0
+    }
+  ]
+}

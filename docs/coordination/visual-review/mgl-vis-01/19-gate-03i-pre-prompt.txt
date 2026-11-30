@@ -1,0 +1,3023 @@
+Bạn là reviewer Claude độc lập, chỉ đọc. Không tools hoặc giả Read/Grep, chỉ review dữ liệu đầy đủ dưới đây. Trả lời tiếng Việt, kết luận rõ PASS hoặc BLOCKED cho ĐÚNG task MGL-GATE-03I (không duyệt 02I trong lần này).
+
+TASK: sửa một khe số học giữa hai cánh cổng đóng khiến exact center ray đi xuyên khe4.29e-8m nên UI không thấy Mở cổng. Actual PlayerController W2.2s đưa camera[0,1.6,.44], ray tâm miss dù reach đủ; nativeChrome60FPS xác nhận. Cách làm đề xuất: duy nhất03 sửa world/index.ts thêm const gateLeafWidth=Math.fround(1.42), dùng cùng width này cho cả hai createDoor và vị trí tâm±gateLeafWidth/2. Vì BoxGeometry storesFloat32, tâm dùng đúng giá trị tương ứng làm hai bounds actual chạm đúngX0. Không overlapepsilon, không proxy/fuzz ray, không nới reach/timing, không sửa createDoor, hinge/swing/height/thickness/material/IDs/collider/occluder registration hoặc mã khác. Thêm hồi quy world/world.test.ts trên actual geometry.
+
+Thứ tự:03I được PASS→root ghi ledger→03 implement/test/hash/stop world. Sau đó02I gửi PRE RIÊNG với actual source mới, rồi mới sửa held-Q intent để E mở90 khi ray lọt khe18THẬT. Reviewer không coi fix03I giải được hết Q→E hay mọiE2E.
+
+Nghiệm thu03I: closedboundstráimaxX0/phảiminX0, exactcenterray actualPlayerW2.2 cóhitpanel trongreach; test real0/18/90 cậpnhậtmatrix,collider/occludercùngpose, kheQ18vẫnthậtvàrayđiqua, khôngphá90passage/đồB7/cây/nến/nhà. Fullnpmruntypecheck/npmtest/UI/diffExit0, freshhashnguồntrướckhiviết,guardafter. Các hằng sốfairness/save/offline/dispose giữ nguyên. Đây PRE code nhỏ, không phải kýGate/visualPASS. Hãy chỉ ra rủi ro/tiêu chí thiếu và kết luận PASS/BLOCKED cho bản chính xác này.
+
+PROPOSAL READ-ONLY (toàn văn để đối chiếu thứ tự; chỉ xin duyệt03I):
+# PRE đề xuất — MGL-GATE-03I → MGL-GATE-02I
+
+Ngày 2026-11-30. Trạng thái: READ-ONLY PROPOSAL; chưa triển khai nguồn, chưa Claude PASS, chưa ký Gate. NAR-02C tạm HOLD theo hướng campaign 8 màn; 02A/B chỉ giữ baseline.
+
+## 1. Vấn đề đã đo
+
+- Current world SHA256: 0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561.
+- Current main SHA256: 7c9038b501aeafae6c9a753acb8ca2caa47022e24065ff605875ed2acbb70133.
+- Current doors SHA256: 9053af3bedc7b6d7b0b04140619ba84e31ed1b4e26bdf73e25b44c5df784de32.
+- Current contracts SHA256: e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698.
+- Actual PlayerController + advancePlayer + createWorld + nguyên hàm findTarget trích từ main: W 2.2 giây logic ở 2/4/10/30/60 FPS đưa camera đến [0,1.6,0.44], yaw/pitch 0. Center ray không hit, lệch NDC X ±.005 hit actual panel ở 1.75501 m. Mouse X25/yaw -.05 hit right plank ở 1.740175 m. Reach cổng 2.45 m, ray far 2.5 m.
+- Hai actual panel có mép ±2.1457672083613488e-8 m tại seam X0: khe Float32 4.2915344167226976e-8 m khiến exact center ray lọt qua.
+- Actual createDoor trong probe riêng dùng W=Math.fround(1.42)=1.4199999570846558 và tâm ±W/2: collider trái maxX0, phải minX0; exact center ray hit cả hai actual panel ở 1.7549999998509882 m. Không dùng epsilon overlap/proxy ray.
+- Actual Q220ms tại camera [0,1.6,.44]: center ray tiếp tục miss do khe hé THẬT. Current main chỉ gọi E khi promptTarget tồn tại nên cần giữ intent Q hợp lệ; không bịt khe hoặc sửa general ray.
+- Native Chrome: 133 RAF/2217ms ≈59.99 FPS, pose cuối Z .4103, prompt hidden, canvas focused, pageerror []. main dùng advancePlayer(elapsed), cap dt .05 không gây lỗi movement này; không đổi timing test.
+
+## 2. Writer order và phạm vi chính xác
+
+1. Root gửi PRE 03I riêng cho Claude; ghi PASS vào ledger rồi giao 03 chỉ world/index.ts + world/world.test.ts. 03 dùng một const gateLeafWidth=Math.fround(1.42), cùng width đó cho hai createDoor, vị trí tâm ±gateLeafWidth/2. Không sửa createDoor, hinge/swing/height/thickness/material, collider hoặc occluder registrations. Không fuzz ray, tăng reach hay epsilon overlap.
+2. 03 kiểm actual closed center ray + bounds chạm0, Q18 khe thật và E90 còn đúng, mesh/collider/occluder sync, fullproject checks; bàn giao hash rồi DỪNG GHI world.
+3. Root gửi PRE 02I này với source mới sau 03I; ghi PASS ledger rồi giao 02 chỉ main.ts + NEW core/door-input.ts + NEW core/door-input.test.ts. Không world, contracts, UI, audio, flashlight, config hoặc test E2E writes. Không chỉnh nguyên hàm findTarget, không fuzzy rays, không đổi ray order/reach/material behavior.
+4. 05 chạy lại native E2E trên SOURCE FREEZE mới sau cả hai owner hoàn tất. Tất cả code source phải đúng snapshot đã kiểm; không dùng kết quả cũ thay mới.
+
+## 3. API 02I đề xuất
+
+core/door-input.ts import Three.js và type từ ../contracts, không DOM/world/UI/audio/flashlight. Hàm đọc bounds Three hiện tại; không đổi state, key, transform, geometry, material hoặc collection; có thể cập nhật cache world matrix khi lấy bounds.
+
+```ts
+export interface PeekIntent {
+  readonly id: DoorId;
+  readonly target: InteractionTarget;
+  readonly object: THREE.Object3D;
+}
+export interface PeekContext {
+  readonly state: Readonly<RunState>;
+  readonly qHeld: boolean;
+  readonly eye: THREE.Vector3;
+  readonly targets: readonly InteractionTarget[];
+  readonly occluders: readonly THREE.Object3D[];
+  readonly scene: THREE.Object3D;
+}
+export function resolvePeekTarget(
+  intent: PeekIntent | null,
+  context: PeekContext,
+): InteractionTarget | undefined;
+```
+
+Chỉ trả lại CÙNG target đã được Q nhận từ exact center findTarget; helper không tạo intent, chọn cửa mới hoặc chuyển sang cửa khác. Main giữ qHeld:boolean và peekIntent:PeekIntent|null ngoài RunState; peekingDoorId tiếp tục là transient field truyền world, không vào save.
+
+Điều kiện hợp lệ đồng thời:
+
+- intent khác null; qHeld true; state.phase === playing; id là village-gate/house-front; state.doors[id].open === false.
+- targets vẫn chứa CHÍNH target reference; target.id === intent.id và target.object === intent.object; target còn actions open. Không tự nhận replacement có cùng string ID.
+- target.object còn thuộc scene và visible qua toàn bộ ancestor chain. Tìm actual opaque leaf trong occluders là descendant của intent.object; chỉ lấy leaf và ancestors đang visible, material visible. Không hard-code tên mesh, không dùng target.position hoặc mesh/proxy mới. Không có leaf đủ điều kiện => invalid.
+- Với MỖI actual leaf, lấy world Box3.setFromObject(leaf,true), bỏ bounds rỗng/non-finite; tính distanceToPoint(eye). Dùng MIN riêng từng leaf; KHÔNG lấy một union Box3 bao cả hai cánh vì union lấp khoảng trống giữa cánh.
+- Min distance <= Math.min(2.5,target.reach ?? 2.2), finite và limit>0. Không tăng reach, không cộng epsilon. Đây là kiểm giữ intent từ bounds actual leaf, không thay raycast ban đầu. Camera/eye non-finite => invalid.
+
+Không yêu cầu exact ray tiếp tục chạm lá khi đã giữ Q: ray qua khe thật chính là ca cần sửa. Không tự có intent chỉ vì ở gần cửa. Camera quay khi giữ Q không tự chuyển target; vẫn là cùng cửa đã chủ động hé và trong reach. Không thay chính sách che khuất/tia tương tác chung ở task này.
+
+## 4. Main wiring ngắn nhất
+
+- Q keydown hợp lệ: giữ qHeld=true, resolve prompt mới bằng exact ray hiện có; chỉ khi là cửa đóng đang target hợp lệ mới tạo PeekIntent; xác thực qua helper rồi đặt peekingDoorId.
+- Không auto acquire/reacquire trong frame và không từ key repeat. Q lúc cửa open bị bỏ qua; đóng bằng E trong khi vẫn giữ Q không tự hé lại. Phải keyup rồi keydown mới có intent mới.
+- Mỗi frame trước world.update và sau movement: validate intent; invalid thì xóa vĩnh viễn peekIntent/peekingDoorId, không phục hồi khi lại gần dù vẫn giữ Q. Dùng snapshot vị trí/matrix mới nhất.
+- Prompt trong lúc intent hợp lệ ưu tiên cùng target đang hé; ngoài trường hợp đó dùng nguyên exact findTarget. Vì vậy UI prompt E vẫn có khi tia qua khe thật mà không sửa UI.
+- Trước xử lý E/onInteract, validate lại để không dùng frame prompt cũ. Nếu intent hợp lệ thì E chọn open của target đó; đi qua nhánh cửa hiện có để state.doors[id].open=true, phát đúng 1 cue interact và save đúng 1 lần; xóa peekIntent/peekingDoorId ngay. qHeld vẫn thể hiện phím đang giữ nhưng không reacquire.
+- Q keyup xóa qHeld, intent và peekingDoorId ngay. releaseInput, blur, phase rời playing, pause/menu/begin/retry/stop cũng clear cả ba. Target removed/replaced/detached, hidden/material hidden, door open, action stale, leaf removed, bounds invalid hoặc ra ngoài reach => cancel ngay; E sau cancel chỉ còn luồng ray bình thường và không tự mở target cũ.
+- begin/Retry/Continue không serialize/khôi phục intent. Không đổi các API, ID, clue, save, doors 0/18/90 hoặc vật lý hiện tại.
+
+## 5. Bằng chứng reach đã probe thêm
+
+Probe /tmp/mgl-gate-peek-reach-probe.json dùng createWorld actual, leaves lấy từ actual occluders theo ancestry của target, không sửa nguồn:
+
+- Đóng, eye [0,1.6,.44]: min leaf-bounds distance 1.7549999998509886 m.
+- Q220ms, cùng eye: min 1.7573588657241084 m, vẫn <=2.45 m dù center ray miss.
+- Eye [0,1.6,5]: min 6.316782448468779 m, phải hủy.
+- Eye căn theo một leaf-bounds: distance 2.449999 / 2.45 / 2.4500010000000003 m cho biên -1e-6/0/+1e-6; chỉ hai ca đầu được giữ. Probe này chỉ đo bounds, chưa phải unit/native xác nhận implementation.
+
+## 6. Acceptance bắt buộc
+
+03I:
+- Exact center từ spawn sau actual W2.2 logical sec có hit visible panel trong reach; closed seam bounds khít0 ở cả hai cánh; không phải tăng time/reach hoặc dịch camera.
+- Closed0 / Q18 / E90: actual panel matrices, collider từ panel và occluders cùng pose; Q gap ray còn đi qua; collider/body vẫn chặn khi closed/peek, open đủ passage.
+
+02I unit (actual createWorld/createDoor chỉ được import trong TEST, helper runtime không import world):
+- Sau 03I, initial exact ray có thể acquire gate intent; Q220ms real gap khiến exact center ray miss nhưng helper giữ đúng gate khi phase playing/qHeld/closed/in-reach.
+- Cả village-gate và house-front; min riêng từng actual leaf bounds; boundary reach ±1e-6 và exact equality; default reach2.2 và ray-far ceiling2.5; không leaf/bounds rỗng/NaN bị từ chối.
+- Các case qHeld=false, non-playing từng phase, open, target removed/replaced cùng id/object replaced, hidden ancestor/material, detached object, action thiếu open, occluder bị xóa/không thuộc target, eye non-finite đều invalid.
+- Sequence: acquire → peek → E opens → invalid; acquire → release → invalid; acquire → out-of-reach → cancel → return gần vẫn không tự acquire; Q trên open door không acquire, E đóng khi Q vẫn giữ không reacquire, fresh release/press mới được.
+- Không sửa state/geometry/material/door rotation/occluder/collider arrays; helper không giữ resource/timer/listener; không có mesh/proxy mới.
+
+Native QA05 sau source freeze mới, không seeded save/teleport để thay hành trình:
+- Bắt đầu, W đến cổng, ngắm EXACT center, thấy Mở cổng; Q giữ220ms vẫn có prompt hợp lệ, E mở cổng, Q tiếp tục giữ không kéo cửa về18; nhảQ/mở90/đóngE/nhảvàgiữQ mới => đúng hành vi.
+- Q rồi rời reach; E không mở cửa cũ; thảQ hoặc Pause/Retry/Menu không còn latch; chuột/phím/Enter focus vẫn dùng được. Để đóng cửa đã mở90 phải aim physical leaf nếu center nhìn qua passage; không giữ prompt giả khi không có Q intent.
+- Chạy lại 10 E2E baseline và báo lỗi nhánh sau nếu còn; không hạ assertion/tăng duration để che. Cần review riêng nếu bài hiện có giả định aim center vẫn chạm leaf đã swing90; task này không hứa giả lập target vào khoảng trống.
+- Full npm run typecheck / npm test / UI checker / git diff --check Exit0 ở từng owner và source freeze cho E2E. Chưa ký Gate hoặc visual toàn cảnh.
+
+## 7. Sources đã đọc và consumers đã grep
+
+Đã fresh-read main.ts (findTarget/input/callback/frame), contracts.ts, world/index.ts (gate definitions/update/targets), world/doors.ts, core/player.ts, world/world.test.ts, world/doors.test.ts, core/player.test.ts, tests/e2e/ma-giau-lac/{doors,first-slice,ui,rendering}.spec.ts, QA attempt-2-report và LEASES.json.
+
+Đã rg toàn src/ma-giau-lac và tests cho peekingDoorId/village-gate/house-front/findTarget/KeyQ/KeyE/InteractionTarget/DoorId/doorRuntimes/createDoor. Consumer runtime: main.ts; contracts WorldContext; world/index.ts, world/doors.ts; core/state.ts; flashlight/contact.test.ts; core/state/progression tests; world door/world tests; native E2E doors/first-slice/ui. UI nhận prompt từ snapshot, không có logic Q riêng. Tests namespace legacy src/contracts không thay.
+
+Artifacts chẩn đoán đã có: /tmp/mgl-gate-ray-probe.json, /tmp/mgl-gate-native-fps-probe.json, /tmp/mgl-gate-secondary-probe.json, /tmp/mgl-gate-peek-reach-probe.json. Tất cả probe thành công Exit0; không có source/test/config write. Phải fresh-read lease/targets và đối chiếu hash một lần nữa trước implementation sau Claude PASS + ledger; không tự duyệt.
+
+FULL CURRENT world/index.ts (SHA 0bc7052fd423ed4dc22d6ec750c86d172a1080fa2e162bf31e5b87484379c561):
+import * as THREE from 'three';
+import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+import { createDoor, type DoorRuntime } from './doors';
+
+const H = Math.PI;
+
+const clampSegment = (
+  a: THREE.Vector3,
+  b: THREE.Vector3,
+  radiusTop: number,
+  radiusBottom: number,
+  material: THREE.Material,
+  name: string,
+  parent: THREE.Object3D,
+  own: (geometry: THREE.BufferGeometry) => THREE.BufferGeometry,
+  opaque = true,
+  occluders?: THREE.Object3D[],
+) => {
+  const direction = new THREE.Vector3().subVectors(b, a);
+  const mesh = new THREE.Mesh(own(new THREE.CylinderGeometry(radiusTop, radiusBottom, direction.length(), 7)), material);
+  mesh.name = name;
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  if (opaque && occluders) occluders.push(mesh);
+  return mesh;
+};
+
+export function createWorld(): GameWorld {
+  const scene = new THREE.Scene();
+  scene.name = 'ma-giau-lac-1900s-thatched-hamlet';
+  scene.background = new THREE.Color(0x020202);
+  scene.fog = new THREE.FogExp2(0x030302, 0.042);
+
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+  const boxGeometries = new Map<string, THREE.BoxGeometry>();
+  const colliders: THREE.Box3[] = [];
+  const occluders: THREE.Object3D[] = [];
+  const targets: InteractionTarget[] = [];
+  const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+  const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
+  const lanternLights: Array<{ light: THREE.PointLight; base: number; phase: number; flicker?: 'erratic' }> = [];
+  let disposed = false;
+
+  function own<T extends THREE.BufferGeometry>(geometry: T): T {
+    geometries.add(geometry);
+    return geometry;
+  }
+
+  function boxGeometry(width: number, height: number, depth: number) {
+    const key = `${width.toFixed(4)}:${height.toFixed(4)}:${depth.toFixed(4)}`;
+    let geometry = boxGeometries.get(key);
+    if (!geometry) {
+      geometry = own(new THREE.BoxGeometry(width, height, depth));
+      boxGeometries.set(key, geometry);
+    }
+    return geometry;
+  }
+
+  const toonSteps = new Uint8Array([60, 140, 230]);
+  const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.needsUpdate = true;
+  textures.add(toonRamp);
+
+  function matte(color: number, options: THREE.MeshStandardMaterialParameters = {}) {
+    const { roughness: _r, metalness: _m, ...toonOptions } = options;
+    const material = new THREE.MeshToonMaterial({ color, gradientMap: toonRamp, ...toonOptions });
+    materials.add(material);
+    return material;
+  }
+
+  function surfaceTexture(
+    name: string,
+    size: number,
+    pattern: 'daub' | 'thatch' | 'wattle' | 'timber' | 'earth' | 'concrete',
+    repeat: [number, number],
+  ) {
+    const pixels = new Uint8Array(size * size * 4);
+    let seed = name.split('').reduce((value, char) => (value * 33 + char.charCodeAt(0)) >>> 0, 2166136261);
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const concreteLayers = pattern === 'concrete'
+      ? [3, 6, 12].map(cells => ({ cells, values: Array.from({ length: cells * cells }, random) }))
+      : [];
+    const period = size - 1;
+    const wrap = (value: number, length: number) => ((value % length) + length) % length;
+    const concreteNoise = (x: number, y: number) => {
+      let total = 0;
+      for (let octave = 0; octave < concreteLayers.length; octave++) {
+        const { cells, values } = concreteLayers[octave];
+        const u = wrap(x / period * cells, cells);
+        const v = wrap(y / period * cells, cells);
+        const ix = Math.floor(u);
+        const iy = Math.floor(v);
+        const tx = u - ix;
+        const ty = v - iy;
+        const sx = tx * tx * (3 - 2 * tx);
+        const sy = ty * ty * (3 - 2 * ty);
+        const at = (dx: number, dy: number) => values[wrap(iy + dy, cells) * cells + wrap(ix + dx, cells)];
+        total += THREE.MathUtils.lerp(THREE.MathUtils.lerp(at(0, 0), at(1, 0), sx), THREE.MathUtils.lerp(at(0, 1), at(1, 1), sx), sy) * 0.5 ** octave;
+      }
+      return total / 1.75;
+    };
+    const cracks = pattern === 'concrete' ? new Float32Array(size * size) : undefined;
+    const wetStreaks = pattern === 'concrete'
+      ? Array.from({ length: 3 }, () => ({ x: random() * period, y: random() * period, width: size * (0.012 + random() * 0.018) }))
+      : [];
+    if (cracks) {
+      const mark = (x: number, y: number) => {
+        const px = wrap(Math.round(x), period);
+        const py = wrap(Math.round(y), period);
+        cracks[py * size + px] = 1;
+      };
+      const walk = (startX: number, startY: number, initialAngle: number, steps: number, branch: boolean) => {
+        let x = startX;
+        let y = startY;
+        let angle = initialAngle;
+        for (let step = 0; step < steps; step++) {
+          angle += (random() - 0.5) * 0.9;
+          const length = size * (0.018 + random() * 0.026);
+          const dx = Math.cos(angle) * length;
+          const dy = Math.sin(angle) * length;
+          const samples = Math.ceil(length * 2);
+          for (let sample = 0; sample <= samples; sample++) mark(x + dx * sample / samples, y + dy * sample / samples);
+          x += dx;
+          y += dy;
+          if (branch && (step === 5 || step === 10)) walk(x, y, angle + (random() > 0.5 ? 0.8 : -0.8), 5, false);
+        }
+      };
+      for (let line = 0; line < 2; line++) walk(random() * period, random() * period, 0.8 + random() * 1.5, 17, true);
+    }
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        let r = 212;
+        let g = 198;
+        let b = 172;
+        const grain = (random() - 0.5) * 38;
+
+        if (pattern === 'daub') {
+          const damp = Math.max(0, (y - size * 0.62) / (size * 0.38));
+          const stain = Math.sin(x * 0.14) * Math.cos(y * 0.09) * 18;
+          const straw = ((x * 7 + y * 3) % 29 === 0 && random() > 0.42) || ((x * 3 - y * 5 + 500) % 31 === 0 && random() > 0.48);
+          const crack =
+            (Math.abs(((x + Math.floor(Math.sin(y * 0.22) * 3)) % 43) - 11) === 0 && y > 14 && y < size - 10) ||
+            (Math.abs(((y + Math.floor(Math.cos(x * 0.19) * 2)) % 51) - 23) === 0 && x % 43 > 8 && x % 43 < 24);
+          let v = 204 + grain * 0.75 + stain - damp * 58;
+          if (straw) v += 34;
+          if (crack) v -= 62;
+          r = v * 1.03;
+          g = v * 0.95 - damp * 8;
+          b = v * 0.82 - damp * 14;
+        } else if (pattern === 'thatch') {
+          const streak = Math.sin(x * 1.65 + random() * 0.9) * 26 + Math.sin(x * 0.47 + y * 0.08) * 14;
+          const tierShadow = (y % 24 < 4 ? -44 : 0) + (y % 24 > 20 ? 12 : 0);
+          const soot = y < size * 0.22 ? -22 : 0;
+          const rotSpot = Math.sin(x * 0.19 + 1.3) * Math.sin(y * 0.21 + 0.7) > 0.72 ? -32 : 0;
+          const v = 196 + streak + tierShadow + soot + rotSpot + grain * 0.55;
+          r = v * 1.04;
+          g = v * 0.94;
+          b = v * 0.74;
+        } else if (pattern === 'wattle') {
+          const slatX = x % 16;
+          const slatY = y % 16;
+          const over = ((Math.floor(x / 16) + Math.floor(y / 16)) & 1) === 0;
+          const gap = slatX < 2 || slatY < 2;
+          let v = gap ? 78 : over ? 196 + Math.sin(y * 0.5) * 14 : 164 + Math.sin(x * 0.5) * 14;
+          v += grain * 0.45;
+          r = v * 1.04;
+          g = v * 0.92;
+          b = v * 0.71;
+        } else if (pattern === 'timber') {
+          const plankEdge = x % 24 === 0 || x % 24 === 1;
+          const ring = Math.sin(x * 0.85 + Math.sin(y * 0.08) * 2.4) * 16;
+          const rot = y > size * 0.78 ? -(y - size * 0.78) * 1.6 : 0;
+          const v = 188 + ring + rot + (plankEdge ? -48 : 0) + grain * 0.5;
+          r = v * 1.02;
+          g = v * 0.9;
+          b = v * 0.76;
+        } else if (pattern === 'concrete') {
+          const noise = concreteNoise(x, y);
+          const mold = THREE.MathUtils.smoothstep(noise, 0.38, 0.7);
+          let wet = 0;
+          for (const streak of wetStreaks) {
+            const offset = (concreteNoise(x + 17, y + 31) - 0.5) * size * 0.06;
+            const distance = Math.abs(wrap(x - streak.x - offset + period / 2, period) - period / 2);
+            const vertical = Math.abs(wrap(y - streak.y + period / 2, period) - period / 2) / period;
+            wet += Math.exp(-((distance / streak.width) ** 2)) * THREE.MathUtils.smoothstep(0.38 - vertical, 0, 0.25);
+          }
+          const v = 199 + (noise - 0.5) * 30 + grain * 0.12 - mold * 91 - wet * 22 - cracks![wrap(y, period) * size + wrap(x, period)] * 48;
+          r = v * 0.96;
+          g = v * 0.94;
+          b = v * 0.88 - mold * 3;
+        } else {
+          const puddle = Math.sin(x * 0.13) * Math.cos(y * 0.15) > 0.66 ? -36 : 0;
+          const pebble = random() > 0.985 ? 36 : random() < 0.015 ? -44 : 0;
+          const v = 184 + grain + puddle + pebble;
+          r = v * 1.01;
+          g = v * 0.93;
+          b = v * 0.8;
+        }
+
+        const i = (y * size + x) * 4;
+        pixels[i] = Math.round(THREE.MathUtils.clamp(r, 0, 255));
+        pixels[i + 1] = Math.round(THREE.MathUtils.clamp(g, 0, 255));
+        pixels[i + 2] = Math.round(THREE.MathUtils.clamp(b, 0, 255));
+        pixels[i + 3] = 255;
+      }
+    }
+
+    if (pattern === 'concrete') {
+      for (let index = 0; index < size; index++) {
+        for (let channel = 0; channel < 4; channel++) {
+          pixels[(index * size + period) * 4 + channel] = pixels[index * size * 4 + channel];
+          pixels[(period * size + index) * 4 + channel] = pixels[index * 4 + channel];
+        }
+      }
+    }
+
+    const texture = new THREE.DataTexture(pixels, size, size, THREE.RGBAFormat);
+    texture.name = `${name}-wear`;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(...repeat);
+    texture.magFilter = THREE.LinearFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+    textures.add(texture);
+    return texture;
+  }
+
+  function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = scene, opaque = true) {
+    const object = new THREE.Mesh(geometry, material);
+    object.name = name;
+    object.castShadow = true;
+    object.receiveShadow = true;
+    parent.add(object);
+    if (opaque) occluders.push(object);
+    return object;
+  }
+
+  function box(
+    name: string,
+    size: [number, number, number],
+    position: [number, number, number],
+    material: THREE.Material,
+    parent: THREE.Object3D = scene,
+    collider = false,
+  ) {
+    const object = mesh(name, boxGeometry(...size), material, parent);
+    object.position.set(...position);
+    if (collider) {
+      object.updateWorldMatrix(true, false);
+      colliders.push(new THREE.Box3().setFromObject(object));
+    }
+    return object;
+  }
+
+  function cylinder(
+    name: string,
+    radiusTop: number,
+    radiusBottom: number,
+    height: number,
+    position: [number, number, number],
+    material: THREE.Material,
+    parent: THREE.Object3D = scene,
+    radialSegments = 8,
+    collider = false,
+  ) {
+    const object = mesh(name, own(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, radialSegments)), material, parent);
+    object.position.set(...position);
+    if (collider) {
+      object.updateWorldMatrix(true, false);
+      colliders.push(new THREE.Box3().setFromObject(object));
+    }
+    return object;
+  }
+
+  const ground = matte(0x11110f, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+  const lane = matte(0x1c1915, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+  const packedEarth = matte(0x28241e, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+  const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
+  const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
+  const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+  const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 256, 'concrete', [1, 1]) });
+  const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 256, 'concrete', [1, 1]) });
+  const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 128, 'concrete', [1, 1]) });
+  const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 128, 'concrete', [1, 1]) });
+  const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
+  const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
+  const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
+  const bamboo = matte(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
+  const bambooDry = matte(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
+  const thatchMain = matte(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDark = matte(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
+  const thatchDry = matte(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
+  const rustedIron = matte(0x43352c);
+  const tarnishedBrass = matte(0x756042);
+  const hempRope = matte(0x7f6c4d);
+  const parchment = matte(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
+  const ink = matte(0x2e251c);
+  const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
+  const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
+  const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+  const altarFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 2.4 });
+  const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+  const foliage = matte(0x293b2c);
+  const foliageLight = matte(0x425538);
+  const bananaLeaf = matte(0x4f633e, { side: THREE.DoubleSide });
+  const clayJar = matte(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
+  const sootStone = matte(0x312e29);
+  const waterMaterial = matte(0x1d3a3e, {
+    color: 0x1d3a3e,
+    transparent: true,
+    opacity: 0.82,
+    side: THREE.DoubleSide,
+  });
+  const reedMaterial = matte(0x70744b);
+  const charScar = matte(0x100e0c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
+  const deadVine = matte(0x241f16);
+  const cobweb = matte(0xd7dbd1, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+  const shroudCloth = matte(0x45433e, { side: THREE.DoubleSide, map: surfaceTexture('torn-burial-shroud', 64, 'daub', [1, 2]) });
+  const boardedPlankMat = matte(0x241d15, { map: surfaceTexture('nailed-boarded-plank', 64, 'timber', [1, 1]) });
+  const ashPile = matte(0x191713);
+  const haunterGlint = matte(0x8fffc4, { color: 0x274436, emissive: 0x3fffa0, emissiveIntensity: 2.1 });
+
+  function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
+    const lantern = new THREE.Group();
+    lantern.name = `${name}-cage`;
+    lantern.position.set(...position);
+    parent.add(lantern);
+    cylinder(`${name}-base`, 0.11, 0.13, 0.065, [0, -0.15, 0], rustedIron, lantern, 8);
+    cylinder(`${name}-upper-cap`, 0.075, 0.13, 0.075, [0, 0.15, 0], rustedIron, lantern, 8);
+    const glass = box(`${name}-glass`, [0.15, 0.22, 0.15], [0, 0, 0], lanternPane, lantern);
+    glass.castShadow = false;
+    glass.receiveShadow = false;
+    glass.userData.outlineParameters = { visible: false };
+    for (const x of [-0.082, 0.082]) {
+      for (const z of [-0.082, 0.082]) {
+        box(`${name}-cage-post-${x}-${z}`, [0.016, 0.25, 0.016], [x, 0, z], rustedIron, lantern);
+      }
+    }
+    const flame = mesh(`${name}-flame`, own(new THREE.ConeGeometry(0.036, 0.12, 5)), lanternFlameMat, lantern, false);
+    flame.position.set(0, -0.01, 0);
+    flame.castShadow = false;
+    flame.userData.outlineParameters = { visible: false };
+    const handle = mesh(`${name}-handle`, own(new THREE.TorusGeometry(0.105, 0.011, 5, 12, Math.PI)), tarnishedBrass, lantern, false);
+    handle.rotation.z = Math.PI;
+    handle.position.y = 0.205;
+    return lantern;
+  }
+
+  scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.14));
+  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.24);
+  moon.name = 'pale-1900s-moonlight';
+  moon.position.set(-6, 13.5, 9);
+  moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024);
+  moon.shadow.camera.left = -18;
+  moon.shadow.camera.right = 18;
+  moon.shadow.camera.top = 18;
+  moon.shadow.camera.bottom = -18;
+  scene.add(moon);
+
+  const spawn = { position: [0, 1.6, 4.4] as [number, number, number], yaw: 0, pitch: 0, crouching: false };
+  const lawn = mesh('village-ground', own(new THREE.PlaneGeometry(46, 44)), ground);
+  lawn.rotation.x = -H / 2;
+  lawn.position.set(0, -0.065, -7);
+
+  box('lane-packed-earth', [3.9, 0.12, 32], [0, -0.005, -10], lane);
+  box('lane-left-verge', [0.32, 0.08, 25], [-2.1, 0.015, -10.5], packedEarth);
+  box('lane-right-verge', [0.32, 0.08, 25], [2.1, 0.015, -10.5], packedEarth);
+  for (let row = 0; row < 9; row++) {
+    const z = -3.8 - row * 2.4;
+    const rutLeft = box(`lane-cart-rut-left-${row}`, [0.11, 0.012, 1.25], [-0.58 + (row % 2) * 0.03, 0.058, z], mudWallDark);
+    rutLeft.rotation.y = (row % 3 - 1) * 0.03;
+    const rutRight = box(`lane-cart-rut-right-${row}`, [0.11, 0.012, 1.25], [0.58 - (row % 2) * 0.03, 0.058, z], packedEarth);
+    rutRight.rotation.y = (row % 3 - 1) * -0.025;
+  }
+
+  const gate = new THREE.Group();
+  gate.name = 'weathered-bamboo-village-gate';
+  scene.add(gate);
+  const gatePostZ = -1.35;
+  const fenceSpineZ = gatePostZ - 0.8;
+  for (const side of [-1, 1]) {
+    const x = side * 1.42;
+    const post = cylinder(`gate-post-${side}`, 0.11, 0.155, 3.28, [x, 1.64, gatePostZ], bambooDry, gate, 8, true);
+    post.rotation.z = side * -0.018;
+    cylinder(`gate-post-footing-stone-${side}`, 0.19, 0.24, 0.14, [x, 0.07, gatePostZ], sootStone, gate, 8);
+    cylinder(`gate-post-footing-stone-inner-${side}`, 0.15, 0.19, 0.1, [x, 0.17, gatePostZ], mossyBase, gate, 7);
+    for (let ringIdx = 0; ringIdx < 4; ringIdx++) {
+      const nodeRing = mesh(
+        `gate-post-node-${side}-${ringIdx}`,
+        own(new THREE.TorusGeometry(0.135 - ringIdx * 0.006, 0.014, 5, 10)),
+        hempRope,
+        gate,
+        false,
+      );
+      nodeRing.rotation.x = H / 2;
+      nodeRing.position.set(x, 0.624 + ringIdx * 0.702, -1.35);
+    }
+    const fenceSectionCount = side === 1 ? 2 : 3;
+    const fenceSlatCount = side === 1 ? 5 : 9;
+    const fenceRailLength = side === 1 ? 1.65 : 3.5;
+    const fenceRailCenterZ = side === 1 ? fenceSpineZ - 0.625 : fenceSpineZ - 1.1;
+    for (let section = 0; section < fenceSectionCount; section++) {
+      const z = fenceSpineZ - section * 1.25;
+      const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [side * 1.62, 0.61, z], bamboo, gate, 7, true);
+      fPost.rotation.z = (section % 2 ? 1 : -1) * 0.035;
+    }
+    for (let rail = 0; rail < 2; rail++) {
+      box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, fenceRailLength], [side * 1.62, 0.42 + rail * 0.54, fenceRailCenterZ], bambooDry, gate, true);
+    }
+    for (let slat = 0; slat < fenceSlatCount; slat++) {
+      const z = fenceSpineZ + 0.35 - slat * 0.42;
+      const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [side * 1.62, 0.59, z], bamboo, gate, 6, true);
+      picket.rotation.x = ((slat % 3) - 1) * 0.03;
+    }
+  }
+  box('gate-crossbar-lantern-hanger', [3.55, 0.09, 0.09], [0, 3.33, -1.35], bambooDry, gate);
+  const gateThatchHood = box('gate-thatch-hood', [3.75, 0.16, 0.72], [0, 3.54, -1.35], thatchDark, gate);
+  gateThatchHood.rotation.x = 0.08;
+  const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.91, -1.35], gate);
+  const gateGlow = new THREE.PointLight(0xffa447, 4.0, 5.8, 2);
+  gateGlow.name = 'gate-lantern-glow';
+  gateLamp.add(gateGlow);
+  lanternLights.push({ light: gateGlow, base: 9.5, phase: 0.4 });
+  for (let tassel = 0; tassel < 7; tassel++) {
+    const tx = -1.55 + tassel * 0.52;
+    const strand = cylinder(
+      `gate-straw-tassel-${tassel}`,
+      0.012,
+      0.02,
+      0.26 + (tassel % 3) * 0.05,
+      [tx, 3.09, -1.33],
+      thatchDry,
+      gate,
+      5,
+    );
+    strand.rotation.z = ((tassel % 3) - 1) * 0.06;
+  }
+  const talisman = mesh('gate-paper-talisman-strip', own(new THREE.PlaneGeometry(0.16, 0.42)), parchment, gate);
+  talisman.position.set(0.62, 2.73, -1.31);
+  talisman.rotation.y = 0.1;
+  for (let mark = 0; mark < 2; mark++) {
+    box(`gate-paper-talisman-mark-${mark}`, [0.09, 0.05, 0.006], [0.62, 2.89 - mark * 0.18, -1.304], ink, gate);
+  }
+
+  const gateDoors = new THREE.Group();
+  gateDoors.name = 'village-gate-hinged-panels';
+  gateDoors.position.set(0, 0, -1.35);
+  scene.add(gateDoors);
+  const gateLeaves = [
+    createDoor({
+      parent: gateDoors,
+      id: 'village-gate-left',
+      position: [-0.71, 0, 0],
+      width: 1.42,
+      height: 2.44,
+      thickness: 0.07,
+      swingDirection: 1,
+      hinge: 'left',
+      material: wattleMat,
+      handleMaterial: rustedIron,
+      colliders,
+      occluders,
+    }),
+    createDoor({
+      parent: gateDoors,
+      id: 'village-gate-right',
+      position: [0.71, 0, 0],
+      width: 1.42,
+      height: 2.44,
+      thickness: 0.07,
+      swingDirection: -1,
+      hinge: 'right',
+      material: wattleMat,
+      handleMaterial: rustedIron,
+      colliders,
+      occluders,
+    }),
+  ];
+  doorRuntimes['village-gate'] = {
+    group: gateDoors,
+    leaf: gateLeaves[0]!.leaf,
+    collider: gateLeaves[0]!.collider,
+    rightLeaf: gateLeaves[1]!.leaf,
+    rightCollider: gateLeaves[1]!.collider,
+    update(open, peeking, dt) {
+      for (const leaf of gateLeaves) leaf.update(open, peeking, dt);
+    },
+    dispose() {
+      for (const leaf of gateLeaves) leaf.dispose();
+    },
+  };
+  const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
+    const target: InteractionTarget = { id, label, actions: ['open'], object, position, reach };
+    targets.push(target);
+    doorTargets[id] = target;
+    return target;
+  };
+  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+
+  const cart = new THREE.Group();
+  cart.name = 'broken-wooden-cart';
+  cart.position.set(-1.5, 0, 0.94);
+  cart.rotation.set(0.05, -0.16, -0.07);
+  scene.add(cart);
+  box('cart-bed-frame', [0.84, 0.09, 1.34], [0, 0.52, 0.08], wood, cart);
+  for (let plank = 0; plank < 4; plank++) {
+    box(
+      `cart-bed-plank-${plank}`,
+      [0.18, 0.035, 1.28],
+      [-0.285 + plank * 0.19, 0.575, 0.08],
+      plank % 2 ? woodLight : wood,
+      cart,
+    );
+  }
+  for (const side of [-1, 1]) {
+    box(`cart-side-rail-${side}`, [0.055, 0.24, 1.26], [side * 0.41, 0.69, 0.08], wattleMat, cart);
+    clampSegment(
+      new THREE.Vector3(side * 0.36, 0.51, -0.52),
+      new THREE.Vector3(side * 0.29, 0.16, -1.28),
+      0.032,
+      0.04,
+      bambooDry,
+      `cart-pull-shaft-${side}`,
+      cart,
+      own,
+      true,
+      occluders,
+    );
+  }
+  box('cart-pull-crossbar', [0.66, 0.05, 0.05], [0, 0.17, -1.26], woodLight, cart);
+
+  const wheelRimGeo = own(new THREE.TorusGeometry(0.36, 0.042, 6, 14));
+  const leftWheel = new THREE.Group();
+  leftWheel.name = 'cart-wooden-wheel-left';
+  leftWheel.position.set(-0.48, 0.38, 0.12);
+  cart.add(leftWheel);
+  const leftRim = mesh('cart-wheel-rim-left', wheelRimGeo, wood, leftWheel);
+  leftRim.rotation.y = H / 2;
+  const leftHub = cylinder('cart-wheel-hub-left', 0.075, 0.075, 0.14, [0, 0, 0], rustedIron, leftWheel, 8);
+  leftHub.rotation.z = H / 2;
+  for (let spoke = 0; spoke < 6; spoke++) {
+    const sp = box(`cart-wheel-spoke-left-${spoke}`, [0.03, 0.68, 0.035], [0, 0, 0], woodLight, leftWheel);
+    sp.rotation.x = (spoke / 6) * H;
+  }
+
+  const fallenWheel = new THREE.Group();
+  fallenWheel.name = 'cart-broken-wheel-right';
+  fallenWheel.position.set(0.62, 0.08, 0.22);
+  fallenWheel.rotation.set(0.12, 0.3, 1.38);
+  cart.add(fallenWheel);
+  const rightRim = mesh('cart-wheel-rim-right', wheelRimGeo, wood, fallenWheel);
+  rightRim.rotation.y = H / 2;
+  for (let spoke = 0; spoke < 4; spoke++) {
+    const sp = box(`cart-wheel-spoke-right-${spoke}`, [0.03, 0.64, 0.035], [0, 0, 0], woodLight, fallenWheel);
+    sp.rotation.x = (spoke / 4) * H;
+  }
+
+  const cartGroundY = 0.055;
+  cart.updateWorldMatrix(true, true);
+  cart.position.y += cartGroundY - new THREE.Box3().setFromObject(leftWheel, true).min.y;
+  cart.updateWorldMatrix(true, true);
+  const fallenWheelPosition = fallenWheel.getWorldPosition(new THREE.Vector3());
+  fallenWheelPosition.y += cartGroundY - new THREE.Box3().setFromObject(fallenWheel, true).min.y;
+  fallenWheel.position.copy(cart.worldToLocal(fallenWheelPosition));
+  clampSegment(
+    new THREE.Vector3(-0.51, 0.38, 0.12),
+    new THREE.Vector3(0.34, 0.38, 0.12),
+    0.04,
+    0.04,
+    wood,
+    'cart-broken-axle',
+    cart,
+    own,
+    true,
+    occluders,
+  );
+  box('cart-axle-bearing', [0.13, 0.14, 0.12], [-0.36, 0.43, 0.12], wood, cart);
+  const supportTop = cart.localToWorld(new THREE.Vector3(0.34, 0.48, 0.12));
+  const supportHeight = supportTop.y - cartGroundY;
+  const support = box('cart-broken-frame-rest', [0.1, supportHeight, 0.12], [0, 0, 0], woodLight, cart);
+  support.position.copy(cart.worldToLocal(new THREE.Vector3(supportTop.x, cartGroundY + supportHeight / 2, supportTop.z)));
+  support.quaternion.copy(cart.quaternion).invert();
+
+  const basket = cylinder('cart-woven-bamboo-basket', 0.26, 0.19, 0.32, [0.14, 0.74, 0.38], wattleMat, cart, 9);
+  basket.rotation.z = -0.14;
+  const strawBundle = cylinder('cart-straw-sheaf', 0.16, 0.19, 0.56, [-0.16, 0.72, 0.34], thatchDry, cart, 7);
+  strawBundle.rotation.x = H / 2 - 0.2;
+  strawBundle.rotation.z = 0.28;
+
+  const note = mesh('map-note', own(new THREE.BoxGeometry(0.33, 0.24, 0.014)), parchment, cart);
+  note.position.set(-0.08, 0.61, -0.26);
+  note.rotation.set(-H / 2 + 0.06, 0.12, -0.09);
+  const cartDeckVertex = new THREE.Vector3();
+  for (const object of [basket, strawBundle, note]) {
+    object.updateMatrix();
+    const vertices = object.geometry.getAttribute('position');
+    let lowestPoint = Infinity;
+    for (let vertex = 0; vertex < vertices.count; vertex++) {
+      lowestPoint = Math.min(lowestPoint, cartDeckVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+    }
+    object.position.y += 0.5925 - lowestPoint;
+  }
+  for (let mark = 0; mark < 3; mark++) {
+    box(`map-note-handwriting-${mark}`, [0.2 - mark * 0.03, 0.008, 0.002], [0, 0.06 - mark * 0.055, 0.008], ink, note);
+  }
+  const mapPosition = new THREE.Vector3();
+  cart.updateWorldMatrix(true, true);
+  note.getWorldPosition(mapPosition);
+  targets.push({
+    id: 'map-note',
+    label: 'Tờ họa đồ giấy dó ố vàng',
+    actions: ['inspect'],
+    object: note,
+    position: mapPosition,
+    reach: 2.2,
+  });
+  cart.updateWorldMatrix(true, true);
+  colliders.push(new THREE.Box3().setFromObject(cart));
+
+  const house = new THREE.Group();
+  house.name = 'village-house';
+  house.position.set(3.8, 0, -7.7);
+  house.rotation.set(0.012, 0, -0.026);
+  scene.add(house);
+  const wallHeight = 3.05;
+  const wallWidth = 7.4;
+  const houseDepth = 6.6;
+  const houseFrontZ = 2.4;
+  const houseBackZ = houseFrontZ - houseDepth;
+  const houseCenterZ = (houseFrontZ + houseBackZ) / 2;
+  const floorTop = 0.2;
+  const porchTop = 0.16;
+  const wallThickness = 0.22;
+  const roofOverhang = 0.55;
+  const roofEaveY = 3.08;
+  const roofPeakY = 4.55;
+  const roofHalfRun = wallWidth / 2 + roofOverhang;
+  const roofRise = roofPeakY - roofEaveY;
+  const gableSlopeAngle = Math.atan2(roofRise, roofHalfRun);
+  const roofSlopeLength = Math.hypot(roofHalfRun, roofRise);
+  const roofLengthZ = houseDepth + wallThickness + roofOverhang * 2;
+  const roofFrontZ = houseCenterZ + roofLengthZ / 2;
+  const roofBackZ = houseCenterZ - roofLengthZ / 2;
+  const porchBeamY = roofEaveY + 0.04;
+  const doorWidth = 1.08;
+  const doorHeight = 2.42;
+  const leftWidth = (wallWidth - doorWidth) / 2;
+  const porchColumnOuterX = wallWidth * 0.4696;
+  const porchColumnInnerX = wallWidth * 0.1811;
+
+  box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.5, houseDepth + 0.46], [0, floorTop - 0.25, houseCenterZ], concreteDark, house);
+  box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], concreteWall, house, true);
+  for (const side of [-1, 1]) {
+    box(`house-side-wall-${side}`, [wallThickness, wallHeight, houseDepth], [side * (wallWidth / 2 - wallThickness / 2), wallHeight / 2 + 0.12, houseCenterZ], concreteWall, house, true);
+  }
+  const frontWallOuterX = wallWidth / 2 - 0.27;
+  const frontWallInnerX = doorWidth / 2 + 0.13;
+  const frontWallSpan = frontWallOuterX - frontWallInnerX;
+  const frontWallCenterX = (frontWallOuterX + frontWallInnerX) / 2;
+  box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+  box('house-exposed-wattle-left', [0.78, 0.68, 0.03], [-1.72, 1.12, houseBackZ + 0.12], concreteMold, house);
+  box('house-exposed-wattle-right', [0.72, 0.62, 0.03], [1.56, 0.96, houseBackZ + 0.12], concreteMold, house);
+
+  box('house-fire-scorch-scar-back', [1.9, 2.1, 0.015], [-0.4, 1.3, houseBackZ + 0.135], charScar, house, false);
+  box('house-fire-scorch-scar-side', [0.015, 1.5, 2.2], [wallWidth / 2 - 0.1, 0.95, -0.4], charScar, house, false);
+  for (let strand = 0; strand < 6; strand++) {
+    const vx = -wallWidth / 2 + 0.3 + strand * 0.42;
+    const vine = clampSegment(
+      new THREE.Vector3(vx, 0.12, houseBackZ + 0.14),
+      new THREE.Vector3(vx + (strand % 2 ? 0.22 : -0.18), 2.4 - (strand % 3) * 0.3, houseBackZ + 0.13),
+      0.012,
+      0.022,
+      deadVine,
+      `house-dead-vine-${strand}`,
+      house,
+      own,
+      false,
+    );
+    vine.castShadow = false;
+  }
+  for (const [cx, cz, rot] of [
+    [-wallWidth / 2 + 0.22, houseBackZ + 0.16, 0.2],
+    [wallWidth / 2 - 0.22, houseFrontZ + 0.08, -0.35],
+  ] as const) {
+    const web = mesh(`house-cobweb-${cx}`, own(new THREE.CircleGeometry(0.34, 7)), cobweb, house, false);
+    web.position.set(cx, wallHeight + 0.02, cz);
+    web.rotation.set(-H / 2, 0, rot);
+    web.castShadow = false;
+  }
+
+  const porch = new THREE.Group();
+  porch.name = 'house-front-porch';
+  porch.position.set(0, 0, houseFrontZ + 0.52);
+  house.add(porch);
+  box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.42, 1.15], [0, porchTop - 0.21, 0], concreteDark, porch);
+  const porchPostBottom = porchTop + 0.02;
+  const porchCapitalY = porchBeamY - 0.08;
+  const porchPostTop = porchCapitalY + 0.02;
+  for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
+    box(`house-porch-post-${colX}`, [0.22, porchPostTop - porchPostBottom, 0.22], [colX, (porchPostBottom + porchPostTop) / 2, 0.06], concretePillar, porch, true);
+    cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, porchTop + 0.11, 0.06], concreteWall, porch, 8);
+    box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, porchCapitalY, 0.06], concreteDark, porch);
+  }
+  box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, porchBeamY, 0.06], concreteDark, porch);
+  box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, porchBeamY, roofFrontZ + 0.08 - porch.position.z], concreteMold, porch);
+
+  const altar = new THREE.Group();
+  altar.name = 'house-ancestral-altar-shelf';
+  altar.position.set(0, floorTop, houseBackZ + 0.52);
+  house.add(altar);
+  const shelfTopY = 0.95;
+  const shelfThickness = 0.06;
+  const altarLegHeight = shelfTopY - shelfThickness;
+  const altarVertex = new THREE.Vector3();
+  function restOnAltar(object: THREE.Mesh, surfaceY: number) {
+    object.updateMatrix();
+    const vertices = object.geometry.getAttribute('position');
+    let lowestPoint = Infinity;
+    for (let vertex = 0; vertex < vertices.count; vertex++) {
+      lowestPoint = Math.min(lowestPoint, altarVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+    }
+    object.position.y += surfaceY - lowestPoint;
+  }
+  box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
+  for (const lx of [-0.6, 0.6]) {
+    for (const lz of [-0.22, 0.22]) {
+      box(`house-altar-leg-${lx}-${lz}`, [0.06, altarLegHeight, 0.06], [lx, altarLegHeight / 2, lz], wood, altar);
+    }
+  }
+  const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+  altarCloth.rotation.x = -0.32;
+  altarCloth.position.set(0, shelfTopY - 0.15 * Math.cos(0.32), 0.3 + 0.15 * Math.sin(0.32));
+  const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
+  mirrorFrame.rotation.z = 0.05;
+  restOnAltar(mirrorFrame, shelfTopY);
+  const mirrorArchShape = new THREE.Shape();
+  mirrorArchShape.moveTo(-0.23, 0);
+  mirrorArchShape.absarc(0, 0, 0.23, H, 0, true);
+  mirrorArchShape.closePath();
+  const mirrorArchGeometry = own(new THREE.ExtrudeGeometry(mirrorArchShape, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }));
+  mirrorArchGeometry.translate(0, 0, -0.03);
+  const mirrorArch = mesh('house-altar-mirror-arch', mirrorArchGeometry, wood, mirrorFrame);
+  mirrorArch.position.y = 0.3;
+  const tabletBaseHeight = 0.045;
+  box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], wood, altar);
+  const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
+  ancestorTablet.position.set(0.32, 1.22, -0.18);
+  ancestorTablet.rotation.set(0, 0, -0.07);
+  restOnAltar(ancestorTablet, shelfTopY + tabletBaseHeight - 0.005);
+  for (let line = 0; line < 4; line++) {
+    box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [(line - 1.5) * 0.055, 0, 0.002], ink, ancestorTablet);
+  }
+  const trayHeight = 0.035;
+  box('house-altar-offering-tray', [0.3, trayHeight, 0.18], [0, shelfTopY + trayHeight / 2, 0.2], woodLight, altar);
+  for (const fruit of [-0.09, 0, 0.09]) {
+    const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
+    fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+    restOnAltar(fruitMesh, shelfTopY + trayHeight);
+  }
+  cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, shelfTopY + 0.04, 0.0], sootStone, altar, 10);
+  for (let stick = 0; stick < 5; stick++) {
+    const angle = (stick / 5) * H * 2;
+    const incenseStick = cylinder(
+      `house-altar-incense-stick-${stick}`,
+      0.004,
+      0.004,
+      0.26,
+      [Math.cos(angle) * 0.03, 1.12, Math.sin(angle) * 0.03],
+      bambooDry,
+      altar,
+      4,
+      false,
+    );
+    incenseStick.rotation.z = Math.sin(angle) * 0.1;
+    incenseStick.rotation.x = Math.cos(angle) * 0.1;
+    restOnAltar(incenseStick, shelfTopY + 0.025);
+  }
+  const candleHolderHeight = 0.22;
+  const candleHeight = 0.14;
+  const candleFlameHeight = 0.09;
+  const candleFlameBaseY = shelfTopY + candleHolderHeight + candleHeight;
+  for (const chanDenX of [-0.5, 0.5]) {
+    cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
+  }
+  for (const candleX of [-0.5, 0.5]) {
+    const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+    candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+    const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
+    candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
+    candleFlame.castShadow = false;
+    candleFlame.userData.outlineParameters = { visible: false };
+  }
+  const altarGlow = new THREE.PointLight(0xffa44c, 8.5, 2.8, 2);
+  altarGlow.name = 'house-altar-candle-glow';
+  altarGlow.position.set(0, 1.38, 0.12);
+  altar.add(altarGlow);
+  lanternLights.push({ light: altarGlow, base: 8.5, phase: 2.6 });
+
+  box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
+  const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+  tippedUrn.rotation.z = 1.25;
+  restOnAltar(tippedUrn, shelfTopY);
+  const shroudShape = new THREE.Shape();
+  shroudShape.moveTo(-0.32, 0);
+  shroudShape.lineTo(0.32, 0);
+  shroudShape.lineTo(0.27, -0.58);
+  shroudShape.lineTo(0.14, -0.46);
+  shroudShape.lineTo(0.03, -0.64);
+  shroudShape.lineTo(-0.11, -0.44);
+  shroudShape.lineTo(-0.24, -0.6);
+  shroudShape.closePath();
+  const altarShroud = mesh('house-altar-torn-shroud', own(new THREE.ShapeGeometry(shroudShape, 4)), shroudCloth, altar);
+  altarShroud.position.set(0.02, 1.7, -0.29);
+  box('house-altar-shroud-rail', [0.68, 0.016, 0.025], [0.02, 1.7, -0.29], wood, altar);
+  for (const hookX of [-0.25, 0.25]) {
+    box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
+  }
+
+  const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
+  interiorGlow.name = 'house-interior-ambient-glow';
+  interiorGlow.position.set(0, 2.35, 0.2);
+  house.add(interiorGlow);
+  lanternLights.push({ light: interiorGlow, base: 7.5, phase: 1.1 });
+
+  const hauntedAlcove = new THREE.Group();
+  hauntedAlcove.name = 'house-haunted-alcove';
+  hauntedAlcove.position.set(2.6, 1.3, houseBackZ + 0.3);
+  house.add(hauntedAlcove);
+  box('house-haunted-alcove-recess', [0.68, 1.0, 0.3], [0, 0, 0], charScar, hauntedAlcove, false);
+  for (const gx of [-0.065, 0.065]) {
+    const glint = mesh(`house-watching-glint-${gx}`, own(new THREE.SphereGeometry(0.018, 6, 5)), haunterGlint, hauntedAlcove, false);
+    glint.position.set(gx, 0.08, 0.1);
+    glint.castShadow = false;
+    glint.userData.outlineParameters = { visible: false };
+  }
+  const watchingGlow = new THREE.PointLight(0x3fffa0, 0.55, 1.4, 2);
+  watchingGlow.name = 'house-watching-eyes-glow';
+  watchingGlow.position.set(0, 0.08, 0.12);
+  hauntedAlcove.add(watchingGlow);
+  lanternLights.push({ light: watchingGlow, base: 0.45, phase: 5.8, flicker: 'erratic' });
+
+  for (const side of [-1, 1]) {
+    box(`house-front-structural-post-${side}`, [0.22, wallHeight + 0.08, 0.22], [side * (wallWidth / 2 - 0.16), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+    box(`house-door-post-${side}`, [0.16, wallHeight, 0.18], [side * (doorWidth / 2 + 0.05), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+  }
+  box('house-front-structural-beam', [wallWidth - 0.08, 0.18, 0.2], [0, wallHeight + 0.14, houseFrontZ + 0.05], concreteDark, house);
+  box('house-front-door-frame-left', [0.09, doorHeight, 0.18], [-doorWidth / 2 - 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+  box('house-front-door-frame-right', [0.09, doorHeight, 0.18], [doorWidth / 2 + 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+  box('house-front-door-frame-header', [doorWidth + 0.22, 0.11, 0.2], [0, doorHeight + 0.17, houseFrontZ + 0.06], wood, house);
+  box('house-front-door-threshold', [doorWidth + 0.14, 0.12, 0.22], [0, 0.18, houseFrontZ + 0.06], wood, house);
+
+  const boardedWindow = new THREE.Group();
+  boardedWindow.name = 'house-boarded-window';
+  boardedWindow.position.set(-2.6, 1.65, houseBackZ + 0.13);
+  house.add(boardedWindow);
+  box('house-boarded-window-void', [0.6, 0.62, 0.05], [0, 0, -0.02], charScar, boardedWindow);
+  for (let plank = 0; plank < 4; plank++) {
+    const windowPlank = box(
+      `house-boarded-window-plank-${plank}`,
+      [0.72, 0.13, 0.04],
+      [0, -0.3 + plank * 0.2, 0.01],
+      boardedPlankMat,
+      boardedWindow,
+    );
+    windowPlank.rotation.z = (plank % 2 ? 1 : -1) * 0.03;
+    for (const nx of [-0.28, 0.28]) {
+      cylinder(`house-boarded-window-nail-${plank}-${nx}`, 0.01, 0.012, 0.03, [nx, -0.3 + plank * 0.2, 0.035], rustedIron, boardedWindow, 6);
+    }
+  }
+  const crossPlank = box('house-boarded-window-crossbar', [0.14, 0.9, 0.045], [0.18, 0, 0.012], boardedPlankMat, boardedWindow);
+  crossPlank.rotation.z = -0.5;
+  const frontDoor = createDoor({
+    parent: house,
+    id: 'house-front',
+    position: [0, 0.18, houseFrontZ + 0.09],
+    width: doorWidth - 0.1,
+    height: doorHeight - 0.12,
+    thickness: 0.08,
+    swingDirection: -1,
+    hinge: 'left',
+    material: woodLight,
+    handleMaterial: rustedIron,
+    colliders,
+    occluders,
+  });
+  doorRuntimes['house-front'] = frontDoor;
+  const doorShroudShape = new THREE.Shape();
+  doorShroudShape.moveTo(-0.26, 0);
+  doorShroudShape.lineTo(0.26, 0);
+  doorShroudShape.lineTo(0.2, -0.82);
+  doorShroudShape.lineTo(0.08, -0.6);
+  doorShroudShape.lineTo(-0.05, -0.9);
+  doorShroudShape.lineTo(-0.18, -0.58);
+  doorShroudShape.closePath();
+  const doorShroud = mesh('house-door-hanging-shroud', own(new THREE.ShapeGeometry(doorShroudShape, 4)), shroudCloth, house, false);
+  doorShroud.position.set(doorWidth / 2 + 0.35, doorHeight + 0.1, houseFrontZ + 0.07);
+  doorShroud.rotation.y = 0.18;
+  house.updateWorldMatrix(true, false);
+  addDoorTarget(
+    'house-front',
+    'Cửa gỗ trước nhà',
+    frontDoor.group,
+    house.localToWorld(new THREE.Vector3(0, 1.04, houseFrontZ + 0.02)),
+    2.25,
+  );
+
+  const roofGroup = new THREE.Group();
+  roofGroup.name = 'house-thatch-roof';
+  house.add(roofGroup);
+  const ridgeOverlap = 0.04;
+  const roofThickness = 0.14;
+  const rafterThickness = 0.11;
+  const rafterInset = (roofThickness + rafterThickness) / 2 - 0.02;
+  const roofCenterY = (roofPeakY + roofEaveY) / 2;
+  for (const side of [-1, 1]) {
+    const slope = box(`house-thatch-base-${side}`, [roofSlopeLength + ridgeOverlap, roofThickness, roofLengthZ], [side * roofHalfRun / 2, roofCenterY, houseCenterZ], concreteMold, roofGroup);
+    slope.rotation.z = -side * gableSlopeAngle;
+    for (let rafter = -2; rafter <= 2; rafter++) {
+      const rMesh = box(
+        `house-roof-rafter-${side}-${rafter}`,
+        [roofSlopeLength + ridgeOverlap, rafterThickness, 0.1],
+        [side * (roofHalfRun / 2 - Math.sin(gableSlopeAngle) * rafterInset), roofCenterY - Math.cos(gableSlopeAngle) * rafterInset, houseCenterZ + rafter * (roofLengthZ - 0.24) / 4],
+        wood,
+        roofGroup,
+      );
+      rMesh.rotation.z = -side * gableSlopeAngle;
+    }
+  }
+  box('house-thatch-ridge-bundle', [0.24, 0.22, roofLengthZ + 0.12], [0, roofPeakY, houseCenterZ], concreteDark, roofGroup);
+  clampSegment(
+    new THREE.Vector3(2.7, roofPeakY - roofRise * 2.7 / roofHalfRun - 0.14, houseCenterZ + (roofLengthZ - 0.24) / 4),
+    new THREE.Vector3(3.35, roofPeakY - roofRise * 3.35 / roofHalfRun - 0.38, houseCenterZ + (roofLengthZ - 0.24) / 4 + 0.06),
+    0.035,
+    0.045,
+    wood,
+    'house-roof-sag-splinter',
+    roofGroup,
+    own,
+  );
+  const collapseHole = mesh('house-roof-collapse-hole', own(new THREE.CircleGeometry(0.42, 7)), charScar, roofGroup, false);
+  const roofNormal = new THREE.Vector3(Math.sin(gableSlopeAngle), Math.cos(gableSlopeAngle), 0);
+  collapseHole.position.set(1.4, roofPeakY - roofRise * 1.4 / roofHalfRun, houseCenterZ + 0.8).addScaledVector(roofNormal, roofThickness / 2 + 0.002);
+  collapseHole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), roofNormal);
+  collapseHole.castShadow = false;
+  box('house-eave-fascia-timber-front', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofFrontZ - 0.02], bamboo, house);
+  box('house-eave-fascia-back', [wallWidth + 0.3, 0.11, 0.12], [0, porchBeamY, roofBackZ - 0.02], bamboo, house);
+
+  const porchLamp = buildOilLantern('house-porch-oil-lantern', [0.62, 2.31, houseFrontZ + 0.34], house);
+  const porchLight = new THREE.PointLight(0xff9c3f, 5.2, 6.4, 2);
+  porchLight.name = 'house-porch-oil-lantern-glow';
+  porchLamp.add(porchLight);
+  lanternLights.push({ light: porchLight, base: 12.5, phase: 1.9 });
+
+  const jarProfile = [
+    new THREE.Vector2(0.13, 0.01),
+    new THREE.Vector2(0.22, 0.05),
+    new THREE.Vector2(0.28, 0.16),
+    new THREE.Vector2(0.3, 0.31),
+    new THREE.Vector2(0.26, 0.46),
+    new THREE.Vector2(0.19, 0.57),
+    new THREE.Vector2(0.15, 0.63),
+    new THREE.Vector2(0.175, 0.67),
+    new THREE.Vector2(0.14, 0.68),
+  ];
+  const jar = mesh('house-clay-water-jar', own(new THREE.LatheGeometry(jarProfile, 12)), clayJar, house);
+  jar.position.set(-2.85, 0.16, houseFrontZ + 0.72);
+  const jarWater = mesh('house-water-jar-water', own(new THREE.CircleGeometry(0.13, 10)), waterMaterial, house, false);
+  jarWater.rotation.x = -H / 2;
+  jarWater.position.set(-2.85, 0.76, houseFrontZ + 0.72);
+  const ladleCup = mesh('house-coconut-ladle', own(new THREE.SphereGeometry(0.075, 8, 6, 0, H * 2, 0, H * 0.6)), wood, house);
+  ladleCup.position.set(-2.75, 0.84, houseFrontZ + 0.72);
+  ladleCup.rotation.z = 0.4;
+  clampSegment(
+    new THREE.Vector3(-2.75, 0.85, houseFrontZ + 0.72),
+    new THREE.Vector3(-2.45, 0.96, houseFrontZ + 0.82),
+    0.01,
+    0.012,
+    bambooDry,
+    'house-coconut-ladle-handle',
+    house,
+    own,
+    false,
+  );
+
+  const cot = new THREE.Group();
+  cot.name = 'house-bamboo-cot';
+  cot.position.set(2.4, 0.16, houseFrontZ + 0.64);
+  cot.rotation.y = -0.04;
+  house.add(cot);
+  for (let slat = 0; slat < 6; slat++) {
+    box(`house-cot-slat-${slat}`, [1.14, 0.032, 0.075], [0, 0.34, -0.2 + slat * 0.082], bambooDry, cot);
+  }
+  for (const lx of [-0.48, 0.48]) {
+    for (const lz of [-0.2, 0.2]) {
+      cylinder(`house-cot-leg-${lx}-${lz}`, 0.035, 0.04, 0.34, [lx, 0.17, lz], bamboo, cot, 6);
+    }
+  }
+
+  const firewood = new THREE.Group();
+  firewood.name = 'house-firewood-stack';
+  firewood.position.set(-2.2, 0.16, 2.68);
+  house.add(firewood);
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4 - row; col++) {
+      const log = cylinder(
+        `house-firewood-log-${row}-${col}`,
+        0.045,
+        0.052,
+        0.58,
+        [-0.18 + col * 0.11 + row * 0.055, 0.05 + row * 0.085, 0],
+        (row + col) % 2 ? wood : woodLight,
+        firewood,
+        6,
+      );
+      log.rotation.z = H / 2;
+      log.rotation.y = 0.08 * ((col % 2) - 0.5);
+    }
+  }
+
+  const marker = new THREE.Group();
+  marker.name = 'route-marker-well';
+  marker.position.set(0.25, 0, -10.0);
+  scene.add(marker);
+  const markerPost = cylinder('route-marker-well-post', 0.055, 0.085, 1.65, [0, 0.83, 0], bambooDry, marker, 7, true);
+  markerPost.rotation.z = 0.04;
+  box('route-marker-well-crossbar', [0.84, 0.065, 0.065], [0, 1.48, 0.02], bamboo, marker);
+  const clothShape = new THREE.Shape();
+  clothShape.moveTo(-0.075, 0.24);
+  clothShape.lineTo(0.075, 0.24);
+  clothShape.lineTo(0.068, -0.17);
+  clothShape.lineTo(0.015, -0.27);
+  clothShape.lineTo(-0.028, -0.18);
+  clothShape.lineTo(-0.075, -0.24);
+  clothShape.closePath();
+  const clothGeometry = own(new THREE.ShapeGeometry(clothShape));
+  for (const [side, material, name] of [
+    [-1, fadedRedCloth, 'red'],
+    [1, fadedIndigoCloth, 'indigo'],
+  ] as const) {
+    const strip = mesh(`route-marker-cloth-strip-${name}`, clothGeometry, material, marker);
+    strip.position.set(side * 0.2, 1.23, 0.09);
+    strip.rotation.z = side * 0.055;
+    const knot = mesh(`route-marker-cloth-knot-${name}`, own(new THREE.SphereGeometry(0.045, 6, 5)), material, marker);
+    knot.position.set(side * 0.2, 1.46, 0.11);
+  }
+  const markerLantern = new THREE.Group();
+  markerLantern.name = 'route-marker-oil-lantern';
+  markerLantern.position.set(0, 0.96, 0.17);
+  marker.add(markerLantern);
+  const oilLantern = buildOilLantern('route-marker-oil-lantern', [0, 0, 0], markerLantern);
+  const markerGlow = new THREE.PointLight(0xff9b3d, 3.6, 5.4, 2);
+  markerGlow.name = 'route-marker-oil-lantern-glow';
+  oilLantern.add(markerGlow);
+  lanternLights.push({ light: markerGlow, base: 8.5, phase: 3.1 });
+  for (const side of [-1, 1]) {
+    cylinder(`route-marker-well-stone-${side}`, 0.22, 0.27, 0.18, [side * 0.64, 0.09, 0.18], mossyBase, marker, 7);
+  }
+
+  const pond = new THREE.Group();
+  pond.name = 'pond-side-verge';
+  pond.position.set(-7.4, 0, -10.2);
+  scene.add(pond);
+  const bank = box('pond-earth-bank', [5.7, 0.2, 5.0], [0, -0.02, 0], packedEarth, pond);
+  bank.rotation.y = -0.12;
+  const water = mesh('pond-water', own(new THREE.PlaneGeometry(3.65, 2.9)), waterMaterial, pond, false);
+  water.rotation.x = -H / 2;
+  water.rotation.z = 0.08;
+  water.position.set(0.15, 0.09, -0.1);
+  for (let reed = 0; reed < 14; reed++) {
+    const a = (reed / 14) * H * 2;
+    const x = Math.cos(a) * (2.02 + (reed % 3) * 0.11);
+    const z = Math.sin(a) * (1.65 + (reed % 2) * 0.18);
+    const stem = cylinder(`pond-reed-${reed}`, 0.022, 0.04, 0.62 + (reed % 4) * 0.1, [x, 0.31, z], reedMaterial, pond, 5);
+    stem.rotation.z = Math.sin(a) * -0.19;
+  }
+  for (let lily = 0; lily < 4; lily++) {
+    const pad = mesh(`pond-lily-pad-${lily}`, own(new THREE.CircleGeometry(0.25 + lily * 0.018, 7)), foliageLight, pond, false);
+    pad.rotation.x = -H / 2;
+    pad.position.set(-0.75 + lily * 0.48, 0.095, -0.48 + (lily % 2) * 0.62);
+  }
+
+  function haystack(name: string, x: number, z: number) {
+    const group = new THREE.Group();
+    group.name = name;
+    group.position.set(x, -0.065, z);
+    scene.add(group);
+    cylinder(`${name}-pole`, 0.055, 0.07, 2.45, [0, 1.22, 0], bambooDry, group, 6, true);
+    cylinder(`${name}-lower`, 0.92, 0.78, 0.95, [0, 0.48, 0], thatchDark, group, 10, true);
+    cylinder(`${name}-middle`, 0.72, 0.95, 0.88, [0, 1.22, 0], thatchMain, group, 10);
+    const cap = mesh(`${name}-cap`, own(new THREE.ConeGeometry(0.76, 0.78, 10)), thatchDry, group);
+    cap.position.set(0, 1.92, 0);
+    return group;
+  }
+  haystack('yard-old-haystack', 9.4, -5.4);
+
+  function tree(name: string, x: number, z: number, height: number, broad = false) {
+    const group = new THREE.Group();
+    group.name = name;
+    group.position.set(x, -0.065, z);
+    scene.add(group);
+    cylinder(`${name}-trunk`, 0.16, 0.29, height * 0.58, [0, height * 0.29, 0], wood, group, 7, true);
+    const crown = new THREE.Group();
+    crown.name = `${name}-leaf-crown`;
+    crown.position.y = height * 0.55;
+    group.add(crown);
+    const crownGeo = own(new THREE.IcosahedronGeometry(broad ? 1.15 : 0.91, 1));
+    for (let puff = 0; puff < 5; puff++) {
+      const angle = (puff / 5) * H * 2;
+      const leaf = mesh(`${name}-canopy-${puff}`, crownGeo, puff % 2 ? foliageLight : foliage, crown);
+      leaf.position.set(Math.cos(angle) * 0.47, (puff % 2) * 0.25, Math.sin(angle) * 0.42);
+      leaf.scale.set(broad ? 1.0 : 0.84, 0.7, broad ? 0.82 : 0.76);
+    }
+    return group;
+  }
+
+  const bananaLeafShape = new THREE.Shape();
+  bananaLeafShape.moveTo(0, 0);
+  bananaLeafShape.bezierCurveTo(0.34, 0.2, 1.0, 0.14, 1.48, 0);
+  bananaLeafShape.bezierCurveTo(1.0, -0.14, 0.34, -0.2, 0, 0);
+  const bananaLeafGeometry = own(new THREE.ShapeGeometry(bananaLeafShape, 6));
+  function bananaPlant(name: string, x: number, z: number, height: number) {
+    const plant = new THREE.Group();
+    plant.name = name;
+    plant.position.set(x, -0.065, z);
+    scene.add(plant);
+    cylinder(`${name}-trunk`, 0.14, 0.22, height * 0.72, [0, height * 0.36, 0], foliageLight, plant, 8);
+    for (let leaf = 0; leaf < 8; leaf++) {
+      const blade = mesh(`${name}-blade-${leaf}`, bananaLeafGeometry, leaf % 2 ? foliageLight : bananaLeaf, plant, false);
+      blade.position.set(0, height * 0.68 + (leaf % 3) * 0.045, 0);
+      blade.rotation.y = (leaf / 8) * H * 2;
+      blade.rotation.z = -0.12 - (leaf % 3) * 0.1;
+      blade.scale.setScalar(0.82 + (leaf % 3) * 0.1);
+    }
+    return plant;
+  }
+
+  for (let stone = 0; stone < 5; stone++) {
+    const step = cylinder(
+      `house-yard-stepping-stone-${stone}`,
+      0.22,
+      0.28,
+      0.08,
+      [2.32 + stone * 0.27, 0.035, -2.7 - stone * 0.68],
+      mossyBase,
+      scene,
+      7,
+    );
+    step.rotation.y = stone * 0.18;
+  }
+
+  tree('pond-banyan-silhouette', -10.5, -12.7, 5.2, true);
+  tree('lane-left-fruit-tree', -4.4, -6.4, 4.2, true);
+  tree('lane-right-fruit-tree', 10.5, -12.3, 4.5, true);
+  tree('distant-bamboo-shadow', -5.5, -18.3, 5.6);
+  bananaPlant('banana-by-house', 10.3, -9.5, 3.1);
+  bananaPlant('banana-by-pond', -5.5, -9.4, 2.7);
+
+  const distantFootGeometry = own(new THREE.CylinderGeometry(0.15, 0.23, 0.26, 4));
+  const distantWallWidth = 3.4;
+  const distantWallDepth = 2.4;
+  const distantWallHeight = 2.85;
+  const distantPostX = distantWallWidth / 2 - 0.1;
+  const distantPostZ = distantWallDepth / 2 + 0.08;
+  const distantRoofRun = distantWallWidth / 2 + 0.45;
+  const distantRoofLengthZ = distantWallDepth + 0.9;
+  const distantEaveY = 2.98;
+  const distantRidgeY = 3.85;
+  const distantRoofRise = distantRidgeY - distantEaveY;
+  const distantRoofAngle = Math.atan2(distantRoofRise, distantRoofRun);
+  const distantSlopeLength = Math.hypot(distantRoofRun, distantRoofRise) + 0.04;
+  const distantRoofCenterY = (distantRidgeY + distantEaveY) / 2;
+  for (let distant = 0; distant < 3; distant++) {
+    const x = distant === 1 ? -9.8 : 9.8 + distant * 0.8;
+    const z = -18.8 - distant * 2.3;
+    const hut = new THREE.Group();
+    hut.name = `distant-village-hut-${distant}`;
+    hut.position.set(x, -0.065, z);
+    hut.rotation.y = (distant - 1) * 0.22;
+    scene.add(hut);
+    box(`distant-village-hut-foundation-${distant}`, [distantWallWidth + 0.4, 0.22, distantWallDepth + 0.64], [0, -0.11, 0], concreteDark, hut);
+    const wall = box(`distant-village-hut-wall-${distant}`, [distantWallWidth, distantWallHeight, distantWallDepth], [0, distantWallHeight / 2, 0], concreteWall, hut);
+    const solids: THREE.Object3D[] = [wall];
+    for (const sideX of [-1, 1]) {
+      for (const sideZ of [-1, 1]) {
+        const foot = mesh(`distant-village-hut-foot-${distant}-${sideX}-${sideZ}`, distantFootGeometry, concreteDark, hut);
+        foot.position.set(sideX * distantPostX, 0.13, sideZ * distantPostZ);
+        foot.rotation.y = H / 4;
+        const post = box(`distant-village-hut-post-${distant}-${sideX}-${sideZ}`, [0.16, 2.8, 0.16], [sideX * distantPostX, 1.54, sideZ * distantPostZ], concretePillar, hut);
+        solids.push(foot, post);
+      }
+    }
+    for (const side of [-1, 1]) {
+      box(`distant-village-hut-header-${distant}-${side}`, [distantWallWidth + 0.08, 0.22, 0.18], [0, 2.99, side * distantPostZ], wood, hut);
+      const slope = box(`distant-village-hut-roof-${distant}-${side}`, [distantSlopeLength, 0.12, distantRoofLengthZ], [side * distantRoofRun / 2, distantRoofCenterY, 0], concreteMold, hut);
+      slope.rotation.z = -side * distantRoofAngle;
+      for (const end of [-1, 1]) {
+        const rafter = box(`distant-village-hut-rafter-${distant}-${side}-${end}`, [distantSlopeLength, 0.1, 0.1], [side * (distantRoofRun / 2 - Math.sin(distantRoofAngle) * 0.09), distantRoofCenterY - Math.cos(distantRoofAngle) * 0.09, end * distantPostZ], wood, hut);
+        rafter.rotation.z = -side * distantRoofAngle;
+      }
+    }
+    box(`distant-village-hut-ridge-${distant}`, [0.2, 0.18, distantRoofLengthZ + 0.08], [0, distantRidgeY, 0], concreteDark, hut);
+    const closedDoor = box(`distant-village-hut-closed-door-${distant}`, [0.8, 2.1, 0.055], [0.4, 1.05, distantWallDepth / 2 + 0.0275], wood, hut);
+    solids.push(closedDoor);
+    box(`distant-village-hut-boarded-window-${distant}`, [0.65, 0.68, 0.045], [-0.8, 1.5, distantWallDepth / 2 + 0.03], charScar, hut);
+    for (const board of [-1, 1]) {
+      const plank = box(`distant-village-hut-window-board-${distant}-${board}`, [0.72, 0.1, 0.04], [-0.8, 1.5 + board * 0.23, distantWallDepth / 2 + 0.065], woodLight, hut);
+      plank.rotation.z = board * 0.07;
+    }
+    hut.updateWorldMatrix(true, true);
+    for (const solid of solids) colliders.push(new THREE.Box3().setFromObject(solid));
+  }
+
+  function update(_dt: number, context?: WorldContext) {
+    if (disposed) return;
+    const t = context?.time ?? 0;
+    for (const id of ['village-gate', 'house-front'] as const) {
+      const runtime = doorRuntimes[id];
+      if (!runtime) continue;
+      runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
+      const target = doorTargets[id];
+      if (target) target.actions = context?.state?.doors?.[id]?.open ? ['close'] : ['open'];
+    }
+    for (const item of lanternLights) {
+      if (item.flicker === 'erratic') {
+        const pulse = Math.sin(t * 2.1 + item.phase) * Math.sin(t * 9.3 + item.phase * 2.3);
+        const surge = pulse > 0.72 ? 1 : 0;
+        item.light.intensity = item.base * surge * (0.6 + Math.sin(t * 31.0 + item.phase) * 0.4);
+      } else {
+        item.light.intensity = item.base + Math.sin(t * 6.3 + item.phase) * 0.45 + Math.sin(t * 13.7 + item.phase * 1.7) * 0.22;
+      }
+    }
+    scene.updateMatrixWorld(true);
+  }
+
+  return {
+    scene,
+    spawn,
+    targets,
+    colliders,
+    occluders,
+    update,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      for (const door of Object.values(doorRuntimes)) door?.dispose();
+      scene.clear();
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      for (const texture of textures) texture.dispose();
+      geometries.clear();
+      materials.clear();
+      textures.clear();
+      boxGeometries.clear();
+      colliders.length = 0;
+      occluders.length = 0;
+      targets.length = 0;
+    },
+  };
+}
+
+FULL CURRENT world/doors.ts:
+import * as THREE from 'three';
+
+export interface DoorSpec {
+  parent: THREE.Object3D;
+  id: string;
+  position: [number, number, number];
+  width: number;
+  height: number;
+  thickness: number;
+  swingDirection: 1 | -1;
+  hinge: 'left' | 'right';
+  material: THREE.Material;
+  handleMaterial: THREE.Material;
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+}
+
+export interface DoorRuntime {
+  group: THREE.Group;
+  leaf: THREE.Mesh;
+  collider: THREE.Box3;
+  rightLeaf?: THREE.Mesh;
+  rightCollider?: THREE.Box3;
+  update(open: boolean, peeking: boolean, dt: number): void;
+  dispose(): void;
+}
+
+/** Build a hinged, collidable timber leaf. Door materials are borrowed; geometry is owned. */
+export function createDoor(spec: DoorSpec): DoorRuntime {
+  if (!(spec.width > 0 && spec.height > 0 && spec.thickness > 0)) {
+    throw new RangeError('Door dimensions must be positive.');
+  }
+
+  const group = new THREE.Group();
+  group.name = `door-${spec.id}`;
+  // `position` is the center of the doorway; offset the pivot to the selected jamb.
+  group.position.set(
+    spec.position[0] + (spec.hinge === 'left' ? -spec.width / 2 : spec.width / 2),
+    spec.position[1],
+    spec.position[2],
+  );
+  const leafGroup = new THREE.Group();
+  leafGroup.name = `door-${spec.id}-leaf-pivot`;
+  group.add(leafGroup);
+  const geometries = new Set<THREE.BufferGeometry>();
+  let disposed = false;
+
+  const own = <T extends THREE.BufferGeometry>(geometry: T): T => {
+    geometries.add(geometry);
+    return geometry;
+  };
+  const centerX = spec.hinge === 'left' ? spec.width / 2 : -spec.width / 2;
+  const panel = new THREE.Mesh(
+    own(new THREE.BoxGeometry(spec.width, spec.height, spec.thickness)),
+    spec.material,
+  );
+  panel.name = spec.id === 'house-front' ? 'house-front-door-leaf' : `${spec.id}-door-leaf`;
+  panel.position.set(centerX, spec.height / 2, 0);
+  panel.castShadow = true;
+  panel.receiveShadow = true;
+  leafGroup.add(panel);
+
+  // Narrow raised boards make the panel read as a hand-built plank door in the lantern light.
+  const boardWidth = spec.width / 5 - 0.012;
+  const boardGeometry = own(new THREE.BoxGeometry(boardWidth, spec.height - 0.04, 0.016));
+  for (let index = 0; index < 5; index++) {
+    const board = new THREE.Mesh(boardGeometry, spec.material);
+    board.name = `door-${spec.id}-plank-${index}`;
+    board.position.set(
+      centerX + (index - 2) * (spec.width / 5),
+      spec.height / 2,
+      spec.thickness / 2 + 0.009,
+    );
+    board.castShadow = true;
+    board.receiveShadow = true;
+    leafGroup.add(board);
+  }
+
+  const handleX = centerX + (spec.hinge === 'left' ? -spec.width / 2 + 0.14 : spec.width / 2 - 0.14);
+  const handleBase = new THREE.Mesh(own(new THREE.CylinderGeometry(0.045, 0.045, 0.025, 10)), spec.handleMaterial);
+  handleBase.name = `door-${spec.id}-handle-base`;
+  handleBase.rotation.x = Math.PI / 2;
+  handleBase.position.set(handleX, 1.02, spec.thickness / 2 + 0.025);
+  handleBase.castShadow = true;
+  leafGroup.add(handleBase);
+  const handle = new THREE.Mesh(own(new THREE.SphereGeometry(0.045, 10, 7)), spec.handleMaterial);
+  handle.name = `door-${spec.id}-handle`;
+  handle.position.set(handleX, 1.02, spec.thickness / 2 + 0.06);
+  handle.castShadow = true;
+  leafGroup.add(handle);
+
+  const hingeGeometry = own(new THREE.CylinderGeometry(0.025, 0.025, Math.min(spec.height, 0.14), 7));
+  for (const y of [0.12, spec.height / 2, spec.height - 0.12]) {
+    const hinge = new THREE.Mesh(hingeGeometry, spec.handleMaterial);
+    hinge.name = `door-${spec.id}-hinge`;
+    hinge.position.set(0, y, 0);
+    hinge.castShadow = true;
+    leafGroup.add(hinge);
+  }
+
+  spec.parent.add(group);
+  const collider = new THREE.Box3();
+  const refreshCollider = () => {
+    group.updateWorldMatrix(true, true);
+    collider.setFromObject(panel);
+  };
+  refreshCollider();
+  spec.colliders.push(collider);
+  spec.occluders.push(panel);
+
+  return {
+    group,
+    leaf: panel,
+    collider,
+    update(open, peeking, dt) {
+      if (disposed) return;
+      const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+      const degrees = open ? 90 : peeking ? 18 : 0;
+      const target = THREE.MathUtils.degToRad(degrees * spec.swingDirection);
+      group.rotation.y = THREE.MathUtils.damp(group.rotation.y, target, 14, safeDt);
+      refreshCollider();
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      group.removeFromParent();
+      const colliderIndex = spec.colliders.indexOf(collider);
+      if (colliderIndex >= 0) spec.colliders.splice(colliderIndex, 1);
+      const occluderIndex = spec.occluders.indexOf(panel);
+      if (occluderIndex >= 0) spec.occluders.splice(occluderIndex, 1);
+      for (const geometry of geometries) geometry.dispose();
+      geometries.clear();
+    },
+  };
+}
+
+ACTUAL PROBES:
+
+mgl-gate-ray-probe.json
+[
+  {
+    "fps": 60,
+    "frames": 132,
+    "logicalSeconds": 2.199999999999997,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.44000000000000883
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158436,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579588,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158436,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579588,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.023445916040316872,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.023445916040316872,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063376,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831824,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063376,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831824,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.44000000000000883
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767203,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.08782319819161422,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ]
+    },
+    "gateChildren": [
+      {
+        "name": "door-village-gate-left",
+        "bounds": [
+          -1.444373197928071,
+          -2.8610229518832853e-8,
+          -1.3850000001490117,
+          -2.1457672083613488e-8,
+          2.4400000286102292,
+          -1.2132754820585252
+        ]
+      },
+      {
+        "name": "door-village-gate-right",
+        "bounds": [
+          2.1457672083613488e-8,
+          -2.8610229518832853e-8,
+          -1.3850000001490117,
+          1.444373197928071,
+          2.4400000286102292,
+          -1.2132754820585252
+        ]
+      }
+    ]
+  },
+  {
+    "fps": 30,
+    "frames": 66,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.440000000000003
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.023445916040316803,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031679,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.046891832080633605,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831802,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.046891832080633605,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831802,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.440000000000003
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767172,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.08782319819161388,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 10,
+    "frames": 22,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.44000000000000583
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.29799999962002
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.023445916040316844,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063369,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.046891832080633675,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.44000000000000583
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767187,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.0878231981916141,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 4,
+    "frames": 9,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.4400000000000053
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.4400000000000053
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767185,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.087823198191614,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 2,
+    "frames": 5,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.4400000000000053
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            -0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.005": [
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75501,
+          "point": [
+            0.005918812234789739,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "-0.01": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.73804,
+          "point": [
+            -0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            -0.011837624469579477,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.01": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.73804,
+          "point": [
+            0.011722958020158408,
+            1.6,
+            -1.2979999996200204
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75504,
+          "point": [
+            0.011837624469579477,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.02": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738158,
+          "point": [
+            -0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            -0.023675248939159066,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ],
+      "0.02": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738158,
+          "point": [
+            0.02344591604031683,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.75516,
+          "point": [
+            0.023675248939159066,
+            1.6,
+            -1.3149999998509883
+          ]
+        }
+      ],
+      "-0.04": [
+        {
+          "name": "door-village-gate-left-plank-4",
+          "distance": 1.738632,
+          "point": [
+            -0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            -0.04735049787831813,
+            1.6,
+            -1.3149999998509887
+          ]
+        }
+      ],
+      "0.04": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.738632,
+          "point": [
+            0.04689183208063366,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.755639,
+          "point": [
+            0.04735049787831813,
+            1.6,
+            -1.3149999998509885
+          ]
+        }
+      ]
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0.4400000000000053
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": "village-gate",
+      "hits": [
+        {
+          "name": "door-village-gate-right-plank-0",
+          "distance": 1.740175,
+          "point": [
+            0.08697248913767185,
+            1.6,
+            -1.2979999996200202
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 1.757196,
+          "point": [
+            0.087823198191614,
+            1.6,
+            -1.314999999850988
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "fps": 1,
+    "frames": 3,
+    "logicalSeconds": 2.2,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        2.2400000000000038
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "gateReach": 2.45,
+    "gateTargetPosition": [
+      0,
+      1,
+      -1.35
+    ],
+    "currentFindTarget": null,
+    "offsets": {
+      "0": [],
+      "-0.005": [],
+      "0.005": [],
+      "-0.01": [],
+      "0.01": [],
+      "-0.02": [],
+      "0.02": [],
+      "-0.04": [],
+      "0.04": []
+    },
+    "centerFar": [],
+    "afterMouseX25": {
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          2.2400000000000038
+        ],
+        "yaw": -0.05,
+        "pitch": 0,
+        "crouching": false
+      },
+      "target": null,
+      "hits": []
+    }
+  }
+]
+mgl-gate-native-fps-probe.json
+{
+  "events": [
+    {
+      "type": "keydown",
+      "time": 1162.5999999642372
+    },
+    {
+      "type": "keyup",
+      "time": 3379.599999964237
+    }
+  ],
+  "eventDurationMs": 2217,
+  "rafFrames": 133,
+  "fps": 59.99097880018042,
+  "maxFrameGapMs": 16.800000000000182,
+  "firstSample": {
+    "time": 1163.3999999761581,
+    "dt": 0.01659999999999991,
+    "pose": {
+      "position": [
+        0,
+        1.60024249734148,
+        4.370120000000001
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "w": true
+  },
+  "lastSample": {
+    "time": 3365.199999988079,
+    "dt": 0.01659999999999991,
+    "pose": {
+      "position": [
+        0,
+        1.604313221461177,
+        0.4102999999999974
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "w": true
+  },
+  "lastPose": {
+    "position": [
+      0,
+      1.6001362764935696,
+      0.4102999999999974
+    ],
+    "yaw": 0,
+    "pitch": 0,
+    "crouching": false
+  },
+  "integratedPlayerDt": 2.216500000000001,
+  "playerSteps": 133,
+  "promptHidden": true,
+  "promptText": "\n      \n      \n    ",
+  "canvasFocused": true,
+  "errors": []
+}
+mgl-gate-secondary-probe.json
+{
+  "actualPhases": {
+    "closed": [
+      {
+        "yaw": 0,
+        "target": null,
+        "hits": []
+      },
+      {
+        "yaw": -0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-right-plank-0",
+            "distance": 1.7401747649434505
+          },
+          {
+            "name": "village-gate-right-door-leaf",
+            "distance": 1.7571960373326514
+          }
+        ]
+      },
+      {
+        "yaw": 0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-left-plank-4",
+            "distance": 1.7401747649434505
+          },
+          {
+            "name": "village-gate-left-door-leaf",
+            "distance": 1.757196037332651
+          }
+        ]
+      }
+    ],
+    "peek220ms": [
+      {
+        "yaw": 0,
+        "target": null,
+        "hits": []
+      },
+      {
+        "yaw": -0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-right-plank-0",
+            "distance": 2.1439623620074832
+          },
+          {
+            "name": "village-gate-right-door-leaf",
+            "distance": 2.1615065573133196
+          }
+        ]
+      },
+      {
+        "yaw": 0.05,
+        "target": "village-gate",
+        "hits": [
+          {
+            "name": "door-village-gate-left-plank-4",
+            "distance": 2.1439623620074832
+          },
+          {
+            "name": "village-gate-left-door-leaf",
+            "distance": 2.161506557313319
+          }
+        ]
+      }
+    ]
+  },
+  "floatWidthCandidate": {
+    "width": 1.4199999570846558,
+    "centerHits": [
+      {
+        "name": "probe-left-door-leaf",
+        "distance": 1.7549999998509882
+      },
+      {
+        "name": "probe-right-door-leaf",
+        "distance": 1.7549999998509882
+      }
+    ],
+    "colliders": [
+      {
+        "min": [
+          -1.4199999570846558,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          0,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      },
+      {
+        "min": [
+          0,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          1.4199999570846558,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      }
+    ],
+    "occluderCount": 2
+  }
+}
+mgl-gate-peek-reach-probe.json
+{
+  "closed": {
+    "eye": [
+      0,
+      1.6,
+      0.44
+    ],
+    "reach": 2.45,
+    "leaves": [
+      {
+        "name": "village-gate-left-door-leaf",
+        "distance": 1.7549999998509886,
+        "min": [
+          -1.4199999785423278,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          -2.1457672083613488e-8,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      },
+      {
+        "name": "village-gate-right-door-leaf",
+        "distance": 1.7549999998509886,
+        "min": [
+          2.1457672083613488e-8,
+          -2.8610229518832853e-8,
+          -1.3850000001490117
+        ],
+        "max": [
+          1.4199999785423278,
+          2.4400000286102292,
+          -1.3149999998509885
+        ]
+      }
+    ]
+  },
+  "peek220ms": {
+    "eye": [
+      0,
+      1.6,
+      0.44
+    ],
+    "reach": 2.45,
+    "leaves": [
+      {
+        "name": "village-gate-left-door-leaf",
+        "distance": 1.7573588657241084,
+        "min": [
+          -1.4303338487868604,
+          -2.8610229518832853e-8,
+          -1.8026994959729552
+        ],
+        "max": [
+          -0.05297120085514728,
+          2.4400000286102292,
+          -1.316560341923695
+        ]
+      },
+      {
+        "name": "village-gate-right-door-leaf",
+        "distance": 1.7573588657241084,
+        "min": [
+          0.05297120085514728,
+          -2.8610229518832853e-8,
+          -1.8026994959729552
+        ],
+        "max": [
+          1.4303338487868604,
+          2.4400000286102292,
+          -1.316560341923695
+        ]
+      }
+    ]
+  },
+  "outOfReach": {
+    "eye": [
+      0,
+      1.6,
+      5
+    ],
+    "reach": 2.45,
+    "leaves": [
+      {
+        "name": "village-gate-left-door-leaf",
+        "distance": 6.316782448468779,
+        "min": [
+          -1.4303338487868604,
+          -2.8610229518832853e-8,
+          -1.8026994959729552
+        ],
+        "max": [
+          -0.05297120085514728,
+          2.4400000286102292,
+          -1.316560341923695
+        ]
+      },
+      {
+        "name": "village-gate-right-door-leaf",
+        "distance": 6.316782448468779,
+        "min": [
+          0.05297120085514728,
+          -2.8610229518832853e-8,
+          -1.8026994959729552
+        ],
+        "max": [
+          1.4303338487868604,
+          2.4400000286102292,
+          -1.316560341923695
+        ]
+      }
+    ]
+  },
+  "boundary": [
+    {
+      "eye": [
+        -0.7416525248210039,
+        1.6,
+        1.1334386580763052
+      ],
+      "reach": 2.45,
+      "leaves": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 2.449999,
+          "min": [
+            -1.4303338487868604,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            -0.05297120085514728,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 2.575640107897151,
+          "min": [
+            0.05297120085514728,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            1.4303338487868604,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        }
+      ]
+    },
+    {
+      "eye": [
+        -0.7416525248210039,
+        1.6,
+        1.133439658076305
+      ],
+      "reach": 2.45,
+      "leaves": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 2.45,
+          "min": [
+            -1.4303338487868604,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            -0.05297120085514728,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 2.5756410591166325,
+          "min": [
+            0.05297120085514728,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            1.4303338487868604,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        }
+      ]
+    },
+    {
+      "eye": [
+        -0.7416525248210039,
+        1.6,
+        1.133440658076305
+      ],
+      "reach": 2.45,
+      "leaves": [
+        {
+          "name": "village-gate-left-door-leaf",
+          "distance": 2.4500010000000003,
+          "min": [
+            -1.4303338487868604,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            -0.05297120085514728,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        },
+        {
+          "name": "village-gate-right-door-leaf",
+          "distance": 2.575642010336151,
+          "min": [
+            0.05297120085514728,
+            -2.8610229518832853e-8,
+            -1.8026994959729552
+          ],
+          "max": [
+            1.4303338487868604,
+            2.4400000286102292,
+            -1.316560341923695
+          ]
+        }
+      ]
+    }
+  ]
+}

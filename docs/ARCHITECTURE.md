@@ -15,9 +15,9 @@ src/ma-giau-lac/
 │   ├── progression.ts    # Kiểm soát thứ tự 3 dấu mốc (well -> communal-yard -> pond) & mở khóa miếu
 │   ├── ghost.ts          # Máy trạng thái thực thể trốn tìm thuần hàm (deterministic, không phụ thuộc DOM)
 │   └── ending.ts         # Kiểm tra ghép tên bài vị có điều kiện manh mối & xử lý chọn sai
-├── world/                # (03) Cảnh 3D Three.js xóm nghèo năm 1900, nhà tranh vách đất 2 phòng, cửa bản lề & actor ma
+├── world/                # (03) Cảnh 3D Three.js xóm quê bỏ hoang, nhà cột cao bê tông cũ mốc, mái dốc xà lộ, cửa bản lề & actor ma
 │   ├── index.ts          # createWorld(): scene, spawn, targets, colliders[], occluders[], update(), dispose()
-│   ├── geometry.ts       # Hàm dựng hình học nhà tranh mái lá, vách bùn phên tre & nông cụ năm 1900
+│   ├── geometry.ts       # Hàm dựng hình học nhà cột cao bê tông cũ mốc, mái dốc xà lộ & đạo cụ làng quê
 │   ├── doors.ts          # createDoor(): bản lề thật 0° / 18° / 90°, cập nhật Box3 collider & occluders trực tiếp
 │   └── ghost-actor.ts    # Hình khối 3D của thực thể, điểm lấy mẫu tầm nhìn (đầu, thân, hai vai)
 ├── flashlight/           # (04) Tay áo nâu sồng + đèn đồng/thiếc rỉ cổ xưa gắn camera
@@ -38,6 +38,14 @@ src/ma-giau-lac/
 - `world/`, `flashlight/`, `ui/`, `audio/` chỉ giao tiếp với nhau thông qua `main.ts` và kiểu dữ liệu trong `contracts.ts`.
 - **Cấm tuyệt đối** import bất kỳ tệp nào nằm ngoài `src/ma-giau-lac/` (trừ thư viện `three`).
 
+### 2.1. Hợp đồng truyện và tiến trình vật chứng — MGL-NAR-02A
+
+- `contracts.ts` định nghĩa `StoryClueId`, `RunClueId`, `LANDMARK_CLUES`, `ClueDefinition`, `NameChoiceId` và `NameChoiceDefinition`. Ba vật chứng lần lượt là `clue-well-youngest` tại `well`, `clue-yard-household` tại `communal-yard`, `clue-pond-brothers` tại `pond`. `paper-map` là họa đồ tùy chọn, không phải vật chứng thứ tư và không khóa việc đọc giấy giếng.
+- `core/progression.ts` xuất `collectStoryClue(state, id)`. Hàm sao chép độc lập state, không sửa đầu vào; kiểm tra phase trước, rồi đã nhận, rồi dấu mốc kế tiếp. Kết quả là `unavailable`, `repeat`, `collected` hoặc `out-of-order`. Chỉ `collected` thêm đúng một vật chứng, một dấu mốc và cập nhật checkpoint tương ứng; dấu mốc cuối là `pond`, không tự chuyển sang `shrine`. Hàm không chứa văn bản hiển thị, DOM, Three.js, âm thanh hoặc tác dụng phụ.
+- Save giữ nguyên khóa `ma-giau-lac-save-v1`, product và version `1`. `completedLandmarks` phải là tiền tố đúng thứ tự; tập story clue phải khớp chính xác các dấu mốc ấy, không thiếu, thừa, lạ hoặc trùng. Thứ tự trong mảng `clues` không quyết định tiến trình; `paper-map` có thể có hoặc không và ở bất kỳ vị trí nào. Save gate do bản runtime trước tạo vẫn hợp lệ; không chuyển ID ngoại lai thành vật chứng.
+- `cloneRunState()` được xuất từ `core/state.ts` để progression dùng lại; state không import ngược progression. Retry giữ vật chứng, dấu mốc, checkpoint và thời gian đã kiếm, đồng thời đặt lại cửa, nguy hiểm tạm và lý do chết. Vị trí hồi sinh đúng checkpoint, reader/nhật ký, tương tác vật chứng, ma, miếu và kết thúc vẫn cần các phần tích hợp cùng kiểm thử riêng; tầng dữ liệu này không chứng minh hành trình đã hoạt động hoặc Gate đã đạt.
+- Các lựa chọn tên chỉ có ID và nhãn; dữ liệu cho UI không mang `isCorrect`. Văn bản thuần dữ liệu thuộc `content/**` do `01` sở hữu sau khi hợp đồng đã chốt. Không truyền toàn bộ nội dung chưa mở khóa vào snapshot hiển thị.
+
 ## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
 
 | Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |
@@ -57,8 +65,8 @@ src/ma-giau-lac/
 
 1. **Giải phóng tài nguyên đầy đủ (`dispose()`):** Mọi `BufferGeometry`, `Material`, `Texture`, `SpotLight`, `AudioContext` và `addEventListener` (`window`, `document`, `canvas`) phải được thu hồi triệt để trong `dispose()` / `stop()`.
 2. **Offline 100%:** Không gọi `http://` hay `https://` ở runtime (kể cả Google Fonts, CDN icon, telemetry). Mọi đường dẫn tài nguyên tĩnh phải tương đối theo `import.meta.env.BASE_URL` hoặc `document.baseURI` để chạy dưới `file://` trong `app.asar`.
-3. **Bối cảnh & Thẩm mỹ Làng quê Nghèo khổ Cổ xưa những năm 1900:**
-   - Kiến trúc chủ đạo là **nhà tranh vách đất mái lá**: tường bùn nhào rơm khô nứt nẻ, ẩm rêu chân tường, tróc mảng lộ cốt phên tre đan (`wattle-and-daub`); mái lợp lá tranh/rơm rạ dày xếp nhiều tầng sụp thấp, xơ xác ám khói bếp, có nẹp tre chằng mái; cửa ván gỗ tạp xỉn màu chốt gỗ/sắt rỉ và cửa sổ liếp tre chống gậy.
-   - Đạo cụ đúng đời sống bần nông năm 1900: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, chõng tre, chum sành gáo dừa, cây rơm, bó củi khô, đèn dầu leo lét.
-   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng, mái ngói đỏ hiện đại, tường sơn phẳng tươi hoặc thiết bị điện tử hiện đại.
-   - Mọi vật liệu 3D phải có độ nhám cao (`roughness ≥ 0.85` cho gỗ/đất/lá), có procedural wear/grime/soot/moss texture để model trông cũ kỹ, sờn mục đúng chất xưa.
+3. **Bối cảnh & Thẩm mỹ 3D Toon / Graphic-Novel & Nhà cột cao Bê tông cũ mốc:**
+   - Kiến trúc chủ đạo là **nhà cột cao bê tông cũ mốc**: tường bê tông/vôi xám kem loang lổ các vết mốc đen ẩm, cột vuông cao đặt trên đế đá loe đáy, mái dốc tam giác tối màu với xà kèo lộ bên dưới (không dựng mái lá rơm rạ xơ xác), cửa ván gỗ xỉn màu chốt sắt rỉ.
+   - Đạo cụ đúng đời sống làng quê xưa: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, phản/chõng tre, chum sành, bàn thờ với nến/đèn dầu leo lét.
+   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng hoặc thiết bị điện tử hiện đại.
+   - Mọi vật liệu 3D dùng **`MeshToonMaterial` + `gradientMap` 3 bậc (`NearestFilter`)**, kết hợp texture loang mốc/sờn cũ và hậu kỳ **viền mực đen toàn cảnh (Sobel normal+depth) + bảng màu sepia→đen (`NoToneMapping`)**.

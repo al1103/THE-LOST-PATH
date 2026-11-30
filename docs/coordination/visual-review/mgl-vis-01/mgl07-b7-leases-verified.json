@@ -1,0 +1,69 @@
+{
+  "product": "ma-giau-lac",
+  "version": "0.1.0",
+  "singleWriterEnforced": true,
+  "leases": {
+    "00": [
+      "AGENTS.md",
+      "TEAM.md",
+      "ORCHESTRATION.md",
+      "agents.json",
+      "docs/README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/QUALITY-GATES.md",
+      "docs/coordination/**",
+      "docs/agents/**"
+    ],
+    "01": [
+      "src/ma-giau-lac/content/**",
+      "docs/superpowers/**"
+    ],
+    "02": [
+      "src/ma-giau-lac/contracts.ts",
+      "src/ma-giau-lac/main.ts",
+      "src/ma-giau-lac/core/**"
+    ],
+    "03": [
+      "src/ma-giau-lac/world/**"
+    ],
+    "04": [
+      "src/ma-giau-lac/flashlight/**",
+      "src/ma-giau-lac/ui/**"
+    ],
+    "05": [
+      "tests/e2e/ma-giau-lac/**",
+      "docs/qa/ma-giau-lac/**"
+    ],
+    "06": [
+      "src/ma-giau-lac/audio/**",
+      "public/ma-giau-lac/audio/**"
+    ],
+    "07": [
+      "docs/reviews/ma-giau-lac/spatial-audit-*.md"
+    ],
+    "08": [
+      "docs/reviews/ma-giau-lac/milestone-*-review.md"
+    ],
+    "09": [
+      "docs/reviews/ma-giau-lac/narrative-debate-*.md"
+    ],
+    "root": [
+      "package.json",
+      "package-lock.json",
+      "README.md",
+      "index.html",
+      "vite.config.ts",
+      "tsconfig.json",
+      "tsconfig.ma-giau-lac.json",
+      "vitest.ma-giau-lac.config.ts",
+      "playwright.ma-giau-lac.config.ts",
+      "electron/**",
+      "scripts/**",
+      "build/**",
+      "public/ma-giau-lac-icon.svg",
+      "dist/**",
+      "release/ma-giau-lac/**",
+      ".claude/agents/**"
+    ]
+  }
+}

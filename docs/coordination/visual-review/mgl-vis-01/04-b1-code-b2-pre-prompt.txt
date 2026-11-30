@@ -1,0 +1,134 @@
+Bạn là Claude reviewer độc lập, chỉ đọc đề xuất/mã trong stdin, không tool và không sửa tệp. Trả lời tiếng Việt, tối đa650 từ.
+CHỈ ĐẠO MỚI NHẤT CỦA NGƯỜI DÙNG: “không cần chụp gửi nữa”. Vì vậy dừng chụp/gửi ảnh mới; đã ghi ngoại lệ trong AGENTS. Tiếp tục review mã, kiểm hình học và gameplay/tests tự động. Không ký visual PASS hoặc Gate bằng chữ. Không yêu cầu người dùng xác nhận lại, tiêu chí nghệ thuật cũ vẫn giữ.
+
+1. POST_CODE_REVIEW_MGL_VIS_01B1: trước đây bạn đã PASS đề xuất lượng tử cảnh cuối sau vignette (4 bậc, normal/depth edge độc lập). Owner02 sửa đúng main.ts, hash2bad1b82de35fb8b969b661d867e810408b6f1eada7be6733d5fa8e10a28f1c7. Typecheck,29tests,UIchecker,diffcheck đềuExit0. Chỉ review đoạn mã cuối dưới đây về tính đúng lượng tửluma,zero division,gamma,giữsepia/black/texture,khôngđụnggameplay. Hạn chế cảm nhận ảnh/chuyển động giữ chưanghiệmthu vìuserkhôngmuốnảnhmới. Cho PASS/BLOCKED vềMÃ B1,khôngVISUALPASS.
+
+2. PRE_REVIEW_MGL_VIS_01B2: xe kéo/lối tiếp cận cổng, owner03 chỉworld/index.ts vàworld/world.test.ts. Audit createWorld+PlayerController thật từspawn[0,1.6,4.4],giữW3.5s dừngz2.015 vìcartAABB cómaxX=-.0200,maxZ1.7792; mởrộngradius.23 lấn đườngtớix.2100. Mặtđườngy.055,precisevertexmin bánhtrái.0151,bánhgãy-.1207 (chôn.176m).
+Cách làm: dời cảxe sangtrái đủ đểAABB hếtx>=-.45,ưu tiên x=-1.60 thay-1.04,giữđộxiêu/bánhgãy/giấyvàcổng; nếuAABBvẫnbấtlý thìchiacollider vàochínhcáckhốixe thật,khôngtắtva chạm. Ground bánhtráivàbánhgãy bằngprecise bounds trongworldspace vớierror<=.01m sođường; khôngnângcảxeđểbánhtráibay; nếu cầnchỉnh localwheel/resting support đểcartbody cóđiểmtựa vật lý hợp lý,giữsilhouettegãy. Mọi transform trước khi tínhcolliders và map-note targetposition,tiếpxúcgroundwheels<=.01;kiểm xe/basket/paperđúngmặtđỡ. Giữkhôngđổitênobject/sharedIDs/cửa0/18/90/colliderocclusion-door/đèn/save/gameplay. Khôngchạmdeltafencerightđãcó,main/flashlight. Material/meshdisposequaownhiệncó.
+Regression cóýnghĩa: PlayerController thậtW từspawn tiếp cậncổng trongreach2.45m khôngkẹtkhoảngkhông,đườngrộng>=.9; collider vẫnchặnngườithậtđivàobodyxe; precisewheelcontact;paper vẫninspectabledist<=2.2 từvịtrítiếpcậnvàtargetworldposđúng. Typecheck/toànbộtests/UIchecker. Khôngchụp/gửiảnhmớitheolệnhuser;chưađánhhìnhảnhđạtbằngtest.
+Hãy nêu mơhồ/rủiro/tiêuchícònthiếu, kếtluậnpre-reviewB2PASShoặcBLOCKED cho đúngphần này. Khônggộp sửa nhà/bànthờ vàoB2, sẽreviewriêngsaukhiB2xong. Cácngưỡngtịnh tiến,localwheelcontact làquyếtđịnhtriểnkhaithôngthường,trongràngbuộcđãrõkhôngcầnhỏiuser.
+
+MÃ B1 THỰC TẾ:
+        ) / max(dC, 0.35);
+
+        float edge = step(uNormalThreshold, normalDiff) + step(uDepthThreshold, depthDiff);
+        edge = clamp(edge, 0.0, 1.0);
+
+        vec3 col = max(beauty.rgb, vec3(0.0));
+        col = col / (vec3(1.0) + col * 0.75);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 desat = mix(col, vec3(luma), 0.30);
+        vec3 sepiaTone = desat * vec3(1.08, 0.96, 0.80);
+        vec3 graded = mix(desat * 0.92, sepiaTone, smoothstep(0.03, 0.55, luma));
+
+        vec2 centered = vUv - 0.5;
+        float vignette = smoothstep(0.95, 0.25, dot(centered, centered) * 1.25);
+        graded *= mix(0.65, 1.0, vignette);
+
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
+        vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
+      }
+    `,
+  }));
+  composer.addPass(inkSepiaPass);
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+
+MÃ XE HIỆN TẠI:
+  const cart = new THREE.Group();
+  cart.name = 'broken-wooden-cart';
+  cart.position.set(-1.04, 0, 0.94);
+  cart.rotation.set(0.05, -0.16, -0.07);
+  scene.add(cart);
+  box('cart-bed-frame', [0.84, 0.09, 1.34], [0, 0.52, 0.08], wood, cart);
+  for (let plank = 0; plank < 4; plank++) {
+    box(
+      `cart-bed-plank-${plank}`,
+      [0.18, 0.035, 1.28],
+      [-0.285 + plank * 0.19, 0.575, 0.08],
+      plank % 2 ? woodLight : wood,
+      cart,
+    );
+  }
+  for (const side of [-1, 1]) {
+    box(`cart-side-rail-${side}`, [0.055, 0.24, 1.26], [side * 0.41, 0.69, 0.08], wattleMat, cart);
+    clampSegment(
+      new THREE.Vector3(side * 0.36, 0.51, -0.52),
+      new THREE.Vector3(side * 0.29, 0.16, -1.28),
+      0.032,
+      0.04,
+      bambooDry,
+      `cart-pull-shaft-${side}`,
+      cart,
+      own,
+      true,
+      occluders,
+    );
+  }
+  box('cart-pull-crossbar', [0.66, 0.05, 0.05], [0, 0.17, -1.26], woodLight, cart);
+
+  const wheelRimGeo = own(new THREE.TorusGeometry(0.36, 0.042, 6, 14));
+  const leftWheel = new THREE.Group();
+  leftWheel.name = 'cart-wooden-wheel-left';
+  leftWheel.position.set(-0.48, 0.38, 0.12);
+  cart.add(leftWheel);
+  const leftRim = mesh('cart-wheel-rim-left', wheelRimGeo, wood, leftWheel);
+  leftRim.rotation.y = H / 2;
+  const leftHub = cylinder('cart-wheel-hub-left', 0.075, 0.075, 0.14, [0, 0, 0], rustedIron, leftWheel, 8);
+  leftHub.rotation.z = H / 2;
+  for (let spoke = 0; spoke < 6; spoke++) {
+    const sp = box(`cart-wheel-spoke-left-${spoke}`, [0.03, 0.68, 0.035], [0, 0, 0], woodLight, leftWheel);
+    sp.rotation.x = (spoke / 6) * H;
+  }
+
+  const fallenWheel = new THREE.Group();
+  fallenWheel.name = 'cart-broken-wheel-right';
+  fallenWheel.position.set(0.62, 0.08, 0.22);
+  fallenWheel.rotation.set(0.12, 0.3, 1.38);
+  cart.add(fallenWheel);
+  const rightRim = mesh('cart-wheel-rim-right', wheelRimGeo, wood, fallenWheel);
+  rightRim.rotation.y = H / 2;
+  for (let spoke = 0; spoke < 4; spoke++) {
+    const sp = box(`cart-wheel-spoke-right-${spoke}`, [0.03, 0.64, 0.035], [0, 0, 0], woodLight, fallenWheel);
+    sp.rotation.x = (spoke / 4) * H;
+  }
+
+  const basket = cylinder('cart-woven-bamboo-basket', 0.26, 0.19, 0.32, [0.14, 0.74, 0.38], wattleMat, cart, 9);
+  basket.rotation.z = -0.14;
+  const strawBundle = cylinder('cart-straw-sheaf', 0.16, 0.19, 0.56, [-0.16, 0.72, 0.34], thatchDry, cart, 7);
+  strawBundle.rotation.x = H / 2 - 0.2;
+  strawBundle.rotation.z = 0.28;
+
+  const note = mesh('map-note', own(new THREE.BoxGeometry(0.33, 0.24, 0.014)), parchment, cart);
+  note.position.set(-0.08, 0.61, -0.26);
+  note.rotation.set(-H / 2 + 0.06, 0.12, -0.09);
+  for (let mark = 0; mark < 3; mark++) {
+    const line = box(`map-note-handwriting-${mark}`, [0.2 - mark * 0.03, 0.006, 0.008], [-0.08, 0.621, -0.31 + mark * 0.055], ink, cart);
+    line.rotation.y = 0.12;
+  }
+  const mapPosition = new THREE.Vector3();
+  note.updateWorldMatrix(true, false);
+  note.getWorldPosition(mapPosition);
+  targets.push({
+    id: 'map-note',
+    label: 'Tờ họa đồ giấy dó ố vàng',
+    actions: ['inspect'],
+    object: note,
+    position: mapPosition,
+    reach: 2.2,
+  });
+  cart.updateWorldMatrix(true, true);
+  colliders.push(new THREE.Box3().setFromObject(cart));
