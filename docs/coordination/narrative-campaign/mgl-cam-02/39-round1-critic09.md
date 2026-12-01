@@ -1,0 +1,16 @@
+# 09 — ROUND1/2, outline39v1
+
+READY_FOR_CLAUDE chođúng39-narrative-outline-v1.md SHAac033b0c2a0fd3fde6594256e02bf87ca75e30ae281afff849ea406a3d0b2a1c. Nguồn:final /root/cs6_state_critic09,chỉđọc/trảtext,khôngfile/test/browser/Claude.
+
+Khôngblockersemantic:
+- A-L/A-Rđúngagency/nhânquảtừEgameplay,cinekhôngtựE/đồngnhấtvớihoàntấtmàn/épopenhaythao tác thừakhilốitắthợplệ.
+- Contextlúcplaybackbắtđầu/hìnhvàlờicùngrevision,cấmdùnglờicheauthority/mesh lệch.
+- Replaycurrentphysicalstatekhônghistoricalmutation,đãxemvsđãrelease táchriêng,khôngcấpsớmview/progress. Restorecòndo02PREriêng.
+- Btrungtínhđủ,khôngcầndoorposebranch. Dấunước/ngườilớntưởnghaianhemtheo/Cchờngườitìmgiữplotkhôngácý/thủphạm/vậtchứngmới.
+-3cue5s/noC35restart,khônglấynarrationproofmechanic;gapsbridge/door/graphvẫnphảixongthật.
+
+Hai nonblockingtemporaltestsphảighiPRE/checklist:
+1.Candidate latched→gameplaymanualrelease trướcplayback→chọnA-R;phátA-L→E→replay→A-R,noreplaymutation.
+2.Bốntổhợpphảilàactualstatesđãdựng/khôiphụckhôngchỉfixtures;transitionalchưachứngminhwalkablekhôngcóclaimđãthônghành.
+
+Khôngcầnvòng2chobảnhiện tại;nếuđổisemanticthìgửiđúngv2đểchốttrongvòng2. READYkhôngClaudePASS/proseacceptance/function/Gate.

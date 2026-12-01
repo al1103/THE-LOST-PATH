@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-01T14:38:58.386066+00:00",
+  "phase": "PRE21v2 observer prepared, NOT RUN",
+  "proposalSha256": "52605609d1e41e76c194f566ad42f304c6d63537f6ddfdeae5a387dfc9de609b",
+  "testShaBefore": "c0292c9fa1c20ef1107cbf2f61bea553e90a9fb175748414a6395ec2c831d72d",
+  "testShaAfter": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+  "reference": "docs/coordination/narrative-campaign/mgl-cam-02/22-freeze4-before-manifest.json",
+  "expectedReferenceCount": 71,
+  "expectedSourceCount": 49,
+  "browserRuns": 0,
+  "awaitRootFreeze": true,
+  "old19ArtifactCount": 31,
+  "old19Unchanged": true,
+  "testStopWrite": true,
+  "scope": "observer/capture/prefix/reference only; route retained",
+  "poseRestorationTolerance": {
+    "x_z_m": 5e-08,
+    "quaternion_component": 5e-08,
+    "eyeY_m": 0.01,
+    "eyeY_reason": "Natural standing eye bob settles after the first resumed gameplay frame; no transform or clock mutation."
+  }
+}

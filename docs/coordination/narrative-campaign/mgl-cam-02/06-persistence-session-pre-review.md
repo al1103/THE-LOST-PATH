@@ -1,0 +1,26 @@
+# PRE Review — MGL-CAM-02-PERSISTENCE-SESSION (PRE06, nguồn b306 HEAD a77d7ff)
+
+## Xác nhận baseline/claim đã mô tả đúng nguồn
+
+Đối chiếu với mã thật:
+- `endCutscene()` hiện gọi `markCutsceneSeen` + `save()` SAU khi phim kết thúc, không phải lúc claim trước — khớp mô tả A.
+- `save()` hiện là `canContinue = storeRunSave(state) || !!loadRunSave()` — xác nhận đúng: write thất bại nhưng có save cũ vẫn báo `canContinue = true`, và proposal yêu cầu đúng là claim durable mới KHÔNG được dùng fallback này.
+- `canReplayCutscene` hiện `return state.phase === 'playing' && hasSeen(state, id)` — xác nhận đúng bug B: replay từ `paused` không bao giờ chạy vì `onReplayCutscene` gọi `canReplayCutscene(state, id)` trực tiếp.
+- `CutscenePlaybackState` hiện không có `returnPhase`; `beginCutscenePlayback(id, pose, isReplay = false)` khớp mô tả, thêm tham số mặc định không vỡ call site hiện có (chỉ một chỗ gọi trong `main.ts`).
+- `ui/index.ts` hiện ẩn/hiện panel thuần theo `phase` (`panels[name].hidden = phase !== name`), và auto-focus chỉ chạy khi `phase !== lastPhase`. Vì replay-from-pause giữ nguyên `phase === 'paused'` suốt, đúng như proposal chỉ ra: (1) panel `paused` sẽ không tự ẩn khi cutscene chạy đè lên — cần patch UI04 ẩn thủ công theo `activeCutscene`; (2) auto-focus theo đổi phase sẽ không tự kích hoạt khi phim kết thúc — cần focus thủ công nút resume. Hai điểm này được mô tả chính xác và cách sửa logic sạch (không đổi `state.phase`) là đúng với kiến trúc hiện có.
+
+## Đánh giá phạm vi thu hẹp so với PRE05
+
+Khác biệt cốt lõi: bản06 **không đưa predicate an toàn toàn cục nào** (không `canYieldPresentation`, không chờ `!huntActive`). Luồng sinh candidate/`eligibleCutsceneForState` giữ nguyên 100%; hàng đợi `pendingAuto` chỉ kích hoạt khi **claim ghi thất bại** (storage lỗi), không phải điều kiện gameplay/AI. Ở trạng thái lưu trữ bình thường, candidate vẫn claim và phát ngay cùng khung hình như baseline — đây chính xác là hướng sửa độc lập với vấn đề đã chặn PRE05, và mục C yêu cầu rõ **test regression bắt buộc** xác nhận CS3/4/5 vẫn phát đúng lúc dù `ghost.phase` là `approaching/warning/exposed` khi storage healthy — đây là đúng chỗ hổng kiểm thử mà PRE05 đã chỉ ra còn thiếu. Không thấy mâu thuẫn nội tại kiểu PRE05 trong bản06.
+
+## Rủi ro/mơ hồ cần siết trước khi triển khai (không blocking)
+
+1. **Ngữ nghĩa "rearm" chưa đủ chính xác.** "Chỉ rearm latch cho tryTriggerCutscene frame kế" không nêu rõ: rearm có nghĩa cho phép thử claim lại ngay trong `tryTriggerCutscene` của khung kế tiếp hay chỉ khi có sự kiện mới (zone-entry/chain) phát sinh candidate? Vì `justEnteredZone` là edge-triggered (chỉ đúng đúng khung chuyển zone), nếu claim thất bại đúng lúc đó và zone không được re-enter, candidate cũ nằm trong queue phải được retry mà KHÔNG phụ thuộc lại vào `zoneGateOpen`. Proposal có nói đúng ý này ("Queue chỉ giữ event chưa thể claim... không serialize/reconstruct từ load", tức retry đọc thẳng từ queue, không gọi lại `eligibleCutsceneForState`), nhưng cần ghi rõ bằng văn bản implementation để tránh người triển khai tự suy diễn khác.
+2. **Khả năng pending bị "treo" dài hạn nếu không có sự kiện lưu khác xảy ra.** Theo thiết kế, việc rearm latch dựa vào "một deliberate save khác" (door/objective/pause). Nếu người chơi không mở cửa/tương tác/pause trong một khoảng thời gian dài sau khi storage phục hồi, cutscene đang pending có thể không được claim lại kịp thời. Đây là suy giảm có kiểm soát trong tình huống storage lỗi (hiếm, không phải lỗi gameplay cốt lõi như PRE05), nhưng nên có ít nhất một test xác nhận queue drain khi storage phục hồi mà không cần một hành động gameplay cụ thể nào khác xảy ra trước đó, nếu khả thi — hiện bộ test C chưa nêu rõ case này.
+3. **Test thiếu tường minh cho "state save cũ hợp lệ không cấp claim mới"**: mục C có nêu yêu cầu này bằng unit test (callback persist trả `false`), nhưng chưa có test browser end-to-end tương đương xác nhận hành vi thực tế khi `localStorage.setItem` bị patch fail đúng save key — nên bổ sung để khớp với case "ghi lỗi" trong bộ test main/browser đã mô tả (có vẻ bộ C đã gộp chung, nhưng nên tách rõ để không bỏ sót).
+
+Không điểm nào trong 3 mục trên tạo ra regression bắt buộc hoặc mâu thuẫn baseline như PRE05; đây là các điểm cần làm rõ trong lúc TDD/triển khai, không phải điều kiện chặn phê duyệt phạm vi.
+
+## Kết luận
+
+**PASS** cho phạm vi bounded của bản06 (persistence + pause-session, không gate AI mới). Lý do: phạm vi đã loại bỏ hoàn toàn nguồn gốc blocker của PRE05 (predicate toàn cục gây starvation CS3–CS5), giữ đúng hành vi baseline khi storage lành mạnh, và bổ sung đúng test regression còn thiếu ở PRE05. Các điểm mơ hồ về thời điểm rearm và khả năng pending bị treo cần được làm rõ bằng văn bản/triển khai cụ thể và bổ sung test tương ứng trước khi `00` ghi ledger. Baseline bug đã khai báo (mission receipt/zone, shrine checkpoint resolved-name, legacy recovery, xung đột safe-window policy, CS6 framing/fallback/lighting) vẫn CHƯA được giải quyết bởi patch này; không cấp Gate và không coi là toàn lifecycle/campaign đạt.

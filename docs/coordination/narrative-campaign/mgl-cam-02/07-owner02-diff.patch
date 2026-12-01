@@ -1,0 +1,474 @@
+diff --git a/src/ma-giau-lac/core/cutscenes.test.ts b/src/ma-giau-lac/core/cutscenes.test.ts
+index 2dbc518..590d46b 100644
+--- a/src/ma-giau-lac/core/cutscenes.test.ts
++++ b/src/ma-giau-lac/core/cutscenes.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from 'vitest';
+-import { CUTSCENE_IDS, type PlayerSpawn } from '../contracts';
++import { CUTSCENE_IDS, type CutsceneId, type PlayerSpawn, type RunState } from '../contracts';
+ import { createRunState } from './state';
+ import { createGhostRuntime, stepGhost } from './ghost';
+ import { WELL_HIDING_GRAPH } from './ghost-graphs';
+@@ -7,7 +7,9 @@ import {
+   advanceCutscenePlayback,
+   beginCutscenePlayback,
+   canReplayCutscene,
++  claimCutsceneSeen,
+   clonePlayerSpawn,
++  createPendingCutscenes,
+   eligibleCutsceneForState,
+   getSeenCutscenes,
+   markCutsceneSeen,
+@@ -228,13 +230,12 @@ describe('MA GIẤU — LẠC cutscene seen tracking', () => {
+     expect(getSeenCutscenes(markedAgain)).toEqual(['cs1']);
+   });
+ 
+-  it('allows replay only for cutscenes already seen while playing', () => {
++  it.each(['playing', 'paused', 'menu', 'dead', 'ending'] as const)('only replays earned cutscenes from an allowed %s phase', phase => {
+     const state = playingState();
++    state.phase = phase;
+     expect(canReplayCutscene(state, 'cs1')).toBe(false);
+     const seen = markCutsceneSeen(state, 'cs1');
+-    expect(canReplayCutscene(seen, 'cs1')).toBe(true);
+-    const paused = { ...seen, phase: 'paused' as const };
+-    expect(canReplayCutscene(paused, 'cs1')).toBe(false);
++    expect(canReplayCutscene(seen, 'cs1')).toBe(phase === 'playing' || phase === 'paused');
+   });
+ 
+   it.each(CUTSCENE_IDS)('treats every cutscene id %s identically for seen bookkeeping', id => {
+@@ -293,4 +294,174 @@ describe('MA GIẤU — LẠC cutscene playback lifecycle (pose/skip/clocks)', (
+     const normal = beginCutscenePlayback('cs5', POSE);
+     expect(normal.isReplay).toBe(false);
+   });
++
++  it.each(['playing', 'paused'] as const)('preserves the %s return phase through advance and skip', returnPhase => {
++    const playback = beginCutscenePlayback('cs1', POSE, true, returnPhase);
++    const skipped = requestCutsceneSkip(advanceCutscenePlayback(playback, 1));
++    expect(skipped.returnPhase).toBe(returnPhase);
++    expect(skipped.pose).toEqual(POSE);
++    expect(beginCutscenePlayback('cs1', POSE).returnPhase).toBe('playing');
++  });
++});
++
++describe('MA GIẤU — LẠC durable cutscene claims', () => {
++  it('persists the isolated seen state before returning a successful claim', () => {
++    const state = playingState();
++    const writes: RunState[] = [];
++    const result = claimCutsceneSeen(state, 'cs1', next => {
++      expect(next.seenCutscenes).toEqual(['cs1']);
++      expect(state.seenCutscenes).toEqual([]);
++      writes.push(structuredClone(next));
++      return true;
++    });
++    expect(result.status).toBe('claimed');
++    expect(result.id).toBe('cs1');
++    expect(result.state).toEqual(writes[0]);
++    result.state.doors['village-gate'].open = true;
++    result.state.clues.push('paper-map');
++    expect(state).toEqual(playingState());
++    expect(writes[0].doors['village-gate'].open).toBe(false);
++  });
++
++  it.each(['false', 'throw'] as const)('does not commit a failed %s write even when an older save is valid', failure => {
++    const state = playingState();
++    const olderSave = structuredClone(state);
++    const result = claimCutsceneSeen(state, 'cs1', () => {
++      if (failure === 'throw') throw new Error('storage unavailable');
++      return false;
++    });
++    expect(result.status).toBe('failed');
++    expect(result.state).toBe(state);
++    expect(state.seenCutscenes).toEqual([]);
++    expect(olderSave).toEqual(state);
++  });
++
++  it('does not write or create another claim for an already earned cutscene', () => {
++    const state = markCutsceneSeen(playingState(), 'cs1');
++    let writes = 0;
++    const result = claimCutsceneSeen(state, 'cs1', () => { writes += 1; return true; });
++    expect(result.status).toBe('duplicate');
++    expect(result.state).toBe(state);
++    expect(writes).toBe(0);
++  });
++});
++
++describe('MA GIẤU — LẠC pending storage claims', () => {
++  it('keeps unique FIFO events bounded by the eight cutscenes', () => {
++    const pending = createPendingCutscenes();
++    for (const id of CUTSCENE_IDS) { pending.enqueue(id); pending.enqueue(id); }
++    expect(pending.ids).toEqual(['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8']);
++    let state = playingState();
++    for (const id of CUTSCENE_IDS) {
++      const result = pending.claim(state, () => true)!;
++      expect(result.id).toBe(id);
++      expect(result.status).toBe('claimed');
++      state = result.state;
++    }
++    expect(pending.ids).toEqual([]);
++  });
++
++  it('does not spin writes after failure or storage recovery until a deliberate rearm', () => {
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs2');
++    const state = markCutsceneSeen(playingState(), 'cs1');
++    let writes = 0;
++    let available = false;
++    const persist = () => { writes += 1; return available; };
++    expect(pending.claim(state, persist)?.status).toBe('failed');
++    available = true;
++    for (let frame = 0; frame < 120; frame += 1) expect(pending.claim(state, persist)).toBeNull();
++    expect(writes).toBe(1);
++    expect(pending.ids).toEqual(['cs2']);
++    pending.rearm();
++    expect(pending.claim(state, persist)?.status).toBe('claimed');
++    expect(writes).toBe(2);
++    expect(pending.ids).toEqual([]);
++  });
++
++  it('rearms only one failed attempt at a time', () => {
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs1');
++    let writes = 0;
++    const persist = () => { writes += 1; return false; };
++    pending.claim(playingState(), persist);
++    pending.rearm();
++    expect(pending.claim(playingState(), persist)?.status).toBe('failed');
++    expect(pending.claim(playingState(), persist)).toBeNull();
++    expect(writes).toBe(2);
++  });
++
++  it('retries the old head with current earned state without requiring another zone entry', () => {
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs2');
++    const state = markCutsceneSeen(playingState(), 'cs1');
++    pending.claim(state, () => false);
++    state.clues.push('paper-map', 'clue-well-youngest');
++    state.completedLandmarks.push('well');
++    state.checkpoint = 'well';
++    state.doors['village-gate'].open = true;
++    pending.rearm();
++    let persisted: RunState | undefined;
++    const result = pending.claim(state, next => { persisted = structuredClone(next); return true; })!;
++    expect(result.id).toBe('cs2');
++    expect(persisted?.clues).toEqual(['paper-map', 'clue-well-youngest']);
++    expect(persisted?.completedLandmarks).toEqual(['well']);
++    expect(persisted?.checkpoint).toBe('well');
++    expect(persisted?.doors['village-gate'].open).toBe(true);
++    expect(persisted?.seenCutscenes).toEqual(['cs1', 'cs2']);
++  });
++
++  it('uses pending only for the chain without inventing seen flags or duplicate candidates', () => {
++    const state = markCutsceneSeen(playingState(), 'cs1');
++    state.completedLandmarks = ['well'];
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs2');
++    expect(eligibleCutsceneForState(context({
++      state, pendingIds: pending.ids, zoneId: 'level-02', previousZoneId: 'level-01',
++    }))).toBeNull();
++    expect(eligibleCutsceneForState(context({
++      state, pendingIds: pending.ids, zoneId: 'level-03', previousZoneId: 'level-02',
++    }))).toBe('cs3');
++    expect(state.seenCutscenes).toEqual(['cs1']);
++  });
++
++  it('drops duplicate earned heads without writing or replaying them', () => {
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs1');
++    let writes = 0;
++    const result = pending.claim(markCutsceneSeen(playingState(), 'cs1'), () => { writes += 1; return true; });
++    expect(result?.status).toBe('duplicate');
++    expect(pending.ids).toEqual([]);
++    expect(writes).toBe(0);
++  });
++
++  it('clears both events and failure latch when the live run is reset', () => {
++    const pending = createPendingCutscenes();
++    pending.enqueue('cs1');
++    pending.claim(playingState(), () => false);
++    pending.reset();
++    expect(pending.ids).toEqual([]);
++    expect(pending.claim(playingState(), () => true)).toBeNull();
++    pending.enqueue('cs2');
++    expect(pending.claim(playingState(), () => true)?.status).toBe('claimed');
++  });
++
++  it.each(['cs3', 'cs4', 'cs5'] as const)('claims %s immediately in the matching zone during any active hunt phase when storage is healthy', id => {
++    for (const phase of ['approaching', 'warning', 'exposed'] as const) {
++      const state = playingState();
++      state.seenCutscenes = CUTSCENE_IDS.slice(0, CUTSCENE_IDS.indexOf(id));
++      state.completedLandmarks = id === 'cs3' ? ['well'] : ['well', 'communal-yard'];
++      state.ghost = { phase, anchorId: 'active-hunt' };
++      const pending = createPendingCutscenes();
++      const candidate = eligibleCutsceneForState(context({
++        state, zoneId: `level-0${id.slice(2)}`, previousZoneId: 'hamlet-lane', pendingIds: pending.ids,
++      }));
++      expect(candidate).toBe(id);
++      pending.enqueue(candidate as CutsceneId);
++      const result = pending.claim(state, () => true)!;
++      expect(result.status).toBe('claimed');
++      expect(result.id).toBe(id);
++      expect(result.state.ghost).toEqual({ phase, anchorId: 'active-hunt' });
++    }
++  });
+ });
+diff --git a/src/ma-giau-lac/core/cutscenes.ts b/src/ma-giau-lac/core/cutscenes.ts
+index 9eaf6fb..6090ee6 100644
+--- a/src/ma-giau-lac/core/cutscenes.ts
++++ b/src/ma-giau-lac/core/cutscenes.ts
+@@ -28,6 +28,7 @@ export interface CutsceneEligibilityContext {
+   zoneId: string | null;
+   previousZoneId: string | null;
+   isNewRun: boolean;
++  pendingIds?: readonly CutsceneId[];
+ }
+ 
+ export function getSeenCutscenes(state: Readonly<RunState>): readonly CutsceneId[] {
+@@ -78,9 +79,9 @@ export function eligibleCutsceneForState(context: CutsceneEligibilityContext): C
+   const { state } = context;
+   if (state.phase !== 'playing') return null;
+   for (const id of CUTSCENE_IDS) {
+-    if (hasSeen(state, id)) continue;
++    if (hasSeen(state, id) || context.pendingIds?.includes(id)) continue;
+     const prerequisite = CUTSCENE_CHAIN[id];
+-    if (prerequisite && !hasSeen(state, prerequisite)) continue;
++    if (prerequisite && !hasSeen(state, prerequisite) && !context.pendingIds?.includes(prerequisite)) continue;
+     if (!runOriginGateOpen(id, context.isNewRun)) continue;
+     if (!narrativeGateOpen(id, state)) continue;
+     if (!zoneGateOpen(id, context)) continue;
+@@ -97,7 +98,43 @@ export function markCutsceneSeen(state: RunState, id: CutsceneId): RunState {
+ }
+ 
+ export function canReplayCutscene(state: Readonly<RunState>, id: CutsceneId): boolean {
+-  return state.phase === 'playing' && hasSeen(state, id);
++  return (state.phase === 'playing' || state.phase === 'paused') && hasSeen(state, id);
++}
++
++export interface CutsceneClaimResult {
++  status: 'claimed' | 'duplicate' | 'failed';
++  id: CutsceneId;
++  state: RunState;
++}
++
++export function claimCutsceneSeen(state: RunState, id: CutsceneId, persist: (next: RunState) => boolean): CutsceneClaimResult {
++  if (hasSeen(state, id)) return { status: 'duplicate', id, state };
++  const next = markCutsceneSeen(state, id);
++  try {
++    if (persist(next) === true) return { status: 'claimed', id, state: next };
++  } catch {}
++  return { status: 'failed', id, state };
++}
++
++export function createPendingCutscenes() {
++  const ids: CutsceneId[] = [];
++  let persistenceBlocked = false;
++  return {
++    get ids(): readonly CutsceneId[] { return ids; },
++    enqueue(id: CutsceneId) {
++      if (ids.length < CUTSCENE_IDS.length && !ids.includes(id)) ids.push(id);
++    },
++    claim(state: RunState, persist: (next: RunState) => boolean): CutsceneClaimResult | null {
++      const id = ids[0];
++      if (!id || persistenceBlocked) return null;
++      const result = claimCutsceneSeen(state, id, persist);
++      if (result.status === 'failed') persistenceBlocked = true;
++      else ids.shift();
++      return result;
++    },
++    rearm() { persistenceBlocked = false; },
++    reset() { ids.length = 0; persistenceBlocked = false; },
++  };
+ }
+ 
+ export function clonePlayerSpawn(pose: PlayerSpawn): PlayerSpawn {
+@@ -115,10 +152,11 @@ export interface CutscenePlaybackState {
+   elapsed: number;
+   skipRequested: boolean;
+   isReplay: boolean;
++  returnPhase: 'playing' | 'paused';
+ }
+ 
+-export function beginCutscenePlayback(id: CutsceneId, pose: PlayerSpawn, isReplay = false): CutscenePlaybackState {
+-  return { id, pose: clonePlayerSpawn(pose), elapsed: 0, skipRequested: false, isReplay };
++export function beginCutscenePlayback(id: CutsceneId, pose: PlayerSpawn, isReplay = false, returnPhase: 'playing' | 'paused' = 'playing'): CutscenePlaybackState {
++  return { id, pose: clonePlayerSpawn(pose), elapsed: 0, skipRequested: false, isReplay, returnPhase };
+ }
+ 
+ export function advanceCutscenePlayback(playback: CutscenePlaybackState, dt: number): CutscenePlaybackState {
+diff --git a/src/ma-giau-lac/main.ts b/src/ma-giau-lac/main.ts
+index c1894ee..a7a6c41 100644
+--- a/src/ma-giau-lac/main.ts
++++ b/src/ma-giau-lac/main.ts
+@@ -15,8 +15,8 @@ import {
+   advanceCutscenePlayback,
+   beginCutscenePlayback,
+   canReplayCutscene,
++  createPendingCutscenes,
+   eligibleCutsceneForState,
+-  markCutsceneSeen,
+   requestCutsceneSkip,
+   shouldAdvanceGameplayClocks,
+   type CutscenePlaybackState,
+@@ -286,6 +286,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+   let isNewRunSession = false;
+   let activeCutscene: CutsceneId | null = null;
+   let cutscenePlayback: CutscenePlaybackState | null = null;
++  const pendingAuto = createPendingCutscenes();
+   const profileEnabled = typeof location !== 'undefined' && /[?&]profile=1(&|$)/.test(location.search);
+   const profileSamples: Array<{ composerPassMs: number; composerCalls: number; composerTriangles: number }> = [];
+ 
+@@ -331,9 +332,10 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+   };
+   const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+     world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+-  const save = () => {
++  const save = (rearmPending = false) => {
+     canContinue = storeRunSave(state) || !!loadRunSave();
+     if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
++    if (rearmPending) pendingAuto.rearm();
+   };
+   const checkLevelIntro = (position: [number, number, number]) => {
+     const nextLevelId = levelIdAtPosition(position[0], position[2]);
+@@ -348,19 +350,36 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+       zoneId: currentLevelId,
+       previousZoneId,
+       isNewRun: isNewRunSession,
++      pendingIds: pendingAuto.ids,
+     });
+-    if (candidate) beginCutscene(candidate, false);
++    if (candidate) pendingAuto.enqueue(candidate);
++    const claim = pendingAuto.claim(state, storeRunSave);
++    if (!claim) return;
++    if (claim.status === 'failed') {
++      canContinue = !!loadRunSave();
++      ui.toast('Chưa lưu được đoạn phim trên thiết bị này.');
++      return;
++    }
++    if (claim.status === 'duplicate') return;
++    state = claim.state;
++    canContinue = true;
++    beginCutscene(claim.id, false);
+   };
+ 
+   const beginCutscene = (id: CutsceneId, isReplay: boolean) => {
+     const pose = player.pose();
+     activeCutscene = id;
+-    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay);
++    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay, state.phase === 'paused' ? 'paused' : 'playing');
+     player.clear();
+     qHeld = false;
+     clearPeek();
+     promptTarget = undefined;
+-    world.cutscenes?.begin({ id, pose, reducedMotion: settings.reducedMotion });
++    try {
++      if (world.cutscenes) world.cutscenes.begin({ id, pose, reducedMotion: settings.reducedMotion });
++      else endCutscene();
++    } catch {
++      endCutscene();
++    }
+   };
+ 
+   const endCutscene = () => {
+@@ -368,14 +387,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+     cutscenePlayback = null;
+     activeCutscene = null;
+     if (!playback) return;
++    try { world.cutscenes?.skip(); } catch {}
++    state.phase = playback.returnPhase;
+     player.reset(playback.pose);
+     qHeld = false;
+     clearPeek();
+     promptTarget = undefined;
+-    if (!playback.isReplay) {
+-      state = markCutsceneSeen(state, playback.id);
+-      save();
+-    }
++    previous = performance.now();
+     if (isPlaying()) canvas.focus({ preventScroll: true });
+   };
+ 
+@@ -387,6 +405,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+     isNewRunSession = origin === 'new';
+     activeCutscene = null;
+     cutscenePlayback = null;
++    pendingAuto.reset();
+     canvas.focus({ preventScroll: true });
+     player.reset(world.spawn);
+     torch.on = false;
+@@ -422,21 +441,22 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+ 
+   const callbacks = {
+     onStart() {
++      if (activeCutscene) return;
+       const fresh = createRunState();
+       fresh.phase = 'playing';
+       begin(fresh, 'new');
+     },
+     onContinue() {
++      if (activeCutscene) return;
+       const saved = loadRunSave();
+       if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+       begin(structuredClone(saved.state), 'continue');
+     },
+-    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+-    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
++    onResume() { if (state.phase === 'paused' && !activeCutscene) { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
++    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(true); } },
+     onSkipCutscene() {
+       if (!activeCutscene) return;
+       if (cutscenePlayback) cutscenePlayback = requestCutsceneSkip(cutscenePlayback);
+-      world.cutscenes?.skip();
+       endCutscene();
+     },
+     onReplayCutscene(id: CutsceneId) {
+@@ -451,12 +471,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+         state.doors[promptTarget.id].open = action === 'open';
+         clearPeek();
+         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+-        save();
++        save(true);
+       } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+         state.clues.push('paper-map');
+         audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+         ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+-        save();
++        save(true);
+       } else if (promptTarget.id in CLUE_TARGET_IDS && action === 'inspect') {
+         const clueId = CLUE_TARGET_IDS[promptTarget.id];
+         const result = collectStoryClue(state, clueId);
+@@ -469,15 +489,18 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+         } else if (result.status === 'out-of-order') {
+           ui.toast(clueId === 'clue-pond-brothers' ? NARRATIVE_COPY.feedback.pondTooEarly : NARRATIVE_COPY.feedback.yardTooEarly);
+         }
+-        save();
++        save(true);
+       } else {
+         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+       }
+     },
+     onRetry() {
++      if (activeCutscene) return;
+       if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state), 'retry');
+     },
+     onMenu() {
++      if (activeCutscene) return;
++      pendingAuto.reset();
+       if (state.phase !== 'menu') save();
+       state.phase = 'menu';
+       activeCutscene = null;
+@@ -655,6 +678,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+           audio.cue('hunt-warning', ghostRuntime.position as [number, number, number]);
+         }
+         if (stepResult.caught) {
++          pendingAuto.reset();
+           state.deathReason = 'Con ma tóm được An khi nó khuất trong bóng tối.';
+           state.phase = 'dead';
+           audio.cue('hunt-caught', ghostRuntime.position as [number, number, number]);
+@@ -722,6 +746,8 @@ export function startGame(container: HTMLElement = document.getElementById('app'
+       if (!running) return;
+       running = false;
+       cancelAnimationFrame(frameId);
++      pendingAuto.reset();
++      endCutscene();
+       detachPlayer();
+       window.removeEventListener('keydown', onKeyDown);
+       window.removeEventListener('keyup', onKeyUp);

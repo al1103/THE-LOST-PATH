@@ -1,0 +1,882 @@
+[
+  {
+    "shot": "A",
+    "file": "27-cs6-current-a.png",
+    "sha256": "74671b51df4a739d8cadd64153879d94a670cc51dd6370c605f68d3eb14f74f4",
+    "fixedDistance": 4.320612232204823e-10,
+    "before": {
+      "nativeFrame": 7692,
+      "nativeNow": 237751.80000000075,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.793395041683208,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "after": {
+      "nativeFrame": 7700,
+      "nativeNow": 237944.8999999985,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.427597342298542,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    }
+  },
+  {
+    "shot": "B",
+    "file": "27-cs6-current-b.png",
+    "sha256": "afdabc462546e72b3e996d8ba2dc89d65bb91d0dcc0b1f1b558e8a22c38e6e2b",
+    "fixedDistance": 3.1069902207089697e-10,
+    "before": {
+      "nativeFrame": 7886,
+      "nativeNow": 242378.80000000075,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.539203284486412,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "after": {
+      "nativeFrame": 7894,
+      "nativeNow": 242584.30000000075,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.799554284463015,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    }
+  },
+  {
+    "shot": "C",
+    "file": "27-cs6-current-c.png",
+    "sha256": "6df425b8068604f68295b789b1e3b9d3a3cf7112049b76fb762b6fd203e0c37d",
+    "t": 0.31784140317758425,
+    "error": 9.372645282328933e-16,
+    "before": {
+      "nativeFrame": 8158,
+      "nativeNow": 249235.69999999925,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.576380392206982,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -12.878920701588795,
+          1.9567841403177584,
+          -15.695352420953276
+        ],
+        "quaternion": [
+          -0.1348234431135808,
+          0.35436407975839773,
+          0.05171236177300564,
+          0.9238909945463484
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "after": {
+      "nativeFrame": 8166,
+      "nativeNow": 249427.19999999925,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.115481721281697,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -12.90521942448118,
+          1.9620438848962352,
+          -15.711131654688707
+        ],
+        "quaternion": [
+          -0.1378565911236544,
+          0.35243101617342903,
+          0.05257346813835012,
+          0.9241341729265484
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    }
+  },
+  {
+    "shot": "A-off",
+    "file": "27-cs6-a-off.png",
+    "sha256": "707f8bc13276564b5efe6b3cd8d52f84e23b1501b7f2693499e42558baf3b7bb",
+    "before": {
+      "nativeFrame": 8337,
+      "nativeNow": 253818.19999999925,
+      "phase": "paused",
+      "movie": true,
+      "locked": false,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.248506601922166,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "after": {
+      "nativeFrame": 8340,
+      "nativeNow": 253876.59999999776,
+      "phase": "paused",
+      "movie": true,
+      "locked": false,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.077001138014884,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    }
+  }
+]

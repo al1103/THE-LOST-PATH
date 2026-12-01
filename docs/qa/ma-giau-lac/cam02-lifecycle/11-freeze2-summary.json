@@ -1,0 +1,72 @@
+{
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575",
+  "frozenFileCount": 67,
+  "sourceStableAcrossAllRuns": true,
+  "finalChangedFrozenFiles": [],
+  "lifecycle": {
+    "passed": 7,
+    "failed": 0,
+    "exitCode": 0,
+    "duration": "38.9s",
+    "result": "11-freeze2-lifecycle-result.json"
+  },
+  "component": {
+    "passed": 3,
+    "failed": 0,
+    "exitCode": 0,
+    "duration": "6.6s",
+    "result": "11-freeze2-component-result.json"
+  },
+  "existingRegressions": {
+    "passed": 6,
+    "failed": 2,
+    "commandExitCode": 1,
+    "expandedCliPassed": 9,
+    "expandedCliFailed": 2,
+    "expandedCliTotal": 11,
+    "note": "ui.spec.ts also matches the three cutscene-ui component cases; all three repeated component cases passed",
+    "result": "11-freeze2-regressions-result.json",
+    "knownBaselineFailures": [
+      "doors.spec.ts:22 close prompt absent",
+      "ui.spec.ts:39 close prompt absent"
+    ]
+  },
+  "baselineProof": "baseline-regression-attempt2-result.json",
+  "images": [
+    {
+      "file": "01-cs1-durable-while-visible.png",
+      "archivePath": "11-freeze2-captures/01-cs1-durable-while-visible.png",
+      "sha256": "7627e96627e418a89273ccff4b515da3bc24a2ea573db8d19726dcef7c24cdb3",
+      "width": 1280,
+      "height": 800,
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+    },
+    {
+      "file": "02-paused-replay-visible.png",
+      "archivePath": "11-freeze2-captures/02-paused-replay-visible.png",
+      "sha256": "40ae6ab0f3514bf8b2371341198274851977e519f7b145e17b753484ae2486fa",
+      "width": 1280,
+      "height": 800,
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+    },
+    {
+      "file": "03-paused-menu-restored.png",
+      "archivePath": "11-freeze2-captures/03-paused-menu-restored.png",
+      "sha256": "839063f15b76012b347a2c5bfc266e3c5307ba4a2b0bb0724c895fe17c3237e5",
+      "width": 1280,
+      "height": 800,
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+    }
+  ],
+  "visualFindings": [
+    "01 and 02: subtitle and Skip readable, no gameplay or pause panel leaks into movie",
+    "03: paused menu and Resume focus restored, but dark translucent panel/text have low contrast against scene linework; F9 telemetry toast remains visible"
+  ],
+  "testsStopwrite": true,
+  "gateConclusion": "Not issued",
+  "visualConclusion": "Affected overlay/focus behavior checked; no overall art or pause-menu readability PASS"
+}

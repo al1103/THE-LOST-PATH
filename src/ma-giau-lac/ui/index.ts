@@ -141,6 +141,7 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
   let activeCutscene: CutsceneId | null = null;
   let cutsceneStartedAt: number | null = null;
   let lastReplaySignature: string | null = null;
+  let pendingReplayFocus = false;
 
   function handleClick(event: MouseEvent) {
     const target = event.target;
@@ -157,7 +158,10 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
       case 'skip-cutscene': callbacks.onSkipCutscene(); break;
       case 'replay-cutscene': {
         const id = button.dataset.cutsceneId as CutsceneId | undefined;
-        if (id && Object.hasOwn(CUTSCENE_LABELS, id)) callbacks.onReplayCutscene(id);
+        if (id && Object.hasOwn(CUTSCENE_LABELS, id)) {
+          pendingReplayFocus = true;
+          callbacks.onReplayCutscene(id);
+        }
         break;
       }
       case 'interact': {
@@ -173,10 +177,11 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
   return {
     update(snapshot: UISnapshot) {
       const phase = snapshot.state.phase;
+      const cutscene = snapshot.activeCutscene ?? null;
       root.dataset.phase = phase;
-      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = phase !== name;
+      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = !!cutscene || phase !== name;
 
-      if (phase !== lastPhase && phase !== 'playing') {
+      if (!cutscene && phase !== lastPhase && phase !== 'playing') {
         panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
       }
       lastPhase = phase;
@@ -212,7 +217,6 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
       message.textContent = snapshot.message ?? '';
       message.hidden = !snapshot.message;
 
-      const cutscene = snapshot.activeCutscene ?? null;
       if (cutscene !== activeCutscene) {
         activeCutscene = cutscene;
         if (cutscene) {
@@ -223,6 +227,10 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
           cutsceneStartedAt = null;
           cutscenePanel.hidden = true;
         }
+      }
+      if (pendingReplayFocus && !cutscene) {
+        pendingReplayFocus = false;
+        if (phase === 'paused') panels.paused.querySelector<HTMLButtonElement>('[data-ui-action="resume"]')?.focus({ preventScroll: true });
       }
       if (cutscene) {
         const lines = CUTSCENE_SUBTITLES[cutscene] ?? [];

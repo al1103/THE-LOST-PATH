@@ -1,0 +1,286 @@
+{
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a",
+  "frozenFileCount": 70,
+  "allRunGuardsStable": true,
+  "finalChangedFrozenFiles": [],
+  "light": {
+    "passed": 1,
+    "failed": 0,
+    "exitCode": 0,
+    "cliDuration": "6.9s",
+    "result": "17-light-green-result.json",
+    "unchangedTestSha256": "2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a"
+  },
+  "lifecycleAndComponent": {
+    "passed": 10,
+    "failed": 0,
+    "lifecyclePassed": 7,
+    "componentPassed": 3,
+    "exitCode": 0,
+    "cliDuration": "40.3s",
+    "result": "17-freeze3-lifecycle-ui-result.json"
+  },
+  "existing": {
+    "passed": 6,
+    "failed": 2,
+    "total": 8,
+    "exitCode": 1,
+    "cliDuration": "39.5s",
+    "result": "17-freeze3-existing-result.json",
+    "failures": [
+      "doors.spec.ts:22: close prompt absent",
+      "ui.spec.ts:39: close prompt absent"
+    ],
+    "priorBaselineProof": "baseline-regression-attempt2-result.json",
+    "newBaselineComparisonRun": false
+  },
+  "uniqueTotal": {
+    "passed": 17,
+    "failed": 2,
+    "total": 19
+  },
+  "lightStages": [
+    {
+      "stage": "torch-on-before-paused-replay",
+      "phase": "paused",
+      "movie": false,
+      "rigVisible": true,
+      "lightVisible": true,
+      "lightEffective": true,
+      "intensity": 420,
+      "beamVisible": true,
+      "beamEffective": true,
+      "beamPower": 1,
+      "beamLength": 4.968999999850989,
+      "ownedVisible": 10,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 32,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "torch-on-during-paused-replay",
+      "phase": "paused",
+      "movie": true,
+      "rigVisible": true,
+      "lightVisible": true,
+      "lightEffective": true,
+      "intensity": 420,
+      "beamVisible": true,
+      "beamEffective": true,
+      "beamPower": 1,
+      "beamLength": 4.968999999850989,
+      "ownedVisible": 0,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 0,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "torch-on-restored-paused",
+      "phase": "paused",
+      "movie": false,
+      "rigVisible": true,
+      "lightVisible": true,
+      "lightEffective": true,
+      "intensity": 420,
+      "beamVisible": true,
+      "beamEffective": true,
+      "beamPower": 1,
+      "beamLength": 4.968999999850989,
+      "ownedVisible": 10,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 32,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "torch-off-before-paused-replay",
+      "phase": "paused",
+      "movie": false,
+      "rigVisible": true,
+      "lightVisible": false,
+      "lightEffective": false,
+      "intensity": 0,
+      "beamVisible": false,
+      "beamEffective": false,
+      "beamPower": 0,
+      "beamLength": 0,
+      "ownedVisible": 10,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 32,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "torch-off-during-paused-replay",
+      "phase": "paused",
+      "movie": true,
+      "rigVisible": true,
+      "lightVisible": false,
+      "lightEffective": false,
+      "intensity": 0,
+      "beamVisible": false,
+      "beamEffective": false,
+      "beamPower": 0,
+      "beamLength": 0,
+      "ownedVisible": 0,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 0,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "stage": "torch-off-restored-paused",
+      "phase": "paused",
+      "movie": false,
+      "rigVisible": true,
+      "lightVisible": false,
+      "lightEffective": false,
+      "intensity": 0,
+      "beamVisible": false,
+      "beamEffective": false,
+      "beamPower": 0,
+      "beamLength": 0,
+      "ownedVisible": 10,
+      "ownedMaterialCount": 10,
+      "renderEnabled": 32,
+      "geometryCount": 32,
+      "lensPose": {
+        "position": [
+          0.285,
+          1.3650000000000002,
+          3.684
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0649542388347826,
+          0.997888243671301
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "17-light-green-movie-torch-on.png",
+      "sha256": "cbb119309ebfe825ee75608e4be4cda001b2b5d3be2bd7d0f5f82e3f210e0d8e",
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+    },
+    {
+      "file": "17-light-green-movie-torch-off.png",
+      "sha256": "e352d8598b431e6eec8a793cea523e6d9c1167d3d9535e0720379c93435052dd",
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+    },
+    {
+      "file": "17-light-green-restored-gameplay.png",
+      "sha256": "a6dd7418ef65b97a6a292dc93c2ce34d31b4db855e134a136e900eeff94ed5bf",
+      "openedAndReviewed": true,
+      "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+    }
+  ],
+  "redCapturesPreserved": true,
+  "port5197Free": true,
+  "scopeConclusion": "LIGHT01 earned CS1 on/off paused-replay behavior GREEN with the unchanged RED test",
+  "unknownOrNotConcluded": [
+    "CS6 lighting/framing",
+    "weak-charge visual gameplay",
+    "all-eight-shot lighting",
+    "Gate",
+    "release"
+  ],
+  "stopwrite": true
+}

@@ -1,0 +1,53 @@
+{
+  "status": "STOPWRITE",
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "10-owner02-typecheck.log",
+      "sha256": "ead15f4a97f2b4f06b8efbe95e814e0c41059083c7c8a78f645fe315f16ff304"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "testFiles": 15,
+      "passed": 276,
+      "failed": 0,
+      "log": "10-owner02-unit.log",
+      "sha256": "00c8859b890ef98b01ff6ae0b22917527f6b1e05612303f87ca3bd94e9d467b3"
+    },
+    {
+      "command": "node src/ma-giau-lac/ui/check-ui.mjs",
+      "exitCode": 0,
+      "log": "10-owner02-ui.log",
+      "sha256": "39427f67a31fa144b9de38e2382599ce490a5bbc066f261fe690e1e072f76d53"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "10-owner02-build.log",
+      "sha256": "9cda47f861e709e1afc330767e73bd7a2d781acad1b1a72123be746d665935f6"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "10-owner02-diff-check.log",
+      "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    }
+  ],
+  "scope": "Owner02 PRE07 only main.ts pointer ownership",
+  "narrowDelta": {
+    "added": 12,
+    "deleted": 7
+  },
+  "mainBeforeSha256": "771f96ab2efff6089c17419326f395eb003b0c169917acc625d7018f15cc6fb8",
+  "mainAfterSha256": "6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f",
+  "redEvidence": "docs/qa/ma-giau-lac/cam02-lifecycle/10-qa-red-report.md",
+  "notRunByOwner02": [
+    "Browser lifecycle tests",
+    "UI component GREEN",
+    "Gameplay capture or visual review",
+    "Gate review"
+  ],
+  "narrowDiffSha256": "bd5a27b1dede0fc4aa7e45133ac9bfc318edbe495f21dc572ce8f6a566c72eb8"
+}

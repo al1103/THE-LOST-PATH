@@ -1,0 +1,7 @@
+# 09 — ROUND2/2 exact prose candidate
+
+READY_FOR_CLAUDE chođúngproposalSHA9db3a0e1945d751d4976585aa1a09887a6b4bb85ec715d76b5e1aaa0df393bc3. Nguồn final /root/cs6_state_critic09,chỉreadtext/hash,khôngfile/test/browser/Claude. Khôngblocker/khôngđềnghịđổicâuchữ/khôngbấtđồnggustyle.
+
+A-L chỉchốtgiữcầu,khôngcinematicE/épmanualtrướcCS6. A-R chỉkếtquảEkhôngkhẳngđịnhđãhạxong/thônghành/đãsangbờ. Btrungtínhpose,ngườilớntưởnghaianhemt heorađìnhkhớpsựthậtnền,khôngácý/đổlỗichoanh. Còđãđượcmởtừgiếng,khôngròtênthật/đápán,khôngthêmma/vịtrí/newplot. TiếngViệttựnhiênkiệmlờihợpnhịp.
+
+Giữnguyêntemporalchecks:chọnnhánhatplayback/replaytheoactualstate,cùngrevisionvớihình;4tổhợprender/restorethậtkhôngchỉbooleanfixtures;khôngreplaymutation/khôngnarrationcheauthorityworld. CPSthôkhôngusability/VO/ảnhproof. Chỉcho gửiClaudePREexacttext/chưaruntimecontent/functional/Gate. Debateđãđủ2vòng,khôngvòng3.

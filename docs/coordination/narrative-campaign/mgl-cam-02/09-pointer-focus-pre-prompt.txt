@@ -1,0 +1,2147 @@
+Bạn là Claude reviewer độc lập, chỉ đọc/không tools. Review đúng bounded PRE07 sau testfail thật, nêu ambiguity/risk/missing acceptance và kết luận PASS hoặc BLOCKED rõ. Không đòi sửa baseline ngoài scope, không giả Gate. Full currentsource và QA failure đính kèm.
+
+# PRE07 — Cutscene pointer ownership và synchronous replay focus
+
+2026-12-01, worktree b306 từ HEAD a77d7ff, trên delta PRE06 đã PASS/triển khai. Xin review trước khi ghi code07. Owner02 chỉ main.ts; Owner04 chỉ ui/index.ts; QA05 chỉ tests/e2e/ma-giau-lac/cutscene-lifecycle.spec.ts và mới cutscene-ui.spec.ts. Root giữ docs/harness. Main checkout STOPWRITE runtime. Không đổi schema, AI, triggers, geometry, render, audio, content hoặc CSS.
+
+## Bằng chứng và yêu cầu
+
+Freeze1 64file hash ổn định: full276unit/typecheck/UI/build/diff Exit0. Browser lifecycle3PASS/3timeout: cả ba mắc ở skipToGameplay mouse click; stack xác nhận canvas intercepts pointer events trong lúc nút Skip visible/enabled/stable. Fresh begin() gọi tryTriggerCutscene(null) xong vẫn requestPointerLock vô điều kiện. beginCutscene chỉ clear keys, không release pointer lock. Đây là lỗi nút skip với người chơi, không đổi helper sang Space để che. Existing regression6PASS/2FAIL cổng mất close prompt sau mở; sẽ đo riêng baseline readonly, không tự sửa cửa.
+
+Reviewer độc lập tìm P2focus: replay từ paused nếu presenter.begin throw/absent thì begin→end xảy ra đồng bộ trước UI.update. UI chưa thấy activeCutscene, phase vẫn paused, không có transition để focus Resume; focus còn replay button. Hai vấn đề này nằm trong input/cleanup của PRE06 nhưng cần phương án bổ sung07 này. Không cấp Gate/fairness/campaign.
+
+## Phương án triển khai nhỏ
+
+02 main.ts:
+- Khi beginCutscene sau durable claim/capture pose, thay chuỗi player.clear/qHeld/peek bằng helper releaseInput hiện có để clear keys/Q/peek và exitPointerLock nếu canvas đang sở hữu. Không release input trước claim thành công; storage failure vẫn chơi bình thường.
+- Tại cuối begin(new/continue/retry), chỉ gọi requestPointerLock nếu !activeCutscene. Đặc biệt CS1 đang active không được request lock mới sau khi đã release. Case storage claim fail/movie absent đã cleanup thì gameplay bình thường vẫn có thể request theo user click Begin như trước.
+- Thêm duy nhất document pointerlockchange handler: nếu activeCutscene và document.pointerLockElement===canvas thì exitPointerLock. Bắt trường hợp request cũ hoàn tất trễ sau khi cinematic bắt đầu. Handler không reset phase/pose/AI/timer; không vòng lặp khi lock đã release. Gỡ đúng listener trong stop. Không auto-request lock khi end/skip; click canvas trong gameplay dùng PlayerController.attach sẵn có để request bằng gesture thật. Không sửa player.ts hoặc thêm fallback/input layer.
+
+04 ui/index.ts:
+- Thêm boolean pendingReplayFocus nội bộ, set true TRƯỚC gọi onReplayCutscene hợp lệ. Không đặt focus ngay lúc callback bắt đầu.
+- Trong update sau khi panels và cutscene panel đã cập nhật: nếu pendingReplayFocus && !cutscene, clearflag; nếu phase===paused thì focus resume hiện có. Khi phim active giữ flag tới khi kết thúc, focus Skip như hiện tại. Khi callback kết thúc đồng bộ và UI chưa quan sát active snapshot, lần update kế vẫn trả focus Resume. Nếu phase khác paused thì chỉ clearflag, không chiếm focus gameplay/menu. Giữ mọi state.phase, nội dung, CSS, visibility/beam khác nguyên.
+
+## Kiểm thử và nghiệm thu
+
+Giữ nguyên mouse-click skip helper sáu ca đang thất bại để làm RED thật; rerun sáu ca trên nguồn sửa phải có6PASS, trong đó old earned save, replay skip và natural completion phải đi tới assertion chính, không còn timeout. Bổ sung check document.pointerLockElement===null khi phim visible, mouse Skip hoạt động, gameplay click canvas dùng lại input bình thường, keyboard Skip vẫn regression.
+
+QA05 thêm component DOM browser test cutscene-ui.spec.ts cho same-turn cancellation: tạo createUI tại container fixture riêng bằng module UI hiện có, snapshot paused hợp lệ với seenCS1 và callback replay mô phỏng main catch/cleanup hoàn tất đồng bộ (không active snapshot nào); click replay thật rồi update cùng paused snapshot, Resume phải focus. Đây là UNIT COMPONENT FIXTURE, không giả save/gameplay progress hoặc bằng chứng chơi game; không inject internal game state. Có thể test callback throw đã catch/absent tương đương cùng input snapshot shape. Test phải RED trên UI hiện tại trước04 sửa rồi GREEN. Thêm case callback sang menu/playing không bị focus Resume. Không cần public debug API hoặc dependency jsdom.
+
+QA bổ sung guard test trong replay active: dispatch DOM click lên hidden resume/retry/menu để exercise callbacks (fault injection UI, không gọi internal game function); kiểm film còn visible, phase paused, save/progress không đổi. Các ca gameplay thường vẫn real keyboard/mouse và earned save, không seed save.
+
+Sau07: full typecheck/npmtest/UI/build/diff Exit0; sourcefreeze mới trước browserQA/hash before/after, capture ảnh gameplay thật đã bỏ pause panel; root mở xem. Không thay tests cửa để xanh; đo baseline bằng main checkout read-only source hash trước/sau/cổng riêng, nếu source drift thì kết luận inconclusive. Không source write ngoài worktree.
+
+## Thứ tự
+
+Claude PASS chính07→00 ledger→QA viết component test và chạy RED source hiện tại đã frozen→02 main+04UI theo lease, không overlap→full checks+STOPWRITE→freeze2→QA lifecycle/component/regressions→root verify/reviewer scoped rereview. Nếu BLOCKED/no conclusion: không source write. At-most-once/queue/rearm/timing của PRE06 giữ nguyên. Không tự ký Gate.
+
+
+===== src/ma-giau-lac/main.ts SHA256 771f96ab2efff6089c17419326f395eb003b0c169917acc625d7018f15cc6fb8 =====
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { createAudio } from './audio';
+import { DOOR_IDS, type CutsceneId, type DoorId, type GameAudio, type GameSettings, type GameUI, type HidingGraph, type InteractionAction, type InteractionTarget, type RunState, type StoryClueId, type UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { collectStoryClue } from './core/progression';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createGhostRuntime, stepGhost, type GhostRuntimeState } from './core/ghost';
+import { sampleGhostVision } from './core/ghost-vision';
+import { COMMUNAL_YARD_HIDING_GRAPH, POND_HIDING_GRAPH, WELL_HIDING_GRAPH } from './core/ghost-graphs';
+import {
+  advanceCutscenePlayback,
+  beginCutscenePlayback,
+  canReplayCutscene,
+  createPendingCutscenes,
+  eligibleCutsceneForState,
+  requestCutsceneSkip,
+  shouldAdvanceGameplayClocks,
+  type CutscenePlaybackState,
+} from './core/cutscenes';
+import { CLUES, LEVEL_INTROS, NARRATIVE_COPY } from './content/narrative';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+import { LEVEL_ZONES, levelZoneRect, type LevelId } from './world/levels/layout';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+
+const CLUE_TARGET_IDS: Readonly<Record<string, StoryClueId>> = {
+  'level02-well-paper': 'clue-well-youngest',
+  'level03-yard-notice': 'clue-yard-household',
+  'level05-pond-house-letter': 'clue-pond-brothers',
+};
+
+function objectiveText(state: RunState): string {
+  if (state.completedLandmarks.includes('pond')) return NARRATIVE_COPY.hud.afterPond;
+  if (state.completedLandmarks.includes('communal-yard')) return NARRATIVE_COPY.hud.afterYard;
+  if (state.completedLandmarks.includes('well')) return NARRATIVE_COPY.hud.afterWell;
+  if (state.clues.includes('paper-map')) return NARRATIVE_COPY.hud.afterMap;
+  return NARRATIVE_COPY.hud.beforeMap;
+}
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return (DOOR_IDS as readonly string[]).includes(id);
+}
+
+function levelIdAtPosition(x: number, z: number): LevelId | null {
+  for (const zone of LEVEL_ZONES) {
+    const rect = levelZoneRect(zone);
+    if (x >= rect.minX && x <= rect.maxX && z >= rect.minZ && z <= rect.maxZ) return zone.id;
+  }
+  return null;
+}
+
+interface HuntConfig {
+  graph: HidingGraph;
+  appearanceId: string;
+  nonlethal: boolean;
+  active: boolean;
+}
+
+function selectHuntConfig(runState: RunState, wellEncounterResolved: boolean): HuntConfig | null {
+  if (runState.completedLandmarks.includes('pond')) return null;
+  if (runState.completedLandmarks.includes('communal-yard')) {
+    return { graph: POND_HIDING_GRAPH, appearanceId: 'pond-house-hunt-start', nonlethal: false, active: true };
+  }
+  if (runState.completedLandmarks.includes('well')) {
+    return { graph: COMMUNAL_YARD_HIDING_GRAPH, appearanceId: 'yard-hunt-start', nonlethal: false, active: true };
+  }
+  return { graph: WELL_HIDING_GRAPH, appearanceId: 'well-first-encounter', nonlethal: true, active: !wellEncounterResolved };
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
+
+  const world = createWorld();
+  const player = new PlayerController();
+  player.reset(world.spawn);
+  world.scene.add(player.camera);
+  const flashlight = createFlashlight(player.camera, world.scene);
+
+  const drawingSize = new THREE.Vector2();
+  renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+  renderer.getDrawingBufferSize(drawingSize);
+  const initialW = Math.max(1, drawingSize.x);
+  const initialH = Math.max(1, drawingSize.y);
+
+  const beautyDepth = new THREE.DepthTexture(initialW, initialH, THREE.UnsignedIntType);
+  beautyDepth.minFilter = THREE.NearestFilter;
+  beautyDepth.magFilter = THREE.NearestFilter;
+  const beautyTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: beautyDepth,
+  });
+  const composer = new EffectComposer(renderer, beautyTarget);
+  const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
+  composer.setPixelRatio(1);
+  composer.setSize(initialW, initialH);
+  const renderPass = new RenderPass(world.scene, player.camera);
+  composer.addPass(renderPass);
+
+  const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      tDepth: { value: composer.readBuffer.depthTexture },
+      uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
+      uProjectionInverse: { value: new THREE.Matrix4().copy(player.camera.projectionMatrixInverse) },
+      uOutlineThickness: { value: 2.6 },
+      uNormalThreshold: { value: 0.3 },
+      uDepthThreshold: { value: 0.012 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D tDepth;
+      uniform vec2 uTexelSize;
+      uniform mat4 uProjectionInverse;
+      uniform float uOutlineThickness;
+      uniform float uNormalThreshold;
+      uniform float uDepthThreshold;
+      varying vec2 vUv;
+
+      vec3 viewPosFromDepth(vec2 uv, float rawZ) {
+        vec4 ndc = vec4(uv * 2.0 - 1.0, rawZ * 2.0 - 1.0, 1.0);
+        vec4 viewPos = uProjectionInverse * ndc;
+        return viewPos.xyz / viewPos.w;
+      }
+
+      vec3 viewPosAt(vec2 uv) {
+        return viewPosFromDepth(uv, texture2D(tDepth, uv).x);
+      }
+
+      vec3 reconstructNormal(vec2 uv, vec2 texel) {
+        vec3 pC = viewPosAt(uv);
+        vec3 pL = viewPosAt(uv - vec2(texel.x, 0.0));
+        vec3 pR = viewPosAt(uv + vec2(texel.x, 0.0));
+        vec3 pD = viewPosAt(uv - vec2(0.0, texel.y));
+        vec3 pU = viewPosAt(uv + vec2(0.0, texel.y));
+
+        vec3 l = pC - pL;
+        vec3 r = pR - pC;
+        vec3 d = pC - pD;
+        vec3 u = pU - pC;
+
+        vec3 hDeriv = abs(l.z) < abs(r.z) ? l : r;
+        vec3 vDeriv = abs(d.z) < abs(u.z) ? d : u;
+
+        return normalize(cross(hDeriv, vDeriv));
+      }
+
+      float linearDepthAt(vec2 uv) {
+        return -viewPosAt(uv).z;
+      }
+
+      void main() {
+        vec4 beauty = texture2D(tDiffuse, vUv);
+        vec2 stepUv = uTexelSize * uOutlineThickness;
+        vec2 normalTexel = uTexelSize;
+
+        vec3 nC = reconstructNormal(vUv, normalTexel);
+        vec3 nL = reconstructNormal(vUv - vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nR = reconstructNormal(vUv + vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nD = reconstructNormal(vUv - vec2(0.0, stepUv.y), normalTexel);
+        vec3 nU = reconstructNormal(vUv + vec2(0.0, stepUv.y), normalTexel);
+        float normalDiff = max(
+          max(length(nR - nL), length(nU - nD)) * 0.5,
+          max(max(length(nC - nL), length(nC - nR)), max(length(nC - nD), length(nC - nU)))
+        );
+
+        float dC = linearDepthAt(vUv);
+        float dL = linearDepthAt(vUv - vec2(stepUv.x, 0.0));
+        float dR = linearDepthAt(vUv + vec2(stepUv.x, 0.0));
+        float dD = linearDepthAt(vUv - vec2(0.0, stepUv.y));
+        float dU = linearDepthAt(vUv + vec2(0.0, stepUv.y));
+        float depthDiff = max(
+          max(abs(dC - dL), abs(dC - dR)),
+          max(abs(dC - dD), abs(dC - dU))
+        ) / max(dC, 0.35);
+
+        float edge = step(uNormalThreshold, normalDiff) + step(uDepthThreshold, depthDiff);
+        edge = clamp(edge, 0.0, 1.0);
+
+        vec3 col = max(beauty.rgb, vec3(0.0));
+        col = col / (vec3(1.0) + col * 0.35);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 desat = mix(col, vec3(luma), 0.18);
+        vec3 sepiaTone = desat * vec3(1.06, 0.96, 0.84);
+        vec3 graded = mix(desat * 0.95, sepiaTone, smoothstep(0.04, 0.55, luma));
+
+        vec2 centered = vUv - 0.5;
+        float vignette = smoothstep(0.98, 0.28, dot(centered, centered) * 1.15);
+        graded *= mix(0.78, 1.0, vignette);
+
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
+        vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
+      }
+    `,
+  }));
+  composer.addPass(inkSepiaPass);
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+  let devScreenshotRequested = false;
+  let ghostRuntime: GhostRuntimeState | null = null;
+  let activeHuntKey: string | null = null;
+  let wellEncounterResolved = false;
+  let huntWarningCueAt = -Infinity;
+  let currentLevelId: LevelId | null = null;
+  let isNewRunSession = false;
+  let activeCutscene: CutsceneId | null = null;
+  let cutscenePlayback: CutscenePlaybackState | null = null;
+  const pendingAuto = createPendingCutscenes();
+  const profileEnabled = typeof location !== 'undefined' && /[?&]profile=1(&|$)/.test(location.search);
+  const profileSamples: Array<{ composerPassMs: number; composerCalls: number; composerTriangles: number }> = [];
+
+  function saveDevScreenshot() {
+    const link = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.href = canvas.toDataURL('image/png');
+    link.download = `ma-giau-lac-dev-${stamp}.png`;
+    link.click();
+    const pos = player.camera.getWorldPosition(new THREE.Vector3());
+    const raycastHit = findTarget(player.camera, world.targets);
+    const yawDeg = THREE.MathUtils.radToDeg(player.yaw).toFixed(0);
+    ui.toast(
+      `DEV: x=${pos.x.toFixed(2)} y=${pos.y.toFixed(2)} z=${pos.z.toFixed(2)} yaw=${yawDeg}°`
+      + (raycastHit ? ` · nhìn: ${raycastHit.id}` : ''),
+    );
+  }
+
+  const isPlaying = () => state.phase === 'playing';
+  const isGameplayActive = () => isPlaying() && shouldAdvanceGameplayClocks(activeCutscene);
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = (rearmPending = false) => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+    if (rearmPending) pendingAuto.rearm();
+  };
+  const checkLevelIntro = (position: [number, number, number]) => {
+    const nextLevelId = levelIdAtPosition(position[0], position[2]);
+    if (nextLevelId === currentLevelId) return;
+    currentLevelId = nextLevelId;
+    if (nextLevelId) ui.toast(LEVEL_INTROS[nextLevelId]);
+  };
+  const tryTriggerCutscene = (previousZoneId: LevelId | null) => {
+    if (activeCutscene || !isPlaying()) return;
+    const candidate = eligibleCutsceneForState({
+      state,
+      zoneId: currentLevelId,
+      previousZoneId,
+      isNewRun: isNewRunSession,
+      pendingIds: pendingAuto.ids,
+    });
+    if (candidate) pendingAuto.enqueue(candidate);
+    const claim = pendingAuto.claim(state, storeRunSave);
+    if (!claim) return;
+    if (claim.status === 'failed') {
+      canContinue = !!loadRunSave();
+      ui.toast('Chưa lưu được đoạn phim trên thiết bị này.');
+      return;
+    }
+    if (claim.status === 'duplicate') return;
+    state = claim.state;
+    canContinue = true;
+    beginCutscene(claim.id, false);
+  };
+
+  const beginCutscene = (id: CutsceneId, isReplay: boolean) => {
+    const pose = player.pose();
+    activeCutscene = id;
+    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay, state.phase === 'paused' ? 'paused' : 'playing');
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    promptTarget = undefined;
+    try {
+      if (world.cutscenes) world.cutscenes.begin({ id, pose, reducedMotion: settings.reducedMotion });
+      else endCutscene();
+    } catch {
+      endCutscene();
+    }
+  };
+
+  const endCutscene = () => {
+    const playback = cutscenePlayback;
+    cutscenePlayback = null;
+    activeCutscene = null;
+    if (!playback) return;
+    try { world.cutscenes?.skip(); } catch {}
+    state.phase = playback.returnPhase;
+    player.reset(playback.pose);
+    qHeld = false;
+    clearPeek();
+    promptTarget = undefined;
+    previous = performance.now();
+    if (isPlaying()) canvas.focus({ preventScroll: true });
+  };
+
+  const begin = (nextState: RunState, origin: 'new' | 'continue' | 'retry') => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    isNewRunSession = origin === 'new';
+    activeCutscene = null;
+    cutscenePlayback = null;
+    pendingAuto.reset();
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    ghostRuntime = null;
+    activeHuntKey = null;
+    wellEncounterResolved = false;
+    huntWarningCueAt = -Infinity;
+    currentLevelId = null;
+    checkLevelIntro(player.pose().position);
+    tryTriggerCutscene(null);
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      if (activeCutscene) return;
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh, 'new');
+    },
+    onContinue() {
+      if (activeCutscene) return;
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state), 'continue');
+    },
+    onResume() { if (state.phase === 'paused' && !activeCutscene) { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(true); } },
+    onSkipCutscene() {
+      if (!activeCutscene) return;
+      if (cutscenePlayback) cutscenePlayback = requestCutsceneSkip(cutscenePlayback);
+      endCutscene();
+    },
+    onReplayCutscene(id: CutsceneId) {
+      if (activeCutscene || !canReplayCutscene(state, id)) return;
+      beginCutscene(id, true);
+    },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying() || activeCutscene) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save(true);
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save(true);
+      } else if (promptTarget.id in CLUE_TARGET_IDS && action === 'inspect') {
+        const clueId = CLUE_TARGET_IDS[promptTarget.id];
+        const result = collectStoryClue(state, clueId);
+        state = result.state;
+        if (result.status === 'collected') {
+          audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+          ui.toast(CLUES[clueId].journal);
+        } else if (result.status === 'repeat') {
+          ui.toast(NARRATIVE_COPY.feedback.clueRepeated);
+        } else if (result.status === 'out-of-order') {
+          ui.toast(clueId === 'clue-pond-brothers' ? NARRATIVE_COPY.feedback.pondTooEarly : NARRATIVE_COPY.feedback.yardTooEarly);
+        }
+        save(true);
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (activeCutscene) return;
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state), 'retry');
+    },
+    onMenu() {
+      if (activeCutscene) return;
+      pendingAuto.reset();
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      activeCutscene = null;
+      cutscenePlayback = null;
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isGameplayActive);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (activeCutscene) return;
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (event.code === 'F9') {
+      event.preventDefault();
+      devScreenshotRequested = true;
+      return;
+    }
+    if (activeCutscene) {
+      if (!isControl(event.target) && (event.code === 'Space' || event.code === 'Enter')) {
+        event.preventDefault();
+        callbacks.onSkipCutscene();
+      }
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(objectiveText(state));
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying() && !activeCutscene) callbacks.onPause(); else releaseInput(); };
+  const resize = () => {
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.getDrawingBufferSize(drawingSize);
+    const w = Math.max(1, drawingSize.x);
+    const h = Math.max(1, drawingSize.y);
+    composer.setSize(w, h);
+    for (const depth of beautyDepths) {
+      if (depth.image.width !== w || depth.image.height !== h) {
+        depth.image.width = w;
+        depth.image.height = h;
+        depth.needsUpdate = true;
+      }
+    }
+    inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
+    player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
+    player.camera.updateProjectionMatrix();
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(player.camera.projectionMatrixInverse);
+  };
+  const onPointerDown = () => canvas.focus({ preventScroll: true });
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: objectiveText(state),
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+      activeCutscene,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    const gameplayActive = isGameplayActive();
+    if (gameplayActive) time += dt;
+
+    world.update(gameplayActive ? dt : 0, { state, time, peekingDoorId, playerPosition: player.pose().position });
+    world.scene.updateMatrixWorld(true);
+    const previousLevelId = currentLevelId;
+    if (gameplayActive) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      checkLevelIntro(player.pose().position);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else if (!isPlaying()) player.clear();
+
+    tryTriggerCutscene(previousLevelId);
+
+    if (activeCutscene) {
+      const presenter = world.cutscenes;
+      let presentationFinished = cutscenePlayback?.skipRequested ?? false;
+      if (presenter) {
+        try {
+          presentationFinished = presentationFinished || presenter.update(dt);
+        } catch {
+          presentationFinished = true;
+        }
+      } else {
+        presentationFinished = true;
+      }
+      if (cutscenePlayback) cutscenePlayback = advanceCutscenePlayback(cutscenePlayback, dt);
+      if (presentationFinished) endCutscene();
+    }
+
+    if (isGameplayActive()) {
+      const huntConfig = selectHuntConfig(state, wellEncounterResolved);
+      if (!huntConfig) {
+        ghostRuntime = null;
+        activeHuntKey = null;
+        state.ghost = { phase: 'hidden', anchorId: null };
+      } else {
+        if (!ghostRuntime || activeHuntKey !== huntConfig.appearanceId) {
+          ghostRuntime = createGhostRuntime(huntConfig.graph, huntConfig.appearanceId);
+          activeHuntKey = huntConfig.appearanceId;
+        }
+        const playerPosition = player.camera.getWorldPosition(new THREE.Vector3()).toArray() as [number, number, number];
+        const vision = sampleGhostVision(player.camera, ghostRuntime.position, world.occluders);
+        const stepResult = stepGhost(ghostRuntime, {
+          dt,
+          graph: huntConfig.graph,
+          doors: state.doors,
+          playerPosition,
+          vision,
+          huntEnabled: huntConfig.active,
+          nonlethal: huntConfig.nonlethal,
+        });
+        ghostRuntime = stepResult.state;
+        state.ghost = { phase: ghostRuntime.phase, anchorId: ghostRuntime.anchorId };
+        if (stepResult.scriptedEncounterResolved) wellEncounterResolved = true;
+        if (ghostRuntime.warningElapsed !== null && time - huntWarningCueAt >= 1) {
+          huntWarningCueAt = time;
+          audio.cue('hunt-warning', ghostRuntime.position as [number, number, number]);
+        }
+        if (stepResult.caught) {
+          pendingAuto.reset();
+          state.deathReason = 'Con ma tóm được An khi nó khuất trong bóng tối.';
+          state.phase = 'dead';
+          audio.cue('hunt-caught', ghostRuntime.position as [number, number, number]);
+          releaseInput();
+          save();
+        }
+      }
+    } else if (state.phase === 'menu' && ghostRuntime) {
+      ghostRuntime = null;
+      activeHuntKey = null;
+    }
+
+    flashlight.update(isGameplayActive() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+      presentingCutscene: !!activeCutscene,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isGameplayActive()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase) || !!activeCutscene);
+    ui.update(snapshot());
+    inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
+    const renderCamera: THREE.Camera = (activeCutscene ? world.cutscenes?.camera : undefined) ?? player.camera;
+    renderPass.camera = renderCamera;
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(renderCamera.projectionMatrixInverse);
+    const composerPassStart = profileEnabled ? performance.now() : 0;
+    composer.render();
+    if (profileEnabled) {
+      const composerPassMs = performance.now() - composerPassStart;
+      profileSamples.push({
+        composerPassMs,
+        composerCalls: renderer.info.render.calls,
+        composerTriangles: renderer.info.render.triangles,
+      });
+    }
+    if (devScreenshotRequested) {
+      devScreenshotRequested = false;
+      saveDevScreenshot();
+    }
+    frameId = requestAnimationFrame(frame);
+  }
+
+  if (profileEnabled) {
+    (globalThis as Record<string, unknown>).__mglProfile = {
+      renderer, composer, camera: player.camera, scene: world.scene, samples: profileSamples,
+    };
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      pendingAuto.reset();
+      endCutscene();
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      inkSepiaPass.dispose();
+      composer.dispose();
+      for (const depth of beautyDepths) depth.dispose();
+      renderer.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}
+
+
+===== src/ma-giau-lac/ui/index.ts SHA256 2b9f56d547a8ac080e7b91b5f6edd94f12db94a64c310caf3eecf7ea80797600 =====
+import './style.css';
+import type { CutsceneId, GameUI, InteractionAction, UICallbacks, UISnapshot } from '../contracts';
+import { CUTSCENE_SUBTITLES } from '../content/narrative';
+
+const ACTION_LABELS: Record<InteractionAction, string> = {
+  inspect: 'Quan sát',
+  open: 'Mở cửa',
+  close: 'Đóng cửa',
+  use: 'Sử dụng',
+};
+
+const CUTSCENE_LABELS: Record<CutsceneId, string> = {
+  cs1: 'Cổng tre',
+  cs2: 'Giếng đá',
+  cs3: 'Sân đình',
+  cs4: 'Ngõ sau đình',
+  cs5: 'Nhà bên ao',
+  cs6: 'Bến ao',
+  cs7: 'Miếu nhỏ',
+  cs8: 'Lối ra',
+};
+
+const CUTSCENE_SUBTITLE_LINE_MS = 4200;
+
+const MARKUP = `
+  <section class="mgl-screen mgl-menu" data-panel="menu" aria-labelledby="mgl-title" hidden>
+    <div class="mgl-menu-card">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> HỒ SƠ ĐÊM · 01</p>
+      <h1 id="mgl-title">MA GIẤU — LẠC</h1>
+      <p class="mgl-lede">Con đường lạ dừng lại bên cổng tre. Trong xóm vắng, có tiếng trẻ con đang đếm.</p>
+      <div class="mgl-menu-actions" role="group" aria-label="Bắt đầu hoặc tiếp tục trò chơi">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="start">Bắt đầu</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="continue" aria-describedby="mgl-continue-hint">Tiếp tục</button>
+      </div>
+      <p class="mgl-button-hint" id="mgl-continue-hint" data-value="continue-hint">Chưa có điểm kiểm tra để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title">ĐIỀU KHIỂN</p>
+      <p class="mgl-controls-copy">WASD di chuyển <span aria-hidden="true">·</span> Chuột nhìn quanh <span aria-hidden="true">·</span> Shift chạy <span aria-hidden="true">·</span> E tương tác</p>
+      <p class="mgl-controls-copy">F bật/tắt đèn pin <span aria-hidden="true">·</span> Q hé cửa <span aria-hidden="true">·</span> R thay pin <span aria-hidden="true">·</span> J nhật ký <span aria-hidden="true">·</span> Esc tạm dừng</p>
+      <p class="mgl-offline-note">TRẢI NGHIỆM NGOẠI TUYẾN</p>
+    </div>
+  </section>
+
+  <section class="mgl-hud" data-panel="playing" aria-label="Thông tin trong trò chơi" hidden>
+    <header class="mgl-objective" aria-labelledby="mgl-objective-label">
+      <p class="mgl-eyebrow" id="mgl-objective-label">MỤC TIÊU HIỆN TẠI</p>
+      <p class="mgl-objective-text" data-value="objective"></p>
+    </header>
+    <div class="mgl-hud-topline" aria-hidden="true"><span data-value="title">MA GIẤU — LẠC</span><span class="mgl-live-mark">ĐANG THEO DÕI</span></div>
+    <div class="mgl-prompt" data-value="prompt" aria-live="polite" aria-atomic="true" hidden>
+      <p class="mgl-prompt-label" data-value="target-label"></p>
+      <div class="mgl-prompt-actions" data-value="prompt-actions"></div>
+    </div>
+    <aside class="mgl-controls" aria-label="Phím điều khiển">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span>
+      <span>Chuột nhìn quanh</span>
+      <span><kbd>Shift</kbd> Chạy</span>
+      <span><kbd>E</kbd> Tương tác</span>
+      <span><kbd>Q</kbd> Hé cửa khi đang nhìn cửa</span>
+      <span><kbd>F</kbd> Đèn pin</span>
+      <span><kbd>Esc</kbd> Tạm dừng</span>
+    </aside>
+    <button class="mgl-pause-button" type="button" data-ui-action="pause" aria-label="Tạm dừng trò chơi">Tạm dừng</button>
+    <p class="mgl-message" data-value="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="paused" aria-labelledby="mgl-pause-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TẠM DỪNG</p>
+      <h2 id="mgl-pause-title">Làng vẫn im lặng.</h2>
+      <p class="mgl-dialog-copy">Tiến độ được giữ tại điểm kiểm tra gần nhất.</p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Tùy chọn tạm dừng">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="resume">Tiếp tục chơi</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+      <p class="mgl-button-hint">Nhấn Esc để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title" id="mgl-replay-title">XEM LẠI ĐOẠN PHIM</p>
+      <div class="mgl-replay-list" data-value="replay-list" role="group" aria-labelledby="mgl-replay-title"></div>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="dead" aria-labelledby="mgl-dead-title" hidden>
+    <div class="mgl-dialog" role="alert">
+      <p class="mgl-eyebrow mgl-eyebrow-danger"><span class="mgl-mark" aria-hidden="true"></span> BỊ TÌM THẤY</p>
+      <h2 id="mgl-dead-title">Đêm chưa kết thúc.</h2>
+      <p class="mgl-dialog-copy" data-value="death-reason"></p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Thử lại hoặc thoát">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="ending" aria-labelledby="mgl-ending-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TRỜI SẮP SÁNG</p>
+      <h2 id="mgl-ending-title">Con đường đã mở.</h2>
+      <p class="mgl-dialog-copy">Đêm giữ lại những điều An đã tìm thấy.</p>
+      <button class="mgl-button mgl-button-primary" type="button" data-ui-action="menu">Về màn hình chính</button>
+    </div>
+  </section>
+
+  <p class="mgl-toast" data-value="toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+  <section class="mgl-cutscene" data-panel="cutscene" aria-label="Đoạn phim cắt cảnh" hidden>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-top" aria-hidden="true"></div>
+    <div class="mgl-cutscene-middle" aria-hidden="true"></div>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-bottom">
+      <p class="mgl-cutscene-subtitle" data-value="cutscene-subtitle" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <button class="mgl-button mgl-button-secondary mgl-cutscene-skip" type="button" data-ui-action="skip-cutscene" aria-label="Bỏ qua đoạn phim. Phím tắt: Space hoặc Enter">Bỏ qua</button>
+  </section>
+`;
+
+export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI {
+  const root = document.createElement('div');
+  root.className = 'mgl-ui';
+  root.innerHTML = MARKUP;
+  container.append(root);
+
+  const panel = (name: string) => root.querySelector<HTMLElement>(`[data-panel="${name}"]`)!;
+  const value = (name: string) => root.querySelector<HTMLElement>(`[data-value="${name}"]`)!;
+  const panels = {
+    menu: panel('menu'),
+    playing: panel('playing'),
+    paused: panel('paused'),
+    dead: panel('dead'),
+    ending: panel('ending'),
+  };
+  const continueButton = root.querySelector<HTMLButtonElement>('[data-ui-action="continue"]')!;
+  const actionContainer = value('prompt-actions');
+  const cutscenePanel = panel('cutscene');
+  const cutsceneSubtitle = value('cutscene-subtitle');
+  const cutsceneSkipButton = root.querySelector<HTMLButtonElement>('[data-ui-action="skip-cutscene"]')!;
+  const replayList = value('replay-list');
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastPhase: UISnapshot['state']['phase'] | undefined;
+  let lastPromptSignature: string | null = null;
+  let activeCutscene: CutsceneId | null = null;
+  let cutsceneStartedAt: number | null = null;
+  let lastReplaySignature: string | null = null;
+
+  function handleClick(event: MouseEvent) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('button[data-ui-action]');
+    if (!button || button.disabled) return;
+    switch (button.dataset.uiAction) {
+      case 'start': callbacks.onStart(); break;
+      case 'continue': callbacks.onContinue(); break;
+      case 'resume': callbacks.onResume(); break;
+      case 'pause': callbacks.onPause(); break;
+      case 'retry': callbacks.onRetry(); break;
+      case 'menu': callbacks.onMenu(); break;
+      case 'skip-cutscene': callbacks.onSkipCutscene(); break;
+      case 'replay-cutscene': {
+        const id = button.dataset.cutsceneId as CutsceneId | undefined;
+        if (id && Object.hasOwn(CUTSCENE_LABELS, id)) callbacks.onReplayCutscene(id);
+        break;
+      }
+      case 'interact': {
+        const action = button.dataset.interactionAction as InteractionAction | undefined;
+        if (action && Object.hasOwn(ACTION_LABELS, action)) callbacks.onInteract(action);
+        break;
+      }
+    }
+  }
+
+  root.addEventListener('click', handleClick);
+
+  return {
+    update(snapshot: UISnapshot) {
+      const phase = snapshot.state.phase;
+      const cutscene = snapshot.activeCutscene ?? null;
+      root.dataset.phase = phase;
+      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = !!cutscene || phase !== name;
+
+      if (!cutscene && phase !== lastPhase && phase !== 'playing') {
+        panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
+      }
+      lastPhase = phase;
+
+      continueButton.disabled = !snapshot.canContinue;
+      continueButton.setAttribute('aria-disabled', String(!snapshot.canContinue));
+      value('continue-hint').textContent = snapshot.canContinue
+        ? 'Tiếp tục sẽ mở điểm kiểm tra đã lưu.'
+        : 'Chưa có điểm kiểm tra để tiếp tục.';
+      value('title').textContent = snapshot.title.trim() || 'MA GIẤU — LẠC';
+      value('objective').textContent = snapshot.objective.trim() || 'Quan sát con đường phía trước.';
+      const prompt = snapshot.prompt;
+      value('prompt').hidden = !prompt;
+      value('target-label').textContent = prompt?.label ?? '';
+      const promptSignature = prompt ? JSON.stringify([prompt.target, prompt.label, prompt.actions]) : null;
+      if (promptSignature !== lastPromptSignature) {
+        lastPromptSignature = promptSignature;
+        actionContainer.replaceChildren();
+        for (const action of prompt?.actions ?? []) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'mgl-interact-button';
+          button.dataset.uiAction = 'interact';
+          button.dataset.interactionAction = action;
+          button.setAttribute('aria-label', `${prompt?.label ?? 'Mục tiêu'}: ${ACTION_LABELS[action]} (E)`);
+          button.innerHTML = `<kbd aria-hidden="true">E</kbd><span>${ACTION_LABELS[action]}</span>`;
+          actionContainer.append(button);
+        }
+      }
+
+      value('death-reason').textContent = snapshot.state.deathReason || 'Lần này chưa thoát được. Hãy thử lại từ điểm kiểm tra.';
+      const message = value('message');
+      message.textContent = snapshot.message ?? '';
+      message.hidden = !snapshot.message;
+
+      if (cutscene !== activeCutscene) {
+        activeCutscene = cutscene;
+        if (cutscene) {
+          cutsceneStartedAt = performance.now();
+          cutscenePanel.hidden = false;
+          cutsceneSkipButton.focus({ preventScroll: true });
+        } else {
+          cutsceneStartedAt = null;
+          cutscenePanel.hidden = true;
+          if (phase === 'paused') panels.paused.querySelector<HTMLButtonElement>('[data-ui-action="resume"]')?.focus({ preventScroll: true });
+        }
+      }
+      if (cutscene) {
+        const lines = CUTSCENE_SUBTITLES[cutscene] ?? [];
+        const elapsedMs = cutsceneStartedAt !== null ? Math.max(0, performance.now() - cutsceneStartedAt) : 0;
+        const lineIndex = Math.min(lines.length - 1, Math.floor(elapsedMs / CUTSCENE_SUBTITLE_LINE_MS));
+        cutsceneSubtitle.textContent = lines[lineIndex] ?? '';
+      }
+
+      const seenCutscenes = Array.isArray(snapshot.state.seenCutscenes) ? snapshot.state.seenCutscenes : [];
+      const replaySignature = seenCutscenes.join(',');
+      if (replaySignature !== lastReplaySignature) {
+        lastReplaySignature = replaySignature;
+        replayList.replaceChildren();
+        if (!seenCutscenes.length) {
+          const empty = document.createElement('p');
+          empty.className = 'mgl-button-hint';
+          empty.textContent = 'Chưa có đoạn phim nào được xem.';
+          replayList.append(empty);
+        } else {
+          for (const id of seenCutscenes) {
+            const label = CUTSCENE_LABELS[id] ?? id;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mgl-button mgl-button-quiet mgl-replay-button';
+            button.dataset.uiAction = 'replay-cutscene';
+            button.dataset.cutsceneId = id;
+            button.setAttribute('aria-label', `Xem lại đoạn phim: ${label}`);
+            button.textContent = label;
+            replayList.append(button);
+          }
+        }
+      }
+    },
+
+    toast(message: string) {
+      const toast = value('toast');
+      toast.textContent = message;
+      toast.hidden = !message;
+      if (toastTimer) clearTimeout(toastTimer);
+      if (message) toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    },
+
+    dispose() {
+      root.removeEventListener('click', handleClick);
+      if (toastTimer) clearTimeout(toastTimer);
+      root.remove();
+    },
+  };
+}
+
+
+===== src/ma-giau-lac/core/player.ts SHA256 a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c =====
+import * as THREE from 'three';
+import type { GameSettings, PlayerSpawn } from '../contracts';
+
+const PLAYER_STEP = 0.05;
+const MAX_CATCH_UP = 0.5;
+const MAX_LOOK_STEP = 0.25;
+const MOVEMENT_KEYS = new Set([
+  'KeyW',
+  'KeyA',
+  'KeyS',
+  'KeyD',
+  'ArrowUp',
+  'ArrowLeft',
+  'ArrowDown',
+  'ArrowRight',
+  'ShiftLeft',
+  'ShiftRight',
+  'KeyC',
+  'ControlLeft',
+  'ControlRight',
+]);
+
+export function shouldCaptureGameplayKey(code: string, focusedControl: boolean): boolean {
+  return !focusedControl || MOVEMENT_KEYS.has(code);
+}
+
+export function advancePlayer(
+  player: PlayerController,
+  elapsed: number,
+  colliders: THREE.Box3[],
+  reducedMotion: boolean,
+): number {
+  let remaining = Number.isFinite(elapsed) ? Math.min(MAX_CATCH_UP, Math.max(0, elapsed)) : 0;
+  let steps = 0;
+  while (remaining > Number.EPSILON) {
+    const step = Math.min(PLAYER_STEP, remaining);
+    player.update(step, colliders, reducedMotion);
+    remaining -= step;
+    steps++;
+  }
+  if (steps === 0) player.update(0, colliders, reducedMotion);
+  return steps;
+}
+
+export class PlayerController {
+  readonly camera = new THREE.PerspectiveCamera(68, 1, 0.035, 90);
+  readonly keys = new Set<string>();
+  private readonly tappedKeys = new Set<string>();
+  moving = false;
+  sprinting = false;
+  crouching = false;
+  yaw = 0;
+  pitch = 0;
+  private walkTime = 0;
+  private pendingLookX = 0;
+  private pendingLookY = 0;
+
+  constructor() {
+    this.camera.rotation.order = 'YXZ';
+  }
+
+  reset(pose: PlayerSpawn) {
+    this.camera.position.set(...pose.position);
+    this.yaw = pose.yaw;
+    this.pitch = pose.pitch;
+    this.crouching = pose.crouching;
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.clear();
+  }
+
+  clear = () => {
+    this.keys.clear();
+    this.tappedKeys.clear();
+    this.moving = false;
+    this.sprinting = false;
+    this.pendingLookX = 0;
+    this.pendingLookY = 0;
+  };
+
+  look(dx: number, dy: number, sensitivity: number) {
+    const yawStep = THREE.MathUtils.clamp(dx * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    const pitchStep = THREE.MathUtils.clamp(dy * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    this.yaw -= yawStep;
+    this.pitch = THREE.MathUtils.clamp(this.pitch - pitchStep, -1.4, 1.4);
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+  }
+
+  queueLook(dx: number, dy: number, sensitivity: number) {
+    if (!Number.isFinite(dx) || !Number.isFinite(dy) || !Number.isFinite(sensitivity)) return;
+    this.pendingLookX += dx * sensitivity;
+    this.pendingLookY += dy * sensitivity;
+  }
+
+  pose(): PlayerSpawn {
+    return {
+      position: this.camera.position.toArray() as PlayerSpawn['position'],
+      yaw: this.yaw,
+      pitch: this.pitch,
+      crouching: this.crouching,
+    };
+  }
+
+  update(dt: number, colliders: THREE.Box3[], reducedMotion: boolean) {
+    const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+    if (this.pendingLookX || this.pendingLookY) {
+      const lookX = this.pendingLookX;
+      const lookY = this.pendingLookY;
+      this.pendingLookX = 0;
+      this.pendingLookY = 0;
+      this.look(lookX, lookY, 1);
+    }
+    const p = this.camera.position;
+    const ox = p.x;
+    const oz = p.z;
+    const hasKey = (code: string) => this.keys.has(code) || (safeDt > 0 && this.tappedKeys.has(code));
+    this.crouching = hasKey('KeyC') || hasKey('ControlLeft');
+    let x = Number(hasKey('KeyD') || hasKey('ArrowRight')) - Number(hasKey('KeyA') || hasKey('ArrowLeft'));
+    let z = Number(hasKey('KeyS') || hasKey('ArrowDown')) - Number(hasKey('KeyW') || hasKey('ArrowUp'));
+    this.sprinting = !!(x || z) && !this.crouching && hasKey('ShiftLeft');
+    if (safeDt > 0) this.tappedKeys.clear();
+    const speed = this.crouching ? 0.95 : this.sprinting ? 3.2 : 1.8;
+    const length = Math.hypot(x, z) || 1;
+    x /= length;
+    z /= length;
+    const dx = (x * Math.cos(this.yaw) + z * Math.sin(this.yaw)) * speed * safeDt;
+    const dz = (z * Math.cos(this.yaw) - x * Math.sin(this.yaw)) * speed * safeDt;
+    const height = this.crouching ? 0.95 : 1.6;
+    const penetration = (c: THREE.Box3, px: number, pz: number) =>
+      Math.min(px - c.min.x + 0.23, c.max.x + 0.23 - px, pz - c.min.z + 0.23, c.max.z + 0.23 - pz);
+    const blocked = (px: number, pz: number) =>
+      colliders.some(c => {
+        if (c.max.y <= 0.12 || c.min.y >= height) return false;
+        const next = penetration(c, px, pz);
+        const current = penetration(c, p.x, p.z);
+        return next > 0 && !(current > 0 && next < current - 0.00001);
+      });
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06));
+    for (let i = 0; i < steps; i++) {
+      if (!blocked(p.x + dx / steps, p.z)) p.x += dx / steps;
+      if (!blocked(p.x, p.z + dz / steps)) p.z += dz / steps;
+    }
+    this.moving = Math.hypot(p.x - ox, p.z - oz) > 0.0001;
+    this.walkTime += this.moving ? safeDt * (this.sprinting ? 11 : 7) : 0;
+    const eye = height + (!reducedMotion && this.moving ? Math.sin(this.walkTime) * 0.009 : 0);
+    p.y += (eye - p.y) * Math.min(1, safeDt * 14);
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.camera.updateMatrixWorld(true);
+  }
+
+  attach(canvas: HTMLCanvasElement, settings: () => GameSettings, enabled: () => boolean) {
+    let dragging = false;
+    let fallbackLook = false;
+    let lastX: number | undefined;
+    let lastY: number | undefined;
+    const up = (e: KeyboardEvent) => this.keys.delete(e.code);
+    const clear = () => {
+      dragging = false;
+      lastX = undefined;
+      lastY = undefined;
+      this.clear();
+    };
+    const pointer = (e: PointerEvent) => {
+      if (!enabled()) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      try {
+        const result = canvas.requestPointerLock();
+        if (result) void result.catch(() => { fallbackLook = true; });
+      } catch { fallbackLook = true; }
+    };
+    const release = () => {
+      dragging = false;
+    };
+    const move = (e: MouseEvent) => {
+      const locked = document.pointerLockElement === canvas;
+      if (!enabled() || (!dragging && !locked && !fallbackLook)) return;
+      let dx = 0;
+      let dy = 0;
+      if (locked) {
+        dx = Number.isFinite(e.movementX) ? e.movementX : 0;
+        dy = Number.isFinite(e.movementY) ? e.movementY : 0;
+      } else if (lastX !== undefined && lastY !== undefined) {
+        dx = e.clientX - lastX;
+        dy = e.clientY - lastY;
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dx || dy) this.queueLook(dx, dy, settings().sensitivity);
+    };
+    const lockChanged = () => {
+      if (document.pointerLockElement === canvas) {
+        fallbackLook = false;
+        lastX = undefined;
+        lastY = undefined;
+      } else if (fallbackLook) {
+        lastX = undefined;
+        lastY = undefined;
+      }
+    };
+    const lockFailed = () => { fallbackLook = true; };
+    const contextMenu = (e: MouseEvent) => {
+      if (enabled()) e.preventDefault();
+    };
+    const focusedControl = (target: EventTarget | null) =>
+      typeof HTMLElement !== 'undefined' && target instanceof HTMLElement && !!target.closest('button,input,select,textarea');
+    const captureKey = (e: KeyboardEvent) => {
+      if (!enabled() || !shouldCaptureGameplayKey(e.code, focusedControl(e.target))) return;
+      if (!e.repeat && !this.keys.has(e.code) && MOVEMENT_KEYS.has(e.code)) this.tappedKeys.add(e.code);
+      this.keys.add(e.code);
+      if (e.code.startsWith('Arrow')) e.preventDefault();
+    };
+    window.addEventListener('keydown', captureKey);
+    window.addEventListener('keyup', up);
+    window.addEventListener('blur', clear);
+    canvas.addEventListener('pointerdown', pointer);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('mousemove', move);
+    document.addEventListener('pointerlockchange', lockChanged);
+    document.addEventListener('pointerlockerror', lockFailed);
+    canvas.addEventListener('contextmenu', contextMenu);
+    return () => {
+      window.removeEventListener('keydown', captureKey);
+      window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear);
+      canvas.removeEventListener('pointerdown', pointer);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('mousemove', move);
+      document.removeEventListener('pointerlockchange', lockChanged);
+      document.removeEventListener('pointerlockerror', lockFailed);
+      canvas.removeEventListener('contextmenu', contextMenu);
+    };
+  }
+}
+
+
+===== src/ma-giau-lac/core/cutscenes.ts SHA256 81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c =====
+import { CUTSCENE_IDS, type CutsceneId, type PlayerSpawn, type RunState } from '../contracts';
+import { cloneRunState } from './state';
+
+export const CUTSCENE_ZONE_IDS: Readonly<Record<CutsceneId, string>> = {
+  cs1: 'level-01',
+  cs2: 'level-02',
+  cs3: 'level-03',
+  cs4: 'level-04',
+  cs5: 'level-05',
+  cs6: 'level-06',
+  cs7: 'level-07',
+  cs8: 'level-08',
+};
+
+const CUTSCENE_CHAIN: Readonly<Record<CutsceneId, CutsceneId | null>> = {
+  cs1: null,
+  cs2: 'cs1',
+  cs3: 'cs2',
+  cs4: 'cs3',
+  cs5: 'cs4',
+  cs6: 'cs5',
+  cs7: 'cs6',
+  cs8: 'cs7',
+};
+
+export interface CutsceneEligibilityContext {
+  state: Readonly<RunState>;
+  zoneId: string | null;
+  previousZoneId: string | null;
+  isNewRun: boolean;
+  pendingIds?: readonly CutsceneId[];
+}
+
+export function getSeenCutscenes(state: Readonly<RunState>): readonly CutsceneId[] {
+  return Array.isArray(state.seenCutscenes) ? state.seenCutscenes : [];
+}
+
+function hasSeen(state: Readonly<RunState>, id: CutsceneId): boolean {
+  return getSeenCutscenes(state).includes(id);
+}
+
+function pondHuntHasEnded(state: Readonly<RunState>): boolean {
+  return state.ghost.phase === 'hidden';
+}
+
+function narrativeGateOpen(id: CutsceneId, state: Readonly<RunState>): boolean {
+  switch (id) {
+    case 'cs1':
+    case 'cs2':
+      return true;
+    case 'cs3':
+      return state.completedLandmarks.includes('well');
+    case 'cs4':
+    case 'cs5':
+      return state.completedLandmarks.includes('communal-yard');
+    case 'cs6':
+      return state.completedLandmarks.includes('pond') && pondHuntHasEnded(state);
+    case 'cs7':
+      return state.completedLandmarks.includes('pond');
+    case 'cs8':
+      return state.checkpoint === 'shrine';
+  }
+}
+
+function runOriginGateOpen(id: CutsceneId, isNewRun: boolean): boolean {
+  return id !== 'cs1' || isNewRun;
+}
+
+function justEnteredZone(context: CutsceneEligibilityContext, zoneId: string): boolean {
+  return context.zoneId === zoneId && context.previousZoneId !== zoneId;
+}
+
+function zoneGateOpen(id: CutsceneId, context: CutsceneEligibilityContext): boolean {
+  if (id === 'cs1') return true;
+  return justEnteredZone(context, CUTSCENE_ZONE_IDS[id]);
+}
+
+export function eligibleCutsceneForState(context: CutsceneEligibilityContext): CutsceneId | null {
+  const { state } = context;
+  if (state.phase !== 'playing') return null;
+  for (const id of CUTSCENE_IDS) {
+    if (hasSeen(state, id) || context.pendingIds?.includes(id)) continue;
+    const prerequisite = CUTSCENE_CHAIN[id];
+    if (prerequisite && !hasSeen(state, prerequisite) && !context.pendingIds?.includes(prerequisite)) continue;
+    if (!runOriginGateOpen(id, context.isNewRun)) continue;
+    if (!narrativeGateOpen(id, state)) continue;
+    if (!zoneGateOpen(id, context)) continue;
+    return id;
+  }
+  return null;
+}
+
+export function markCutsceneSeen(state: RunState, id: CutsceneId): RunState {
+  if (hasSeen(state, id)) return cloneRunState(state);
+  const next = cloneRunState(state);
+  next.seenCutscenes = [...getSeenCutscenes(state), id];
+  return next;
+}
+
+export function canReplayCutscene(state: Readonly<RunState>, id: CutsceneId): boolean {
+  return (state.phase === 'playing' || state.phase === 'paused') && hasSeen(state, id);
+}
+
+export interface CutsceneClaimResult {
+  status: 'claimed' | 'duplicate' | 'failed';
+  id: CutsceneId;
+  state: RunState;
+}
+
+export function claimCutsceneSeen(state: RunState, id: CutsceneId, persist: (next: RunState) => boolean): CutsceneClaimResult {
+  if (hasSeen(state, id)) return { status: 'duplicate', id, state };
+  const next = markCutsceneSeen(state, id);
+  try {
+    if (persist(next) === true) return { status: 'claimed', id, state: next };
+  } catch {}
+  return { status: 'failed', id, state };
+}
+
+export function createPendingCutscenes() {
+  const ids: CutsceneId[] = [];
+  let persistenceBlocked = false;
+  return {
+    get ids(): readonly CutsceneId[] { return ids; },
+    enqueue(id: CutsceneId) {
+      if (ids.length < CUTSCENE_IDS.length && !ids.includes(id)) ids.push(id);
+    },
+    claim(state: RunState, persist: (next: RunState) => boolean): CutsceneClaimResult | null {
+      const id = ids[0];
+      if (!id || persistenceBlocked) return null;
+      const result = claimCutsceneSeen(state, id, persist);
+      if (result.status === 'failed') persistenceBlocked = true;
+      else ids.shift();
+      return result;
+    },
+    rearm() { persistenceBlocked = false; },
+    reset() { ids.length = 0; persistenceBlocked = false; },
+  };
+}
+
+export function clonePlayerSpawn(pose: PlayerSpawn): PlayerSpawn {
+  return {
+    position: [pose.position[0], pose.position[1], pose.position[2]],
+    yaw: pose.yaw,
+    pitch: pose.pitch,
+    crouching: pose.crouching,
+  };
+}
+
+export interface CutscenePlaybackState {
+  id: CutsceneId;
+  pose: PlayerSpawn;
+  elapsed: number;
+  skipRequested: boolean;
+  isReplay: boolean;
+  returnPhase: 'playing' | 'paused';
+}
+
+export function beginCutscenePlayback(id: CutsceneId, pose: PlayerSpawn, isReplay = false, returnPhase: 'playing' | 'paused' = 'playing'): CutscenePlaybackState {
+  return { id, pose: clonePlayerSpawn(pose), elapsed: 0, skipRequested: false, isReplay, returnPhase };
+}
+
+export function advanceCutscenePlayback(playback: CutscenePlaybackState, dt: number): CutscenePlaybackState {
+  return { ...playback, elapsed: playback.elapsed + Math.max(0, Number.isFinite(dt) ? dt : 0) };
+}
+
+export function requestCutsceneSkip(playback: CutscenePlaybackState): CutscenePlaybackState {
+  return playback.skipRequested ? playback : { ...playback, skipRequested: true };
+}
+
+export function shouldAdvanceGameplayClocks(activeCutscene: CutsceneId | null): boolean {
+  return activeCutscene === null;
+}
+
+
+===== src/ma-giau-lac/contracts.ts SHA256 f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7 =====
+import type * as THREE from 'three';
+
+export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
+export type LandmarkId = typeof LANDMARK_ORDER[number];
+
+export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+export type StoryClueId = typeof STORY_CLUE_IDS[number];
+export type RunClueId = 'paper-map' | StoryClueId;
+
+export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+  well: 'clue-well-youngest',
+  'communal-yard': 'clue-yard-household',
+  pond: 'clue-pond-brothers',
+};
+
+export interface ClueDefinition {
+  id: StoryClueId;
+  landmark: LandmarkId;
+  text: readonly string[];
+  journal: string;
+}
+
+export const NAME_CHOICE_IDS = ['name-tran-van-lam', 'name-tran-van-loc', 'name-le-van-lam'] as const;
+export type NameChoiceId = typeof NAME_CHOICE_IDS[number];
+
+export interface NameChoiceDefinition {
+  id: NameChoiceId;
+  label: string;
+}
+
+export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
+export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+
+export const CUTSCENE_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CutsceneId = typeof CUTSCENE_IDS[number];
+
+export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
+export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const;
+export type DoorId = typeof DOOR_IDS[number];
+export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
+
+export interface DoorState {
+  open: boolean;
+}
+
+export interface GhostState {
+  phase: GhostPhase;
+  anchorId: string | null;
+}
+
+export type GhostSamplePointId = 'head' | 'chest' | 'shoulder-left' | 'shoulder-right';
+
+export interface HidingEdge {
+  to: string;
+  distance: number;
+  doorId?: DoorId;
+}
+
+export interface HidingNode {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  edges: readonly HidingEdge[];
+}
+
+export interface GhostAppearancePoint {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  anchorId: string;
+}
+
+export interface HidingGraph {
+  nodes: readonly HidingNode[];
+  appearances: readonly GhostAppearancePoint[];
+}
+
+export interface RunState {
+  phase: GamePhase;
+  completedLandmarks: LandmarkId[];
+  clues: RunClueId[];
+  checkpoint: CheckpointId;
+  doors: Record<DoorId, DoorState>;
+  ghost: GhostState;
+  playTimeSeconds: number;
+  deathReason: string | null;
+  seenCutscenes: CutsceneId[];
+}
+
+export interface SaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  state: RunState;
+}
+
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
+
+export interface PlayerSpawn {
+  position: [number, number, number];
+  yaw: number;
+  pitch: number;
+  crouching: boolean;
+}
+
+export interface InteractionTarget {
+  id: string;
+  label: string;
+  actions: InteractionAction[];
+  object: THREE.Object3D;
+  position: THREE.Vector3;
+  reach?: number;
+}
+
+export interface WorldContext {
+  state: Readonly<RunState>;
+  time: number;
+  peekingDoorId?: DoorId | null;
+  playerPosition?: [number, number, number];
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+  presentingCutscene?: boolean;
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
+}
+
+export interface CutscenePresenterContext {
+  id: CutsceneId;
+  pose: PlayerSpawn;
+  reducedMotion: boolean;
+}
+
+export interface CutscenePresenter {
+  camera?: THREE.Camera;
+  begin(context: CutscenePresenterContext): void;
+  update(dt: number): boolean;
+  skip(): void;
+}
+
+export interface GameWorld {
+  scene: THREE.Scene;
+  spawn: PlayerSpawn;
+  targets: InteractionTarget[];
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+  cutscenes?: CutscenePresenter;
+  update(dt: number, context: WorldContext): void;
+  dispose(): void;
+}
+
+export interface GameSettings {
+  volume: number;
+  muted: boolean;
+  sensitivity: number;
+  reducedMotion: boolean;
+}
+
+export interface InteractionPrompt {
+  target: string;
+  label: string;
+  actions: InteractionAction[];
+}
+
+export interface UISnapshot {
+  state: Readonly<RunState>;
+  settings: GameSettings;
+  canContinue: boolean;
+  title: string;
+  objective: string;
+  prompt?: InteractionPrompt;
+  message?: string;
+  activeCutscene?: CutsceneId | null;
+}
+
+export interface UICallbacks {
+  onStart(): void;
+  onContinue(): void;
+  onResume(): void;
+  onPause(): void;
+  onInteract(action?: InteractionAction): void;
+  onRetry(): void;
+  onMenu(): void;
+  onSkipCutscene(): void;
+  onReplayCutscene(id: CutsceneId): void;
+}
+
+export interface GameUI {
+  update(snapshot: UISnapshot): void;
+  toast(message: string): void;
+  dispose(): void;
+}
+
+export type AudioCueId =
+  | 'engine-stall'
+  | 'night-ambience'
+  | 'footstep'
+  | 'interact'
+  | 'torch-toggle'
+  | 'map-found'
+  | 'hunt-warning'
+  | 'hunt-caught';
+
+export interface GameAudio {
+  start(): Promise<void> | void;
+  cue(id: AudioCueId, position?: [number, number, number]): void;
+  setPaused(paused: boolean): void;
+  setVolume(volume: number, muted: boolean): void;
+  dispose(): void;
+}
+
+
+===== tests/e2e/ma-giau-lac/cutscene-lifecycle.spec.ts SHA256 cf8e72ec29ee8cf37f4affe023e7c6bea6f5ef1e7a945e8f37eea45aaef8030b =====
+import type { Page } from '@playwright/test';
+import { expect, readEarnedSave, readPlayerTelemetry, test } from './test-support';
+
+const SAVE_KEY = 'ma-giau-lac-save-v1';
+const QA_DIR = 'docs/qa/ma-giau-lac/cam02-lifecycle';
+
+interface SaveProbe {
+  blocked: boolean;
+  attempts: number;
+  failed: number;
+  succeeded: number;
+}
+
+interface PhaseProbe {
+  samples: string[];
+  frame: number;
+}
+
+type ProbeWindow = Window & {
+  __mglLifecycleSaveProbe?: SaveProbe;
+  __mglLifecyclePhaseProbe?: PhaseProbe;
+};
+
+async function installSaveProbe(page: Page, blocked: boolean) {
+  await page.addInitScript(({ saveKey, initiallyBlocked }) => {
+    const original = Storage.prototype.setItem;
+    const probe = { blocked: initiallyBlocked, attempts: 0, failed: 0, succeeded: 0 };
+    (window as ProbeWindow).__mglLifecycleSaveProbe = probe;
+    Storage.prototype.setItem = function (key: string, value: string) {
+      const isRunSave = this === window.localStorage && key === saveKey;
+      if (isRunSave) {
+        probe.attempts++;
+        if (probe.blocked) {
+          probe.failed++;
+          throw new DOMException('Injected run-save storage failure', 'QuotaExceededError');
+        }
+      }
+      const result = original.call(this, key, value);
+      if (isRunSave) probe.succeeded++;
+      return result;
+    };
+  }, { saveKey: SAVE_KEY, initiallyBlocked: blocked });
+}
+
+async function readSaveProbe(page: Page) {
+  return page.evaluate(() => {
+    const probe = (window as ProbeWindow).__mglLifecycleSaveProbe;
+    if (!probe) throw new Error('Run-save probe missing');
+    return { ...probe };
+  });
+}
+
+async function blockSave(page: Page, blocked: boolean) {
+  await page.evaluate(value => {
+    const probe = (window as ProbeWindow).__mglLifecycleSaveProbe;
+    if (!probe) throw new Error('Run-save probe missing');
+    probe.blocked = value;
+  }, blocked);
+}
+
+async function waitForRenderedFrames(page: Page, count = 12) {
+  await page.evaluate(frames => new Promise<void>(resolve => {
+    let remaining = frames;
+    const sample = () => {
+      if (--remaining <= 0) resolve();
+      else requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  }), count);
+}
+
+async function watchPausedFrames(page: Page) {
+  await page.evaluate(() => {
+    const probe: PhaseProbe = { samples: [], frame: 0 };
+    (window as ProbeWindow).__mglLifecyclePhaseProbe = probe;
+    const sample = () => {
+      probe.samples.push(document.querySelector('[data-phase]')?.getAttribute('data-phase') ?? 'missing');
+      probe.frame = requestAnimationFrame(sample);
+    };
+    probe.frame = requestAnimationFrame(sample);
+  });
+}
+
+async function expectOnlyPausedFrames(page: Page) {
+  await waitForRenderedFrames(page);
+  const phases = await page.evaluate(() => {
+    const probe = (window as ProbeWindow).__mglLifecyclePhaseProbe;
+    if (!probe) throw new Error('Phase observer missing');
+    cancelAnimationFrame(probe.frame);
+    return probe.samples;
+  });
+  expect(phases.length, 'Observed actual UI frames across replay cleanup').toBeGreaterThan(1);
+  expect([...new Set(phases)], 'Replay must never publish a playing frame before Resume').toEqual(['paused']);
+}
+
+async function startEarnedCs1(page: Page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.seenCutscenes).toContain('cs1');
+}
+
+async function skipToGameplay(page: Page) {
+  await page.locator('[data-ui-action="skip-cutscene"]').click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+}
+
+async function pauseGameplay(page: Page) {
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-panel="paused"]')).toBeVisible();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'paused');
+}
+
+test('durably earns CS1 before its first playback finishes and Continue does not repeat it', async ({ page }) => {
+  await startEarnedCs1(page);
+  const earned = await readEarnedSave(page);
+  expect(earned.product).toBe('ma-giau-lac');
+  expect(earned.state.seenCutscenes).toEqual(['cs1']);
+  await page.screenshot({ path: `${QA_DIR}/01-cs1-durable-while-visible.png` });
+  await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
+
+  await page.reload();
+  const continueButton = page.getByRole('button', { name: 'Tiếp tục', exact: true });
+  await expect(continueButton).toBeEnabled();
+  await continueButton.click();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  await waitForRenderedFrames(page);
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.seenCutscenes).toEqual(['cs1']);
+});
+
+test('storage failure leaves controls live without RAF retries and a deliberate pause rearms one claim', async ({ page }) => {
+  await installSaveProbe(page, true);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  await expect(page.locator('canvas')).toBeFocused();
+  await waitForRenderedFrames(page);
+  const initial = await readSaveProbe(page);
+  expect(initial.failed).toBeGreaterThan(0);
+  expect(initial.succeeded).toBe(0);
+  expect(await readEarnedSave(page)).toBeNull();
+  await waitForRenderedFrames(page);
+  expect((await readSaveProbe(page)).attempts).toBe(initial.attempts);
+
+  const before = await readPlayerTelemetry(page);
+  await page.keyboard.down('KeyW');
+  await page.waitForTimeout(350);
+  await page.keyboard.up('KeyW');
+  const after = await readPlayerTelemetry(page);
+  expect(Math.hypot(after.x - before.x, after.z - before.z), 'Failed claim must not take movement input').toBeGreaterThan(0.05);
+  expect((await readSaveProbe(page)).attempts).toBe(initial.attempts);
+
+  await pauseGameplay(page);
+  await waitForRenderedFrames(page, 4);
+  expect((await readSaveProbe(page)).attempts, 'One deliberate pause-save write').toBe(initial.attempts + 1);
+  await page.getByRole('button', { name: 'Tiếp tục chơi', exact: true }).click();
+  await expect.poll(async () => (await readSaveProbe(page)).attempts).toBe(initial.attempts + 2);
+  await waitForRenderedFrames(page);
+  expect((await readSaveProbe(page)).attempts, 'One rearmed claim, with no RAF write loop').toBe(initial.attempts + 2);
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  await expect(page.locator('canvas')).toBeFocused();
+});
+
+test('a deliberate save after storage recovery drains pending CS1 without a new zone entry', async ({ page }) => {
+  await installSaveProbe(page, true);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await waitForRenderedFrames(page);
+  const blocked = await readSaveProbe(page);
+  const poseBefore = await readPlayerTelemetry(page);
+  await blockSave(page, false);
+  await pauseGameplay(page);
+  await waitForRenderedFrames(page, 4);
+  expect((await readSaveProbe(page)).attempts).toBe(blocked.attempts + 1);
+  const savedBeforeClaim = await readEarnedSave(page);
+  expect(savedBeforeClaim.state.seenCutscenes ?? []).not.toContain('cs1');
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+
+  await page.getByRole('button', { name: 'Tiếp tục chơi', exact: true }).click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
+  const claimed = await readEarnedSave(page);
+  expect(claimed.state.seenCutscenes).toEqual(['cs1']);
+  expect(claimed.state.checkpoint).toBe(savedBeforeClaim.state.checkpoint);
+  expect(claimed.state.clues).toEqual(savedBeforeClaim.state.clues);
+  expect(claimed.state.doors).toEqual(savedBeforeClaim.state.doors);
+  expect((await readSaveProbe(page)).attempts).toBe(blocked.attempts + 2);
+  await skipToGameplay(page);
+  await waitForRenderedFrames(page);
+  expect((await readSaveProbe(page)).attempts, 'Finishing a claimed movie does not save it again').toBe(blocked.attempts + 2);
+  const poseAfter = await readPlayerTelemetry(page);
+  expect(Math.hypot(poseAfter.x - poseBefore.x, poseAfter.z - poseBefore.z), 'No movement or zone re-entry was used to recover the pending event').toBeLessThan(0.04);
+});
+
+test('an older earned save keeps Continue valid but cannot acknowledge a failed new-run claim', async ({ page }) => {
+  await installSaveProbe(page, false);
+  await startEarnedCs1(page);
+  await skipToGameplay(page);
+  await pauseGameplay(page);
+  await page.getByRole('button', { name: 'Về màn hình chính', exact: true }).click();
+  await expect(page.locator('[data-panel="menu"]')).toBeVisible();
+  const oldEarned = await readEarnedSave(page);
+  expect(oldEarned.state.seenCutscenes).toEqual(['cs1']);
+  await expect(page.getByRole('button', { name: 'Tiếp tục', exact: true })).toBeEnabled();
+  await blockSave(page, true);
+
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  await waitForRenderedFrames(page);
+  const failed = await readSaveProbe(page);
+  expect(failed.failed).toBeGreaterThan(0);
+  expect(await readEarnedSave(page)).toEqual(oldEarned);
+  await waitForRenderedFrames(page);
+  expect((await readSaveProbe(page)).attempts).toBe(failed.attempts);
+
+  await pauseGameplay(page);
+  await page.getByRole('button', { name: 'Về màn hình chính', exact: true }).click();
+  await expect(page.locator('[data-panel="menu"]')).toBeVisible();
+  const continueButton = page.getByRole('button', { name: 'Tiếp tục', exact: true });
+  await expect(continueButton).toBeEnabled();
+  await continueButton.click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await waitForRenderedFrames(page);
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  expect(await readEarnedSave(page)).toEqual(oldEarned);
+});
+
+test('pause replay hides the pause controls and skip restores paused focus before explicit Resume', async ({ page }) => {
+  await installSaveProbe(page, false);
+  await startEarnedCs1(page);
+  await skipToGameplay(page);
+  const poseBefore = await readPlayerTelemetry(page);
+  await pauseGameplay(page);
+  const earned = await readEarnedSave(page);
+  const writes = (await readSaveProbe(page)).attempts;
+  await watchPausedFrames(page);
+  await page.locator('[data-panel="paused"] [data-cutscene-id="cs1"]').click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
+  await expect(page.locator('[data-panel="paused"]')).toBeHidden();
+  await expect(page.locator('[data-panel="playing"]')).toBeHidden();
+  await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'paused');
+  await expect(page.locator('[data-ui-action="skip-cutscene"]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
+  await page.screenshot({ path: `${QA_DIR}/02-paused-replay-visible.png` });
+
+  await page.locator('[data-ui-action="skip-cutscene"]').click();
+  await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+  await expect(page.locator('[data-panel="paused"]')).toBeVisible();
+  const resumeButton = page.getByRole('button', { name: 'Tiếp tục chơi', exact: true });
+  await expect(resumeButton).toBeFocused();
+  await page.screenshot({ path: `${QA_DIR}/03-paused-menu-restored.png` });
+  await expectOnlyPausedFrames(page);
+  expect((await readSaveProbe(page)).attempts, 'Replay and skip do not write save data').toBe(writes);
+  expect(await readEarnedSave(page)).toEqual(earned);
+
+  await resumeButton.click();
+  await expect(page.locator('canvas')).toBeFocused();
+  const restored = await readPlayerTelemetry(page);
+  expect(Math.hypot(restored.x - poseBefore.x, restored.z - poseBefore.z)).toBeLessThan(0.04);
+  expect(restored.yawDeg).toBe(poseBefore.yawDeg);
+  await page.keyboard.down('KeyW');
+  await page.waitForTimeout(350);
+  await page.keyboard.up('KeyW');
+  const moved = await readPlayerTelemetry(page);
+  expect(Math.hypot(moved.x - restored.x, moved.z - restored.z), 'Movement works after explicit Resume').toBeGreaterThan(0.05);
+});
+
+test('natural completion of pause replay stays paused through cleanup and restores the canvas only on Resume', async ({ page }) => {
+  test.setTimeout(120_000);
+  await installSaveProbe(page, false);
+  await startEarnedCs1(page);
+  await skipToGameplay(page);
+  const poseBefore = await readPlayerTelemetry(page);
+  await pauseGameplay(page);
+  const earned = await readEarnedSave(page);
+  const writes = (await readSaveProbe(page)).attempts;
+  await watchPausedFrames(page);
+  await page.locator('[data-panel="paused"] [data-cutscene-id="cs1"]').click();
+  const movie = page.locator('[data-panel="cutscene"]');
+  await expect(movie).toBeVisible();
+  // Real presenter time is frame-clamped; shared software rendering can take longer than CS1's 13 seconds.
+  await expect(movie).toBeHidden({ timeout: 90_000 });
+  await expect(page.locator('[data-panel="paused"]')).toBeVisible();
+  const resumeButton = page.getByRole('button', { name: 'Tiếp tục chơi', exact: true });
+  await expect(resumeButton).toBeFocused();
+  await expectOnlyPausedFrames(page);
+  expect((await readSaveProbe(page)).attempts).toBe(writes);
+  expect(await readEarnedSave(page)).toEqual(earned);
+
+  await resumeButton.click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  const restored = await readPlayerTelemetry(page);
+  expect(Math.hypot(restored.x - poseBefore.x, restored.z - poseBefore.z)).toBeLessThan(0.04);
+  expect(restored.yawDeg).toBe(poseBefore.yawDeg);
+});
+
+
+===== docs/qa/ma-giau-lac/cam02-lifecycle/lifecycle-e2e.log SHA256 bb8e0db8c48c43d721496fa5699536849d7aa17c628b62fb2955b2a185097916 =====
+[WebServer] (node:19592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:16228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:116:1 › durably earns CS1 before its first playback finishes and Continue does not repeat it (5.2s)
+  ✓  2 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:135:1 › storage failure leaves controls live without RAF retries and a deliberate pause rearms one claim (4.1s)
+  ✓  3 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:168:1 › a deliberate save after storage recovery drains pending CS1 without a new zone entry (4.1s)
+  ✘  4 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:199:1 › an older earned save keeps Continue valid but cannot acknowledge a failed new-run claim (30.1s)
+(node:10848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:233:1 › pause replay hides the pause controls and skip restores paused focus before explicit Resume (30.1s)
+(node:2424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:274:1 › natural completion of pause replay stays paused through cleanup and restores the canvas only on Resume (2.0m)
+
+
+  1) tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:199:1 › an older earned save keeps Continue valid but cannot acknowledge a failed new-run claim 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\phamt\AppData\Local\Temp\playwright_chromiumdev_profile-rodk6E --remote-debugging-pipe --no-startup-window
+    <launched> pid=5232
+    [pid=5232] <gracefully close start>
+    Call log:
+      - waiting for locator('[data-ui-action="skip-cutscene"]')
+        - locator resolved to <button type="button" data-ui-action="skip-cutscene" class="mgl-button mgl-button-secondary mgl-cutscene-skip" aria-label="Bỏ qua đoạn phim. Phím tắt: Space hoặc Enter">Bỏ qua</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - performing click action
+          - <canvas tabindex="0" width="1280" height="800" class="mgl-canvas" data-engine="three.js r187"></canvas> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - performing click action
+          - <canvas tabindex="0" width="1280" height="800" class="mgl-canvas" data-engine="three.js r187"></canvas> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        16 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - performing click action
+           - <canvas tabindex="0" width="1280" height="800" class="mgl-canvas" data-engine="three.js r187"></canvas> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        27 × element is not visible
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+
+
+      102 |
+      103 | async function skipToGameplay(page: Page) {
+    > 104 |   await page.locator('[data-ui-action="skip-cutscene"]').click();
+          |                                                          ^
+      105 |   await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
+      106 |   await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+      107 |   await expect(page.locator('canvas')).toBeFocused();
+        at skipToGameplay (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:104:58)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:202:9
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\lifecycle-results\cutscene-lifecycle-an-olde-b2366-edge-a-failed-new-run-claim\error-context.md
+
+  2) tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:233:1 › pause replay hides the pause controls and skip restores paused focus before explicit Resume 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\lifecycle-results\cutscene-lifecycle-pause-r-b5986-ocus-before-explicit-Resume\error-context.md
+
+  3) tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:274:1 › natural completion of pause replay stays paused through cleanup and restores the canvas only on Resume 
+
+    Test timeout of 120000ms exceeded.
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\lifecycle-results\cutscene-lifecycle-natural-ca834-s-the-canvas-only-on-Resume\error-context.md
+
+  3 failed
+    tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:199:1 › an older earned save keeps Continue valid but cannot acknowledge a failed new-run claim 
+    tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:233:1 › pause replay hides the pause controls and skip restores paused focus before explicit Resume 
+    tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:274:1 › natural completion of pause replay stays paused through cleanup and restores the canvas only on Resume 
+  3 passed (3.3m)

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/ma-giau-lac/world/cutscenes.ts",
+    "sha256": "f4b10d90f3121d3d33a6fa636237a684bd551caecbd384969c1075be9a0ba5ec"
+  },
+  {
+    "path": "src/ma-giau-lac/core/cutscenes.ts",
+    "sha256": "81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c"
+  },
+  {
+    "path": "src/ma-giau-lac/world/levels/layout.ts",
+    "sha256": "702aa9051fc6971448a24399541c74f68dea20c830ee30f4047ceecb28579c50"
+  },
+  {
+    "path": "tests/e2e/ma-giau-lac/story-progression.spec.ts",
+    "sha256": "625e1c8becf4c69c5418650730015956afe5ad785ed136c4778b93222fa39358"
+  },
+  {
+    "path": "tests/e2e/ma-giau-lac/test-support.ts",
+    "sha256": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2"
+  },
+  {
+    "path": "src/ma-giau-lac/core/player.ts",
+    "sha256": "a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c"
+  }
+]

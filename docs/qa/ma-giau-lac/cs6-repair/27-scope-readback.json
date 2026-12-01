@@ -1,0 +1,10 @@
+{
+  "testSha256": "d0a12c51a0e27c246d44526e8f83e81bbbbea7d4ac596cef7e18991d535c9bce",
+  "strictControlRouteAndResumeByteEquivalent": true,
+  "atomicMovieLoopAndOriginalEndAssertionsByteEquivalent": true,
+  "oldArtifactCount": 68,
+  "oldArtifactChanges": [],
+  "browserRuns27": 0,
+  "testStopWrite": true,
+  "awaitRootFreezeCommand": true
+}

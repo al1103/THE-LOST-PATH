@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-01T18:16:42.999284+00:00",
+  "phase": "PRE40 controlledwrite owner02 only four paths; no browser",
+  "baselineManifest": "docs\\coordination\\narrative-campaign\\mgl-cam-02\\34-freeze8-before-manifest.json",
+  "baselineSha256": "b0321c35588251341e88e68701462f48eb8729940f0c7fd969fc23c17da52572",
+  "referenceCount": 71,
+  "sourceCount": 49,
+  "all71Hashes64Hex": true,
+  "allowed": [
+    {
+      "path": "src/ma-giau-lac/contracts.ts",
+      "snapshot": "40-before-contracts.ts",
+      "sha256": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7",
+      "bytes": 5879
+    },
+    {
+      "path": "src/ma-giau-lac/core/state.ts",
+      "snapshot": "40-before-state.ts",
+      "sha256": "89240db09ef394663dc63da342bf2c5da9ec75a5b8910c7474a52d956f2b2b1e",
+      "bytes": 5888
+    },
+    {
+      "path": "src/ma-giau-lac/core/state.test.ts",
+      "snapshot": "40-before-state.test.ts",
+      "sha256": "c60deb9c0c47042d09114815d495e70639635a2c84b52fea593d3bcdc4b1700f",
+      "bytes": 10638
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost.test.ts",
+      "snapshot": "40-before-ghost.test.ts",
+      "sha256": "4292c25dd0eff7f027f4e427db6d5e0fab6d4e803e84eb233d90f2c0099d1ab7",
+      "bytes": 10116
+    }
+  ],
+  "otherPaths": "STOPWRITE",
+  "closedReadonly": [
+    "07PRE38 FINALSTOPWRITE",
+    "01prose FINALSTOPWRITE",
+    "09ROUND2 FINALANSWER",
+    "Claude38/39/40 finished"
+  ]
+}

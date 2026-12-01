@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-01T16:31:40.863Z",
+  "command": [
+    "node",
+    "-e",
+    "const fs=require('node:fs'),ts=require('typescript');const file=process.argv[1];const s=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);const d=s.parseDiagnostics.map(x=>({code:x.code,start:x.start,message:ts.flattenDiagnosticMessageText(x.messageText,' ')}));console.log(JSON.stringify({file,diagnostics:d,diagnosticCount:d.length}));process.exit(d.length?1:0);",
+    "tests/e2e/ma-giau-lac/cs6-route.spec.ts"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "",
+  "stderr": "[eval]:1\r\nconst fs=require('node:fs'),ts=require('typescript');const file=process.argv[1];const s=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);const d=s.parseDiagnostics.map(x=>({code:x.code,start:x.start,message:ts.flattenDiagnosticMessageText(x.messageText,' ')}));console.log(JSON.stringify({file,diagnostics:d,diagnosticCount:d.length}));process.exit(d.length?1:0);\r\n                                                                                                                                                              ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'Latest')\r\n    at [eval]:1:159\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3\r\n\r\nNode.js v22.23.2\r\n"
+}

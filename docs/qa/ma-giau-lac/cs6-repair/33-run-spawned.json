@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-01T17:17:46.385Z",
+  "wrapperPid": 9332,
+  "node": "C:\\Program Files\\nodejs\\node.exe",
+  "cwd": "C:\\Users\\phamt\\.codex\\worktrees\\b306\\game",
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "cs6-route\\.spec\\.ts$",
+    "--config=playwright.cam02-local.config.ts",
+    "--workers=1",
+    "--retries=0",
+    "--output=docs/qa/ma-giau-lac/cs6-repair/33-playwright-results"
+  ],
+  "freeze8Sha256": "b0321c35588251341e88e68701462f48eb8729940f0c7fd969fc23c17da52572",
+  "cap": 1,
+  "pid": 10552,
+  "spawnedAt": "2026-12-01T17:17:46.401Z"
+}

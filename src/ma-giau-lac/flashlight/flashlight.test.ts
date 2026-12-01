@@ -168,3 +168,197 @@ describe('physical flashlight contact and dust clipping', () => {
     expect(rig.group.parent).toBeNull();
   });
 });
+
+function cutsceneParts(rig: ReturnType<typeof createFlashlight>) {
+  const beam = rig.group.getObjectByName('torch-dust-beam') as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  const geometryMaterials = new Set<THREE.Material>();
+  rig.group.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || object === beam) return;
+    for (const material of Array.isArray(object.material) ? object.material : [object.material]) geometryMaterials.add(material);
+  });
+  return { beam, geometryMaterials };
+}
+
+function rigResources(group: THREE.Group) {
+  const resources = new Set<THREE.BufferGeometry | THREE.Material | THREE.Texture>();
+  group.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return;
+    resources.add(object.geometry);
+    for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+      resources.add(material);
+      for (const value of Object.values(material)) if (value instanceof THREE.Texture) resources.add(value);
+    }
+  });
+  return resources;
+}
+
+describe('cutscene flashlight geometry isolation', () => {
+  const outputCases = [
+    { name: 'full', on: true, charge: 1, enabled: true, power: 1, intensity: 420 },
+    { name: 'weak', on: true, charge: 0.25, enabled: true, power: 0.40612619817811774, intensity: 170.57300323480945 },
+    { name: 'off', on: false, charge: 1, enabled: false, power: 0, intensity: 0 },
+    { name: 'empty', on: true, charge: 0, enabled: false, power: 0, intensity: 0 },
+  ];
+
+  for (const phase of ['playing', 'paused'] as const) for (const output of outputCases) {
+    it(`preserves real ${output.name} output and lens pose while hiding FPS materials in ${phase}`, () => {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+      camera.position.set(2, 1.6, -4);
+      camera.rotation.set(0.1, 0.4, 0);
+      const rig = createFlashlight(camera, scene);
+      const torch = Object.freeze({ on: output.on, charge: output.charge, cells: 2, toggledAt: 1.1, replacedAt: 0.8 });
+      const next: FlashlightContext = { ...context, torch, phase, time: 1.2, walking: true, sprinting: true, crouching: true, reducedMotion: false };
+      const { beam, geometryMaterials } = cutsceneParts(rig);
+      const glass = rig.group.getObjectByName('torch-glass-lens') as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+      try {
+        rig.update(0, { ...next, phase: 'playing' });
+        const pose = rig.getLensPose();
+        const quaternion = rig.lens.getWorldQuaternion(new THREE.Quaternion()).toArray();
+        const targetPosition = rig.light.target.getWorldPosition(new THREE.Vector3()).toArray();
+        for (const presentingCutscene of [true, true, true, false]) {
+          rig.update(0, { ...next, presentingCutscene });
+          expect(rig.group.visible).toBe(true);
+          for (let node: THREE.Object3D | null = rig.lens; node; node = node.parent) expect(node.visible, node.name).toBe(true);
+          expect(rig.light.visible).toBe(output.enabled);
+          expect(rig.light.intensity).toBeCloseTo(output.intensity, 10);
+          expect(beam.visible).toBe(output.enabled);
+          expect(beam.material.visible).toBe(true);
+          expect(beam.material.uniforms.uPower.value).toBeCloseTo(output.power, 12);
+          expect(beam.material.uniforms.uLength.value).toBe(output.enabled ? 12 : 0);
+          expect(beam.material.uniforms.uTime.value).toBe(1.2);
+          for (const material of geometryMaterials) expect(material.visible).toBe(!presentingCutscene);
+          expect(glass.material.visible).toBe(!presentingCutscene);
+          expect(rig.getLensPose()).toEqual(pose);
+          expect(rig.lens.getWorldQuaternion(new THREE.Quaternion()).toArray()).toEqual(quaternion);
+          expect(rig.light.getWorldPosition(new THREE.Vector3()).toArray()).toEqual(pose.position);
+          expect(rig.light.target.getWorldPosition(new THREE.Vector3()).toArray()).toEqual(targetPosition);
+          expect(rig.light.parent).toBe(rig.lens);
+          expect(beam.parent).toBe(rig.lens);
+          expect(torch).toEqual({ on: output.on, charge: output.charge, cells: 2, toggledAt: 1.1, replacedAt: 0.8 });
+        }
+      } finally { rig.dispose(); }
+    });
+  }
+
+  it('restores exact material flags across repeated frames and two cycles without changing hidden meshes or world resources', () => {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+    const rig = createFlashlight(camera, scene);
+    const world = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial());
+    scene.add(world);
+    const { beam, geometryMaterials } = cutsceneParts(rig);
+    const body = rig.group.getObjectByName('torch-aged-metal-barrel') as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+    const sleeve = rig.group.getObjectByName('right-sleeve-cuff') as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+    const hiddenMesh = rig.group.getObjectByName('right-thumb-pad')!;
+    hiddenMesh.visible = false;
+    beam.material.visible = false;
+    rig.update(0, context);
+    const resources = rigResources(rig.group);
+    const parents = new Map<THREE.Object3D, THREE.Object3D | null>();
+    rig.group.traverse(object => parents.set(object, object.parent));
+    try {
+      for (let cycle = 0; cycle < 2; cycle++) {
+        body.material.visible = cycle === 1;
+        sleeve.material.visible = cycle === 0;
+        const flags = new Map([...geometryMaterials].map(material => [material, material.visible]));
+        for (let frame = 0; frame < 3; frame++) {
+          rig.update(0, { ...context, presentingCutscene: true });
+          for (const material of geometryMaterials) expect(material.visible).toBe(false);
+          expect(hiddenMesh.visible).toBe(false);
+          expect(beam.material.visible).toBe(false);
+          expect(world.material.visible).toBe(true);
+          expect(rigResources(rig.group)).toEqual(resources);
+          const objects: THREE.Object3D[] = [];
+          rig.group.traverse(object => objects.push(object));
+          expect(objects).toEqual([...parents.keys()]);
+          for (const [object, parent] of parents) expect(object.parent).toBe(parent);
+        }
+        rig.update(0, { ...context, presentingCutscene: false });
+        for (const [material, visible] of flags) expect(material.visible).toBe(visible);
+        expect(hiddenMesh.visible).toBe(false);
+        expect(beam.material.visible).toBe(false);
+        expect(world.material.visible).toBe(true);
+      }
+    } finally {
+      rig.dispose(); world.geometry.dispose(); world.material.dispose();
+    }
+  });
+
+  for (const phase of ['menu', 'dead', 'ending'] as const) {
+    it(`does not resurrect light or beam when material flags are restored in ${phase}`, () => {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+      const rig = createFlashlight(camera, scene);
+      const { beam, geometryMaterials } = cutsceneParts(rig);
+      try {
+        rig.update(0, context);
+        for (const presentingCutscene of [true, true, false, false]) {
+          rig.update(0, { ...context, phase, presentingCutscene });
+          expect(rig.group.visible).toBe(false);
+          expect(rig.light.visible).toBe(false);
+          expect(rig.light.intensity).toBe(0);
+          expect(beam.visible).toBe(false);
+          expect(beam.material.uniforms.uPower.value).toBe(0);
+          for (const material of geometryMaterials) expect(material.visible).toBe(!presentingCutscene);
+        }
+      } finally { rig.dispose(); }
+    });
+  }
+
+  for (const [distance, expectedLength, expectedBeam] of [[1, 0.97, true], [0.014, 0, false]] as const) {
+    it(`keeps the real beam clipped by an opaque face ${distance}m from the lens during presentation`, () => {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+      const rig = createFlashlight(camera, scene);
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 0.07), new THREE.MeshBasicMaterial());
+      const { beam, geometryMaterials } = cutsceneParts(rig);
+      try {
+        rig.update(0, context);
+        const pose = rig.getLensPose();
+        wall.position.set(...pose.position).addScaledVector(new THREE.Vector3(...pose.direction), distance + 0.035);
+        wall.quaternion.copy(rig.lens.getWorldQuaternion(new THREE.Quaternion()));
+        scene.add(wall);
+        const next: FlashlightContext = { ...context, phase: 'paused', occluders: [wall] };
+        rig.update(0, next);
+        expect(beam.material.uniforms.uLength.value).toBeCloseTo(expectedLength, 8);
+        for (const presentingCutscene of [true, true, false]) {
+          rig.update(0, { ...next, presentingCutscene });
+          expect(rig.group.visible).toBe(true);
+          expect(rig.lens.visible).toBe(true);
+          expect(rig.light.visible).toBe(true);
+          expect(rig.light.intensity).toBe(420);
+          expect(beam.visible).toBe(expectedBeam);
+          expect(beam.material.uniforms.uLength.value).toBeCloseTo(expectedLength, 8);
+          for (const material of geometryMaterials) expect(material.visible).toBe(!presentingCutscene);
+          expect(rig.getLensPose()).toEqual(pose);
+          expect(wall.material.visible).toBe(true);
+        }
+      } finally { rig.dispose(); wall.geometry.dispose(); wall.material.dispose(); }
+    });
+  }
+
+  it('disposes every owned resource once during presentation and cannot reactivate after disposal', () => {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+    const rig = createFlashlight(camera, scene);
+    const resources = rigResources(rig.group);
+    const disposals = new Map([...resources].map(resource => [resource, 0]));
+    for (const resource of resources) resource.addEventListener('dispose', () => disposals.set(resource, disposals.get(resource)! + 1));
+    let lightDisposals = 0;
+    rig.light.addEventListener('dispose', () => lightDisposals++);
+    const { geometryMaterials } = cutsceneParts(rig);
+    try {
+      rig.update(0, context);
+      rig.update(0, { ...context, presentingCutscene: true });
+      for (const material of geometryMaterials) expect(material.visible).toBe(false);
+      rig.dispose(); rig.dispose();
+      rig.update(0, { ...context, presentingCutscene: false });
+      for (const count of disposals.values()) expect(count).toBe(1);
+      expect(lightDisposals).toBe(1);
+      expect(rig.group.parent).toBeNull();
+      expect(rig.light.visible).toBe(false);
+      expect(rig.light.intensity).toBe(0);
+    } finally { rig.dispose(); }
+  });
+});

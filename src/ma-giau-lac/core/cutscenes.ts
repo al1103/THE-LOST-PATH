@@ -28,6 +28,7 @@ export interface CutsceneEligibilityContext {
   zoneId: string | null;
   previousZoneId: string | null;
   isNewRun: boolean;
+  pendingIds?: readonly CutsceneId[];
 }
 
 export function getSeenCutscenes(state: Readonly<RunState>): readonly CutsceneId[] {
@@ -78,9 +79,9 @@ export function eligibleCutsceneForState(context: CutsceneEligibilityContext): C
   const { state } = context;
   if (state.phase !== 'playing') return null;
   for (const id of CUTSCENE_IDS) {
-    if (hasSeen(state, id)) continue;
+    if (hasSeen(state, id) || context.pendingIds?.includes(id)) continue;
     const prerequisite = CUTSCENE_CHAIN[id];
-    if (prerequisite && !hasSeen(state, prerequisite)) continue;
+    if (prerequisite && !hasSeen(state, prerequisite) && !context.pendingIds?.includes(prerequisite)) continue;
     if (!runOriginGateOpen(id, context.isNewRun)) continue;
     if (!narrativeGateOpen(id, state)) continue;
     if (!zoneGateOpen(id, context)) continue;
@@ -97,7 +98,43 @@ export function markCutsceneSeen(state: RunState, id: CutsceneId): RunState {
 }
 
 export function canReplayCutscene(state: Readonly<RunState>, id: CutsceneId): boolean {
-  return state.phase === 'playing' && hasSeen(state, id);
+  return (state.phase === 'playing' || state.phase === 'paused') && hasSeen(state, id);
+}
+
+export interface CutsceneClaimResult {
+  status: 'claimed' | 'duplicate' | 'failed';
+  id: CutsceneId;
+  state: RunState;
+}
+
+export function claimCutsceneSeen(state: RunState, id: CutsceneId, persist: (next: RunState) => boolean): CutsceneClaimResult {
+  if (hasSeen(state, id)) return { status: 'duplicate', id, state };
+  const next = markCutsceneSeen(state, id);
+  try {
+    if (persist(next) === true) return { status: 'claimed', id, state: next };
+  } catch {}
+  return { status: 'failed', id, state };
+}
+
+export function createPendingCutscenes() {
+  const ids: CutsceneId[] = [];
+  let persistenceBlocked = false;
+  return {
+    get ids(): readonly CutsceneId[] { return ids; },
+    enqueue(id: CutsceneId) {
+      if (ids.length < CUTSCENE_IDS.length && !ids.includes(id)) ids.push(id);
+    },
+    claim(state: RunState, persist: (next: RunState) => boolean): CutsceneClaimResult | null {
+      const id = ids[0];
+      if (!id || persistenceBlocked) return null;
+      const result = claimCutsceneSeen(state, id, persist);
+      if (result.status === 'failed') persistenceBlocked = true;
+      else ids.shift();
+      return result;
+    },
+    rearm() { persistenceBlocked = false; },
+    reset() { ids.length = 0; persistenceBlocked = false; },
+  };
 }
 
 export function clonePlayerSpawn(pose: PlayerSpawn): PlayerSpawn {
@@ -115,10 +152,11 @@ export interface CutscenePlaybackState {
   elapsed: number;
   skipRequested: boolean;
   isReplay: boolean;
+  returnPhase: 'playing' | 'paused';
 }
 
-export function beginCutscenePlayback(id: CutsceneId, pose: PlayerSpawn, isReplay = false): CutscenePlaybackState {
-  return { id, pose: clonePlayerSpawn(pose), elapsed: 0, skipRequested: false, isReplay };
+export function beginCutscenePlayback(id: CutsceneId, pose: PlayerSpawn, isReplay = false, returnPhase: 'playing' | 'paused' = 'playing'): CutscenePlaybackState {
+  return { id, pose: clonePlayerSpawn(pose), elapsed: 0, skipRequested: false, isReplay, returnPhase };
 }
 
 export function advanceCutscenePlayback(playback: CutscenePlaybackState, dt: number): CutscenePlaybackState {

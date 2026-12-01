@@ -1,0 +1,3846 @@
+[
+  {
+    "label": "skip-cs1",
+    "wallMs": 2303,
+    "telemetry": null,
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 12,
+      "nativeNow": 2341.10000000149,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": false,
+      "pitch": 0,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          0,
+          1.6,
+          4.4
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "render": {
+        "uuid": "10675832-089f-4646-badc-e69b73d195c9",
+        "position": [
+          -0.5524580261023869,
+          0.7893700183733006,
+          1.8372961712873743
+        ],
+        "quaternion": [
+          -0.035398982748981137,
+          0.338096981082536,
+          0.012727359562474649,
+          0.9403591642142805
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      ""
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 10944,
+    "telemetry": {
+      "x": -0.65,
+      "y": 1.6,
+      "z": 2.06,
+      "yawDeg": 0,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 288,
+      "nativeNow": 10986,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": 0,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.6497820611477917,
+          1.599981717978387,
+          2.0610196392622946
+        ],
+        "quaternion": [
+          0,
+          0.001999998666666935,
+          0,
+          0.9999980000006666
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.6497820611477917,
+          1.599981717978387,
+          2.0610196392622946
+        ],
+        "quaternion": [
+          0,
+          0.001999998666666935,
+          0,
+          0.9999980000006666
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      "DEV: x=-0.65 y=1.60 z=2.06 yaw=0°"
+    ]
+  },
+  {
+    "label": "arrived:-0.65,1.6",
+    "wallMs": 16160,
+    "telemetry": {
+      "x": -0.73,
+      "y": 1.6,
+      "z": 2.01,
+      "yawDeg": -29,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 471,
+      "nativeNow": 16209.200000001118,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": 0,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.7264174279381183,
+          1.6000000110998687,
+          2.0128479447966585
+        ],
+        "quaternion": [
+          0,
+          -0.25321294564609553,
+          0,
+          0.9674105664903746
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.7264174279381183,
+          1.6000000110998687,
+          2.0128479447966585
+        ],
+        "quaternion": [
+          0,
+          -0.25321294564609553,
+          0,
+          0.9674105664903746
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      "DEV: x=-0.73 y=1.60 z=2.01 yaw=-29°"
+    ]
+  },
+  {
+    "label": "earned:paper-map",
+    "wallMs": 18484,
+    "telemetry": {
+      "x": -0.73,
+      "y": 1.6,
+      "z": 2.01,
+      "yawDeg": 30,
+      "lookingAt": "map-note"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 559,
+      "nativeNow": 18526.800000000745,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -31.283495614142957,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.7264174279381183,
+          1.6000000000000003,
+          2.0128479447966585
+        ],
+        "quaternion": [
+          -0.2603504431641304,
+          0.2503506098299637,
+          0.07009582111532181,
+          0.9298541793013435
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.7264174279381183,
+          1.6000000000000003,
+          2.0128479447966585
+        ],
+        "quaternion": [
+          -0.2603504431641304,
+          0.2503506098299637,
+          0.07009582111532181,
+          0.9298541793013435
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh."
+    ]
+  },
+  {
+    "label": "arrived:0,0.4",
+    "wallMs": 24235,
+    "telemetry": {
+      "x": -0.03,
+      "y": 1.6,
+      "z": 0.66,
+      "yawDeg": -5,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 777,
+      "nativeNow": 24276.60000000149,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.02634303393770901,
+          1.6000001669654378,
+          0.6579074059793439
+        ],
+        "quaternion": [
+          -1.0398267207285006e-16,
+          -0.043985804040905074,
+          -4.578192412768412e-18,
+          0.9990321561605888
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.02634303393770901,
+          1.6000001669654378,
+          0.6579074059793439
+        ],
+        "quaternion": [
+          -1.0398267207285006e-16,
+          -0.043985804040905074,
+          -4.578192412768412e-18,
+          0.9990321561605888
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-0.03 y=1.60 z=0.66 yaw=-5° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "arrived:0,-2.8",
+    "wallMs": 28312,
+    "telemetry": {
+      "x": -0.03,
+      "y": 1.6,
+      "z": -2.49,
+      "yawDeg": 0,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "well-jar"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 903,
+      "nativeNow": 28359,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.026343033937709624,
+          1.6000000977002897,
+          -2.4899325940206585
+        ],
+        "quaternion": [
+          -1.0408340855860843e-16,
+          1.0755285551056204e-16,
+          1.1194467801750808e-32,
+          1
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.026343033937709624,
+          1.6000000977002897,
+          -2.4899325940206585
+        ],
+        "quaternion": [
+          -1.0408340855860843e-16,
+          1.0755285551056204e-16,
+          1.1194467801750808e-32,
+          1
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "DEV: x=-0.03 y=1.60 z=-2.49 yaw=0°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 38770,
+    "telemetry": {
+      "x": -1.14,
+      "y": 1.6,
+      "z": -2.99,
+      "yawDeg": 88,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "well-jar"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1204,
+      "nativeNow": 38818,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -1.1448156900970554,
+          1.599992029704062,
+          -2.98762445790219
+        ],
+        "quaternion": [
+          -7.508393463604635e-17,
+          0.6925369985634016,
+          7.208161136342694e-17,
+          0.721382357436606
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -1.1448156900970554,
+          1.599992029704062,
+          -2.98762445790219
+        ],
+        "quaternion": [
+          -7.508393463604635e-17,
+          0.6925369985634016,
+          7.208161136342694e-17,
+          0.721382357436606
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "DEV: x=-1.14 y=1.60 z=-2.99 yaw=88°"
+    ]
+  },
+  {
+    "label": "skip-cs2",
+    "wallMs": 59931,
+    "telemetry": {
+      "x": -6.6,
+      "y": 1.6,
+      "z": -3.13,
+      "yawDeg": 90,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1689,
+      "nativeNow": 59971.70000000112,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -6.652728010391986,
+          1.5978902797583634,
+          -3.128015221158913
+        ],
+        "quaternion": [
+          -7.384775689757913e-17,
+          0.704699838770181,
+          7.334756122990223e-17,
+          0.7095055582849799
+        ]
+      },
+      "render": {
+        "uuid": "10675832-089f-4646-badc-e69b73d195c9",
+        "position": [
+          0.4394969969028516,
+          1.8153178577671738,
+          -11.240005558003059
+        ],
+        "quaternion": [
+          -0.030853810580865632,
+          0.8939519214397422,
+          0.06229829822977157,
+          0.4427379886168652
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "Giếng đá phủ rêu, miệng giếng tối đen như nuốt hết ánh đèn."
+    ]
+  },
+  {
+    "label": "arrived:-7.8,-3.1",
+    "wallMs": 62080,
+    "telemetry": {
+      "x": -7.67,
+      "y": 1.6,
+      "z": -3.13,
+      "yawDeg": 90,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1767,
+      "nativeNow": 62121.70000000112,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -7.667424575494408,
+          1.6000002094912031,
+          -3.1349115367937386
+        ],
+        "quaternion": [
+          -7.384775689757913e-17,
+          0.704699838770181,
+          7.334756122990223e-17,
+          0.7095055582849799
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -7.667424575494408,
+          1.6000002094912031,
+          -3.1349115367937386
+        ],
+        "quaternion": [
+          -7.384775689757913e-17,
+          0.704699838770181,
+          7.334756122990223e-17,
+          0.7095055582849799
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "DEV: x=-7.67 y=1.60 z=-3.13 yaw=90°"
+    ]
+  },
+  {
+    "label": "earned:clue-well-youngest",
+    "wallMs": 64094,
+    "telemetry": {
+      "x": -7.67,
+      "y": 1.6,
+      "z": -3.13,
+      "yawDeg": 91,
+      "lookingAt": "level02-well-paper"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1841,
+      "nativeNow": 64134.90000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -33.68991835369241,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -7.667424575494408,
+          1.6000000000000003,
+          -3.1349115367937386
+        ],
+        "quaternion": [
+          -0.2039623386713883,
+          0.6798737209897083,
+          0.2058482332739653,
+          0.6736450050058215
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -7.667424575494408,
+          1.6000000000000003,
+          -3.1349115367937386
+        ],
+        "quaternion": [
+          -0.2039623386713883,
+          0.6798737209897083,
+          0.2058482332739653,
+          0.6736450050058215
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Mảnh giấy dó nhét dưới gờ giếng",
+      "Cò là em út. Nó vẫn đợi người đi tìm."
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 90510,
+    "telemetry": {
+      "x": -1.7,
+      "y": 1.6,
+      "z": -2.6,
+      "yawDeg": 269,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2363,
+      "nativeNow": 90721.90000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -1.701140149222116,
+          1.599999999993988,
+          -2.6017931356189954
+        ],
+        "quaternion": [
+          3.159792382687865e-17,
+          0.7135782872312714,
+          3.21843861769926e-17,
+          -0.7005754977103361
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -1.701140149222116,
+          1.599999999993988,
+          -2.6017931356189954
+        ],
+        "quaternion": [
+          3.159792382687865e-17,
+          0.7135782872312714,
+          3.21843861769926e-17,
+          -0.7005754977103361
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-1.70 y=1.60 z=-2.60 yaw=269° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "arrived:0,-2.6",
+    "wallMs": 93921,
+    "telemetry": {
+      "x": -0.32,
+      "y": 1.6,
+      "z": -2.8,
+      "yawDeg": 238,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2473,
+      "nativeNow": 93964.90000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.323206751646274,
+          1.6000007434497674,
+          -2.8040852477381573
+        ],
+        "quaternion": [
+          2.1868571805994528e-17,
+          0.8745914945253908,
+          3.944653433351375e-17,
+          -0.48486051365711696
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -0.323206751646274,
+          1.6000007434497674,
+          -2.8040852477381573
+        ],
+        "quaternion": [
+          2.1868571805994528e-17,
+          0.8745914945253908,
+          3.944653433351375e-17,
+          -0.48486051365711696
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-0.32 y=1.60 z=-2.80 yaw=238° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 103990,
+    "telemetry": {
+      "x": 1.12,
+      "y": 1.6,
+      "z": -2.71,
+      "yawDeg": 269,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2635,
+      "nativeNow": 104147.10000000149,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          1.1187239648202523,
+          1.6000000002698367,
+          -2.705760104381429
+        ],
+        "quaternion": [
+          3.1662229360493537e-17,
+          0.7121757100138526,
+          3.212112600271851e-17,
+          -0.7020012521828326
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          1.1187239648202523,
+          1.6000000002698367,
+          -2.705760104381429
+        ],
+        "quaternion": [
+          3.1662229360493537e-17,
+          0.7121757100138526,
+          3.212112600271851e-17,
+          -0.7020012521828326
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=1.12 y=1.60 z=-2.71 yaw=269° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "skip-cs3",
+    "wallMs": 115584,
+    "telemetry": {
+      "x": 11.83,
+      "y": 1.6,
+      "z": -2.76,
+      "yawDeg": 265,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3039,
+      "nativeNow": 115628,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          12.67883580412093,
+          1.6011649661088068,
+          -2.6899818459360114
+        ],
+        "quaternion": [
+          3.051882833270259e-17,
+          0.7363045746688746,
+          3.3209405609827577e-17,
+          -0.6766502592341835
+        ]
+      },
+      "render": {
+        "uuid": "10675832-089f-4646-badc-e69b73d195c9",
+        "position": [
+          11.087707511584638,
+          1.6014422069670475,
+          -1.686654955637121
+        ],
+        "quaternion": [
+          -0.060609383347263006,
+          -0.2284438920725891,
+          -0.01425108590386834,
+          0.9715640984389823
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "Sân đình vắng ngắt, mái ngói im lìm che một khoảng tối không người."
+    ]
+  },
+  {
+    "label": "arrived:13.4,-2.6",
+    "wallMs": 117868,
+    "telemetry": {
+      "x": 13.05,
+      "y": 1.6,
+      "z": -2.65,
+      "yawDeg": 263,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3126,
+      "nativeNow": 117907.10000000149,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.049890527389246,
+          1.6000012556209515,
+          -2.6450938749384423
+        ],
+        "quaternion": [
+          2.991614739404304e-17,
+          0.7483643435211575,
+          3.375333507754322e-17,
+          -0.6632878781842367
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.049890527389246,
+          1.6000012556209515,
+          -2.6450938749384423
+        ],
+        "quaternion": [
+          2.991614739404304e-17,
+          0.7483643435211575,
+          3.375333507754322e-17,
+          -0.6632878781842367
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=13.05 y=1.60 z=-2.65 yaw=263°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 128443,
+    "telemetry": {
+      "x": 15.24,
+      "y": 1.6,
+      "z": -2.8,
+      "yawDeg": 270,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3315,
+      "nativeNow": 128595.10000000149,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.237269073218334,
+          1.5999999999997934,
+          -2.7989102949049602
+        ],
+        "quaternion": [
+          3.1886299684807574e-17,
+          0.7072442931458977,
+          3.18987052428411e-17,
+          -0.7069692424798688
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.237269073218334,
+          1.5999999999997934,
+          -2.7989102949049602
+        ],
+        "quaternion": [
+          3.1886299684807574e-17,
+          0.7072442931458977,
+          3.18987052428411e-17,
+          -0.7069692424798688
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=15.24 y=1.60 z=-2.80 yaw=270°"
+    ]
+  },
+  {
+    "label": "arrived:16,-2.8",
+    "wallMs": 134719,
+    "telemetry": {
+      "x": 15.95,
+      "y": 1.6,
+      "z": -2.99,
+      "yawDeg": 219,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3436,
+      "nativeNow": 134952.30000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -5.168401357378215e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.946520043019117,
+          1.6,
+          -2.985076376006806
+        ],
+        "quaternion": [
+          1.5134870617012146e-17,
+          0.9420174804637719,
+          4.248763579166674e-17,
+          -0.3355638039191462
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.946520043019117,
+          1.6,
+          -2.985076376006806
+        ],
+        "quaternion": [
+          1.5134870617012146e-17,
+          0.9420174804637719,
+          4.248763579166674e-17,
+          -0.3355638039191462
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=15.95 y=1.60 z=-2.99 yaw=219°"
+    ]
+  },
+  {
+    "label": "earned:clue-yard-household",
+    "wallMs": 140986,
+    "telemetry": {
+      "x": 15.95,
+      "y": 1.6,
+      "z": -2.99,
+      "yawDeg": 358,
+      "lookingAt": "level03-yard-notice"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3565,
+      "nativeNow": 141033.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -7.2192682186483825,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.946520043019117,
+          1.6,
+          -2.985076376006806
+        ],
+        "quaternion": [
+          0.06294365740834788,
+          0.021548142604629023,
+          0.0013593318561728853,
+          -0.9977835064578168
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.946520043019117,
+          1.6,
+          -2.985076376006806
+        ],
+        "quaternion": [
+          0.06294365740834788,
+          0.021548142604629023,
+          0.0013593318561728853,
+          -0.9977835064578168
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "Tờ tìm trẻ dán dưới hiên đình",
+      "Cò thuộc nhà họ Trần, ở bên ao. Tờ tìm trẻ vẫn còn đó."
+    ]
+  },
+  {
+    "label": "arrived:13.4,-4.4",
+    "wallMs": 147550,
+    "telemetry": {
+      "x": 13.7,
+      "y": 1.6,
+      "z": -4.23,
+      "yawDeg": 421,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3730,
+      "nativeNow": 147844.20000000112,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.70449123038698,
+          1.6,
+          -4.227373056887751
+        ],
+        "quaternion": [
+          7.174157748677722e-17,
+          -0.5076089498403299,
+          -4.2266935771389785e-17,
+          -0.8615875776971239
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.70449123038698,
+          1.6,
+          -4.227373056887751
+        ],
+        "quaternion": [
+          7.174157748677722e-17,
+          -0.5076089498403299,
+          -4.2266935771389785e-17,
+          -0.8615875776971239
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.70 y=1.60 z=-4.23 yaw=421°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 157566,
+    "telemetry": {
+      "x": 13.61,
+      "y": 1.6,
+      "z": -4.44,
+      "yawDeg": 364,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3973,
+      "nativeNow": 157608.70000000112,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.610052420498041,
+          1.6000000000000003,
+          -4.440278109499672
+        ],
+        "quaternion": [
+          8.321453737709428e-17,
+          -0.03539994862587933,
+          -2.9476378526249174e-18,
+          -0.99937322539544
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.610052420498041,
+          1.6000000000000003,
+          -4.440278109499672
+        ],
+        "quaternion": [
+          8.321453737709428e-17,
+          -0.03539994862587933,
+          -2.9476378526249174e-18,
+          -0.99937322539544
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.61 y=1.60 z=-4.44 yaw=364°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-2",
+    "wallMs": 162029,
+    "telemetry": {
+      "x": 13.61,
+      "y": 1.6,
+      "z": -4.43,
+      "yawDeg": 364,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4153,
+      "nativeNow": 162069.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.610052420498041,
+          1.5999999999999999,
+          -4.431807834662925
+        ],
+        "quaternion": [
+          8.321453737709428e-17,
+          -0.03539994862587933,
+          -2.9476378526249174e-18,
+          -0.99937322539544
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.610052420498041,
+          1.5999999999999999,
+          -4.431807834662925
+        ],
+        "quaternion": [
+          8.321453737709428e-17,
+          -0.03539994862587933,
+          -2.9476378526249174e-18,
+          -0.99937322539544
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.61 y=1.60 z=-4.43 yaw=364°"
+    ]
+  },
+  {
+    "label": "arrived:13.4,-8.5",
+    "wallMs": 167796,
+    "telemetry": {
+      "x": 13.53,
+      "y": 1.6,
+      "z": -8.22,
+      "yawDeg": 385,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4372,
+      "nativeNow": 167831.70000000112,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.526217034894513,
+          1.6000000619052144,
+          -8.218975972950387
+        ],
+        "quaternion": [
+          8.125237760228393e-17,
+          -0.21862713328705327,
+          -1.8204365788730964e-17,
+          -0.975808473313634
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          13.526217034894513,
+          1.6000000619052144,
+          -8.218975972950387
+        ],
+        "quaternion": [
+          8.125237760228393e-17,
+          -0.21862713328705327,
+          -1.8204365788730964e-17,
+          -0.975808473313634
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.53 y=1.60 z=-8.22 yaw=385°"
+    ]
+  },
+  {
+    "label": "arrived:15,-10.5",
+    "wallMs": 172164,
+    "telemetry": {
+      "x": 14.84,
+      "y": 1.6,
+      "z": -10.22,
+      "yawDeg": 330,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4550,
+      "nativeNow": 172202.70000000112,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          14.843777579592183,
+          1.6000004522315592,
+          -10.218900946338914
+        ],
+        "quaternion": [
+          8.041236094506476e-17,
+          0.2595851995028472,
+          2.1614809900498177e-17,
+          -0.9657202101018012
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          14.843777579592183,
+          1.6000004522315592,
+          -10.218900946338914
+        ],
+        "quaternion": [
+          8.041236094506476e-17,
+          0.2595851995028472,
+          2.1614809900498177e-17,
+          -0.9657202101018012
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=14.84 y=1.60 z=-10.22 yaw=330°"
+    ]
+  },
+  {
+    "label": "skip-cs4",
+    "wallMs": 173811,
+    "telemetry": {
+      "x": 14.84,
+      "y": 1.6,
+      "z": -10.22,
+      "yawDeg": 322,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4617,
+      "nativeNow": 173853.70000000112,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          15.307499523874743,
+          1.592820971029717,
+          -10.80520130348591
+        ],
+        "quaternion": [
+          7.864910008397363e-17,
+          0.3283844404586351,
+          2.7343497504436908e-17,
+          -0.944544154216556
+        ]
+      },
+      "render": {
+        "uuid": "10675832-089f-4646-badc-e69b73d195c9",
+        "position": [
+          16.319386403205183,
+          1.415,
+          -12.64707573119654
+        ],
+        "quaternion": [
+          -0.27633649046397557,
+          0.3670010751850872,
+          0.11514942339650003,
+          0.8807320620611564
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "Ngõ sau đình hẹp và rợn, cỏ dại mọc lút cả lối mòn cũ."
+    ]
+  },
+  {
+    "label": "arrived:16.4,-12.2",
+    "wallMs": 175996,
+    "telemetry": {
+      "x": 16.2,
+      "y": 1.6,
+      "z": -11.94,
+      "yawDeg": 322,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4707,
+      "nativeNow": 176031.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.20238759100919,
+          1.59999964786581,
+          -11.936640520103635
+        ],
+        "quaternion": [
+          7.864910008397363e-17,
+          0.3283844404586351,
+          2.7343497504436908e-17,
+          -0.944544154216556
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.20238759100919,
+          1.59999964786581,
+          -11.936640520103635
+        ],
+        "quaternion": [
+          7.864910008397363e-17,
+          0.3283844404586351,
+          2.7343497504436908e-17,
+          -0.944544154216556
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.20 y=1.60 z=-11.94 yaw=322°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 182398,
+    "telemetry": {
+      "x": 16.42,
+      "y": 1.6,
+      "z": -12.15,
+      "yawDeg": 359,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4979,
+      "nativeNow": 182435.40000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.424084947359212,
+          1.600032189383586,
+          -12.149786874298625
+        ],
+        "quaternion": [
+          8.326113181777121e-17,
+          0.011592393936155167,
+          9.652606993833385e-19,
+          -0.9999328059438939
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.424084947359212,
+          1.600032189383586,
+          -12.149786874298625
+        ],
+        "quaternion": [
+          8.326113181777121e-17,
+          0.011592393936155167,
+          9.652606993833385e-19,
+          -0.9999328059438939
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.42 y=1.60 z=-12.15 yaw=359°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-2",
+    "wallMs": 191654,
+    "telemetry": {
+      "x": 16.4,
+      "y": 1.6,
+      "z": -12.17,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 5372,
+      "nativeNow": 191689.90000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.396390600955467,
+          1.6000314980113457,
+          -12.16928304339301
+        ],
+        "quaternion": [
+          8.326664438686496e-17,
+          -0.0014073459456386058,
+          -1.171850904345633e-19,
+          -0.9999990096882043
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.396390600955467,
+          1.6000314980113457,
+          -12.16928304339301
+        ],
+        "quaternion": [
+          8.326664438686496e-17,
+          -0.0014073459456386058,
+          -1.171850904345633e-19,
+          -0.9999990096882043
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.40 y=1.60 z=-12.17 yaw=360°"
+    ]
+  },
+  {
+    "label": "arrived:16.4,-15.3",
+    "wallMs": 200843,
+    "telemetry": {
+      "x": 16.51,
+      "y": 1.6,
+      "z": -14.99,
+      "yawDeg": 414,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 5633,
+      "nativeNow": 200880.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.514078241125894,
+          1.6000012783446735,
+          -14.992676988330084
+        ],
+        "quaternion": [
+          7.422260578052714e-17,
+          -0.4532494249367168,
+          -3.774059605971409e-17,
+          -0.8913837326283981
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          16.514078241125894,
+          1.6000012783446735,
+          -14.992676988330084
+        ],
+        "quaternion": [
+          7.422260578052714e-17,
+          -0.4532494249367168,
+          -3.774059605971409e-17,
+          -0.8913837326283981
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.51 y=1.60 z=-14.99 yaw=414°"
+    ]
+  },
+  {
+    "label": "arrived:0,-15.3",
+    "wallMs": 214526,
+    "telemetry": {
+      "x": 0.34,
+      "y": 1.6,
+      "z": -15.32,
+      "yawDeg": 449,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6181,
+      "nativeNow": 214560.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          0.33842796955787047,
+          1.600000024106327,
+          -15.3159359345704
+        ],
+        "quaternion": [
+          5.946376291032978e-17,
+          -0.7000070341298286,
+          -5.828729450178776e-17,
+          -0.7141359479600232
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          0.33842796955787047,
+          1.600000024106327,
+          -15.3159359345704
+        ],
+        "quaternion": [
+          5.946376291032978e-17,
+          -0.7000070341298286,
+          -5.828729450178776e-17,
+          -0.7141359479600232
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=0.34 y=1.60 z=-15.32 yaw=449°"
+    ]
+  },
+  {
+    "label": "arrived:-12.9,-15.3",
+    "wallMs": 227364,
+    "telemetry": {
+      "x": -12.47,
+      "y": 1.6,
+      "z": -15.33,
+      "yawDeg": 451,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6627,
+      "nativeNow": 227403.90000000037,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -12.473570110672485,
+          1.6000000429853445,
+          -15.331705959022631
+        ],
+        "quaternion": [
+          5.840501539413027e-17,
+          -0.712747388986481,
+          -5.934814214956905e-17,
+          -0.7014208148415285
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -12.473570110672485,
+          1.6000000429853445,
+          -15.331705959022631
+        ],
+        "quaternion": [
+          5.840501539413027e-17,
+          -0.712747388986481,
+          -5.934814214956905e-17,
+          -0.7014208148415285
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-12.47 y=1.60 z=-15.33 yaw=451°"
+    ]
+  },
+  {
+    "label": "arrived:-13.1,-13.9",
+    "wallMs": 230378,
+    "telemetry": {
+      "x": -12.99,
+      "y": 1.6,
+      "z": -14.16,
+      "yawDeg": 516,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6741,
+      "nativeNow": 230420.6000000015,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -12.989908946452816,
+          1.599999395997045,
+          -14.15907104351602
+        ],
+        "quaternion": [
+          1.7145079877958504e-17,
+          -0.9785718731696642,
+          -8.148247686326473e-17,
+          -0.20590553426563016
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -12.989908946452816,
+          1.599999395997045,
+          -14.15907104351602
+        ],
+        "quaternion": [
+          1.7145079877958504e-17,
+          -0.9785718731696642,
+          -8.148247686326473e-17,
+          -0.20590553426563016
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-12.99 y=1.60 z=-14.16 yaw=516°"
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-13.6",
+    "wallMs": 233112,
+    "telemetry": {
+      "x": -14.47,
+      "y": 1.6,
+      "z": -13.7,
+      "yawDeg": 467,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6850,
+      "nativeNow": 233148.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -14.467682946880888,
+          1.5999994445479113,
+          -13.695427383299632
+        ],
+        "quaternion": [
+          4.928389020723664e-17,
+          -0.8060262719361335,
+          -6.711516941672049e-17,
+          -0.5918797588604784
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -14.467682946880888,
+          1.5999994445479113,
+          -13.695427383299632
+        ],
+        "quaternion": [
+          4.928389020723664e-17,
+          -0.8060262719361335,
+          -6.711516941672049e-17,
+          -0.5918797588604784
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-14.47 y=1.60 z=-13.70 yaw=467°"
+    ]
+  },
+  {
+    "label": "failure:walk:-14.8,-13.6",
+    "wallMs": 233284,
+    "telemetry": {
+      "x": -14.47,
+      "y": 1.6,
+      "z": -13.7,
+      "yawDeg": 467,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6857,
+      "nativeNow": 233323.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "pitch": -9.54166404439055e-15,
+      "player": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -14.467682946880888,
+          1.599999979820759,
+          -13.695427383299632
+        ],
+        "quaternion": [
+          4.928389020723664e-17,
+          -0.8060262719361335,
+          -6.711516941672049e-17,
+          -0.5918797588604784
+        ]
+      },
+      "render": {
+        "uuid": "9ee12de9-d84c-4a59-bd8d-43200ef0819a",
+        "position": [
+          -14.467682946880888,
+          1.599999979820759,
+          -13.695427383299632
+        ],
+        "quaternion": [
+          4.928389020723664e-17,
+          -0.8060262719361335,
+          -6.711516941672049e-17,
+          -0.5918797588604784
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-14.47 y=1.60 z=-13.70 yaw=467°"
+    ]
+  }
+]

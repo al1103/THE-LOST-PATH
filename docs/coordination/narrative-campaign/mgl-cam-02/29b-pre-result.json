@@ -1,0 +1,11 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "end_turn",
+  "startedUtc": "2026-12-01T16:10:11.262317+00:00",
+  "finishedUtc": "2026-12-01T16:10:21.767576+00:00",
+  "proposalSha256": "a31669b270a290f068d56e56ce646190a59f4491fb3b4c1bef97fbe56ffd4968",
+  "promptSha256": "54c62fc08cdd52c611c54ca3b7ffa45cb03603189a1941de1cdd94fdee6c4bbc",
+  "sourceChanges": [],
+  "conclusion": "UNKNOWN"
+}

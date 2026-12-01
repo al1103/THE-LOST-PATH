@@ -1,0 +1,16 @@
+{
+  "command": "MGL_LIGHT_QA_PREFIX=16-light-red; npx playwright test --config playwright.cam02-local.config.ts '(^|[\\\\/])cutscene-light\\.spec\\.ts$' --workers 1 --output docs/qa/ma-giau-lac/cam02-lifecycle/16-light-red-results",
+  "startedUtc": "2026-12-01T13:15:51.2914387Z",
+  "finishedUtc": "2026-12-01T13:15:51.5211264Z",
+  "exitCode": 255,
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575",
+  "frozenFileCount": 67,
+  "sourceStable": true,
+  "changedFrozenFiles": [],
+  "newTestSha256Before": "2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a",
+  "newTestSha256After": "2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a",
+  "newTestStable": true,
+  "classification": "Infrastructure launch failure before Playwright collection; Windows cmd wrapper interpreted regex metacharacters; zero tests executed",
+  "testsExecuted": 0
+}

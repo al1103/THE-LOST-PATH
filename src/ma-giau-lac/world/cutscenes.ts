@@ -208,10 +208,32 @@ const buildCs6: ShotBuilder = (scene, targets, pose) => {
   const shrineOrigin = zoneOrigin('level-07');
   const pondOrigin = zoneOrigin('level-06');
   const pathToShrine = pondOrigin.clone().lerp(shrineOrigin, 0.35).add(new THREE.Vector3(0, 0.5, 0));
+  const unionCenter = (names: readonly string[]): THREE.Vector3 | null => {
+    const union = new THREE.Box3();
+    for (const name of names) {
+      const object = scene.getObjectByName(name);
+      if (!object) return null;
+      object.updateWorldMatrix(true, true);
+      const box = new THREE.Box3().setFromObject(object);
+      if (box.isEmpty()) return null;
+      union.union(box);
+    }
+    return union.getCenter(new THREE.Vector3());
+  };
+  const bridgeCenter = unionCenter(['level06-bridge-lever-grip', 'level06-bridge-lever-pawl', 'level06-fold-bridge-leaf']);
+  const doorwayCenter = unionCenter([
+    'level05-flood-line-front-west',
+    'level05-house-front-doorway-jamb--1',
+    'level05-house-front-doorway-jamb-1',
+    'level05-house-front-doorway-lintel',
+    'level05-house-front-doorway-sill',
+  ]);
+  const bridgeFrame = bridgeCenter ? kf(new THREE.Vector3(bridgeCenter.x + 2, 1.6, bridgeCenter.z + 2), bridgeCenter) : null;
+  const doorwayFrame = doorwayCenter ? kf(new THREE.Vector3(doorwayCenter.x - 2, 1.6, doorwayCenter.z + 2.25), doorwayCenter) : null;
   return {
     segments: [
-      segment(5.0, kf(lever.clone().add(new THREE.Vector3(0.75, 0.6, 0.6)), lever), kf(lever.clone().add(new THREE.Vector3(0.3, 0.7, 0.3)), lever)),
-      segment(
+      bridgeFrame ? segment(5.0, bridgeFrame, bridgeFrame) : segment(5.0, kf(lever.clone().add(new THREE.Vector3(0.75, 0.6, 0.6)), lever), kf(lever.clone().add(new THREE.Vector3(0.3, 0.7, 0.3)), lever)),
+      doorwayFrame ? segment(5.0, doorwayFrame, doorwayFrame) : segment(
         5.0,
         kf(floodLine.clone().add(new THREE.Vector3(0.8, 0.3, 1.0)), floodLine),
         kf(pondDoorway.clone().add(new THREE.Vector3(0.3, 0.3, 1.2)), pondDoorway),

@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "stage": "walk:-14.8,-13.6",
+  "error": "Error: stage=walk:-14.8,-13.6; alive and playing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"p\u001b[7mlaying\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"p\u001b[7maused\u001b[27m\"\u001b[39m",
+  "lastTarget": {
+    "x": -14.8,
+    "z": -13.6,
+    "stop": 0.25
+  },
+  "latestTelemetry": {
+    "x": -14.8,
+    "y": 1.6,
+    "z": -13.47,
+    "yawDeg": 360,
+    "lookingAt": null
+  },
+  "runtimeFaults": [],
+  "wallMs": 229091,
+  "guard": {
+    "mismatches": [],
+    "testUnchanged": true,
+    "referenceUnchanged": true
+  }
+}

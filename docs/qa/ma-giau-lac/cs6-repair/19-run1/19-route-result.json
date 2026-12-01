@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "stage": "walk:-14.8,-13.6",
+  "error": "Error: Earned chain cs5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"cs5\"\u001b[39m\nReceived array: \u001b[31m[\"cs1\", \"cs2\", \"cs3\", \"cs4\"]\u001b[39m",
+  "lastTarget": {
+    "x": -14.8,
+    "z": -13.6,
+    "stop": 0.45
+  },
+  "latestTelemetry": {
+    "x": -14.47,
+    "y": 1.6,
+    "z": -13.7,
+    "yawDeg": 467,
+    "lookingAt": null
+  },
+  "runtimeFaults": [],
+  "wallMs": 233284,
+  "guard": {
+    "mismatches": [],
+    "testUnchanged": true,
+    "referenceUnchanged": true
+  }
+}

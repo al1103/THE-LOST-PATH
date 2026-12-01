@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-01T16:49:46.572Z",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--check",
+    "tests/e2e/ma-giau-lac/cs6-route.spec.ts"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "src/ma-giau-lac/contracts.ts": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7",
+  "src/ma-giau-lac/main.ts": "da6c2e11b4b05834a5d67cd20e8ab532f2984c62bf89a8cde821e0f6f89bdf81",
+  "src/ma-giau-lac/core/cutscenes.ts": "1f3e26fd62d1d94f4eba518ac9df77305171a39acacbb0f4b776a3fbd7f6aa8e",
+  "src/ma-giau-lac/core/cutscenes.test.ts": "943df1914078f42db84c5aecd69ff4e1ab344ea2942a12f2ffb8197a4fbe3092",
+  "src/ma-giau-lac/core/ghost.ts": "9b25cf11a557bbbf6287bc2057ed166ae9f9ba38f6bff08fc55d479ac3bb099d",
+  "src/ma-giau-lac/core/ghost.test.ts": "4292c25dd0eff7f027f4e427db6d5e0fab6d4e803e84eb233d90f2c0099d1ab7",
+  "src/ma-giau-lac/core/state.ts": "89240db09ef394663dc63da342bf2c5da9ec75a5b8910c7474a52d956f2b2b1e",
+  "src/ma-giau-lac/core/player.ts": "a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c",
+  "src/ma-giau-lac/ui/index.ts": "50466f3786376ff48a08b5a52e371152b9357ef82cb5c08ba65f72dcfc18af31",
+  "src/ma-giau-lac/world/cutscenes.ts": "f4b10d90f3121d3d33a6fa636237a684bd551caecbd384969c1075be9a0ba5ec",
+  "tests/e2e/ma-giau-lac/test-support.ts": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2",
+  "tests/e2e/ma-giau-lac/first-slice.spec.ts": "9aaae999c7007edbf3a6aab60e5b568bfd01e0e4a15f7819cf11aedbbd04c61e",
+  "docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md": "105b7ee575037807f10cb5947a0dff5546e4663d991343f9bb9c46cc891a4c22"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "16-light-red-movie-torch-on.png",
+    "sha256": "9c1db09862b020890d3952fc3dfb8ef61b17e4fa312ad09e6f9827146b08b1b5",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  },
+  {
+    "file": "16-light-red-movie-torch-off.png",
+    "sha256": "a29d87de781f2a16fdbf60af3230d87ac9cfc7c8b28b583bb625ab7218685a3b",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  },
+  {
+    "file": "16-light-red-restored-gameplay.png",
+    "sha256": "9e2464269d58b62889ff4f5d4c150410079e739090bf5fe81fbb2019a3de953d",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  }
+]

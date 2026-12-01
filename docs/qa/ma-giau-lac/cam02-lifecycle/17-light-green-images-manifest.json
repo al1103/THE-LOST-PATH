@@ -1,0 +1,20 @@
+[
+  {
+    "file": "17-light-green-movie-torch-on.png",
+    "sha256": "cbb119309ebfe825ee75608e4be4cda001b2b5d3be2bd7d0f5f82e3f210e0d8e",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+  },
+  {
+    "file": "17-light-green-movie-torch-off.png",
+    "sha256": "e352d8598b431e6eec8a793cea523e6d9c1167d3d9535e0720379c93435052dd",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+  },
+  {
+    "file": "17-light-green-restored-gameplay.png",
+    "sha256": "a6dd7418ef65b97a6a292dc93c2ce34d31b4db855e134a136e900eeff94ed5bf",
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a"
+  }
+]

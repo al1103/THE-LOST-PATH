@@ -1,0 +1,204 @@
+diff --git "a/docs\\qa\\ma-giau-lac\\cs6-repair\\27-observer-before.spec.ts" "b/tests\\e2e\\ma-giau-lac\\cs6-route.spec.ts"
+index 9ae33a1..31fcdd7 100644
+--- "a/docs\\qa\\ma-giau-lac\\cs6-repair\\27-observer-before.spec.ts"
++++ "b/tests\\e2e\\ma-giau-lac\\cs6-route.spec.ts"
+@@ -2,14 +2,14 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import crypto from 'node:crypto';
+ import type { Page } from '@playwright/test';
+-import type { PerspectiveCamera, Scene } from 'three';
++import type { Object3D, PerspectiveCamera, PointLight, Scene, SpotLight } from 'three';
+ import { expect, test, readEarnedSave, readPlayerTelemetry, RealisticNavigator } from './test-support';
+ 
+ const QA = 'docs/qa/ma-giau-lac/cs6-repair';
+ const SELF = 'tests/e2e/ma-giau-lac/cs6-route.spec.ts';
+-const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/24-freeze5-before-manifest.json';
++const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/28-freeze6-before-manifest.json';
+ const sha = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+-const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `23-${name}.json`), JSON.stringify(value, null, 2));
++const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `27-${name}.json`), JSON.stringify(value, null, 2));
+ 
+ function sourceGuard() {
+   const reference = JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) as { files: { path: string; sha256: string }[] };
+@@ -33,7 +33,22 @@ async function profileRead(page: Page) {
+     const passes = profile.composer.passes.filter(pass => pass.scene === profile.scene && pass.camera);
+     if (passes.length !== 1) throw new Error('Actual render camera ambiguous');
+     const render = passes[0].camera!;
+-    const position = (camera: PerspectiveCamera) => camera.matrixWorld.elements.slice(12, 15);
++    const position = (object: Object3D) => object.matrixWorld.elements.slice(12, 15);
++    const uniqueLight = (name: string) => {
++      const matches: Object3D[] = [];
++      profile.scene.traverse(object => { if (object.name === name) matches.push(object); });
++      if (matches.length !== 1) throw new Error(`${name}: expected one existing light, got ${matches.length}`);
++      return matches[0];
++    };
++    const ancestors = (object: Object3D) => {
++      const flags: { uuid: string; name: string; visible: boolean }[] = [];
++      for (let node: Object3D | null = object; node; node = node.parent) flags.push({ uuid: node.uuid, name: node.name, visible: node.visible });
++      return flags;
++    };
++    const landing = uniqueLight('level06-landing-lantern-glow') as PointLight;
++    const torch = uniqueLight('torch-lens-spotlight') as SpotLight;
++    if (!landing.isPointLight || !torch.isSpotLight) throw new Error('Existing named lights have unexpected types');
++    const torchAncestors = ancestors(torch);
+     const objectPosition = (name: string) => {
+       const objects: number[][] = [];
+       profile.scene.traverse(object => { if (object.name === name) objects.push(object.matrixWorld.elements.slice(12, 15)); });
+@@ -44,7 +59,11 @@ async function profileRead(page: Page) {
+       phase: document.querySelector('[data-phase]')?.getAttribute('data-phase'),
+       movie: !document.querySelector<HTMLElement>('[data-panel="cutscene"]')?.hidden,
+       locked: document.pointerLockElement instanceof HTMLCanvasElement,
+-      torchOn: profile.scene.getObjectByName('torch-lens-spotlight')?.visible,
++      torchOn: torch.visible,
++      landingLantern: { uuid: landing.uuid, position: position(landing), intensity: landing.intensity,
++        distance: landing.distance, decay: landing.decay, color: landing.color.getHex(), visible: landing.visible },
++      torchLight: { uuid: torch.uuid, visible: torch.visible, intensity: torch.intensity,
++        effectiveVisible: torchAncestors.every(ancestor => ancestor.visible), ancestors: torchAncestors },
+       pitch: profile.camera.rotation.x * 180 / Math.PI,
+       player: { uuid: profile.camera.uuid, position: position(profile.camera), quaternion: profile.camera.quaternion.toArray() },
+       render: { uuid: render.uuid, position: position(render), quaternion: render.quaternion.toArray(), fov: render.fov, aspect: render.aspect },
+@@ -241,6 +260,21 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     const movieStart = await profileRead(page);
+     const earnedBeforeMovie = await readEarnedSave(page);
+     expect(movieStart.movie).toBe(true);
++    expect(movieStart.torchLight.visible, 'First earned presentation uses the real F-on state').toBe(true);
++    expect(movieStart.torchLight.effectiveVisible).toBe(true);
++    expect(movieStart.torchLight.intensity).toBeGreaterThan(0);
++    const landingLampUuid = movieStart.landingLantern.uuid;
++    const expectLandingLantern = (snapshot: Awaited<ReturnType<typeof profileRead>>, label: string) => {
++      const lamp = snapshot.landingLantern;
++      expect(lamp.uuid, `${label}: same existing environment light across both presentations`).toBe(landingLampUuid);
++      expect(lamp.distance).toBe(6);
++      expect(Math.hypot(...lamp.position.map((value, index) => value - [-13.42, 1.715, -16.3][index]))).toBeLessThanOrEqual(.000001);
++      expect(lamp.decay).toBe(2);
++      expect(lamp.color).toBe(0xffa24e);
++      expect(lamp.intensity).toBeGreaterThanOrEqual(8.33 - .000001);
++      expect(lamp.intensity).toBeLessThanOrEqual(9.67 + .000001);
++    };
++    expectLandingLantern(movieStart, 'earned CS6 start');
+     const captures: unknown[] = [];
+     const fixedShots = {
+       A: [-14.825606694, 1.6, -15.688909741],
+@@ -250,7 +284,7 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     const captured = new Set<string>();
+     const capture = async (shot: string, beforeShot: Awaited<ReturnType<typeof profileRead>>,
+       measurement: Record<string, number>, fixedPosition?: number[]) => {
+-      const file = `23-cs6-current-${shot.toLowerCase()}.png`;
++      const file = `27-cs6-current-${shot.toLowerCase()}.png`;
+       const target = path.join(QA, file);
+       await page.screenshot({ path: target });
+       const afterShot = await profileRead(page);
+@@ -259,6 +293,9 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+         expect(snapshot.phase).toBe('playing');
+         expect(snapshot.render.uuid, `${shot}: actual cinematic camera`).not.toBe(snapshot.player.uuid);
+         expect(snapshot.torchOn, `${shot}: actual torch state is preserved`).toBe(movieStart.torchOn);
++        expect(snapshot.torchLight.effectiveVisible).toBe(true);
++        expect(snapshot.torchLight.intensity).toBeGreaterThan(0);
++        expectLandingLantern(snapshot, `${shot}: earned capture`);
+         if (fixedPosition) expect(distance(snapshot.render.position, fixedPosition), `${shot}: fixed pose`).toBeLessThanOrEqual(.0001);
+       }
+       expect(afterShot.nativeFrame).toBeGreaterThanOrEqual(beforeShot.nativeFrame);
+@@ -304,12 +341,101 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     finished.player.quaternion.forEach((value, index) => expect(value).toBeCloseTo(movieStart.player.quaternion[index], 7));
+     expect(await readEarnedSave(page), 'All earned clues, checkpoint and seen IDs survive the movie').toEqual(earnedBeforeMovie);
+     await record('cs6-finished');
++    expectLandingLantern(finished, 'earned CS6 finished');
++    stage = 'prepare-earned-CS6-replay-F-off';
++    await control();
++    const beforeTorchOff = await profileRead(page);
++    if (beforeTorchOff.torchOn) await page.keyboard.press('KeyF');
++    await frame(page);
++    await frame(page);
++    await control();
++    const torchOff = await profileRead(page);
++    expect(torchOff.phase).toBe('playing');
++    expect(torchOff.torchLight.visible).toBe(false);
++    expect(torchOff.torchLight.effectiveVisible).toBe(false);
++    expect(torchOff.torchLight.intensity).toBe(0);
++    await page.keyboard.press('Escape');
++    await expect(page.locator('[data-phase]')).toHaveCount(1, { timeout: 2000 });
++    await expect(page.locator('[data-phase]').first()).toHaveAttribute('data-phase', 'paused', { timeout: 2000 });
++    await expect(page.locator('[data-panel="paused"]')).toBeVisible();
++    const replaySaveBaseline = await readEarnedSave(page);
++    const replayPoseBefore = await profileRead(page);
++    expect(replaySaveBaseline.state.seenCutscenes).toEqual(['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6']);
++    expect(replaySaveBaseline.state.checkpoint).toBe('pond');
++    expectLandingLantern(replayPoseBefore, 'paused before replay');
++    await record('cs6-replay-F-off-ready');
++    const replay = page.locator('[data-panel="paused"] [data-ui-action="replay-cutscene"][data-cutscene-id="cs6"]');
++    await expect(replay).toHaveCount(1, { timeout: 2000 });
++    await expect(replay).toHaveAttribute('aria-label', /^Xem lại đoạn phim:/);
++    await replay.click();
++    await expect(page.locator('[data-panel="cutscene"]')).toBeVisible();
++    await expect(page.locator('[data-panel="paused"]')).toBeHidden();
++    await expect(page.locator('[data-panel="playing"]')).toBeHidden();
++    await expect(page.locator('[data-ui-action="skip-cutscene"]')).toBeFocused();
++    const replayMovieStart = await profileRead(page);
++    stage = 'capture-CS6-A-off-earned-replay';
++    await frame(page);
++    await frame(page);
++    const aOffBefore = await profileRead(page);
++    expect(aOffBefore.nativeFrame - replayMovieStart.nativeFrame).toBeGreaterThanOrEqual(2);
++    const offFile = '27-cs6-a-off.png';
++    await page.screenshot({ path: path.join(QA, offFile) });
++    const aOffAfter = await profileRead(page);
++    for (const snapshot of [aOffBefore, aOffAfter]) {
++      expect(snapshot.movie, 'F-off image remains inside earned CS6 replay').toBe(true);
++      expect(snapshot.phase, 'Replay keeps its real paused phase').toBe('paused');
++      expect(snapshot.render.uuid).not.toBe(snapshot.player.uuid);
++      expect(distance(snapshot.render.position, fixedShots.A), 'F-off image is the same A2 camera').toBeLessThanOrEqual(.0001);
++      expect(snapshot.nativeNow - replayMovieStart.nativeNow, 'A-off is captured before the first 5s shot ends').toBeLessThan(5000);
++      expect(snapshot.torchLight.visible).toBe(false);
++      expect(snapshot.torchLight.effectiveVisible).toBe(false);
++      expect(snapshot.torchLight.intensity).toBe(0);
++      expectLandingLantern(snapshot, 'F-off earned replay');
++    }
++    captures.push({ shot: 'A-off', file: offFile, sha256: sha(path.join(QA, offFile)), before: aOffBefore, after: aOffAfter });
++    write('captures', captures);
++    console.log(`CS6_ROUTE captured-A-off nativeFrames=${aOffBefore.nativeFrame}-${aOffAfter.nativeFrame}`);
++    expect(await readEarnedSave(page), 'Earned replay does not change the post-Pause save baseline').toEqual(replaySaveBaseline);
++    await page.keyboard.press('Space');
++    await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
++    await expect(page.locator('[data-panel="paused"]')).toBeVisible();
++    await expect(page.locator('[data-phase]').first()).toHaveAttribute('data-phase', 'paused', { timeout: 2000 });
++    const resumeAfterReplay = page.getByRole('button', { name: 'Tiếp tục chơi', exact: true });
++    await expect(resumeAfterReplay).toBeFocused();
++    const replaySkipped = await profileRead(page);
++    expect(replaySkipped.render.uuid).toBe(replaySkipped.player.uuid);
++    expect(replaySkipped.locked).toBe(false);
++    replaySkipped.player.position.forEach((value, index) => expect(value).toBeCloseTo(replayPoseBefore.player.position[index], 7));
++    replaySkipped.player.quaternion.forEach((value, index) => expect(value).toBeCloseTo(replayPoseBefore.player.quaternion[index], 7));
++    expect(await readEarnedSave(page)).toEqual(replaySaveBaseline);
++    await page.keyboard.down('KeyW');
++    await page.waitForTimeout(350);
++    await page.keyboard.up('KeyW');
++    await frame(page);
++    const pausedInput = await profileRead(page);
++    expect(pausedInput.phase).toBe('paused');
++    expect(pausedInput.movie).toBe(false);
++    pausedInput.player.position.forEach((value, index) => expect(value).toBeCloseTo(replayPoseBefore.player.position[index], 7));
++    expect(await readEarnedSave(page)).toEqual(replaySaveBaseline);
++    await record('cs6-replay-F-off-skipped-paused');
++    await resumeAfterReplay.click();
++    await expect(page.locator('[data-phase]').first()).toHaveAttribute('data-phase', 'playing', { timeout: 2000 });
++    await expect(page.locator('canvas')).toBeFocused();
++    await control();
++    const resumedInputBefore = await telemetry();
++    await nav.walkBurst(350, false);
++    const resumedInputAfter = await telemetry();
++    expect(Math.hypot(resumedInputAfter.x - resumedInputBefore.x, resumedInputAfter.z - resumedInputBefore.z), 'Actual movement works after explicit replay Resume').toBeGreaterThan(.05);
++    await record('cs6-replay-F-off-resumed-input');
+     expect(runtimeFaults).toEqual([]);
+-    result = { status: 'PASS', captures, movieStart, movieEnd, earnedBeforeMovie, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
++    result = { status: 'PASS', captures, movieStart, movieEnd, earnedBeforeMovie,
++      replayOff: { beforeTorchOff, torchOff, replaySaveBaseline, replayPoseBefore, replayMovieStart, aOffBefore, aOffAfter,
++        replaySkipped, pausedInput, resumedInputBefore, resumedInputAfter },
++      runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+   } catch (error) {
+     result = { status: 'FAIL', stage, error: String(error), lastTarget, latestTelemetry, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+     try { await record(`failure:${stage}`); } catch (probeError) { result.probeError = String(probeError); }
+-    try { await page.screenshot({ path: path.join(QA, '23-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
++    try { await page.screenshot({ path: path.join(QA, '27-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
+     throw error;
+   } finally {
+     const after = sourceGuard();

@@ -15,8 +15,8 @@ import {
   advanceCutscenePlayback,
   beginCutscenePlayback,
   canReplayCutscene,
+  createPendingCutscenes,
   eligibleCutsceneForState,
-  markCutsceneSeen,
   requestCutsceneSkip,
   shouldAdvanceGameplayClocks,
   type CutscenePlaybackState,
@@ -286,6 +286,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   let isNewRunSession = false;
   let activeCutscene: CutsceneId | null = null;
   let cutscenePlayback: CutscenePlaybackState | null = null;
+  const pendingAuto = createPendingCutscenes();
   const profileEnabled = typeof location !== 'undefined' && /[?&]profile=1(&|$)/.test(location.search);
   const profileSamples: Array<{ composerPassMs: number; composerCalls: number; composerTriangles: number }> = [];
 
@@ -331,9 +332,10 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   };
   const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
     world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
-  const save = () => {
+  const save = (rearmPending = false) => {
     canContinue = storeRunSave(state) || !!loadRunSave();
     if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+    if (rearmPending) pendingAuto.rearm();
   };
   const checkLevelIntro = (position: [number, number, number]) => {
     const nextLevelId = levelIdAtPosition(position[0], position[2]);
@@ -348,19 +350,34 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       zoneId: currentLevelId,
       previousZoneId,
       isNewRun: isNewRunSession,
+      pendingIds: pendingAuto.ids,
     });
-    if (candidate) beginCutscene(candidate, false);
+    if (candidate) pendingAuto.enqueue(candidate);
+    const claim = pendingAuto.claim(state, storeRunSave);
+    if (!claim) return;
+    if (claim.status === 'failed') {
+      canContinue = !!loadRunSave();
+      ui.toast('Chưa lưu được đoạn phim trên thiết bị này.');
+      return;
+    }
+    if (claim.status === 'duplicate') return;
+    state = claim.state;
+    canContinue = true;
+    beginCutscene(claim.id, false);
   };
 
   const beginCutscene = (id: CutsceneId, isReplay: boolean) => {
     const pose = player.pose();
     activeCutscene = id;
-    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay);
-    player.clear();
-    qHeld = false;
-    clearPeek();
+    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay, state.phase === 'paused' ? 'paused' : 'playing');
+    releaseInput();
     promptTarget = undefined;
-    world.cutscenes?.begin({ id, pose, reducedMotion: settings.reducedMotion });
+    try {
+      if (world.cutscenes) world.cutscenes.begin({ id, pose, reducedMotion: settings.reducedMotion });
+      else endCutscene();
+    } catch {
+      endCutscene();
+    }
   };
 
   const endCutscene = () => {
@@ -368,14 +385,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     cutscenePlayback = null;
     activeCutscene = null;
     if (!playback) return;
+    try { world.cutscenes?.skip(); } catch {}
+    state.phase = playback.returnPhase;
     player.reset(playback.pose);
     qHeld = false;
     clearPeek();
     promptTarget = undefined;
-    if (!playback.isReplay) {
-      state = markCutsceneSeen(state, playback.id);
-      save();
-    }
+    previous = performance.now();
     if (isPlaying()) canvas.focus({ preventScroll: true });
   };
 
@@ -387,6 +403,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     isNewRunSession = origin === 'new';
     activeCutscene = null;
     cutscenePlayback = null;
+    pendingAuto.reset();
     canvas.focus({ preventScroll: true });
     player.reset(world.spawn);
     torch.on = false;
@@ -414,29 +431,32 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
     world.scene.updateMatrixWorld(true);
     save();
-    try {
-      const result = canvas.requestPointerLock();
-      if (result) void result.catch(() => {});
-    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+    if (!activeCutscene) {
+      try {
+        const result = canvas.requestPointerLock();
+        if (result) void result.catch(() => {});
+      } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+    }
   };
 
   const callbacks = {
     onStart() {
+      if (activeCutscene) return;
       const fresh = createRunState();
       fresh.phase = 'playing';
       begin(fresh, 'new');
     },
     onContinue() {
+      if (activeCutscene) return;
       const saved = loadRunSave();
       if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
       begin(structuredClone(saved.state), 'continue');
     },
-    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
-    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onResume() { if (state.phase === 'paused' && !activeCutscene) { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(true); } },
     onSkipCutscene() {
       if (!activeCutscene) return;
       if (cutscenePlayback) cutscenePlayback = requestCutsceneSkip(cutscenePlayback);
-      world.cutscenes?.skip();
       endCutscene();
     },
     onReplayCutscene(id: CutsceneId) {
@@ -451,12 +471,12 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         state.doors[promptTarget.id].open = action === 'open';
         clearPeek();
         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
-        save();
+        save(true);
       } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
         state.clues.push('paper-map');
         audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
         ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
-        save();
+        save(true);
       } else if (promptTarget.id in CLUE_TARGET_IDS && action === 'inspect') {
         const clueId = CLUE_TARGET_IDS[promptTarget.id];
         const result = collectStoryClue(state, clueId);
@@ -469,15 +489,18 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         } else if (result.status === 'out-of-order') {
           ui.toast(clueId === 'clue-pond-brothers' ? NARRATIVE_COPY.feedback.pondTooEarly : NARRATIVE_COPY.feedback.yardTooEarly);
         }
-        save();
+        save(true);
       } else {
         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
       }
     },
     onRetry() {
+      if (activeCutscene) return;
       if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state), 'retry');
     },
     onMenu() {
+      if (activeCutscene) return;
+      pendingAuto.reset();
       if (state.phase !== 'menu') save();
       state.phase = 'menu';
       activeCutscene = null;
@@ -561,10 +584,14 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     inkSepiaPass.uniforms.uProjectionInverse.value.copy(player.camera.projectionMatrixInverse);
   };
   const onPointerDown = () => canvas.focus({ preventScroll: true });
+  const onPointerLockChange = () => {
+    if (activeCutscene && document.pointerLockElement === canvas) document.exitPointerLock();
+  };
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', blur);
   window.addEventListener('resize', resize);
+  document.addEventListener('pointerlockchange', onPointerLockChange);
   canvas.addEventListener('pointerdown', onPointerDown);
   resize();
   audio.setVolume(settings.volume, settings.muted);
@@ -655,6 +682,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
           audio.cue('hunt-warning', ghostRuntime.position as [number, number, number]);
         }
         if (stepResult.caught) {
+          pendingAuto.reset();
           state.deathReason = 'Con ma tóm được An khi nó khuất trong bóng tối.';
           state.phase = 'dead';
           audio.cue('hunt-caught', ghostRuntime.position as [number, number, number]);
@@ -722,11 +750,14 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       if (!running) return;
       running = false;
       cancelAnimationFrame(frameId);
+      pendingAuto.reset();
+      endCutscene();
       detachPlayer();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', blur);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       releaseInput();
       flashlight.dispose();

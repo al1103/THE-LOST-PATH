@@ -1,0 +1,19 @@
+[WebServer] (node:28908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:28948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:116:1 › durably earns CS1 before its first playback finishes and Continue does not repeat it (4.0s)
+  ✓   2 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:135:1 › a visible movie releases pointer lock and mouse Skip restores click-to-look gameplay (2.6s)
+  ✓   3 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:148:1 › storage failure leaves controls live without RAF retries and a deliberate pause rearms one claim (3.4s)
+  ✓   4 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:181:1 › a deliberate save after storage recovery drains pending CS1 without a new zone entry (3.2s)
+  ✓   5 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:212:1 › an older earned save keeps Continue valid but cannot acknowledge a failed new-run claim (3.1s)
+  ✓   6 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:246:1 › pause replay hides the pause controls and skip restores paused focus before explicit Resume (3.2s)
+  ✓   7 tests\e2e\ma-giau-lac\cutscene-lifecycle.spec.ts:296:1 › natural completion of pause replay stays paused through cleanup and restores the canvas only on Resume (15.5s)
+  ✓   8 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:100:1 › UNIT component returns focus to Resume after same-turn replay cleanup with no active snapshot (1.1s)
+  ✓   9 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for playing (1.0s)
+  ✓  10 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for menu (1.0s)
+
+  10 passed (40.3s)

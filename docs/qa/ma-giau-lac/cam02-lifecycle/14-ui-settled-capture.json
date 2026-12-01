@@ -1,0 +1,430 @@
+{
+  "startedUtc": "2026-12-01T12:57:03.754Z",
+  "finishedUtc": "2026-12-01T12:57:07.661Z",
+  "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575",
+  "flow": "fresh Begin -> mouse Skip -> Escape -> earned CS1 replay -> mouse Skip; no F9, state injection or storage writes from capture script",
+  "minimumSettledWaitMs": 350,
+  "stages": [
+    {
+      "label": "immediate-before-screenshot",
+      "performanceMs": 2636,
+      "phase": "paused",
+      "activeElement": {
+        "tag": "BUTTON",
+        "action": "resume",
+        "text": "Tiếp tục chơi"
+      },
+      "elements": {
+        "screen": {
+          "opacity": "0",
+          "background": "rgba(3, 5, 6, 0.73) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(3, 5, 6, 0.73)",
+          "color": "rgb(232, 224, 207)",
+          "display": "grid",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "mgl-arrive",
+          "animationDuration": "0.21s",
+          "animationDelay": "0s",
+          "animationFillMode": "both",
+          "animationPlayState": "running",
+          "animations": [
+            {
+              "animationName": "mgl-arrive",
+              "currentTime": 0,
+              "startTime": "null",
+              "playState": "running",
+              "pending": true,
+              "timing": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1
+              },
+              "computedTiming": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1,
+                "activeDuration": 210,
+                "currentIteration": 0,
+                "endTime": 210,
+                "localTime": 0,
+                "progress": 0
+              }
+            }
+          ]
+        },
+        "dialog": {
+          "opacity": "1",
+          "background": "linear-gradient(135deg, rgba(22, 25, 24, 0.42), rgba(0, 0, 0, 0) 42%) repeat scroll 0% 0% / auto padding-box border-box, rgba(13, 10, 8, 0.94) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(13, 10, 8, 0.94)",
+          "color": "rgb(232, 224, 207)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "title": {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(241, 238, 229)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "resume": {
+          "opacity": "1",
+          "background": "rgb(232, 188, 125) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgb(232, 188, 125)",
+          "color": "rgb(23, 19, 15)",
+          "display": "flex",
+          "visibility": "visible",
+          "focused": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        }
+      }
+    },
+    {
+      "label": "immediate-after-screenshot",
+      "performanceMs": 2735.5,
+      "phase": "paused",
+      "activeElement": {
+        "tag": "BUTTON",
+        "action": "resume",
+        "text": "Tiếp tục chơi"
+      },
+      "elements": {
+        "screen": {
+          "opacity": "0.659106",
+          "background": "rgba(3, 5, 6, 0.73) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(3, 5, 6, 0.73)",
+          "color": "rgb(232, 224, 207)",
+          "display": "grid",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "mgl-arrive",
+          "animationDuration": "0.21s",
+          "animationDelay": "0s",
+          "animationFillMode": "both",
+          "animationPlayState": "running",
+          "animations": [
+            {
+              "animationName": "mgl-arrive",
+              "currentTime": 100.07699999979502,
+              "startTime": 2623.523000000205,
+              "playState": "running",
+              "pending": false,
+              "timing": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1
+              },
+              "computedTiming": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1,
+                "activeDuration": 210,
+                "currentIteration": 0,
+                "endTime": 210,
+                "localTime": 100.07699999979502,
+                "progress": 0.4765571428561668
+              }
+            }
+          ]
+        },
+        "dialog": {
+          "opacity": "1",
+          "background": "linear-gradient(135deg, rgba(22, 25, 24, 0.42), rgba(0, 0, 0, 0) 42%) repeat scroll 0% 0% / auto padding-box border-box, rgba(13, 10, 8, 0.94) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(13, 10, 8, 0.94)",
+          "color": "rgb(232, 224, 207)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "title": {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(241, 238, 229)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "resume": {
+          "opacity": "1",
+          "background": "rgb(232, 188, 125) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgb(232, 188, 125)",
+          "color": "rgb(23, 19, 15)",
+          "display": "flex",
+          "visibility": "visible",
+          "focused": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        }
+      }
+    },
+    {
+      "label": "settled-before-screenshot",
+      "performanceMs": 3116.4000000003725,
+      "phase": "paused",
+      "activeElement": {
+        "tag": "BUTTON",
+        "action": "resume",
+        "text": "Tiếp tục chơi"
+      },
+      "elements": {
+        "screen": {
+          "opacity": "1",
+          "background": "rgba(3, 5, 6, 0.73) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(3, 5, 6, 0.73)",
+          "color": "rgb(232, 224, 207)",
+          "display": "grid",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "mgl-arrive",
+          "animationDuration": "0.21s",
+          "animationDelay": "0s",
+          "animationFillMode": "both",
+          "animationPlayState": "running",
+          "animations": [
+            {
+              "animationName": "mgl-arrive",
+              "currentTime": 210,
+              "startTime": 2623.523000000205,
+              "playState": "finished",
+              "pending": false,
+              "timing": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1
+              },
+              "computedTiming": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1,
+                "activeDuration": 210,
+                "currentIteration": 0,
+                "endTime": 210,
+                "localTime": 210,
+                "progress": 1
+              }
+            }
+          ]
+        },
+        "dialog": {
+          "opacity": "1",
+          "background": "linear-gradient(135deg, rgba(22, 25, 24, 0.42), rgba(0, 0, 0, 0) 42%) repeat scroll 0% 0% / auto padding-box border-box, rgba(13, 10, 8, 0.94) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(13, 10, 8, 0.94)",
+          "color": "rgb(232, 224, 207)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "title": {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(241, 238, 229)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "resume": {
+          "opacity": "1",
+          "background": "rgb(232, 188, 125) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgb(232, 188, 125)",
+          "color": "rgb(23, 19, 15)",
+          "display": "flex",
+          "visibility": "visible",
+          "focused": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        }
+      }
+    },
+    {
+      "label": "settled-after-screenshot",
+      "performanceMs": 3186.4000000003725,
+      "phase": "paused",
+      "activeElement": {
+        "tag": "BUTTON",
+        "action": "resume",
+        "text": "Tiếp tục chơi"
+      },
+      "elements": {
+        "screen": {
+          "opacity": "1",
+          "background": "rgba(3, 5, 6, 0.73) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(3, 5, 6, 0.73)",
+          "color": "rgb(232, 224, 207)",
+          "display": "grid",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "mgl-arrive",
+          "animationDuration": "0.21s",
+          "animationDelay": "0s",
+          "animationFillMode": "both",
+          "animationPlayState": "running",
+          "animations": [
+            {
+              "animationName": "mgl-arrive",
+              "currentTime": 210,
+              "startTime": 2623.523000000205,
+              "playState": "finished",
+              "pending": false,
+              "timing": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1
+              },
+              "computedTiming": {
+                "delay": 0,
+                "direction": "normal",
+                "duration": 210,
+                "easing": "linear",
+                "endDelay": 0,
+                "fill": "both",
+                "iterationStart": 0,
+                "iterations": 1,
+                "activeDuration": 210,
+                "currentIteration": 0,
+                "endTime": 210,
+                "localTime": 210,
+                "progress": 1
+              }
+            }
+          ]
+        },
+        "dialog": {
+          "opacity": "1",
+          "background": "linear-gradient(135deg, rgba(22, 25, 24, 0.42), rgba(0, 0, 0, 0) 42%) repeat scroll 0% 0% / auto padding-box border-box, rgba(13, 10, 8, 0.94) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(13, 10, 8, 0.94)",
+          "color": "rgb(232, 224, 207)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "title": {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(241, 238, 229)",
+          "display": "block",
+          "visibility": "visible",
+          "focused": false,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        },
+        "resume": {
+          "opacity": "1",
+          "background": "rgb(232, 188, 125) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundColor": "rgb(232, 188, 125)",
+          "color": "rgb(23, 19, 15)",
+          "display": "flex",
+          "visibility": "visible",
+          "focused": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationFillMode": "none",
+          "animationPlayState": "running",
+          "animations": []
+        }
+      }
+    }
+  ],
+  "faults": []
+}

@@ -1,0 +1,341 @@
+{
+  "timestamp": "2026-12-01T14:52:05.116051+00:00",
+  "phase": "PRE21v2 / ROOT SOURCE FREEZE4",
+  "worktree": "C:\\Users\\phamt\\.codex\\worktrees\\b306\\game",
+  "browserRunCount21": 1,
+  "playwrightExit": 1,
+  "formalTestPass": false,
+  "wallMs": 229091,
+  "lastStage": "walk:-14.8,-13.6",
+  "actualError": "Error: stage=walk:-14.8,-13.6; alive and playing\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"p\u001b[7mlaying\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"p\u001b[7maused\u001b[27m\"\u001b[39m",
+  "runtimeFaults": [],
+  "earned": [
+    {
+      "label": "earned:paper-map",
+      "wallMs": 17431,
+      "nativeFrame": 595,
+      "save": {
+        "product": "ma-giau-lac",
+        "version": 1,
+        "state": {
+          "phase": "playing",
+          "completedLandmarks": [],
+          "clues": [
+            "paper-map"
+          ],
+          "checkpoint": "gate",
+          "doors": {
+            "village-gate": {
+              "open": false
+            },
+            "house-front": {
+              "open": false
+            },
+            "pond-house-front": {
+              "open": false
+            },
+            "pond-house-room": {
+              "open": false
+            }
+          },
+          "ghost": {
+            "phase": "exposed",
+            "anchorId": "well-shaft"
+          },
+          "playTimeSeconds": 0,
+          "deathReason": null,
+          "seenCutscenes": [
+            "cs1"
+          ]
+        }
+      }
+    },
+    {
+      "label": "earned:clue-well-youngest",
+      "wallMs": 48836,
+      "nativeFrame": 1691,
+      "save": {
+        "product": "ma-giau-lac",
+        "version": 1,
+        "state": {
+          "phase": "playing",
+          "completedLandmarks": [
+            "well"
+          ],
+          "clues": [
+            "paper-map",
+            "clue-well-youngest"
+          ],
+          "checkpoint": "well",
+          "doors": {
+            "village-gate": {
+              "open": true
+            },
+            "house-front": {
+              "open": false
+            },
+            "pond-house-front": {
+              "open": false
+            },
+            "pond-house-room": {
+              "open": false
+            }
+          },
+          "ghost": {
+            "phase": "exposed",
+            "anchorId": "well-trough"
+          },
+          "playTimeSeconds": 0,
+          "deathReason": null,
+          "seenCutscenes": [
+            "cs1",
+            "cs2"
+          ]
+        }
+      }
+    },
+    {
+      "label": "earned:clue-yard-household",
+      "wallMs": 117266,
+      "nativeFrame": 3407,
+      "save": {
+        "product": "ma-giau-lac",
+        "version": 1,
+        "state": {
+          "phase": "playing",
+          "completedLandmarks": [
+            "well",
+            "communal-yard"
+          ],
+          "clues": [
+            "paper-map",
+            "clue-well-youngest",
+            "clue-yard-household"
+          ],
+          "checkpoint": "communal-yard",
+          "doors": {
+            "village-gate": {
+              "open": true
+            },
+            "house-front": {
+              "open": false
+            },
+            "pond-house-front": {
+              "open": false
+            },
+            "pond-house-room": {
+              "open": false
+            }
+          },
+          "ghost": {
+            "phase": "exposed",
+            "anchorId": "yard-column-west"
+          },
+          "playTimeSeconds": 0,
+          "deathReason": null,
+          "seenCutscenes": [
+            "cs1",
+            "cs2",
+            "cs3"
+          ]
+        }
+      }
+    },
+    {
+      "label": "earned:clue-pond-brothers",
+      "wallMs": 218048,
+      "nativeFrame": 7144,
+      "save": {
+        "product": "ma-giau-lac",
+        "version": 1,
+        "state": {
+          "phase": "playing",
+          "completedLandmarks": [
+            "well",
+            "communal-yard",
+            "pond"
+          ],
+          "clues": [
+            "paper-map",
+            "clue-well-youngest",
+            "clue-yard-household",
+            "clue-pond-brothers"
+          ],
+          "checkpoint": "pond",
+          "doors": {
+            "village-gate": {
+              "open": true
+            },
+            "house-front": {
+              "open": false
+            },
+            "pond-house-front": {
+              "open": false
+            },
+            "pond-house-room": {
+              "open": false
+            }
+          },
+          "ghost": {
+            "phase": "warning",
+            "anchorId": "pond-house-porch"
+          },
+          "playTimeSeconds": 0,
+          "deathReason": null,
+          "seenCutscenes": [
+            "cs1",
+            "cs2",
+            "cs3",
+            "cs4",
+            "cs5"
+          ]
+        }
+      }
+    }
+  ],
+  "latestFailureSnapshot": {
+    "label": "failure:walk:-14.8,-13.6",
+    "wallMs": 229091,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -13.47,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "paused",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7586,
+      "nativeNow": 229142.29999999888,
+      "phase": "playing",
+      "movie": false,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "3c801479-ff5b-424f-a88b-30351a2c57e5",
+        "position": [
+          -14.804768963642198,
+          1.5999999962671831,
+          -13.468979106212808
+        ],
+        "quaternion": [
+          1.5959363334358022e-16,
+          -0.0034073398169952034,
+          -5.437928981478329e-19,
+          -0.9999941950008367
+        ]
+      },
+      "render": {
+        "uuid": "3c801479-ff5b-424f-a88b-30351a2c57e5",
+        "position": [
+          -14.804768963642198,
+          1.5999999962671831,
+          -13.468979106212808
+        ],
+        "quaternion": [
+          1.5959363334358022e-16,
+          -0.0034073398169952034,
+          -5.437928981478329e-19,
+          -0.9999941950008367
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "DEV: x=-14.80 y=1.60 z=-13.47 yaw=360°"
+    ]
+  },
+  "rootRulingRequired": true,
+  "classification": "Not self-arbitrated. Failure immediately after resume click: control DOM phase read paused; subsequent failure snapshot playing. No retry or source/test correction.",
+  "cs6ReachedThisRun": false,
+  "cinematicCapturesThisRun": [],
+  "failureImage": {
+    "file": "21-route-failure.png",
+    "sha256": "a62dcadaf56fe654bf5460bc599a71c4f6b7963fdcca65e79e5bdabec19a34cc",
+    "openedAndViewed": true
+  },
+  "freezeManifestSha256": "8278c5c7a21c3da2b33c87a220cec3e70076ee0a3e7e78157431bdd2248440f5",
+  "sourceReferenceGuard": {
+    "referenceCount": 71,
+    "sourceCount": 49,
+    "mismatches": [],
+    "testUnchanged": true,
+    "referenceUnchanged": true
+  },
+  "testSha256": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+  "old19Files": 31,
+  "old19Changed": [],
+  "testAndRuntimeStopWrite": true,
+  "noGateClaim": true
+}

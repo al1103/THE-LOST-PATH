@@ -1,0 +1,133 @@
+diff --git a/docs/qa/ma-giau-lac/cs6-repair/21-observer-before.spec.ts b/tests/e2e/ma-giau-lac/cs6-route.spec.ts
+index 9f857d0..d8af9b9 100644
+--- a/docs/qa/ma-giau-lac/cs6-repair/21-observer-before.spec.ts
++++ b/tests/e2e/ma-giau-lac/cs6-route.spec.ts
+@@ -7,9 +7,9 @@ import { expect, test, readEarnedSave, readPlayerTelemetry, RealisticNavigator }
+ 
+ const QA = 'docs/qa/ma-giau-lac/cs6-repair';
+ const SELF = 'tests/e2e/ma-giau-lac/cs6-route.spec.ts';
+-const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/18-final-source-manifest.json';
++const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/22-freeze4-before-manifest.json';
+ const sha = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+-const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `19-${name}.json`), JSON.stringify(value, null, 2));
++const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `21-${name}.json`), JSON.stringify(value, null, 2));
+ 
+ function sourceGuard() {
+   const reference = JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) as { files: { path: string; sha256: string }[] };
+@@ -63,8 +63,9 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+   fs.mkdirSync(QA, { recursive: true });
+   const before = sourceGuard();
+   write('guard-before', before);
+-  expect(before.referenceCount).toBe(70);
++  expect(before.referenceCount).toBe(71);
+   expect(before.sourceCount).toBe(49);
++  expect(before.files.filter(file => file.path === SELF)).toHaveLength(1);
+   expect(before.mismatches).toEqual([]);
+   const started = Date.now();
+   const trace: unknown[] = [];
+@@ -235,45 +236,78 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     expect((await readEarnedSave(page)).state.seenCutscenes).toEqual(['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6']);
+     stage = 'capture-actual-CS6';
+     await record('cs6-start');
++    const movieStart = await profileRead(page);
++    const earnedBeforeMovie = await readEarnedSave(page);
++    expect(movieStart.movie).toBe(true);
+     const captures: unknown[] = [];
+-    const add = (a: number[], b: number[]) => a.map((v, i) => v + b[i]);
+-    const captureStart = Date.now();
++    const fixedShots = {
++      A: [-14.825606694, 1.6, -15.688909741],
++      B: [-18.610000017, 1.6, -6.85],
++    };
++    const distance = (a: number[], b: number[]) => Math.hypot(...a.map((value, index) => value - b[index]));
+     const captured = new Set<string>();
+-    while (await page.locator('[data-panel="cutscene"]').isVisible() && Date.now() - captureStart < 65_000) {
+-      const p = await profileRead(page);
+-      expect(p.render.uuid).not.toBe(p.player.uuid);
+-      const a = p.anchors;
+-      const endpoints = {
+-        A: [add(a.lever, [.75, .6, .6]), add(a.lever, [.3, .7, .3])],
+-        B: [add(a.flood, [.8, .3, 1]), add(a.doorway, [.3, .3, 1.2])],
+-        C: [add(a.lamp, [.7, .2, .7]), add(a.lamp, [.2, .3, .4])],
+-      };
+-      for (const [shot, [from, to]] of Object.entries(endpoints)) {
++    const capture = async (shot: string, beforeShot: Awaited<ReturnType<typeof profileRead>>,
++      measurement: Record<string, number>, fixedPosition?: number[]) => {
++      const file = `21-cs6-current-${shot.toLowerCase()}.png`;
++      const target = path.join(QA, file);
++      await page.screenshot({ path: target });
++      const afterShot = await profileRead(page);
++      for (const snapshot of [beforeShot, afterShot]) {
++        expect(snapshot.movie, `${shot}: screenshot stays inside the actual movie`).toBe(true);
++        expect(snapshot.phase).toBe('playing');
++        expect(snapshot.render.uuid, `${shot}: actual cinematic camera`).not.toBe(snapshot.player.uuid);
++        expect(snapshot.torchOn, `${shot}: actual torch state is preserved`).toBe(movieStart.torchOn);
++        if (fixedPosition) expect(distance(snapshot.render.position, fixedPosition), `${shot}: fixed pose`).toBeLessThanOrEqual(.0001);
++      }
++      expect(afterShot.nativeFrame).toBeGreaterThanOrEqual(beforeShot.nativeFrame);
++      captures.push({ shot, file, sha256: sha(target), ...measurement, before: beforeShot, after: afterShot });
++      captured.add(shot);
++      write('captures', captures);
++      console.log(`CS6_ROUTE captured-${shot} nativeFrames=${beforeShot.nativeFrame}-${afterShot.nativeFrame}`);
++    };
++    const captureStart = Date.now();
++    let movieEnd: Awaited<ReturnType<typeof profileRead>> | null = null;
++    while (Date.now() - captureStart < 65_000) {
++      const snapshot = await profileRead(page);
++      if (!snapshot.movie) { movieEnd = snapshot; break; }
++      expect(snapshot.phase).toBe('playing');
++      expect(snapshot.render.uuid, 'A visible movie must use the cinematic camera').not.toBe(snapshot.player.uuid);
++      for (const [shot, position] of Object.entries(fixedShots)) {
+         if (captured.has(shot)) continue;
+-        const delta = to.map((v, i) => v - from[i]);
+-        const relative = p.render.position.map((v, i) => v - from[i]);
+-        const t = relative.reduce((sum, v, i) => sum + v * delta[i], 0) / delta.reduce((sum, v) => sum + v * v, 0);
+-        const error = Math.hypot(...relative.map((v, i) => v - t * delta[i]));
+-        if (t >= .30 && t <= .75 && error < .04) {
+-          const file = `19-cs6-current-${shot.toLowerCase()}.png`;
+-          await page.screenshot({ path: path.join(QA, file) });
+-          captures.push({ shot, file, t, error, before: p, after: await profileRead(page) });
+-          captured.add(shot);
+-          write('captures', captures);
+-          console.log(`CS6_ROUTE captured-${shot} nativeFrame=${p.nativeFrame}`);
+-        }
++        const fixedDistance = distance(snapshot.render.position, position);
++        if (fixedDistance <= .0001) await capture(shot, snapshot, { fixedDistance }, position);
++      }
++      if (!captured.has('C')) {
++        const from = snapshot.anchors.lamp.map((value, index) => value + [.7, .2, .7][index]);
++        const to = snapshot.anchors.lamp.map((value, index) => value + [.2, .3, .4][index]);
++        const delta = to.map((value, index) => value - from[index]);
++        const deltaSquared = delta.reduce((sum, value) => sum + value * value, 0);
++        expect(deltaSquared, 'Only moving shot C uses a nonzero line fit').toBeGreaterThan(0);
++        const relative = snapshot.render.position.map((value, index) => value - from[index]);
++        const t = relative.reduce((sum, value, index) => sum + value * delta[index], 0) / deltaSquared;
++        const error = Math.hypot(...relative.map((value, index) => value - t * delta[index]));
++        if (t >= .30 && t <= .75 && error < .04) await capture('C', snapshot, { t, error });
+       }
+       await frame(page);
+     }
+     expect([...captured]).toEqual(['A', 'B', 'C']);
+-    await expect(page.locator('[data-panel="cutscene"]')).toBeHidden();
++    expect(movieEnd, 'The real movie must finish within the bounded observer window').not.toBeNull();
++    const finished = movieEnd!;
++    expect(finished.movie).toBe(false);
++    expect(finished.phase).toBe('playing');
++    expect(finished.render.uuid, 'Gameplay camera is restored after the movie').toBe(finished.player.uuid);
++    for (const index of [0, 2]) expect(finished.player.position[index]).toBeCloseTo(movieStart.player.position[index], 7);
++    // Standing eye bob settles toward 1.6m on the first gameplay frame after restoration.
++    expect(Math.abs(finished.player.position[1] - movieStart.player.position[1])).toBeLessThanOrEqual(.01);
++    finished.player.quaternion.forEach((value, index) => expect(value).toBeCloseTo(movieStart.player.quaternion[index], 7));
++    expect(await readEarnedSave(page), 'All earned clues, checkpoint and seen IDs survive the movie').toEqual(earnedBeforeMovie);
+     await record('cs6-finished');
+     expect(runtimeFaults).toEqual([]);
+-    result = { status: 'PASS', captures, wallMs: Date.now() - started };
++    result = { status: 'PASS', captures, movieStart, movieEnd, earnedBeforeMovie, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+   } catch (error) {
+     result = { status: 'FAIL', stage, error: String(error), lastTarget, latestTelemetry, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+     try { await record(`failure:${stage}`); } catch (probeError) { result.probeError = String(probeError); }
+-    try { await page.screenshot({ path: path.join(QA, '19-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
++    try { await page.screenshot({ path: path.join(QA, '21-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
+     throw error;
+   } finally {
+     const after = sourceGuard();

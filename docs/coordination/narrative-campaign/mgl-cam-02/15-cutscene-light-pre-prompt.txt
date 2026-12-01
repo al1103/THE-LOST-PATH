@@ -1,0 +1,2475 @@
+Bạn là Claude reviewer độc lập, tools tắt, chỉ nhận xét không sửa tệp. Review ĐÚNG CAM02-LIGHT-01: sửa visibility của owned geometry materials tách khỏi nguồn sáng/beam hiện có, không sửa framingCS6. Đầu vào proposal và toànsource liênquan ở dưới. Chỉ ra ambiguity/rủiro/thiếutest, kết luận một dòng PASS hoặc BLOCKED cho bản hiện tại. Đừngcoi scopedPASS làvisual/Gate; không nhậnảnh. Cần exactrestoration/scenegraph/ancestorvisibility/disposal vàkhôngfakeillumination.
+
+# CAM02-LIGHT-01 — Giữ đèn pin thật khi chỉ ẩn hình học FPS trong cutscene
+
+## Phần xin PRE và chủ sở hữu
+
+Sửa hẹp độc lập trước CS6 camera:04 chỉ `src/ma-giau-lac/flashlight/index.ts` và `flashlight.test.ts`;05 chỉ test browser mới `tests/e2e/ma-giau-lac/cutscene-light.spec.ts` và QA artifacts;00 config/docs theolease. Không đổi main/contracts/world/AI/door/save/trigger/UI. Chỉ worktree b306; maincheckoutSTOPWRITE, không commit/merge/release. PRE12 audit07 đãSTOPWRITE, nguồn49src/67freeze2 khôngđổi.
+
+## Bug và ràng buộc đã có
+
+Spec CAM02 yêu cầu chỉ ẩn tay/vỏđèn FPS, không ẩn nguồn sáng/beam thật hoặc bậtđèn/đổi pin/đổi aim. Source current flashlight:update đặt group.visible=false khi presentingCutscene; spotlight, target, dustbeam đều ở dưới group/lens; enabled còn phụ thuộc group.visible. Audit07 probe hàm on/full vàweak đều thấy light=false/intensity0/beamfalse. Đây là lỗi cần sửa, không dùng để hợp thức hóa CS6 framing/ánh sáng chưa đạt.
+
+## Cách sửa tối thiểu sau RED
+
+- Giữ cấu trúc scenegraph, lens/spotlight/target/beam thuộc đúngcameraFPS như cũ. Không reparent hoặc aim theo camera phim, không nguồn sáng giả, không clone/thêm material/texture/light, không tăng intensity/ambient hoặc sửa clipBeam/contactPose.
+- group.visible theo phaseallowed đang có (khácmenu/ending/dead), bỏ riêng điều kiện presentingCutscene. enabled vẫn theo group phaseallowed + torch.on + charge thực. Phim/replay không mutate torch hoặc charge/cells/toggledAt/replacedAt, giữ công thức intensity420*charge^.65.
+- Chỉ ẩn owned materials dùng cho hình học tay/vỏ/lensglass bằng material.visible=false, loại trừ beamMaterial độc lập. Mọi geometry vẫn ở transform/collider/hull cũ. Lens Object3D, spotlight vàbeam giữ ancestor visibility bình thường. Postgame đang dùng depth từ beauty, không override-material pass nào được thêm; đây là cách ẩn rendering geometry không cắt subtree light.
+- Lúc bắtđầu trìnhbày snapshot đúng visible banđầu của cácowned materialtrừbeam mộtlần, giữ qua mọi frame; khi presentingfalse restore từnggiá trị chínhxác vàclearsnapshot, không bật mặcđịnh material từngđược ẩn. Không sửa mesh.visible nên cờ mesh prehidden giữ nguyên. Lặp true/true/false và hai chu kỳ không ghiđè snapshot. Menu/dead/ending vẫn giấu group/light theo phép tính phase nên restorematerials không làm sáng phasecấm. Dispose khi đangpresenting vẫn removegroup/lighttắt/resourcesdispose đúngmộtlần.
+- Không mởrộng API hoặc điều chỉnh thuật toánpose/time; mọi beam/lenspose/clipping/photometry bằng trạng thái thật ở context và pipeline đang có.
+
+## Thứ tự và kiểm tra
+
+1. QA05 viết testbrowser earnedflow: Begin→skipCS1→clickcanvas→F bậtđèn→Escape→replayCS1. URL profile1 cósẵn chỉ để ĐỌC scene/camera/light/material/beam; không monkeypatch/nội bộ/seedstate/save. Probe phải xácminh objectnamesduynhất; game vẫn thật renderer/composer/camerafilm/flashlight. Chụp actualgameon/off; không tắt animation/hideworld/đổi rig state từscript. Trướcfix assert light vẫn sáng trongreplay phải RED, giữ log, không đổi helper/assertion đểxanh.
+2.04 thêmunitRED rồifixhai tệp. Unit bao phủ playing+paused, on/full/weak/off/zerocharge, ancestor visibility/light/beam vàgetLensPose trước/trong/sau; snapshotrestorematerialfalse vàmeshfalse, lặpnhiềuframe/2chu kỳ; forbiddenphasesnoresurrection; beamclippingoccluder vàdisposal đangactive. Đảm bảovậtliệuworldkhôngđổi vàkhôngnewresource/scenegraphmutation. Không ép weakcharge tronggameplay để gọi bằngchứng visual; weak/unit tách rõ.
+3.04 chạy unit targetedGREEN vàfulltypecheck/npmtest/UIchecker/build/diffcheck, readback/hashguard, STOPWRITE. Rootchạy independentfullchecks/reviewdelta;05source/testsSTOPWRITE→freeze3.
+4.05 browserGREEN cùngearnedflow/actualF, lightpose/quaternion/intensity trước vàtrongphim bằngnhau khi paused, torchonkhôngbịphim tắt; mesh-materialhìnhhọcẩn/restoređúng, beamthậtgiữnguyênclip. Skip/replaypaused, focus/pose/canvas vàsavekhôngđổi. Lặp torchFoff thật thìmovie khôngtựbật. Profile read khôngphải fixturestate. Chụp phimontorch/offtorch vàrestoredgameplay, ghihash/pose/state/ảnh; root/05phảimởxem, khônggửiảnhClaude. Thiếuvisualproofweak/CS6tối/raycast ghiunknown, khôngkếtluận toàn8shotđạt.
+5. Rerun7lifecycle+3UIcomponent và targetedlight tests trênsamefreeze; existing2closepromptfailđãbaseline giữclassification. KhôngphảiGate/release. Nếunguồnđổi trongtest,cầnfreeze+lượtkiểmtra phùhợpmới; khôngrevertwriterkhác.
+
+## Tiêu chí nghiệm thu phầnLIGHT01
+
+- RED thực tế→GREEN cho lỗi tắtlight khi presenting, unit vàactualbrowseron/off; khôngchỉtestpropertylight.visible nếuancestorgroupvẫnbịẩn.
+- Geometryrenderẩntrongphim vàrestoređúngflags, spotlight/beamthật giữpose/hướng/charge/cườngđộ/clipping nhưtrướcphim, khônghồi/tụt pin khi paused. Khôngresurrectnguồnsáng trongmenu/dead/ending hoặcdispose.
+- Fullchecks source ổnđịnh, reviewđộc lập scoped, actualcaptures đãmởxem. Phầnnày khôngkýCS6A/B/C, fallback, ánhsángmọistate, diễnbiếntruyện hoặcGate.
+
+## Không nằm trong phần
+
+Khôngsửa A/B/Ccamera, fallback, bridge/door state, missionreceipt/CS8/legacy/safe-window, outline/narrative/audio/CSS. Nếuđềxuấtnàykhôngđủhoặcmởscopekhác, cầnPREmới trướcwrite.
+
+
+SPEC CURRENT
+# MA GIẤU — LẠC: đặc tả cutscene mở đầu tám màn
+
+- **Task:** `MGL-CAM-02`; Lead `01`; ngày 2026-12-01.
+- **Trạng thái:** Đặc tả thiết kế sau Claude PRE; chưa triển khai runtime, scene, UI, âm thanh hoặc tài sản nghe nhìn; chưa ký Gate.
+- **Outline nguồn:** `docs/coordination/narrative-campaign/mgl-cam-02/outline-v2-recovered.md`, SHA256 `d47ffbb819b004f15d0ec4e9c1a88191bece8a16db1142550b7879c80ba3141f`.
+- **Review nguồn:** Claude PRE Exit `0`, kết luận `PASS`, lưu tại `docs/coordination/narrative-campaign/mgl-cam-02/02-cutscene-outline-v2-recovered-pre-review.md`.
+- **Baseline giữ nguyên:** campaign `2026-11-30-ma-giau-lac-campaign.md` SHA256 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`; narrative `2026-11-30-ma-giau-lac-narrative.md` SHA256 `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`.
+
+## 1. Phạm vi, nguồn và thứ tự ưu tiên
+
+Đặc tả này chuyển outline CAM-02 v2 thành yêu cầu thiết kế có thể bàn giao. Nó mô tả lifecycle trình bày, ranh giới thông tin, pose, hành vi khi bỏ qua, replay, save/Continue/Retry và vai trò của tám cutscene (`CS1`–`CS8`). Các cutscene là cinematic realtime từ cảnh 3D và pipeline offline của game; không phải video/ảnh dựng ngoài hoặc tài nguyên tải mạng.
+
+Thứ tự ưu tiên là `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/QUALITY-GATES.md`, narrative nền, campaign CAM-01, rồi đặc tả này. Khi một yêu cầu cinematic xung đột với luật cửa, ma, save, đèn pin, dispose, offline hoặc công bằng, luật nền được giữ và cutscene phải đổi cách trình bày.
+
+Đặc tả này không tạo `StoryClueId`, `CheckpointId`, trường save, cờ đã xem, API, tọa độ shot, layer renderer, vật liệu, asset âm thanh, câu thoại/phụ đề literal hay logic gameplay mới. Các phần đó chỉ được chốt trong PRE riêng của `02`, `03/07`, `04`, `06` và khi cần `01/09`.
+
+## 2. Nguyên tắc chung cho mọi cutscene
+
+### 2.1. Điều kiện mở và thông tin được phép
+
+Mỗi cutscene chỉ tự phát một lần khi nhiệm vụ chính tương ứng vừa được mở trong một lượt chơi mới. Việc người chơi đi sớm vào địa hình, đứng gần đạo cụ, Retry hoặc Continue không tự mở phim. `CS1` gắn với lần bắt đầu lượt mới sau khi nhiệm vụ đầu tiên đã mở; không chạy ở menu.
+
+Nhiệm vụ được mở theo điều kiện campaign. Mở nhiệm vụ là sự kiện tiến trình hợp lệ, khác với việc người chơi đi vào khu vực. Cutscene không được mở nhiệm vụ sau, nhận giấy, cấp clue, ghi checkpoint tương lai, hoàn tất tương tác, mở cửa/cầu, thay trạng thái ma, thay trạng thái săn hoặc chuyển phase kết thúc.
+
+Mỗi phim chỉ dùng thông tin người chơi đã được phép biết tại đầu nhiệm vụ đó. Camera không đọc hộ giấy của nhiệm vụ đang bắt đầu, không zoom texture để lộ chữ tương lai, không nhìn xuyên cửa/tường, không dò vị trí ma và không đặt người xem sau vật che để biến góc quay thành radar. Phụ đề tiếng Việt và kênh xem lại chỉ chứa phần nội dung đã mở; bỏ qua không làm mất quyền xem lại. Không liệt kê nội dung các màn tương lai và không biến cutscene thành vật chứng thứ tư.
+
+### 2.2. Camera, pose và viewmodel
+
+Khi trigger, hệ thống chụp lại pose chơi thực tế: vị trí, hướng nhìn, góc nhìn và tư thế đứng/cúi. Pose này có hiệu lực dù người chơi tới từ đường tắt, nhìn ngược, đang cúi hoặc đang ở hướng khác với hướng cinematic. Camera trình bày là camera riêng; nó không thay camera dùng cho frustum, visibility và đánh giá công bằng của AI.
+
+Trong lúc camera trình bày khác góc FPS, chỉ hình học viewmodel tay và vỏ đèn pin được ẩn theo visibility đã chụp trước đó. Không ẩn world, ma, vật cản, nguồn sáng hoặc beam thật; không dựng beam giả để cứu shot. Khi hết, skip, replay hoặc lỗi, visibility của viewmodel phải trở lại đúng giá trị trước phim trước khi gameplay tiếp tục. Cơ chế layer/renderer cụ thể thuộc PRE của `02/04`.
+
+Cutscene không teleport người chơi, đổi hướng đầu, đổi tư thế, đổi vị trí spawn hoặc đặt camera trình bày thành vị trí gameplay. Kết thúc và bỏ qua đều trả đúng pose đã chụp. Chuyển động chủ yếu là camera; chỉ được dùng cosmetic không tác động gameplay như bụi hoặc ánh đèn đã có trong cảnh. Không di chuyển ma, vật cản, cửa, cầu hoặc đạo cụ để làm đẹp.
+
+Mỗi shot chính và fallback cục bộ phải được kiểm bằng pipeline gameplay thật ở nguồn ổn định. Bằng chứng phải ghi source hash, pose vào/ra, cửa/cầu, trạng thái đèn pin, tình trạng pin và hướng beam. `03/07` kiểm tra không xuyên hình học, không lộ actor hoặc giấy ngoài ranh giới, và kiểm cả trường hợp thiếu sáng thật. Không tự bật đèn pin, đổi pin, dời beam, tăng ambient/studio, dựng ánh sáng thay thế hoặc chấp nhận khung đen để che lỗi. Fallback chỉ thay đúng shot hoặc cận không hợp lệ, giữ nguyên vai trò thông tin, và phải qua PRE riêng; không dùng một fallback chung để che lỗi nhiều cảnh.
+
+Toàn bộ phim giữ phong cách toon/graphic-novel kinh dị của game: viền mực toàn cảnh, cel-shading phẳng, chiaroscuro, đèn pin/đèn dầu thật và palette sepia → đen. Không rung mạnh, flash, strobe, giật FOV hoặc chuyển động gây khó chịu. Reduced-motion dùng góc tĩnh hoặc crossfade thay pan/orbit mạnh nhưng vẫn giữ nội dung, pose và skip tức thì.
+
+### 2.3. Giữ input, đồng hồ và nguy hiểm
+
+Chỉ vào phim khi gameplay đã giao quyền trình bày hợp lệ và không có reader, pause hoặc modal khác giữ input. Nếu điều kiện chưa hợp lệ, không giữ người chơi trong vòng chờ; gameplay tiếp tục theo trạng thái trước đó hoặc yêu cầu thao tác hợp lệ theo hợp đồng runtime. Replay cũng phải có quyền trình bày riêng, không chồng lớp và không tự unpause ngữ cảnh cũ.
+
+Trong toàn bộ thời gian giữ input gameplay, dừng đồng bộ simulation và mọi đồng hồ gameplay đã tồn tại: di chuyển/quan sát ma, relocation, bắt giữ, cảnh báo, playtime, pin/sạc/thay pin và survival timer. Chỉ đồng hồ trình bày/cosmetic được chạy. Camera không làm ma đổi chỗ, không kéo dài thời gian bị nhìn, không tiêu ba giây cảnh báo, không hồi pin và không xóa lượt săn.
+
+Trước khi vào phim, khi skip, khi kết thúc và khi lỗi, phải clear held input và tiêu thụ input dùng để skip. Phím giữ hoặc sự kiện dồn không được lọt thành đi, mở cửa, peek, bật đèn, đọc giấy hoặc chọn tên khi phim đóng. Q-peek, E, F và tương tác cửa tuân hợp đồng `02`; cutscene không tự toggle hoặc lưu phím. Focus UI/gameplay được trả trước khi nguy hiểm resume.
+
+Phim có thao tác skip bằng bàn phím và nút UI từ khung hình đầu tiên, không logo chặn, không chờ xác nhận lần hai. Skip ở đầu, giữa hoặc cuối đi cùng đường hoàn trả pose, input, visibility và phụ đề. Audio/cue/listener/camera tạm của phim dừng sạch khi skip hoặc kết thúc, không để phụ đề hay cue phim đè gameplay.
+
+### 2.4. Retry, Continue, save và replay
+
+Mỗi nhiệm vụ chỉ có một lần tự phát trong lượt chơi. Xem hết hoặc bỏ qua đều không tự phát lại. Retry/Continue không ép xem phim đang dở, không phát lại phim của nhiệm vụ đã mở và không xếp chuỗi phim để bù cho save cũ hoặc tiến trình đã qua nhiều mốc.
+
+Save/đóng game giữa phim phải phục hồi tiến trình gameplay hợp lệ, không lưu camera cinematic thành pose người chơi, không làm mất nhiệm vụ và không tạo vòng lặp tự phát khi Continue. Eligibility, seen flags, migration, checkpoint và tương thích save cũ do `02` chốt trong PRE contracts; không đặt tên field hoặc thuật toán ở đây. Khóa `ma-giau-lac-save-v1`, discriminator và version nền giữ nguyên.
+
+Replay chỉ do người chơi chọn sau khi phần tương ứng đã mở. Replay không tiến nhiệm vụ, cấp clue, đổi đáp án, mở cửa/cầu, làm sống lại săn hoặc tính là đã vượt cổng. Replay chịu cùng luật pause, skip, pose, viewmodel, thông tin, offline và dispose; không thể dùng để dò nội dung tương lai.
+
+## 3. CS1 — Cổng và tiếng đếm chưa rõ
+
+- **Trigger:** Nhiệm vụ 1 vừa mở trong lượt mới, trước hướng dẫn gameplay đầu tiên; không ở menu, Retry, Continue hoặc khi chỉ đứng gần cổng.
+- **Mục tiêu trình bày:** Dẫn mắt từ bánh xe kéo gãy và mép họa đồ tới cổng tre, đèn dầu và khoảng ngõ tối. Nhịp mục tiêu 12–15 giây, không bay qua toàn làng.
+- **Thông tin được phép:** Chỉ gợi có lối vào xóm và dấu hiệu có trẻ. Không lộ ba giấy, họ/tên trẻ, nước dâng, nhà ao, miếu, đáp án hoặc vị trí ma.
+- **Đạo cụ/hành động:** Dùng xe kéo, họa đồ, cổng tre mục và đèn dầu thật. Camera không cầm họa đồ hộ An, không mở cổng hoặc biến một đạo cụ thành tương tác đã hoàn tất.
+- **Pose và kết thúc:** Vào/ra từ pose spawn thực tế; không xoay người chơi về giấy hoặc đưa qua cổng. Sau phim/skip đi vào nhịp hướng dẫn đi/nhìn/bật đèn/E theo gameplay; không săn và không lọt input.
+- **Kiểm tra:** Đạo cụ cũ nhìn rõ trong palette game, không bật đèn pin hộ và không có chữ tương lai trong khung. Fallback nếu cần vẫn chỉ là cận môi trường cùng vai trò và phải giữ ranh giới tiết lộ.
+
+## 4. CS2 — Mặt giếng và khoảng trống bên kia
+
+- **Trigger:** Nhiệm vụ giếng mở sau màn 1; không mở chỉ vì đi sớm tới giếng. Cutscene không thay cơ hội tutorial nhìn ma ở vòng giếng.
+- **Mục tiêu trình bày:** Từ dải vải tới gờ giếng đá mòn và khoảng trống đối diện, gợi có người chờ trong nơi trống. Nhịp mục tiêu 10–12 giây.
+- **Thông tin được phép:** Cho biết có vật cần kiểm tra ở giếng nhưng chưa nói Cò/em út, họ, tên, nhà ao hoặc lũ trước khi nhận giấy. Không đưa hình ảnh chết chóc từ trong giếng.
+- **Đạo cụ/hành động:** Đá giếng, dải vải, bóng tối và hình gấp dưới gờ ở mức không đọc được chữ. Không di chuyển ma, dựng bóng giả, đưa giấy vào vùng tương tác hoặc dùng hướng âm làm radar.
+- **Pose và kết thúc:** Giữ pose lúc nhiệm vụ mở, kể cả còn ở đoạn ngõ; không đặt An vào vành giếng. Xem hết/skip không nhận giấy, không tính tutorial và không bật săn; màn 2 vẫn nonlethal.
+- **Kiểm tra:** Không xuyên đá, nước hoặc che khuất; sau skip tutorial giếng và fallback trước đình vẫn hoạt động. Đèn pin, pin và thiếu sáng phải được kiểm bằng trạng thái thật.
+
+## 5. CS3 — Sân đình trống nhưng có hai lối lui
+
+- **Trigger:** Màn 2 hoàn tất, nhiệm vụ 3 mở tại ranh giới hợp lệ; không mở vì có CPwell hoặc đứng sớm ở đình.
+- **Mục tiêu trình bày:** Khung thấp cho thấy mép sân và hiên, dịch ngang ngắn gợi hai lối thông, kết ở tờ giấy chưa đọc. Nhịp mục tiêu 12–15 giây; không cho toàn graph từ trên cao.
+- **Thông tin được phép:** Chỉ dùng điều đã biết ở giếng. Không đọc hộ họ Trần/họ Lê hoặc nhà ao từ giấy thứ hai, không chỉ vị trí ma hay hướng chạy đầy đủ.
+- **Đạo cụ/hành động:** Dùng cột bê tông mốc, hiên, sân và tờ tìm trẻ thật. Không diễn lượt săn, đặt ma vào shot hoặc cho actor chạy khi simulation dừng.
+- **Pose và nguy hiểm:** Vào/ra tại ranh giới mở nhiệm vụ. Nếu trạng thái có cảnh báo đang được bảo toàn, thời gian còn lại đi qua phim không đổi. Cảnh báo 5 m/3 giây là gameplay sau khi trả điều khiển, không phải thời lượng phim.
+- **Kiểm tra:** Hai khoảng thoáng tồn tại trong góc hợp lệ, không xuyên cột và không đọc chữ giấy. Kiểm snapshot đồng hồ, bốn điểm mẫu/frustum và việc cue phim không lẫn cue săn.
+
+## 6. CS4 — Đường thẳng đã sập
+
+- **Trigger:** Nhiệm vụ ngõ sau đình mở sau giấy đình, ở ranh giới hợp lệ và ngoài một lượt săn đang hoạt động; tới ngõ sớm không phát.
+- **Mục tiêu trình bày:** Từ mảng tường sập tới khe sáng hẹp giữa hai sân rồi dừng trước cửa ván. Nhịp mục tiêu 10–12 giây, đặt bài toán đường vòng thay vì đưa lời giải.
+- **Thông tin được phép:** Có thể định hướng nhà họ Trần bên ao theo điều đã biết từ giấy đình. Chưa nêu tên hai anh em, kể đủ nguyên nhân lũ hoặc đọc cận giấy ao.
+- **Đạo cụ/hành động:** Tường sập, chân cột, cửa ván và dấu nước là vật thật. Không mở cửa, gỡ chốt, hoàn tất shortcut hoặc dùng tiếng bước chân giả để chỉ vị trí ma.
+- **Pose và kết thúc:** Giữ pose lúc nhiệm vụ mở dù người chơi đi từ tuyến tắt; không đặt trước cửa hoặc xoay sẵn về đường đúng. Skip không cấp checkpoint hiên nhà ao, không đánh dấu đã dùng Q.
+- **Kiểm tra:** Mesh/collider/occluder của tường, cửa và khe phải trùng nhau. Sau skip người chơi vẫn tự chọn tuyến hợp lệ, không bị ép bấm Q hoặc chờ camera.
+
+## 7. CS5 — Ngưỡng cửa căn nhà bên ao
+
+- **Trigger:** Nhiệm vụ nhà ao mở sau khi tìm được đường tới hiên; không phát chỉ vì đứng trước nhà từ sớm.
+- **Mục tiêu trình bày:** Từ chân cột/đế đá có dấu cũ tới ánh đèn dầu gian ngoài, dừng ở mép cửa dẫn vào bóng tối gian trong. Nhịp mục tiêu 15–18 giây; không thay việc tự mở hai gian và đọc giấy.
+- **Thông tin được phép:** Củng cố nhà họ Trần bên ao và dấu nước. Chưa đọc Văn Lộc/Văn Lâm, giấy thứ ba hoặc khẳng định đầy đủ diễn biến nước lên; không dựng trẻ chết dưới phản.
+- **Đạo cụ/hành động:** Dùng cột bê tông mốc, đế đá loe, mái xà tối, bàn thờ và đèn dầu trong góc hợp lệ. Không di chuyển cửa/bàn thờ, đưa người chơi vào phòng hoặc tự bật đèn/thay pin.
+- **Pose và kết thúc:** Giữ pose hiên, hướng nhìn/cúi và trạng thái đèn pin thật. Skip không ghi đã đọc giấy ao hay completed pond; chính sách lớp đọc an toàn của CAM-01 vẫn áp dụng.
+- **Kiểm tra:** Không xuyên tường/cửa đóng để thấy bàn thờ hoặc phản. Fallback ngoài hiên chỉ dùng khi đã được 03/07 PRE; không rò tên từ texture, không lọt input cửa/giấy khi trả gameplay.
+
+## 8. CS6 — Nhìn lại căn nhà bị bỏ sót
+
+- **Trigger:** Nhiệm vụ bến ao mở sau đủ ba giấy, hết săn và ranh giới nhà → bến hợp lệ; tới bến sớm không phát. Đi tắt hợp lệ không buộc quay lại điểm dựng phim.
+- **Mục tiêu trình bày:** Nhịp mục tiêu 12–18 giây, gồm ba cận độc lập nối bằng cut hoặc crossfade, không dùng một pan/drone liên tục.
+- **Cận A:** Chốt/cầu ở đúng trạng thái thực. Cho thấy điều kiện đường đi hiện tại mà không hạ cầu, mở cửa hoặc thay hình học.
+- **Cận B:** Dấu nước và cửa gian ngoài nhà ao. Gợi căn nhà bị bỏ sót mà không đọc giấy, không lộ chữ tương lai và không nhìn xuyên gian trong.
+- **Cận C:** Đèn dầu và mép lối sang miếu. Mở câu hỏi về bờ miếu mà không chỉ đường bằng radar, không dựng ma hoặc trẻ mới.
+- **Thông tin được phép:** Giữ sự thật nền rằng người lớn lo đưa người ra đình, tưởng hai anh em đi cùng; Cò vẫn trốn và chờ. Không thêm thuyền sơ tán, thủ phạm, ác ý của anh, tên mới hoặc vật chứng thứ tư. Dư âm có phụ đề readable-without-audio nhưng câu chữ/giọng cụ thể phải qua review riêng.
+- **Fallback và kiểm tra:** Mỗi cận có fallback cục bộ cùng vai trò, không fallback chung. `03/07` đo A/B/C trên hình học thật với cửa/cầu, actor/occluder, F-off, pin yếu và beam khác hướng. Nếu primary hoặc fallback không hợp lệ hoặc thiếu sáng thật, track bị chặn và phải đổi shot rồi PRE lại; không dời công trình, xuyên tường hoặc bắt chờ.
+- **Pose và kết thúc:** Không xoay đầu An theo từng cận, không đổi vị trí player, không bật đèn/thay pin. Skip giữa cận trả pose, focus và viewmodel trước resume. Không có điều kiện nghe/xem/xác nhận/camera để qua bờ miếu.
+
+## 9. CS7 — Bài vị chưa có lời đáp
+
+- **Trigger:** Nhiệm vụ miếu mở sau màn 6 bằng tuyến hợp lệ, trước giao diện chọn tên; không phát vì thăm miếu sớm, chọn sai hoặc Retry.
+- **Mục tiêu trình bày:** Từ chân bàn/đèn dầu tới vùng tên đã mất nét trên bài vị, rồi giữ một khoảng yên. Nhịp mục tiêu 10–12 giây, tạo quyết định chứ không đưa lời giải.
+- **Thông tin được phép:** Chỉ nhắc ở mức cần tìm đúng đứa đang trốn. Không phục hồi chữ, không hiện ba lựa chọn, không tô đáp án, không ghép journal thành lời giải và không phát câu gọi đúng.
+- **Đạo cụ/hành động:** Bài vị mất nét và đèn dầu thật; không đổi nét theo tiến trình, dựng mặt trẻ, đổi ma hoặc đổi đường săn.
+- **Pose và kết thúc:** Giữ pose bờ/sân miếu, không đưa An vào reach bài vị hoặc quay đầu trực diện. Chọn tên chỉ mở do tương tác gameplay sau khi focus và input trở lại.
+- **Kiểm tra:** Không có full name trong khung, phụ đề hoặc âm thanh. Ba tên sau phim dùng cùng readiness và luật săn; phim không mở cổng hay tạo trạng thái đã giải.
+
+## 10. CS8 — Lối đã mở, người chơi vẫn phải bước qua
+
+- **Trigger:** Nhiệm vụ lối ra mở sau khi gọi đúng tên và resolved hợp lệ; cửa thoát đã mở bằng gameplay. Không kích khi chỉ thăm cổng, chọn sai hoặc Continue.
+- **Mục tiêu trình bày:** Từ đèn dầu trên lối tới cổng thoát mở nhìn từ trong xóm. Nhịp mục tiêu 10–12 giây, yên hơn sau khi tiếng đếm chấm dứt; chỉ xác nhận đường đi.
+- **Đạo cụ/hành động:** Cổng và đường ở trạng thái đã mở thật. Không diễn lại mutation mở cổng, đuổi ma, tạo săn trả đũa hoặc dựng bóng đe dọa mới.
+- **Thông tin được phép:** Có thể cho cảm nhận khoảng yên sau kết quả đúng. Không phát lời đáp cuối, màn kết hoặc thông báo đã thoát trước khi player thật qua trigger cổng.
+- **Pose và kết thúc:** Trả pose tại miếu hoặc vị trí thực lúc nhiệm vụ 8 mở; không dịch chuyển, quay đầu về cổng hoặc lưu camera shot thành spawn. Qua phim/skip, player vẫn phải tự đi qua cổng.
+- **Kiểm tra:** Camera shot, replay và save/reload không tính là vượt cổng. Không cổng tự đóng, cue săn mới, ending sớm hoặc nhiệm vụ sau.
+
+## 11. Delta CAM-01 và ranh giới không thay đổi
+
+CAM-02 thêm lớp trình bày tự động khi tám nhiệm vụ mở; không thay điều kiện hoàn tất, quyền khám phá sớm, thứ tự ba giấy, lựa chọn tên, retry, săn hoặc ending của CAM-01. `CS2` không tính tutorial nhìn ma; `CS3` không dùng thời lượng phim làm cảnh báo; `CS5` không đọc hộ giấy thứ ba; `CS7` không giải hộ tên; `CS8` chỉ sau resolved và vẫn chờ người chơi qua cổng thật.
+
+CAM-02 mở rộng chính sách an toàn khi giữ input cho cả cutscene: pause mọi clock gameplay, clear input, trả focus/pose/viewmodel, skip tức thì, replay phần đã mở và không auto-queue từ save cũ. Nhịp phát hiện bến được cung cấp lần đầu bằng `CS6` khi nhiệm vụ bến mở, có kênh xem lại và không gate nghe/xem/camera.
+
+Các mục tiêu 10–20 giây mỗi cảnh và 40–60 phút chiến dịch chỉ là mục tiêu chưa đo. Không kéo dài gameplay bằng chờ phim, đi lại hoặc thoại thừa; không dùng đặc tả này để chứng minh thời lượng.
+
+## 12. Bàn giao theo lease và tiêu chí nghiệm thu
+
+1. `02` phải PRE riêng contracts/runtime cho eligibility, pause, camera restore, skip, checkpoint, replay, migration, Q-peek và xử lý save cũ trước khi viết consumer. Không nhồi tám nhịp vào ba `LandmarkId` hay tự mở rộng save.
+2. `03/07` phải PRE và đo từng primary/fallback; `CS6` bắt buộc đo A/B/C riêng trên hình học và ánh sáng thật. Không dùng ảnh cũ, mockup, video dựng hoặc render ánh sáng khác game.
+3. `04` phải PRE cho UI skip, phụ đề, replay, focus, reduced-motion và visibility viewmodel; nhãn phím cụ thể chưa được chốt ở đặc tả này.
+4. `06` phải PRE cho audio offline, cue, phụ đề khi tắt tiếng và lifetime/dispose; câu chữ/giọng dư âm CS6 phải được `01/09` review riêng trước sản xuất.
+5. Sau khi source ổn định, `05` thử tám trigger tại mission thật, early terrain, skip đầu/giữa/cuối, tắt tiếng, reduced-motion, nhìn ngược/cúi, đường tắt, Retry/Continue, save giữa phim, replay và các nhánh sai/chết. `07` kiểm hình học/graph; `08` ký Gate độc lập. Đặc tả này không thay chữ ký đó.
+
+Nghiệm thu chung phải so snapshot trước/sau từng phim: pose player, clue/checkpoint/đáp án, ma, cửa/cầu, pin và mọi đồng hồ gameplay không đổi ngoài quyền trình bày được duyệt. Không có auto-queue, spoiler, modal chồng, sai focus, input lọt, cue săn giả, lộ tên, ending sớm hoặc thiếu cleanup. Runtime phải offline dưới `file://`; mọi camera/listener/audio/asset tạm phải dispose sạch.
+
+Đối với tài liệu này, typecheck, unit test và UI checker chỉ xác nhận nền mã không hỏng. Chưa có E2E cutscene, ảnh shot mới, audio hoàn chỉnh, số đo thời lượng hoặc Gate PASS.
+
+
+FILE src/ma-giau-lac/flashlight/index.ts SHA256 568c95d79251af5317e607b9445aaee90d8aa8c49f64fbc3e1746b31f853d9a0
+import * as THREE from 'three';
+import { ConvexHull } from 'three/addons/math/ConvexHull.js';
+import type { FlashlightContext, FlashlightRig } from '../contracts';
+import { agedPaint, curledFinger, fingerNail, loft, roundedHardware, thumbSkin } from './geometry';
+
+export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.Scene): FlashlightRig {
+  const group = new THREE.Group();
+  group.name = 'mgl-right-hand-torch-rig';
+  group.position.set(0.285, -0.235, -0.53);
+  group.rotation.set(0, 0, -0.13);
+  camera.add(group);
+  if (!camera.parent) scene.add(camera);
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const paint = agedPaint();
+  const toonSteps = new Uint8Array([85, 165, 240]);
+  const toonRamp = new THREE.DataTexture(toonSteps, toonSteps.length, 1, THREE.RedFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.needsUpdate = true;
+
+  const matte = (color: number, options: THREE.MeshStandardMaterialParameters = {}) => {
+    const { roughness: _r, metalness: _m, ...toonOptions } = options;
+    const base = new THREE.Color(color);
+    const material = new THREE.MeshToonMaterial({
+      color,
+      gradientMap: toonRamp,
+      emissive: base.clone().multiplyScalar(0.12),
+      ...toonOptions,
+    });
+    materials.add(material);
+    return material;
+  };
+  const skin = matte(0x9a7156);
+  const nail = matte(0xa38268);
+  const metal = matte(0x66543e);
+  const body = matte(0x765f43, { map: paint });
+  const rubber = matte(0x3f362d);
+  const sleeve = matte(0x4d392b);
+  const seam = matte(0x6b533e);
+  const reflector = matte(0xc4af83, { side: THREE.DoubleSide });
+  const emitter = matte(0xd4be90, { emissive: 0xffd591, emissiveIntensity: 0, depthWrite: false });
+
+  function mesh(name: string, geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D = group) {
+    geometries.add(geometry);
+    const object = new THREE.Mesh(geometry, material);
+    object.name = name;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
+  }
+
+  function cylinder(name: string, front: number, back: number, length: number, z: number, material: THREE.Material, open = false) {
+    const object = mesh(name, new THREE.CylinderGeometry(front, back, length, 20, 1, open), material);
+    object.rotation.x = -Math.PI / 2;
+    object.position.z = z;
+    return object;
+  }
+
+  function ring(name: string, radius: number, tube: number, z: number, material = metal) {
+    const object = mesh(name, new THREE.TorusGeometry(radius, tube, 6, 24), material);
+    object.position.z = z;
+    return object;
+  }
+
+  function turned(name: string, profile: [number, number][], material: THREE.Material) {
+    const geometry = new THREE.LatheGeometry(profile.map(([z, radius]) => new THREE.Vector2(radius, z)), 24);
+    geometry.rotateX(Math.PI / 2);
+    return mesh(name, geometry, material);
+  }
+
+  mesh(
+    'right-palm-forearm',
+    loft([
+      { z: -0.083, x: 0.058, y: -0.003, rx: 0.019, ry: 0.03 },
+      { z: -0.058, x: 0.063, y: -0.001, rx: 0.029, ry: 0.041 },
+      { z: 0.005, x: 0.066, y: -0.006, rx: 0.031, ry: 0.043 },
+      { z: 0.062, x: 0.067, y: -0.014, rx: 0.029, ry: 0.035 },
+      { z: 0.088, x: 0.066, y: -0.023, rx: 0.026, ry: 0.026 },
+      { z: 0.111, x: 0.068, y: -0.034, rx: 0.025, ry: 0.022 },
+      { z: 0.137, x: 0.075, y: -0.05, rx: 0.026, ry: 0.023 },
+      { z: 0.163, x: 0.084, y: -0.066, rx: 0.028, ry: 0.025 },
+      { z: 0.265, x: 0.129, y: -0.132, rx: 0.038, ry: 0.031 },
+      { z: 0.43, x: 0.223, y: -0.247, rx: 0.051, ry: 0.043 },
+    ]),
+    skin,
+  );
+  mesh(
+    'right-sleeve-cuff',
+    loft([
+      { z: 0.252, x: 0.123, y: -0.123, rx: 0.039, ry: 0.034 },
+      { z: 0.256, x: 0.125, y: -0.126, rx: 0.041, ry: 0.036 },
+      { z: 0.266, x: 0.13, y: -0.133, rx: 0.042, ry: 0.036 },
+      { z: 0.273, x: 0.134, y: -0.138, rx: 0.041, ry: 0.035 },
+      { z: 0.34, x: 0.171, y: -0.186, rx: 0.047, ry: 0.041 },
+      { z: 0.46, x: 0.242, y: -0.27, rx: 0.06, ry: 0.052 },
+    ]),
+    sleeve,
+  );
+  mesh(
+    'right-sleeve-stitched-seam',
+    new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.171, -0.132, 0.266),
+        new THREE.Vector3(0.214, -0.185, 0.34),
+        new THREE.Vector3(0.298, -0.27, 0.46),
+      ]),
+      8,
+      0.0006,
+      4,
+      false,
+    ),
+    seam,
+  );
+
+  const digits: [string, number, number, number][] = [
+    ['index', -0.061, 0.0125, -3.28],
+    ['middle', -0.031, 0.013, -3.45],
+    ['ring', -0.001, 0.0122, -3.39],
+    ['little', 0.025, 0.0104, -3.18],
+  ];
+  for (const [name, z, width, angle] of digits) {
+    mesh(`right-${name}-finger`, curledFinger(z, width, angle), skin);
+    mesh(`right-${name}-nail`, fingerNail(z, width, angle), nail);
+  }
+
+  cylinder('torch-aged-metal-barrel', 0.031, 0.03, 0.218, 0.006, body);
+  turned(
+    'torch-tail-cap',
+    [
+      [0.112, 0.03],
+      [0.116, 0.033],
+      [0.13, 0.033],
+      [0.134, 0.0305],
+      [0.134, 0.025],
+      [0.133, 0.024],
+      [0.133, 0],
+    ],
+    metal,
+  );
+  for (let i = 0; i < 3; i++) ring(`torch-tail-ridge-${i}`, 0.032, 0.0014, 0.118 + i * 0.006);
+  turned(
+    'torch-head-shoulder',
+    [
+      [-0.161, 0.056],
+      [-0.154, 0.0558],
+      [-0.141, 0.052],
+      [-0.124, 0.044],
+      [-0.111, 0.033],
+      [-0.103, 0.031],
+    ],
+    body,
+  );
+  turned(
+    'torch-head-rim',
+    [
+      [-0.184, 0.052],
+      [-0.183, 0.055],
+      [-0.178, 0.057],
+      [-0.166, 0.057],
+      [-0.161, 0.056],
+    ],
+    metal,
+  );
+  ring('torch-head-protective-lip', 0.052, 0.0035, -0.184);
+  ring('torch-neck-gasket', 0.034, 0.002, -0.104, rubber);
+  turned(
+    'torch-reflector',
+    [
+      [-0.181, 0.049],
+      [-0.176, 0.047],
+      [-0.165, 0.038],
+      [-0.153, 0.021],
+      [-0.145, 0.008],
+    ],
+    reflector,
+  );
+
+  const led = mesh('torch-emitter', new THREE.SphereGeometry(0.006, 10, 6), emitter);
+  led.position.z = -0.151;
+  led.receiveShadow = false;
+  led.userData.outlineParameters = { visible: false };
+  const switchBase = mesh('torch-switch-bezel', roundedHardware(0.026, 0.039, 0.007, 0.003), metal);
+  switchBase.position.set(0, 0.032, -0.048);
+  const powerSwitch = mesh('torch-switch', roundedHardware(0.019, 0.028, 0.005, 0.003), rubber);
+  powerSwitch.position.set(0, 0.037, -0.048);
+  for (let i = 0; i < 4; i++) {
+    const ridge = mesh(`torch-switch-grip-${i}`, new THREE.BoxGeometry(0.015, 0.001, 0.001), metal, powerSwitch);
+    ridge.position.set(0, 0.003, -0.008 + i * 0.005);
+  }
+
+  const thumb = new THREE.Group();
+  thumb.name = 'right-thumb';
+  thumb.position.set(0.056, 0.022, 0.015);
+  group.add(thumb);
+  const thumbCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.006, -0.008, -0.008),
+    new THREE.Vector3(-0.006, 0.009, -0.024),
+    new THREE.Vector3(-0.026, 0.022, -0.047),
+    new THREE.Vector3(-0.048, 0.025, -0.061),
+    new THREE.Vector3(-0.052, 0.025, -0.063),
+  ]);
+  mesh('right-thumb-skin', thumbSkin(thumbCurve), skin, thumb);
+  const thumbPad = mesh('right-thumb-pad', new THREE.SphereGeometry(1, 12, 8), skin, thumb);
+  thumbPad.position.set(-0.052, 0.025, -0.063);
+  thumbPad.scale.set(0.0107, 0.0075, 0.014);
+  const thumbNail = mesh('right-thumb-nail', new THREE.SphereGeometry(1, 12, 6), nail, thumb);
+  thumbNail.scale.set(0.0052, 0.00035, 0.0067);
+  thumbNail.position.set(-0.05, 0.0322, -0.062);
+  thumbNail.rotation.y = -0.3;
+
+  const lens = new THREE.Object3D();
+  lens.name = 'torch-lens-origin';
+  lens.position.z = -0.186;
+  group.add(lens);
+  const glass = new THREE.MeshBasicMaterial({
+    color: 0xd9eadc,
+    transparent: true,
+    opacity: 0.32,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  materials.add(glass);
+  const glassGeometry = new THREE.SphereGeometry(0.4, 24, 4, 0, Math.PI * 2, 0, Math.asin(0.049 / 0.4));
+  glassGeometry.rotateX(-Math.PI / 2);
+  glassGeometry.translate(0, 0, 0.4);
+  const glassMesh = mesh('torch-glass-lens', glassGeometry, glass, lens);
+  glassMesh.receiveShadow = false;
+  glassMesh.userData.outlineParameters = { visible: false };
+
+  const light = new THREE.SpotLight(0xffe1b0, 0, 24, 0.36, 0.65, 1.6);
+  light.name = 'torch-lens-spotlight';
+  light.position.set(0, 0, 0);
+  lens.add(light);
+  const target = new THREE.Object3D();
+  target.name = 'torch-aim-target';
+  target.position.z = -8;
+  lens.add(target);
+  light.target = target;
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.camera.near = 0.005;
+  light.shadow.camera.far = 20;
+  light.shadow.bias = -0.00012;
+  light.shadow.normalBias = 0.008;
+
+  const beamGeometry = new THREE.ConeGeometry(Math.tan(0.16), 1, 24, 1, true);
+  beamGeometry.rotateX(Math.PI / 2);
+  beamGeometry.translate(0, 0, -0.5);
+  const beamMaterial = new THREE.ShaderMaterial({
+    uniforms: { uLength: { value: 12 }, uPower: { value: 0 }, uTime: { value: 0 } },
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec2 vUV; varying float vDepth; void main(){vUV=uv;vDepth=-position.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `uniform float uLength,uPower,uTime; varying vec2 vUV; varying float vDepth;
+      float grain(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      void main(){float d=vDepth*uLength;float dust=.45+.55*grain(floor(vUV*vec2(85.,145.)+vec2(uTime*.7,-uTime*.3)));float a=smoothstep(.03,.3,d)*exp(-d*.28)*pow(max(0.,1.-vDepth),1.5)*dust*.022*uPower;gl_FragColor=vec4(.82,.84,.7,a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`,
+  });
+  materials.add(beamMaterial);
+  const beam = mesh('torch-dust-beam', beamGeometry, beamMaterial, lens);
+  beam.receiveShadow = false;
+  beam.renderOrder = 2;
+  beam.visible = false;
+  beam.userData.outlineParameters = { visible: false };
+
+  const origin = new THREE.Vector3();
+  const direction = new THREE.Vector3();
+  const localRay = new THREE.Vector3();
+  const quaternion = new THREE.Quaternion();
+  const raycaster = new THREE.Raycaster();
+  const hits: THREE.Intersection[] = [];
+  const cameraOrigin = new THREE.Vector3();
+  const probe = new THREE.Vector3();
+  const basePosition = new THREE.Vector3();
+  const baseRotation = new THREE.Euler();
+  const hullPoints: THREE.Vector3[] = [];
+  group.updateWorldMatrix(true, true);
+  const toLocal = group.matrixWorld.clone().invert();
+  group.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || object === beam) return;
+    const positions = object.geometry.getAttribute('position');
+    const transform = new THREE.Matrix4().multiplyMatrices(toLocal, object.matrixWorld);
+    for (let index = 0; index < positions.count; index++) {
+      hullPoints.push(new THREE.Vector3().fromBufferAttribute(positions, index).applyMatrix4(transform));
+    }
+  });
+  const hull = new ConvexHull().setFromPoints(hullPoints);
+  const hullVertices = new Set<THREE.Vector3>();
+  for (const face of hull.faces) {
+    let edge = face.edge;
+    do {
+      hullVertices.add(edge.head().point);
+      edge = edge.next;
+    } while (edge !== face.edge);
+  }
+  const clearances = [new THREE.Vector3(0, 0, -0.186), ...hullVertices];
+  const contactCandidates = [
+    { x: 0.08, y: -0.105, z: -0.17, pitch: 0, yaw: 0, roll: -0.13 },
+    { x: 0.05, y: 0, z: -0.05, pitch: 1.3, yaw: 0, roll: 0.2 },
+    { x: -0.016, y: -0.02, z: -0.07, pitch: 1.05, yaw: 0.3, roll: -0.13 },
+    { x: 0.015, y: -0.02, z: -0.07, pitch: 1.05, yaw: -0.3, roll: -0.13 },
+    { x: 0, y: 0, z: -0.07, pitch: 1.1, yaw: 0, roll: -0.65 },
+  ];
+
+  let disposed = false;
+  let initialized = false;
+  let animationTime = 0;
+
+  function belongsToRig(object: THREE.Object3D) {
+    for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+      if (node === group) return true;
+    }
+    return false;
+  }
+
+  function opaqueVisible(object: THREE.Object3D) {
+    for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+      if (!node.visible) return false;
+    }
+    if (belongsToRig(object)) return false;
+    const material = (object as THREE.Mesh).material;
+    if (!material) return false;
+    return (Array.isArray(material) ? material : [material]).some(item => item.visible && (!item.transparent || item.opacity >= 0.95));
+  }
+
+  function refreshPose() {
+    lens.updateWorldMatrix(true, false);
+    lens.getWorldPosition(origin);
+    lens.getWorldQuaternion(quaternion);
+    direction.set(0, 0, -1).applyQuaternion(quaternion).normalize();
+  }
+
+  function firstOpaqueDistance() {
+    for (const hit of hits) {
+      if (opaqueVisible(hit.object)) return hit.distance;
+    }
+    return Infinity;
+  }
+
+  function contactPose(occluders: THREE.Object3D[]) {
+    if (!occluders.length) return;
+    basePosition.copy(group.position);
+    baseRotation.copy(group.rotation);
+    camera.getWorldPosition(cameraOrigin);
+    for (const object of occluders) {
+      if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
+    }
+    function place(amount: number, candidate: (typeof contactCandidates)[number]) {
+      group.position.set(
+        THREE.MathUtils.lerp(basePosition.x, candidate.x, amount),
+        THREE.MathUtils.lerp(basePosition.y, candidate.y, amount),
+        THREE.MathUtils.lerp(basePosition.z, candidate.z, amount),
+      );
+      group.rotation.set(
+        THREE.MathUtils.lerp(baseRotation.x, candidate.pitch, amount),
+        THREE.MathUtils.lerp(baseRotation.y, candidate.yaw, amount),
+        THREE.MathUtils.lerp(baseRotation.z, candidate.roll, amount),
+      );
+      group.updateWorldMatrix(true, true);
+    }
+    function blocked(amount: number, candidate: (typeof contactCandidates)[number]) {
+      place(amount, candidate);
+      for (const clearance of clearances) {
+        probe.copy(clearance).applyMatrix4(group.matrixWorld).sub(cameraOrigin);
+        const distance = probe.length();
+        if (distance < 0.0001) continue;
+        probe.multiplyScalar(1 / distance);
+        raycaster.near = 0.00001;
+        raycaster.far = distance + 0.02;
+        raycaster.set(cameraOrigin, probe);
+        hits.length = 0;
+        raycaster.intersectObjects(occluders, true, hits);
+        if (firstOpaqueDistance() < distance + 0.02) return true;
+      }
+      return false;
+    }
+    if (!blocked(0, contactCandidates[0])) return;
+    const candidate = contactCandidates.find(item => !blocked(1, item));
+    if (!candidate) {
+      group.position.copy(basePosition);
+      group.rotation.copy(baseRotation);
+      group.updateWorldMatrix(true, true);
+      return;
+    }
+    let low = 0;
+    let high = 1;
+    for (let step = 0; step < 8; step++) {
+      const mid = (low + high) / 2;
+      if (blocked(mid, candidate)) low = mid;
+      else high = mid;
+    }
+    if (blocked(high, candidate)) place(1, candidate);
+  }
+
+  function clipBeam(occluders: THREE.Object3D[]) {
+    let length = 12;
+    for (const object of occluders) {
+      if (!belongsToRig(object)) object.updateWorldMatrix(true, true);
+    }
+    raycaster.near = 0.00001;
+    raycaster.far = length;
+    for (let sample = 0; sample < 13; sample++) {
+      if (sample === 0) localRay.set(0, 0, -1);
+      else {
+        const a = (((sample - 1) % 6) / 6) * Math.PI * 2;
+        const radius = sample <= 6 ? 0.085 : 0.16;
+        localRay.set(Math.cos(a) * Math.sin(radius), Math.sin(a) * Math.sin(radius), -Math.cos(radius));
+      }
+      localRay.applyQuaternion(quaternion).normalize();
+      raycaster.set(origin, localRay);
+      hits.length = 0;
+      raycaster.intersectObjects(occluders, true, hits);
+      for (const hit of hits) {
+        if (opaqueVisible(hit.object)) {
+          length = Math.min(length, Math.max(0, hit.distance - 0.03));
+          break;
+        }
+      }
+    }
+    return length;
+  }
+
+  const rig: FlashlightRig = {
+    group,
+    lens,
+    light,
+    update(_dt: number, context: FlashlightContext) {
+      if (disposed) return;
+      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead' && !context.presentingCutscene;
+      if (context.phase === 'playing' || !initialized) {
+        animationTime = context.time;
+        const moving = context.walking && !context.reducedMotion;
+        const sway = moving ? (context.sprinting ? 0.006 : 0.003) : 0;
+        const frequency = context.sprinting ? 12 : 8;
+        const replacementAge = context.time - context.torch.replacedAt;
+        const replace =
+          context.torch.replacedAt > 0 && replacementAge >= 0 && replacementAge < 0.65
+            ? Math.sin((replacementAge / 0.65) * Math.PI)
+            : 0;
+        group.position.set(
+          0.285 + Math.sin(animationTime * frequency * 0.5) * sway,
+          -0.235 + Math.sin(animationTime * frequency) * sway - (context.crouching ? 0.018 : 0) - replace * 0.035,
+          -0.53 + replace * 0.015,
+        );
+        group.rotation.set(0, 0, -0.13 + Math.sin(animationTime * frequency * 0.5) * sway);
+      }
+      const toggleAge = animationTime - context.torch.toggledAt;
+      const press = context.torch.toggledAt > 0 && toggleAge >= 0 && toggleAge < 0.22 ? Math.sin((toggleAge / 0.22) * Math.PI) : 0;
+      thumb.rotation.x = -0.04 * press;
+      powerSwitch.position.y = 0.037 - 0.0018 * press;
+      if (context.phase === 'playing' || !initialized) contactPose(context.occluders);
+      const charge = Number.isFinite(context.torch.charge) ? THREE.MathUtils.clamp(context.torch.charge, 0, 1) : 0;
+      const enabled = group.visible && context.torch.on && charge > 0;
+      const power = enabled ? Math.pow(charge, 0.65) : 0;
+      light.visible = enabled;
+      light.intensity = 420 * power;
+      emitter.emissiveIntensity = 0.9 * power;
+      refreshPose();
+      const length = enabled ? clipBeam(context.occluders) : 0;
+      beam.visible = enabled && length > 0.08;
+      beam.scale.setScalar(Math.max(0.001, length));
+      beamMaterial.uniforms.uLength.value = length;
+      beamMaterial.uniforms.uPower.value = power;
+      beamMaterial.uniforms.uTime.value = animationTime;
+      initialized = true;
+    },
+    getLensPose() {
+      refreshPose();
+      return { position: [origin.x, origin.y, origin.z], direction: [direction.x, direction.y, direction.z] };
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      light.visible = false;
+      light.intensity = 0;
+      group.removeFromParent();
+      light.dispose();
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      paint.dispose();
+      toonRamp.dispose();
+    },
+  };
+  scene.updateMatrixWorld(true);
+  return rig;
+}
+
+
+FILE src/ma-giau-lac/flashlight/flashlight.test.ts SHA256 33bd4413a28affe0f2d10b9cf7d1e37a75e885f2146926f478673fbaf20320cd
+import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
+import { PlayerController, advancePlayer } from '../core/player';
+import type { FlashlightContext } from '../contracts';
+import { createFlashlight } from './index';
+
+const distances = [0.23, 0.24, 0.25, 0.3, 0.325, 0.4];
+const context: FlashlightContext = {
+  torch: { on: true, charge: 1, cells: 0, replacedAt: 0, toggledAt: 0 },
+  phase: 'playing', time: 0, walking: false, sprinting: false, crouching: false,
+  reducedMotion: true, occluders: [],
+};
+
+function vertices(object: THREE.Object3D, visit: (point: THREE.Vector3, name: string) => void) {
+  object.updateWorldMatrix(true, true);
+  object.traverse(child => {
+    if (!(child instanceof THREE.Mesh) || child.name === 'torch-dust-beam') return;
+    const positions = child.geometry.getAttribute('position');
+    for (let index = 0; index < positions.count; index++) {
+      visit(new THREE.Vector3().fromBufferAttribute(positions, index).applyMatrix4(child.matrixWorld), child.name);
+    }
+  });
+}
+
+function wallAt(distance: number, yaw = 0, pitch = 0) {
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(8, 8, 0.07), new THREE.MeshBasicMaterial());
+  wall.rotation.set(pitch, yaw, 0);
+  const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(wall.quaternion);
+  wall.position.copy(normal.multiplyScalar(-distance - 0.035));
+  wall.position.y += 1.6;
+  wall.updateMatrixWorld(true);
+  return wall;
+}
+
+function assertClear(wall: THREE.Mesh, point: THREE.Vector3, margin = 0) {
+  const local = wall.worldToLocal(point.clone());
+  expect(local.z, `wall clearance ${local.z - 0.035}`).toBeGreaterThanOrEqual(0.035 + margin - 0.00001);
+}
+
+describe('physical flashlight contact and dust clipping', () => {
+  for (const [label, yaw, pitch] of [['straight', 0, 0], ['left tilted', 0.35, 0.12], ['right tilted', -0.35, -0.12]] as const) {
+    for (const distance of distances) {
+      it(`keeps real rig hull clear at ${distance}m from ${label} wall`, () => {
+        const scene = new THREE.Scene();
+        const player = new PlayerController();
+        player.camera.aspect = 16 / 9;
+        player.camera.updateProjectionMatrix();
+        player.reset({ position: [0, 1.6, 0], yaw: 0, pitch: 0, crouching: false });
+        const wall = wallAt(distance, yaw, pitch);
+        scene.add(wall);
+        const rig = createFlashlight(player.camera, scene);
+        try {
+          rig.update(0, { ...context, occluders: [wall] });
+          assertClear(wall, rig.lens.getWorldPosition(new THREE.Vector3()), 0.018);
+          const counts = new Map<string, number>();
+          vertices(rig.group, (point, name) => {
+            assertClear(wall, point);
+            if (/right-(palm|index-finger|middle-finger|ring-finger|little-finger)/.test(name)) {
+              const projected = point.clone().project(player.camera);
+              if (Math.abs(projected.x) < 1 && Math.abs(projected.y) < 1 && projected.z > -1 && projected.z < 1) {
+                counts.set(name, (counts.get(name) ?? 0) + 1);
+              }
+            }
+          });
+          for (const name of ['right-palm-forearm', 'right-index-finger', 'right-middle-finger', 'right-ring-finger', 'right-little-finger']) {
+            expect(counts.get(name) ?? 0, `${distance} ${label} ${name} visible pose=${rig.group.position.toArray()} rot=${rig.group.rotation.toArray()}`).toBeGreaterThan(0);
+          }
+          expect(rig.group.visible).toBe(true);
+          expect(rig.light.getWorldPosition(new THREE.Vector3()).distanceTo(rig.lens.getWorldPosition(new THREE.Vector3()))).toBeLessThan(0.000001);
+          const beam = rig.group.getObjectByName('torch-dust-beam') as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+          const lensPose = rig.getLensPose();
+          const ray = new THREE.Raycaster(new THREE.Vector3(...lensPose.position), new THREE.Vector3(...lensPose.direction), 0.000001, 12);
+          const hit = ray.intersectObject(wall)[0];
+          if (hit) expect(beam.material.uniforms.uLength.value).toBeLessThanOrEqual(Math.max(0, hit.distance - 0.03) + 0.00001);
+        } finally {
+          rig.dispose(); wall.geometry.dispose(); (wall.material as THREE.Material).dispose();
+        }
+      });
+    }
+  }
+
+  for (const sideYaw of [-Math.PI / 2, Math.PI / 2]) it(`retracts safely in a real two-wall corner ${sideYaw} after body collision stops the player`, () => {
+    const scene = new THREE.Scene();
+    const player = new PlayerController();
+    player.reset({ position: [0, 1.6, 0.6], yaw: 0, pitch: 0, crouching: false });
+    const front = wallAt(0.23);
+    const side = wallAt(0.23, sideYaw);
+    scene.add(front, side);
+    const colliders = [front, side].map(wall => new THREE.Box3().setFromObject(wall));
+    player.keys.add('KeyW');
+    for (let step = 0; step < 40; step++) advancePlayer(player, 0.05, colliders, true);
+    expect(player.camera.position.z).toBeGreaterThanOrEqual(-0.00001);
+    const rig = createFlashlight(player.camera, scene);
+    try {
+      rig.update(0, { ...context, occluders: [front, side] });
+      vertices(rig.group, point => { assertClear(front, point); assertClear(side, point); });
+      for (const wall of [front, side]) assertClear(wall, rig.lens.getWorldPosition(new THREE.Vector3()), 0.018);
+    } finally {
+      rig.dispose();
+      for (const wall of [front, side]) { wall.geometry.dispose(); (wall.material as THREE.Material).dispose(); }
+    }
+  });
+
+  it('finds a verified full-size tuck inside four walls at the player collision clearance', () => {
+    const scene = new THREE.Scene();
+    const player = new PlayerController();
+    player.camera.aspect = 16 / 9;
+    player.camera.updateProjectionMatrix();
+    player.reset({ position: [0, 1.6, 0], yaw: 0, pitch: 0, crouching: false });
+    const walls = [0, Math.PI / 2, Math.PI, -Math.PI / 2].map(yaw => wallAt(0.23, yaw));
+    scene.add(...walls);
+    const rig = createFlashlight(player.camera, scene);
+    try {
+      rig.update(0, { ...context, occluders: walls });
+      vertices(rig.group, point => { for (const wall of walls) assertClear(wall, point); });
+      for (const wall of walls) assertClear(wall, rig.lens.getWorldPosition(new THREE.Vector3()), 0.018);
+      expect(rig.group.scale.toArray()).toEqual([1, 1, 1]);
+    } finally {
+      rig.dispose();
+      for (const wall of walls) { wall.geometry.dispose(); (wall.material as THREE.Material).dispose(); }
+    }
+  });
+
+  it('clips dust against a face only 14mm from the lens without a minimum-length leak', () => {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+    const rig = createFlashlight(camera, scene);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 0.07), new THREE.MeshBasicMaterial());
+    try {
+      rig.update(0, context);
+      const pose = rig.getLensPose();
+      wall.position.set(...pose.position).addScaledVector(new THREE.Vector3(...pose.direction), 0.014 + 0.035);
+      wall.quaternion.copy(rig.lens.getWorldQuaternion(new THREE.Quaternion()));
+      scene.add(wall);
+      rig.update(0, { ...context, phase: 'paused', occluders: [wall] });
+      const beam = rig.group.getObjectByName('torch-dust-beam') as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+      expect(beam.material.uniforms.uLength.value).toBe(0);
+      expect(beam.visible).toBe(false);
+    } finally { rig.dispose(); wall.geometry.dispose(); (wall.material as THREE.Material).dispose(); }
+  });
+
+  it('preserves far pose, charge intensity, toggles, crouch and resource disposal', () => {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
+    const rig = createFlashlight(camera, scene);
+    rig.update(0, context);
+    expect(rig.group.position.toArray()).toEqual([0.285, -0.235, -0.53]);
+    expect(rig.group.scale.toArray()).toEqual([1, 1, 1]);
+    expect(rig.light.intensity).toBe(420);
+    rig.update(0, { ...context, crouching: true, torch: { ...context.torch, charge: 0.25 } });
+    expect(rig.group.position.y).toBeCloseTo(-0.253);
+    expect(rig.light.intensity).toBeCloseTo(420 * Math.pow(0.25, 0.65));
+    rig.update(0, { ...context, torch: { ...context.torch, on: false } });
+    expect(rig.light.visible).toBe(false);
+    const resources = new Set<THREE.BufferGeometry | THREE.Material | THREE.Texture>();
+    rig.group.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      resources.add(object.geometry);
+      for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+        resources.add(material);
+        for (const value of Object.values(material)) if (value instanceof THREE.Texture) resources.add(value);
+      }
+    });
+    let disposed = 0;
+    for (const resource of resources) resource.addEventListener('dispose', () => disposed++);
+    rig.dispose(); rig.dispose();
+    expect(disposed).toBe(resources.size);
+    expect(rig.group.parent).toBeNull();
+  });
+});
+
+
+FILE src/ma-giau-lac/flashlight/composition.test.ts SHA256 d65f04d39486ce4cbe96495b5a908fb322182cb68e6b3ff449df2faab785d361
+import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
+import { PlayerController } from '../core/player';
+import { createFlashlight } from './index';
+
+const viewport = { width: 1280, height: 800 };
+const baseline04A = [
+  { cameraWallDistanceMeters: 0.23, clippedVertexBoundsAreaRatio: 0.7847385428212235, maximumRelativeArea: 0.7 },
+  { cameraWallDistanceMeters: 0.325, clippedVertexBoundsAreaRatio: 0.4554455536026254, maximumRelativeArea: 1 },
+];
+
+function projectedVertexBounds(group: THREE.Group, camera: THREE.PerspectiveCamera) {
+  const bounds = new THREE.Box2();
+  const meshBounds = new Map<string, THREE.Box2>();
+  const visibleVertexCounts = new Map<string, number>();
+  group.updateWorldMatrix(true, true);
+  camera.updateMatrixWorld(true);
+  group.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return;
+    if (!/right-(palm|.*finger)|torch-(aged-metal-barrel|head-shoulder|head-rim|head-protective-lip)/.test(object.name)) return;
+    const positions = object.geometry.getAttribute('position');
+    const ownBounds = new THREE.Box2();
+    meshBounds.set(object.name, ownBounds);
+    for (let index = 0; index < positions.count; index++) {
+      const point = new THREE.Vector3().fromBufferAttribute(positions, index).applyMatrix4(object.matrixWorld);
+      if (point.clone().applyMatrix4(camera.matrixWorldInverse).z >= -camera.near) continue;
+      point.project(camera);
+      if (point.z < -1 || point.z > 1) continue;
+      const clipped = new THREE.Vector2(THREE.MathUtils.clamp(point.x, -1, 1), THREE.MathUtils.clamp(point.y, -1, 1));
+      bounds.expandByPoint(clipped);
+      ownBounds.expandByPoint(clipped);
+      if (Math.abs(point.x) < 1 && Math.abs(point.y) < 1) {
+        visibleVertexCounts.set(object.name, (visibleVertexCounts.get(object.name) ?? 0) + 1);
+      }
+    }
+  });
+  const size = bounds.getSize(new THREE.Vector2());
+  return { areaRatio: size.x * size.y / 4, visibleVertexCounts, meshBounds };
+}
+
+describe('near-wall full-size flashlight composition at the gameplay viewport', () => {
+  for (const baseline of baseline04A) {
+    it(`limits projected coverage with camera ${baseline.cameraWallDistanceMeters} metres from the wall face`, () => {
+      const player = new PlayerController();
+      player.camera.aspect = viewport.width / viewport.height;
+      player.camera.updateProjectionMatrix();
+      player.reset({ position: [0, 1.6, 0], yaw: 0, pitch: 0, crouching: false });
+      const scene = new THREE.Scene();
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(8, 8, 0.07), new THREE.MeshBasicMaterial());
+      wall.position.set(0, 1.6, -baseline.cameraWallDistanceMeters - 0.035);
+      scene.add(wall);
+      const rig = createFlashlight(player.camera, scene);
+      try {
+        rig.update(0, {
+          torch: { on: true, charge: 1, cells: 0, replacedAt: 0, toggledAt: 0 },
+          phase: 'playing', time: 0, walking: false, sprinting: false, crouching: false,
+          reducedMotion: true, occluders: [wall],
+        });
+        const score = projectedVertexBounds(rig.group, player.camera);
+        expect(score.areaRatio).toBeLessThanOrEqual(baseline.clippedVertexBoundsAreaRatio * baseline.maximumRelativeArea);
+        expect(score.visibleVertexCounts.get('right-palm-forearm') ?? 0).toBeGreaterThanOrEqual(8);
+        for (const name of ['right-index-finger', 'right-middle-finger', 'right-ring-finger', 'right-little-finger']) {
+          expect(score.visibleVertexCounts.get(name) ?? 0, name).toBeGreaterThanOrEqual(100);
+          const size = score.meshBounds.get(name)!.getSize(new THREE.Vector2());
+          expect(size.x * size.y / 4 * viewport.width * viewport.height, name).toBeGreaterThanOrEqual(1024);
+        }
+        expect(rig.group.scale.toArray()).toEqual([1, 1, 1]);
+      } finally {
+        rig.dispose(); wall.geometry.dispose(); (wall.material as THREE.Material).dispose();
+      }
+    });
+  }
+});
+
+
+FILE src/ma-giau-lac/contracts.ts SHA256 f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7
+import type * as THREE from 'three';
+
+export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
+export type LandmarkId = typeof LANDMARK_ORDER[number];
+
+export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+export type StoryClueId = typeof STORY_CLUE_IDS[number];
+export type RunClueId = 'paper-map' | StoryClueId;
+
+export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+  well: 'clue-well-youngest',
+  'communal-yard': 'clue-yard-household',
+  pond: 'clue-pond-brothers',
+};
+
+export interface ClueDefinition {
+  id: StoryClueId;
+  landmark: LandmarkId;
+  text: readonly string[];
+  journal: string;
+}
+
+export const NAME_CHOICE_IDS = ['name-tran-van-lam', 'name-tran-van-loc', 'name-le-van-lam'] as const;
+export type NameChoiceId = typeof NAME_CHOICE_IDS[number];
+
+export interface NameChoiceDefinition {
+  id: NameChoiceId;
+  label: string;
+}
+
+export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
+export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+
+export const CUTSCENE_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CutsceneId = typeof CUTSCENE_IDS[number];
+
+export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
+export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const;
+export type DoorId = typeof DOOR_IDS[number];
+export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
+
+export interface DoorState {
+  open: boolean;
+}
+
+export interface GhostState {
+  phase: GhostPhase;
+  anchorId: string | null;
+}
+
+export type GhostSamplePointId = 'head' | 'chest' | 'shoulder-left' | 'shoulder-right';
+
+export interface HidingEdge {
+  to: string;
+  distance: number;
+  doorId?: DoorId;
+}
+
+export interface HidingNode {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  edges: readonly HidingEdge[];
+}
+
+export interface GhostAppearancePoint {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  anchorId: string;
+}
+
+export interface HidingGraph {
+  nodes: readonly HidingNode[];
+  appearances: readonly GhostAppearancePoint[];
+}
+
+export interface RunState {
+  phase: GamePhase;
+  completedLandmarks: LandmarkId[];
+  clues: RunClueId[];
+  checkpoint: CheckpointId;
+  doors: Record<DoorId, DoorState>;
+  ghost: GhostState;
+  playTimeSeconds: number;
+  deathReason: string | null;
+  seenCutscenes: CutsceneId[];
+}
+
+export interface SaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  state: RunState;
+}
+
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
+
+export interface PlayerSpawn {
+  position: [number, number, number];
+  yaw: number;
+  pitch: number;
+  crouching: boolean;
+}
+
+export interface InteractionTarget {
+  id: string;
+  label: string;
+  actions: InteractionAction[];
+  object: THREE.Object3D;
+  position: THREE.Vector3;
+  reach?: number;
+}
+
+export interface WorldContext {
+  state: Readonly<RunState>;
+  time: number;
+  peekingDoorId?: DoorId | null;
+  playerPosition?: [number, number, number];
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+  presentingCutscene?: boolean;
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
+}
+
+export interface CutscenePresenterContext {
+  id: CutsceneId;
+  pose: PlayerSpawn;
+  reducedMotion: boolean;
+}
+
+export interface CutscenePresenter {
+  camera?: THREE.Camera;
+  begin(context: CutscenePresenterContext): void;
+  update(dt: number): boolean;
+  skip(): void;
+}
+
+export interface GameWorld {
+  scene: THREE.Scene;
+  spawn: PlayerSpawn;
+  targets: InteractionTarget[];
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+  cutscenes?: CutscenePresenter;
+  update(dt: number, context: WorldContext): void;
+  dispose(): void;
+}
+
+export interface GameSettings {
+  volume: number;
+  muted: boolean;
+  sensitivity: number;
+  reducedMotion: boolean;
+}
+
+export interface InteractionPrompt {
+  target: string;
+  label: string;
+  actions: InteractionAction[];
+}
+
+export interface UISnapshot {
+  state: Readonly<RunState>;
+  settings: GameSettings;
+  canContinue: boolean;
+  title: string;
+  objective: string;
+  prompt?: InteractionPrompt;
+  message?: string;
+  activeCutscene?: CutsceneId | null;
+}
+
+export interface UICallbacks {
+  onStart(): void;
+  onContinue(): void;
+  onResume(): void;
+  onPause(): void;
+  onInteract(action?: InteractionAction): void;
+  onRetry(): void;
+  onMenu(): void;
+  onSkipCutscene(): void;
+  onReplayCutscene(id: CutsceneId): void;
+}
+
+export interface GameUI {
+  update(snapshot: UISnapshot): void;
+  toast(message: string): void;
+  dispose(): void;
+}
+
+export type AudioCueId =
+  | 'engine-stall'
+  | 'night-ambience'
+  | 'footstep'
+  | 'interact'
+  | 'torch-toggle'
+  | 'map-found'
+  | 'hunt-warning'
+  | 'hunt-caught';
+
+export interface GameAudio {
+  start(): Promise<void> | void;
+  cue(id: AudioCueId, position?: [number, number, number]): void;
+  setPaused(paused: boolean): void;
+  setVolume(volume: number, muted: boolean): void;
+  dispose(): void;
+}
+
+
+FILE src/ma-giau-lac/main.ts SHA256 6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { createAudio } from './audio';
+import { DOOR_IDS, type CutsceneId, type DoorId, type GameAudio, type GameSettings, type GameUI, type HidingGraph, type InteractionAction, type InteractionTarget, type RunState, type StoryClueId, type UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { collectStoryClue } from './core/progression';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createGhostRuntime, stepGhost, type GhostRuntimeState } from './core/ghost';
+import { sampleGhostVision } from './core/ghost-vision';
+import { COMMUNAL_YARD_HIDING_GRAPH, POND_HIDING_GRAPH, WELL_HIDING_GRAPH } from './core/ghost-graphs';
+import {
+  advanceCutscenePlayback,
+  beginCutscenePlayback,
+  canReplayCutscene,
+  createPendingCutscenes,
+  eligibleCutsceneForState,
+  requestCutsceneSkip,
+  shouldAdvanceGameplayClocks,
+  type CutscenePlaybackState,
+} from './core/cutscenes';
+import { CLUES, LEVEL_INTROS, NARRATIVE_COPY } from './content/narrative';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+import { LEVEL_ZONES, levelZoneRect, type LevelId } from './world/levels/layout';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+
+const CLUE_TARGET_IDS: Readonly<Record<string, StoryClueId>> = {
+  'level02-well-paper': 'clue-well-youngest',
+  'level03-yard-notice': 'clue-yard-household',
+  'level05-pond-house-letter': 'clue-pond-brothers',
+};
+
+function objectiveText(state: RunState): string {
+  if (state.completedLandmarks.includes('pond')) return NARRATIVE_COPY.hud.afterPond;
+  if (state.completedLandmarks.includes('communal-yard')) return NARRATIVE_COPY.hud.afterYard;
+  if (state.completedLandmarks.includes('well')) return NARRATIVE_COPY.hud.afterWell;
+  if (state.clues.includes('paper-map')) return NARRATIVE_COPY.hud.afterMap;
+  return NARRATIVE_COPY.hud.beforeMap;
+}
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return (DOOR_IDS as readonly string[]).includes(id);
+}
+
+function levelIdAtPosition(x: number, z: number): LevelId | null {
+  for (const zone of LEVEL_ZONES) {
+    const rect = levelZoneRect(zone);
+    if (x >= rect.minX && x <= rect.maxX && z >= rect.minZ && z <= rect.maxZ) return zone.id;
+  }
+  return null;
+}
+
+interface HuntConfig {
+  graph: HidingGraph;
+  appearanceId: string;
+  nonlethal: boolean;
+  active: boolean;
+}
+
+function selectHuntConfig(runState: RunState, wellEncounterResolved: boolean): HuntConfig | null {
+  if (runState.completedLandmarks.includes('pond')) return null;
+  if (runState.completedLandmarks.includes('communal-yard')) {
+    return { graph: POND_HIDING_GRAPH, appearanceId: 'pond-house-hunt-start', nonlethal: false, active: true };
+  }
+  if (runState.completedLandmarks.includes('well')) {
+    return { graph: COMMUNAL_YARD_HIDING_GRAPH, appearanceId: 'yard-hunt-start', nonlethal: false, active: true };
+  }
+  return { graph: WELL_HIDING_GRAPH, appearanceId: 'well-first-encounter', nonlethal: true, active: !wellEncounterResolved };
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
+
+  const world = createWorld();
+  const player = new PlayerController();
+  player.reset(world.spawn);
+  world.scene.add(player.camera);
+  const flashlight = createFlashlight(player.camera, world.scene);
+
+  const drawingSize = new THREE.Vector2();
+  renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+  renderer.getDrawingBufferSize(drawingSize);
+  const initialW = Math.max(1, drawingSize.x);
+  const initialH = Math.max(1, drawingSize.y);
+
+  const beautyDepth = new THREE.DepthTexture(initialW, initialH, THREE.UnsignedIntType);
+  beautyDepth.minFilter = THREE.NearestFilter;
+  beautyDepth.magFilter = THREE.NearestFilter;
+  const beautyTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: beautyDepth,
+  });
+  const composer = new EffectComposer(renderer, beautyTarget);
+  const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
+  composer.setPixelRatio(1);
+  composer.setSize(initialW, initialH);
+  const renderPass = new RenderPass(world.scene, player.camera);
+  composer.addPass(renderPass);
+
+  const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      tDepth: { value: composer.readBuffer.depthTexture },
+      uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
+      uProjectionInverse: { value: new THREE.Matrix4().copy(player.camera.projectionMatrixInverse) },
+      uOutlineThickness: { value: 2.6 },
+      uNormalThreshold: { value: 0.3 },
+      uDepthThreshold: { value: 0.012 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D tDepth;
+      uniform vec2 uTexelSize;
+      uniform mat4 uProjectionInverse;
+      uniform float uOutlineThickness;
+      uniform float uNormalThreshold;
+      uniform float uDepthThreshold;
+      varying vec2 vUv;
+
+      vec3 viewPosFromDepth(vec2 uv, float rawZ) {
+        vec4 ndc = vec4(uv * 2.0 - 1.0, rawZ * 2.0 - 1.0, 1.0);
+        vec4 viewPos = uProjectionInverse * ndc;
+        return viewPos.xyz / viewPos.w;
+      }
+
+      vec3 viewPosAt(vec2 uv) {
+        return viewPosFromDepth(uv, texture2D(tDepth, uv).x);
+      }
+
+      vec3 reconstructNormal(vec2 uv, vec2 texel) {
+        vec3 pC = viewPosAt(uv);
+        vec3 pL = viewPosAt(uv - vec2(texel.x, 0.0));
+        vec3 pR = viewPosAt(uv + vec2(texel.x, 0.0));
+        vec3 pD = viewPosAt(uv - vec2(0.0, texel.y));
+        vec3 pU = viewPosAt(uv + vec2(0.0, texel.y));
+
+        vec3 l = pC - pL;
+        vec3 r = pR - pC;
+        vec3 d = pC - pD;
+        vec3 u = pU - pC;
+
+        vec3 hDeriv = abs(l.z) < abs(r.z) ? l : r;
+        vec3 vDeriv = abs(d.z) < abs(u.z) ? d : u;
+
+        return normalize(cross(hDeriv, vDeriv));
+      }
+
+      float linearDepthAt(vec2 uv) {
+        return -viewPosAt(uv).z;
+      }
+
+      void main() {
+        vec4 beauty = texture2D(tDiffuse, vUv);
+        vec2 stepUv = uTexelSize * uOutlineThickness;
+        vec2 normalTexel = uTexelSize;
+
+        vec3 nC = reconstructNormal(vUv, normalTexel);
+        vec3 nL = reconstructNormal(vUv - vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nR = reconstructNormal(vUv + vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nD = reconstructNormal(vUv - vec2(0.0, stepUv.y), normalTexel);
+        vec3 nU = reconstructNormal(vUv + vec2(0.0, stepUv.y), normalTexel);
+        float normalDiff = max(
+          max(length(nR - nL), length(nU - nD)) * 0.5,
+          max(max(length(nC - nL), length(nC - nR)), max(length(nC - nD), length(nC - nU)))
+        );
+
+        float dC = linearDepthAt(vUv);
+        float dL = linearDepthAt(vUv - vec2(stepUv.x, 0.0));
+        float dR = linearDepthAt(vUv + vec2(stepUv.x, 0.0));
+        float dD = linearDepthAt(vUv - vec2(0.0, stepUv.y));
+        float dU = linearDepthAt(vUv + vec2(0.0, stepUv.y));
+        float depthDiff = max(
+          max(abs(dC - dL), abs(dC - dR)),
+          max(abs(dC - dD), abs(dC - dU))
+        ) / max(dC, 0.35);
+
+        float edge = step(uNormalThreshold, normalDiff) + step(uDepthThreshold, depthDiff);
+        edge = clamp(edge, 0.0, 1.0);
+
+        vec3 col = max(beauty.rgb, vec3(0.0));
+        col = col / (vec3(1.0) + col * 0.35);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 desat = mix(col, vec3(luma), 0.18);
+        vec3 sepiaTone = desat * vec3(1.06, 0.96, 0.84);
+        vec3 graded = mix(desat * 0.95, sepiaTone, smoothstep(0.04, 0.55, luma));
+
+        vec2 centered = vUv - 0.5;
+        float vignette = smoothstep(0.98, 0.28, dot(centered, centered) * 1.15);
+        graded *= mix(0.78, 1.0, vignette);
+
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
+        vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
+      }
+    `,
+  }));
+  composer.addPass(inkSepiaPass);
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+  let devScreenshotRequested = false;
+  let ghostRuntime: GhostRuntimeState | null = null;
+  let activeHuntKey: string | null = null;
+  let wellEncounterResolved = false;
+  let huntWarningCueAt = -Infinity;
+  let currentLevelId: LevelId | null = null;
+  let isNewRunSession = false;
+  let activeCutscene: CutsceneId | null = null;
+  let cutscenePlayback: CutscenePlaybackState | null = null;
+  const pendingAuto = createPendingCutscenes();
+  const profileEnabled = typeof location !== 'undefined' && /[?&]profile=1(&|$)/.test(location.search);
+  const profileSamples: Array<{ composerPassMs: number; composerCalls: number; composerTriangles: number }> = [];
+
+  function saveDevScreenshot() {
+    const link = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.href = canvas.toDataURL('image/png');
+    link.download = `ma-giau-lac-dev-${stamp}.png`;
+    link.click();
+    const pos = player.camera.getWorldPosition(new THREE.Vector3());
+    const raycastHit = findTarget(player.camera, world.targets);
+    const yawDeg = THREE.MathUtils.radToDeg(player.yaw).toFixed(0);
+    ui.toast(
+      `DEV: x=${pos.x.toFixed(2)} y=${pos.y.toFixed(2)} z=${pos.z.toFixed(2)} yaw=${yawDeg}°`
+      + (raycastHit ? ` · nhìn: ${raycastHit.id}` : ''),
+    );
+  }
+
+  const isPlaying = () => state.phase === 'playing';
+  const isGameplayActive = () => isPlaying() && shouldAdvanceGameplayClocks(activeCutscene);
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = (rearmPending = false) => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+    if (rearmPending) pendingAuto.rearm();
+  };
+  const checkLevelIntro = (position: [number, number, number]) => {
+    const nextLevelId = levelIdAtPosition(position[0], position[2]);
+    if (nextLevelId === currentLevelId) return;
+    currentLevelId = nextLevelId;
+    if (nextLevelId) ui.toast(LEVEL_INTROS[nextLevelId]);
+  };
+  const tryTriggerCutscene = (previousZoneId: LevelId | null) => {
+    if (activeCutscene || !isPlaying()) return;
+    const candidate = eligibleCutsceneForState({
+      state,
+      zoneId: currentLevelId,
+      previousZoneId,
+      isNewRun: isNewRunSession,
+      pendingIds: pendingAuto.ids,
+    });
+    if (candidate) pendingAuto.enqueue(candidate);
+    const claim = pendingAuto.claim(state, storeRunSave);
+    if (!claim) return;
+    if (claim.status === 'failed') {
+      canContinue = !!loadRunSave();
+      ui.toast('Chưa lưu được đoạn phim trên thiết bị này.');
+      return;
+    }
+    if (claim.status === 'duplicate') return;
+    state = claim.state;
+    canContinue = true;
+    beginCutscene(claim.id, false);
+  };
+
+  const beginCutscene = (id: CutsceneId, isReplay: boolean) => {
+    const pose = player.pose();
+    activeCutscene = id;
+    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay, state.phase === 'paused' ? 'paused' : 'playing');
+    releaseInput();
+    promptTarget = undefined;
+    try {
+      if (world.cutscenes) world.cutscenes.begin({ id, pose, reducedMotion: settings.reducedMotion });
+      else endCutscene();
+    } catch {
+      endCutscene();
+    }
+  };
+
+  const endCutscene = () => {
+    const playback = cutscenePlayback;
+    cutscenePlayback = null;
+    activeCutscene = null;
+    if (!playback) return;
+    try { world.cutscenes?.skip(); } catch {}
+    state.phase = playback.returnPhase;
+    player.reset(playback.pose);
+    qHeld = false;
+    clearPeek();
+    promptTarget = undefined;
+    previous = performance.now();
+    if (isPlaying()) canvas.focus({ preventScroll: true });
+  };
+
+  const begin = (nextState: RunState, origin: 'new' | 'continue' | 'retry') => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    isNewRunSession = origin === 'new';
+    activeCutscene = null;
+    cutscenePlayback = null;
+    pendingAuto.reset();
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    ghostRuntime = null;
+    activeHuntKey = null;
+    wellEncounterResolved = false;
+    huntWarningCueAt = -Infinity;
+    currentLevelId = null;
+    checkLevelIntro(player.pose().position);
+    tryTriggerCutscene(null);
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
+    world.scene.updateMatrixWorld(true);
+    save();
+    if (!activeCutscene) {
+      try {
+        const result = canvas.requestPointerLock();
+        if (result) void result.catch(() => {});
+      } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+    }
+  };
+
+  const callbacks = {
+    onStart() {
+      if (activeCutscene) return;
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh, 'new');
+    },
+    onContinue() {
+      if (activeCutscene) return;
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state), 'continue');
+    },
+    onResume() { if (state.phase === 'paused' && !activeCutscene) { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(true); } },
+    onSkipCutscene() {
+      if (!activeCutscene) return;
+      if (cutscenePlayback) cutscenePlayback = requestCutsceneSkip(cutscenePlayback);
+      endCutscene();
+    },
+    onReplayCutscene(id: CutsceneId) {
+      if (activeCutscene || !canReplayCutscene(state, id)) return;
+      beginCutscene(id, true);
+    },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying() || activeCutscene) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save(true);
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save(true);
+      } else if (promptTarget.id in CLUE_TARGET_IDS && action === 'inspect') {
+        const clueId = CLUE_TARGET_IDS[promptTarget.id];
+        const result = collectStoryClue(state, clueId);
+        state = result.state;
+        if (result.status === 'collected') {
+          audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+          ui.toast(CLUES[clueId].journal);
+        } else if (result.status === 'repeat') {
+          ui.toast(NARRATIVE_COPY.feedback.clueRepeated);
+        } else if (result.status === 'out-of-order') {
+          ui.toast(clueId === 'clue-pond-brothers' ? NARRATIVE_COPY.feedback.pondTooEarly : NARRATIVE_COPY.feedback.yardTooEarly);
+        }
+        save(true);
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (activeCutscene) return;
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state), 'retry');
+    },
+    onMenu() {
+      if (activeCutscene) return;
+      pendingAuto.reset();
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      activeCutscene = null;
+      cutscenePlayback = null;
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isGameplayActive);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (activeCutscene) return;
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (event.code === 'F9') {
+      event.preventDefault();
+      devScreenshotRequested = true;
+      return;
+    }
+    if (activeCutscene) {
+      if (!isControl(event.target) && (event.code === 'Space' || event.code === 'Enter')) {
+        event.preventDefault();
+        callbacks.onSkipCutscene();
+      }
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(objectiveText(state));
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying() && !activeCutscene) callbacks.onPause(); else releaseInput(); };
+  const resize = () => {
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.getDrawingBufferSize(drawingSize);
+    const w = Math.max(1, drawingSize.x);
+    const h = Math.max(1, drawingSize.y);
+    composer.setSize(w, h);
+    for (const depth of beautyDepths) {
+      if (depth.image.width !== w || depth.image.height !== h) {
+        depth.image.width = w;
+        depth.image.height = h;
+        depth.needsUpdate = true;
+      }
+    }
+    inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
+    player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
+    player.camera.updateProjectionMatrix();
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(player.camera.projectionMatrixInverse);
+  };
+  const onPointerDown = () => canvas.focus({ preventScroll: true });
+  const onPointerLockChange = () => {
+    if (activeCutscene && document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  document.addEventListener('pointerlockchange', onPointerLockChange);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: objectiveText(state),
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+      activeCutscene,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    const gameplayActive = isGameplayActive();
+    if (gameplayActive) time += dt;
+
+    world.update(gameplayActive ? dt : 0, { state, time, peekingDoorId, playerPosition: player.pose().position });
+    world.scene.updateMatrixWorld(true);
+    const previousLevelId = currentLevelId;
+    if (gameplayActive) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      checkLevelIntro(player.pose().position);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else if (!isPlaying()) player.clear();
+
+    tryTriggerCutscene(previousLevelId);
+
+    if (activeCutscene) {
+      const presenter = world.cutscenes;
+      let presentationFinished = cutscenePlayback?.skipRequested ?? false;
+      if (presenter) {
+        try {
+          presentationFinished = presentationFinished || presenter.update(dt);
+        } catch {
+          presentationFinished = true;
+        }
+      } else {
+        presentationFinished = true;
+      }
+      if (cutscenePlayback) cutscenePlayback = advanceCutscenePlayback(cutscenePlayback, dt);
+      if (presentationFinished) endCutscene();
+    }
+
+    if (isGameplayActive()) {
+      const huntConfig = selectHuntConfig(state, wellEncounterResolved);
+      if (!huntConfig) {
+        ghostRuntime = null;
+        activeHuntKey = null;
+        state.ghost = { phase: 'hidden', anchorId: null };
+      } else {
+        if (!ghostRuntime || activeHuntKey !== huntConfig.appearanceId) {
+          ghostRuntime = createGhostRuntime(huntConfig.graph, huntConfig.appearanceId);
+          activeHuntKey = huntConfig.appearanceId;
+        }
+        const playerPosition = player.camera.getWorldPosition(new THREE.Vector3()).toArray() as [number, number, number];
+        const vision = sampleGhostVision(player.camera, ghostRuntime.position, world.occluders);
+        const stepResult = stepGhost(ghostRuntime, {
+          dt,
+          graph: huntConfig.graph,
+          doors: state.doors,
+          playerPosition,
+          vision,
+          huntEnabled: huntConfig.active,
+          nonlethal: huntConfig.nonlethal,
+        });
+        ghostRuntime = stepResult.state;
+        state.ghost = { phase: ghostRuntime.phase, anchorId: ghostRuntime.anchorId };
+        if (stepResult.scriptedEncounterResolved) wellEncounterResolved = true;
+        if (ghostRuntime.warningElapsed !== null && time - huntWarningCueAt >= 1) {
+          huntWarningCueAt = time;
+          audio.cue('hunt-warning', ghostRuntime.position as [number, number, number]);
+        }
+        if (stepResult.caught) {
+          pendingAuto.reset();
+          state.deathReason = 'Con ma tóm được An khi nó khuất trong bóng tối.';
+          state.phase = 'dead';
+          audio.cue('hunt-caught', ghostRuntime.position as [number, number, number]);
+          releaseInput();
+          save();
+        }
+      }
+    } else if (state.phase === 'menu' && ghostRuntime) {
+      ghostRuntime = null;
+      activeHuntKey = null;
+    }
+
+    flashlight.update(isGameplayActive() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+      presentingCutscene: !!activeCutscene,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isGameplayActive()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase) || !!activeCutscene);
+    ui.update(snapshot());
+    inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
+    const renderCamera: THREE.Camera = (activeCutscene ? world.cutscenes?.camera : undefined) ?? player.camera;
+    renderPass.camera = renderCamera;
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(renderCamera.projectionMatrixInverse);
+    const composerPassStart = profileEnabled ? performance.now() : 0;
+    composer.render();
+    if (profileEnabled) {
+      const composerPassMs = performance.now() - composerPassStart;
+      profileSamples.push({
+        composerPassMs,
+        composerCalls: renderer.info.render.calls,
+        composerTriangles: renderer.info.render.triangles,
+      });
+    }
+    if (devScreenshotRequested) {
+      devScreenshotRequested = false;
+      saveDevScreenshot();
+    }
+    frameId = requestAnimationFrame(frame);
+  }
+
+  if (profileEnabled) {
+    (globalThis as Record<string, unknown>).__mglProfile = {
+      renderer, composer, camera: player.camera, scene: world.scene, samples: profileSamples,
+    };
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      pendingAuto.reset();
+      endCutscene();
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      inkSepiaPass.dispose();
+      composer.dispose();
+      for (const depth of beautyDepths) depth.dispose();
+      renderer.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}
+
+
+FILE src/ma-giau-lac/ui/index.ts SHA256 4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774
+import './style.css';
+import type { CutsceneId, GameUI, InteractionAction, UICallbacks, UISnapshot } from '../contracts';
+import { CUTSCENE_SUBTITLES } from '../content/narrative';
+
+const ACTION_LABELS: Record<InteractionAction, string> = {
+  inspect: 'Quan sát',
+  open: 'Mở cửa',
+  close: 'Đóng cửa',
+  use: 'Sử dụng',
+};
+
+const CUTSCENE_LABELS: Record<CutsceneId, string> = {
+  cs1: 'Cổng tre',
+  cs2: 'Giếng đá',
+  cs3: 'Sân đình',
+  cs4: 'Ngõ sau đình',
+  cs5: 'Nhà bên ao',
+  cs6: 'Bến ao',
+  cs7: 'Miếu nhỏ',
+  cs8: 'Lối ra',
+};
+
+const CUTSCENE_SUBTITLE_LINE_MS = 4200;
+
+const MARKUP = `
+  <section class="mgl-screen mgl-menu" data-panel="menu" aria-labelledby="mgl-title" hidden>
+    <div class="mgl-menu-card">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> HỒ SƠ ĐÊM · 01</p>
+      <h1 id="mgl-title">MA GIẤU — LẠC</h1>
+      <p class="mgl-lede">Con đường lạ dừng lại bên cổng tre. Trong xóm vắng, có tiếng trẻ con đang đếm.</p>
+      <div class="mgl-menu-actions" role="group" aria-label="Bắt đầu hoặc tiếp tục trò chơi">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="start">Bắt đầu</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="continue" aria-describedby="mgl-continue-hint">Tiếp tục</button>
+      </div>
+      <p class="mgl-button-hint" id="mgl-continue-hint" data-value="continue-hint">Chưa có điểm kiểm tra để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title">ĐIỀU KHIỂN</p>
+      <p class="mgl-controls-copy">WASD di chuyển <span aria-hidden="true">·</span> Chuột nhìn quanh <span aria-hidden="true">·</span> Shift chạy <span aria-hidden="true">·</span> E tương tác</p>
+      <p class="mgl-controls-copy">F bật/tắt đèn pin <span aria-hidden="true">·</span> Q hé cửa <span aria-hidden="true">·</span> R thay pin <span aria-hidden="true">·</span> J nhật ký <span aria-hidden="true">·</span> Esc tạm dừng</p>
+      <p class="mgl-offline-note">TRẢI NGHIỆM NGOẠI TUYẾN</p>
+    </div>
+  </section>
+
+  <section class="mgl-hud" data-panel="playing" aria-label="Thông tin trong trò chơi" hidden>
+    <header class="mgl-objective" aria-labelledby="mgl-objective-label">
+      <p class="mgl-eyebrow" id="mgl-objective-label">MỤC TIÊU HIỆN TẠI</p>
+      <p class="mgl-objective-text" data-value="objective"></p>
+    </header>
+    <div class="mgl-hud-topline" aria-hidden="true"><span data-value="title">MA GIẤU — LẠC</span><span class="mgl-live-mark">ĐANG THEO DÕI</span></div>
+    <div class="mgl-prompt" data-value="prompt" aria-live="polite" aria-atomic="true" hidden>
+      <p class="mgl-prompt-label" data-value="target-label"></p>
+      <div class="mgl-prompt-actions" data-value="prompt-actions"></div>
+    </div>
+    <aside class="mgl-controls" aria-label="Phím điều khiển">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span>
+      <span>Chuột nhìn quanh</span>
+      <span><kbd>Shift</kbd> Chạy</span>
+      <span><kbd>E</kbd> Tương tác</span>
+      <span><kbd>Q</kbd> Hé cửa khi đang nhìn cửa</span>
+      <span><kbd>F</kbd> Đèn pin</span>
+      <span><kbd>Esc</kbd> Tạm dừng</span>
+    </aside>
+    <button class="mgl-pause-button" type="button" data-ui-action="pause" aria-label="Tạm dừng trò chơi">Tạm dừng</button>
+    <p class="mgl-message" data-value="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="paused" aria-labelledby="mgl-pause-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TẠM DỪNG</p>
+      <h2 id="mgl-pause-title">Làng vẫn im lặng.</h2>
+      <p class="mgl-dialog-copy">Tiến độ được giữ tại điểm kiểm tra gần nhất.</p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Tùy chọn tạm dừng">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="resume">Tiếp tục chơi</button>
+        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+      <p class="mgl-button-hint">Nhấn Esc để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title" id="mgl-replay-title">XEM LẠI ĐOẠN PHIM</p>
+      <div class="mgl-replay-list" data-value="replay-list" role="group" aria-labelledby="mgl-replay-title"></div>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="dead" aria-labelledby="mgl-dead-title" hidden>
+    <div class="mgl-dialog" role="alert">
+      <p class="mgl-eyebrow mgl-eyebrow-danger"><span class="mgl-mark" aria-hidden="true"></span> BỊ TÌM THẤY</p>
+      <h2 id="mgl-dead-title">Đêm chưa kết thúc.</h2>
+      <p class="mgl-dialog-copy" data-value="death-reason"></p>
+      <div class="mgl-dialog-actions" role="group" aria-label="Thử lại hoặc thoát">
+        <button class="mgl-button mgl-button-primary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
+        <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mgl-screen mgl-dialog-screen" data-panel="ending" aria-labelledby="mgl-ending-title" hidden>
+    <div class="mgl-dialog">
+      <p class="mgl-eyebrow"><span class="mgl-mark" aria-hidden="true"></span> TRỜI SẮP SÁNG</p>
+      <h2 id="mgl-ending-title">Con đường đã mở.</h2>
+      <p class="mgl-dialog-copy">Đêm giữ lại những điều An đã tìm thấy.</p>
+      <button class="mgl-button mgl-button-primary" type="button" data-ui-action="menu">Về màn hình chính</button>
+    </div>
+  </section>
+
+  <p class="mgl-toast" data-value="toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+  <section class="mgl-cutscene" data-panel="cutscene" aria-label="Đoạn phim cắt cảnh" hidden>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-top" aria-hidden="true"></div>
+    <div class="mgl-cutscene-middle" aria-hidden="true"></div>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-bottom">
+      <p class="mgl-cutscene-subtitle" data-value="cutscene-subtitle" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <button class="mgl-button mgl-button-secondary mgl-cutscene-skip" type="button" data-ui-action="skip-cutscene" aria-label="Bỏ qua đoạn phim. Phím tắt: Space hoặc Enter">Bỏ qua</button>
+  </section>
+`;
+
+export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI {
+  const root = document.createElement('div');
+  root.className = 'mgl-ui';
+  root.innerHTML = MARKUP;
+  container.append(root);
+
+  const panel = (name: string) => root.querySelector<HTMLElement>(`[data-panel="${name}"]`)!;
+  const value = (name: string) => root.querySelector<HTMLElement>(`[data-value="${name}"]`)!;
+  const panels = {
+    menu: panel('menu'),
+    playing: panel('playing'),
+    paused: panel('paused'),
+    dead: panel('dead'),
+    ending: panel('ending'),
+  };
+  const continueButton = root.querySelector<HTMLButtonElement>('[data-ui-action="continue"]')!;
+  const actionContainer = value('prompt-actions');
+  const cutscenePanel = panel('cutscene');
+  const cutsceneSubtitle = value('cutscene-subtitle');
+  const cutsceneSkipButton = root.querySelector<HTMLButtonElement>('[data-ui-action="skip-cutscene"]')!;
+  const replayList = value('replay-list');
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastPhase: UISnapshot['state']['phase'] | undefined;
+  let lastPromptSignature: string | null = null;
+  let activeCutscene: CutsceneId | null = null;
+  let cutsceneStartedAt: number | null = null;
+  let lastReplaySignature: string | null = null;
+  let pendingReplayFocus = false;
+
+  function handleClick(event: MouseEvent) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('button[data-ui-action]');
+    if (!button || button.disabled) return;
+    switch (button.dataset.uiAction) {
+      case 'start': callbacks.onStart(); break;
+      case 'continue': callbacks.onContinue(); break;
+      case 'resume': callbacks.onResume(); break;
+      case 'pause': callbacks.onPause(); break;
+      case 'retry': callbacks.onRetry(); break;
+      case 'menu': callbacks.onMenu(); break;
+      case 'skip-cutscene': callbacks.onSkipCutscene(); break;
+      case 'replay-cutscene': {
+        const id = button.dataset.cutsceneId as CutsceneId | undefined;
+        if (id && Object.hasOwn(CUTSCENE_LABELS, id)) {
+          pendingReplayFocus = true;
+          callbacks.onReplayCutscene(id);
+        }
+        break;
+      }
+      case 'interact': {
+        const action = button.dataset.interactionAction as InteractionAction | undefined;
+        if (action && Object.hasOwn(ACTION_LABELS, action)) callbacks.onInteract(action);
+        break;
+      }
+    }
+  }
+
+  root.addEventListener('click', handleClick);
+
+  return {
+    update(snapshot: UISnapshot) {
+      const phase = snapshot.state.phase;
+      const cutscene = snapshot.activeCutscene ?? null;
+      root.dataset.phase = phase;
+      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = !!cutscene || phase !== name;
+
+      if (!cutscene && phase !== lastPhase && phase !== 'playing') {
+        panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
+      }
+      lastPhase = phase;
+
+      continueButton.disabled = !snapshot.canContinue;
+      continueButton.setAttribute('aria-disabled', String(!snapshot.canContinue));
+      value('continue-hint').textContent = snapshot.canContinue
+        ? 'Tiếp tục sẽ mở điểm kiểm tra đã lưu.'
+        : 'Chưa có điểm kiểm tra để tiếp tục.';
+      value('title').textContent = snapshot.title.trim() || 'MA GIẤU — LẠC';
+      value('objective').textContent = snapshot.objective.trim() || 'Quan sát con đường phía trước.';
+      const prompt = snapshot.prompt;
+      value('prompt').hidden = !prompt;
+      value('target-label').textContent = prompt?.label ?? '';
+      const promptSignature = prompt ? JSON.stringify([prompt.target, prompt.label, prompt.actions]) : null;
+      if (promptSignature !== lastPromptSignature) {
+        lastPromptSignature = promptSignature;
+        actionContainer.replaceChildren();
+        for (const action of prompt?.actions ?? []) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'mgl-interact-button';
+          button.dataset.uiAction = 'interact';
+          button.dataset.interactionAction = action;
+          button.setAttribute('aria-label', `${prompt?.label ?? 'Mục tiêu'}: ${ACTION_LABELS[action]} (E)`);
+          button.innerHTML = `<kbd aria-hidden="true">E</kbd><span>${ACTION_LABELS[action]}</span>`;
+          actionContainer.append(button);
+        }
+      }
+
+      value('death-reason').textContent = snapshot.state.deathReason || 'Lần này chưa thoát được. Hãy thử lại từ điểm kiểm tra.';
+      const message = value('message');
+      message.textContent = snapshot.message ?? '';
+      message.hidden = !snapshot.message;
+
+      if (cutscene !== activeCutscene) {
+        activeCutscene = cutscene;
+        if (cutscene) {
+          cutsceneStartedAt = performance.now();
+          cutscenePanel.hidden = false;
+          cutsceneSkipButton.focus({ preventScroll: true });
+        } else {
+          cutsceneStartedAt = null;
+          cutscenePanel.hidden = true;
+        }
+      }
+      if (pendingReplayFocus && !cutscene) {
+        pendingReplayFocus = false;
+        if (phase === 'paused') panels.paused.querySelector<HTMLButtonElement>('[data-ui-action="resume"]')?.focus({ preventScroll: true });
+      }
+      if (cutscene) {
+        const lines = CUTSCENE_SUBTITLES[cutscene] ?? [];
+        const elapsedMs = cutsceneStartedAt !== null ? Math.max(0, performance.now() - cutsceneStartedAt) : 0;
+        const lineIndex = Math.min(lines.length - 1, Math.floor(elapsedMs / CUTSCENE_SUBTITLE_LINE_MS));
+        cutsceneSubtitle.textContent = lines[lineIndex] ?? '';
+      }
+
+      const seenCutscenes = Array.isArray(snapshot.state.seenCutscenes) ? snapshot.state.seenCutscenes : [];
+      const replaySignature = seenCutscenes.join(',');
+      if (replaySignature !== lastReplaySignature) {
+        lastReplaySignature = replaySignature;
+        replayList.replaceChildren();
+        if (!seenCutscenes.length) {
+          const empty = document.createElement('p');
+          empty.className = 'mgl-button-hint';
+          empty.textContent = 'Chưa có đoạn phim nào được xem.';
+          replayList.append(empty);
+        } else {
+          for (const id of seenCutscenes) {
+            const label = CUTSCENE_LABELS[id] ?? id;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mgl-button mgl-button-quiet mgl-replay-button';
+            button.dataset.uiAction = 'replay-cutscene';
+            button.dataset.cutsceneId = id;
+            button.setAttribute('aria-label', `Xem lại đoạn phim: ${label}`);
+            button.textContent = label;
+            replayList.append(button);
+          }
+        }
+      }
+    },
+
+    toast(message: string) {
+      const toast = value('toast');
+      toast.textContent = message;
+      toast.hidden = !message;
+      if (toastTimer) clearTimeout(toastTimer);
+      if (message) toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    },
+
+    dispose() {
+      root.removeEventListener('click', handleClick);
+      if (toastTimer) clearTimeout(toastTimer);
+      root.remove();
+    },
+  };
+}
+
+
+FILE tests/e2e/ma-giau-lac/test-support.ts SHA256 478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2
+import { expect, test as base, type Page } from '@playwright/test';
+
+const graphicsFailure = /GL_INVALID|INVALID_FRAMEBUFFER|framebuffer.*(?:incomplete|not complete|same size)|context (?:lost|creation failed)|WebGL: too many errors|cloneUniforms|Textures of render targets cannot be cloned/i;
+const graphicsWarning = /WebGL|GL Driver Message|THREE\./i;
+const harmlessGraphicsWarnings = [
+  /GL Driver Message.*GPU stall due to ReadPixels/i,
+  /Automatic fallback to software WebGL has been deprecated/i,
+];
+
+export const test = base.extend<{ runtimeFaults: string[] }>({
+  runtimeFaults: [async ({ page, baseURL }, use) => {
+    const faults: string[] = [];
+    const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
+    page.on('pageerror', error => faults.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      const text = message.text();
+      if (message.type() === 'error' || graphicsFailure.test(text)) {
+        faults.push(`console.${message.type()}: ${text}`);
+      } else if (message.type() === 'warning' && graphicsWarning.test(text)
+        && !harmlessGraphicsWarnings.some(pattern => pattern.test(text))) {
+        faults.push(`graphics warning: ${text}`);
+      }
+    });
+    page.on('requestfailed', request => faults.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== allowedOrigin) {
+        faults.push(`external request: ${url.href}`);
+      }
+    });
+    await use(faults);
+    expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+  }, { auto: true }],
+});
+
+export { expect };
+
+export async function skipCutsceneIfShown(page: Page) {
+  const panel = page.locator('[data-panel="cutscene"]');
+  if (await panel.isVisible().catch(() => false)) {
+    await page.keyboard.press('Space');
+    await expect(panel).toBeHidden();
+  }
+}
+
+export async function settleRendering(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await page.waitForTimeout(200);
+}
+
+export async function sampleLitScene(page: Page) {
+  return page.locator('canvas').evaluate(async element => {
+    if (!(element instanceof HTMLCanvasElement)) throw new Error('Gameplay canvas missing');
+    const gl = element.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 context unavailable');
+    return new Promise<{ contextLost: boolean; width: number; height: number; mean: number; peak: number; brightSamples: number; sampleCount: number }>(resolve => {
+      requestAnimationFrame(() => {
+        const width = gl.drawingBufferWidth;
+        const height = gl.drawingBufferHeight;
+        let total = 0;
+        let peak = 0;
+        let brightSamples = 0;
+        let sampleCount = 0;
+        const pixel = new Uint8Array(4);
+        for (const y of [0.35, 0.43, 0.51, 0.59]) {
+          for (const x of [0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64]) {
+            gl.readPixels(Math.floor(width * x), Math.floor(height * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            const luma = pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722;
+            total += luma;
+            peak = Math.max(peak, luma);
+            brightSamples += Number(luma >= 64);
+            sampleCount++;
+          }
+        }
+        resolve({ contextLost: gl.isContextLost(), width, height, mean: total / sampleCount, peak, brightSamples, sampleCount });
+      });
+    });
+  });
+}
+
+export async function readEarnedSave(page: Page) {
+  return page.evaluate(() => {
+    const value = localStorage.getItem('ma-giau-lac-save-v1');
+    return value ? JSON.parse(value) : null;
+  });
+}
+
+export interface PlayerTelemetry {
+  x: number;
+  y: number;
+  z: number;
+  yawDeg: number;
+  lookingAt: string | null;
+}
+
+const DEV_TELEMETRY_PATTERN = /DEV: x=([-\d.]+) y=([-\d.]+) z=([-\d.]+) yaw=([-\d.]+)°(?: · nhìn: (\S+))?/;
+
+/**
+ * Reads real player position/heading/raycast-target telemetry through the
+ * shipped F9 dev-overlay hotkey (see saveDevScreenshot in main.ts). This is a
+ * real keyboard shortcut the game already exposes, used here only to steer
+ * subsequent real W/A/S/D + mouse input toward in-world objects; it never
+ * bypasses interaction, collision or story-progression logic.
+ */
+export async function readPlayerTelemetry(page: Page): Promise<PlayerTelemetry> {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    await page.keyboard.press('F9');
+    await page.waitForTimeout(90);
+    const text = await page.locator('[data-value="toast"]').textContent();
+    const match = text ? DEV_TELEMETRY_PATTERN.exec(text) : null;
+    if (match) {
+      return { x: +match[1], y: +match[2], z: +match[3], yawDeg: +match[4], lookingAt: match[5] ?? null };
+    }
+  }
+  throw new Error('Could not read player telemetry from the F9 dev overlay toast.');
+}
+
+export class RealisticNavigator {
+  private cursorX = 640;
+  private cursorY = 400;
+
+  constructor(private readonly page: Page) {}
+
+  async init() {
+    await this.page.mouse.move(this.cursorX, this.cursorY);
+  }
+
+  /**
+   * Turns the camera using real mouse movement events, respecting the
+   * per-frame look clamp (queueLook() accumulates every mousemove event
+   * until the next rendered frame, which then applies a single clamped
+   * step). Under heavy host CPU load the game's render loop can run much
+   * slower than real time, so this waits for an actual rendered animation
+   * frame between chunks instead of a fixed timeout - a fixed timeout can
+   * let many chunks land inside the same slow frame and get folded into
+   * one clamped step, silently under-rotating.
+   */
+  async turnBy(yawDeltaDeg: number, pitchDeltaDeg = 0) {
+    const yawDeltaRad = yawDeltaDeg * Math.PI / 180;
+    const pitchDeltaRad = pitchDeltaDeg * Math.PI / 180;
+    const dx = -yawDeltaRad / 0.002;
+    const dy = -pitchDeltaRad / 0.002;
+    const chunks = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 40) || 1;
+    for (let i = 0; i < chunks; i++) {
+      this.cursorX += dx / chunks;
+      this.cursorY += dy / chunks;
+      await this.page.mouse.move(this.cursorX, this.cursorY, { steps: 2 });
+      await this.page.waitForTimeout(32);
+    }
+  }
+
+  /**
+   * Turns to face a world point, then re-reads the real F9 telemetry and
+   * re-issues a corrective turn if the heading did not land close enough.
+   * Under heavy host CPU load a single open-loop turn can land short
+   * (the game's look clamp applies per rendered frame, and frames can be
+   * rare when the shared machine is overloaded), so this closes the loop
+   * instead of trusting one blind turn.
+   */
+  async faceWorldPoint(targetX: number, targetZ: number) {
+    let telemetry = await readPlayerTelemetry(this.page);
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const forwardX = targetX - telemetry.x;
+      const forwardZ = targetZ - telemetry.z;
+      const desiredYawDeg = Math.atan2(-forwardX, -forwardZ) * 180 / Math.PI;
+      let delta = desiredYawDeg - telemetry.yawDeg;
+      while (delta > 180) delta -= 360;
+      while (delta < -180) delta += 360;
+      if (Math.abs(delta) < 3) break;
+      await this.turnBy(delta);
+      telemetry = await readPlayerTelemetry(this.page);
+    }
+    return telemetry;
+  }
+
+  async walkBurst(ms: number, sprint = false) {
+    if (sprint) await this.page.keyboard.down('ShiftLeft');
+    await this.page.keyboard.down('KeyW');
+    await this.page.waitForTimeout(ms);
+    await this.page.keyboard.up('KeyW');
+    if (sprint) await this.page.keyboard.up('ShiftLeft');
+  }
+
+  /**
+   * Repeatedly faces and takes a real, short W (or Shift+W) step toward a
+   * world-space (x, z) point, re-reading real F9 telemetry after every step
+   * so the heading is corrected continuously (this intentionally favours
+   * correctness over raw speed: a single long blind sprint burst was found
+   * to overshoot past small props before this was tightened to short,
+   * frequently-corrected steps).
+   */
+  async walkToward(targetX: number, targetZ: number, stopDistance: number, maxSteps = 40) {
+    let telemetry = await readPlayerTelemetry(this.page);
+    for (let step = 0; step < maxSteps; step++) {
+      telemetry = await this.faceWorldPoint(targetX, targetZ);
+      const distance = Math.hypot(targetX - telemetry.x, targetZ - telemetry.z);
+      if (distance < stopDistance) return telemetry;
+      await this.walkBurst(350, false);
+    }
+    return readPlayerTelemetry(this.page);
+  }
+
+  /**
+   * Fine-aims the camera across a small yaw/pitch grid around the current
+   * heading until the HUD interaction prompt shows a label containing
+   * `expectedLabelSubstring`, then returns. Mirrors how a real player
+   * nudges the mouse to line up a crosshair on a small prop.
+   */
+  async aimUntilPromptShows(page: Page, expectedLabelSubstring: string, pitchLevels: number[], yawOffsets: number[]) {
+    const base = (await readPlayerTelemetry(page)).yawDeg;
+    let yaw = base;
+    let pitch = 0;
+    for (const targetPitch of pitchLevels) {
+      for (const yawOffset of yawOffsets) {
+        const targetYaw = base + yawOffset;
+        await this.turnBy(targetYaw - yaw, targetPitch - pitch);
+        yaw = targetYaw;
+        pitch = targetPitch;
+        const visible = await page.locator('[data-value="prompt"]').isVisible();
+        if (visible) {
+          const label = await page.locator('[data-value="target-label"]').textContent();
+          if (label?.includes(expectedLabelSubstring)) return true;
+        }
+      }
+    }
+    return false;
+  }
+}

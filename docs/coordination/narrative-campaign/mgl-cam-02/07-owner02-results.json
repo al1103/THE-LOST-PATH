@@ -1,0 +1,73 @@
+{
+  "status": "STOPWRITE",
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "checks": [
+    {
+      "command": "npm test -- --reporter=verbose src/ma-giau-lac/core/cutscenes.test.ts",
+      "phase": "RED",
+      "exitCode": 1,
+      "passed": 31,
+      "failed": 17,
+      "log": "07-owner02-tdd-red.log",
+      "sha256": "fba5ce8d9982b986879676cbac4af1ab11d767dc05fc98e42c59ae250fa22b0b"
+    },
+    {
+      "command": "npm test -- --reporter=verbose src/ma-giau-lac/core/cutscenes.test.ts",
+      "phase": "GREEN",
+      "exitCode": 0,
+      "passed": 48,
+      "failed": 0,
+      "log": "07-owner02-tdd-green.log",
+      "sha256": "21f23642f403afaa21de3c3ccd14b266afcb061bdc9b1cc8899c2db682a3c520"
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "07-owner02-typecheck.log",
+      "sha256": "ead15f4a97f2b4f06b8efbe95e814e0c41059083c7c8a78f645fe315f16ff304"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "testFiles": 15,
+      "passed": 276,
+      "failed": 0,
+      "log": "07-owner02-unit.log",
+      "sha256": "0860b7c2cfb324deacee8ca4a8d3680841631bfd51fda0243cf085d9fc2609b6"
+    },
+    {
+      "command": "node src/ma-giau-lac/ui/check-ui.mjs",
+      "exitCode": 0,
+      "log": "07-owner02-ui.log",
+      "sha256": "39427f67a31fa144b9de38e2382599ce490a5bbc066f261fe690e1e072f76d53"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "07-owner02-build.log",
+      "sha256": "4dc90a86b72d64a44afff464baea1df14eee8da31555ecdfa9702f38275b4c33"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "07-owner02-diff-check.log",
+      "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    }
+  ],
+  "diff": {
+    "path": "07-owner02-diff.patch",
+    "sha256": "ab1bbe3d49968d452a08e5bf48633ebc3e3feab02c95b413c109314a212c94d5"
+  },
+  "notRun": [
+    "E2E",
+    "gameplay capture",
+    "visual review",
+    "Gate review"
+  ],
+  "scopeLimitations": [
+    "No AI/scheduling/safe-window fix",
+    "No mission receipts or campaign schema",
+    "shrine checkpoint still is not resolved-name proof",
+    "No legacy recovery or CS6 geometry/framing fix"
+  ]
+}

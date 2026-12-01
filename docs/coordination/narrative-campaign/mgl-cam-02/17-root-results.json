@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-01T13:26:31.047057+00:00",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "17-root-typecheck.log",
+      "sha256": "88ad2de9add01898420d975f14f5c25ba7c31d02b23e8788afa748810ff67ef8",
+      "tail": "\n> ma-giau-lac@0.1.0 typecheck\n> tsc --noEmit -p tsconfig.ma-giau-lac.json\n\n"
+    },
+    {
+      "name": "unit",
+      "command": "npm test",
+      "exitCode": 0,
+      "log": "17-root-unit.log",
+      "sha256": "cc0e8f83dc785701523ba04777400aaa3de4aad84f87d3c723bab6e979266f82",
+      "tail": "\n> ma-giau-lac@0.1.0 test\n> vitest run --config vitest.ma-giau-lac.config.ts\n\n\n RUN  v5.1.2 C:/Users/phamt/.codex/worktrees/b306/game\n\n\n Test Files  15 passed (15)\n      Tests  291 passed (291)\n   Start at  20:26:09\n   Duration  21.19s (tests 96%, import 2%, transform 1%)\n\n"
+    },
+    {
+      "name": "ui",
+      "command": "node src/ma-giau-lac/ui/check-ui.mjs",
+      "exitCode": 0,
+      "log": "17-root-ui.log",
+      "sha256": "4e520dd87c2c15f7a4d59d1cc9c2c3fafaed9e4e5c9dfd7de0b1e7cae504c856",
+      "tail": "MA GIẤU — LẠC UI contract checks passed (labels, phase actions, snapshot fields, accessibility and offline styling).\n"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "17-root-build.log",
+      "sha256": "33b4b12d34d9dc4d91dd71764b60aad390939f61d955c01e34de6ac0ce33c369",
+      "tail": "\n> ma-giau-lac@0.1.0 build\n> tsc --noEmit -p tsconfig.ma-giau-lac.json && vite build\n\nvite v8.4.0 building client environment for production...\ntransforming...\n✓ 44 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.03 kB │ gzip:   0.57 kB\ndist/assets/index-dZW2RhbO.css    8.63 kB │ gzip:   2.70 kB\ndist/assets/index-C2gMXHEA.js   839.34 kB │ gzip: 231.39 kB\n\n✓ built in 410ms\n"
+    },
+    {
+      "name": "diff-check",
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "17-root-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    }
+  ],
+  "frozenFileCount": 70,
+  "freezeSourceChanges": []
+}

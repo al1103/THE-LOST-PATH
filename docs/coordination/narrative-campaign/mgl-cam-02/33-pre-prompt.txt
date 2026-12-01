@@ -1,0 +1,28 @@
+Review độc lập đúng PRE33 mới bên dưới, khôngtools/giảtoolcall/ảnh. Đây là một bản thử hình dạng cơ khí cógiới hạn chứkhôngkhẳngđịnh GPUrootcause; thayhướngso gợiýGPUprobeđượcminhbạch. Đánhgiáscope/invariants/tiêuchí/độan toàngeometry và trả dòngđầu PASS hoặc BLOCKED. Không cần filesystem vìfactsđãcungcấp.
+
+# CAM02-CS6-FLAT-PAWL — PRE33
+
+Phần chính xác: đổi riêng lẫy từ pin tròn sang bản lẫy phẳng, một lần thử hình dạng. Run30 thật đã Exit0/1passed253425ms/runtimeFaults[], root+QA mở đủ4ảnh: grip đã đọc được, pawl vẫn chỉ vệt/thanh mảnh giữa cơ cấu tối. P1QA27-A-01 vẫnOPEN. Không ảnhClaude. Material PRE30b đã làm bề mặt sáng hơn, không đủ nhận silhouette. PRE29 đo pawl cylinder thickness11.0/12.2px so offsetink2.6px, khôngforeignocclusion10rays/normalthuậnlamp; không nói GPUink là nguyênnhânđãchứngminh.
+
+Thay hướng tiếp theo so gợi ý GPUprobe PRE30b: đề xuất này là chỉnh hình dạng thiết kế để một lẫy trông như bản lẫy cơ khí, không điều tra/khẳng định shaderrootcause. Giữ toànshader/lighting/albedo để không tiếp tục thử sáng. Nếu một bản phẳng này vẫn fail, KHÔNG thêmshape/hex thử tiếp; phảiPREdiagnosticGPUbeauty/ink trước. Review33 là quyền duyệt phương án mới này, không dựaPASS30b cũ.
+
+Baselinefreeze7 31-freeze7-before-manifest.json SHA4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a ; 71 refs / 49 source. 03/05/07C/peer đềuSTOPWRITE, khôngbrowserđangchạy.06SHA2103b2514a8dbf0f864b5d2cdc0786f751b9ebb5fafd4a791e9fbbac56b5d985/worldtest4f81a8553f62af3e4885014015280f7f549c0e4f016afa0240b457e848f89318/SELFf5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42. Camera4a175ee...d10d/flashlight/main giữbyte. PRE32readonly54NONE/reportb09e324...8071cc/STOPWRITE; khôngsearchnữa.
+
+## Owner03 exact change
+
+Chỉ06-ben-ao.ts một callsite:
+old: ctx.cylinder('level06-bridge-lever-pawl',0.02,0.02,0.26,[-0.06,1.14,0.12],contactMetal,lever,6)
+new: ctx.box('level06-bridge-lever-pawl',[0.04,0.26,0.065],[-0.06,1.14,0.12],contactMetal,lever)
+Giữ pawl.rotation.x=1.2, parent/name/center/material, mọi grip/ratchet/collar/cầu vàmôi trường giữ nguyên. Một bản kim loại26x6.5cm dày4cm, khônghook/hinge animation/interaction/state mới. Dùngctx.box nên geometrycached/owned; cảhelperbox vàcylinder hiện đềuqua mesh() đăngkýopaque1lần, defaultcolliderfalse. ctx.addColliderFrom(lever) sauđó giữ; bắtbuộc chứng minh overallleverBox/collider khôngnới vàcameralook/positionA2 khôngđổi. Khôngdờivật/đèn/player haychemeshđểqua. Khôngglobalpalette/post/renderer/torch/ambient/AI/state/save/door/content/UI/audio/contracts. WorncontactMaterial0xb39b79 vẫnđúng2users, khôngemissive/newtexture/newobject. Geometrytype đổiCylinder→Box cóchủđích, khôngđòi resourcecounts bằngcũ nếu geometrycachekhác nhưng phảidisposeđủ.
+
+Consumers đãrg toànsrc/tests ở30-source-facts.md:06definition,cutscenes.ts unionBox3,cutscenes.test.ts geometryframing,world.test.ts reach/material. Khôngtên/typeexport/hợpđồngdùngchung đổi, materialusers vẫn2. Tấtcảconsumerstests chạyfullsauwrite. 03đọclạifiles/LEASES/rg ngaytrướcwrite; comparebaseline03chỉ2worldpaths/05SELFallowed.
+
+TDD world.test.ts thêm2case qua it.each cho1280x720 và1280x800: actualunique pawl/grip/lever; actualBoxGeometry dims[.04,.26,.065], center/rotation/parent/materialgiữ; mộtoccluderreference chochínhpawn; Box3lever bằngunion cácmeshchildkhôngpawn vàtìmcụthểcolliderbằngleverBox, khôngchỉcount. Dùngactualpresenter.begin(cs6,poseđúngcontracthiệncó)/updateđếnA giữa5s, setaspectviewportchỉcameraunittestRAM; projectactualvertices vàhai tâm localY±.13, đo thickness vuônggóctrụcmàn hình nhưPRE29, yêu cầu≥16px ởcảaspect/finite/depthinfrustum. ActualcameraA2positiondistance≤1e-6m tới[-14.825606694295978,1.6,-15.68890974068524], look unionkhôngđổi; không gọipixelthickness làvisualproof. REDoldcylinderphảifailgeometry/thickness, GREENnewflat. Nếu16pxhoặclevercolliderinvariantkhôngqua thìdừngbáo, khôngtựđổisize/position/criteria.
+
+Selfcheck geometry actual trước/sau:03 ghiAABBneighbors pawl với ratchetplate/collar/woodpost/arm/grip/bridgeleaf. Ratchetcontact intentional; cổvòng nếuAABBoverlap thìverticalpenetration≤.005m; post/grip/bridgeleaf khôngnewoverlap. ArmAABBcóthểconservativefalsepositive doarmxiên, phảiphânbiệtfact/proxy, khôngnóinointersectionchỉtừsố. BáobấtthườngtrướcSTOPWRITE, khôngtựdờisibling. Fulltypecheck/npmtest/UIchecker/build/diffchecktrênsourcemới; existingallresource disposetestphảichạythật. Khôngrerunstage323/48/36cũchỉđểlấylạilog. Rootexactdiffonecall+2unitcases/baselinebytes/hash, independentcodereview,03STOPWRITE.
+
+## Owner05 và sourcefreeze
+
+Chỉcs6-route.spec.ts prefix30→33 vàREFERENCE34-freeze8-before-manifest.json, byte toànlogicroute/profile/Resume2s/atomic/endasserts/actualreplayFoff/Skip/pause/inputgiữ. Hashpathsetmọioldartifacts19/21/23/27/30 vàkhôngoverwrite. TSsyntaxcheck, SELFSTOPWRITE. Rootguard71/49 controlled3paths,copybefore33snapshots, saubothSTOPWRITE mớiexclusivecreate/readback/rehashed34manifestactualhash+ghi ledger; khôngbịahashfuture. Mọi source/tests/configđóngtrongrun. RootGO riêng đúng1actualtest Chrome5197/1worker/retries0/480000ms/cap1, earnedrouteABC F-on+Aoffpausedreplaythật như30. Khôngseek/seed/forcedtorch/studio/sceneedit. Log/exit/result/captures/guard/ảnh/hash/report. Failgiữevidence/dừngkhôngblindrerun.
+
+Root+QA mở4ảnhnative: pawl phảiđọcthànhbảnlẫy riêng vàliênhệcơcấucầu, gripvẫnđọcđượcF-on/F-off; khôngtrắngglow/marker/tỷlệquákhổ/chạmvậtlạ; ink/cel/chiaroscuro/sepia–đen giữ. NếuvẫnFAILgiữP1vàchuyểnPREread-onlyGPUprobe, khôngtựtăngsize/hex/lightthêm. B/C/fallback/state/replayculling/wholeCS6/Gatekhôngđóngquađây. KhôngảnhClaude/commit/merge/mainwrite/release. RootghiClaudePASStrướcdispatchđúngowner, tựlàmtiếpsauPASSkhôngxinconfirm.

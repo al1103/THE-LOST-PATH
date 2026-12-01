@@ -1,0 +1,11 @@
+{
+  "command": "npx playwright test --config playwright.cam02-local.config.ts cutscene-lifecycle.spec.ts --workers 1 --output docs/qa/ma-giau-lac/cam02-lifecycle/lifecycle-results",
+  "startedUtc": "2026-12-01T12:01:42.9623098Z",
+  "finishedUtc": "2026-12-01T12:05:03.1610194Z",
+  "exitCode": 1,
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "freezeManifestSha256": "ce3a4a9d8363fe1a5e8eac0f8edc52e9996b5776c772f5d1abddbc9e9311cdf2",
+  "frozenFileCount": 64,
+  "sourceStable": true,
+  "changedFrozenFiles": null
+}

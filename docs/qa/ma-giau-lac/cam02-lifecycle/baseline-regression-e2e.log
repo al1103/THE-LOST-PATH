@@ -1,0 +1,70 @@
+[WebServer] (node:19676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Error: Requiring @playwright/test second time, 
+First:
+Error: 
+    at Object.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\index.js:67:33)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\test.js:17:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:335:3)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:235:7)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at requireOrImport (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1155:12)
+    at loadUserConfig (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1361:46)
+    at loadConfig (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1368:22)
+    at Object.loadConfigFromFile (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1586:10)
+    at runTests (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\cli\testActions.js:44:18)
+    at _Command.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\program.js:55:7)
+
+Second: 
+    at Object.<anonymous> (C:\Users\phamt\Documents\game\node_modules\playwright\lib\index.js:62:11)
+    at Object.<anonymous> (C:\Users\phamt\Documents\game\node_modules\playwright\test.js:17:13)
+Error: Requiring @playwright/test second time, 
+First:
+Error: 
+    at Object.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\index.js:67:33)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\test.js:17:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:335:3)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:235:7)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at requireOrImport (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1155:12)
+    at loadUserConfig (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1361:46)
+    at loadConfig (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1368:22)
+    at Object.loadConfigFromFile (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\common\index.js:1586:10)
+    at runTests (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\cli\testActions.js:44:18)
+    at _Command.<anonymous> (C:\Users\phamt\.codex\worktrees\b306\game\node_modules\playwright\lib\program.js:55:7)
+
+Second: 
+    at Object.<anonymous> (C:\Users\phamt\Documents\game\node_modules\playwright\lib\index.js:62:11)
+    at Object.<anonymous> (C:\Users\phamt\Documents\game\node_modules\playwright\test.js:17:13)
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+

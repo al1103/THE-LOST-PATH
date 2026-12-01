@@ -1,0 +1,31 @@
+
+  VITE v8.4.0  ready in 275 ms
+
+  ➜  Local:   http://127.0.0.1:5197/
+immediate-before-screenshot: screen opacity=0; animation=mgl-arrive 0.21s; Resume focused=true
+immediate-after-screenshot: screen opacity=0.659106; animation=mgl-arrive 0.21s; Resume focused=true
+settled-before-screenshot: screen opacity=1; animation=mgl-arrive 0.21s; Resume focused=true
+settled-after-screenshot: screen opacity=1; animation=mgl-arrive 0.21s; Resume focused=true
+{
+  "startedUtc": "2026-12-01T12:57:03.754Z",
+  "finishedUtc": "2026-12-01T12:57:07.821Z",
+  "exitCode": 0,
+  "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575",
+  "frozenFileCount": 67,
+  "sourceStable": true,
+  "changedFrozenFiles": [],
+  "faults": [],
+  "images": [
+    {
+      "file": "14-ui-settled-menu-immediate.png",
+      "sha256": "2dcdeb6ad6eb2f48e2e770fcb1ecc72bfd82a60e9cd8ed007cfd1c18b0936870"
+    },
+    {
+      "file": "14-ui-settled-menu-after-animation.png",
+      "sha256": "fa3d8807b29df27cfbc8aafb44d98d41e0bb8cca6bcfd4a220dd75c5845ab9f2"
+    }
+  ],
+  "controlledServerStopped": true,
+  "serverExit": null,
+  "failure": null
+}

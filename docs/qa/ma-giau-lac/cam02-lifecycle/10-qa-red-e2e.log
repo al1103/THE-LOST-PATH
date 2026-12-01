@@ -1,0 +1,46 @@
+[WebServer] (node:18428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:30340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:100:1 › UNIT component returns focus to Resume after same-turn replay cleanup with no active snapshot (7.2s)
+(node:31592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for playing (2.4s)
+  ✓  3 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for menu (1.5s)
+
+
+  1) tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:100:1 › UNIT component returns focus to Resume after same-turn replay cleanup with no active snapshot 
+
+    Error: Synchronous cleanup must return focus from Replay to Resume
+
+    expect(locator).toBeFocused() failed
+
+    Locator:  locator('#mgl-cutscene-ui-component').locator('[data-ui-action="resume"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Synchronous cleanup must return focus from Replay to Resume locator('#mgl-cutscene-ui-component').locator('[data-ui-action="resume"]') with timeout 5000ms
+      - waiting for locator('#mgl-cutscene-ui-component').locator('[data-ui-action="resume"]')
+        14 × locator resolved to <button type="button" data-ui-action="resume" class="mgl-button mgl-button-primary">Tiếp tục chơi</button>
+           - unexpected value "inactive"
+
+
+      104 |   await flushComponent(page);
+      105 |   await expect(component.locator('[data-panel="paused"]')).toBeVisible();
+    > 106 |   await expect(component.locator('[data-ui-action="resume"]'), 'Synchronous cleanup must return focus from Replay to Resume').toBeFocused();
+          |                                                                                                                               ^
+      107 |   await expect(component.locator('[data-panel="cutscene"]')).toBeHidden();
+      108 |   await expectNoActiveSnapshot(page);
+      109 | });
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:106:127
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\10-qa-red-results\cutscene-ui-UNIT-component-0e9f7-nup-with-no-active-snapshot\error-context.md
+
+  1 failed
+    tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:100:1 › UNIT component returns focus to Resume after same-turn replay cleanup with no active snapshot 
+  2 passed (14.5s)

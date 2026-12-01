@@ -1,0 +1,163 @@
+{
+  "timestamp": "2026-12-01T17:25:19.189Z",
+  "scope": "All run33/preparation files before this manifest; excludes itself to avoid recursive hash.",
+  "count": 26,
+  "files": [
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-captures.json",
+      "sha256": "fa3b234696258ee07040ec8ffc7003fe2db0cc381ae601bad63c2a9077c59791",
+      "bytes": 22387,
+      "mtimeUtc": "2026-12-01T17:22:57.830Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-cs6-a-off.png",
+      "sha256": "31c2b0587cf82fd5864f3dadac89995b33cb2addb52aa2d2282c46387ab1445e",
+      "bytes": 50365,
+      "mtimeUtc": "2026-12-01T17:22:57.756Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-cs6-current-a.png",
+      "sha256": "b74435c76062d3d5f2273627cb93dcd7f83d2b783239cb543648cdfafa9c5572",
+      "bytes": 56958,
+      "mtimeUtc": "2026-12-01T17:22:41.481Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-cs6-current-b.png",
+      "sha256": "8c9dd32267e807627a51fc1ac66e1caf9788b4ed2c05fa5ae97c32cd2c82d30c",
+      "bytes": 62986,
+      "mtimeUtc": "2026-12-01T17:22:45.854Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-cs6-current-c.png",
+      "sha256": "f09606f0a7ae029036b8632db70f79602e5e2a086523b19e24c6345a4f29f72c",
+      "bytes": 60969,
+      "mtimeUtc": "2026-12-01T17:22:52.573Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-guard-after.json",
+      "sha256": "596d9d54759c0e74b2cecbb16b2b79f19fa357146e33eaf9b94f87ca127ceb66",
+      "bytes": 22124,
+      "mtimeUtc": "2026-12-01T17:23:00.529Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-guard-before.json",
+      "sha256": "9a16c696bfca36841df57c7523edca3ea4defaf7ae87b10af8e5334f886ecb55",
+      "bytes": 22124,
+      "mtimeUtc": "2026-12-01T17:17:51.360Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-handoff-result.json",
+      "sha256": "37a40691fcb23ba3b57ec7b8cae06dbbfffd7b407fa3677b80871c9faba846ff",
+      "bytes": 8791,
+      "mtimeUtc": "2026-12-01T17:25:19.170Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-handoff.md",
+      "sha256": "7afc9486c4411a64505924f2cb9d4ebc0f68ba66d9ce2324a4383c78afbb310c",
+      "bytes": 2918,
+      "mtimeUtc": "2026-12-01T17:25:19.175Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-image-review.md",
+      "sha256": "53242c8baa0d30fe9713133d9e2e1488b02213c8bcde735cb384fe4115e1f6c2",
+      "bytes": 2815,
+      "mtimeUtc": "2026-12-01T17:25:19.174Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-observer-before.spec.ts",
+      "sha256": "f5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42",
+      "bytes": 26168,
+      "mtimeUtc": "2026-12-01T16:49:46.502Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-observer-native-syntax.json",
+      "sha256": "96ee0cee5d080dcfa5d67d29ecbbe5caa98d2a6dce8971e21bf0442e0ef3e90e",
+      "bytes": 240,
+      "mtimeUtc": "2026-12-01T16:49:46.573Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-observer-preparation.json",
+      "sha256": "70f126ca793b6cfe98a3c8840e1cd7f0bd21667978988be0271ab9744035ed91",
+      "bytes": 3020,
+      "mtimeUtc": "2026-12-01T16:49:46.594Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-observer.diff",
+      "sha256": "b1ff29899ccdbbb8479db529b59c4355e130f4ba5c774de8fb53bd02b7c0f979",
+      "bytes": 3023,
+      "mtimeUtc": "2026-12-01T16:49:46.533Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-playwright-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2,
+      "mtimeUtc": "2026-12-01T17:23:01.298Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-playwright-results/.last-run.json",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "bytes": 45,
+      "mtimeUtc": "2026-12-01T17:23:01.276Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-playwright.log",
+      "sha256": "f8b81d180cc624dee972653abaf8b09450c8a73601a251dd0e2eb4d17a7dae6b",
+      "bytes": 104006,
+      "mtimeUtc": "2026-12-01T17:23:01.274Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-preparation-guard-after.json",
+      "sha256": "da92a03ebe7bd2c1b287f63fdafd5b48187772f12e9c401e5b958b0f9d4b92b5",
+      "bytes": 22649,
+      "mtimeUtc": "2026-12-01T16:49:46.579Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-preparation-guard-before.json",
+      "sha256": "99d15a41c7340ab9796a3656b228f975d35724660ea578731ef8830efeaeed4a",
+      "bytes": 22334,
+      "mtimeUtc": "2026-12-01T16:49:46.502Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-previous-artifact-manifest.json",
+      "sha256": "66283f5a8a5adf3c296bf03311e3cb569ece1c67b270e09b486217a8fd6a98b5",
+      "bytes": 28213,
+      "mtimeUtc": "2026-12-01T16:49:46.502Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-route-result.json",
+      "sha256": "2d5aae2e91f8fb1f887ba3f00ef688434d3d1613bf53ddbe27e2a9a746fcb29a",
+      "bytes": 53236,
+      "mtimeUtc": "2026-12-01T17:23:00.531Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-run-end.json",
+      "sha256": "4a4e482077d338134491a3afd0e1274035dac252c1c724fa3973a381e641960e",
+      "bytes": 97,
+      "mtimeUtc": "2026-12-01T17:23:01.298Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-run-spawned.json",
+      "sha256": "2b3919878af475a610f30505b6b824cc5e57c49b179219c7f79587686e7ca6a0",
+      "bytes": 608,
+      "mtimeUtc": "2026-12-01T17:17:46.403Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-run-start.json",
+      "sha256": "cf1ee953b22487dd0e6cec8c1a2fe306c9305ff15e5869cb1fd12a74c8992380",
+      "bytes": 549,
+      "mtimeUtc": "2026-12-01T17:17:46.388Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-run-wrapper.cjs",
+      "sha256": "d972509ac273bcc94d5ad22cf45e033ce8df9ca065dbbc076e9ba7e423d88707",
+      "bytes": 2021,
+      "mtimeUtc": "2026-12-01T17:17:46.305Z"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/33-trace.json",
+      "sha256": "5b0b45db1939b2f1a4b6266293e215fab73f80518d1d5d0706486cbda1994f64",
+      "bytes": 174153,
+      "mtimeUtc": "2026-12-01T17:23:00.516Z"
+    }
+  ]
+}

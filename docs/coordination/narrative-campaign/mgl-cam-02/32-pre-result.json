@@ -1,0 +1,11 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "end_turn",
+  "startedUtc": "2026-12-01T16:31:08.756772+00:00",
+  "finishedUtc": "2026-12-01T16:31:48.945151+00:00",
+  "proposalSha256": "2b3e6831cd0b0e0f50c6042b391aed036e44d160cf94acb4b96c4cf5eea43b6e",
+  "promptSha256": "937b9cbbc8bfe6fcdbcefac90a4b7015a6f2792529f3147e3a3d1f96645b8c06",
+  "conclusion": "PASS",
+  "sourceWriteWindow": "PRE30b owners03/05 controlled only; this readonly PRE process has no source tool permission"
+}

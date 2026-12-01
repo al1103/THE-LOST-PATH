@@ -1,0 +1,553 @@
+{
+  "timestamp": "2026-12-01T15:04:27.073828+00:00",
+  "phase": "PRE23 / ROOT FREEZE5",
+  "worktree": "C:\\Users\\phamt\\.codex\\worktrees\\b306\\game",
+  "browserRunCount23": 1,
+  "playwrightExit": 0,
+  "formalTestPass": true,
+  "resultStatus": "PASS",
+  "wallMs": 242001,
+  "runtimeFaults": [],
+  "cs6Start": {
+    "label": "cs6-start",
+    "wallMs": 227046,
+    "telemetry": {
+      "x": -14.79,
+      "y": 1.6,
+      "z": -14.45,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7873,
+      "nativeNow": 227086,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -1.789062008323228e-14,
+      "player": {
+        "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+        "position": [
+          -14.790784286324007,
+          1.6033477660511553,
+          -14.603371955468878
+        ],
+        "quaternion": [
+          1.5612495822537178e-16,
+          -0.0014073459456310563,
+          -2.197220445636275e-19,
+          -0.9999990096882043
+        ]
+      },
+      "render": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  "cs6Finished": {
+    "label": "cs6-finished",
+    "wallMs": 241898,
+    "telemetry": {
+      "x": -14.79,
+      "y": 1.6,
+      "z": -14.45,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 8466,
+      "nativeNow": 241941.79999999888,
+      "phase": "playing",
+      "movie": false,
+      "locked": false,
+      "torchOn": true,
+      "pitch": -1.789062008323228e-14,
+      "player": {
+        "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+        "position": [
+          -14.790784286324007,
+          1.6010011796205996,
+          -14.603371955468878
+        ],
+        "quaternion": [
+          1.5612495822537178e-16,
+          -0.0014073459456310563,
+          -2.197220445636275e-19,
+          -0.9999990096882043
+        ]
+      },
+      "render": {
+        "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+        "position": [
+          -14.790784286324007,
+          1.6010011796205996,
+          -14.603371955468878
+        ],
+        "quaternion": [
+          1.5612495822537178e-16,
+          -0.0014073459456310563,
+          -2.197220445636275e-19,
+          -0.9999990096882043
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  "movieStart": {
+    "nativeFrame": 7876,
+    "nativeNow": 227163.8999999985,
+    "phase": "playing",
+    "movie": true,
+    "locked": false,
+    "torchOn": true,
+    "pitch": -1.789062008323228e-14,
+    "player": {
+      "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+      "position": [
+        -14.790784286324007,
+        1.6033477660511553,
+        -14.603371955468878
+      ],
+      "quaternion": [
+        1.5612495822537178e-16,
+        -0.0014073459456310563,
+        -2.197220445636275e-19,
+        -0.9999990096882043
+      ]
+    },
+    "render": {
+      "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+      "position": [
+        -14.825606694295978,
+        1.6,
+        -15.68890974068524
+      ],
+      "quaternion": [
+        -0.04260154488629632,
+        0.3822763702245529,
+        0.01764613766995011,
+        0.922896797570874
+      ],
+      "fov": 68,
+      "aspect": 1.6
+    },
+    "anchors": {
+      "lever": [
+        -16.3,
+        0.05499999999999999,
+        -17.12
+      ],
+      "flood": [
+        -17.205000000000002,
+        1.605,
+        -9
+      ],
+      "doorway": [
+        -15.55,
+        2.26,
+        -9.100000000000001
+      ],
+      "lamp": [
+        -13.420000000000002,
+        1.7249999999999999,
+        -16.3
+      ]
+    }
+  },
+  "movieEnd": {
+    "nativeFrame": 8463,
+    "nativeNow": 241856.8999999985,
+    "phase": "playing",
+    "movie": false,
+    "locked": false,
+    "torchOn": true,
+    "pitch": -1.789062008323228e-14,
+    "player": {
+      "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+      "position": [
+        -14.790784286324007,
+        1.6033477660511553,
+        -14.603371955468878
+      ],
+      "quaternion": [
+        1.5612495822537178e-16,
+        -0.0014073459456310563,
+        -2.197220445636275e-19,
+        -0.9999990096882043
+      ]
+    },
+    "render": {
+      "uuid": "484d0609-14be-4487-8674-d5d9ce3a4574",
+      "position": [
+        -14.790784286324007,
+        1.6033477660511553,
+        -14.603371955468878
+      ],
+      "quaternion": [
+        1.5612495822537178e-16,
+        -0.0014073459456310563,
+        -2.197220445636275e-19,
+        -0.9999990096882043
+      ],
+      "fov": 68,
+      "aspect": 1.6
+    },
+    "anchors": {
+      "lever": [
+        -16.3,
+        0.05499999999999999,
+        -17.12
+      ],
+      "flood": [
+        -17.205000000000002,
+        1.605,
+        -9
+      ],
+      "doorway": [
+        -15.55,
+        2.26,
+        -9.100000000000001
+      ],
+      "lamp": [
+        -13.420000000000002,
+        1.7249999999999999,
+        -16.3
+      ]
+    }
+  },
+  "playerPositionDeltaAfterMovie": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "earnedSaveUnchangedAcrossMovie": true,
+  "shots": [
+    {
+      "shot": "A",
+      "file": "23-cs6-current-a.png",
+      "sha256": "32728f8d9e0d95ab1b0b7d6c8d38ae508095476821d45467e7cc8be99ba13026",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 7878,
+      "nativeFrameAfter": 7886,
+      "nativeNowBefore": 227221.69999999925,
+      "nativeNowAfter": 227426.29999999888,
+      "cameraBefore": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "torchOnBefore": true,
+      "torchOnAfter": true,
+      "fixedDistance": 4.320612232204823e-10,
+      "lineT": null,
+      "lineError": null
+    },
+    {
+      "shot": "B",
+      "file": "23-cs6-current-b.png",
+      "sha256": "3c24ba3132a3a9bec8d3aa4bee06dcb77a15c9b790c7fc9d1e623edfb50e312c",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 8060,
+      "nativeFrameAfter": 8068,
+      "nativeNowBefore": 231886.69999999925,
+      "nativeNowAfter": 232098.5,
+      "cameraBefore": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "torchOnBefore": true,
+      "torchOnAfter": true,
+      "fixedDistance": 3.1069902207089697e-10,
+      "lineT": null,
+      "lineError": null
+    },
+    {
+      "shot": "C",
+      "file": "23-cs6-current-c.png",
+      "sha256": "53d95a68ebf8d62985971340ed97fdee0facbd944b44b13783ba4fe2246d582d",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 8329,
+      "nativeFrameAfter": 8337,
+      "nativeNowBefore": 238672.09999999963,
+      "nativeNowAfter": 238853,
+      "cameraBefore": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -12.871920026800794,
+          1.9553840053601583,
+          -15.691152016080476
+        ],
+        "quaternion": [
+          -0.13392299017703388,
+          0.35493617325041904,
+          0.051454049259924285,
+          0.923816771029379
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "339a4124-7cb5-44fe-a589-2cc41a6c4580",
+        "position": [
+          -12.895568108216,
+          1.9601136216431996,
+          -15.7053408649296
+        ],
+        "quaternion": [
+          -0.13680274782070595,
+          0.3531036957072926,
+          0.05227586171016345,
+          0.9240508766020495
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "torchOnBefore": true,
+      "torchOnAfter": true,
+      "fixedDistance": null,
+      "lineT": 0.30384005360158317,
+      "lineError": 3.2191158424353993e-16
+    }
+  ],
+  "freezeManifestSha256": "14be98843b8eef276bfc5df951a7d91bedfae3e05b0e078e619a77c6db2dbd2e",
+  "referenceCount": 71,
+  "sourceCount": 49,
+  "sourceReferenceMismatches": [],
+  "testSha256": "180b82bc0f75d1ce53fa45f0a027433b226f415da86f74c36fb4f31f2c315d64",
+  "old19And21ArtifactCount": 49,
+  "old19And21ArtifactChanges": [],
+  "imagesOpenedAndViewed": [
+    "23-cs6-current-a.png",
+    "23-cs6-current-b.png",
+    "23-cs6-current-c.png"
+  ],
+  "testAndRuntimeStopWrite": true,
+  "visualConclusion": "A/B framing improved; A grip/pawl readability not signed off in darkness, B partial occlusion remains and no whole-track non-reveal claim; C/path remains open. No whole-CS6 or Gate PASS."
+}

@@ -1,0 +1,113 @@
+--- 30-before-06-ben-ao.ts
++++ src/ma-giau-lac/world/levels/06-ben-ao.ts
+@@ -255,18 +255,19 @@
+     'level06-bridge-lever-arm',
+     lever,
+   );
++  const contactMetal = ctx.matte(0xb39b79);
+   const grip = ctx.cylinder(
+     'level06-bridge-lever-grip',
+     0.052,
+     0.052,
+     0.15,
+     [0.39, 1.37, 0.22],
+-    ctx.palette.rustedIron,
++    contactMetal,
+     lever,
+     7,
+   );
+   grip.rotation.z = 0.78;
+-  const pawl = ctx.cylinder('level06-bridge-lever-pawl', 0.02, 0.02, 0.26, [-0.06, 1.14, 0.12], ctx.palette.rustedIron, lever, 6);
++  const pawl = ctx.cylinder('level06-bridge-lever-pawl', 0.02, 0.02, 0.26, [-0.06, 1.14, 0.12], contactMetal, lever, 6);
+   pawl.rotation.x = 1.2;
+   ctx.addColliderFrom(lever);
+ 
+--- 30-before-world.test.ts
++++ src/ma-giau-lac/world/world.test.ts
+@@ -865,6 +865,45 @@
+     }
+   });
+ 
++  it('isolates the worn contact metal to the bridge lever grip and pawl', () => {
++    const world = createWorld();
++    try {
++      world.scene.updateMatrixWorld(true);
++      const named = (objectName: string) => {
++        const matches: THREE.Object3D[] = [];
++        world.scene.traverse(object => { if (object.name === objectName) matches.push(object); });
++        expect(matches, `${objectName} must exist exactly once`).toHaveLength(1);
++        expect(matches[0]).toBeInstanceOf(THREE.Mesh);
++        expect(new THREE.Box3().setFromObject(matches[0]).isEmpty(), `${objectName} must have actual geometry`).toBe(false);
++        return matches[0] as THREE.Mesh<THREE.BufferGeometry, THREE.MeshToonMaterial>;
++      };
++      const grip = named('level06-bridge-lever-grip');
++      const pawl = named('level06-bridge-lever-pawl');
++      const ratchet = named('level06-bridge-lever-ratchet-plate');
++      const material = grip.material;
++      expect(material).toBeInstanceOf(THREE.MeshToonMaterial);
++      expect(pawl.material).toBeInstanceOf(THREE.MeshToonMaterial);
++      expect(pawl.material).toBe(material);
++      expect.soft(material === ratchet.material, 'contact metal must be isolated from the rusted iron palette').toBe(false);
++      expect(material.color.getHex()).toBe(0xb39b79);
++      expect(material.emissive.getHex()).toBe(0x000000);
++      expect(material.transparent).toBe(false);
++      expect(material.opacity).toBe(1);
++      expect(material.gradientMap).toBe(ratchet.material.gradientMap);
++      const users: string[] = [];
++      world.scene.traverse(object => {
++        if (!(object instanceof THREE.Mesh)) return;
++        if ((Array.isArray(object.material) ? object.material : [object.material]).includes(material)) users.push(object.name);
++      });
++      expect(users.sort()).toEqual(['level06-bridge-lever-grip', 'level06-bridge-lever-pawl']);
++      for (const iron of [ratchet, named('level06-bridge-lever-collar'), ...[0, 1, 2].map(index => named(`level06-fold-bridge-iron-strap-${index}`))]) {
++        expect(iron.material.color.getHex(), iron.name).toBe(0x43352c);
++      }
++    } finally {
++      world.dispose();
++    }
++  });
++
+   it.each([
+     'level06-fold-bridge-leaf',
+     'level06-bridge-lever-grip',
+--- 30-before-cs6-route.spec.ts
++++ tests/e2e/ma-giau-lac/cs6-route.spec.ts
+@@ -7,9 +7,9 @@
+ 
+ const QA = 'docs/qa/ma-giau-lac/cs6-repair';
+ const SELF = 'tests/e2e/ma-giau-lac/cs6-route.spec.ts';
+-const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/28-freeze6-before-manifest.json';
++const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json';
+ const sha = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+-const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `27-${name}.json`), JSON.stringify(value, null, 2));
++const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `30-${name}.json`), JSON.stringify(value, null, 2));
+ 
+ function sourceGuard() {
+   const reference = JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) as { files: { path: string; sha256: string }[] };
+@@ -284,7 +284,7 @@
+     const captured = new Set<string>();
+     const capture = async (shot: string, beforeShot: Awaited<ReturnType<typeof profileRead>>,
+       measurement: Record<string, number>, fixedPosition?: number[]) => {
+-      const file = `27-cs6-current-${shot.toLowerCase()}.png`;
++      const file = `30-cs6-current-${shot.toLowerCase()}.png`;
+       const target = path.join(QA, file);
+       await page.screenshot({ path: target });
+       const afterShot = await profileRead(page);
+@@ -378,7 +378,7 @@
+     await frame(page);
+     const aOffBefore = await profileRead(page);
+     expect(aOffBefore.nativeFrame - replayMovieStart.nativeFrame).toBeGreaterThanOrEqual(2);
+-    const offFile = '27-cs6-a-off.png';
++    const offFile = '30-cs6-a-off.png';
+     await page.screenshot({ path: path.join(QA, offFile) });
+     const aOffAfter = await profileRead(page);
+     for (const snapshot of [aOffBefore, aOffAfter]) {
+@@ -435,7 +435,7 @@
+   } catch (error) {
+     result = { status: 'FAIL', stage, error: String(error), lastTarget, latestTelemetry, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+     try { await record(`failure:${stage}`); } catch (probeError) { result.probeError = String(probeError); }
+-    try { await page.screenshot({ path: path.join(QA, '27-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
++    try { await page.screenshot({ path: path.join(QA, '30-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
+     throw error;
+   } finally {
+     const after = sourceGuard();

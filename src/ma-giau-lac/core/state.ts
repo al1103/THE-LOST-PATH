@@ -34,6 +34,7 @@ export function createRunState(): RunState {
     completedLandmarks: [],
     clues: [],
     checkpoint: 'gate',
+    bridgeReleased: false,
     doors: freshDoors(),
     ghost: { phase: 'hidden', anchorId: null },
     playTimeSeconds: 0,
@@ -96,6 +97,7 @@ function expectedCheckpoint(completed: LandmarkId[]): CheckpointId | null {
 
 function isRunState(value: unknown): value is RunState {
   if (!isRecord(value)) return false;
+  if (typeof value.bridgeReleased !== 'boolean') return false;
   if (typeof value.phase !== 'string' || !GAME_PHASES.includes(value.phase as GamePhase)) return false;
   if (!Array.isArray(value.completedLandmarks) || value.completedLandmarks.length > LANDMARK_ORDER.length) return false;
   const completed = value.completedLandmarks;
@@ -123,8 +125,17 @@ function isRunState(value: unknown): value is RunState {
 export function parseRunSave(text: string): SaveData | null {
   try {
     const parsed: unknown = JSON.parse(text);
-    if (!isRecord(parsed) || parsed.product !== PRODUCT_ID || parsed.version !== SAVE_VERSION || !isRunState(parsed.state)) return null;
-    return { product: PRODUCT_ID, version: SAVE_VERSION, state: cloneRunState(parsed.state) };
+    if (!isRecord(parsed) || parsed.product !== PRODUCT_ID || parsed.version !== SAVE_VERSION) return null;
+    if (!isRecord(parsed.state)) return null;
+    const state = {
+      ...parsed.state,
+      bridgeReleased: 'bridgeReleased' in parsed.state ? parsed.state.bridgeReleased : false,
+      doors: isRecord(parsed.state.doors) && !('pond-house-rear' in parsed.state.doors)
+        ? { ...parsed.state.doors, 'pond-house-rear': { open: false } }
+        : parsed.state.doors,
+    };
+    if (!isRunState(state)) return null;
+    return { product: PRODUCT_ID, version: SAVE_VERSION, state: cloneRunState(state) };
   } catch {
     return null;
   }

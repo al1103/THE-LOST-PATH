@@ -1,0 +1,78 @@
+[WebServer] (node:27692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:5076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:100:1 › UNIT component returns focus to Resume after same-turn replay cleanup with no active snapshot (1.9s)
+  ✓   2 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for playing (1.2s)
+  ✓   3 tests\e2e\ma-giau-lac\cutscene-ui.spec.ts:112:3 › UNIT component does not focus Resume when same-turn replay callback leaves pause for menu (1.1s)
+  ✘   4 tests\e2e\ma-giau-lac\doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted (9.3s)
+(node:3020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 tests\e2e\ma-giau-lac\first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors (2.9s)
+  ✓   6 tests\e2e\ma-giau-lac\first-slice.spec.ts:23:1 › does not offer a foreign legacy save as Continue (1.1s)
+  ✓   7 tests\e2e\ma-giau-lac\first-slice.spec.ts:38:3 › rejects malformed JSON as Continue (1.0s)
+  ✓   8 tests\e2e\ma-giau-lac\first-slice.spec.ts:38:3 › rejects a foreign product under the current save key as Continue (1.0s)
+  ✓   9 tests\e2e\ma-giau-lac\first-slice.spec.ts:45:1 › continues a gate state earned through real gameplay after reload (5.3s)
+  ✘  10 tests\e2e\ma-giau-lac\ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter (9.7s)
+(node:30128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 tests\e2e\ma-giau-lac\ui.spec.ts:43:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint (5.5s)
+
+
+  1) tests\e2e\ma-giau-lac\doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+
+
+      20 |   await page.keyboard.press('e');
+      21 |   const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+    > 22 |   await expect(closePrompt).toBeVisible();
+         |                             ^
+      23 |   expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+      24 |   await page.keyboard.up('q');
+      25 |
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\doors.spec.ts:22:29
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\11-freeze2-regression-results\doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted\error-context.md
+
+  2) tests\e2e\ma-giau-lac\ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+
+
+      37 |   await page.keyboard.press('Enter');
+      38 |
+    > 39 |   await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+         |                                                                                       ^
+      40 |   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+      41 | });
+      42 |
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\ui.spec.ts:39:87
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\11-freeze2-regression-results\ui-keeps-the-real-gate-act-35b54-mes-and-opens-it-with-Enter\error-context.md
+
+  2 failed
+    tests\e2e\ma-giau-lac\doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+    tests\e2e\ma-giau-lac\ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+  9 passed (43.9s)

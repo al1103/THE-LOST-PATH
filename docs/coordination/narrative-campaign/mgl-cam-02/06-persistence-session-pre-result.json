@@ -1,0 +1,10 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "completed",
+  "proposalSha256": "bfa05f3b6d13064f44c13e3861317c3404308d89973b46658ee305ebb06c5b00",
+  "promptSha256": "702d2c47612d2f720e73abb41b2fdb1da1b35555763a64d095372975dfd55f84",
+  "credentialRoute": "Claude Code account session; no API key supplied",
+  "conclusion": "PASS",
+  "scope": "Persistence plus pause-session only; no AI gate/Gate approval"
+}

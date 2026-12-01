@@ -1,0 +1,9 @@
+PASS
+
+Phạm vi 03 (chỉ sửa 2 tham số `distance` 3.8→6.0 và base intensity 3.0→9.0 trong `06-ben-ao.ts`, cộng RED/GREEN test ở `world/world.test.ts`) và phạm vi 05 (mở rộng `cs6-route.spec.ts` + nghiệm thu bằng ảnh thật on/off, không đụng runtime/config) đều nhất quán toán học: với decay=2, `distance` là ngưỡng cắt — ở 3.8m vùng bridge leaf (≈4.263m tâm, ≈5.20m góc xa) hoàn toàn nằm ngoài vùng chiếu, nên RED test trên source cũ hợp lệ; ở 6.0m, 0.9×6.0=5.4m bao trùm góc xa 5.20m, nên test GREEN hợp lệ. Bound flicker `[base−0.67, base+0.67]` khớp đúng công thức cosmetics hiện có (`±0.45±0.22`). Test được mô tả đúng là proxy/invariant tham số, không tuyên bố chứng minh ánh sáng GPU thực — tránh overclaim.
+
+Rủi ro cần theo dõi ở bước ảnh thật (không phải lỗi chặn vì đã có cơ chế tự review ảnh, không tự ký nếu không đạt):
+- `lanternGlow` không set `castShadow` (giữ nguyên, không đổi) nên khi tăng `distance` lên 6.0m, ánh sáng point light có thể xuyên qua vật cản rắn (tường/sàn) trong bán kính mới mà trước đây không lọt tới — cần root tự kiểm khi xem ảnh A xem có "light leak" phi vật lý qua geometry khác ngoài bridge không, vì phạm vi camera B (occlusion) bị loại khỏi scope này nhưng light-bleed-through-wall là hiện tượng khác, có thể xuất hiện ngay ở ảnh A.
+- Tăng reach lên 6m có thể vô tình chiếu sáng thêm vật thể/landmark khác trong bán kính đó ngoài grip/pawl/cầu — chưa được liệt kê tường minh; nên khi xem ảnh thật, root kiểm tra không có vùng nào khác "bừng sáng" ngoài ý đồ.
+
+Hai điểm trên không phải tiêu chí còn thiếu trong đề xuất (đã có cơ chế ảnh thật + tự review để bắt), chỉ là điểm cần chú ý cụ thể khi root tự xem ảnh A/off. Có thể triển khai.

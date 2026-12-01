@@ -1,0 +1,7 @@
+{
+  "playwright.cam02-baseline.config.ts": "4dc6750bc6802ee3e13c616368d29484673e77e0d409b7f49d56e7206b52d73f",
+  "playwright.ma-giau-lac.config.ts": "cf711525a808738553414485a20366523f491fdb125a2bb1fef8c7acfce0bc6d",
+  "tests/e2e/ma-giau-lac/doors.spec.ts": "1c7e109a41fa040ed62656c7adff90be16648a06326863093c97bb2c05fc12ab",
+  "tests/e2e/ma-giau-lac/ui.spec.ts": "779eda16a1b14abaa2e0c9fc7c3c07b54982e5dd323e8129330c9382e8bc5cac",
+  "tests/e2e/ma-giau-lac/test-support.ts": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2"
+}

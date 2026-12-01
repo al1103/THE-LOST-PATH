@@ -1,0 +1,60 @@
+{
+  "recordedUtc": "2026-12-01T14:47:25.153574+00:00",
+  "provenance": "Handoff messages from /root/cs6_camera_owner03; these are reported command results, not reconstructed raw process logs. Root independently verified diff, hashes, allowed paths and source inventory; gameplay/07 validation in progress.",
+  "stopWriteUtc": "2026-12-01T14:45:16.6034389Z",
+  "commands": [
+    {
+      "command": "npm test -- src/ma-giau-lac/world/cutscenes.test.ts",
+      "stage": "RED clean before production edit",
+      "exitCode": 1,
+      "tests": 48,
+      "passed": 40,
+      "failed": 8,
+      "durationSeconds": 32.76,
+      "assertions": "A absNDCy 8.24995 > .9; B absNDCx1.09733 at16:9/1.21925 at16:10 > .9; inventory/C/duration/all16missing+empty cases passed",
+      "runtimeSha256": "f4b10d90f3121d3d33a6fa636237a684bd551caecbd384969c1075be9a0ba5ec"
+    },
+    {
+      "command": "npm test -- src/ma-giau-lac/world/cutscenes.test.ts",
+      "stage": "GREEN",
+      "exitCode": 0,
+      "tests": 48,
+      "passed": 48,
+      "failed": 0,
+      "durationSeconds": 32.74
+    },
+    {
+      "command": "npm test",
+      "stage": "full project fresh source21",
+      "exitCode": 0,
+      "tests": 318,
+      "files": 15,
+      "passed": 318,
+      "durationSeconds": 34.45
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "node src/ma-giau-lac/ui/check-ui.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "modules": 44
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "runtimeSha256": "4a175ee568f550c96dbd40cb0ce673d395e2144b7e5c2b017aa543adb3bfd10d",
+  "testSha256": "4a4b7a16d14941e8c533850868c3ca6fd449b209036ccee5844ed0bcf0d7dcce",
+  "sourcePathDrift": [],
+  "authorizedChangesOnly": true,
+  "noClaim": "No root rerun, raw stdout file, browser, whole-CS6 or Gate PASS inferred.",
+  "subsequentHistoryExcerpts": "21-owner03-history-excerpts.md",
+  "rawProcessLogFileAvailable": false
+}

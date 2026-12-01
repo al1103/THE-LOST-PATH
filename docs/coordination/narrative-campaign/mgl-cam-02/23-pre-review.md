@@ -1,0 +1,11 @@
+PASS
+
+**Nhận xét (không chặn, nhưng nên lưu ý khi 05 chạy run thật):**
+
+1. **Tính duy nhất của `[data-phase]`:** patch dùng `.locator('[data-phase]').first()`. Cần xác nhận chỉ có đúng MỘT phần tử gắn `data-phase` trong DOM (ứng với `root.dataset.phase = phase` ở dòng 181). Nếu có nhiều phần tử trùng selector vì lý do khác (ví dụ nested component clone), `.first()` có thể khớp nhầm phần tử không phải cái mà vòng game-loop thực sự cập nhật, dẫn tới pass giả. Đây là rủi ro thấp (vì code hiện tại cho thấy `root` là nơi ghi duy nhất) nhưng không có bằng chứng tường minh trong patch rằng selector là duy nhất — nên xác minh nhanh trước khi coi kết quả PASS/FAIL của assertion này là đáng tin.
+
+2. **Chất lượng chẩn đoán khi fail:** Playwright `toHaveAttribute` timeout sẽ tự sinh lỗi kèm giá trị attribute cuối cùng nhận được, nhưng không tự động đính kèm các dữ kiện phong phú như `nativeFrame`/`profile`/`save` mà `failureProbe` ở các bước sau trong test này cung cấp. Yêu cầu patch nói "fail nguyên giá trị/latest trace" — nếu ý là cần mức chi tiết tương đương failure-probe hiện có, thì assertion mặc định của Playwright chỉ đạt mức tối thiểu (giá trị attribute + locator), không có snapshot toàn bộ state. Nên làm rõ đây có được coi là đủ "trace" hay cần bọc thêm try/catch để log probe trước khi rethrow — nhưng patch mô tả rõ "không sửa gì khác ngoài assertion", nên nếu yêu cầu là chỉ cần bounded-wait observer đơn giản thì mức này chấp nhận được.
+
+3. **Giả định về điều kiện `onResume`:** assertion ngầm giả định tại thời điểm click, `activeCutscene` là falsy (vì `onResume` chỉ set `phase = 'playing'` khi `state.phase === 'paused' && !activeCutscene`). Theo ngữ cảnh (sau khi hoàn tất pond, trước khi bước vào CS6), điều này hợp lý và đã được xác nhận gián tiếp qua test trước đó, nhưng patch không tự kiểm tra `activeCutscene` — nếu vì lý do khác (race hiếm) cutscene đã kích hoạt đúng lúc Escape, assertion mới sẽ đúng-đắn fail sớm thay vì để lỗi trôi xuống `control()` như trước. Đây là hành vi mong muốn, không phải lỗi.
+
+Không phát hiện thay đổi vượt phạm vi đã nêu (không đụng game/runtime/camera, không thêm input/force phase, giữ nguyên `control()` và phần còn lại). Tiêu chí nghiệm thu (bounded timeout 2s, không retry, giữ exit/guard khi fail) được mô tả rõ ràng và nhất quán với patch.

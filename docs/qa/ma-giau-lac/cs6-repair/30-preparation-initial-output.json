@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-01T16:31:40.787Z",
+  "exitCode": 1,
+  "stage": "git no-index stderr assertion after SELF readback",
+  "reason": "The first wrapper wrongly required empty git stderr. Git returned expected diff exit 1 and only LF-to-CRLF working-copy warnings. SELF write had already completed. Recovery re-read SELF and original/root snapshot; exact authorized bytes confirmed before any further artifacts. No second SELF write, browser or test stage occurred.",
+  "warningPaths": [
+    "docs/qa/ma-giau-lac/cs6-repair/30-observer-before.spec.ts",
+    "tests/e2e/ma-giau-lac/cs6-route.spec.ts"
+  ]
+}

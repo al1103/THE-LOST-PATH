@@ -1,0 +1,507 @@
+{
+  "timestamp": "2026-12-01T14:46:43.961Z",
+  "testSha256": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+  "referenceSha256": "8278c5c7a21c3da2b33c87a220cec3e70076ee0a3e7e78157431bdd2248440f5",
+  "sourceCount": 49,
+  "referenceCount": 71,
+  "mismatches": [],
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "6a547126ea0cb67c472a59bd4f5c8e37ced5473615d7d8b428cfd97d7e3e2785",
+      "bytes": 948,
+      "mtimeUtc": "2026-12-01T11:42:30.288476+00:00",
+      "actual": "6a547126ea0cb67c472a59bd4f5c8e37ced5473615d7d8b428cfd97d7e3e2785"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b69e96582ce21ea120bd18de5e746a8865f6775fb8bd7c522d2fdba1e67e26df",
+      "bytes": 183648,
+      "mtimeUtc": "2026-12-01T11:42:30.291240+00:00",
+      "actual": "b69e96582ce21ea120bd18de5e746a8865f6775fb8bd7c522d2fdba1e67e26df"
+    },
+    {
+      "path": "package.json",
+      "sha256": "06812ba4816f8d933ff8f311a5d98d0fedbc425027492721dd087367118c1370",
+      "bytes": 2155,
+      "mtimeUtc": "2026-12-01T11:42:30.292246+00:00",
+      "actual": "06812ba4816f8d933ff8f311a5d98d0fedbc425027492721dd087367118c1370"
+    },
+    {
+      "path": "playwright.cam02-baseline.config.ts",
+      "sha256": "4dc6750bc6802ee3e13c616368d29484673e77e0d409b7f49d56e7206b52d73f",
+      "bytes": 579,
+      "mtimeUtc": "2026-12-01T12:15:02.956207+00:00",
+      "actual": "4dc6750bc6802ee3e13c616368d29484673e77e0d409b7f49d56e7206b52d73f"
+    },
+    {
+      "path": "playwright.cam02-local.config.ts",
+      "sha256": "36f09cb6725271cf0e85f083ffc801e2285b320c149116feb35d2125dfa935fc",
+      "bytes": 483,
+      "mtimeUtc": "2026-12-01T11:49:30.387014+00:00",
+      "actual": "36f09cb6725271cf0e85f083ffc801e2285b320c149116feb35d2125dfa935fc"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "d97e1697596183d838b4d06b787c88a8670b2c5f9e8ab31bd5f117e5cbd05e12",
+      "bytes": 1169,
+      "mtimeUtc": "2026-12-01T11:42:30.293243+00:00",
+      "actual": "d97e1697596183d838b4d06b787c88a8670b2c5f9e8ab31bd5f117e5cbd05e12"
+    },
+    {
+      "path": "playwright.ma-giau-lac.config.ts",
+      "sha256": "cf711525a808738553414485a20366523f491fdb125a2bb1fef8c7acfce0bc6d",
+      "bytes": 490,
+      "mtimeUtc": "2026-12-01T11:42:30.294247+00:00",
+      "actual": "cf711525a808738553414485a20366523f491fdb125a2bb1fef8c7acfce0bc6d"
+    },
+    {
+      "path": "src/ma-giau-lac/audio/audio.test.ts",
+      "sha256": "d73d5a7a53aeab33a16feda998b4aa693630094da9b4801459c6950917893d67",
+      "bytes": 16780,
+      "mtimeUtc": "2026-12-01T11:42:30.346201+00:00",
+      "actual": "d73d5a7a53aeab33a16feda998b4aa693630094da9b4801459c6950917893d67"
+    },
+    {
+      "path": "src/ma-giau-lac/audio/index.ts",
+      "sha256": "f7d84d0a3f66ee3de8369859ae105682f27e7530bb23656da9f336d93e041c08",
+      "bytes": 17317,
+      "mtimeUtc": "2026-12-01T11:42:30.347204+00:00",
+      "actual": "f7d84d0a3f66ee3de8369859ae105682f27e7530bb23656da9f336d93e041c08"
+    },
+    {
+      "path": "src/ma-giau-lac/audio/textures.ts",
+      "sha256": "f866b865fc227671fc18008a3fcffd35f0a3799066141083405cd2b486cdcf20",
+      "bytes": 18273,
+      "mtimeUtc": "2026-12-01T11:42:30.347204+00:00",
+      "actual": "f866b865fc227671fc18008a3fcffd35f0a3799066141083405cd2b486cdcf20"
+    },
+    {
+      "path": "src/ma-giau-lac/audio/zones.ts",
+      "sha256": "21557490a55e73d708df908474659392be31b0b0e1a1d1762eb0d522dceda518",
+      "bytes": 4502,
+      "mtimeUtc": "2026-12-01T11:42:30.348206+00:00",
+      "actual": "21557490a55e73d708df908474659392be31b0b0e1a1d1762eb0d522dceda518"
+    },
+    {
+      "path": "src/ma-giau-lac/content/narrative.test.ts",
+      "sha256": "a078f26a910083f4fe5e22e203208746d976a0b87e1c7884d44874f82a074e89",
+      "bytes": 12357,
+      "mtimeUtc": "2026-12-01T11:42:30.349205+00:00",
+      "actual": "a078f26a910083f4fe5e22e203208746d976a0b87e1c7884d44874f82a074e89"
+    },
+    {
+      "path": "src/ma-giau-lac/content/narrative.ts",
+      "sha256": "a0424d6b4750a5801260d0c1ff0db647d205d0d9260d8c3210e0bc5bca476cfd",
+      "bytes": 7254,
+      "mtimeUtc": "2026-12-01T11:42:30.349205+00:00",
+      "actual": "a0424d6b4750a5801260d0c1ff0db647d205d0d9260d8c3210e0bc5bca476cfd"
+    },
+    {
+      "path": "src/ma-giau-lac/contracts.ts",
+      "sha256": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7",
+      "bytes": 5879,
+      "mtimeUtc": "2026-12-01T11:42:30.350206+00:00",
+      "actual": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7"
+    },
+    {
+      "path": "src/ma-giau-lac/core/cutscenes.test.ts",
+      "sha256": "f2bd4598b03cfce6c05085260e8472d71c611bcac58b6bc607ea02ebb895903f",
+      "bytes": 19828,
+      "mtimeUtc": "2026-12-01T11:56:20.330171+00:00",
+      "actual": "f2bd4598b03cfce6c05085260e8472d71c611bcac58b6bc607ea02ebb895903f"
+    },
+    {
+      "path": "src/ma-giau-lac/core/cutscenes.ts",
+      "sha256": "81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c",
+      "bytes": 5841,
+      "mtimeUtc": "2026-12-01T11:57:15.208357+00:00",
+      "actual": "81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c"
+    },
+    {
+      "path": "src/ma-giau-lac/core/door-input.test.ts",
+      "sha256": "7f528bdbabfb0d4e0897dbda2ab5c4c54b1b63a5bd08403107af6afbe1ef68b5",
+      "bytes": 9962,
+      "mtimeUtc": "2026-12-01T11:42:30.351707+00:00",
+      "actual": "7f528bdbabfb0d4e0897dbda2ab5c4c54b1b63a5bd08403107af6afbe1ef68b5"
+    },
+    {
+      "path": "src/ma-giau-lac/core/door-input.ts",
+      "sha256": "ed9d0bcc2df6fd5774f4caeb9a924375b1d66d3cd6b0d5792e6a63fbfb59b025",
+      "bytes": 2276,
+      "mtimeUtc": "2026-12-01T11:42:30.351707+00:00",
+      "actual": "ed9d0bcc2df6fd5774f4caeb9a924375b1d66d3cd6b0d5792e6a63fbfb59b025"
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost-graphs.ts",
+      "sha256": "3f53ae72f887a9aaac5ad8cd691d23ff117ab69bd4aa20dd92f0d54aa8a2486b",
+      "bytes": 2996,
+      "mtimeUtc": "2026-12-01T11:42:30.352713+00:00",
+      "actual": "3f53ae72f887a9aaac5ad8cd691d23ff117ab69bd4aa20dd92f0d54aa8a2486b"
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost-vision.test.ts",
+      "sha256": "61e3b3eccbafbe1be7e28c86b0f47826adbd4b2031b6259beca355b0d5bbd10a",
+      "bytes": 2842,
+      "mtimeUtc": "2026-12-01T11:42:30.352713+00:00",
+      "actual": "61e3b3eccbafbe1be7e28c86b0f47826adbd4b2031b6259beca355b0d5bbd10a"
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost-vision.ts",
+      "sha256": "aa668634eb236166aaac16693d6ec383d6c53f22b7c8341d88d84743772c5d51",
+      "bytes": 3050,
+      "mtimeUtc": "2026-12-01T11:42:30.352713+00:00",
+      "actual": "aa668634eb236166aaac16693d6ec383d6c53f22b7c8341d88d84743772c5d51"
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost.test.ts",
+      "sha256": "4292c25dd0eff7f027f4e427db6d5e0fab6d4e803e84eb233d90f2c0099d1ab7",
+      "bytes": 10116,
+      "mtimeUtc": "2026-12-01T11:42:30.353720+00:00",
+      "actual": "4292c25dd0eff7f027f4e427db6d5e0fab6d4e803e84eb233d90f2c0099d1ab7"
+    },
+    {
+      "path": "src/ma-giau-lac/core/ghost.ts",
+      "sha256": "9b25cf11a557bbbf6287bc2057ed166ae9f9ba38f6bff08fc55d479ac3bb099d",
+      "bytes": 8217,
+      "mtimeUtc": "2026-12-01T11:42:30.353720+00:00",
+      "actual": "9b25cf11a557bbbf6287bc2057ed166ae9f9ba38f6bff08fc55d479ac3bb099d"
+    },
+    {
+      "path": "src/ma-giau-lac/core/player.test.ts",
+      "sha256": "a6f730b4ded3286347d5bb78447ec2292867b8a349e0af54398fa209e0c93a76",
+      "bytes": 2779,
+      "mtimeUtc": "2026-12-01T11:42:30.354721+00:00",
+      "actual": "a6f730b4ded3286347d5bb78447ec2292867b8a349e0af54398fa209e0c93a76"
+    },
+    {
+      "path": "src/ma-giau-lac/core/player.ts",
+      "sha256": "a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c",
+      "bytes": 8765,
+      "mtimeUtc": "2026-12-01T11:42:30.357225+00:00",
+      "actual": "a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c"
+    },
+    {
+      "path": "src/ma-giau-lac/core/progression.test.ts",
+      "sha256": "2e8f81b4ed09b0d81c0ef95b4fc4a3a27d88d60852ba8d642657bf9a8cb3d218",
+      "bytes": 5223,
+      "mtimeUtc": "2026-12-01T11:42:30.357730+00:00",
+      "actual": "2e8f81b4ed09b0d81c0ef95b4fc4a3a27d88d60852ba8d642657bf9a8cb3d218"
+    },
+    {
+      "path": "src/ma-giau-lac/core/progression.ts",
+      "sha256": "6c406069216955b345bd812a189b8e7f20a090669d4971df40a6e71cba021f72",
+      "bytes": 967,
+      "mtimeUtc": "2026-12-01T11:42:30.357730+00:00",
+      "actual": "6c406069216955b345bd812a189b8e7f20a090669d4971df40a6e71cba021f72"
+    },
+    {
+      "path": "src/ma-giau-lac/core/state.test.ts",
+      "sha256": "c60deb9c0c47042d09114815d495e70639635a2c84b52fea593d3bcdc4b1700f",
+      "bytes": 10638,
+      "mtimeUtc": "2026-12-01T11:42:30.358739+00:00",
+      "actual": "c60deb9c0c47042d09114815d495e70639635a2c84b52fea593d3bcdc4b1700f"
+    },
+    {
+      "path": "src/ma-giau-lac/core/state.ts",
+      "sha256": "89240db09ef394663dc63da342bf2c5da9ec75a5b8910c7474a52d956f2b2b1e",
+      "bytes": 5888,
+      "mtimeUtc": "2026-12-01T11:42:30.358739+00:00",
+      "actual": "89240db09ef394663dc63da342bf2c5da9ec75a5b8910c7474a52d956f2b2b1e"
+    },
+    {
+      "path": "src/ma-giau-lac/flashlight/composition.test.ts",
+      "sha256": "d65f04d39486ce4cbe96495b5a908fb322182cb68e6b3ff449df2faab785d361",
+      "bytes": 4008,
+      "mtimeUtc": "2026-12-01T11:42:30.359735+00:00",
+      "actual": "d65f04d39486ce4cbe96495b5a908fb322182cb68e6b3ff449df2faab785d361"
+    },
+    {
+      "path": "src/ma-giau-lac/flashlight/flashlight.test.ts",
+      "sha256": "dd8876315f05dc833aef88d76791c8b3767cb882ab5da477163f7e93792178dd",
+      "bytes": 20087,
+      "mtimeUtc": "2026-12-01T13:21:34.510375+00:00",
+      "actual": "dd8876315f05dc833aef88d76791c8b3767cb882ab5da477163f7e93792178dd"
+    },
+    {
+      "path": "src/ma-giau-lac/flashlight/geometry.ts",
+      "sha256": "5c5410462d86b46fe1ed30aa965e6e411446d07fadd1fe3e925d8de392118682",
+      "bytes": 8857,
+      "mtimeUtc": "2026-12-01T11:42:30.361243+00:00",
+      "actual": "5c5410462d86b46fe1ed30aa965e6e411446d07fadd1fe3e925d8de392118682"
+    },
+    {
+      "path": "src/ma-giau-lac/flashlight/index.ts",
+      "sha256": "566d807776f4ec02264799353289d9d0e2e9d0b14fe317097b40afc98cb3a6fd",
+      "bytes": 19878,
+      "mtimeUtc": "2026-12-01T13:22:17.729201+00:00",
+      "actual": "566d807776f4ec02264799353289d9d0e2e9d0b14fe317097b40afc98cb3a6fd"
+    },
+    {
+      "path": "src/ma-giau-lac/main.ts",
+      "sha256": "6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f",
+      "bytes": 31913,
+      "mtimeUtc": "2026-12-01T12:21:39.684178+00:00",
+      "actual": "6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f"
+    },
+    {
+      "path": "src/ma-giau-lac/ui/check-ui.mjs",
+      "sha256": "d1a732053777d87931e3cb2acdc4581f57beb24be9a01975313108fbcd285e10",
+      "bytes": 2843,
+      "mtimeUtc": "2026-12-01T11:42:30.364932+00:00",
+      "actual": "d1a732053777d87931e3cb2acdc4581f57beb24be9a01975313108fbcd285e10"
+    },
+    {
+      "path": "src/ma-giau-lac/ui/index.ts",
+      "sha256": "4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774",
+      "bytes": 14584,
+      "mtimeUtc": "2026-12-01T12:21:55.293061+00:00",
+      "actual": "4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774"
+    },
+    {
+      "path": "src/ma-giau-lac/ui/style.css",
+      "sha256": "e2471250635f8d568b96844b8f29784240bdf23f95e19cd52493b7bb405cf886",
+      "bytes": 11781,
+      "mtimeUtc": "2026-12-01T11:42:30.365940+00:00",
+      "actual": "e2471250635f8d568b96844b8f29784240bdf23f95e19cd52493b7bb405cf886"
+    },
+    {
+      "path": "src/ma-giau-lac/world/cutscenes.test.ts",
+      "sha256": "4a4b7a16d14941e8c533850868c3ca6fd449b209036ccee5844ed0bcf0d7dcce",
+      "bytes": 13602,
+      "mtimeUtc": "2026-12-01T14:41:45.724063+00:00",
+      "actual": "4a4b7a16d14941e8c533850868c3ca6fd449b209036ccee5844ed0bcf0d7dcce"
+    },
+    {
+      "path": "src/ma-giau-lac/world/cutscenes.ts",
+      "sha256": "4a175ee568f550c96dbd40cb0ce673d395e2144b7e5c2b017aa543adb3bfd10d",
+      "bytes": 14733,
+      "mtimeUtc": "2026-12-01T14:43:22.299474+00:00",
+      "actual": "4a175ee568f550c96dbd40cb0ce673d395e2144b7e5c2b017aa543adb3bfd10d"
+    },
+    {
+      "path": "src/ma-giau-lac/world/doors.test.ts",
+      "sha256": "b8da4c7cb19c54c3b8767ca790ae8bbccdbcdd0dc368afb5e0aaba45e0fe9a9e",
+      "bytes": 3366,
+      "mtimeUtc": "2026-12-01T11:42:30.367445+00:00",
+      "actual": "b8da4c7cb19c54c3b8767ca790ae8bbccdbcdd0dc368afb5e0aaba45e0fe9a9e"
+    },
+    {
+      "path": "src/ma-giau-lac/world/doors.ts",
+      "sha256": "6d610d03f71467f7e2111a62bced0a228a86998e235b7a1671c4ac645058fcb0",
+      "bytes": 4925,
+      "mtimeUtc": "2026-12-01T11:42:30.368454+00:00",
+      "actual": "6d610d03f71467f7e2111a62bced0a228a86998e235b7a1671c4ac645058fcb0"
+    },
+    {
+      "path": "src/ma-giau-lac/world/index.ts",
+      "sha256": "ae0d518bf0b280be4e0fa000922a1ff79a39a8002c392fb2e916b350f3a49a86",
+      "bytes": 74352,
+      "mtimeUtc": "2026-12-01T11:42:30.369453+00:00",
+      "actual": "ae0d518bf0b280be4e0fa000922a1ff79a39a8002c392fb2e916b350f3a49a86"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/01-cong-tre.ts",
+      "sha256": "076a8e121d32ac509c40022afd22261d28a1d9457e0f2566bb547fabefb5fa5f",
+      "bytes": 27943,
+      "mtimeUtc": "2026-12-01T11:42:30.370454+00:00",
+      "actual": "076a8e121d32ac509c40022afd22261d28a1d9457e0f2566bb547fabefb5fa5f"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/02-gieng.ts",
+      "sha256": "7aca5116cb9d6a2923f5a43c598c3b243a89309f32edfae85cc20ab64e18a492",
+      "bytes": 25212,
+      "mtimeUtc": "2026-12-01T11:42:30.371452+00:00",
+      "actual": "7aca5116cb9d6a2923f5a43c598c3b243a89309f32edfae85cc20ab64e18a492"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/03-san-dinh.ts",
+      "sha256": "4381e5693fb31109712960757e1f6ee0916d67ce4db7e4eb7dc51effc9868cd1",
+      "bytes": 37562,
+      "mtimeUtc": "2026-12-01T11:42:30.371958+00:00",
+      "actual": "4381e5693fb31109712960757e1f6ee0916d67ce4db7e4eb7dc51effc9868cd1"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/04-ngo-sau-dinh.ts",
+      "sha256": "29d3c98c9063d03c8bb4aae710fd739877520a4be9390f5a5560501e41fad857",
+      "bytes": 30684,
+      "mtimeUtc": "2026-12-01T11:42:30.372965+00:00",
+      "actual": "29d3c98c9063d03c8bb4aae710fd739877520a4be9390f5a5560501e41fad857"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/05-nha-ben-ao.ts",
+      "sha256": "e412bc903f3f7856d6f6d960f482b714435c503157448453df0dc1df38237916",
+      "bytes": 46843,
+      "mtimeUtc": "2026-12-01T11:42:30.373972+00:00",
+      "actual": "e412bc903f3f7856d6f6d960f482b714435c503157448453df0dc1df38237916"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/06-ben-ao.ts",
+      "sha256": "8d0e6bb837ada20b1fd4c71860528cead6493e41063022e6ad98f9100f5f334d",
+      "bytes": 25167,
+      "mtimeUtc": "2026-12-01T11:42:30.374971+00:00",
+      "actual": "8d0e6bb837ada20b1fd4c71860528cead6493e41063022e6ad98f9100f5f334d"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/07-mieu.ts",
+      "sha256": "c577b1cdf4b65d732522a60c2efeb1862e0f5942dcb403a041c88fc7096feea8",
+      "bytes": 34873,
+      "mtimeUtc": "2026-12-01T11:42:30.376971+00:00",
+      "actual": "c577b1cdf4b65d732522a60c2efeb1862e0f5942dcb403a041c88fc7096feea8"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/08-loi-ra.ts",
+      "sha256": "676a7d5c6234732a3b5a9d37ef08d89354dc6dfd16a76701a1981ee66aa6517c",
+      "bytes": 20604,
+      "mtimeUtc": "2026-12-01T11:42:30.376971+00:00",
+      "actual": "676a7d5c6234732a3b5a9d37ef08d89354dc6dfd16a76701a1981ee66aa6517c"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/apron.ts",
+      "sha256": "f6dc5f76cc9f1dd900ac596b4ceb348cd93699a44706efc14f0e1b815fab9c73",
+      "bytes": 1736,
+      "mtimeUtc": "2026-12-01T11:42:30.378478+00:00",
+      "actual": "f6dc5f76cc9f1dd900ac596b4ceb348cd93699a44706efc14f0e1b815fab9c73"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/context.ts",
+      "sha256": "3d5c149460cc329fa93d1d0b61ae4508ffed68058c7b1865b2b38aed8a6f8c9a",
+      "bytes": 4647,
+      "mtimeUtc": "2026-12-01T11:42:30.378478+00:00",
+      "actual": "3d5c149460cc329fa93d1d0b61ae4508ffed68058c7b1865b2b38aed8a6f8c9a"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/index.ts",
+      "sha256": "db8a5fcce53878f964dad9819475729642c1ce7938091b2192e6b088848db08d",
+      "bytes": 1001,
+      "mtimeUtc": "2026-12-01T11:42:30.380485+00:00",
+      "actual": "db8a5fcce53878f964dad9819475729642c1ce7938091b2192e6b088848db08d"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/layout.test.ts",
+      "sha256": "bc7e27892aa95efe60d0e715106cd200fc39d1ad59efe26255fab38e9e0de9e1",
+      "bytes": 7865,
+      "mtimeUtc": "2026-12-01T11:42:30.380485+00:00",
+      "actual": "bc7e27892aa95efe60d0e715106cd200fc39d1ad59efe26255fab38e9e0de9e1"
+    },
+    {
+      "path": "src/ma-giau-lac/world/levels/layout.ts",
+      "sha256": "702aa9051fc6971448a24399541c74f68dea20c830ee30f4047ceecb28579c50",
+      "bytes": 5338,
+      "mtimeUtc": "2026-12-01T11:42:30.381486+00:00",
+      "actual": "702aa9051fc6971448a24399541c74f68dea20c830ee30f4047ceecb28579c50"
+    },
+    {
+      "path": "src/ma-giau-lac/world/world.test.ts",
+      "sha256": "0173a27e537ff539bff74a66b275f395e4b4bf8b8ee10f65bcde0da6d8e8b51c",
+      "bytes": 49438,
+      "mtimeUtc": "2026-12-01T11:42:30.381993+00:00",
+      "actual": "0173a27e537ff539bff74a66b275f395e4b4bf8b8ee10f65bcde0da6d8e8b51c"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/cs6-route.spec.ts",
+      "sha256": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+      "bytes": 17680,
+      "mtimeUtc": "2026-12-01T14:38:58.385064+00:00",
+      "actual": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/cutscene-lifecycle.spec.ts",
+      "sha256": "66f3e828cd8c99804f33142cf6d5d6d19f270509ef1775d15157ad9c97ca3805",
+      "bytes": 15614,
+      "mtimeUtc": "2026-12-01T12:19:37.020945+00:00",
+      "actual": "66f3e828cd8c99804f33142cf6d5d6d19f270509ef1775d15157ad9c97ca3805"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/cutscene-light.spec.ts",
+      "sha256": "2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a",
+      "bytes": 14262,
+      "mtimeUtc": "2026-12-01T13:15:09.277960+00:00",
+      "actual": "2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/cutscene-ui.spec.ts",
+      "sha256": "cbe2ed52adb1ef6718d5cba9f3cd051574f9b97709162219a0fe7ab2686c2793",
+      "bytes": 4977,
+      "mtimeUtc": "2026-12-01T12:19:37.003385+00:00",
+      "actual": "cbe2ed52adb1ef6718d5cba9f3cd051574f9b97709162219a0fe7ab2686c2793"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/doors.spec.ts",
+      "sha256": "1c7e109a41fa040ed62656c7adff90be16648a06326863093c97bb2c05fc12ab",
+      "bytes": 1951,
+      "mtimeUtc": "2026-12-01T11:42:30.433768+00:00",
+      "actual": "1c7e109a41fa040ed62656c7adff90be16648a06326863093c97bb2c05fc12ab"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/first-slice.spec.ts",
+      "sha256": "9aaae999c7007edbf3a6aab60e5b568bfd01e0e4a15f7819cf11aedbbd04c61e",
+      "bytes": 3387,
+      "mtimeUtc": "2026-12-01T11:42:30.433768+00:00",
+      "actual": "9aaae999c7007edbf3a6aab60e5b568bfd01e0e4a15f7819cf11aedbbd04c61e"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/rendering.spec.ts",
+      "sha256": "a9a365ee1189d5d042ac6b8033fac2a2d2013241d2828c0a5db9d045526cc54b",
+      "bytes": 2744,
+      "mtimeUtc": "2026-12-01T11:42:30.433768+00:00",
+      "actual": "a9a365ee1189d5d042ac6b8033fac2a2d2013241d2828c0a5db9d045526cc54b"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/story-progression.spec.ts",
+      "sha256": "625e1c8becf4c69c5418650730015956afe5ad785ed136c4778b93222fa39358",
+      "bytes": 8981,
+      "mtimeUtc": "2026-12-01T11:42:30.434772+00:00",
+      "actual": "625e1c8becf4c69c5418650730015956afe5ad785ed136c4778b93222fa39358"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/test-support.ts",
+      "sha256": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2",
+      "bytes": 9974,
+      "mtimeUtc": "2026-12-01T11:42:30.434772+00:00",
+      "actual": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2"
+    },
+    {
+      "path": "tests/e2e/ma-giau-lac/ui.spec.ts",
+      "sha256": "779eda16a1b14abaa2e0c9fc7c3c07b54982e5dd323e8129330c9382e8bc5cac",
+      "bytes": 3868,
+      "mtimeUtc": "2026-12-01T11:42:30.435771+00:00",
+      "actual": "779eda16a1b14abaa2e0c9fc7c3c07b54982e5dd323e8129330c9382e8bc5cac"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "ea18885da8f591307c4c549580b2775a0bd73e9ac11161e29868bcb134b13ebb",
+      "bytes": 459,
+      "mtimeUtc": "2026-12-01T11:42:30.454768+00:00",
+      "actual": "ea18885da8f591307c4c549580b2775a0bd73e9ac11161e29868bcb134b13ebb"
+    },
+    {
+      "path": "tsconfig.ma-giau-lac.json",
+      "sha256": "b0d1aca810341937206f82522d7889bb9e1b905c4adbaf3008c87bde94f9d0e4",
+      "bytes": 149,
+      "mtimeUtc": "2026-12-01T11:42:30.454768+00:00",
+      "actual": "b0d1aca810341937206f82522d7889bb9e1b905c4adbaf3008c87bde94f9d0e4"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "7d1d66a5a54b3d800c00e633a6dd0a25b77e7d6a053abe345d4269a08a519c88",
+      "bytes": 184,
+      "mtimeUtc": "2026-12-01T11:42:30.455775+00:00",
+      "actual": "7d1d66a5a54b3d800c00e633a6dd0a25b77e7d6a053abe345d4269a08a519c88"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "bc3316c3c86615a20d5d326e8ba2e67133ba38fdf633a964a65fe40a862a2124",
+      "bytes": 165,
+      "mtimeUtc": "2026-12-01T11:42:30.456776+00:00",
+      "actual": "bc3316c3c86615a20d5d326e8ba2e67133ba38fdf633a964a65fe40a862a2124"
+    },
+    {
+      "path": "vitest.ma-giau-lac.config.ts",
+      "sha256": "1240a45bbb1fe477c434296810019e61b3a0b980384e9b123aac9131d95d785f",
+      "bytes": 201,
+      "mtimeUtc": "2026-12-01T11:42:30.457777+00:00",
+      "actual": "1240a45bbb1fe477c434296810019e61b3a0b980384e9b123aac9131d95d785f"
+    }
+  ]
+}

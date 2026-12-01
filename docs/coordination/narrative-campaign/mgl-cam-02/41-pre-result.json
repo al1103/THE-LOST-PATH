@@ -1,0 +1,15 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "end_turn",
+  "startedUtc": "2026-12-01T18:18:35.783555+00:00",
+  "finishedUtc": "2026-12-01T18:19:05.679807+00:00",
+  "proposalSha256": "9db3a0e1945d751d4976585aa1a09887a6b4bb85ec715d76b5e1aaa0df393bc3",
+  "promptSha256": "047da94e289b73addd4e390ffa226f06ec00ce65e8d04bf8abebb74327ec343c",
+  "sourceChanges": [],
+  "controlledSourceChanges": [],
+  "unexpectedSourceChanges": [],
+  "proseArtifactsStable": true,
+  "scope": "exact prose only; PRE40 authorized4path state work independent",
+  "conclusion": "PASS"
+}

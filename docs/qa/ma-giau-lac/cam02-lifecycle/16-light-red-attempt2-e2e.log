@@ -1,0 +1,196 @@
+[WebServer] (node:31524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:30924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests\e2e\ma-giau-lac\cutscene-light.spec.ts:146:1 › preserves the earned flashlight light and beam during paused CS1 replay while only hiding FPS geometry (4.9s)
+
+
+  1) tests\e2e\ma-giau-lac\cutscene-light.spec.ts:146:1 › preserves the earned flashlight light and beam during paused CS1 replay while only hiding FPS geometry 
+
+    Error: Earned torch state is preserved: presenting must not turn the real spotlight off
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      112 |   expect.soft(actual.movieVisible).toBe(true);
+      113 |   expect.soft(actual.renderCamera.uuid, 'Movie is using the actual cinematic camera through the game composer').not.toBe(actual.playerCamera.uuid);
+    > 114 |   expect.soft(actual.light.visible, 'Earned torch state is preserved: presenting must not turn the real spotlight off').toBe(torchOn);
+          |                                                                                                                         ^
+      115 |   expect.soft(actual.light.effectiveVisible, 'Spotlight must also remain visible through every ancestor when torch is on').toBe(torchOn);
+      116 |   expect.soft(actual.light.intensity, 'Paused replay preserves actual spotlight intensity').toBeCloseTo(before.light.intensity, 7);
+      117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:114:121)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Spotlight must also remain visible through every ancestor when torch is on
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      113 |   expect.soft(actual.renderCamera.uuid, 'Movie is using the actual cinematic camera through the game composer').not.toBe(actual.playerCamera.uuid);
+      114 |   expect.soft(actual.light.visible, 'Earned torch state is preserved: presenting must not turn the real spotlight off').toBe(torchOn);
+    > 115 |   expect.soft(actual.light.effectiveVisible, 'Spotlight must also remain visible through every ancestor when torch is on').toBe(torchOn);
+          |                                                                                                                            ^
+      116 |   expect.soft(actual.light.intensity, 'Paused replay preserves actual spotlight intensity').toBeCloseTo(before.light.intensity, 7);
+      117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+      118 |   expect.soft(actual.beam.visible).toBe(torchOn && before.beam.length > 0.08);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:115:124)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Paused replay preserves actual spotlight intensity
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 420
+    Received: 0
+
+    Expected precision:    7
+    Expected difference: < 0.00000005
+    Received difference:   420
+
+      114 |   expect.soft(actual.light.visible, 'Earned torch state is preserved: presenting must not turn the real spotlight off').toBe(torchOn);
+      115 |   expect.soft(actual.light.effectiveVisible, 'Spotlight must also remain visible through every ancestor when torch is on').toBe(torchOn);
+    > 116 |   expect.soft(actual.light.intensity, 'Paused replay preserves actual spotlight intensity').toBeCloseTo(before.light.intensity, 7);
+          |                                                                                             ^
+      117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+      118 |   expect.soft(actual.beam.visible).toBe(torchOn && before.beam.length > 0.08);
+      119 |   expect.soft(actual.beam.effectiveVisible).toBe(torchOn && before.beam.length > 0.08);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:116:93)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 1319.4689145077132
+    Received: 0
+
+    Expected precision:    7
+    Expected difference: < 0.00000005
+    Received difference:   1319.4689145077132
+
+      115 |   expect.soft(actual.light.effectiveVisible, 'Spotlight must also remain visible through every ancestor when torch is on').toBe(torchOn);
+      116 |   expect.soft(actual.light.intensity, 'Paused replay preserves actual spotlight intensity').toBeCloseTo(before.light.intensity, 7);
+    > 117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+          |                                           ^
+      118 |   expect.soft(actual.beam.visible).toBe(torchOn && before.beam.length > 0.08);
+      119 |   expect.soft(actual.beam.effectiveVisible).toBe(torchOn && before.beam.length > 0.08);
+      120 |   expect.soft(actual.beam.materialVisible, 'Real beam material must not be hidden with FPS geometry').toBe(before.beam.materialVisible);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:117:43)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      116 |   expect.soft(actual.light.intensity, 'Paused replay preserves actual spotlight intensity').toBeCloseTo(before.light.intensity, 7);
+      117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+    > 118 |   expect.soft(actual.beam.visible).toBe(torchOn && before.beam.length > 0.08);
+          |                                    ^
+      119 |   expect.soft(actual.beam.effectiveVisible).toBe(torchOn && before.beam.length > 0.08);
+      120 |   expect.soft(actual.beam.materialVisible, 'Real beam material must not be hidden with FPS geometry').toBe(before.beam.materialVisible);
+      121 |   expect.soft(actual.beam.power, 'Paused replay retains beam power from the real charge').toBeCloseTo(before.beam.power, 7);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:118:36)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      117 |   expect.soft(actual.light.physicalPower).toBeCloseTo(before.light.physicalPower, 7);
+      118 |   expect.soft(actual.beam.visible).toBe(torchOn && before.beam.length > 0.08);
+    > 119 |   expect.soft(actual.beam.effectiveVisible).toBe(torchOn && before.beam.length > 0.08);
+          |                                             ^
+      120 |   expect.soft(actual.beam.materialVisible, 'Real beam material must not be hidden with FPS geometry').toBe(before.beam.materialVisible);
+      121 |   expect.soft(actual.beam.power, 'Paused replay retains beam power from the real charge').toBeCloseTo(before.beam.power, 7);
+      122 |   expect.soft(actual.beam.length, 'Beam clipping length is preserved during paused presentation').toBeCloseTo(before.beam.length, 6);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:119:45)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Paused replay retains beam power from the real charge
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 1
+    Received: 0
+
+    Expected precision:    7
+    Expected difference: < 0.00000005
+    Received difference:   1
+
+      119 |   expect.soft(actual.beam.effectiveVisible).toBe(torchOn && before.beam.length > 0.08);
+      120 |   expect.soft(actual.beam.materialVisible, 'Real beam material must not be hidden with FPS geometry').toBe(before.beam.materialVisible);
+    > 121 |   expect.soft(actual.beam.power, 'Paused replay retains beam power from the real charge').toBeCloseTo(before.beam.power, 7);
+          |                                                                                           ^
+      122 |   expect.soft(actual.beam.length, 'Beam clipping length is preserved during paused presentation').toBeCloseTo(before.beam.length, 6);
+      123 |   expect.soft(actual.ownedMaterials.map(material => material.uuid)).toEqual(before.ownedMaterials.map(material => material.uuid));
+      124 |   expect.soft(actual.ownedMaterials.every(material => !material.visible), 'Only owned FPS geometry materials are hidden during the movie').toBe(true);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:121:91)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Beam clipping length is preserved during paused presentation
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 4.968999999850989
+    Received: 0
+
+    Expected precision:    6
+    Expected difference: < 0.0000005
+    Received difference:   4.968999999850989
+
+      120 |   expect.soft(actual.beam.materialVisible, 'Real beam material must not be hidden with FPS geometry').toBe(before.beam.materialVisible);
+      121 |   expect.soft(actual.beam.power, 'Paused replay retains beam power from the real charge').toBeCloseTo(before.beam.power, 7);
+    > 122 |   expect.soft(actual.beam.length, 'Beam clipping length is preserved during paused presentation').toBeCloseTo(before.beam.length, 6);
+          |                                                                                                   ^
+      123 |   expect.soft(actual.ownedMaterials.map(material => material.uuid)).toEqual(before.ownedMaterials.map(material => material.uuid));
+      124 |   expect.soft(actual.ownedMaterials.every(material => !material.visible), 'Only owned FPS geometry materials are hidden during the movie').toBe(true);
+      125 |   expect.soft(actual.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]), 'Do not overwrite individual mesh flags to hide the rig').toEqual(before.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]));
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:122:99)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Only owned FPS geometry materials are hidden during the movie
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      122 |   expect.soft(actual.beam.length, 'Beam clipping length is preserved during paused presentation').toBeCloseTo(before.beam.length, 6);
+      123 |   expect.soft(actual.ownedMaterials.map(material => material.uuid)).toEqual(before.ownedMaterials.map(material => material.uuid));
+    > 124 |   expect.soft(actual.ownedMaterials.every(material => !material.visible), 'Only owned FPS geometry materials are hidden during the movie').toBe(true);
+          |                                                                                                                                            ^
+      125 |   expect.soft(actual.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]), 'Do not overwrite individual mesh flags to hide the rig').toEqual(before.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]));
+      126 |   expect.soft(actual.geometry.every(mesh => !mesh.renderEnabled), 'FPS geometry rendering is disabled during the movie').toBe(true);
+      127 |   expectPosePreserved(actual, before);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:124:140)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:185:5
+
+    Error: Only owned FPS geometry materials are hidden during the movie
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      122 |   expect.soft(actual.beam.length, 'Beam clipping length is preserved during paused presentation').toBeCloseTo(before.beam.length, 6);
+      123 |   expect.soft(actual.ownedMaterials.map(material => material.uuid)).toEqual(before.ownedMaterials.map(material => material.uuid));
+    > 124 |   expect.soft(actual.ownedMaterials.every(material => !material.visible), 'Only owned FPS geometry materials are hidden during the movie').toBe(true);
+          |                                                                                                                                            ^
+      125 |   expect.soft(actual.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]), 'Do not overwrite individual mesh flags to hide the rig').toEqual(before.geometry.map(mesh => [mesh.uuid, mesh.meshVisible]));
+      126 |   expect.soft(actual.geometry.every(mesh => !mesh.renderEnabled), 'FPS geometry rendering is disabled during the movie').toBe(true);
+      127 |   expectPosePreserved(actual, before);
+        at expectPresentation (C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:124:140)
+        at C:\Users\phamt\.codex\worktrees\b306\game\tests\e2e\ma-giau-lac\cutscene-light.spec.ts:209:5
+
+    Error Context: docs\qa\ma-giau-lac\cam02-lifecycle\16-light-red-results\cutscene-light-preserves-t-2a54d-le-only-hiding-FPS-geometry\error-context.md
+
+  1 failed
+    tests\e2e\ma-giau-lac\cutscene-light.spec.ts:146:1 › preserves the earned flashlight light and beam during paused CS1 replay while only hiding FPS geometry 

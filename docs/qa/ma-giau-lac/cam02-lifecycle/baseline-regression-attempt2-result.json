@@ -1,0 +1,19 @@
+{
+  "command": "MGL_SKIP_SCREENSHOTS=1; npx playwright test --config playwright.cam02-baseline.config.ts doors.spec.ts ui.spec.ts -g '(opens and closes|keeps the real gate)'",
+  "startedUtc": "2026-12-01T12:15:48.2858192Z",
+  "finishedUtc": "2026-12-01T12:16:21.2080308Z",
+  "exitCode": 1,
+  "mainRoot": "C:/Users/phamt/Documents/game",
+  "headBefore": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "headAfter": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "mainCleanBefore": true,
+  "mainCleanAfter": true,
+  "hashedMainFileCount": 63,
+  "changedMainFiles": [],
+  "changedHarnessFiles": [],
+  "sourceStable": true,
+  "classification": "Both close-prompt failures reproduced on clean unchanged a77d7ff baseline; not introduced by PRE06 delta",
+  "testsExecuted": 2,
+  "failedCases": 2,
+  "conclusive": true
+}

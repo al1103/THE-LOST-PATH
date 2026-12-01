@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-01T14:55:59.206Z",
+  "phase": "PRE23 ready; browser NOT RUN",
+  "proposalSha256": "60bad64681d596fe12fb1aa55d59c9bb2e30237a06a5c674223756b71fa753e9",
+  "testShaBefore": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+  "testShaAfter": "180b82bc0f75d1ce53fa45f0a027433b226f415da86f74c36fb4f31f2c315d64",
+  "reference": "docs/coordination/narrative-campaign/mgl-cam-02/24-freeze5-before-manifest.json",
+  "expectedReferenceCount": 71,
+  "expectedSourceCount": 49,
+  "syntaxExit": 0,
+  "syntaxStdout": "",
+  "syntaxStderr": "",
+  "previousArtifactCount": 49,
+  "previousArtifactChanges": [],
+  "cameraRuntimeSha256": "4a175ee568f550c96dbd40cb0ce673d395e2144b7e5c2b017aa543adb3bfd10d",
+  "browserRuns23": 0,
+  "testStopWrite": true,
+  "awaitingRootFreezeCommand": true,
+  "onlyBehaviorChange": "Two bounded observer assertions after the unique Resume UI click; strict control, route, input and movie observer unchanged."
+}

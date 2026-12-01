@@ -1,0 +1,22 @@
+{
+  "classification": "clear-harness-waypoint-assertion-error",
+  "run1Exit": 1,
+  "run1WallMs": 233284,
+  "actualPose": [
+    -14.467682946880888,
+    1.6,
+    -13.695427383299632
+  ],
+  "level05MinZ": -13.6,
+  "outsideByM": 0.095427383299632,
+  "seen": [
+    "cs1",
+    "cs2",
+    "cs3",
+    "cs4"
+  ],
+  "correction": "Move seen(cs5) assertion after existing next waypoint(-14.8,-12.1), not before zone entry. No change to game.",
+  "testShaBefore": "82b55fa82976b507b008455c0d1d99fd64b9dfa10606bcdb4391dd08283759fd",
+  "testShaAfter": "c0292c9fa1c20ef1107cbf2f61bea553e90a9fb175748414a6395ec2c831d72d",
+  "imageReviewed": "19-run1/19-route-failure.png; actual rear exterior porch, torch visible, alive, no movie. No CS6 proof."
+}

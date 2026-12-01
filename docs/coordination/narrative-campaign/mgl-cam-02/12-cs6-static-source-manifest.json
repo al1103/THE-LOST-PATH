@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/ma-giau-lac/world/cutscenes.ts",
+    "sha256": "f4b10d90f3121d3d33a6fa636237a684bd551caecbd384969c1075be9a0ba5ec"
+  },
+  {
+    "path": "src/ma-giau-lac/world/levels/05-nha-ben-ao.ts",
+    "sha256": "e412bc903f3f7856d6f6d960f482b714435c503157448453df0dc1df38237916"
+  },
+  {
+    "path": "src/ma-giau-lac/world/levels/06-ben-ao.ts",
+    "sha256": "8d0e6bb837ada20b1fd4c71860528cead6493e41063022e6ad98f9100f5f334d"
+  },
+  {
+    "path": "src/ma-giau-lac/world/levels/layout.ts",
+    "sha256": "702aa9051fc6971448a24399541c74f68dea20c830ee30f4047ceecb28579c50"
+  },
+  {
+    "path": "src/ma-giau-lac/contracts.ts",
+    "sha256": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7"
+  },
+  {
+    "path": "docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md",
+    "sha256": "105b7ee575037807f10cb5947a0dff5546e4663d991343f9bb9c46cc891a4c22"
+  }
+]

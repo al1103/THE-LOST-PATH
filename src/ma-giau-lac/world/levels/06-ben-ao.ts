@@ -255,18 +255,19 @@ export function buildLevel06(ctx: LevelContext): void {
     'level06-bridge-lever-arm',
     lever,
   );
+  const contactMetal = ctx.matte(0xb39b79);
   const grip = ctx.cylinder(
     'level06-bridge-lever-grip',
     0.052,
     0.052,
     0.15,
     [0.39, 1.37, 0.22],
-    ctx.palette.rustedIron,
+    contactMetal,
     lever,
     7,
   );
   grip.rotation.z = 0.78;
-  const pawl = ctx.cylinder('level06-bridge-lever-pawl', 0.02, 0.02, 0.26, [-0.06, 1.14, 0.12], ctx.palette.rustedIron, lever, 6);
+  const pawl = ctx.box('level06-bridge-lever-pawl', [0.04, 0.26, 0.065], [-0.06, 1.14, 0.12], contactMetal, lever);
   pawl.rotation.x = 1.2;
   ctx.addColliderFrom(lever);
 
@@ -606,11 +607,11 @@ export function buildLevel06(ctx: LevelContext): void {
     false,
   );
   const lantern = ctx.buildOilLantern('level06-landing-oil-lantern', [2.68, bankTopY + 1.67, 0.8]);
-  const lanternGlow = new THREE.PointLight(0xffa24e, 0, 3.8, 2);
+  const lanternGlow = new THREE.PointLight(0xffa24e, 0, 6.0, 2);
   lanternGlow.name = 'level06-landing-lantern-glow';
   lanternGlow.position.set(0, -0.01, 0);
   lantern.add(lanternGlow);
-  ctx.addLanternLight(lanternGlow, 3.0, 1.7);
+  ctx.addLanternLight(lanternGlow, 9.0, 1.7);
 
   const mist = ctx.group('level06-pond-mist', [0, -1.24, 0]);
   const mistPlan: Array<[number, number, number, number]> = [

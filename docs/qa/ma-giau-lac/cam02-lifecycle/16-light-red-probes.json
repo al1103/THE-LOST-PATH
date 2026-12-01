@@ -1,0 +1,3966 @@
+{
+  "purpose": "Actual earned CS1 replay; existing profile reads only, no state/torch/save mutation or renderer calls",
+  "artifactPrefix": "16-light-red",
+  "probes": [
+    {
+      "stage": "torch-on-before-paused-replay",
+      "phase": "paused",
+      "movieVisible": false,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": true,
+        "effectiveVisible": true,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420,
+        "physicalPower": 1319.4689145077132,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": true
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": true,
+        "effectiveVisible": true,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 4.968999999850989,
+        "power": 1,
+        "time": 0.43370000000000025,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            4.968999999850989,
+            4.968999999850989,
+            4.968999999850989
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": true
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "stage": "torch-on-during-paused-replay",
+      "phase": "paused",
+      "movieVisible": true,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": false,
+        "effectiveVisible": false,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "physicalPower": 0,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": false
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": false,
+        "effectiveVisible": false,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 0,
+        "power": 0,
+        "time": 0.43370000000000025,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": false
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "76cf65d5-1b2c-4107-be90-17e68ad62da5",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            -0.5501578071158526,
+            0.7898300621706075,
+            1.839826412172562
+          ],
+          "quaternion": [
+            -0.03439009394097629,
+            0.34051656781204637,
+            0.012464144622501271,
+            0.9395267072218141
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999,
+            0.9999999999999999
+          ]
+        }
+      }
+    },
+    {
+      "stage": "torch-on-restored-paused",
+      "phase": "paused",
+      "movieVisible": false,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": true,
+        "effectiveVisible": true,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420,
+        "physicalPower": 1319.4689145077132,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": true
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": true,
+        "effectiveVisible": true,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 4.968999999850989,
+        "power": 1,
+        "time": 0.43370000000000025,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            4.968999999850989,
+            4.968999999850989,
+            4.968999999850989
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": true
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "stage": "torch-off-before-paused-replay",
+      "phase": "paused",
+      "movieVisible": false,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": true,
+        "effectiveVisible": true,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "physicalPower": 0,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": false,
+        "effectiveVisible": false,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 0,
+        "power": 0,
+        "time": 0.8842000000000005,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "stage": "torch-off-during-paused-replay",
+      "phase": "paused",
+      "movieVisible": true,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": false,
+        "effectiveVisible": false,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "physicalPower": 0,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": false
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": false,
+        "effectiveVisible": false,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 0,
+        "power": 0,
+        "time": 0.8842000000000005,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": false
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": false
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": false,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": false
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "76cf65d5-1b2c-4107-be90-17e68ad62da5",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            -0.5502448306465034,
+            0.7898126574644773,
+            1.839730686288846
+          ],
+          "quaternion": [
+            -0.0344281246437028,
+            0.3404253887966536,
+            0.01247416863913458,
+            0.9395582227903322
+          ],
+          "scale": [
+            1,
+            0.9999999999999999,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "stage": "torch-off-restored-paused",
+      "phase": "paused",
+      "movieVisible": false,
+      "rig": {
+        "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+        "parentUuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "visible": true,
+        "effectiveVisible": true,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lens": {
+        "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "light": {
+        "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "physicalPower": 0,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "19fc9166-42c8-4380-a759-0b0d6cfdd66a",
+            "name": "torch-lens-spotlight",
+            "type": "SpotLight",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "target": {
+        "uuid": "7cc98bd7-e844-4fda-aea9-ee3a59ac6ecd",
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            -4.316
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "beam": {
+        "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+        "visible": false,
+        "effectiveVisible": false,
+        "materialUuid": "3fc91785-36a5-4f80-9356-a55c95949977",
+        "materialVisible": true,
+        "length": 0,
+        "power": 0,
+        "time": 0.8842000000000005,
+        "pose": {
+          "position": [
+            0.285,
+            1.3650000000000002,
+            3.684
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.0649542388347826,
+            0.997888243671301
+          ],
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ancestors": [
+          {
+            "uuid": "33cce200-5cdf-4a14-b8f8-1a29e0869484",
+            "name": "torch-dust-beam",
+            "type": "Mesh",
+            "visible": false
+          },
+          {
+            "uuid": "2d657d18-6ba3-40ba-9446-f77accc2eef7",
+            "name": "torch-lens-origin",
+            "type": "Object3D",
+            "visible": true
+          },
+          {
+            "uuid": "530e8c88-91a0-47d9-b94c-a9e2228444b6",
+            "name": "mgl-right-hand-torch-rig",
+            "type": "Group",
+            "visible": true
+          },
+          {
+            "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+            "name": "",
+            "type": "PerspectiveCamera",
+            "visible": true
+          },
+          {
+            "uuid": "1fc5c1cb-783b-47e2-a719-a6c668df09a3",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "type": "Scene",
+            "visible": true
+          }
+        ]
+      },
+      "ownedMaterials": [
+        {
+          "uuid": "2a5d66e7-c2b7-49f4-b091-549b4dccb604",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-tail-cap",
+            "torch-tail-ridge-0",
+            "torch-tail-ridge-1",
+            "torch-tail-ridge-2",
+            "torch-head-rim",
+            "torch-head-protective-lip",
+            "torch-switch-bezel",
+            "torch-switch-grip-0",
+            "torch-switch-grip-1",
+            "torch-switch-grip-2",
+            "torch-switch-grip-3"
+          ]
+        },
+        {
+          "uuid": "4c26941b-8cc8-438c-826c-f65b4dea9a19",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-index-nail",
+            "right-middle-nail",
+            "right-ring-nail",
+            "right-little-nail",
+            "right-thumb-nail"
+          ]
+        },
+        {
+          "uuid": "64dfd581-1ab6-4938-ac5a-43f4091141c7",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-stitched-seam"
+          ]
+        },
+        {
+          "uuid": "aa0da052-929d-4ed3-8890-4d65df4db4c5",
+          "type": "MeshBasicMaterial",
+          "visible": true,
+          "users": [
+            "torch-glass-lens"
+          ]
+        },
+        {
+          "uuid": "aace7eb9-0215-4832-a300-7b4e50810c9e",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-sleeve-cuff"
+          ]
+        },
+        {
+          "uuid": "b6bf2874-0795-4867-9d31-55d8d1ab87fc",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-emitter"
+          ]
+        },
+        {
+          "uuid": "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-neck-gasket",
+            "torch-switch"
+          ]
+        },
+        {
+          "uuid": "cf4717fe-1c4e-47d2-a809-9eece7f32724",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-aged-metal-barrel",
+            "torch-head-shoulder"
+          ]
+        },
+        {
+          "uuid": "ef12214e-8e04-4a54-b9b9-f26d15c564e2",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "right-palm-forearm",
+            "right-index-finger",
+            "right-middle-finger",
+            "right-ring-finger",
+            "right-little-finger",
+            "right-thumb-skin",
+            "right-thumb-pad"
+          ]
+        },
+        {
+          "uuid": "f0bea750-8ac1-4206-a574-293e5e440bfd",
+          "type": "MeshToonMaterial",
+          "visible": true,
+          "users": [
+            "torch-reflector"
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "uuid": "005431e9-45b1-4420-981d-c3383ee2eef2",
+          "name": "torch-switch-grip-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "115f4111-1f72-4ee8-845b-d37e6927cd86",
+          "name": "right-sleeve-cuff",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aace7eb9-0215-4832-a300-7b4e50810c9e"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "14088b28-73d0-4ddd-82eb-438004b98f68",
+          "name": "torch-glass-lens",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "aa0da052-929d-4ed3-8890-4d65df4db4c5"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "246ddb7d-3bba-4606-a334-48e237c79afb",
+          "name": "torch-tail-ridge-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "2e9fb364-85bd-4a83-825a-0f98f0a8e751",
+          "name": "torch-switch-grip-2",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "313d465e-8e80-4450-a8c0-651bd2e44b02",
+          "name": "right-middle-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "333a11c1-b836-45bd-82ce-b0deecf264fe",
+          "name": "right-ring-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3380453a-2c70-45a8-90c8-b188ef898cb6",
+          "name": "right-thumb-pad",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "385030ae-889b-45d9-bc28-191c45b84106",
+          "name": "right-palm-forearm",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "3c2cfb75-5d0a-4bec-81a8-065586c99c97",
+          "name": "torch-head-shoulder",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "40a1c192-b631-4583-a169-7c504c5b7d6f",
+          "name": "torch-tail-cap",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "47f77a0e-0010-47fd-89cb-8c52999ae34f",
+          "name": "torch-tail-ridge-0",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "50d76ee6-bc76-4c37-9cf0-ce1786faae40",
+          "name": "torch-switch",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "523a6201-4ab3-4193-8846-3d3fc3b2d284",
+          "name": "right-little-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "5b994dd7-c97b-4157-bb97-e8510e1e9911",
+          "name": "right-sleeve-stitched-seam",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "64dfd581-1ab6-4938-ac5a-43f4091141c7"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "6d0ad43e-63b6-40cb-a51c-bdbff2466d42",
+          "name": "right-index-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "71552b2c-ecd6-410a-a2cf-6596d8bdfae1",
+          "name": "torch-head-protective-lip",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "79f82b1d-4ffb-4d9e-8821-554670aea24f",
+          "name": "torch-aged-metal-barrel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "cf4717fe-1c4e-47d2-a809-9eece7f32724"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "a256f1f2-b26c-4583-ae54-a937a5ae06d9",
+          "name": "torch-reflector",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "f0bea750-8ac1-4206-a574-293e5e440bfd"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "aaded8d8-b07c-4c19-a12c-ff969df515d5",
+          "name": "torch-switch-grip-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "af25f191-274e-441c-948f-1582728ab44e",
+          "name": "torch-emitter",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b6bf2874-0795-4867-9d31-55d8d1ab87fc"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "b169010f-9684-4637-a25e-00418e633e3e",
+          "name": "torch-switch-bezel",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cce2dde8-2c25-4f21-9afd-001369531899",
+          "name": "right-thumb-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "cdeaacd6-e52e-4288-84f0-285aaec70b4f",
+          "name": "torch-switch-grip-3",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d09dc1d3-8b8e-452c-99c1-da01453e3892",
+          "name": "torch-tail-ridge-1",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d5687420-4c7f-4eb2-8a66-edc20dd5296b",
+          "name": "torch-neck-gasket",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "b91371ac-3cc1-4c9c-b5e3-f10ad175f8ec"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "d743f72e-4e0b-445b-b04f-48f862a779f4",
+          "name": "torch-head-rim",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "2a5d66e7-c2b7-49f4-b091-549b4dccb604"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "db5ae64d-89e3-4203-a484-cb47255a1090",
+          "name": "right-ring-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "df3ec2d6-438a-4955-bed8-010e2fdcc79a",
+          "name": "right-little-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ec919550-e028-4805-af9b-cbbb4bb5f42d",
+          "name": "right-middle-finger",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "ecf19a18-d11c-43d1-8f10-33c259409004",
+          "name": "right-index-nail",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "4c26941b-8cc8-438c-826c-f65b4dea9a19"
+          ],
+          "renderEnabled": true
+        },
+        {
+          "uuid": "f482546f-a55b-47f1-b675-e60b237d0547",
+          "name": "right-thumb-skin",
+          "meshVisible": true,
+          "effectiveVisible": true,
+          "materialUuids": [
+            "ef12214e-8e04-4a54-b9b9-f26d15c564e2"
+          ],
+          "renderEnabled": true
+        }
+      ],
+      "playerCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "renderCamera": {
+        "uuid": "ac5e6d9f-439a-442f-b07d-7ada256be74b",
+        "fov": 68,
+        "aspect": 1.6,
+        "pose": {
+          "position": [
+            0,
+            1.6,
+            4.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -35,7 +35,7 @@ export const CUTSCENE_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'c
 export type CutsceneId = typeof CUTSCENE_IDS[number];
 
 export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
-export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const;
+export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room', 'pond-house-rear'] as const;
 export type DoorId = typeof DOOR_IDS[number];
 export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
 
@@ -80,6 +80,7 @@ export interface RunState {
   completedLandmarks: LandmarkId[];
   clues: RunClueId[];
   checkpoint: CheckpointId;
+  bridgeReleased: boolean;
   doors: Record<DoorId, DoorState>;
   ghost: GhostState;
   playTimeSeconds: number;

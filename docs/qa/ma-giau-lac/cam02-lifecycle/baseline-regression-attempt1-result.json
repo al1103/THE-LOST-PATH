@@ -1,0 +1,19 @@
+{
+  "command": "MGL_SKIP_SCREENSHOTS=1; npx playwright test --config playwright.cam02-baseline.config.ts doors.spec.ts ui.spec.ts -g '(opens and closes|keeps the real gate)'",
+  "startedUtc": "2026-12-01T12:14:04.7303133Z",
+  "finishedUtc": "2026-12-01T12:14:10.3573922Z",
+  "exitCode": 1,
+  "mainRoot": "C:/Users/phamt/Documents/game",
+  "headBefore": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "headAfter": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "mainCleanBefore": true,
+  "mainCleanAfter": true,
+  "hashedMainFileCount": 63,
+  "changedMainFiles": [],
+  "baselineConfigBeforeSha256": "28c45e93bc39ea0c7b7486969f491c273f03ad32b54b94fa1d5e79608ad90c5e",
+  "baselineConfigAfterSha256": "28c45e93bc39ea0c7b7486969f491c273f03ad32b54b94fa1d5e79608ad90c5e",
+  "sourceStable": true,
+  "classification": "INCONCLUSIVE: runner collection failed because main and worktree load separate Playwright instances; zero tests executed",
+  "testsExecuted": 0,
+  "conclusive": false
+}

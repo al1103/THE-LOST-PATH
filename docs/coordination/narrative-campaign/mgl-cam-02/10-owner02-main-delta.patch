@@ -1,0 +1,53 @@
+--- a/src/ma-giau-lac/main.ts
++++ b/src/ma-giau-lac/main.ts
+@@ -370,9 +370,7 @@
+     const pose = player.pose();
+     activeCutscene = id;
+     cutscenePlayback = beginCutscenePlayback(id, pose, isReplay, state.phase === 'paused' ? 'paused' : 'playing');
+-    player.clear();
+-    qHeld = false;
+-    clearPeek();
++    releaseInput();
+     promptTarget = undefined;
+     try {
+       if (world.cutscenes) world.cutscenes.begin({ id, pose, reducedMotion: settings.reducedMotion });
+@@ -433,10 +431,12 @@
+     world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
+     world.scene.updateMatrixWorld(true);
+     save();
+-    try {
+-      const result = canvas.requestPointerLock();
+-      if (result) void result.catch(() => {});
+-    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
++    if (!activeCutscene) {
++      try {
++        const result = canvas.requestPointerLock();
++        if (result) void result.catch(() => {});
++      } catch { /* Mouse-look fallback remains available without pointer lock. */ }
++    }
+   };
+ 
+   const callbacks = {
+@@ -584,10 +584,14 @@
+     inkSepiaPass.uniforms.uProjectionInverse.value.copy(player.camera.projectionMatrixInverse);
+   };
+   const onPointerDown = () => canvas.focus({ preventScroll: true });
++  const onPointerLockChange = () => {
++    if (activeCutscene && document.pointerLockElement === canvas) document.exitPointerLock();
++  };
+   window.addEventListener('keydown', onKeyDown);
+   window.addEventListener('keyup', onKeyUp);
+   window.addEventListener('blur', blur);
+   window.addEventListener('resize', resize);
++  document.addEventListener('pointerlockchange', onPointerLockChange);
+   canvas.addEventListener('pointerdown', onPointerDown);
+   resize();
+   audio.setVolume(settings.volume, settings.muted);
+@@ -753,6 +757,7 @@
+       window.removeEventListener('keyup', onKeyUp);
+       window.removeEventListener('blur', blur);
+       window.removeEventListener('resize', resize);
++      document.removeEventListener('pointerlockchange', onPointerLockChange);
+       canvas.removeEventListener('pointerdown', onPointerDown);
+       releaseInput();
+       flashlight.dispose();

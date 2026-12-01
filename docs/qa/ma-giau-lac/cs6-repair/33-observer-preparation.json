@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-12-01T16:49:46.593Z",
+  "phase": "PRE33 prepared; browser NOT RUN",
+  "proposalSha256": "522de0ac599995bcf3a2a678d7995217578b1ad90d9ad56e3d2328c54f5d5705",
+  "reviewSha256": "f7296d9db9860d929eb26baef48bff3c84ffa15003e563303f50b2543389a6cd",
+  "testShaBefore": "f5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42",
+  "testShaAfter": "8afda9264d6a5f1b11cb902b9007b348b896ea76496ef84fdcd430cecaaf1931",
+  "testBytesBefore": 26168,
+  "testBytesAfter": 26168,
+  "testMtimeAfter": "2026-12-01T16:49:46.503Z",
+  "reference": "docs/coordination/narrative-campaign/mgl-cam-02/34-freeze8-before-manifest.json",
+  "referenceExistsAtPreparation": false,
+  "expectedReferenceCount": 71,
+  "expectedSourceCount": 49,
+  "changedLines": [
+    {
+      "line": 10,
+      "before": "const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json';",
+      "after": "const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/34-freeze8-before-manifest.json';"
+    },
+    {
+      "line": 12,
+      "before": "const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `30-${name}.json`), JSON.stringify(value, null, 2));",
+      "after": "const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `33-${name}.json`), JSON.stringify(value, null, 2));"
+    },
+    {
+      "line": 287,
+      "before": "      const file = `30-cs6-current-${shot.toLowerCase()}.png`;",
+      "after": "      const file = `33-cs6-current-${shot.toLowerCase()}.png`;"
+    },
+    {
+      "line": 381,
+      "before": "    const offFile = '30-cs6-a-off.png';",
+      "after": "    const offFile = '33-cs6-a-off.png';"
+    },
+    {
+      "line": 438,
+      "before": "    try { await page.screenshot({ path: path.join(QA, '30-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }",
+      "after": "    try { await page.screenshot({ path: path.join(QA, '33-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }"
+    }
+  ],
+  "byteIdenticalAfterReversingAuthorizedReplacements": true,
+  "syntaxCommand": [
+    "node",
+    "--experimental-strip-types",
+    "--check",
+    "tests/e2e/ma-giau-lac/cs6-route.spec.ts"
+  ],
+  "syntaxExit": 0,
+  "syntaxStdout": "",
+  "syntaxStderr": "",
+  "diffExit": 1,
+  "previousArtifactCount": 118,
+  "previousArtifactPrefixCounts": {
+    "19": 31,
+    "21": 18,
+    "23": 19,
+    "27": 21,
+    "30": 29
+  },
+  "previousArtifactPathsetUnchanged": true,
+  "previousArtifactChanges": [],
+  "unexpectedReferenceChanges": [],
+  "browserRuns33": 0,
+  "testStopWrite": true,
+  "awaitRootFreezeCommand": true,
+  "scope": "Only four artifact prefixes30->33 and REFERENCE31-freeze7->34-freeze8. Every observer/route/profile/Resume/replay-F-off/Skip/pause/input/end assertion remains byte-for-byte. Only the two owner03 world paths may differ during this controlled window. No browser, unit/full test, typecheck, UI checker, build or old stage rerun."
+}

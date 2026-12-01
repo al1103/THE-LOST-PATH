@@ -1,0 +1,11 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "completed",
+  "proposalSha256": "084e8d0b9401cafcd8c5983b4edb97033f50bb82ede94adfaa4d4e0159bce0c8",
+  "promptSha256": "1d15362f1c8b04171981070ec92ecbb218ca32048287c2685cb84705dbedcd70",
+  "credentialRoute": "Claude Code account session; no API key supplied",
+  "conclusion": "BLOCKED",
+  "wrapperExitCode": 1,
+  "wrapperNote": "Claude completed Exit0 and files were saved; terminal print failed in cp1252. Review read from saved UTF8 file; no review replay."
+}

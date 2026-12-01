@@ -1,0 +1,30 @@
+[
+  {
+    "path": "src/ma-giau-lac/flashlight/index.ts",
+    "sha256": "568c95d79251af5317e607b9445aaee90d8aa8c49f64fbc3e1746b31f853d9a0"
+  },
+  {
+    "path": "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "sha256": "33bd4413a28affe0f2d10b9cf7d1e37a75e885f2146926f478673fbaf20320cd"
+  },
+  {
+    "path": "src/ma-giau-lac/flashlight/composition.test.ts",
+    "sha256": "d65f04d39486ce4cbe96495b5a908fb322182cb68e6b3ff449df2faab785d361"
+  },
+  {
+    "path": "src/ma-giau-lac/contracts.ts",
+    "sha256": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7"
+  },
+  {
+    "path": "src/ma-giau-lac/main.ts",
+    "sha256": "6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f"
+  },
+  {
+    "path": "src/ma-giau-lac/ui/index.ts",
+    "sha256": "4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774"
+  },
+  {
+    "path": "tests/e2e/ma-giau-lac/test-support.ts",
+    "sha256": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2"
+  }
+]

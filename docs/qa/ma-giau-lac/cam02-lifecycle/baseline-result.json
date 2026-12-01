@@ -1,0 +1,11 @@
+{
+  "command": "$env:MGL_SKIP_SCREENSHOTS='1'; npx playwright test --config playwright.cam02-local.config.ts first-slice.spec.ts -g 'starts the Vietnamese'",
+  "startedUtc": "2026-12-01T11:50:50.0787378Z",
+  "finishedUtc": "2026-12-01T11:50:58.7787311Z",
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "exitCode": 0,
+  "sourceFiles": 49,
+  "sourceBeforeSha256": "058e24093fe68ee88a49f8703b9a506beb12b4fbe5d2c52ce913468db7ec76ae",
+  "sourceAfterSha256": "058e24093fe68ee88a49f8703b9a506beb12b4fbe5d2c52ce913468db7ec76ae",
+  "sourceStable": true
+}

@@ -1,0 +1,9 @@
+{
+  "src/ma-giau-lac/main.ts": "771f96ab2efff6089c17419326f395eb003b0c169917acc625d7018f15cc6fb8",
+  "src/ma-giau-lac/ui/index.ts": "2b9f56d547a8ac080e7b91b5f6edd94f12db94a64c310caf3eecf7ea80797600",
+  "src/ma-giau-lac/core/player.ts": "a2e910e10f098ccad4a4a6fc0e029e397bb1b6a0d47cc4571a0a0a571b78078c",
+  "src/ma-giau-lac/core/cutscenes.ts": "81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c",
+  "src/ma-giau-lac/contracts.ts": "f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7",
+  "tests/e2e/ma-giau-lac/cutscene-lifecycle.spec.ts": "cf8e72ec29ee8cf37f4affe023e7c6bea6f5ef1e7a945e8f37eea45aaef8030b",
+  "docs/qa/ma-giau-lac/cam02-lifecycle/lifecycle-e2e.log": "bb8e0db8c48c43d721496fa5699536849d7aa17c628b62fb2955b2a185097916"
+}

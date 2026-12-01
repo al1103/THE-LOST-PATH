@@ -1,0 +1,790 @@
+{
+  "timestamp": "2026-12-01T15:31:12.935392+00:00",
+  "phase": "PRE27 / SOURCE FREEZE6 — read-only recovery of existing actual run",
+  "qaRole": "05",
+  "qaUuid": "01a225c9-2f81-7ff0-b57b-561c4dff8a9a",
+  "worktree": "C:/Users/phamt/.codex/worktrees/b306/game",
+  "mainWorktreeStopWrite": true,
+  "browserRunCount27": 1,
+  "recoveryStartedNewRun": false,
+  "recoveryChangedRuntimeTestConfig": false,
+  "priorAgentFailure": "session_turn_limit_exceeded105; không phải bằng chứng game thất bại; native job tiếp tục độc lập và đã ghi exit/result thật",
+  "actualCommand": "node node_modules/@playwright/test/cli.js test cs6-route\\.spec\\.ts$ --config=playwright.cam02-local.config.ts --workers=1 --retries=0 --output=docs/qa/ma-giau-lac/cs6-repair/27-playwright-results",
+  "playwrightExit": 0,
+  "formalTestPass": true,
+  "formalTestCount": 1,
+  "resultStatus": "PASS",
+  "wallMs": 255842,
+  "runtimeFaults": [],
+  "earnedBeforeMovie": {
+    "product": "ma-giau-lac",
+    "version": 1,
+    "state": {
+      "phase": "playing",
+      "completedLandmarks": [
+        "well",
+        "communal-yard",
+        "pond"
+      ],
+      "clues": [
+        "paper-map",
+        "clue-well-youngest",
+        "clue-yard-household",
+        "clue-pond-brothers"
+      ],
+      "checkpoint": "pond",
+      "doors": {
+        "village-gate": {
+          "open": true
+        },
+        "house-front": {
+          "open": false
+        },
+        "pond-house-front": {
+          "open": false
+        },
+        "pond-house-room": {
+          "open": false
+        }
+      },
+      "ghost": {
+        "phase": "hidden",
+        "anchorId": null
+      },
+      "playTimeSeconds": 0,
+      "deathReason": null,
+      "seenCutscenes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6"
+      ]
+    }
+  },
+  "movieCameraRestored": true,
+  "playerPositionDeltaAfterMovie": [
+    0.0,
+    -0.001087066867426545,
+    0.0
+  ],
+  "playerQuaternionDeltaAfterMovie": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shots": [
+    {
+      "shot": "A",
+      "file": "27-cs6-current-a.png",
+      "sha256": "74671b51df4a739d8cadd64153879d94a670cc51dd6370c605f68d3eb14f74f4",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 7692,
+      "nativeFrameAfter": 7700,
+      "nativeNowBefore": 237751.80000000075,
+      "nativeNowAfter": 237944.8999999985,
+      "cameraBefore": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "landingLanternBefore": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.793395041683208,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "landingLanternAfter": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.427597342298542,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLightBefore": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "torchLightAfter": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "phaseBefore": "playing",
+      "phaseAfter": "playing",
+      "fixedDistance": 4.320612232204823e-10,
+      "lineT": null,
+      "lineError": null
+    },
+    {
+      "shot": "B",
+      "file": "27-cs6-current-b.png",
+      "sha256": "afdabc462546e72b3e996d8ba2dc89d65bb91d0dcc0b1f1b558e8a22c38e6e2b",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 7886,
+      "nativeFrameAfter": 7894,
+      "nativeNowBefore": 242378.80000000075,
+      "nativeNowAfter": 242584.30000000075,
+      "cameraBefore": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -18.610000016689302,
+          1.6,
+          -6.850000000000001
+        ],
+        "quaternion": [
+          -0.056366412645266976,
+          -0.35473380940178256,
+          -0.021430471890976688,
+          0.9330206251028609
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "landingLanternBefore": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.539203284486412,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "landingLanternAfter": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.799554284463015,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLightBefore": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "torchLightAfter": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "phaseBefore": "playing",
+      "phaseAfter": "playing",
+      "fixedDistance": 3.1069902207089697e-10,
+      "lineT": null,
+      "lineError": null
+    },
+    {
+      "shot": "C",
+      "file": "27-cs6-current-c.png",
+      "sha256": "6df425b8068604f68295b789b1e3b9d3a3cf7112049b76fb762b6fd203e0c37d",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 8158,
+      "nativeFrameAfter": 8166,
+      "nativeNowBefore": 249235.69999999925,
+      "nativeNowAfter": 249427.19999999925,
+      "cameraBefore": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -12.878920701588795,
+          1.9567841403177584,
+          -15.695352420953276
+        ],
+        "quaternion": [
+          -0.1348234431135808,
+          0.35436407975839773,
+          0.05171236177300564,
+          0.9238909945463484
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -12.90521942448118,
+          1.9620438848962352,
+          -15.711131654688707
+        ],
+        "quaternion": [
+          -0.1378565911236544,
+          0.35243101617342903,
+          0.05257346813835012,
+          0.9241341729265484
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "landingLanternBefore": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.576380392206982,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "landingLanternAfter": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.115481721281697,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLightBefore": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "torchLightAfter": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "phaseBefore": "playing",
+      "phaseAfter": "playing",
+      "fixedDistance": null,
+      "lineT": 0.31784140317758425,
+      "lineError": 9.372645282328933e-16
+    },
+    {
+      "shot": "A-off",
+      "file": "27-cs6-a-off.png",
+      "sha256": "707f8bc13276564b5efe6b3cd8d52f84e23b1501b7f2693499e42558baf3b7bb",
+      "size": [
+        1280,
+        800
+      ],
+      "nativeFrameBefore": 8337,
+      "nativeFrameAfter": 8340,
+      "nativeNowBefore": 253818.19999999925,
+      "nativeNowAfter": 253876.59999999776,
+      "cameraBefore": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "cameraAfter": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "landingLanternBefore": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.248506601922166,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "landingLanternAfter": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.077001138014884,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLightBefore": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "torchLightAfter": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "phaseBefore": "paused",
+      "phaseAfter": "paused",
+      "fixedDistance": null,
+      "lineT": null,
+      "lineError": null
+    }
+  ],
+  "replayOff": {
+    "actualUiReplayAfterEarned": true,
+    "sameA2Camera": true,
+    "nativeFramesWaited": 3,
+    "elapsedAtBeforeMs": 40.69999999925494,
+    "torchVisible": false,
+    "torchEffectiveVisible": false,
+    "torchIntensity": 0,
+    "pausedReplayPhase": "paused",
+    "replaySaveBaseline": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "paused",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "skipReturnsPaused": true,
+    "skipPlayerPositionDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pausedWPositionDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "resumedInputBefore": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -14.6,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "resumedInputAfter": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -15.27,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "resumedMovementMetersFromTelemetry": 0.6699999999999999
+  },
+  "proposalSha256": "d3786261b551a4eca19ae0785dd5541e065a652389a2111edfd9480cb094258b",
+  "freezeManifestSha256": "0043f0dbd1dd5222b52b9a570459790a6749b86c2dffe1d4cf940f4d680c95cb",
+  "referenceCount": 71,
+  "sourceCount": 49,
+  "sourceReferenceMismatches": [],
+  "guard": {
+    "mismatches": [],
+    "testUnchanged": true,
+    "referenceUnchanged": true
+  },
+  "testSha256": "d0a12c51a0e27c246d44526e8f83e81bbbbea7d4ac596cef7e18991d535c9bce",
+  "old19And21And23ArtifactCount": 68,
+  "old19And21And23ArtifactChanges": [],
+  "imagesOpenedAndViewed": [
+    "27-cs6-current-a.png",
+    "27-cs6-current-b.png",
+    "27-cs6-current-c.png",
+    "27-cs6-a-off.png"
+  ],
+  "comparisonImageOpened": "23-cs6-current-a.png",
+  "visualConclusion": "NEEDS_VISUAL_FIX",
+  "localAReadabilityPass": false,
+  "visualFindings": [
+    {
+      "id": "QA27-A-01",
+      "severity": "P1",
+      "status": "OPEN",
+      "images": [
+        "27-cs6-current-a.png",
+        "27-cs6-a-off.png"
+      ],
+      "issue": "Pawl vẫn tối sát nền/cơ cấu phía sau; chưa phân biệt chắc được chi tiết lẫy chốt bằng hình ảnh ở cận A. Grip có cải thiện ánh sáng nhưng chưa đủ đóng mục tiêu đọc cả grip/pawl.",
+      "acceptance": "Cùng camera A2 và gameplay render thật, grip và pawl phải tách hình khỏi nền, đọc được mối liên hệ với cầu khi F-on và F-off, giữ mảng đen/sepia/cel/ink; cần PRE mới cho mọi thay đổi ngoài 2 tham số đã duyệt."
+    },
+    {
+      "id": "QA27-B-OBS",
+      "severity": "PENDING_EXISTING_SCOPE",
+      "status": "OPEN_OUTSIDE_PRE27",
+      "images": [
+        "27-cs6-current-b.png"
+      ],
+      "issue": "Trụ/jamb tiền cảnh vẫn che một phần khu vực khung cửa; không ký B từ việc A được chiếu sáng thêm."
+    },
+    {
+      "id": "QA27-C-OBS",
+      "severity": "PENDING_EXISTING_SCOPE",
+      "status": "OPEN_OUTSIDE_PRE27",
+      "images": [
+        "27-cs6-current-c.png"
+      ],
+      "issue": "Cột lớn tiền cảnh che lối mòn/phía dẫn sang miếu; C/fallback/state chưa được giải quyết bởi tuning đèn này."
+    }
+  ],
+  "lightLeakObservation": "Không thấy light leak xuyên tường/sàn có thể xác định chắc hoặc mảng ngoài ý đồ bừng sáng trong 4 ảnh đã mở; ảnh hữu hạn không chứng minh toàn vùng 6m không leak.",
+  "visualStyleObservation": "Viền đen dày, mảng cel rời, nâu/sepia sang gần đen và tương phản mạnh được giữ trong các góc; không suy ra đạt toàn game hoặc vai trò đèn pin toàn cảnh.",
+  "wholeCs6PassClaimed": false,
+  "gatePassClaimed": false,
+  "testAndRuntimeStopWrite": true,
+  "additionalTestsRunByRecovery": []
+}

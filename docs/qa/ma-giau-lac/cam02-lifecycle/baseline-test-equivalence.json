@@ -1,0 +1,5 @@
+{
+  "tests/e2e/ma-giau-lac/doors.spec.ts": true,
+  "tests/e2e/ma-giau-lac/ui.spec.ts": true,
+  "tests/e2e/ma-giau-lac/test-support.ts": true
+}

@@ -865,6 +865,215 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     }
   });
 
+  it('isolates the worn contact metal to the bridge lever grip and pawl', () => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (objectName: string) => {
+        const matches: THREE.Object3D[] = [];
+        world.scene.traverse(object => { if (object.name === objectName) matches.push(object); });
+        expect(matches, `${objectName} must exist exactly once`).toHaveLength(1);
+        expect(matches[0]).toBeInstanceOf(THREE.Mesh);
+        expect(new THREE.Box3().setFromObject(matches[0]).isEmpty(), `${objectName} must have actual geometry`).toBe(false);
+        return matches[0] as THREE.Mesh<THREE.BufferGeometry, THREE.MeshToonMaterial>;
+      };
+      const grip = named('level06-bridge-lever-grip');
+      const pawl = named('level06-bridge-lever-pawl');
+      const ratchet = named('level06-bridge-lever-ratchet-plate');
+      const material = grip.material;
+      expect(material).toBeInstanceOf(THREE.MeshToonMaterial);
+      expect(pawl.material).toBeInstanceOf(THREE.MeshToonMaterial);
+      expect(pawl.material).toBe(material);
+      expect.soft(material === ratchet.material, 'contact metal must be isolated from the rusted iron palette').toBe(false);
+      expect(material.color.getHex()).toBe(0xb39b79);
+      expect(material.emissive.getHex()).toBe(0x000000);
+      expect(material.transparent).toBe(false);
+      expect(material.opacity).toBe(1);
+      expect(material.gradientMap).toBe(ratchet.material.gradientMap);
+      const users: string[] = [];
+      world.scene.traverse(object => {
+        if (!(object instanceof THREE.Mesh)) return;
+        if ((Array.isArray(object.material) ? object.material : [object.material]).includes(material)) users.push(object.name);
+      });
+      expect(users.sort()).toEqual(['level06-bridge-lever-grip', 'level06-bridge-lever-pawl']);
+      for (const iron of [ratchet, named('level06-bridge-lever-collar'), ...[0, 1, 2].map(index => named(`level06-fold-bridge-iron-strap-${index}`))]) {
+        expect(iron.material.color.getHex(), iron.name).toBe(0x43352c);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it.each([[1280, 720], [1280, 800]])('keeps the flat bridge pawl readable without expanding the lever collider at %ix%i', (width, height) => {
+    vi.stubGlobal('innerWidth', width);
+    vi.stubGlobal('innerHeight', height);
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (name: string) => {
+        const matches: THREE.Object3D[] = [];
+        world.scene.traverse(object => { if (object.name === name) matches.push(object); });
+        expect(matches, name + ' must exist exactly once').toHaveLength(1);
+        return matches[0];
+      };
+      const lever = named('level06-bridge-lever');
+      const pawl = named('level06-bridge-lever-pawl') as THREE.Mesh<THREE.BoxGeometry, THREE.MeshToonMaterial>;
+      const grip = named('level06-bridge-lever-grip') as THREE.Mesh<THREE.BufferGeometry, THREE.MeshToonMaterial>;
+      expect(lever).toBeInstanceOf(THREE.Group);
+      expect(pawl).toBeInstanceOf(THREE.Mesh);
+      expect(grip).toBeInstanceOf(THREE.Mesh);
+      expect.soft(pawl.geometry).toBeInstanceOf(THREE.BoxGeometry);
+      const { width: pawlWidth, height: pawlHeight, depth: pawlDepth } = pawl.geometry.parameters;
+      expect.soft([pawlWidth, pawlHeight, pawlDepth]).toEqual([0.04, 0.26, 0.065]);
+      expect(pawl.position.toArray()).toEqual([-0.06, 1.14, 0.12]);
+      expect([pawl.rotation.x, pawl.rotation.y, pawl.rotation.z]).toEqual([1.2, 0, 0]);
+      expect(pawl.parent).toBe(lever);
+      expect(pawl.material).toBe(grip.material);
+      expect(pawl.material.color.getHex()).toBe(0xb39b79);
+      expect(world.occluders.filter(object => object === pawl)).toHaveLength(1);
+      const withoutPawl = new THREE.Box3();
+      lever.traverse(object => {
+        if (object instanceof THREE.Mesh && object !== pawl) withoutPawl.union(new THREE.Box3().setFromObject(object));
+      });
+      const leverBox = new THREE.Box3().setFromObject(lever);
+      expect(leverBox.isEmpty()).toBe(false);
+      expect(leverBox.containsBox(new THREE.Box3().setFromObject(pawl))).toBe(true);
+      expect(leverBox.equals(withoutPawl)).toBe(true);
+      const colliders = world.colliders.filter(collider => collider.equals(leverBox));
+      expect(colliders).toHaveLength(1);
+      expect(colliders[0].equals(withoutPawl)).toBe(true);
+      const presenter = world.cutscenes!;
+      presenter.begin({ id: 'cs6', pose: { position: [0, 1.6, 4.4], yaw: 0.3, pitch: -0.1, crouching: false }, reducedMotion: false });
+      expect(presenter.update(2.5)).toBe(false);
+      const camera = presenter.camera as THREE.PerspectiveCamera;
+      camera.updateMatrixWorld(true);
+      const eye = new THREE.Vector3(-14.825606694295978, 1.6, -15.68890974068524);
+      const look = new THREE.Vector3(-16.825606694295978, 1.3383181603050045, -17.68890974068524);
+      expect(camera.position.distanceTo(eye)).toBeLessThanOrEqual(1e-6);
+      expect(camera.getWorldDirection(new THREE.Vector3()).distanceTo(look.clone().sub(eye).normalize())).toBeLessThanOrEqual(1e-6);
+      expect(camera.aspect).toBe(width / height);
+      const union = new THREE.Box3();
+      for (const object of [pawl, grip, named('level06-fold-bridge-leaf')]) union.union(new THREE.Box3().setFromObject(object));
+      expect(union.getCenter(new THREE.Vector3()).distanceTo(look)).toBeLessThanOrEqual(1e-6);
+      const positions = pawl.geometry.getAttribute('position');
+      expect(positions.count).toBeGreaterThan(0);
+      const points = Array.from({ length: positions.count }, (_, index) => new THREE.Vector3().fromBufferAttribute(positions, index));
+      points.push(new THREE.Vector3(0, -0.13, 0), new THREE.Vector3(0, 0.13, 0));
+      const pixels = points.map(point => {
+        const ndc = point.applyMatrix4(pawl.matrixWorld).project(camera);
+        expect(ndc.toArray().every(Number.isFinite)).toBe(true);
+        expect(Math.abs(ndc.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(ndc.y)).toBeLessThanOrEqual(1);
+        expect(ndc.z).toBeGreaterThanOrEqual(-1);
+        expect(ndc.z).toBeLessThanOrEqual(1);
+        return new THREE.Vector2((ndc.x + 1) * width / 2, (1 - ndc.y) * height / 2);
+      });
+      const caps = pixels.slice(positions.count);
+      const axis = caps[1].clone().sub(caps[0]);
+      expect(axis.length()).toBeGreaterThan(0);
+      const perpendicular = new THREE.Vector2(-axis.y, axis.x).normalize();
+      const scalars = pixels.slice(0, positions.count).map(point => point.dot(perpendicular));
+      const thickness = Math.max(...scalars) - Math.min(...scalars);
+      expect.soft(thickness).toBeGreaterThanOrEqual(16);
+    } finally {
+      world.dispose();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([
+    'level06-fold-bridge-leaf',
+    'level06-bridge-lever-grip',
+    'level06-bridge-lever-pawl',
+  ])('keeps the center and all bounds of %s within the landing lantern reach margin', name => {
+    const world = createWorld();
+    try {
+      world.scene.updateMatrixWorld(true);
+      const named = (objectName: string) => {
+        const matches: THREE.Object3D[] = [];
+        world.scene.traverse(object => { if (object.name === objectName) matches.push(object); });
+        expect(matches, `${objectName} must exist exactly once`).toHaveLength(1);
+        const bounds = new THREE.Box3().setFromObject(matches[0]);
+        expect(bounds.isEmpty(), `${objectName} must have actual geometry`).toBe(false);
+        return { object: matches[0], bounds };
+      };
+      const lantern = named('level06-landing-oil-lantern-cage');
+      const matches: THREE.PointLight[] = [];
+      world.scene.traverse(object => {
+        if (object.name === 'level06-landing-lantern-glow' && object instanceof THREE.PointLight) matches.push(object);
+      });
+      expect(matches).toHaveLength(1);
+      const light = matches[0];
+      expect(light.parent).toBe(lantern.object);
+      const { bounds } = named(name);
+      const points = [bounds.getCenter(new THREE.Vector3()), ...[bounds.min.x, bounds.max.x].flatMap(x =>
+        [bounds.min.y, bounds.max.y].flatMap(y => [bounds.min.z, bounds.max.z].map(z => new THREE.Vector3(x, y, z))))];
+      const position = light.getWorldPosition(new THREE.Vector3());
+      for (const [index, point] of points.entries()) {
+        expect.soft(point.distanceTo(position), `${name} ${index === 0 ? 'center' : `corner ${index}`}`).toBeLessThanOrEqual(light.distance * 0.9);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
+  it('preserves the landing lantern pose and flicker phase without allocating resources during updates', () => {
+    const world = createWorld();
+    try {
+      const matches: THREE.Object3D[] = [];
+      world.scene.traverse(object => { if (object.name === 'level06-landing-lantern-glow') matches.push(object); });
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toBeInstanceOf(THREE.PointLight);
+      const light = matches[0] as THREE.PointLight;
+      const parent = light.parent;
+      expect(parent?.name).toBe('level06-landing-oil-lantern-cage');
+      expect(new THREE.Box3().setFromObject(parent!).isEmpty()).toBe(false);
+      const uuid = light.uuid;
+      const inventory = () => {
+        let objects = 0;
+        let lights = 0;
+        const geometries = new Set<THREE.BufferGeometry>();
+        const materials = new Set<THREE.Material>();
+        const textures = new Set<THREE.Texture>();
+        world.scene.traverse(object => {
+          objects++;
+          if (object instanceof THREE.Light) lights++;
+          if (!(object instanceof THREE.Mesh)) return;
+          geometries.add(object.geometry);
+          for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
+            materials.add(material);
+            for (const value of Object.values(material)) if (value instanceof THREE.Texture) textures.add(value);
+          }
+        });
+        return [objects, lights, geometries.size, materials.size, textures.size, world.colliders.length, world.occluders.length, world.targets.length];
+      };
+      const before = inventory();
+      expect(before.every(count => count > 0)).toBe(true);
+      for (const [time, intensity] of [
+        [0, 9.501017457771704],
+        [0.25, 8.947142661452492],
+        [0.5, 8.486047991724254],
+        [1, 9.275363514161787],
+        [2, 9.24546070832223],
+      ]) {
+        world.update(0, { state: { phase: 'playing' } as never, time });
+        expect.soft(light.intensity).toBeCloseTo(intensity, 8);
+        expect.soft(light.intensity).toBeGreaterThanOrEqual(8.33 - 1e-6);
+        expect.soft(light.intensity).toBeLessThanOrEqual(9.67 + 1e-6);
+        expect(light.uuid).toBe(uuid);
+        expect(light.parent).toBe(parent);
+        expect(light.position.toArray()).toEqual([0, -0.01, 0]);
+        expect(light.getWorldPosition(new THREE.Vector3()).distanceTo(new THREE.Vector3(-13.42, 1.715, -16.3))).toBeLessThanOrEqual(1e-6);
+        expect(light.color.getHex()).toBe(0xffa24e);
+        expect(light.decay).toBe(2);
+        expect(light.castShadow).toBe(false);
+        expect(inventory()).toEqual(before);
+      }
+    } finally {
+      world.dispose();
+    }
+  });
+
   it('keeps world geometry stable on update and disposes all owned mesh resources', () => {
     const world = createWorld();
     const geometry = new Set<THREE.BufferGeometry>();

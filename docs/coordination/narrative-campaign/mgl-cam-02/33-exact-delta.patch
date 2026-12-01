@@ -1,0 +1,138 @@
+--- 33-before-06-ben-ao.ts
++++ src/ma-giau-lac/world/levels/06-ben-ao.ts
+@@ -267,7 +267,7 @@
+     7,
+   );
+   grip.rotation.z = 0.78;
+-  const pawl = ctx.cylinder('level06-bridge-lever-pawl', 0.02, 0.02, 0.26, [-0.06, 1.14, 0.12], contactMetal, lever, 6);
++  const pawl = ctx.box('level06-bridge-lever-pawl', [0.04, 0.26, 0.065], [-0.06, 1.14, 0.12], contactMetal, lever);
+   pawl.rotation.x = 1.2;
+   ctx.addColliderFrom(lever);
+ 
+--- 33-before-world.test.ts
++++ src/ma-giau-lac/world/world.test.ts
+@@ -904,6 +904,83 @@
+     }
+   });
+ 
++  it.each([[1280, 720], [1280, 800]])('keeps the flat bridge pawl readable without expanding the lever collider at %ix%i', (width, height) => {
++    vi.stubGlobal('innerWidth', width);
++    vi.stubGlobal('innerHeight', height);
++    const world = createWorld();
++    try {
++      world.scene.updateMatrixWorld(true);
++      const named = (name: string) => {
++        const matches: THREE.Object3D[] = [];
++        world.scene.traverse(object => { if (object.name === name) matches.push(object); });
++        expect(matches, name + ' must exist exactly once').toHaveLength(1);
++        return matches[0];
++      };
++      const lever = named('level06-bridge-lever');
++      const pawl = named('level06-bridge-lever-pawl') as THREE.Mesh<THREE.BoxGeometry, THREE.MeshToonMaterial>;
++      const grip = named('level06-bridge-lever-grip') as THREE.Mesh<THREE.BufferGeometry, THREE.MeshToonMaterial>;
++      expect(lever).toBeInstanceOf(THREE.Group);
++      expect(pawl).toBeInstanceOf(THREE.Mesh);
++      expect(grip).toBeInstanceOf(THREE.Mesh);
++      expect.soft(pawl.geometry).toBeInstanceOf(THREE.BoxGeometry);
++      const { width: pawlWidth, height: pawlHeight, depth: pawlDepth } = pawl.geometry.parameters;
++      expect.soft([pawlWidth, pawlHeight, pawlDepth]).toEqual([0.04, 0.26, 0.065]);
++      expect(pawl.position.toArray()).toEqual([-0.06, 1.14, 0.12]);
++      expect([pawl.rotation.x, pawl.rotation.y, pawl.rotation.z]).toEqual([1.2, 0, 0]);
++      expect(pawl.parent).toBe(lever);
++      expect(pawl.material).toBe(grip.material);
++      expect(pawl.material.color.getHex()).toBe(0xb39b79);
++      expect(world.occluders.filter(object => object === pawl)).toHaveLength(1);
++      const withoutPawl = new THREE.Box3();
++      lever.traverse(object => {
++        if (object instanceof THREE.Mesh && object !== pawl) withoutPawl.union(new THREE.Box3().setFromObject(object));
++      });
++      const leverBox = new THREE.Box3().setFromObject(lever);
++      expect(leverBox.isEmpty()).toBe(false);
++      expect(leverBox.containsBox(new THREE.Box3().setFromObject(pawl))).toBe(true);
++      expect(leverBox.equals(withoutPawl)).toBe(true);
++      const colliders = world.colliders.filter(collider => collider.equals(leverBox));
++      expect(colliders).toHaveLength(1);
++      expect(colliders[0].equals(withoutPawl)).toBe(true);
++      const presenter = world.cutscenes!;
++      presenter.begin({ id: 'cs6', pose: { position: [0, 1.6, 4.4], yaw: 0.3, pitch: -0.1, crouching: false }, reducedMotion: false });
++      expect(presenter.update(2.5)).toBe(false);
++      const camera = presenter.camera as THREE.PerspectiveCamera;
++      camera.updateMatrixWorld(true);
++      const eye = new THREE.Vector3(-14.825606694295978, 1.6, -15.68890974068524);
++      const look = new THREE.Vector3(-16.825606694295978, 1.3383181603050045, -17.68890974068524);
++      expect(camera.position.distanceTo(eye)).toBeLessThanOrEqual(1e-6);
++      expect(camera.getWorldDirection(new THREE.Vector3()).distanceTo(look.clone().sub(eye).normalize())).toBeLessThanOrEqual(1e-6);
++      expect(camera.aspect).toBe(width / height);
++      const union = new THREE.Box3();
++      for (const object of [pawl, grip, named('level06-fold-bridge-leaf')]) union.union(new THREE.Box3().setFromObject(object));
++      expect(union.getCenter(new THREE.Vector3()).distanceTo(look)).toBeLessThanOrEqual(1e-6);
++      const positions = pawl.geometry.getAttribute('position');
++      expect(positions.count).toBeGreaterThan(0);
++      const points = Array.from({ length: positions.count }, (_, index) => new THREE.Vector3().fromBufferAttribute(positions, index));
++      points.push(new THREE.Vector3(0, -0.13, 0), new THREE.Vector3(0, 0.13, 0));
++      const pixels = points.map(point => {
++        const ndc = point.applyMatrix4(pawl.matrixWorld).project(camera);
++        expect(ndc.toArray().every(Number.isFinite)).toBe(true);
++        expect(Math.abs(ndc.x)).toBeLessThanOrEqual(1);
++        expect(Math.abs(ndc.y)).toBeLessThanOrEqual(1);
++        expect(ndc.z).toBeGreaterThanOrEqual(-1);
++        expect(ndc.z).toBeLessThanOrEqual(1);
++        return new THREE.Vector2((ndc.x + 1) * width / 2, (1 - ndc.y) * height / 2);
++      });
++      const caps = pixels.slice(positions.count);
++      const axis = caps[1].clone().sub(caps[0]);
++      expect(axis.length()).toBeGreaterThan(0);
++      const perpendicular = new THREE.Vector2(-axis.y, axis.x).normalize();
++      const scalars = pixels.slice(0, positions.count).map(point => point.dot(perpendicular));
++      const thickness = Math.max(...scalars) - Math.min(...scalars);
++      expect.soft(thickness).toBeGreaterThanOrEqual(16);
++    } finally {
++      world.dispose();
++      vi.unstubAllGlobals();
++    }
++  });
++
+   it.each([
+     'level06-fold-bridge-leaf',
+     'level06-bridge-lever-grip',
+--- 33-before-cs6-route.spec.ts
++++ tests/e2e/ma-giau-lac/cs6-route.spec.ts
+@@ -7,9 +7,9 @@
+ 
+ const QA = 'docs/qa/ma-giau-lac/cs6-repair';
+ const SELF = 'tests/e2e/ma-giau-lac/cs6-route.spec.ts';
+-const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json';
++const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/34-freeze8-before-manifest.json';
+ const sha = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+-const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `30-${name}.json`), JSON.stringify(value, null, 2));
++const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `33-${name}.json`), JSON.stringify(value, null, 2));
+ 
+ function sourceGuard() {
+   const reference = JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) as { files: { path: string; sha256: string }[] };
+@@ -284,7 +284,7 @@
+     const captured = new Set<string>();
+     const capture = async (shot: string, beforeShot: Awaited<ReturnType<typeof profileRead>>,
+       measurement: Record<string, number>, fixedPosition?: number[]) => {
+-      const file = `30-cs6-current-${shot.toLowerCase()}.png`;
++      const file = `33-cs6-current-${shot.toLowerCase()}.png`;
+       const target = path.join(QA, file);
+       await page.screenshot({ path: target });
+       const afterShot = await profileRead(page);
+@@ -378,7 +378,7 @@
+     await frame(page);
+     const aOffBefore = await profileRead(page);
+     expect(aOffBefore.nativeFrame - replayMovieStart.nativeFrame).toBeGreaterThanOrEqual(2);
+-    const offFile = '30-cs6-a-off.png';
++    const offFile = '33-cs6-a-off.png';
+     await page.screenshot({ path: path.join(QA, offFile) });
+     const aOffAfter = await profileRead(page);
+     for (const snapshot of [aOffBefore, aOffAfter]) {
+@@ -435,7 +435,7 @@
+   } catch (error) {
+     result = { status: 'FAIL', stage, error: String(error), lastTarget, latestTelemetry, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+     try { await record(`failure:${stage}`); } catch (probeError) { result.probeError = String(probeError); }
+-    try { await page.screenshot({ path: path.join(QA, '30-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
++    try { await page.screenshot({ path: path.join(QA, '33-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
+     throw error;
+   } finally {
+     const after = sourceGuard();

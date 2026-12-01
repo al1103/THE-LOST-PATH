@@ -1,0 +1,11 @@
+{
+  "testSha256": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5",
+  "syntaxExit": 0,
+  "syntaxStdout": "",
+  "syntaxStderr": "",
+  "navigationRouteByteEquivalent": true,
+  "syntaxOnly": true,
+  "browserRuns": 0,
+  "awaitingRootFreeze": true,
+  "note": "Earlier TypeScript API probe could not run: package default export did not expose ScriptTarget; this uses the installed Node native TS syntax checker."
+}

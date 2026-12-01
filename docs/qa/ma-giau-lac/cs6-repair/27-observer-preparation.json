@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-01T15:18:54.826310+00:00",
+  "phase": "PRE27 prepared; browser NOT RUN",
+  "proposalSha256": "d3786261b551a4eca19ae0785dd5541e065a652389a2111edfd9480cb094258b",
+  "testShaBefore": "180b82bc0f75d1ce53fa45f0a027433b226f415da86f74c36fb4f31f2c315d64",
+  "testShaAfter": "d0a12c51a0e27c246d44526e8f83e81bbbbea7d4ac596cef7e18991d535c9bce",
+  "reference": "docs/coordination/narrative-campaign/mgl-cam-02/28-freeze6-before-manifest.json",
+  "expectedReferenceCount": 71,
+  "expectedSourceCount": 49,
+  "syntaxExit": 0,
+  "syntaxStdout": "",
+  "syntaxStderr": "",
+  "previousArtifactCount": 68,
+  "previousArtifactChanges": [],
+  "browserRuns27": 0,
+  "testStopWrite": true,
+  "awaitRootFreezeCommand": true,
+  "replayContractSourceConfirmed": "ui/index.ts data-ui-action replay-cutscene,data-cutscene-id cs6,aria Xem lại đoạn phim; lifecycle246+ paused phase/focus/explicit Resume input",
+  "scope": "Read-only lamp/torch profile and invariants; first earned ABC retained; actual F-off earned replay A2 after2RAF, Space skip and paused/save/focus/input contract; prefix27/reference28 only."
+}

@@ -1,0 +1,2810 @@
+Bạn là reviewer Claude độc lập, chỉ nhận xét, tools tắt và không sửa tệp. Review ĐÚNG phần CAM02-CS6-PROOF-01 bên dưới: chỉ là quy trình static read-only audit hiện trạng, KHÔNG phải approval để sửa runtime/geometry, không phải visual/Gate. Nêu chỗ mơ hồ/rủi ro/tiêu chí thiếu. Kết luận một dòng PASS hoặc BLOCKED cho đúng phần hiện tại, không dùng chuẩn implementation như điều kiện đã phải đạt ở bước audit. Nếu có blocker thật trong quy trình audit, chỉ rõ. Không yêu cầu người dùng xác nhận chung chung; không nhận ảnh.
+
+# CAM02-CS6-PROOF-01 — Kiểm toán chỉ đọc trên source hiện tại
+
+## Phần xin PRE
+
+Chỉ mở lại kiểm toán READ-ONLY của07 cho CS6 A/B/C trên worktree b306 HEAD a77d7ff + PRE06/PRE07, trước khi đề xuất sửa camera/geometry. Không xin phép triển khai runtime hoặc dựng shot mới trong phần này. Bản PRE cũ nói thiếu geometry được giữ lịch sử, không dùng để mô tả HEAD mới.
+
+## Yêu cầu và staging giữ nguyên
+
+Theo spec CS6 §8 đã chốt: A chốt/cầu ở trạng thái thật; B dấu nước và cửa gian ngoài nhà ao, không nhìn xuyên gian trong/đọc giấy; C đèn dầu và mép lối sang miếu. Ba cận độc lập tổng12–18giây, không thay người chơi/thế giới, không bật đèn hay thêm nguồn sáng. Không thêm tên/câu thoại/manh mối, không đổi staging/reveal đã qua01/09 và outline Claude PASS. Nếu cần đổi nghĩa/vật thay thế thì phải quay01/09 trước PRE implementation; kiểm toán không tự duyệt nghĩa mới.
+
+## Bối cảnh có thật
+
+Source mới có level05 nhà/dấu nước, level06 chốt/cầu/đèn và level07/đường nối. Static audit07 trước đã thấy A lấy origin nhóm lever chứ không phải grip/pawl; hai tâm không trong frustum endpoint68deg/16:9. Anchor fallback hiện thiếulever→player, thiếufloodline→lever, thiếudoorway→floodline, thiếulamp→lever; đây không là shotfallback cùng vai trò. Chưa proof toànquỹđạo/B/C/occlusion/ánh sáng, không kết luận hình ảnh đạt. Presenter không nhận gate/torch/occluders trực tiếp; không mở rộng API trong phần này.
+
+## Thực hiện sau PASS — chỉ07, không writer runtime
+
+1.07 đọc lại source/hash và xác minh số liệu cũ trên source hiện tại. Dùng công cụ node/three từ node_modules của worktree để tái tạo camera/ma trận và toán chiếu; có thể chạy script chẩn đoán tạm qua stdin hoặc công cụ chỉ đọc. Không sửa production source/config/test/package, không cài thêm dependency, không gọi mạng.
+2.Lập inventory object thật và hợp đồng liên quan A/B/C: target.position/object.origin/Box3/group transforms, cầu/chốt/cửa thực có state-driven hay chỉ tĩnh, occluders/collider liên quan và cửa/giấy/actor cần giấu. Tìm tất cả consumers của tên nếu đề xuất thay sau này, nhưng không thay tên.
+3.Đo primary tại endpoint và mẫu giữa mỗi shot (bao gồm reduced-motion endpoints, aspect16:9 và16:10). Ghi pose/look, FOV/near/far, Box3 projected bounds/center, frustum và khoảng cách; nếu camera nằm trong solid hoặc target bị che, ghi rõ bằng phép đo và giới hạn. Ray/Box3 chỉ là bằng chứng hình học, không ký visibility hình ảnh.
+4.Kiểm C target path nội suy so với mép route thật; phân biệt fallbacks vị trí anchor hiện có với fallback shot cùngvai trò chưa có. Thiếu đối tượng hay điều kiện thì báo thiếu, không phát minh thay thế/camera numbers hay sửa code.
+5.Xuất báo cáo riêng `docs/reviews/ma-giau-lac/spatial-audit-cam02-cs6-current.md` đúng lease07 và artifact số đo tái lập dưới cùng báo cáo (code/lệnh/output/hash). Chỉ file báo cáo này được ghi bởi07; root ghi bản ghi điều phối. Hash source toàn bộ trước/sau phải không đổi.
+
+## Tiêu chí nghiệm thu phần kiểm toán
+
+- Báo cáo có nguồn/hash/timestamp, lệnh thực chạy/exit, bảng A/B/C và các trạng thái chưa chứng minh; giữ tách facts/static measurements/unknowns.
+- Không coi inventory, testxanh hoặc phép chiếu là visual/GatePASS. Không dùng preview-world/renderriêng/ảnhcũ thay gameplay pipeline. Không gửi ảnh Claude. Chưa chạy chụp ảnh trong phạm vi static audit này; phần proof gameplay/ánh sáng thật phải là phần PRE tiếp theo.
+- Đầu ra là cơ sở viết đúng proposal camera/geometry/fallback tiếp theo, không có quyền triển khai từ PASS lần này. Từng sửa runtime sẽ PRE riêng, giao03, TDD liên quan, fullchecks/freeze/capture+selfreview/QA07+05+08 theo quy trình.
+- Nếu phát hiện source khác hash hoặc writer lạ, dừng và báo00, không ghi đè/revert.
+
+## Không nằm trong phần
+
+Không sửa lifecycle/AI/trigger/schema/save/UI/audio/doors, không shader, không model mới, không câu chữ sản xuất, không auto-queue/campaign receipt, không chốt tọa độ/camera/fallback, không ký Gate. Main checkout tiếp tục STOPWRITE; chỉ đọc/ghi báo cáo trong worktree b306.
+
+
+SOURCE HIỆN TẠI ĐỂ ĐỐI CHIẾU, không phải yêu cầu sửa:
+FILE src/ma-giau-lac/world/cutscenes.ts SHA256 f4b10d90f3121d3d33a6fa636237a684bd551caecbd384969c1075be9a0ba5ec
+import * as THREE from 'three';
+import type { CutsceneId, CutscenePresenter, CutscenePresenterContext, InteractionTarget } from '../contracts';
+import { LEVEL_ZONE_BY_ID } from './levels/layout';
+
+interface AnchorQuery {
+  targetId?: string;
+  objectName?: string;
+  offset?: readonly [number, number, number];
+}
+
+interface Pose {
+  position: readonly [number, number, number];
+  lookAhead: THREE.Vector3;
+}
+
+interface Keyframe {
+  position: THREE.Vector3;
+  look: THREE.Vector3;
+}
+
+interface Segment {
+  duration: number;
+  from: Keyframe;
+  to: Keyframe;
+}
+
+interface ShotPlan {
+  segments: readonly Segment[];
+}
+
+const SAFE_VECTOR = new THREE.Vector3();
+
+function resolveAnchor(scene: THREE.Scene, targets: readonly InteractionTarget[], query: AnchorQuery, fallback: THREE.Vector3): THREE.Vector3 {
+  if (query.targetId) {
+    const target = targets.find(candidate => candidate.id === query.targetId);
+    if (target) {
+      target.object.updateWorldMatrix(true, false);
+      const resolved = target.object.getWorldPosition(new THREE.Vector3());
+      if (query.offset) resolved.add(new THREE.Vector3(...query.offset));
+      return resolved;
+    }
+  }
+  if (query.objectName) {
+    const object = scene.getObjectByName(query.objectName);
+    if (object) {
+      object.updateWorldMatrix(true, false);
+      const resolved = object.getWorldPosition(new THREE.Vector3());
+      if (query.offset) resolved.add(new THREE.Vector3(...query.offset));
+      return resolved;
+    }
+  }
+  const resolved = fallback.clone();
+  if (query.offset) resolved.add(new THREE.Vector3(...query.offset));
+  return resolved;
+}
+
+function zoneOrigin(id: keyof typeof LEVEL_ZONE_BY_ID): THREE.Vector3 {
+  const zone = LEVEL_ZONE_BY_ID[id];
+  return new THREE.Vector3(zone.origin[0], zone.origin[1], zone.origin[2]);
+}
+
+function kf(position: THREE.Vector3, look: THREE.Vector3): Keyframe {
+  return { position, look };
+}
+
+function segment(duration: number, from: Keyframe, to: Keyframe): Segment {
+  return { duration, from, to };
+}
+
+function buildPose(pose: CutscenePresenterContext['pose']): Pose {
+  const position = pose.position;
+  const forward = new THREE.Vector3(
+    -Math.sin(pose.yaw) * Math.cos(pose.pitch),
+    Math.sin(pose.pitch),
+    -Math.cos(pose.yaw) * Math.cos(pose.pitch),
+  );
+  const lookAhead = new THREE.Vector3(position[0], position[1], position[2]).addScaledVector(forward, 3);
+  return { position, lookAhead };
+}
+
+function playerVector(pose: Pose): THREE.Vector3 {
+  return new THREE.Vector3(pose.position[0], pose.position[1], pose.position[2]);
+}
+
+type ShotBuilder = (scene: THREE.Scene, targets: readonly InteractionTarget[], pose: Pose) => ShotPlan;
+
+const buildCs1: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const cart = resolveAnchor(scene, targets, { objectName: 'broken-wooden-cart' }, fallback);
+  const note = resolveAnchor(scene, targets, { targetId: 'map-note' }, cart);
+  const gate = resolveAnchor(scene, targets, { objectName: 'weathered-bamboo-village-gate' }, fallback);
+  const lamp = resolveAnchor(scene, targets, { objectName: 'gate-warm-lantern-cage' }, gate);
+  const laneDark = gate.clone().add(new THREE.Vector3(0, 0.9, -5.4));
+  return {
+    segments: [
+      segment(
+        6.5,
+        kf(cart.clone().add(new THREE.Vector3(0.95, 0.75, 0.9)), note),
+        kf(cart.clone().add(new THREE.Vector3(0.45, 0.65, 0.35)), gate),
+      ),
+      segment(
+        6.5,
+        kf(gate.clone().add(new THREE.Vector3(1.5, 1.1, 2.1)), lamp),
+        kf(gate.clone().add(new THREE.Vector3(0.35, 1.3, 1.0)), laneDark),
+      ),
+    ],
+  };
+};
+
+const buildCs2: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const cloth = resolveAnchor(scene, targets, { objectName: 'route-marker-cloth-strip-red' }, fallback);
+  const wellOrigin = zoneOrigin('level-02');
+  const well = resolveAnchor(scene, targets, { objectName: 'level02-well' }, wellOrigin);
+  const emptySide = well.clone().add(new THREE.Vector3(2.4, 0.3, -0.4));
+  return {
+    segments: [
+      segment(
+        5.5,
+        kf(cloth.clone().add(new THREE.Vector3(0.6, 0.6, 1.1)), well),
+        kf(well.clone().add(new THREE.Vector3(-1.4, 1.0, 1.6)), well.clone().add(new THREE.Vector3(0, 0.2, 0))),
+      ),
+      segment(
+        5.5,
+        kf(well.clone().add(new THREE.Vector3(-0.6, 1.1, 1.3)), well),
+        kf(well.clone().add(new THREE.Vector3(0.3, 1.3, 1.9)), emptySide),
+      ),
+    ],
+  };
+};
+
+const buildCs3: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const yardOrigin = zoneOrigin('level-03');
+  const hall = resolveAnchor(scene, targets, { objectName: 'level03-dinh-communal-hall' }, yardOrigin);
+  const notice = resolveAnchor(scene, targets, { targetId: 'level03-yard-notice' }, hall);
+  const laneWest = yardOrigin.clone().add(new THREE.Vector3(-3.0, 0.95, -1.0));
+  const laneEast = yardOrigin.clone().add(new THREE.Vector3(3.0, 0.95, -1.0));
+  return {
+    segments: [
+      segment(
+        6.5,
+        kf(fallback.clone().add(new THREE.Vector3(-1.6, 0.0, 1.0)), laneWest),
+        kf(fallback.clone().add(new THREE.Vector3(0, 0.05, 1.6)), hall),
+      ),
+      segment(
+        6.5,
+        kf(fallback.clone().add(new THREE.Vector3(1.6, 0.0, 1.0)), laneEast),
+        kf(notice.clone().add(new THREE.Vector3(0.4, 0.3, 1.0)), notice),
+      ),
+    ],
+  };
+};
+
+const buildCs4: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const wall = resolveAnchor(scene, targets, { targetId: 'level04-collapsed-wall' }, fallback);
+  const exitFrame = resolveAnchor(scene, targets, { targetId: 'level04-exit-gate-frame' }, wall);
+  const gapMid = wall.clone().lerp(exitFrame, 0.5).add(new THREE.Vector3(0, 0.1, 0));
+  return {
+    segments: [
+      segment(
+        5.5,
+        kf(wall.clone().add(new THREE.Vector3(0.9, 0.9, 0.9)), wall),
+        kf(wall.clone().add(new THREE.Vector3(0.3, 0.9, 0.5)), gapMid),
+      ),
+      segment(
+        5.5,
+        kf(gapMid.clone().add(new THREE.Vector3(-0.4, 0.8, 0.9)), gapMid),
+        kf(exitFrame.clone().add(new THREE.Vector3(0.2, 0.8, 1.1)), exitFrame),
+      ),
+    ],
+  };
+};
+
+const buildCs5: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const columnFlood = resolveAnchor(scene, targets, { objectName: 'level05-porch-column-flood-0' }, fallback);
+  const lamp = resolveAnchor(scene, targets, { objectName: 'level05-porch-oil-lantern-cage' }, columnFlood);
+  const doorway = resolveAnchor(scene, targets, { objectName: 'level05-house-front-doorway-lintel' }, lamp);
+  return {
+    segments: [
+      segment(
+        5.5,
+        kf(columnFlood.clone().add(new THREE.Vector3(0.7, 0.2, 1.1)), columnFlood),
+        kf(columnFlood.clone().add(new THREE.Vector3(0.35, 0.9, 0.9)), lamp),
+      ),
+      segment(
+        5.5,
+        kf(lamp.clone().add(new THREE.Vector3(0.5, 0.3, 0.9)), lamp),
+        kf(lamp.clone().add(new THREE.Vector3(0.1, 0.4, 1.3)), doorway),
+      ),
+      segment(
+        5.0,
+        kf(doorway.clone().add(new THREE.Vector3(0.0, 0.3, 1.4)), doorway),
+        kf(doorway.clone().add(new THREE.Vector3(0.0, 0.2, 1.0)), doorway.clone().add(new THREE.Vector3(0, 0.1, -0.3))),
+      ),
+    ],
+  };
+};
+
+const buildCs6: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const lever = resolveAnchor(scene, targets, { targetId: 'level06-bridge-lever' }, fallback);
+  const floodLine = resolveAnchor(scene, targets, { objectName: 'level05-flood-line-front-west' }, lever);
+  const pondDoorway = resolveAnchor(scene, targets, { objectName: 'level05-house-front-doorway-lintel' }, floodLine);
+  const landingLamp = resolveAnchor(scene, targets, { objectName: 'level06-landing-oil-lantern-cage' }, lever);
+  const shrineOrigin = zoneOrigin('level-07');
+  const pondOrigin = zoneOrigin('level-06');
+  const pathToShrine = pondOrigin.clone().lerp(shrineOrigin, 0.35).add(new THREE.Vector3(0, 0.5, 0));
+  return {
+    segments: [
+      segment(5.0, kf(lever.clone().add(new THREE.Vector3(0.75, 0.6, 0.6)), lever), kf(lever.clone().add(new THREE.Vector3(0.3, 0.7, 0.3)), lever)),
+      segment(
+        5.0,
+        kf(floodLine.clone().add(new THREE.Vector3(0.8, 0.3, 1.0)), floodLine),
+        kf(pondDoorway.clone().add(new THREE.Vector3(0.3, 0.3, 1.2)), pondDoorway),
+      ),
+      segment(
+        5.0,
+        kf(landingLamp.clone().add(new THREE.Vector3(0.7, 0.2, 0.7)), landingLamp),
+        kf(landingLamp.clone().add(new THREE.Vector3(0.2, 0.3, 0.4)), pathToShrine),
+      ),
+    ],
+  };
+};
+
+const buildCs7: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const censer = resolveAnchor(scene, targets, { targetId: 'level07-shrine-censer' }, fallback);
+  const lamp = resolveAnchor(scene, targets, { objectName: 'level07-mieu-hanging-lantern-cage' }, censer);
+  const tablet = resolveAnchor(scene, targets, { targetId: 'level07-tablet-middle' }, censer);
+  return {
+    segments: [
+      segment(
+        5.5,
+        kf(censer.clone().add(new THREE.Vector3(0.7, 0.3, 0.7)), censer),
+        kf(censer.clone().add(new THREE.Vector3(0.35, 0.5, 0.45)), lamp),
+      ),
+      segment(
+        5.5,
+        kf(tablet.clone().add(new THREE.Vector3(0.55, 0.15, 0.7)), tablet.clone().add(new THREE.Vector3(0, -0.1, 0))),
+        kf(tablet.clone().add(new THREE.Vector3(0.25, 0.05, 0.55)), tablet),
+      ),
+    ],
+  };
+};
+
+const buildCs8: ShotBuilder = (scene, targets, pose) => {
+  const fallback = playerVector(pose);
+  const lamp = resolveAnchor(scene, targets, { targetId: 'level08-exit-gate-lantern' }, fallback);
+  const leaf = resolveAnchor(scene, targets, { targetId: 'level08-exit-gate-leaf' }, lamp);
+  const pullBack = leaf.clone().add(new THREE.Vector3(0, 0.9, 3.2));
+  return {
+    segments: [
+      segment(
+        5.5,
+        kf(lamp.clone().add(new THREE.Vector3(0.6, 0.3, 0.6)), lamp),
+        kf(lamp.clone().add(new THREE.Vector3(0.3, 0.6, 1.1)), leaf),
+      ),
+      segment(
+        5.5,
+        kf(leaf.clone().add(new THREE.Vector3(0.1, 0.6, 1.5)), leaf),
+        kf(pullBack, leaf.clone().add(new THREE.Vector3(0, -0.1, -1.4))),
+      ),
+    ],
+  };
+};
+
+const SHOT_BUILDERS: Readonly<Record<CutsceneId, ShotBuilder>> = {
+  cs1: buildCs1,
+  cs2: buildCs2,
+  cs3: buildCs3,
+  cs4: buildCs4,
+  cs5: buildCs5,
+  cs6: buildCs6,
+  cs7: buildCs7,
+  cs8: buildCs8,
+};
+
+function safeAspect(): number {
+  const globalWindow = globalThis as { innerWidth?: number; innerHeight?: number };
+  const width = globalWindow.innerWidth;
+  const height = globalWindow.innerHeight;
+  if (typeof width === 'number' && typeof height === 'number' && height > 0) return width / height;
+  return 16 / 9;
+}
+
+export function createCutscenePresenter(
+  scene: THREE.Scene,
+  targets: InteractionTarget[],
+  animateCosmetics?: (time: number) => void,
+): CutscenePresenter {
+  const camera = new THREE.PerspectiveCamera(68, safeAspect(), 0.035, 150);
+  camera.name = 'cutscene-presenter-camera';
+  let segments: readonly Segment[] = [];
+  let elapsed = 0;
+  let reducedMotion = false;
+  let finished = true;
+
+  function applyFrame() {
+    if (finished || segments.length === 0) {
+      return;
+    }
+    let remaining = elapsed;
+    let index = 0;
+    for (; index < segments.length - 1; index++) {
+      if (remaining <= segments[index].duration) break;
+      remaining -= segments[index].duration;
+    }
+    const active = segments[index];
+    const localT = active.duration > 0 ? THREE.MathUtils.clamp(remaining / active.duration, 0, 1) : 1;
+    let position: THREE.Vector3;
+    let look: THREE.Vector3;
+    if (reducedMotion) {
+      const useTo = localT >= 0.5;
+      position = useTo ? active.to.position : active.from.position;
+      look = useTo ? active.to.look : active.from.look;
+    } else {
+      const eased = THREE.MathUtils.smoothstep(localT, 0, 1);
+      position = active.from.position.clone().lerp(active.to.position, eased);
+      look = active.from.look.clone().lerp(active.to.look, eased);
+    }
+    camera.position.copy(position);
+    camera.up.set(0, 1, 0);
+    if (look.distanceToSquared(position) > 1e-6) camera.lookAt(look);
+  }
+
+  return {
+    camera,
+    begin(context: CutscenePresenterContext) {
+      reducedMotion = context.reducedMotion;
+      elapsed = 0;
+      camera.aspect = safeAspect();
+      camera.updateProjectionMatrix();
+      const builder = SHOT_BUILDERS[context.id];
+      const pose = buildPose(context.pose);
+      const plan = builder ? builder(scene, targets, pose) : { segments: [segment(0.001, kf(SAFE_VECTOR, SAFE_VECTOR), kf(SAFE_VECTOR, SAFE_VECTOR))] };
+      segments = plan.segments;
+      finished = false;
+      applyFrame();
+      animateCosmetics?.(elapsed);
+    },
+    update(dt: number): boolean {
+      if (finished) return true;
+      elapsed += Math.max(0, Number.isFinite(dt) ? dt : 0);
+      applyFrame();
+      animateCosmetics?.(elapsed);
+      const total = segments.reduce((sum, item) => sum + item.duration, 0);
+      if (elapsed >= total) {
+        finished = true;
+        return true;
+      }
+      return false;
+    },
+    skip() {
+      finished = true;
+    },
+  };
+}
+
+
+FILE src/ma-giau-lac/world/levels/05-nha-ben-ao.ts SHA256 e412bc903f3f7856d6f6d960f482b714435c503157448453df0dc1df38237916
+import * as THREE from 'three';
+import type { LevelContext } from './context';
+import { LEVEL_GROUND_PAD_CENTER_Y, LEVEL_GROUND_PAD_THICKNESS } from './layout';
+
+export function buildLevel05(ctx: LevelContext): void {
+  const pad = ctx.box(
+    `${ctx.zone.rootName}-ground-pad`,
+    [ctx.halfExtentX * 2, LEVEL_GROUND_PAD_THICKNESS, ctx.halfExtentZ * 2],
+    [0, LEVEL_GROUND_PAD_CENTER_Y, 0],
+    ctx.palette.packedEarth,
+  );
+  pad.castShadow = false;
+
+  const palette = ctx.palette;
+  const H = ctx.H;
+  const groundY = ctx.groundTopY + LEVEL_GROUND_PAD_THICKNESS;
+  const floorTopY = groundY + 0.1;
+  const porchTopY = groundY + 0.05;
+  const wallHeight = 2.6;
+  const wallTopY = floorTopY + wallHeight;
+  const wallCenterY = floorTopY + wallHeight / 2;
+  const wallThickness = 0.18;
+  const partitionThickness = 0.16;
+  const westWallX = -2.3;
+  const eastWallX = 2.3;
+  const frontWallZ = 1.45;
+  const backWallZ = -1.95;
+  const partitionZ = -0.25;
+  const innerWestX = westWallX + wallThickness / 2;
+  const innerEastX = eastWallX - wallThickness / 2;
+  const innerFrontZ = frontWallZ - wallThickness / 2;
+  const innerBackZ = backWallZ + wallThickness / 2;
+  const frontDoorMinX = 0;
+  const frontDoorMaxX = 1.1;
+  const rearDoorMinX = 0.75;
+  const rearDoorMaxX = 1.85;
+  const openingTopY = floorTopY + 2.05;
+  const headerHeight = wallTopY - openingTopY;
+  const headerCenterY = openingTopY + headerHeight / 2;
+  const waterLineY = floorTopY + 1.45;
+
+  const house = ctx.group('level05-pond-house');
+  const yard = ctx.group('level05-pond-house-yard');
+
+  const waterStain = ctx.matte(0x514433);
+  const mossSkirt = ctx.matte(0x4a4a3b);
+
+  const detail = (
+    name: string,
+    size: [number, number, number],
+    position: [number, number, number],
+    material: THREE.Material,
+    parent: THREE.Object3D,
+  ) => {
+    const object = ctx.mesh(name, ctx.boxGeometry(size[0], size[1], size[2]), material, parent, false);
+    object.position.set(position[0], position[1], position[2]);
+    return object;
+  };
+
+  const raggedClothGeometry = (width: number, drop: number, teeth: number) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-width / 2, 0);
+    shape.lineTo(width / 2, 0);
+    for (let index = teeth; index >= 0; index--) {
+      const x = -width / 2 + (width * index) / teeth;
+      const y = -drop * (index % 2 === 0 ? 0.66 : 1);
+      shape.lineTo(x, y);
+    }
+    shape.closePath();
+    return ctx.own(new THREE.ShapeGeometry(shape, 2));
+  };
+
+  const cobwebGeometry = (span: number) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0);
+    shape.lineTo(span, 0);
+    shape.lineTo(span * 0.42, -span * 0.38);
+    shape.lineTo(0, -span);
+    shape.closePath();
+    return ctx.own(new THREE.ShapeGeometry(shape, 1));
+  };
+
+  const cobweb = (name: string, span: number, position: [number, number, number], yaw: number, parent: THREE.Object3D) => {
+    const web = ctx.mesh(name, cobwebGeometry(span), palette.cobweb, parent, false);
+    web.position.set(position[0], position[1], position[2]);
+    web.rotation.set(-0.42, yaw, 0);
+    web.castShadow = false;
+    web.receiveShadow = false;
+    return web;
+  };
+
+  const solidWall = (
+    name: string,
+    size: [number, number, number],
+    position: [number, number, number],
+    tiltAxis: 'x' | 'z',
+    tilt: number,
+  ) => {
+    const wall = ctx.box(name, size, position, palette.concreteWall, house);
+    if (tiltAxis === 'x') wall.rotation.x = tilt;
+    else wall.rotation.z = tilt;
+    ctx.addColliderFrom(wall);
+    return wall;
+  };
+
+  const floorSlab = ctx.box(
+    'level05-house-floor-slab',
+    [4.9, 0.1, 3.72],
+    [0, floorTopY - 0.05, -0.25],
+    palette.concreteDark,
+    house,
+  );
+  floorSlab.castShadow = false;
+
+  const porchDeck = ctx.box(
+    'level05-house-porch-deck',
+    [4.9, 0.05, 1.3],
+    [0, porchTopY - 0.025, 2.1],
+    palette.concreteWall,
+    house,
+  );
+  porchDeck.castShadow = false;
+
+  const porchStep = ctx.box(
+    'level05-house-porch-step-stone',
+    [1.72, 0.04, 0.24],
+    [0.55, groundY + 0.02, 2.87],
+    palette.sootStone,
+    house,
+  );
+  porchStep.castShadow = false;
+  const stepCrack = detail('level05-house-porch-step-crack', [1.6, 0.014, 0.04], [0.5, groundY + 0.045, 2.86], palette.concreteMold, house);
+  stepCrack.castShadow = false;
+
+  solidWall('level05-house-wall-front-west', [2.21, wallHeight, wallThickness], [-1.105, wallCenterY, frontWallZ], 'z', 0.014);
+  solidWall('level05-house-wall-front-east', [1.11, wallHeight, wallThickness], [1.655, wallCenterY, frontWallZ], 'z', -0.012);
+  detail(
+    'level05-house-wall-front-header',
+    [frontDoorMaxX - frontDoorMinX + 0.06, headerHeight, wallThickness],
+    [(frontDoorMinX + frontDoorMaxX) / 2, headerCenterY, frontWallZ],
+    palette.concreteWall,
+    house,
+  );
+
+  solidWall('level05-house-wall-west', [wallThickness, wallHeight, 3.58], [westWallX, wallCenterY, partitionZ], 'x', 0.013);
+  solidWall('level05-house-wall-east', [wallThickness, wallHeight, 3.58], [eastWallX, wallCenterY, partitionZ], 'x', -0.011);
+
+  solidWall('level05-house-wall-rear-west', [2.96, wallHeight, wallThickness], [-0.73, wallCenterY, backWallZ], 'z', -0.015);
+  solidWall('level05-house-wall-rear-east', [0.36, wallHeight, wallThickness], [2.03, wallCenterY, backWallZ], 'z', 0.01);
+  detail(
+    'level05-house-wall-rear-header',
+    [rearDoorMaxX - rearDoorMinX + 0.06, headerHeight, wallThickness],
+    [(rearDoorMinX + rearDoorMaxX) / 2, headerCenterY, backWallZ],
+    palette.concreteWall,
+    house,
+  );
+
+  solidWall('level05-house-partition-west', [2.96, wallHeight, partitionThickness], [-0.73, wallCenterY, partitionZ], 'z', 0.008);
+  solidWall('level05-house-partition-east', [0.36, wallHeight, partitionThickness], [2.03, wallCenterY, partitionZ], 'z', -0.008);
+  detail(
+    'level05-house-partition-header',
+    [rearDoorMaxX - rearDoorMinX + 0.06, headerHeight, partitionThickness],
+    [(rearDoorMinX + rearDoorMaxX) / 2, headerCenterY, partitionZ],
+    palette.concreteWall,
+    house,
+  );
+
+  const doorwayFrame = (
+    name: string,
+    minX: number,
+    maxX: number,
+    z: number,
+    depth: number,
+    parent: THREE.Object3D,
+  ) => {
+    const jambHeight = openingTopY - floorTopY;
+    for (const side of [-1, 1]) {
+      const jamb = detail(
+        `${name}-jamb-${side}`,
+        [0.05, jambHeight, depth + 0.03],
+        [side < 0 ? minX + 0.03 : maxX - 0.03, floorTopY + jambHeight / 2, z],
+        palette.wood,
+        parent,
+      );
+      jamb.rotation.z = side * 0.006;
+    }
+    detail(`${name}-lintel`, [maxX - minX + 0.18, 0.11, depth + 0.05], [(minX + maxX) / 2, openingTopY + 0.055, z], palette.wood, parent);
+    const sill = detail(
+      `${name}-sill`,
+      [maxX - minX + 0.1, 0.05, depth + 0.04],
+      [(minX + maxX) / 2, floorTopY + 0.025, z],
+      palette.woodLight,
+      parent,
+    );
+    sill.castShadow = false;
+  };
+
+  doorwayFrame('level05-house-front-doorway', frontDoorMinX, frontDoorMaxX, frontWallZ, wallThickness, house);
+  doorwayFrame('level05-house-rear-doorway', rearDoorMinX, rearDoorMaxX, backWallZ, wallThickness, house);
+  doorwayFrame('level05-house-inner-doorway', rearDoorMinX, rearDoorMaxX, partitionZ, partitionThickness, house);
+
+  for (const [name, size, position] of [
+    ['level05-house-mold-front-low', [1.35, 0.9, 0.03], [-1.5, floorTopY + 0.52, frontWallZ + 0.1]],
+    ['level05-house-mold-front-streak', [0.26, 1.7, 0.03], [-0.42, floorTopY + 1.2, frontWallZ + 0.1]],
+    ['level05-house-mold-front-upper', [0.75, 0.5, 0.03], [1.9, floorTopY + 1.95, frontWallZ + 0.1]],
+    ['level05-house-mold-east-sheet', [0.03, 1.6, 1.5], [eastWallX + 0.105, floorTopY + 0.95, -0.9]],
+    ['level05-house-mold-east-streak', [0.03, 2.2, 0.3], [eastWallX + 0.105, floorTopY + 1.3, 0.85]],
+    ['level05-house-mold-west-sheet', [0.03, 1.9, 1.8], [westWallX - 0.105, floorTopY + 1.05, 0.4]],
+    ['level05-house-mold-rear-sheet', [1.4, 1.25, 0.03], [-0.2, floorTopY + 0.72, backWallZ - 0.1]],
+    ['level05-house-mold-inner-west', [1.1, 1.4, 0.03], [-1.85, floorTopY + 0.8, innerFrontZ - 0.01]],
+  ] as Array<[string, [number, number, number], [number, number, number]]>) {
+    detail(name, size, position, palette.concreteMold, house);
+  }
+
+  for (const [name, size, position] of [
+    ['level05-house-skirt-front', [4.5, 0.42, 0.04], [0, floorTopY + 0.21, frontWallZ + 0.105]],
+    ['level05-house-skirt-east', [0.04, 0.42, 3.5], [eastWallX + 0.105, floorTopY + 0.21, partitionZ]],
+    ['level05-house-skirt-west', [0.04, 0.42, 3.5], [westWallX - 0.105, floorTopY + 0.21, partitionZ]],
+    ['level05-house-skirt-rear', [4.5, 0.42, 0.04], [0, floorTopY + 0.21, backWallZ - 0.105]],
+  ] as Array<[string, [number, number, number], [number, number, number]]>) {
+    detail(name, size, position, mossSkirt, house);
+  }
+
+  for (const [name, size, position] of [
+    ['level05-house-crack-front', [0.05, 1.5, 0.03], [-0.85, floorTopY + 1.3, frontWallZ + 0.1]],
+    ['level05-house-crack-front-branch', [0.55, 0.045, 0.03], [-0.95, floorTopY + 1.75, frontWallZ + 0.1]],
+    ['level05-house-crack-east', [0.03, 1.15, 0.05], [eastWallX + 0.105, floorTopY + 1.6, -1.5]],
+    ['level05-house-crack-rear', [0.045, 1.0, 0.03], [-0.55, floorTopY + 0.9, backWallZ - 0.1]],
+    ['level05-house-crack-partition', [0.05, 1.25, 0.03], [1.98, floorTopY + 1.25, partitionZ + 0.09]],
+  ] as Array<[string, [number, number, number], [number, number, number]]>) {
+    const crack = detail(name, size, position, palette.concreteMold, house);
+    crack.rotation.z = 0.08;
+    crack.castShadow = false;
+  }
+
+  const waterMarks: Array<[string, [number, number, number], [number, number, number]]> = [
+    ['level05-flood-line-front-west', [2.21, 0.085, 0.02], [-1.105, waterLineY, frontWallZ + 0.1]],
+    ['level05-flood-line-front-east', [1.11, 0.085, 0.02], [1.655, waterLineY, frontWallZ + 0.1]],
+    ['level05-flood-line-east-outer', [0.02, 0.085, 3.56], [eastWallX + 0.1, waterLineY, partitionZ]],
+    ['level05-flood-line-west-inner', [0.02, 0.085, 3.4], [innerWestX + 0.02, waterLineY, partitionZ]],
+    ['level05-flood-line-east-inner', [0.02, 0.085, 3.4], [innerEastX - 0.02, waterLineY, partitionZ]],
+    ['level05-flood-line-partition-east', [0.36, 0.085, 0.02], [2.03, waterLineY, partitionZ + 0.09]],
+    ['level05-flood-line-rear-west', [2.02, 0.085, 0.02], [-0.24, waterLineY, backWallZ - 0.1]],
+  ];
+  for (const [name, size, position] of waterMarks) {
+    const band = detail(name, size, position, waterStain, house);
+    band.castShadow = false;
+    const echo = detail(`${name}-echo`, [size[0], 0.035, size[2]], [position[0], position[1] - 0.17, position[2]], waterStain, house);
+    echo.castShadow = false;
+  }
+
+  const columnBaseTopY = groundY + 0.26;
+  const columnTopY = groundY + 2.78;
+  for (const [index, spot] of ([
+    [-2.42, 1.35],
+    [2.42, 1.35],
+    [-2.42, partitionZ],
+    [2.42, partitionZ],
+    [-2.42, -2.05],
+    [2.42, -2.05],
+  ] as Array<[number, number]>).entries()) {
+    const [x, z] = spot;
+    const footing = ctx.cylinder(
+      `level05-column-footing-${index}`,
+      0.17,
+      0.28,
+      0.26,
+      [x, groundY + 0.13, z],
+      palette.sootStone,
+      house,
+      8,
+    );
+    footing.castShadow = false;
+    ctx.cylinder(`level05-column-footing-cap-${index}`, 0.15, 0.175, 0.05, [x, columnBaseTopY + 0.02, z], palette.mossyBase, house, 8);
+    const column = ctx.box(
+      `level05-concrete-column-${index}`,
+      [0.2, columnTopY - columnBaseTopY, 0.2],
+      [x, (columnTopY + columnBaseTopY) / 2, z],
+      palette.concretePillar,
+      house,
+    );
+    column.rotation.z = (index % 2 === 0 ? 1 : -1) * 0.012;
+    ctx.addColliderFrom(column);
+    detail(`level05-column-mold-${index}`, [0.215, 0.85, 0.215], [x, columnBaseTopY + 0.5, z], palette.concreteMold, house);
+    detail(`level05-column-flood-line-${index}`, [0.225, 0.08, 0.225], [x, waterLineY, z], waterStain, house);
+    detail(`level05-column-crack-${index}`, [0.215, 0.5, 0.03], [x, columnBaseTopY + 1.5, z + 0.095], palette.concreteMold, house);
+  }
+
+  const porchBeamY = groundY + 2.45;
+  const porchColumnTopY = porchBeamY - 0.07;
+  const porchColumnBaseTopY = porchTopY + 0.2;
+  for (const [index, x] of [-1.55, 1.55].entries()) {
+    const footing = ctx.cylinder(
+      `level05-porch-column-footing-${index}`,
+      0.15,
+      0.25,
+      0.2,
+      [x, porchTopY + 0.1, 2.62],
+      palette.sootStone,
+      house,
+      8,
+    );
+    footing.castShadow = false;
+    const column = ctx.box(
+      `level05-porch-column-${index}`,
+      [0.18, porchColumnTopY - porchColumnBaseTopY, 0.18],
+      [x, (porchColumnTopY + porchColumnBaseTopY) / 2, 2.62],
+      palette.concretePillar,
+      house,
+    );
+    column.rotation.z = index === 0 ? 0.016 : -0.01;
+    ctx.addColliderFrom(column);
+    detail(`level05-porch-column-mold-${index}`, [0.195, 0.7, 0.195], [x, porchTopY + 0.55, 2.62], palette.concreteMold, house);
+    detail(`level05-porch-column-flood-${index}`, [0.205, 0.08, 0.205], [x, waterLineY, 2.62], waterStain, house);
+  }
+  const porchBeam = ctx.box('level05-porch-beam', [4.3, 0.14, 0.16], [0, porchBeamY, 2.62], palette.wood, house);
+  porchBeam.rotation.z = 0.008;
+  const frontTieBeam = ctx.box('level05-house-tie-beam-front', [4.7, 0.12, 0.16], [0, groundY + 2.72, 1.35], palette.concreteDark, house);
+  frontTieBeam.rotation.z = -0.007;
+  ctx.box('level05-house-tie-beam-rear', [4.7, 0.12, 0.16], [0, groundY + 2.72, -2.05], palette.concreteDark, house);
+
+  const ridgeY = groundY + 3.4;
+  const ridgeZ = partitionZ;
+  const frontEaveZ = 2.85;
+  const frontEaveY = groundY + 2.45;
+  const rearEaveZ = -2.5;
+  const rearEaveY = groundY + 2.72;
+  const frontRun = frontEaveZ - ridgeZ;
+  const frontDrop = ridgeY - frontEaveY;
+  const frontSlopeLength = Math.hypot(frontRun, frontDrop);
+  const frontPitch = Math.atan2(frontDrop, frontRun);
+  const rearRun = ridgeZ - rearEaveZ;
+  const rearDrop = ridgeY - rearEaveY;
+  const rearSlopeLength = Math.hypot(rearRun, rearDrop);
+  const rearPitch = Math.atan2(rearDrop, rearRun);
+
+  const roof = ctx.group('level05-pond-house-roof');
+  const slopePoint = (front: boolean, distance: number, lift: number) => {
+    const run = front ? frontRun : -rearRun;
+    const drop = front ? frontDrop : rearDrop;
+    const length = front ? frontSlopeLength : rearSlopeLength;
+    return [ridgeZ + (run / length) * distance, ridgeY - (drop / length) * distance + lift] as [number, number];
+  };
+
+  for (let strip = 0; strip < 6; strip++) {
+    const x = -2.195 + strip * 0.874;
+    const [frontZ, frontY] = slopePoint(true, frontSlopeLength / 2, 0);
+    const frontPanel = ctx.box(
+      `level05-roof-front-sheet-${strip}`,
+      [0.85, 0.09, frontSlopeLength],
+      [x, frontY, frontZ],
+      palette.thatchDark,
+      roof,
+    );
+    frontPanel.rotation.x = frontPitch;
+    frontPanel.rotation.z = (strip % 3 - 1) * 0.008;
+
+    const collapsed = strip === 3;
+    const rearLength = collapsed ? 1.2 : rearSlopeLength;
+    const rearDistance = collapsed ? rearSlopeLength - rearLength / 2 : rearSlopeLength / 2;
+    const [rearZ, rearY] = slopePoint(false, rearDistance, 0);
+    const rearPanel = ctx.box(
+      `level05-roof-rear-sheet-${strip}`,
+      [0.85, 0.09, rearLength],
+      [x, rearY, rearZ],
+      palette.thatchDark,
+      roof,
+    );
+    rearPanel.rotation.x = -rearPitch;
+    rearPanel.rotation.z = collapsed ? 0.055 : (strip % 2 === 0 ? 0.006 : -0.01);
+    if (collapsed) {
+      const [brokenZ, brokenY] = slopePoint(false, rearSlopeLength - rearLength - 0.2, 0);
+      const brokenEdge = ctx.box(
+        `level05-roof-rear-broken-edge-${strip}`,
+        [0.82, 0.08, 0.34],
+        [x + 0.05, brokenY + 0.08, brokenZ],
+        palette.thatchDark,
+        roof,
+      );
+      brokenEdge.rotation.x = -rearPitch + 0.5;
+      brokenEdge.rotation.z = -0.12;
+    }
+  }
+
+  for (const [index, distance] of [0.85, 1.8, 2.75].entries()) {
+    const [z, y] = slopePoint(true, distance, -0.1);
+    ctx.box(`level05-roof-front-purlin-${index}`, [5.24, 0.1, 0.12], [0, y, z], palette.wood, roof);
+  }
+  for (const [index, distance] of [0.8, 1.85].entries()) {
+    const [z, y] = slopePoint(false, distance, -0.1);
+    ctx.box(`level05-roof-rear-purlin-${index}`, [5.24, 0.1, 0.12], [0, y, z], palette.wood, roof);
+  }
+
+  for (const [index, x] of [-2.05, -1.1, -0.15, 0.8, 1.75].entries()) {
+    const [frontZ, frontY] = slopePoint(true, frontSlopeLength / 2, -0.105);
+    const frontRafter = ctx.box(
+      `level05-roof-front-rafter-${index}`,
+      [0.07, 0.07, frontSlopeLength],
+      [x, frontY, frontZ],
+      palette.bambooDry,
+      roof,
+    );
+    frontRafter.rotation.x = frontPitch;
+    const [rearZ, rearY] = slopePoint(false, rearSlopeLength / 2, -0.105);
+    const rearRafter = ctx.box(
+      `level05-roof-rear-rafter-${index}`,
+      [0.07, 0.07, rearSlopeLength],
+      [x, rearY, rearZ],
+      palette.bambooDry,
+      roof,
+    );
+    rearRafter.rotation.x = -rearPitch;
+  }
+
+  const ridgeBeam = ctx.box('level05-roof-ridge-beam', [5.3, 0.16, 0.18], [0, ridgeY - 0.13, ridgeZ], palette.wood, roof);
+  ridgeBeam.rotation.z = 0.009;
+  ctx.box('level05-roof-front-fascia', [5.3, 0.14, 0.05], [0, frontEaveY - 0.08, frontEaveZ], palette.wood, roof);
+  ctx.box('level05-roof-rear-fascia', [5.3, 0.14, 0.05], [0, rearEaveY - 0.08, rearEaveZ], palette.wood, roof);
+
+  const gableBaseY = wallTopY - 0.03;
+  const gableApexY = groundY + 3.33;
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(2.04, gableBaseY);
+  gableShape.lineTo(-1.54, gableBaseY);
+  gableShape.lineTo(-ridgeZ, gableApexY);
+  gableShape.closePath();
+  const gableGeometry = ctx.own(new THREE.ExtrudeGeometry(gableShape, { depth: 0.14, bevelEnabled: false }));
+  for (const [index, x] of [-2.53, 2.39].entries()) {
+    const gable = ctx.mesh(`level05-roof-gable-${index}`, gableGeometry, palette.concreteWall, roof);
+    gable.position.set(x, 0, 0);
+    gable.rotation.y = H / 2;
+  }
+
+  const altar = ctx.group('level05-ancestor-altar', [-1.05, floorTopY, 0.09]);
+  const shelfTopY = 1.03;
+  const altarBody = ctx.box('level05-altar-body', [1.45, 0.94, 0.52], [0, 0.47, 0], palette.wood, altar);
+  ctx.addColliderFrom(altarBody);
+  ctx.box('level05-altar-top-slab', [1.62, 0.07, 0.62], [0, 0.975, 0], palette.woodLight, altar);
+  detail('level05-altar-apron', [1.52, 0.1, 0.04], [0, 0.88, 0.27], palette.altarGoldTrim, altar);
+  for (const [index, x] of [-0.5, 0.5].entries()) {
+    detail(`level05-altar-front-plank-${index}`, [0.42, 0.52, 0.03], [x, 0.5, 0.27], palette.woodLight, altar);
+  }
+  detail('level05-altar-missing-plank-recess', [0.44, 0.54, 0.02], [0, 0.5, 0.245], palette.sootStone, altar);
+  for (const x of [-0.62, 0.62]) {
+    for (const z of [-0.18, 0.18]) {
+      detail(`level05-altar-foot-${x}-${z}`, [0.2, 0.1, 0.2], [x, 0.05, z], palette.wood, altar);
+    }
+  }
+
+  const altarCloth = ctx.mesh('level05-altar-draped-cloth', ctx.boxGeometry(1.5, 0.02, 0.56), palette.altarRedCloth, altar, false);
+  altarCloth.position.set(0, 1.02, 0.02);
+  altarCloth.rotation.z = 0.006;
+  const altarSkirt = ctx.mesh('level05-altar-cloth-skirt', raggedClothGeometry(1.44, 0.46, 7), palette.altarRedCloth, altar, false);
+  altarSkirt.position.set(0, 1.02, 0.305);
+  const altarSkirtTrim = detail('level05-altar-cloth-trim', [1.44, 0.035, 0.02], [0, 1.0, 0.308], palette.altarGoldTrim, altar);
+  altarSkirtTrim.castShadow = false;
+
+  detail('level05-altar-tablet-plinth', [0.36, 0.05, 0.15], [0, shelfTopY + 0.025, -0.17], palette.altarGoldTrim, altar);
+  const ancestorTablet = ctx.mesh('level05-altar-ancestor-tablet', ctx.own(new THREE.PlaneGeometry(0.27, 0.43)), palette.parchment, altar, false);
+  ancestorTablet.position.set(0, shelfTopY + 0.05 + 0.215, -0.17);
+  ancestorTablet.rotation.z = -0.055;
+  detail('level05-altar-tablet-back', [0.31, 0.41, 0.025], [0, 0, -0.02], palette.wood, ancestorTablet);
+  detail('level05-altar-tablet-crown', [0.33, 0.06, 0.04], [0, 0.235, -0.01], palette.altarGoldTrim, ancestorTablet);
+  for (let glyph = 0; glyph < 4; glyph++) {
+    detail(`level05-altar-tablet-glyph-${glyph}`, [0.03, 0.055, 0.005], [0, 0.14 - glyph * 0.075, 0.004], palette.ink, ancestorTablet);
+  }
+  const fallenTablet = ctx.mesh('level05-altar-fallen-tablet', ctx.own(new THREE.PlaneGeometry(0.2, 0.32)), palette.parchment, altar, false);
+  fallenTablet.position.set(0.46, shelfTopY + 0.016, -0.1);
+  fallenTablet.rotation.set(-H / 2, 0, 0.6);
+  detail('level05-altar-fallen-tablet-back', [0.22, 0.3, 0.02], [0, 0, -0.014], palette.wood, fallenTablet);
+
+  const incenseBowl = ctx.cylinder('level05-altar-incense-bowl', 0.1, 0.085, 0.09, [0, shelfTopY + 0.045, 0.02], palette.sootStone, altar, 10);
+  incenseBowl.receiveShadow = false;
+  ctx.cylinder('level05-altar-incense-bowl-rim', 0.105, 0.105, 0.018, [0, shelfTopY + 0.088, 0.02], palette.altarGoldTrim, altar, 10);
+  const bowlAsh = ctx.cylinder('level05-altar-incense-ash', 0.092, 0.09, 0.035, [0, shelfTopY + 0.1, 0.02], palette.ashPile, altar, 10);
+  bowlAsh.castShadow = false;
+  for (let stub = 0; stub < 9; stub++) {
+    const angle = (stub / 9) * H * 2;
+    const burnt = ctx.cylinder(
+      `level05-altar-incense-stub-${stub}`,
+      0.004,
+      0.004,
+      0.08,
+      [Math.cos(angle) * 0.055, shelfTopY + 0.12, 0.02 + Math.sin(angle) * 0.05],
+      palette.ink,
+      altar,
+      4,
+    );
+    burnt.rotation.z = Math.sin(angle) * 0.28;
+    burnt.rotation.x = Math.cos(angle) * 0.28;
+    burnt.castShadow = false;
+  }
+  for (let stick = 0; stick < 4; stick++) {
+    const angle = (stick / 4) * H * 2 + 0.4;
+    const incenseStick = ctx.cylinder(
+      `level05-altar-incense-stick-${stick}`,
+      0.004,
+      0.004,
+      0.26,
+      [Math.cos(angle) * 0.03, shelfTopY + 0.1, 0.02 + Math.sin(angle) * 0.028],
+      palette.bambooDry,
+      altar,
+      4,
+    );
+    incenseStick.rotation.z = Math.sin(angle) * 0.11;
+    incenseStick.rotation.x = Math.cos(angle) * 0.11;
+    incenseStick.castShadow = false;
+    const ember = ctx.mesh(
+      `level05-altar-incense-ember-${stick}`,
+      ctx.own(new THREE.SphereGeometry(0.014, 6, 5)),
+      palette.incenseEmber,
+      incenseStick,
+      false,
+    );
+    ember.position.set(0, 0.132, 0);
+    ember.castShadow = false;
+    ember.receiveShadow = false;
+    ember.userData.outlineParameters = { visible: false };
+    ctx.addIncenseEmber(ember, stick * 1.37);
+  }
+  for (let puff = 0; puff < 9; puff++) {
+    const baseX = ((puff % 3) - 1) * 0.03;
+    const baseZ = 0.02 + ((puff % 2) - 0.5) * 0.024;
+    const smoke = ctx.mesh(
+      `level05-altar-incense-smoke-${puff}`,
+      ctx.own(new THREE.PlaneGeometry(0.15, 0.2)),
+      palette.incenseSmoke,
+      altar,
+      false,
+    );
+    smoke.position.set(baseX, 1.24 + puff * 0.09, baseZ);
+    smoke.castShadow = false;
+    smoke.receiveShadow = false;
+    smoke.userData.outlineParameters = { visible: false };
+    ctx.addIncenseSmoke(smoke, puff * 0.74, 0.22 + (puff % 3) * 0.045, baseX, baseZ);
+  }
+
+  const candleHolderHeight = 0.2;
+  const candleHeight = 0.13;
+  const candleFlameHeight = 0.09;
+  const candleFlameBaseY = shelfTopY + candleHolderHeight + candleHeight;
+  for (const [index, candleX] of [-0.52, 0.52].entries()) {
+    const holder = ctx.cylinder(
+      `level05-altar-candle-holder-${index}`,
+      0.032,
+      0.05,
+      candleHolderHeight,
+      [candleX, shelfTopY + candleHolderHeight / 2, -0.06],
+      palette.tarnishedBrass,
+      altar,
+      8,
+    );
+    holder.receiveShadow = false;
+    const candle = ctx.mesh(
+      `level05-altar-candle-${index}`,
+      ctx.own(new THREE.CylinderGeometry(0.025, 0.029, candleHeight, 8)),
+      palette.candleWax,
+      altar,
+      false,
+    );
+    candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.06);
+    candle.receiveShadow = false;
+    const wick = ctx.mesh(
+      `level05-altar-candle-wick-${index}`,
+      ctx.own(new THREE.CylinderGeometry(0.003, 0.003, 0.016, 4)),
+      palette.ink,
+      altar,
+      false,
+    );
+    wick.position.set(candleX, candleFlameBaseY + 0.006, -0.06);
+    wick.castShadow = false;
+    wick.receiveShadow = false;
+    wick.userData.outlineParameters = { visible: false };
+    const flame = ctx.mesh(
+      `level05-altar-candle-flame-${index}`,
+      ctx.own(new THREE.ConeGeometry(0.033, candleFlameHeight, 5)),
+      palette.altarFlame,
+      altar,
+      false,
+    );
+    flame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.06);
+    flame.castShadow = false;
+    flame.receiveShadow = false;
+    flame.userData.outlineParameters = { visible: false };
+    const core = ctx.mesh(
+      `level05-altar-candle-core-${index}`,
+      ctx.own(new THREE.ConeGeometry(0.023, candleFlameHeight * 0.7, 5)),
+      palette.candleCore,
+      altar,
+      false,
+    );
+    core.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.42, -0.06);
+    core.castShadow = false;
+    core.receiveShadow = false;
+    core.userData.outlineParameters = { visible: false };
+    const halo = ctx.mesh(
+      `level05-altar-candle-halo-${index}`,
+      ctx.own(new THREE.PlaneGeometry(0.26, 0.3)),
+      palette.candleHalo,
+      altar,
+      false,
+    );
+    halo.position.set(candleX, candleFlameBaseY + candleFlameHeight * 0.5, -0.05);
+    halo.castShadow = false;
+    halo.receiveShadow = false;
+    halo.userData.outlineParameters = { visible: false };
+    ctx.addCandleFlame(flame, core, halo, index === 0 ? 0.8 : 3.1);
+    const waxDrip = ctx.mesh(
+      `level05-altar-candle-drip-${index}`,
+      ctx.own(new THREE.CylinderGeometry(0.031, 0.02, 0.07, 6)),
+      palette.candleWax,
+      altar,
+      false,
+    );
+    waxDrip.position.set(candleX, shelfTopY + 0.035, -0.06);
+    waxDrip.castShadow = false;
+    waxDrip.receiveShadow = false;
+  }
+
+  const offeringTray = ctx.cylinder('level05-altar-offering-tray', 0.17, 0.1, 0.075, [-0.42, shelfTopY + 0.038, 0.1], palette.woodLight, altar, 10);
+  offeringTray.receiveShadow = false;
+  for (const [index, offset] of [-0.06, 0.02, 0.08].entries()) {
+    const fruit = ctx.mesh(
+      `level05-altar-shrivelled-fruit-${index}`,
+      ctx.own(new THREE.SphereGeometry(0.038, 7, 6)),
+      palette.clayJar,
+      altar,
+      false,
+    );
+    fruit.position.set(-0.42 + offset, shelfTopY + 0.112, 0.1 + (index === 1 ? 0.05 : -0.02));
+  }
+  const tippedVase = ctx.cylinder('level05-altar-tipped-flower-vase', 0.055, 0.072, 0.24, [0.52, shelfTopY + 0.072, 0.17], palette.clayJar, altar, 9);
+  tippedVase.rotation.z = H / 2;
+  tippedVase.rotation.y = 0.3;
+  for (const [index, angle] of [0.2, 0.75, 1.3].entries()) {
+    const stem = ctx.cylinder(
+      `level05-altar-dead-flower-stem-${index}`,
+      0.004,
+      0.005,
+      0.2,
+      [0.68 + index * 0.04, shelfTopY + 0.016, 0.17 + (index - 1) * 0.05],
+      palette.deadVine,
+      altar,
+      4,
+    );
+    stem.rotation.z = H / 2;
+    stem.rotation.x = angle;
+    stem.castShadow = false;
+  }
+  const shelfAsh = detail('level05-altar-spilled-ash', [0.26, 0.012, 0.16], [-0.1, shelfTopY + 0.012, 0.21], palette.ashPile, altar);
+  shelfAsh.castShadow = false;
+
+  const altarGlow = new THREE.PointLight(0xffa857, 8.2, 5.4, 1.5);
+  altarGlow.name = 'level05-altar-candle-glow';
+  altarGlow.position.set(0, 1.5, 0.3);
+  altar.add(altarGlow);
+  ctx.addLanternLight(altarGlow, 8.2, 2.4);
+
+  const altarShroud = ctx.mesh('level05-altar-hanging-shroud', raggedClothGeometry(0.72, 0.34, 5), palette.shroudCloth, house, false);
+  altarShroud.position.set(-1.05, floorTopY + 2.0, partitionZ + 0.11);
+  const shroudRail = detail('level05-altar-shroud-rail', [0.78, 0.02, 0.03], [-1.05, floorTopY + 2.0, partitionZ + 0.11], palette.wood, house);
+  shroudRail.castShadow = false;
+  const floorAsh = detail('level05-front-room-floor-ash', [0.52, 0.012, 0.36], [-1.0, floorTopY + 0.006, 0.62], palette.ashPile, house);
+  floorAsh.castShadow = false;
+
+  const carryPole = ctx.clampSegment(
+    new THREE.Vector3(2.08, floorTopY + 0.09, 0.98),
+    new THREE.Vector3(1.84, floorTopY + 1.42, 0.3),
+    0.03,
+    0.035,
+    palette.bamboo,
+    'level05-front-room-carry-pole',
+    house,
+    false,
+  );
+  carryPole.castShadow = false;
+  for (const [index, z] of [0.78, 0.26].entries()) {
+    const basket = ctx.cylinder(
+      `level05-front-room-carry-basket-${index}`,
+      0.25,
+      0.17,
+      0.14,
+      [1.9 - index * 0.04, floorTopY + 0.07, z],
+      palette.bambooDry,
+      house,
+      10,
+    );
+    basket.rotation.z = index === 0 ? 0.06 : -0.04;
+    const rim = ctx.cylinder(
+      `level05-front-room-carry-basket-rim-${index}`,
+      0.255,
+      0.255,
+      0.02,
+      [1.9 - index * 0.04, floorTopY + 0.14, z],
+      palette.hempRope,
+      house,
+      10,
+    );
+    rim.castShadow = false;
+  }
+
+  cobweb('level05-front-room-cobweb-east', 0.62, [innerEastX - 0.05, wallTopY - 0.08, 1.0], -H / 4, house);
+  cobweb('level05-front-room-cobweb-altar', 0.5, [-1.95, wallTopY - 0.12, partitionZ + 0.14], H / 4, house);
+  cobweb('level05-front-doorway-cobweb', 0.42, [frontDoorMaxX - 0.08, openingTopY - 0.04, frontWallZ - 0.05], H / 3, house);
+
+  const backRoom = ctx.group('level05-back-room');
+  const platformTopY = floorTopY + 0.42;
+  const platform = ctx.box('level05-back-room-plank-bed', [1.7, 0.1, 1.4], [-1.3, platformTopY - 0.05, -1.1], palette.wood, backRoom);
+  platform.rotation.z = -0.006;
+  ctx.addColliderFrom(platform);
+  const bedSeamFirst = detail('level05-back-room-plank-bed-seam', [0.02, 0.1, 1.4], [-1.3, platformTopY - 0.05, -1.1], palette.woodLight, backRoom);
+  bedSeamFirst.castShadow = false;
+  const bedSeamSecond = detail('level05-back-room-plank-bed-seam-2', [0.02, 0.1, 1.4], [-0.86, platformTopY - 0.05, -1.1], palette.woodLight, backRoom);
+  bedSeamSecond.castShadow = false;
+  for (const x of [-2.0, -0.6]) {
+    for (const z of [-1.68, -0.52]) {
+      detail(`level05-back-room-plank-bed-leg-${x}-${z}`, [0.14, 0.32, 0.14], [x, floorTopY + 0.16, z], palette.wood, backRoom);
+    }
+  }
+  const strawMat = detail('level05-back-room-torn-mat', [1.34, 0.016, 1.0], [-1.34, platformTopY + 0.008, -1.16], palette.thatchDry, backRoom);
+  strawMat.rotation.y = 0.045;
+  const matRoll = ctx.cylinder(
+    'level05-back-room-mat-roll',
+    0.07,
+    0.075,
+    0.9,
+    [-1.92, platformTopY + 0.07, -0.95],
+    palette.thatchDry,
+    backRoom,
+    8,
+  );
+  matRoll.rotation.x = H / 2;
+  matRoll.rotation.z = 0.04;
+
+  const netRail = detail('level05-back-room-net-rail', [1.76, 0.035, 0.035], [-1.3, floorTopY + 1.92, -1.78], palette.bambooDry, backRoom);
+  netRail.rotation.z = 0.01;
+  for (const [index, x] of [-1.88, -1.3, -0.72].entries()) {
+    const netPanel = ctx.mesh(
+      `level05-back-room-torn-net-${index}`,
+      raggedClothGeometry(0.56, 0.78 + index * 0.1, 5),
+      palette.shroudCloth,
+      backRoom,
+      false,
+    );
+    netPanel.position.set(x, floorTopY + 1.9, -1.76 + index * 0.02);
+    netPanel.rotation.z = (index - 1) * 0.05;
+  }
+  const sideNet = ctx.mesh('level05-back-room-side-net', raggedClothGeometry(0.62, 0.9, 5), palette.shroudCloth, backRoom, false);
+  sideNet.position.set(-2.13, floorTopY + 1.88, -1.1);
+  sideNet.rotation.y = H / 2;
+
+  const chest = ctx.box('level05-back-room-broken-chest', [0.72, 0.46, 0.44], [0.28, floorTopY + 0.23, -1.6], palette.wood, backRoom);
+  chest.rotation.y = 0.12;
+  ctx.addColliderFrom(chest);
+  const chestLid = detail('level05-back-room-chest-lid', [0.74, 0.05, 0.46], [0.26, floorTopY + 0.5, -1.72], palette.woodLight, backRoom);
+  chestLid.rotation.set(0.42, 0.12, 0);
+  detail('level05-back-room-chest-band', [0.76, 0.04, 0.46], [0.28, floorTopY + 0.3, -1.6], palette.rustedIron, backRoom);
+  detail('level05-back-room-chest-lock', [0.08, 0.1, 0.04], [0.28, floorTopY + 0.33, -1.38], palette.rustedIron, backRoom);
+  detail('level05-back-room-chest-split', [0.05, 0.4, 0.03], [0.03, floorTopY + 0.23, -1.38], palette.sootStone, backRoom);
+
+  const stubCandleBaseY = floorTopY + 0.46;
+  const stubCandleTopY = stubCandleBaseY + 0.11;
+  const stubHolder = ctx.cylinder(
+    'level05-back-room-candle-dish',
+    0.07,
+    0.08,
+    0.025,
+    [0.45, stubCandleBaseY + 0.012, -1.52],
+    palette.tarnishedBrass,
+    backRoom,
+    8,
+  );
+  stubHolder.receiveShadow = false;
+  const stubCandle = ctx.mesh(
+    'level05-back-room-candle-stub',
+    ctx.own(new THREE.CylinderGeometry(0.028, 0.034, 0.085, 8)),
+    palette.candleWax,
+    backRoom,
+    false,
+  );
+  stubCandle.position.set(0.45, stubCandleBaseY + 0.067, -1.52);
+  stubCandle.receiveShadow = false;
+  const stubFlame = ctx.mesh(
+    'level05-back-room-candle-flame',
+    ctx.own(new THREE.ConeGeometry(0.03, 0.08, 5)),
+    palette.altarFlame,
+    backRoom,
+    false,
+  );
+  stubFlame.position.set(0.45, stubCandleTopY + 0.04, -1.52);
+  stubFlame.castShadow = false;
+  stubFlame.receiveShadow = false;
+  stubFlame.userData.outlineParameters = { visible: false };
+  const stubCore = ctx.mesh(
+    'level05-back-room-candle-core',
+    ctx.own(new THREE.ConeGeometry(0.02, 0.055, 5)),
+    palette.candleCore,
+    backRoom,
+    false,
+  );
+  stubCore.position.set(0.45, stubCandleTopY + 0.03, -1.52);
+  stubCore.castShadow = false;
+  stubCore.receiveShadow = false;
+  stubCore.userData.outlineParameters = { visible: false };
+  const stubHalo = ctx.mesh(
+    'level05-back-room-candle-halo',
+    ctx.own(new THREE.PlaneGeometry(0.24, 0.28)),
+    palette.candleHalo,
+    backRoom,
+    false,
+  );
+  stubHalo.position.set(0.45, stubCandleTopY + 0.035, -1.5);
+  stubHalo.castShadow = false;
+  stubHalo.receiveShadow = false;
+  stubHalo.userData.outlineParameters = { visible: false };
+  ctx.addCandleFlame(stubFlame, stubCore, stubHalo, 1.9);
+  const stubGlow = new THREE.PointLight(0xffb066, 3.0, 3.4, 1.6);
+  stubGlow.name = 'level05-back-room-candle-glow';
+  stubGlow.position.set(0.45, stubCandleTopY + 0.1, -1.52);
+  backRoom.add(stubGlow);
+  ctx.addLanternLight(stubGlow, 3.0, 5.1);
+
+  const brokenPot = ctx.cylinder('level05-back-room-broken-pot', 0.15, 0.12, 0.2, [-0.2, floorTopY + 0.12, -0.56], palette.clayJar, backRoom, 9);
+  brokenPot.rotation.z = -0.22;
+  for (const [index, offset] of [-0.16, 0.12].entries()) {
+    const shard = detail(
+      `level05-back-room-pot-shard-${index}`,
+      [0.12, 0.015, 0.09],
+      [-0.2 + offset, floorTopY + 0.012, -0.44 + index * 0.1],
+      palette.clayJar,
+      backRoom,
+    );
+    shard.rotation.set(0.1, index * 0.7, 0.18);
+    shard.castShadow = false;
+  }
+  const bambooBasket = ctx.cylinder(
+    'level05-back-room-bamboo-basket',
+    0.2,
+    0.15,
+    0.26,
+    [2.0, floorTopY + 0.13, -1.66],
+    palette.bambooDry,
+    backRoom,
+    10,
+  );
+  bambooBasket.rotation.z = 0.08;
+  const bambooBasketRim = ctx.cylinder(
+    'level05-back-room-bamboo-basket-rim',
+    0.205,
+    0.205,
+    0.022,
+    [2.0, floorTopY + 0.26, -1.66],
+    palette.hempRope,
+    backRoom,
+    10,
+  );
+  bambooBasketRim.castShadow = false;
+  const tiltedBasket = ctx.cylinder(
+    'level05-back-room-tipped-basket',
+    0.18,
+    0.14,
+    0.22,
+    [1.98, floorTopY + 0.18, -0.78],
+    palette.bambooDry,
+    backRoom,
+    10,
+  );
+  tiltedBasket.rotation.z = 1.42;
+
+  cobweb('level05-back-room-cobweb-west', 0.6, [innerWestX + 0.05, wallTopY - 0.1, -1.6], H / 4, backRoom);
+  cobweb('level05-back-room-cobweb-rear', 0.52, [1.98, wallTopY - 0.14, innerBackZ + 0.05], -H / 3, backRoom);
+  cobweb('level05-rear-doorway-cobweb', 0.4, [rearDoorMinX + 0.08, openingTopY - 0.05, backWallZ + 0.1], -H / 3, backRoom);
+
+  const letter = ctx.mesh('level05-pond-house-letter', ctx.own(new THREE.PlaneGeometry(0.24, 0.3)), palette.parchment, backRoom, false);
+  letter.position.set(-0.98, platformTopY + 0.026, -0.72);
+  letter.rotation.set(-H / 2, 0, 0.42);
+  letter.castShadow = false;
+  for (let line = 0; line < 5; line++) {
+    const glyph = detail(`level05-pond-house-letter-glyph-${line}`, [0.14, 0.012, 0.004], [-0.01, 0.1 - line * 0.05, 0.0025], palette.ink, letter);
+    glyph.castShadow = false;
+    glyph.receiveShadow = false;
+  }
+  const letterFold = ctx.mesh('level05-pond-house-letter-fold', ctx.own(new THREE.PlaneGeometry(0.22, 0.12)), palette.parchment, backRoom, false);
+  letterFold.position.set(-0.99, platformTopY + 0.045, -0.88);
+  letterFold.rotation.set(-H / 2 + 0.32, 0, 0.42);
+  letterFold.castShadow = false;
+  ctx.addTarget({
+    id: 'level05-pond-house-letter',
+    label: 'Mảnh giấy dó trên phản',
+    actions: ['inspect'],
+    object: letter,
+    position: ctx.toWorld(-0.98, platformTopY + 0.03, -0.72),
+    reach: 2.1,
+  });
+
+  const porchLantern = ctx.buildOilLantern('level05-porch-oil-lantern', [-0.62, groundY + 2.22, 2.08], house);
+  const lanternHook = ctx.clampSegment(
+    new THREE.Vector3(-0.62, groundY + 2.64, 2.08),
+    new THREE.Vector3(-0.62, groundY + 2.43, 2.08),
+    0.012,
+    0.012,
+    palette.rustedIron,
+    'level05-porch-lantern-hook',
+    house,
+    false,
+  );
+  lanternHook.castShadow = false;
+  const porchGlow = new THREE.PointLight(0xffac5c, 6.3, 5.6, 1.5);
+  porchGlow.name = 'level05-porch-lantern-glow';
+  porchGlow.position.set(0, 0, 0);
+  porchLantern.add(porchGlow);
+  ctx.addLanternLight(porchGlow, 6.3, 0.9);
+  cobweb('level05-porch-cobweb', 0.5, [1.46, porchBeamY - 0.1, 2.56], -H / 4, house);
+
+  const bananaClump = (name: string, x: number, z: number, scale: number, seed: number) => {
+    const clump = ctx.group(name, [x, 0, z], yard);
+    const trunk = ctx.cylinder(`${name}-trunk`, 0.08 * scale, 0.14 * scale, 1.0 * scale, [0, groundY + 0.5 * scale, 0], palette.foliage, clump, 8);
+    trunk.rotation.z = 0.05;
+    ctx.cylinder(`${name}-trunk-sheath`, 0.1 * scale, 0.12 * scale, 0.3 * scale, [0, groundY + 0.2 * scale, 0], palette.foliageLight, clump, 8);
+    for (let leaf = 0; leaf < 6; leaf++) {
+      const angle = (leaf / 6) * H * 2 + seed;
+      const blade = ctx.mesh(
+        `${name}-leaf-${leaf}`,
+        ctx.own(new THREE.PlaneGeometry(0.3 * scale, 1.0 * scale)),
+        palette.bananaLeaf,
+        clump,
+        false,
+      );
+      blade.position.set(Math.cos(angle) * 0.18 * scale, groundY + (0.95 + (leaf % 3) * 0.12) * scale, Math.sin(angle) * 0.18 * scale);
+      blade.rotation.set(-0.95 - (leaf % 3) * 0.12, angle, 0.18 * (leaf % 2 === 0 ? 1 : -1));
+      blade.castShadow = false;
+      const rib = detail(`${name}-leaf-rib-${leaf}`, [0.018 * scale, 0.95 * scale, 0.01], [0, 0, 0.004], palette.foliage, blade);
+      rib.castShadow = false;
+    }
+    for (let shoot = 0; shoot < 3; shoot++) {
+      const sprout = ctx.cylinder(
+        `${name}-shoot-${shoot}`,
+        0.03 * scale,
+        0.05 * scale,
+        0.5 * scale,
+        [Math.cos(shoot * 2.1 + seed) * 0.22 * scale, groundY + 0.25 * scale, Math.sin(shoot * 2.1 + seed) * 0.22 * scale],
+        palette.foliage,
+        clump,
+        6,
+      );
+      sprout.rotation.z = (shoot - 1) * 0.12;
+    }
+    ctx.addColliderFrom(clump);
+    return clump;
+  };
+
+  bananaClump('level05-yard-banana-north', -3.0, 2.42, 0.78, 0.4);
+  bananaClump('level05-yard-banana-south', -3.0, -1.32, 0.86, 2.1);
+
+  const mortar = ctx.cylinder('level05-yard-stone-mortar', 0.3, 0.26, 0.36, [-2.95, groundY + 0.18, 1.25], palette.sootStone, yard, 12);
+  ctx.addColliderFrom(mortar);
+  const mortarBowl = ctx.cylinder('level05-yard-stone-mortar-bowl', 0.21, 0.19, 0.06, [-2.95, groundY + 0.35, 1.25], palette.ashPile, yard, 12);
+  mortarBowl.castShadow = false;
+  ctx.cylinder('level05-yard-stone-mortar-moss', 0.305, 0.305, 0.07, [-2.95, groundY + 0.07, 1.25], palette.mossyBase, yard, 12);
+  const pestle = ctx.cylinder('level05-yard-stone-pestle', 0.045, 0.05, 0.42, [-2.66, groundY + 0.045, 0.95], palette.sootStone, yard, 8);
+  pestle.rotation.set(H / 2, 0.5, 0);
+  pestle.castShadow = false;
+
+  const chippedJar = (name: string, x: number, z: number, baseY: number, scale: number, parent: THREE.Object3D) => {
+    const jar = ctx.group(name, [x, 0, z], parent);
+    const body = ctx.cylinder(`${name}-body`, 0.26 * scale, 0.19 * scale, 0.58 * scale, [0, baseY + 0.29 * scale, 0], palette.clayJar, jar, 12);
+    body.rotation.z = 0.02;
+    ctx.cylinder(`${name}-shoulder`, 0.19 * scale, 0.27 * scale, 0.16 * scale, [0, baseY + 0.64 * scale, 0], palette.clayJar, jar, 12);
+    ctx.cylinder(`${name}-rim`, 0.2 * scale, 0.19 * scale, 0.05 * scale, [0, baseY + 0.72 * scale, 0], palette.sootStone, jar, 12);
+    const chip = detail(`${name}-chip`, [0.12 * scale, 0.14 * scale, 0.06 * scale], [0.14 * scale, baseY + 0.7 * scale, 0.1 * scale], palette.sootStone, jar);
+    chip.rotation.set(0.3, 0.6, 0.4);
+    const crack = detail(`${name}-crack`, [0.03 * scale, 0.4 * scale, 0.03 * scale], [0.2 * scale, baseY + 0.4 * scale, 0.14 * scale], palette.sootStone, jar);
+    crack.castShadow = false;
+    const jarWaterLine = detail(`${name}-waterline`, [0.44 * scale, 0.05 * scale, 0.44 * scale], [0, baseY + 0.52 * scale, 0], waterStain, jar);
+    jarWaterLine.castShadow = false;
+    ctx.addColliderFrom(jar);
+    return jar;
+  };
+
+  chippedJar('level05-porch-water-jar', -1.98, 2.24, porchTopY, 0.95, house);
+  chippedJar('level05-rear-water-jar', -0.6, -2.5, groundY, 0.85, yard);
+
+  for (const [index, spot] of ([
+    [-2.62, -2.72],
+    [-2.78, -2.5],
+    [-2.5, -2.92],
+    [-2.9, -2.86],
+  ] as Array<[number, number]>).entries()) {
+    const reedTuft = ctx.group(`level05-yard-reed-tuft-${index}`, [spot[0], 0, spot[1]], yard);
+    for (let stalk = 0; stalk < 5; stalk++) {
+      const blade = ctx.cylinder(
+        `level05-yard-reed-${index}-${stalk}`,
+        0.006,
+        0.012,
+        0.75 + (stalk % 3) * 0.16,
+        [(stalk % 3 - 1) * 0.07, groundY + 0.4 + (stalk % 3) * 0.08, (stalk % 2 - 0.5) * 0.08],
+        palette.reed,
+        reedTuft,
+        5,
+      );
+      blade.rotation.z = (stalk - 2) * 0.09;
+      blade.rotation.x = (stalk % 2 === 0 ? 1 : -1) * 0.11;
+      blade.castShadow = false;
+    }
+  }
+
+  for (const [index, anchor] of ([
+    [new THREE.Vector3(-2.46, groundY + 0.02, 0.6), new THREE.Vector3(-2.44, groundY + 1.35, 0.2)],
+    [new THREE.Vector3(-2.44, groundY + 1.35, 0.2), new THREE.Vector3(-2.46, groundY + 2.3, 0.55)],
+    [new THREE.Vector3(-2.46, groundY + 2.3, 0.55), new THREE.Vector3(-2.42, groundY + 2.68, -0.2)],
+    [new THREE.Vector3(2.46, groundY + 0.02, -1.4), new THREE.Vector3(2.45, groundY + 1.2, -1.85)],
+    [new THREE.Vector3(2.45, groundY + 1.2, -1.85), new THREE.Vector3(2.44, groundY + 2.3, -1.3)],
+    [new THREE.Vector3(0.9, groundY + 2.66, -2.08), new THREE.Vector3(1.9, groundY + 2.52, -2.12)],
+  ] as Array<[THREE.Vector3, THREE.Vector3]>).entries()) {
+    const vine = ctx.clampSegment(anchor[0], anchor[1], 0.016, 0.022, palette.deadVine, `level05-dead-vine-${index}`, yard, false);
+    vine.castShadow = false;
+  }
+
+  for (const [index, spot] of ([
+    [-2.52, 0.2, 0.3],
+    [-2.5, -0.4, -0.4],
+    [2.52, -0.9, 0.8],
+    [1.6, -2.3, -0.2],
+  ] as Array<[number, number, number]>).entries()) {
+    const twig = ctx.cylinder(
+      `level05-yard-fallen-twig-${index}`,
+      0.018,
+      0.026,
+      0.62,
+      [spot[0], groundY + 0.02, spot[1]],
+      palette.deadVine,
+      yard,
+      5,
+    );
+    twig.rotation.set(H / 2, spot[2], 0.04);
+    twig.castShadow = false;
+  }
+
+  for (const [index, spot] of ([
+    [2.78, -1.1, 0.9],
+    [2.66, 0.4, 0.6],
+    [-0.9, -2.6, 0.5],
+    [1.95, 2.9, 0.4],
+  ] as Array<[number, number, number]>).entries()) {
+    const patch = detail(
+      `level05-yard-damp-patch-${index}`,
+      [0.9 * spot[2] + 0.3, 0.012, 0.66 * spot[2] + 0.2],
+      [spot[0], groundY + 0.008, spot[1]],
+      palette.mossyBase,
+      yard,
+    );
+    patch.rotation.y = index * 0.4;
+    patch.castShadow = false;
+  }
+
+  const brokenPlank = ctx.box('level05-yard-leaning-plank', [0.24, 1.5, 0.05], [-2.62, groundY + 0.7, -0.75], palette.boardedPlank, yard);
+  brokenPlank.rotation.set(0.22, 0.1, 0.34);
+  const brokenPlankSecond = ctx.box('level05-yard-leaning-plank-second', [0.2, 1.2, 0.05], [-2.74, groundY + 0.56, -0.95], palette.boardedPlank, yard);
+  brokenPlankSecond.rotation.set(0.3, -0.2, 0.42);
+
+  const boardedWindow = ctx.group('level05-house-boarded-window', [-1.75, floorTopY + 1.78, backWallZ - 0.09], house);
+  detail('level05-house-boarded-window-void', [0.66, 0.66, 0.05], [0, 0, -0.03], palette.sootStone, boardedWindow);
+  for (let plank = 0; plank < 4; plank++) {
+    const windowPlank = detail(
+      `level05-house-boarded-window-plank-${plank}`,
+      [0.78, 0.13, 0.04],
+      [0, -0.3 + plank * 0.2, 0.01],
+      palette.boardedPlank,
+      boardedWindow,
+    );
+    windowPlank.rotation.z = (plank % 2 ? 1 : -1) * 0.035;
+    for (const nailX of [-0.3, 0.3]) {
+      const nail = ctx.cylinder(
+        `level05-house-boarded-window-nail-${plank}-${nailX}`,
+        0.009,
+        0.011,
+        0.03,
+        [nailX, -0.3 + plank * 0.2, 0.035],
+        palette.rustedIron,
+        boardedWindow,
+        6,
+      );
+      nail.castShadow = false;
+    }
+  }
+  const windowCross = detail('level05-house-boarded-window-crossbar', [0.14, 0.95, 0.045], [0.16, 0, 0.015], palette.boardedPlank, boardedWindow);
+  windowCross.rotation.z = -0.52;
+
+  const sideWindow = ctx.group('level05-house-side-window', [eastWallX + 0.095, floorTopY + 1.5, 0.75], house);
+  detail('level05-house-side-window-void', [0.05, 0.6, 0.6], [-0.02, 0, 0], palette.sootStone, sideWindow);
+  for (let bar = 0; bar < 4; bar++) {
+    const spindle = ctx.cylinder(
+      `level05-house-side-window-bar-${bar}`,
+      0.018,
+      0.018,
+      0.62,
+      [0.01, 0, -0.22 + bar * 0.145],
+      palette.bambooDry,
+      sideWindow,
+      6,
+    );
+    spindle.rotation.z = bar % 2 ? 0.02 : -0.02;
+  }
+  detail('level05-house-side-window-sill', [0.1, 0.05, 0.72], [0.01, -0.33, 0], palette.wood, sideWindow);
+  detail('level05-house-side-window-head', [0.1, 0.06, 0.72], [0.01, 0.33, 0], palette.wood, sideWindow);
+}
+
+
+FILE src/ma-giau-lac/world/levels/06-ben-ao.ts SHA256 8d0e6bb837ada20b1fd4c71860528cead6493e41063022e6ad98f9100f5f334d
+import * as THREE from 'three';
+import type { LevelContext } from './context';
+import { LEVEL_GROUND_PAD_CENTER_Y, LEVEL_GROUND_PAD_THICKNESS } from './layout';
+
+export function buildLevel06(ctx: LevelContext): void {
+  const bankTopY = ctx.groundTopY + LEVEL_GROUND_PAD_THICKNESS;
+  const waterY = -0.025;
+  const siltTopY = -0.045;
+  const floodLineY = bankTopY + 0.62;
+  const bridgeZ = -1.38;
+
+  const pad = ctx.box(
+    `${ctx.zone.rootName}-ground-pad`,
+    [ctx.halfExtentX * 2, LEVEL_GROUND_PAD_THICKNESS, 2.96],
+    [0, LEVEL_GROUND_PAD_CENTER_Y, 1.02],
+    ctx.palette.packedEarth,
+  );
+  pad.castShadow = false;
+
+  const siltMaterial = ctx.matte(0x14130f, { map: ctx.surfaceTexture('level06-pond-silt', 96, 'earth', [3, 2]) });
+  const hullMaterial = ctx.matte(0x382a1f, {
+    side: THREE.DoubleSide,
+    map: ctx.surfaceTexture('level06-sampan-hull', 96, 'timber', [2, 1]),
+  });
+  const basketMaterial = ctx.matte(0x4a3b26, {
+    side: THREE.DoubleSide,
+    map: ctx.surfaceTexture('level06-basket-weave', 64, 'wattle', [2, 1]),
+  });
+  const rippleMaterial = ctx.matte(0x24444a);
+  const slickMossMaterial = ctx.matte(0x29321f, { map: ctx.surfaceTexture('level06-slick-moss', 64, 'earth', [2, 2]) });
+  const floodMarkMaterial = ctx.matte(0x3f382e, { map: ctx.surfaceTexture('level06-flood-mark', 96, 'concrete', [1, 1]) });
+  const duckweedMaterial = ctx.matte(0x2c3721);
+  const mudPrintMaterial = ctx.matte(0x191712);
+
+  const flat = (
+    name: string,
+    size: [number, number, number],
+    position: [number, number, number],
+    material: THREE.Material,
+    parent: THREE.Object3D = ctx.root,
+  ) => {
+    const decal = ctx.mesh(name, ctx.boxGeometry(size[0], size[1], size[2]), material, parent, false);
+    decal.position.set(position[0], position[1], position[2]);
+    decal.castShadow = false;
+    return decal;
+  };
+
+  const ledge = ctx.box(
+    'level06-east-bank-ledge',
+    [2.88, LEVEL_GROUND_PAD_THICKNESS, 2.04],
+    [2.06, LEVEL_GROUND_PAD_CENTER_Y, -1.48],
+    ctx.palette.mossyBase,
+  );
+  ledge.castShadow = false;
+  flat('level06-east-bank-mud-smear', [1.7, 0.012, 1.4], [2.3, bankTopY + 0.006, -1.3], mudPrintMaterial);
+
+  const siltBed = ctx.box('level06-pond-silt-bed', [4.12, 0.06, 2.06], [-1.44, siltTopY - 0.03, -1.47], siltMaterial);
+  siltBed.castShadow = false;
+
+  const water = ctx.mesh(
+    'level06-pond-water',
+    ctx.own(new THREE.PlaneGeometry(4.12, 2.06)),
+    ctx.palette.water,
+    ctx.root,
+    false,
+  );
+  water.rotation.x = -ctx.H / 2;
+  water.position.set(-1.44, waterY, -1.47);
+  water.castShadow = false;
+
+  const deepPatch = ctx.mesh(
+    'level06-pond-deep-patch',
+    ctx.own(new THREE.CircleGeometry(0.88, 11)),
+    siltMaterial,
+    ctx.root,
+    false,
+  );
+  deepPatch.rotation.x = -ctx.H / 2;
+  deepPatch.position.set(-2.1, waterY + 0.004, -1.9);
+  deepPatch.castShadow = false;
+
+  for (let ring = 0; ring < 4; ring++) {
+    const radius = 0.16 + ring * 0.13;
+    const ripple = ctx.mesh(
+      `level06-pond-ripple-${ring}`,
+      ctx.own(new THREE.RingGeometry(radius, radius + 0.022, 18)),
+      rippleMaterial,
+      ctx.root,
+      false,
+    );
+    ripple.rotation.x = -ctx.H / 2;
+    ripple.position.set(-0.88 + ring * 0.012, waterY + 0.008 + ring * 0.001, -1.84 - ring * 0.01);
+    ripple.castShadow = false;
+    ripple.receiveShadow = false;
+  }
+
+  const quayWall = (name: string, width: number, centerX: number) => {
+    const wall = ctx.box(name, [width, 0.38, 0.22], [centerX, 0.11, -0.52], ctx.palette.concreteMold);
+    ctx.addColliderFrom(wall);
+    flat(`${name}-wet-band`, [width - 0.04, 0.09, 0.235], [centerX, 0.02, -0.52], ctx.palette.concreteDark);
+    flat(`${name}-moss-crown`, [width - 0.08, 0.035, 0.24], [centerX, 0.282, -0.52], slickMossMaterial);
+    flat(`${name}-flood-stain`, [width - 0.1, 0.055, 0.238], [centerX, 0.21, -0.52], floodMarkMaterial);
+  };
+  quayWall('level06-quay-wall-west', 1.95, -2.525);
+  quayWall('level06-quay-wall-east', 1.08, 0.01);
+
+  for (let stone = 0; stone < 7; stone++) {
+    const x = -3.36 + stone * 0.57;
+    if (x > -1.62 && x < -0.46) continue;
+    const coping = ctx.box(
+      `level06-quay-coping-stone-${stone}`,
+      [0.5, 0.09, 0.3],
+      [x, 0.335, -0.52 + (stone % 2) * 0.012],
+      ctx.palette.sootStone,
+    );
+    coping.rotation.y = (stone % 3 - 1) * 0.035;
+    coping.rotation.z = (stone % 2 === 0 ? 1 : -1) * 0.014;
+  }
+
+  const quaySpur = ctx.box('level06-quay-spur-north', [0.22, 0.36, 1.1], [0.66, 0.1, -1.07], ctx.palette.concreteMold);
+  ctx.addColliderFrom(quaySpur);
+  flat('level06-quay-spur-crack', [0.235, 0.26, 0.03], [0.66, 0.1, -0.78], ctx.palette.charScar);
+  flat('level06-quay-spur-moss', [0.235, 0.04, 1.02], [0.66, 0.265, -1.07], slickMossMaterial);
+  flat('level06-quay-spur-flood-stain', [0.238, 0.05, 1.04], [0.66, 0.2, -1.07], floodMarkMaterial);
+
+  const stepPlan: Array<[number, number, number, number]> = [
+    [0.055, -0.3, 0.28, 1.0],
+    [0.02, -0.58, 0.28, 0.98],
+    [-0.015, -0.84, 0.26, 0.96],
+    [-0.05, -1.03, 0.24, 0.94],
+  ];
+  stepPlan.forEach(([topY, z, depth, width], index) => {
+    const thickness = 0.1;
+    const tread = ctx.box(
+      `level06-landing-step-${index}`,
+      [width, thickness, depth],
+      [-1.04, topY - thickness / 2, z],
+      index > 1 ? ctx.palette.sootStone : ctx.palette.mossyBase,
+    );
+    tread.rotation.y = (index % 2 === 0 ? 1 : -1) * 0.012;
+    tread.castShadow = false;
+    flat(
+      `level06-landing-step-slick-${index}`,
+      [width - 0.12, 0.012, depth - 0.08],
+      [-1.04 + (index % 2) * 0.03, topY + 0.006, z],
+      index > 1 ? slickMossMaterial : ctx.palette.sootStone,
+    );
+  });
+  flat('level06-landing-step-worn-lip', [1.02, 0.014, 0.07], [-1.04, 0.062, -0.17], ctx.palette.sootStone);
+
+  for (let print = 0; print < 7; print++) {
+    const z = -0.92 + print * 0.33;
+    const topY = z < -0.72 ? -0.012 : z < -0.44 ? 0.026 : 0.062;
+    const mark = flat(
+      `level06-wet-footprint-${print}`,
+      [0.11, 0.012, 0.21],
+      [-1.26 + (print % 2) * 0.36, topY, z],
+      mudPrintMaterial,
+    );
+    mark.rotation.y = (print % 2 === 0 ? 1 : -1) * 0.16;
+  }
+
+  const abutment = ctx.box('level06-bridge-abutment', [1.85, 0.3, 0.42], [-1.04, -0.08, bridgeZ], ctx.palette.concreteMold);
+  abutment.castShadow = false;
+  flat('level06-bridge-abutment-flood-stain', [1.86, 0.07, 0.43], [-1.04, 0.02, bridgeZ], floodMarkMaterial);
+
+  const bridge = ctx.group('level06-fold-bridge', [-1.04, 0.07, bridgeZ]);
+  const hingePin = ctx.cylinder(
+    'level06-fold-bridge-hinge-pin',
+    0.032,
+    0.032,
+    1.52,
+    [0, 0.02, 0],
+    ctx.palette.rustedIron,
+    bridge,
+    7,
+  );
+  hingePin.rotation.z = ctx.H / 2;
+  for (const side of [-1, 1]) {
+    const knuckle = ctx.cylinder(
+      `level06-fold-bridge-hinge-knuckle-${side}`,
+      0.082,
+      0.088,
+      0.18,
+      [side * 0.56, 0.02, 0],
+      ctx.palette.rustedIron,
+      bridge,
+      8,
+    );
+    knuckle.rotation.z = ctx.H / 2;
+  }
+  ctx.box('level06-fold-bridge-sill-beam', [1.72, 0.16, 0.22], [0, -0.02, 0.24], ctx.palette.wood, bridge);
+
+  const leaf = ctx.group('level06-fold-bridge-leaf', [0, 0.04, 0], bridge);
+  leaf.rotation.x = 0.085;
+  for (const side of [-1, 1]) {
+    ctx.box(`level06-fold-bridge-stringer-${side}`, [0.11, 2.3, 0.1], [side * 0.6, 1.15, 0], ctx.palette.wood, leaf);
+  }
+  for (let plank = 0; plank < 9; plank++) {
+    if (plank === 4) continue;
+    const board = ctx.box(
+      `level06-fold-bridge-plank-${plank}`,
+      [1.32, 0.15, 0.055],
+      [0, 0.2 + plank * 0.26, 0.058],
+      plank % 3 === 1 ? ctx.palette.woodLight : ctx.palette.wood,
+      leaf,
+    );
+    board.rotation.z = (plank % 3 - 1) * 0.013;
+  }
+  const hangingPlank = ctx.box(
+    'level06-fold-bridge-plank-hanging',
+    [1.18, 0.14, 0.055],
+    [-0.22, 1.12, 0.11],
+    ctx.palette.woodLight,
+    leaf,
+  );
+  hangingPlank.rotation.z = -1.02;
+  hangingPlank.rotation.y = 0.14;
+  [0.44, 1.24, 2.04].forEach((strapY, strap) => {
+    ctx.box(`level06-fold-bridge-iron-strap-${strap}`, [1.38, 0.05, 0.03], [0, strapY, 0.095], ctx.palette.rustedIron, leaf);
+  });
+  ctx.box('level06-fold-bridge-head-cap', [1.38, 0.1, 0.16], [0, 2.3, 0.02], ctx.palette.wood, leaf);
+  for (const side of [-1, 1]) {
+    const eye = ctx.mesh(
+      `level06-fold-bridge-lift-eye-${side}`,
+      ctx.own(new THREE.TorusGeometry(0.055, 0.014, 5, 10)),
+      ctx.palette.rustedIron,
+      leaf,
+    );
+    eye.position.set(side * 0.46, 2.4, 0.02);
+    eye.rotation.y = ctx.H / 2;
+  }
+  flat('level06-fold-bridge-rot-patch', [0.42, 0.6, 0.02], [0.3, 1.74, 0.09], ctx.palette.charScar, leaf);
+  flat('level06-fold-bridge-waterline-rot', [1.36, 0.22, 0.022], [0, 0.64, 0.094], ctx.palette.charScar, leaf);
+  ctx.addColliderFrom(leaf);
+
+  const lever = ctx.group('level06-bridge-lever', [-0.2, bankTopY, -0.02]);
+  ctx.box('level06-bridge-lever-base-plate', [0.36, 0.07, 0.36], [0, 0.035, 0], ctx.palette.rustedIron, lever);
+  ctx.cylinder('level06-bridge-lever-post', 0.072, 0.095, 0.96, [0, 0.55, 0], ctx.palette.wood, lever, 7);
+  const ratchet = ctx.box(
+    'level06-bridge-lever-ratchet-plate',
+    [0.045, 0.4, 0.32],
+    [-0.085, 0.96, 0.05],
+    ctx.palette.rustedIron,
+    lever,
+  );
+  ratchet.rotation.x = 0.1;
+  ctx.cylinder('level06-bridge-lever-collar', 0.1, 0.105, 0.13, [0, 1.0, 0], ctx.palette.rustedIron, lever, 8);
+  ctx.clampSegment(
+    new THREE.Vector3(0, 0.98, 0),
+    new THREE.Vector3(0.36, 1.34, 0.2),
+    0.036,
+    0.05,
+    ctx.palette.wood,
+    'level06-bridge-lever-arm',
+    lever,
+  );
+  const grip = ctx.cylinder(
+    'level06-bridge-lever-grip',
+    0.052,
+    0.052,
+    0.15,
+    [0.39, 1.37, 0.22],
+    ctx.palette.rustedIron,
+    lever,
+    7,
+  );
+  grip.rotation.z = 0.78;
+  const pawl = ctx.cylinder('level06-bridge-lever-pawl', 0.02, 0.02, 0.26, [-0.06, 1.14, 0.12], ctx.palette.rustedIron, lever, 6);
+  pawl.rotation.x = 1.2;
+  ctx.addColliderFrom(lever);
+
+  const hoistSag = new THREE.Vector3(-0.66, 1.46, -0.7);
+  ctx.clampSegment(
+    new THREE.Vector3(-0.2, 1.06, -0.03),
+    hoistSag,
+    0.019,
+    0.02,
+    ctx.palette.hempRope,
+    'level06-bridge-hoist-rope-lower',
+    ctx.root,
+    false,
+  );
+  ctx.clampSegment(
+    hoistSag,
+    new THREE.Vector3(-1.04, 2.36, bridgeZ + 0.21),
+    0.018,
+    0.019,
+    ctx.palette.hempRope,
+    'level06-bridge-hoist-rope-upper',
+    ctx.root,
+    false,
+  );
+
+  const mooringPost = (name: string, x: number, z: number, height: number, leanX: number, leanZ: number) => {
+    const post = ctx.group(name, [x, siltTopY, z]);
+    post.rotation.x = leanX;
+    post.rotation.z = leanZ;
+    ctx.cylinder(`${name}-shaft`, 0.072, 0.098, height, [0, height / 2, 0], ctx.palette.wood, post, 7);
+    flat(`${name}-waterline-rot`, [0.185, 0.1, 0.185], [0, 0.1, 0], ctx.palette.charScar, post);
+    flat(`${name}-flood-ring`, [0.175, 0.045, 0.175], [0, floodLineY - siltTopY, 0], floodMarkMaterial, post);
+    const cap = ctx.cylinder(`${name}-split-cap`, 0.05, 0.082, 0.1, [0, height + 0.02, 0], ctx.palette.wood, post, 6);
+    cap.rotation.z = 0.2;
+    ctx.addColliderFrom(post);
+  };
+  mooringPost('level06-mooring-post-outer', -3.3, -1.98, 0.78, 0.07, -0.1);
+  mooringPost('level06-mooring-post-inner', -0.9, -1.78, 0.56, -0.09, 0.12);
+
+  const tieRing = ctx.mesh(
+    'level06-quay-tie-ring',
+    ctx.own(new THREE.TorusGeometry(0.075, 0.016, 5, 12)),
+    ctx.palette.rustedIron,
+    ctx.root,
+  );
+  tieRing.position.set(-0.3, 0.2, -0.42);
+  tieRing.rotation.x = ctx.H / 2;
+
+  const ropeNodes = [
+    new THREE.Vector3(-0.3, 0.2, -0.43),
+    new THREE.Vector3(-0.58, 0.02, -0.82),
+    new THREE.Vector3(-0.8, waterY - 0.01, -1.3),
+    new THREE.Vector3(-0.9, 0.22, -1.74),
+    new THREE.Vector3(-1.72, waterY - 0.02, -1.6),
+    new THREE.Vector3(-2.68, waterY - 0.03, -1.82),
+    new THREE.Vector3(-3.3, 0.24, -1.96),
+  ];
+  for (let node = 0; node < ropeNodes.length - 1; node++) {
+    ctx.clampSegment(
+      ropeNodes[node],
+      ropeNodes[node + 1],
+      0.019,
+      0.021,
+      ctx.palette.hempRope,
+      `level06-mooring-rope-${node}`,
+      ctx.root,
+      false,
+    );
+  }
+  const ropeCoil = ctx.mesh(
+    'level06-quay-rope-coil',
+    ctx.own(new THREE.TorusGeometry(0.19, 0.035, 5, 14)),
+    ctx.palette.hempRope,
+    ctx.root,
+  );
+  ropeCoil.position.set(0.2, bankTopY + 0.035, -0.18);
+  ropeCoil.rotation.x = ctx.H / 2;
+  ropeCoil.castShadow = false;
+
+  const sampan = ctx.group('level06-wrecked-sampan', [-2.62, waterY + 0.01, -1.36]);
+  sampan.rotation.y = 0.16;
+  const hullRoll = ctx.group('level06-sampan-hull-roll', [0, 0.16, 0], sampan);
+  hullRoll.rotation.x = 1.08;
+  const hullShell = ctx.mesh(
+    'level06-sampan-hull-shell',
+    ctx.own(new THREE.CylinderGeometry(0.4, 0.3, 1.5, 9, 1, true, 0, ctx.H)),
+    hullMaterial,
+    hullRoll,
+  );
+  hullShell.rotation.z = ctx.H / 2;
+  for (let rib = 0; rib < 4; rib++) {
+    const hoop = ctx.mesh(
+      `level06-sampan-rib-${rib}`,
+      ctx.own(new THREE.TorusGeometry(0.36 - rib * 0.012, 0.018, 4, 9, ctx.H)),
+      ctx.palette.wood,
+      hullRoll,
+    );
+    hoop.position.set(-0.56 + rib * 0.37, 0, 0);
+    hoop.rotation.y = ctx.H / 2;
+  }
+  for (const end of [-1, 1]) {
+    const transom = ctx.box(
+      `level06-sampan-transom-${end}`,
+      [0.07, 0.5, 0.4],
+      [end * 0.73, 0.03, 0],
+      ctx.palette.wood,
+      hullRoll,
+    );
+    transom.rotation.x = end * 0.08;
+  }
+  for (let shard = 0; shard < 3; shard++) {
+    const splinter = ctx.box(
+      `level06-sampan-hull-splinter-${shard}`,
+      [0.26, 0.05, 0.09],
+      [0.1 + shard * 0.16, 0.26 - shard * 0.05, 0.24],
+      ctx.palette.woodLight,
+      hullRoll,
+    );
+    splinter.rotation.set(0.3 + shard * 0.2, shard * 0.4, -0.5 + shard * 0.32);
+  }
+  flat('level06-sampan-rot-hole', [0.42, 0.04, 0.26], [-0.26, 0.3, 0.18], ctx.palette.charScar, hullRoll);
+  ctx.addColliderFrom(sampan);
+  ctx.clampSegment(
+    new THREE.Vector3(-2.1, waterY + 0.16, -1.12),
+    new THREE.Vector3(-1.5, waterY - 0.02, -0.76),
+    0.028,
+    0.022,
+    ctx.palette.woodLight,
+    'level06-sampan-broken-oar',
+    ctx.root,
+  );
+  const oarBlade = ctx.box('level06-sampan-oar-blade', [0.1, 0.03, 0.3], [-1.44, waterY - 0.01, -0.68], ctx.palette.woodLight);
+  oarBlade.rotation.set(0.2, 0.6, 0.12);
+  oarBlade.castShadow = false;
+
+  const floodPillar = (
+    name: string,
+    x: number,
+    z: number,
+    height: number,
+    lean: number,
+    footY: number,
+    broken: boolean,
+  ) => {
+    const pillar = ctx.group(name, [x, footY, z]);
+    ctx.cylinder(`${name}-splay-stone`, 0.22, 0.31, 0.15, [0, 0.075, 0], ctx.palette.sootStone, pillar, 8);
+    ctx.cylinder(`${name}-splay-cap`, 0.175, 0.225, 0.08, [0, 0.19, 0], ctx.palette.mossyBase, pillar, 8);
+    const shaft = ctx.group(`${name}-shaft`, [0, 0.22, 0], pillar);
+    shaft.rotation.z = lean;
+    ctx.box(`${name}-core`, [0.26, height, 0.26], [0, height / 2, 0], ctx.palette.concretePillar, shaft);
+    flat(
+      `${name}-mold-foot`,
+      [0.272, Math.min(0.42, height * 0.5), 0.272],
+      [0, Math.min(0.21, height * 0.25), 0],
+      ctx.palette.concreteMold,
+      shaft,
+    );
+    const markY = Math.min(floodLineY - footY - 0.22, height - 0.14);
+    flat(`${name}-flood-mark-high`, [0.278, 0.075, 0.278], [0, markY, 0], floodMarkMaterial, shaft);
+    flat(`${name}-flood-mark-low`, [0.274, 0.04, 0.274], [0, Math.max(0.07, markY - 0.19), 0], ctx.palette.concreteDark, shaft);
+    const crack = flat(`${name}-hair-crack`, [0.02, height * 0.6, 0.285], [0.104, height * 0.46, 0], ctx.palette.charScar, shaft);
+    crack.rotation.z = 0.07;
+    if (broken) {
+      const rubbleCap = ctx.box(`${name}-broken-crown`, [0.27, 0.1, 0.27], [0, height + 0.03, 0], ctx.palette.concreteDark, shaft);
+      rubbleCap.rotation.set(0.12, 0.3, 0.09);
+      for (let bar = 0; bar < 3; bar++) {
+        const rebar = ctx.cylinder(
+          `${name}-rebar-${bar}`,
+          0.012,
+          0.014,
+          0.3 + bar * 0.09,
+          [-0.07 + bar * 0.07, height + 0.2 + bar * 0.04, -0.05 + bar * 0.06],
+          ctx.palette.rustedIron,
+          shaft,
+          5,
+        );
+        rebar.rotation.set(0.26 - bar * 0.2, 0, 0.18 - bar * 0.22);
+      }
+    } else {
+      ctx.box(`${name}-weathered-cap`, [0.3, 0.09, 0.3], [0, height + 0.045, 0], ctx.palette.concreteDark, shaft);
+    }
+    ctx.addColliderFrom(pillar);
+  };
+  floodPillar('level06-flood-pillar-bank', -3.05, 0.35, 1.94, -0.025, bankTopY, false);
+  floodPillar('level06-flood-pillar-water', -2.62, -2.15, 1.42, 0.055, siltTopY, true);
+  floodPillar('level06-flood-pillar-stub', 1.12, -0.88, 0.54, -0.07, bankTopY, true);
+
+  const reedClump = (index: number, x: number, z: number, blades: number, scale: number, onBank: boolean) => {
+    const name = `level06-reed-clump-${index}`;
+    const clump = ctx.group(name, [x, onBank ? bankTopY - 0.02 : siltTopY, z]);
+    for (let blade = 0; blade < blades; blade++) {
+      const angle = (blade / blades) * ctx.H * 2 + x * 1.7;
+      const height = (0.62 + (blade % 3) * 0.24) * scale;
+      const stem = ctx.cylinder(
+        `${name}-blade-${blade}`,
+        0.006,
+        0.019,
+        height,
+        [Math.cos(angle) * 0.08, height / 2, Math.sin(angle) * 0.08],
+        blade % 3 === 0 ? ctx.palette.bambooDry : ctx.palette.reed,
+        clump,
+        4,
+      );
+      stem.rotation.z = Math.cos(angle) * 0.16;
+      stem.rotation.x = Math.sin(angle) * 0.15;
+      stem.castShadow = false;
+      if (blade % 3 === 0) {
+        const plume = ctx.mesh(
+          `${name}-plume-${blade}`,
+          ctx.own(new THREE.ConeGeometry(0.03, 0.22, 5)),
+          ctx.palette.thatchDry,
+          clump,
+          false,
+        );
+        plume.position.set(Math.cos(angle) * (0.08 + height * 0.09), height + 0.1, Math.sin(angle) * (0.08 + height * 0.08));
+        plume.rotation.z = Math.cos(angle) * 0.2;
+        plume.castShadow = false;
+      }
+    }
+  };
+  const reedPlan: Array<[number, number, number, number, boolean]> = [
+    [-3.14, -0.74, 7, 1.08, false],
+    [-3.2, -1.52, 6, 0.92, false],
+    [-3.02, -2.14, 7, 1.14, false],
+    [-2.3, -2.18, 6, 0.96, false],
+    [-1.62, -2.16, 7, 1.06, false],
+    [-0.82, -2.12, 6, 0.88, false],
+    [0.22, -2.14, 7, 1.02, false],
+    [0.46, -1.46, 5, 0.84, false],
+    [-3.22, -0.18, 6, 0.9, true],
+    [0.84, -2.16, 6, 0.94, true],
+    [0.86, -1.3, 5, 0.8, true],
+    [3.18, -2.14, 6, 1.0, true],
+  ];
+  reedPlan.forEach(([x, z, blades, scale, onBank], index) => reedClump(index, x, z, blades, scale, onBank));
+
+  const hyacinth = (name: string, x: number, z: number, radius: number) => {
+    const raft = ctx.group(name, [x, waterY + 0.006, z]);
+    const padMesh = ctx.mesh(`${name}-raft`, ctx.own(new THREE.CircleGeometry(radius, 9)), duckweedMaterial, raft, false);
+    padMesh.rotation.x = -ctx.H / 2;
+    padMesh.castShadow = false;
+    for (let leafIndex = 0; leafIndex < 3; leafIndex++) {
+      const angle = leafIndex * 2.1 + x;
+      const blade = ctx.mesh(
+        `${name}-leaf-${leafIndex}`,
+        ctx.own(new THREE.ConeGeometry(radius * 0.42, radius * 0.95, 5)),
+        ctx.palette.foliage,
+        raft,
+        false,
+      );
+      blade.position.set(Math.cos(angle) * radius * 0.4, radius * 0.42, Math.sin(angle) * radius * 0.4);
+      blade.rotation.z = Math.cos(angle) * 0.34;
+      blade.rotation.x = Math.sin(angle) * 0.3;
+      blade.castShadow = false;
+    }
+  };
+  hyacinth('level06-hyacinth-raft-a', -1.45, -1.9, 0.3);
+  hyacinth('level06-hyacinth-raft-b', -1.9, -2.2, 0.26);
+  hyacinth('level06-hyacinth-raft-c', -0.3, -1.72, 0.22);
+  hyacinth('level06-hyacinth-raft-d', -3.18, -2.24, 0.24);
+
+  const rootNodes: Array<[THREE.Vector3, THREE.Vector3, number]> = [
+    [new THREE.Vector3(3.32, bankTopY - 0.04, 1.5), new THREE.Vector3(2.74, bankTopY + 0.12, 0.94), 0.055],
+    [new THREE.Vector3(2.74, bankTopY + 0.12, 0.94), new THREE.Vector3(2.4, bankTopY - 0.02, 0.36), 0.042],
+    [new THREE.Vector3(3.38, bankTopY - 0.02, 0.88), new THREE.Vector3(2.88, bankTopY + 0.08, 0.32), 0.038],
+    [new THREE.Vector3(2.88, bankTopY + 0.08, 0.32), new THREE.Vector3(2.66, bankTopY - 0.03, -0.22), 0.03],
+  ];
+  rootNodes.forEach(([from, to, radius], index) => {
+    const exposedRoot = ctx.clampSegment(
+      from,
+      to,
+      radius * 0.8,
+      radius,
+      ctx.palette.deadVine,
+      `level06-exposed-root-${index}`,
+      ctx.root,
+    );
+    exposedRoot.castShadow = false;
+  });
+
+  const sandalPair = ctx.group('level06-stone-steps-sandals', [-1.38, 0.062, -0.28]);
+  sandalPair.rotation.y = 0.34;
+  for (const side of [-1, 1]) {
+    const sole = ctx.box(`level06-sandal-sole-${side}`, [0.1, 0.022, 0.25], [side * 0.08, 0.011, 0], ctx.palette.wood, sandalPair);
+    sole.rotation.y = side * 0.16;
+    sole.castShadow = false;
+    const strap = ctx.box(
+      `level06-sandal-strap-${side}`,
+      [0.095, 0.02, 0.028],
+      [side * 0.08, 0.03, -0.06],
+      ctx.palette.hempRope,
+      sandalPair,
+    );
+    strap.rotation.y = side * 0.16;
+    strap.castShadow = false;
+  }
+
+  const basket = ctx.mesh(
+    'level06-drowned-fish-basket',
+    ctx.own(new THREE.CylinderGeometry(0.21, 0.13, 0.3, 9, 1, true)),
+    basketMaterial,
+    ctx.root,
+  );
+  basket.position.set(-0.52, waterY + 0.03, -0.9);
+  basket.rotation.set(1.32, 0.4, 0.22);
+  basket.castShadow = false;
+
+  const lanternPole = ctx.cylinder(
+    'level06-landing-lantern-pole',
+    0.05,
+    0.072,
+    2.32,
+    [3.05, bankTopY + 1.16, 0.95],
+    ctx.palette.bambooDry,
+    ctx.root,
+    7,
+  );
+  lanternPole.rotation.z = 0.05;
+  ctx.addColliderFrom(lanternPole);
+  ctx.clampSegment(
+    new THREE.Vector3(3.0, bankTopY + 2.22, 0.95),
+    new THREE.Vector3(2.68, bankTopY + 2.14, 0.8),
+    0.028,
+    0.034,
+    ctx.palette.bambooDry,
+    'level06-landing-lantern-arm',
+    ctx.root,
+  );
+  ctx.clampSegment(
+    new THREE.Vector3(2.68, bankTopY + 2.13, 0.8),
+    new THREE.Vector3(2.68, bankTopY + 1.93, 0.8),
+    0.012,
+    0.012,
+    ctx.palette.hempRope,
+    'level06-landing-lantern-hook',
+    ctx.root,
+    false,
+  );
+  const lantern = ctx.buildOilLantern('level06-landing-oil-lantern', [2.68, bankTopY + 1.67, 0.8]);
+  const lanternGlow = new THREE.PointLight(0xffa24e, 0, 3.8, 2);
+  lanternGlow.name = 'level06-landing-lantern-glow';
+  lanternGlow.position.set(0, -0.01, 0);
+  lantern.add(lanternGlow);
+  ctx.addLanternLight(lanternGlow, 3.0, 1.7);
+
+  const mist = ctx.group('level06-pond-mist', [0, -1.24, 0]);
+  const mistPlan: Array<[number, number, number, number]> = [
+    [-2.62, -1.62, 0.072, 0.1],
+    [-1.18, -2.02, 0.058, 0.47],
+    [-3.04, -0.92, 0.066, 0.78],
+    [-0.36, -1.44, 0.051, 0.23],
+  ];
+  mistPlan.forEach(([x, z, speed, phase], index) => {
+    const puff = ctx.mesh(
+      `level06-pond-mist-puff-${index}`,
+      ctx.own(new THREE.SphereGeometry(0.13, 7, 5)),
+      ctx.palette.incenseSmoke,
+      mist,
+      false,
+    );
+    puff.position.set(x, 1.24, z);
+    puff.castShadow = false;
+    puff.receiveShadow = false;
+    puff.userData.outlineParameters = { visible: false };
+    ctx.addIncenseSmoke(puff, phase, speed, x, z);
+  });
+
+  const glintPlan: Array<[number, number, number, number]> = [
+    [-2.28, 0.17, -1.92, 0.6],
+    [-1.04, 0.12, -2.24, 2.4],
+  ];
+  glintPlan.forEach(([x, y, z, phase], index) => {
+    const glint = ctx.mesh(
+      `level06-pond-marsh-glint-${index}`,
+      ctx.own(new THREE.SphereGeometry(0.034, 6, 5)),
+      ctx.palette.incenseEmber,
+      ctx.root,
+      false,
+    );
+    glint.position.set(x, y, z);
+    glint.castShadow = false;
+    glint.receiveShadow = false;
+    glint.userData.outlineParameters = { visible: false };
+    ctx.addIncenseEmber(glint, phase);
+  });
+
+  ctx.addTarget({
+    id: 'level06-bridge-lever',
+    label: 'Cần gạt chốt nhịp cầu gỗ',
+    actions: ['use'],
+    object: lever,
+    position: ctx.toWorld(-0.02, bankTopY + 1.3, 0.1),
+    reach: 2.1,
+  });
+  ctx.addTarget({
+    id: 'level06-mooring-rope',
+    label: 'Dây gai buộc thuyền mục rữa',
+    actions: ['inspect'],
+    object: tieRing,
+    position: ctx.toWorld(-0.3, 0.22, -0.42),
+    reach: 2.0,
+  });
+  ctx.addTarget({
+    id: 'level06-stone-steps-sandals',
+    label: 'Đôi guốc mộc bỏ lại trên bậc đá',
+    actions: ['inspect'],
+    object: sandalPair,
+    position: ctx.toWorld(-1.38, bankTopY + 0.06, -0.28),
+    reach: 1.9,
+  });
+  ctx.addTarget({
+    id: 'level06-wrecked-sampan',
+    label: 'Thuyền nan vỡ mắc cạn mép nước',
+    actions: ['inspect'],
+    object: sampan,
+    position: ctx.toWorld(-1.86, waterY + 0.3, -1.08),
+    reach: 2.4,
+  });
+}
+
+
+FILE src/ma-giau-lac/world/levels/layout.ts SHA256 702aa9051fc6971448a24399541c74f68dea20c830ee30f4047ceecb28579c50
+export const LEVEL_IDS = [
+  'level-01',
+  'level-02',
+  'level-03',
+  'level-04',
+  'level-05',
+  'level-06',
+  'level-07',
+  'level-08',
+] as const;
+
+export type LevelId = typeof LEVEL_IDS[number];
+
+export interface GroundRect {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
+
+export interface LevelZone {
+  id: LevelId;
+  order: number;
+  slug: string;
+  title: string;
+  rootName: string;
+  origin: readonly [number, number, number];
+  halfExtentX: number;
+  halfExtentZ: number;
+}
+
+export const MIN_WALKABLE_CLEARANCE = 0.9;
+export const HAMLET_GROUND_TOP_Y = -0.065;
+export const LEVEL_GROUND_PAD_THICKNESS = 0.12;
+export const LEVEL_GROUND_PAD_CENTER_Y = HAMLET_GROUND_TOP_Y + LEVEL_GROUND_PAD_THICKNESS / 2;
+
+export const LEVEL_ZONES: readonly LevelZone[] = [
+  {
+    id: 'level-01',
+    order: 1,
+    slug: 'cong-tre',
+    title: 'Cổng tre',
+    rootName: 'level01-cong-tre',
+    origin: [6.4, 0, 2.6],
+    halfExtentX: 3.2,
+    halfExtentZ: 3.2,
+  },
+  {
+    id: 'level-02',
+    order: 2,
+    slug: 'gieng',
+    title: 'Giếng',
+    rootName: 'level02-gieng',
+    origin: [-9.4, 0, -3.4],
+    halfExtentX: 2.8,
+    halfExtentZ: 3.0,
+  },
+  {
+    id: 'level-03',
+    order: 3,
+    slug: 'san-dinh',
+    title: 'Sân đình',
+    rootName: 'level03-san-dinh',
+    origin: [16.4, 0, -5.4],
+    halfExtentX: 3.8,
+    halfExtentZ: 4.2,
+  },
+  {
+    id: 'level-04',
+    order: 4,
+    slug: 'ngo-sau-dinh',
+    title: 'Ngõ sau đình',
+    rootName: 'level04-ngo-sau-dinh',
+    origin: [16.4, 0, -13.6],
+    halfExtentX: 3.8,
+    halfExtentZ: 2.8,
+  },
+  {
+    id: 'level-05',
+    order: 5,
+    slug: 'nha-ben-ao',
+    title: 'Nhà bên ao',
+    rootName: 'level05-nha-ben-ao',
+    origin: [-16.1, 0, -10.55],
+    halfExtentX: 3.5,
+    halfExtentZ: 3.05,
+  },
+  {
+    id: 'level-06',
+    order: 6,
+    slug: 'ben-ao',
+    title: 'Bến ao',
+    rootName: 'level06-ben-ao',
+    origin: [-16.1, 0, -17.1],
+    halfExtentX: 3.5,
+    halfExtentZ: 2.5,
+  },
+  {
+    id: 'level-07',
+    order: 7,
+    slug: 'mieu',
+    title: 'Miếu',
+    rootName: 'level07-mieu',
+    origin: [-16.1, 0, -23.3],
+    halfExtentX: 3.5,
+    halfExtentZ: 2.7,
+  },
+  {
+    id: 'level-08',
+    order: 8,
+    slug: 'loi-ra',
+    title: 'Lối ra',
+    rootName: 'level08-loi-ra',
+    origin: [0, 0, -27.6],
+    halfExtentX: 5.0,
+    halfExtentZ: 1.2,
+  },
+];
+
+export const LEVEL_ZONE_BY_ID = LEVEL_ZONES.reduce((map, zone) => {
+  map[zone.id] = zone;
+  return map;
+}, {} as Record<LevelId, LevelZone>) as Readonly<Record<LevelId, LevelZone>>;
+
+export function levelZoneRect(zone: LevelZone): GroundRect {
+  return {
+    minX: zone.origin[0] - zone.halfExtentX,
+    maxX: zone.origin[0] + zone.halfExtentX,
+    minZ: zone.origin[2] - zone.halfExtentZ,
+    maxZ: zone.origin[2] + zone.halfExtentZ,
+  };
+}
+
+export function rectClearance(rect: GroundRect): number {
+  return Math.min(rect.maxX - rect.minX, rect.maxZ - rect.minZ);
+}
+
+export function rectsOverlap(a: GroundRect, b: GroundRect): boolean {
+  return a.minX < b.maxX && b.minX < a.maxX && a.minZ < b.maxZ && b.minZ < a.maxZ;
+}
+
+export type LevelLinkNode = LevelId | 'hamlet-lane';
+
+export interface LevelLink {
+  name: string;
+  from: LevelLinkNode;
+  to: LevelLinkNode;
+  segments: readonly GroundRect[];
+}
+
+export const HAMLET_LANE_RECT: GroundRect = { minX: -1.9, maxX: 1.9, minZ: -26.0, maxZ: 5.0 };
+
+export const LEVEL_LINKS: readonly LevelLink[] = [
+  {
+    name: 'lane-shoulder-to-gate-yard',
+    from: 'hamlet-lane',
+    to: 'level-01',
+    segments: [{ minX: 1.7, maxX: 3.4, minZ: 0.4, maxZ: 3.8 }],
+  },
+  {
+    name: 'lane-west-spur-to-well',
+    from: 'hamlet-lane',
+    to: 'level-02',
+    segments: [{ minX: -6.8, maxX: -1.7, minZ: -4.6, maxZ: -2.2 }],
+  },
+  {
+    name: 'stepping-stones-to-communal-yard',
+    from: 'hamlet-lane',
+    to: 'level-03',
+    segments: [{ minX: 1.7, maxX: 12.8, minZ: -3.2, maxZ: -2.0 }],
+  },
+  {
+    name: 'communal-yard-to-back-alley',
+    from: 'level-03',
+    to: 'level-04',
+    segments: [{ minX: 14.0, maxX: 18.6, minZ: -11.2, maxZ: -9.2 }],
+  },
+  {
+    name: 'back-alley-west-return-to-lane',
+    from: 'level-04',
+    to: 'hamlet-lane',
+    segments: [{ minX: 1.7, maxX: 13.0, minZ: -16.2, maxZ: -14.6 }],
+  },
+  {
+    name: 'lane-west-crossing-to-pond-house',
+    from: 'hamlet-lane',
+    to: 'level-05',
+    segments: [
+      { minX: -13.2, maxX: -1.7, minZ: -16.2, maxZ: -14.8 },
+      { minX: -13.8, maxX: -12.4, minZ: -15.0, maxZ: -13.4 },
+    ],
+  },
+  {
+    name: 'pond-house-back-path-to-landing',
+    from: 'level-05',
+    to: 'level-06',
+    segments: [{ minX: -18.2, maxX: -14.0, minZ: -15.2, maxZ: -13.4 }],
+  },
+  {
+    name: 'landing-bank-path-to-shrine',
+    from: 'level-06',
+    to: 'level-07',
+    segments: [{ minX: -18.2, maxX: -14.0, minZ: -21.4, maxZ: -19.2 }],
+  },
+  {
+    name: 'shrine-north-track-to-exit',
+    from: 'level-07',
+    to: 'level-08',
+    segments: [{ minX: -17.0, maxX: -4.0, minZ: -27.8, maxZ: -25.8 }],
+  },
+  {
+    name: 'lane-head-to-exit',
+    from: 'hamlet-lane',
+    to: 'level-08',
+    segments: [{ minX: -1.9, maxX: 1.9, minZ: -27.4, maxZ: -25.8 }],
+  },
+];
+
+
+FILE src/ma-giau-lac/contracts.ts SHA256 f191639278ad4f064a4e9a7d63a31a75023774a97141b6fd1b1fd54aee3aebd7
+import type * as THREE from 'three';
+
+export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
+export type LandmarkId = typeof LANDMARK_ORDER[number];
+
+export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+export type StoryClueId = typeof STORY_CLUE_IDS[number];
+export type RunClueId = 'paper-map' | StoryClueId;
+
+export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+  well: 'clue-well-youngest',
+  'communal-yard': 'clue-yard-household',
+  pond: 'clue-pond-brothers',
+};
+
+export interface ClueDefinition {
+  id: StoryClueId;
+  landmark: LandmarkId;
+  text: readonly string[];
+  journal: string;
+}
+
+export const NAME_CHOICE_IDS = ['name-tran-van-lam', 'name-tran-van-loc', 'name-le-van-lam'] as const;
+export type NameChoiceId = typeof NAME_CHOICE_IDS[number];
+
+export interface NameChoiceDefinition {
+  id: NameChoiceId;
+  label: string;
+}
+
+export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
+export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+
+export const CUTSCENE_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CutsceneId = typeof CUTSCENE_IDS[number];
+
+export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
+export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const;
+export type DoorId = typeof DOOR_IDS[number];
+export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
+
+export interface DoorState {
+  open: boolean;
+}
+
+export interface GhostState {
+  phase: GhostPhase;
+  anchorId: string | null;
+}
+
+export type GhostSamplePointId = 'head' | 'chest' | 'shoulder-left' | 'shoulder-right';
+
+export interface HidingEdge {
+  to: string;
+  distance: number;
+  doorId?: DoorId;
+}
+
+export interface HidingNode {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  edges: readonly HidingEdge[];
+}
+
+export interface GhostAppearancePoint {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  anchorId: string;
+}
+
+export interface HidingGraph {
+  nodes: readonly HidingNode[];
+  appearances: readonly GhostAppearancePoint[];
+}
+
+export interface RunState {
+  phase: GamePhase;
+  completedLandmarks: LandmarkId[];
+  clues: RunClueId[];
+  checkpoint: CheckpointId;
+  doors: Record<DoorId, DoorState>;
+  ghost: GhostState;
+  playTimeSeconds: number;
+  deathReason: string | null;
+  seenCutscenes: CutsceneId[];
+}
+
+export interface SaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  state: RunState;
+}
+
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
+
+export interface PlayerSpawn {
+  position: [number, number, number];
+  yaw: number;
+  pitch: number;
+  crouching: boolean;
+}
+
+export interface InteractionTarget {
+  id: string;
+  label: string;
+  actions: InteractionAction[];
+  object: THREE.Object3D;
+  position: THREE.Vector3;
+  reach?: number;
+}
+
+export interface WorldContext {
+  state: Readonly<RunState>;
+  time: number;
+  peekingDoorId?: DoorId | null;
+  playerPosition?: [number, number, number];
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+  presentingCutscene?: boolean;
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
+}
+
+export interface CutscenePresenterContext {
+  id: CutsceneId;
+  pose: PlayerSpawn;
+  reducedMotion: boolean;
+}
+
+export interface CutscenePresenter {
+  camera?: THREE.Camera;
+  begin(context: CutscenePresenterContext): void;
+  update(dt: number): boolean;
+  skip(): void;
+}
+
+export interface GameWorld {
+  scene: THREE.Scene;
+  spawn: PlayerSpawn;
+  targets: InteractionTarget[];
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+  cutscenes?: CutscenePresenter;
+  update(dt: number, context: WorldContext): void;
+  dispose(): void;
+}
+
+export interface GameSettings {
+  volume: number;
+  muted: boolean;
+  sensitivity: number;
+  reducedMotion: boolean;
+}
+
+export interface InteractionPrompt {
+  target: string;
+  label: string;
+  actions: InteractionAction[];
+}
+
+export interface UISnapshot {
+  state: Readonly<RunState>;
+  settings: GameSettings;
+  canContinue: boolean;
+  title: string;
+  objective: string;
+  prompt?: InteractionPrompt;
+  message?: string;
+  activeCutscene?: CutsceneId | null;
+}
+
+export interface UICallbacks {
+  onStart(): void;
+  onContinue(): void;
+  onResume(): void;
+  onPause(): void;
+  onInteract(action?: InteractionAction): void;
+  onRetry(): void;
+  onMenu(): void;
+  onSkipCutscene(): void;
+  onReplayCutscene(id: CutsceneId): void;
+}
+
+export interface GameUI {
+  update(snapshot: UISnapshot): void;
+  toast(message: string): void;
+  dispose(): void;
+}
+
+export type AudioCueId =
+  | 'engine-stall'
+  | 'night-ambience'
+  | 'footstep'
+  | 'interact'
+  | 'torch-toggle'
+  | 'map-found'
+  | 'hunt-warning'
+  | 'hunt-caught';
+
+export interface GameAudio {
+  start(): Promise<void> | void;
+  cue(id: AudioCueId, position?: [number, number, number]): void;
+  setPaused(paused: boolean): void;
+  setVolume(volume: number, muted: boolean): void;
+  dispose(): void;
+}
+
+
+FILE docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md SHA256 105b7ee575037807f10cb5947a0dff5546e4663d991343f9bb9c46cc891a4c22
+# MA GIẤU — LẠC: đặc tả cutscene mở đầu tám màn
+
+- **Task:** `MGL-CAM-02`; Lead `01`; ngày 2026-12-01.
+- **Trạng thái:** Đặc tả thiết kế sau Claude PRE; chưa triển khai runtime, scene, UI, âm thanh hoặc tài sản nghe nhìn; chưa ký Gate.
+- **Outline nguồn:** `docs/coordination/narrative-campaign/mgl-cam-02/outline-v2-recovered.md`, SHA256 `d47ffbb819b004f15d0ec4e9c1a88191bece8a16db1142550b7879c80ba3141f`.
+- **Review nguồn:** Claude PRE Exit `0`, kết luận `PASS`, lưu tại `docs/coordination/narrative-campaign/mgl-cam-02/02-cutscene-outline-v2-recovered-pre-review.md`.
+- **Baseline giữ nguyên:** campaign `2026-11-30-ma-giau-lac-campaign.md` SHA256 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`; narrative `2026-11-30-ma-giau-lac-narrative.md` SHA256 `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`.
+
+## 1. Phạm vi, nguồn và thứ tự ưu tiên
+
+Đặc tả này chuyển outline CAM-02 v2 thành yêu cầu thiết kế có thể bàn giao. Nó mô tả lifecycle trình bày, ranh giới thông tin, pose, hành vi khi bỏ qua, replay, save/Continue/Retry và vai trò của tám cutscene (`CS1`–`CS8`). Các cutscene là cinematic realtime từ cảnh 3D và pipeline offline của game; không phải video/ảnh dựng ngoài hoặc tài nguyên tải mạng.
+
+Thứ tự ưu tiên là `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/QUALITY-GATES.md`, narrative nền, campaign CAM-01, rồi đặc tả này. Khi một yêu cầu cinematic xung đột với luật cửa, ma, save, đèn pin, dispose, offline hoặc công bằng, luật nền được giữ và cutscene phải đổi cách trình bày.
+
+Đặc tả này không tạo `StoryClueId`, `CheckpointId`, trường save, cờ đã xem, API, tọa độ shot, layer renderer, vật liệu, asset âm thanh, câu thoại/phụ đề literal hay logic gameplay mới. Các phần đó chỉ được chốt trong PRE riêng của `02`, `03/07`, `04`, `06` và khi cần `01/09`.
+
+## 2. Nguyên tắc chung cho mọi cutscene
+
+### 2.1. Điều kiện mở và thông tin được phép
+
+Mỗi cutscene chỉ tự phát một lần khi nhiệm vụ chính tương ứng vừa được mở trong một lượt chơi mới. Việc người chơi đi sớm vào địa hình, đứng gần đạo cụ, Retry hoặc Continue không tự mở phim. `CS1` gắn với lần bắt đầu lượt mới sau khi nhiệm vụ đầu tiên đã mở; không chạy ở menu.
+
+Nhiệm vụ được mở theo điều kiện campaign. Mở nhiệm vụ là sự kiện tiến trình hợp lệ, khác với việc người chơi đi vào khu vực. Cutscene không được mở nhiệm vụ sau, nhận giấy, cấp clue, ghi checkpoint tương lai, hoàn tất tương tác, mở cửa/cầu, thay trạng thái ma, thay trạng thái săn hoặc chuyển phase kết thúc.
+
+Mỗi phim chỉ dùng thông tin người chơi đã được phép biết tại đầu nhiệm vụ đó. Camera không đọc hộ giấy của nhiệm vụ đang bắt đầu, không zoom texture để lộ chữ tương lai, không nhìn xuyên cửa/tường, không dò vị trí ma và không đặt người xem sau vật che để biến góc quay thành radar. Phụ đề tiếng Việt và kênh xem lại chỉ chứa phần nội dung đã mở; bỏ qua không làm mất quyền xem lại. Không liệt kê nội dung các màn tương lai và không biến cutscene thành vật chứng thứ tư.
+
+### 2.2. Camera, pose và viewmodel
+
+Khi trigger, hệ thống chụp lại pose chơi thực tế: vị trí, hướng nhìn, góc nhìn và tư thế đứng/cúi. Pose này có hiệu lực dù người chơi tới từ đường tắt, nhìn ngược, đang cúi hoặc đang ở hướng khác với hướng cinematic. Camera trình bày là camera riêng; nó không thay camera dùng cho frustum, visibility và đánh giá công bằng của AI.
+
+Trong lúc camera trình bày khác góc FPS, chỉ hình học viewmodel tay và vỏ đèn pin được ẩn theo visibility đã chụp trước đó. Không ẩn world, ma, vật cản, nguồn sáng hoặc beam thật; không dựng beam giả để cứu shot. Khi hết, skip, replay hoặc lỗi, visibility của viewmodel phải trở lại đúng giá trị trước phim trước khi gameplay tiếp tục. Cơ chế layer/renderer cụ thể thuộc PRE của `02/04`.
+
+Cutscene không teleport người chơi, đổi hướng đầu, đổi tư thế, đổi vị trí spawn hoặc đặt camera trình bày thành vị trí gameplay. Kết thúc và bỏ qua đều trả đúng pose đã chụp. Chuyển động chủ yếu là camera; chỉ được dùng cosmetic không tác động gameplay như bụi hoặc ánh đèn đã có trong cảnh. Không di chuyển ma, vật cản, cửa, cầu hoặc đạo cụ để làm đẹp.
+
+Mỗi shot chính và fallback cục bộ phải được kiểm bằng pipeline gameplay thật ở nguồn ổn định. Bằng chứng phải ghi source hash, pose vào/ra, cửa/cầu, trạng thái đèn pin, tình trạng pin và hướng beam. `03/07` kiểm tra không xuyên hình học, không lộ actor hoặc giấy ngoài ranh giới, và kiểm cả trường hợp thiếu sáng thật. Không tự bật đèn pin, đổi pin, dời beam, tăng ambient/studio, dựng ánh sáng thay thế hoặc chấp nhận khung đen để che lỗi. Fallback chỉ thay đúng shot hoặc cận không hợp lệ, giữ nguyên vai trò thông tin, và phải qua PRE riêng; không dùng một fallback chung để che lỗi nhiều cảnh.
+
+Toàn bộ phim giữ phong cách toon/graphic-novel kinh dị của game: viền mực toàn cảnh, cel-shading phẳng, chiaroscuro, đèn pin/đèn dầu thật và palette sepia → đen. Không rung mạnh, flash, strobe, giật FOV hoặc chuyển động gây khó chịu. Reduced-motion dùng góc tĩnh hoặc crossfade thay pan/orbit mạnh nhưng vẫn giữ nội dung, pose và skip tức thì.
+
+### 2.3. Giữ input, đồng hồ và nguy hiểm
+
+Chỉ vào phim khi gameplay đã giao quyền trình bày hợp lệ và không có reader, pause hoặc modal khác giữ input. Nếu điều kiện chưa hợp lệ, không giữ người chơi trong vòng chờ; gameplay tiếp tục theo trạng thái trước đó hoặc yêu cầu thao tác hợp lệ theo hợp đồng runtime. Replay cũng phải có quyền trình bày riêng, không chồng lớp và không tự unpause ngữ cảnh cũ.
+
+Trong toàn bộ thời gian giữ input gameplay, dừng đồng bộ simulation và mọi đồng hồ gameplay đã tồn tại: di chuyển/quan sát ma, relocation, bắt giữ, cảnh báo, playtime, pin/sạc/thay pin và survival timer. Chỉ đồng hồ trình bày/cosmetic được chạy. Camera không làm ma đổi chỗ, không kéo dài thời gian bị nhìn, không tiêu ba giây cảnh báo, không hồi pin và không xóa lượt săn.
+
+Trước khi vào phim, khi skip, khi kết thúc và khi lỗi, phải clear held input và tiêu thụ input dùng để skip. Phím giữ hoặc sự kiện dồn không được lọt thành đi, mở cửa, peek, bật đèn, đọc giấy hoặc chọn tên khi phim đóng. Q-peek, E, F và tương tác cửa tuân hợp đồng `02`; cutscene không tự toggle hoặc lưu phím. Focus UI/gameplay được trả trước khi nguy hiểm resume.
+
+Phim có thao tác skip bằng bàn phím và nút UI từ khung hình đầu tiên, không logo chặn, không chờ xác nhận lần hai. Skip ở đầu, giữa hoặc cuối đi cùng đường hoàn trả pose, input, visibility và phụ đề. Audio/cue/listener/camera tạm của phim dừng sạch khi skip hoặc kết thúc, không để phụ đề hay cue phim đè gameplay.
+
+### 2.4. Retry, Continue, save và replay
+
+Mỗi nhiệm vụ chỉ có một lần tự phát trong lượt chơi. Xem hết hoặc bỏ qua đều không tự phát lại. Retry/Continue không ép xem phim đang dở, không phát lại phim của nhiệm vụ đã mở và không xếp chuỗi phim để bù cho save cũ hoặc tiến trình đã qua nhiều mốc.
+
+Save/đóng game giữa phim phải phục hồi tiến trình gameplay hợp lệ, không lưu camera cinematic thành pose người chơi, không làm mất nhiệm vụ và không tạo vòng lặp tự phát khi Continue. Eligibility, seen flags, migration, checkpoint và tương thích save cũ do `02` chốt trong PRE contracts; không đặt tên field hoặc thuật toán ở đây. Khóa `ma-giau-lac-save-v1`, discriminator và version nền giữ nguyên.
+
+Replay chỉ do người chơi chọn sau khi phần tương ứng đã mở. Replay không tiến nhiệm vụ, cấp clue, đổi đáp án, mở cửa/cầu, làm sống lại săn hoặc tính là đã vượt cổng. Replay chịu cùng luật pause, skip, pose, viewmodel, thông tin, offline và dispose; không thể dùng để dò nội dung tương lai.
+
+## 3. CS1 — Cổng và tiếng đếm chưa rõ
+
+- **Trigger:** Nhiệm vụ 1 vừa mở trong lượt mới, trước hướng dẫn gameplay đầu tiên; không ở menu, Retry, Continue hoặc khi chỉ đứng gần cổng.
+- **Mục tiêu trình bày:** Dẫn mắt từ bánh xe kéo gãy và mép họa đồ tới cổng tre, đèn dầu và khoảng ngõ tối. Nhịp mục tiêu 12–15 giây, không bay qua toàn làng.
+- **Thông tin được phép:** Chỉ gợi có lối vào xóm và dấu hiệu có trẻ. Không lộ ba giấy, họ/tên trẻ, nước dâng, nhà ao, miếu, đáp án hoặc vị trí ma.
+- **Đạo cụ/hành động:** Dùng xe kéo, họa đồ, cổng tre mục và đèn dầu thật. Camera không cầm họa đồ hộ An, không mở cổng hoặc biến một đạo cụ thành tương tác đã hoàn tất.
+- **Pose và kết thúc:** Vào/ra từ pose spawn thực tế; không xoay người chơi về giấy hoặc đưa qua cổng. Sau phim/skip đi vào nhịp hướng dẫn đi/nhìn/bật đèn/E theo gameplay; không săn và không lọt input.
+- **Kiểm tra:** Đạo cụ cũ nhìn rõ trong palette game, không bật đèn pin hộ và không có chữ tương lai trong khung. Fallback nếu cần vẫn chỉ là cận môi trường cùng vai trò và phải giữ ranh giới tiết lộ.
+
+## 4. CS2 — Mặt giếng và khoảng trống bên kia
+
+- **Trigger:** Nhiệm vụ giếng mở sau màn 1; không mở chỉ vì đi sớm tới giếng. Cutscene không thay cơ hội tutorial nhìn ma ở vòng giếng.
+- **Mục tiêu trình bày:** Từ dải vải tới gờ giếng đá mòn và khoảng trống đối diện, gợi có người chờ trong nơi trống. Nhịp mục tiêu 10–12 giây.
+- **Thông tin được phép:** Cho biết có vật cần kiểm tra ở giếng nhưng chưa nói Cò/em út, họ, tên, nhà ao hoặc lũ trước khi nhận giấy. Không đưa hình ảnh chết chóc từ trong giếng.
+- **Đạo cụ/hành động:** Đá giếng, dải vải, bóng tối và hình gấp dưới gờ ở mức không đọc được chữ. Không di chuyển ma, dựng bóng giả, đưa giấy vào vùng tương tác hoặc dùng hướng âm làm radar.
+- **Pose và kết thúc:** Giữ pose lúc nhiệm vụ mở, kể cả còn ở đoạn ngõ; không đặt An vào vành giếng. Xem hết/skip không nhận giấy, không tính tutorial và không bật săn; màn 2 vẫn nonlethal.
+- **Kiểm tra:** Không xuyên đá, nước hoặc che khuất; sau skip tutorial giếng và fallback trước đình vẫn hoạt động. Đèn pin, pin và thiếu sáng phải được kiểm bằng trạng thái thật.
+
+## 5. CS3 — Sân đình trống nhưng có hai lối lui
+
+- **Trigger:** Màn 2 hoàn tất, nhiệm vụ 3 mở tại ranh giới hợp lệ; không mở vì có CPwell hoặc đứng sớm ở đình.
+- **Mục tiêu trình bày:** Khung thấp cho thấy mép sân và hiên, dịch ngang ngắn gợi hai lối thông, kết ở tờ giấy chưa đọc. Nhịp mục tiêu 12–15 giây; không cho toàn graph từ trên cao.
+- **Thông tin được phép:** Chỉ dùng điều đã biết ở giếng. Không đọc hộ họ Trần/họ Lê hoặc nhà ao từ giấy thứ hai, không chỉ vị trí ma hay hướng chạy đầy đủ.
+- **Đạo cụ/hành động:** Dùng cột bê tông mốc, hiên, sân và tờ tìm trẻ thật. Không diễn lượt săn, đặt ma vào shot hoặc cho actor chạy khi simulation dừng.
+- **Pose và nguy hiểm:** Vào/ra tại ranh giới mở nhiệm vụ. Nếu trạng thái có cảnh báo đang được bảo toàn, thời gian còn lại đi qua phim không đổi. Cảnh báo 5 m/3 giây là gameplay sau khi trả điều khiển, không phải thời lượng phim.
+- **Kiểm tra:** Hai khoảng thoáng tồn tại trong góc hợp lệ, không xuyên cột và không đọc chữ giấy. Kiểm snapshot đồng hồ, bốn điểm mẫu/frustum và việc cue phim không lẫn cue săn.
+
+## 6. CS4 — Đường thẳng đã sập
+
+- **Trigger:** Nhiệm vụ ngõ sau đình mở sau giấy đình, ở ranh giới hợp lệ và ngoài một lượt săn đang hoạt động; tới ngõ sớm không phát.
+- **Mục tiêu trình bày:** Từ mảng tường sập tới khe sáng hẹp giữa hai sân rồi dừng trước cửa ván. Nhịp mục tiêu 10–12 giây, đặt bài toán đường vòng thay vì đưa lời giải.
+- **Thông tin được phép:** Có thể định hướng nhà họ Trần bên ao theo điều đã biết từ giấy đình. Chưa nêu tên hai anh em, kể đủ nguyên nhân lũ hoặc đọc cận giấy ao.
+- **Đạo cụ/hành động:** Tường sập, chân cột, cửa ván và dấu nước là vật thật. Không mở cửa, gỡ chốt, hoàn tất shortcut hoặc dùng tiếng bước chân giả để chỉ vị trí ma.
+- **Pose và kết thúc:** Giữ pose lúc nhiệm vụ mở dù người chơi đi từ tuyến tắt; không đặt trước cửa hoặc xoay sẵn về đường đúng. Skip không cấp checkpoint hiên nhà ao, không đánh dấu đã dùng Q.
+- **Kiểm tra:** Mesh/collider/occluder của tường, cửa và khe phải trùng nhau. Sau skip người chơi vẫn tự chọn tuyến hợp lệ, không bị ép bấm Q hoặc chờ camera.
+
+## 7. CS5 — Ngưỡng cửa căn nhà bên ao
+
+- **Trigger:** Nhiệm vụ nhà ao mở sau khi tìm được đường tới hiên; không phát chỉ vì đứng trước nhà từ sớm.
+- **Mục tiêu trình bày:** Từ chân cột/đế đá có dấu cũ tới ánh đèn dầu gian ngoài, dừng ở mép cửa dẫn vào bóng tối gian trong. Nhịp mục tiêu 15–18 giây; không thay việc tự mở hai gian và đọc giấy.
+- **Thông tin được phép:** Củng cố nhà họ Trần bên ao và dấu nước. Chưa đọc Văn Lộc/Văn Lâm, giấy thứ ba hoặc khẳng định đầy đủ diễn biến nước lên; không dựng trẻ chết dưới phản.
+- **Đạo cụ/hành động:** Dùng cột bê tông mốc, đế đá loe, mái xà tối, bàn thờ và đèn dầu trong góc hợp lệ. Không di chuyển cửa/bàn thờ, đưa người chơi vào phòng hoặc tự bật đèn/thay pin.
+- **Pose và kết thúc:** Giữ pose hiên, hướng nhìn/cúi và trạng thái đèn pin thật. Skip không ghi đã đọc giấy ao hay completed pond; chính sách lớp đọc an toàn của CAM-01 vẫn áp dụng.
+- **Kiểm tra:** Không xuyên tường/cửa đóng để thấy bàn thờ hoặc phản. Fallback ngoài hiên chỉ dùng khi đã được 03/07 PRE; không rò tên từ texture, không lọt input cửa/giấy khi trả gameplay.
+
+## 8. CS6 — Nhìn lại căn nhà bị bỏ sót
+
+- **Trigger:** Nhiệm vụ bến ao mở sau đủ ba giấy, hết săn và ranh giới nhà → bến hợp lệ; tới bến sớm không phát. Đi tắt hợp lệ không buộc quay lại điểm dựng phim.
+- **Mục tiêu trình bày:** Nhịp mục tiêu 12–18 giây, gồm ba cận độc lập nối bằng cut hoặc crossfade, không dùng một pan/drone liên tục.
+- **Cận A:** Chốt/cầu ở đúng trạng thái thực. Cho thấy điều kiện đường đi hiện tại mà không hạ cầu, mở cửa hoặc thay hình học.
+- **Cận B:** Dấu nước và cửa gian ngoài nhà ao. Gợi căn nhà bị bỏ sót mà không đọc giấy, không lộ chữ tương lai và không nhìn xuyên gian trong.
+- **Cận C:** Đèn dầu và mép lối sang miếu. Mở câu hỏi về bờ miếu mà không chỉ đường bằng radar, không dựng ma hoặc trẻ mới.
+- **Thông tin được phép:** Giữ sự thật nền rằng người lớn lo đưa người ra đình, tưởng hai anh em đi cùng; Cò vẫn trốn và chờ. Không thêm thuyền sơ tán, thủ phạm, ác ý của anh, tên mới hoặc vật chứng thứ tư. Dư âm có phụ đề readable-without-audio nhưng câu chữ/giọng cụ thể phải qua review riêng.
+- **Fallback và kiểm tra:** Mỗi cận có fallback cục bộ cùng vai trò, không fallback chung. `03/07` đo A/B/C trên hình học thật với cửa/cầu, actor/occluder, F-off, pin yếu và beam khác hướng. Nếu primary hoặc fallback không hợp lệ hoặc thiếu sáng thật, track bị chặn và phải đổi shot rồi PRE lại; không dời công trình, xuyên tường hoặc bắt chờ.
+- **Pose và kết thúc:** Không xoay đầu An theo từng cận, không đổi vị trí player, không bật đèn/thay pin. Skip giữa cận trả pose, focus và viewmodel trước resume. Không có điều kiện nghe/xem/xác nhận/camera để qua bờ miếu.
+
+## 9. CS7 — Bài vị chưa có lời đáp
+
+- **Trigger:** Nhiệm vụ miếu mở sau màn 6 bằng tuyến hợp lệ, trước giao diện chọn tên; không phát vì thăm miếu sớm, chọn sai hoặc Retry.
+- **Mục tiêu trình bày:** Từ chân bàn/đèn dầu tới vùng tên đã mất nét trên bài vị, rồi giữ một khoảng yên. Nhịp mục tiêu 10–12 giây, tạo quyết định chứ không đưa lời giải.
+- **Thông tin được phép:** Chỉ nhắc ở mức cần tìm đúng đứa đang trốn. Không phục hồi chữ, không hiện ba lựa chọn, không tô đáp án, không ghép journal thành lời giải và không phát câu gọi đúng.
+- **Đạo cụ/hành động:** Bài vị mất nét và đèn dầu thật; không đổi nét theo tiến trình, dựng mặt trẻ, đổi ma hoặc đổi đường săn.
+- **Pose và kết thúc:** Giữ pose bờ/sân miếu, không đưa An vào reach bài vị hoặc quay đầu trực diện. Chọn tên chỉ mở do tương tác gameplay sau khi focus và input trở lại.
+- **Kiểm tra:** Không có full name trong khung, phụ đề hoặc âm thanh. Ba tên sau phim dùng cùng readiness và luật săn; phim không mở cổng hay tạo trạng thái đã giải.
+
+## 10. CS8 — Lối đã mở, người chơi vẫn phải bước qua
+
+- **Trigger:** Nhiệm vụ lối ra mở sau khi gọi đúng tên và resolved hợp lệ; cửa thoát đã mở bằng gameplay. Không kích khi chỉ thăm cổng, chọn sai hoặc Continue.
+- **Mục tiêu trình bày:** Từ đèn dầu trên lối tới cổng thoát mở nhìn từ trong xóm. Nhịp mục tiêu 10–12 giây, yên hơn sau khi tiếng đếm chấm dứt; chỉ xác nhận đường đi.
+- **Đạo cụ/hành động:** Cổng và đường ở trạng thái đã mở thật. Không diễn lại mutation mở cổng, đuổi ma, tạo săn trả đũa hoặc dựng bóng đe dọa mới.
+- **Thông tin được phép:** Có thể cho cảm nhận khoảng yên sau kết quả đúng. Không phát lời đáp cuối, màn kết hoặc thông báo đã thoát trước khi player thật qua trigger cổng.
+- **Pose và kết thúc:** Trả pose tại miếu hoặc vị trí thực lúc nhiệm vụ 8 mở; không dịch chuyển, quay đầu về cổng hoặc lưu camera shot thành spawn. Qua phim/skip, player vẫn phải tự đi qua cổng.
+- **Kiểm tra:** Camera shot, replay và save/reload không tính là vượt cổng. Không cổng tự đóng, cue săn mới, ending sớm hoặc nhiệm vụ sau.
+
+## 11. Delta CAM-01 và ranh giới không thay đổi
+
+CAM-02 thêm lớp trình bày tự động khi tám nhiệm vụ mở; không thay điều kiện hoàn tất, quyền khám phá sớm, thứ tự ba giấy, lựa chọn tên, retry, săn hoặc ending của CAM-01. `CS2` không tính tutorial nhìn ma; `CS3` không dùng thời lượng phim làm cảnh báo; `CS5` không đọc hộ giấy thứ ba; `CS7` không giải hộ tên; `CS8` chỉ sau resolved và vẫn chờ người chơi qua cổng thật.
+
+CAM-02 mở rộng chính sách an toàn khi giữ input cho cả cutscene: pause mọi clock gameplay, clear input, trả focus/pose/viewmodel, skip tức thì, replay phần đã mở và không auto-queue từ save cũ. Nhịp phát hiện bến được cung cấp lần đầu bằng `CS6` khi nhiệm vụ bến mở, có kênh xem lại và không gate nghe/xem/camera.
+
+Các mục tiêu 10–20 giây mỗi cảnh và 40–60 phút chiến dịch chỉ là mục tiêu chưa đo. Không kéo dài gameplay bằng chờ phim, đi lại hoặc thoại thừa; không dùng đặc tả này để chứng minh thời lượng.
+
+## 12. Bàn giao theo lease và tiêu chí nghiệm thu
+
+1. `02` phải PRE riêng contracts/runtime cho eligibility, pause, camera restore, skip, checkpoint, replay, migration, Q-peek và xử lý save cũ trước khi viết consumer. Không nhồi tám nhịp vào ba `LandmarkId` hay tự mở rộng save.
+2. `03/07` phải PRE và đo từng primary/fallback; `CS6` bắt buộc đo A/B/C riêng trên hình học và ánh sáng thật. Không dùng ảnh cũ, mockup, video dựng hoặc render ánh sáng khác game.
+3. `04` phải PRE cho UI skip, phụ đề, replay, focus, reduced-motion và visibility viewmodel; nhãn phím cụ thể chưa được chốt ở đặc tả này.
+4. `06` phải PRE cho audio offline, cue, phụ đề khi tắt tiếng và lifetime/dispose; câu chữ/giọng dư âm CS6 phải được `01/09` review riêng trước sản xuất.
+5. Sau khi source ổn định, `05` thử tám trigger tại mission thật, early terrain, skip đầu/giữa/cuối, tắt tiếng, reduced-motion, nhìn ngược/cúi, đường tắt, Retry/Continue, save giữa phim, replay và các nhánh sai/chết. `07` kiểm hình học/graph; `08` ký Gate độc lập. Đặc tả này không thay chữ ký đó.
+
+Nghiệm thu chung phải so snapshot trước/sau từng phim: pose player, clue/checkpoint/đáp án, ma, cửa/cầu, pin và mọi đồng hồ gameplay không đổi ngoài quyền trình bày được duyệt. Không có auto-queue, spoiler, modal chồng, sai focus, input lọt, cue săn giả, lộ tên, ending sớm hoặc thiếu cleanup. Runtime phải offline dưới `file://`; mọi camera/listener/audio/asset tạm phải dispose sạch.
+
+Đối với tài liệu này, typecheck, unit test và UI checker chỉ xác nhận nền mã không hỏng. Chưa có E2E cutscene, ảnh shot mới, audio hoàn chỉnh, số đo thời lượng hoặc Gate PASS.

@@ -1,0 +1,43 @@
+diff --git a/docs/qa/ma-giau-lac/cs6-repair/30-observer-before.spec.ts b/tests/e2e/ma-giau-lac/cs6-route.spec.ts
+index 31fcdd7..65860bc 100644
+--- a/docs/qa/ma-giau-lac/cs6-repair/30-observer-before.spec.ts
++++ b/tests/e2e/ma-giau-lac/cs6-route.spec.ts
+@@ -7,9 +7,9 @@ import { expect, test, readEarnedSave, readPlayerTelemetry, RealisticNavigator }
+ 
+ const QA = 'docs/qa/ma-giau-lac/cs6-repair';
+ const SELF = 'tests/e2e/ma-giau-lac/cs6-route.spec.ts';
+-const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/28-freeze6-before-manifest.json';
++const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json';
+ const sha = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+-const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `27-${name}.json`), JSON.stringify(value, null, 2));
++const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `30-${name}.json`), JSON.stringify(value, null, 2));
+ 
+ function sourceGuard() {
+   const reference = JSON.parse(fs.readFileSync(REFERENCE, 'utf8')) as { files: { path: string; sha256: string }[] };
+@@ -284,7 +284,7 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     const captured = new Set<string>();
+     const capture = async (shot: string, beforeShot: Awaited<ReturnType<typeof profileRead>>,
+       measurement: Record<string, number>, fixedPosition?: number[]) => {
+-      const file = `27-cs6-current-${shot.toLowerCase()}.png`;
++      const file = `30-cs6-current-${shot.toLowerCase()}.png`;
+       const target = path.join(QA, file);
+       await page.screenshot({ path: target });
+       const afterShot = await profileRead(page);
+@@ -378,7 +378,7 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+     await frame(page);
+     const aOffBefore = await profileRead(page);
+     expect(aOffBefore.nativeFrame - replayMovieStart.nativeFrame).toBeGreaterThanOrEqual(2);
+-    const offFile = '27-cs6-a-off.png';
++    const offFile = '30-cs6-a-off.png';
+     await page.screenshot({ path: path.join(QA, offFile) });
+     const aOffAfter = await profileRead(page);
+     for (const snapshot of [aOffBefore, aOffAfter]) {
+@@ -435,7 +435,7 @@ test('earned actual-input route reaches CS6 and captures its three native shots'
+   } catch (error) {
+     result = { status: 'FAIL', stage, error: String(error), lastTarget, latestTelemetry, runtimeFaults: [...runtimeFaults], wallMs: Date.now() - started };
+     try { await record(`failure:${stage}`); } catch (probeError) { result.probeError = String(probeError); }
+-    try { await page.screenshot({ path: path.join(QA, '27-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
++    try { await page.screenshot({ path: path.join(QA, '30-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }
+     throw error;
+   } finally {
+     const after = sourceGuard();

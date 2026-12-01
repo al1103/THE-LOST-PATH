@@ -1,0 +1,11 @@
+{
+  "command": "node node_modules/@playwright/test/cli.js test --config playwright.cam02-local.config.ts '(^|[\\\\/])cutscene-(lifecycle|ui)[.]spec[.]ts$' --workers 1 --output docs/qa/ma-giau-lac/cam02-lifecycle/17-freeze3-lifecycle-ui-results",
+  "startedUtc": "2026-12-01T13:27:44.2207458Z",
+  "finishedUtc": "2026-12-01T13:28:25.0870952Z",
+  "exitCode": 0,
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "freezeManifestSha256": "d0721aa42392011f9c8a0cc3fbc45a8ec1ab90b01744f0890125dae04d8d6a0a",
+  "frozenFileCount": 70,
+  "sourceStable": true,
+  "changedFrozenFiles": []
+}

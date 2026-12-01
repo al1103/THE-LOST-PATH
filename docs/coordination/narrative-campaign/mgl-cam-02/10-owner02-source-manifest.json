@@ -1,0 +1,29 @@
+{
+  "status": "STOPWRITE",
+  "head": "a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1",
+  "generatedAt": "2026-12-01T12:24:33.521857+00:00",
+  "pre07ProposalSha256": "18f6a39c66da03189af1bcade50fe247c1b9dc3b6897249017c8324aa3345e90",
+  "mainBeforeSha256": "771f96ab2efff6089c17419326f395eb003b0c169917acc625d7018f15cc6fb8",
+  "source": [
+    {
+      "path": "src/ma-giau-lac/main.ts",
+      "sha256": "6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f",
+      "bytes": 31913
+    },
+    {
+      "path": "src/ma-giau-lac/ui/index.ts",
+      "sha256": "4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774",
+      "bytes": 14584
+    },
+    {
+      "path": "src/ma-giau-lac/core/cutscenes.ts",
+      "sha256": "81b7c44ec752c4f0b143433d19d73ca849a33a20b64710a428224e3bf154136c",
+      "bytes": 5841
+    },
+    {
+      "path": "src/ma-giau-lac/core/cutscenes.test.ts",
+      "sha256": "f2bd4598b03cfce6c05085260e8472d71c611bcac58b6bc607ea02ebb895903f",
+      "bytes": 19828
+    }
+  ]
+}

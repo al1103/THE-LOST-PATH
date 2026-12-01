@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "stage": "capture-actual-CS6",
+  "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"40fdfbc8-98b8-4e6b-9c3d-624288acf912\"\u001b[39m",
+  "lastTarget": {
+    "x": -14.8,
+    "z": -13.6,
+    "stop": 0.25
+  },
+  "latestTelemetry": {
+    "x": -14.77,
+    "y": 1.6,
+    "z": -14.53,
+    "yawDeg": 359,
+    "lookingAt": null
+  },
+  "runtimeFaults": [],
+  "wallMs": 251256,
+  "guard": {
+    "mismatches": [],
+    "testUnchanged": true,
+    "referenceUnchanged": true
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "tests/e2e/ma-giau-lac/doors.spec.ts",
+    "mainSha256": "1c7e109a41fa040ed62656c7adff90be16648a06326863093c97bb2c05fc12ab",
+    "worktreeSha256": "1c7e109a41fa040ed62656c7adff90be16648a06326863093c97bb2c05fc12ab",
+    "identical": true
+  },
+  {
+    "path": "tests/e2e/ma-giau-lac/ui.spec.ts",
+    "mainSha256": "779eda16a1b14abaa2e0c9fc7c3c07b54982e5dd323e8129330c9382e8bc5cac",
+    "worktreeSha256": "779eda16a1b14abaa2e0c9fc7c3c07b54982e5dd323e8129330c9382e8bc5cac",
+    "identical": true
+  },
+  {
+    "path": "tests/e2e/ma-giau-lac/test-support.ts",
+    "mainSha256": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2",
+    "worktreeSha256": "478f12cfeab92f69236ea019c3ade0639046e3a48d9b9e44a238d678513540d2",
+    "identical": true
+  }
+]

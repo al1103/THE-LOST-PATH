@@ -311,6 +311,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   let disposed = false;
   let initialized = false;
   let animationTime = 0;
+  let cutsceneMaterialVisibility: Map<THREE.Material, boolean> | undefined;
 
   function belongsToRig(object: THREE.Object3D) {
     for (let node: THREE.Object3D | null = object; node; node = node.parent) {
@@ -432,7 +433,18 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     light,
     update(_dt: number, context: FlashlightContext) {
       if (disposed) return;
-      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead' && !context.presentingCutscene;
+      if (context.presentingCutscene && !cutsceneMaterialVisibility) {
+        cutsceneMaterialVisibility = new Map();
+        for (const material of materials) {
+          if (material === beamMaterial) continue;
+          cutsceneMaterialVisibility.set(material, material.visible);
+          material.visible = false;
+        }
+      } else if (!context.presentingCutscene && cutsceneMaterialVisibility) {
+        for (const [material, visible] of cutsceneMaterialVisibility) material.visible = visible;
+        cutsceneMaterialVisibility = undefined;
+      }
+      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead';
       if (context.phase === 'playing' || !initialized) {
         animationTime = context.time;
         const moving = context.walking && !context.reducedMotion;

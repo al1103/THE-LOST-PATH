@@ -1,0 +1,17 @@
+PASS
+
+Nhận xét độc lập (text-only, không tool/không ảnh) cho đúng phần PRE35 — origin/hướng angular mới:
+
+**Về mặt toán học của phương pháp aim**
+- Công thức unwrap `theta_i = PI + atan2(sin(alpha-PI), cos(alpha-PI))` chỉ dịch chuyển đường seam từ ±PI sang 0/2PI (tương đương hướng +X). Với origin `[-10.8,1.7,-18.5]` và target ở patch East `X∈[-15.1,-14.1], Z∈[-21,-19.6]`, mọi `d.x` và `d.z` đều âm ⇒ alpha gốc nằm trong khoảng xấp xỉ (-PI, -PI/2), không chạm biên ±PI. Vì vậy phép unwrap này không cần thiết cho đúng cụm điểm này (atan2 thô đã đủ liên tục) nhưng cũng không sai — chỉ là dự phòng. Rủi ro cần nêu rõ: phương pháp unwrap mới đúng khi mọi 17 điểm không bắc cầu qua alpha=0 (hướng +X từ origin); nếu 8 góc cage của lamp vô tình trải rộng qua hướng +X, seam mới sẽ gây wraparound sai mà rule "range theta≥PI thì reject" không chắc bắt được nếu span giả tạo ra range nhỏ hơn PI nhưng không liên tục đúng nghĩa thực (ví dụ cụm chia hai phía sát seam, mean khoảng cách vẫn Not accifinite). Nên ghi rõ trong report nếu min/max theta không nằm liền một dải hợp lý về mặt hình học (không chỉ dựa vào range<PI).
+- Việc lấy trung điểm `(min+max)/2` cho cả theta và phi là well-defined và không mơ hồ, nhưng là trung điểm biên chứ không phải trọng tâm — đã được spec tự thừa nhận "không mặc nhiên là projection optimum", nên đây không phải thiếu sót, chỉ là giới hạn đã khai báo.
+
+**Về mơ hồ thuật ngữ**
+- Có hai tập "9 điểm" khác nhau trong văn bản: (a) 9 điểm patch đường đi (3×3 X/Z) dùng để dựng surface + path-ray test, và (b) 9 điểm cage-ray test (`center+8bboxcorners` của lamp). Văn bản dùng chung số "9" cho cả hai, dễ gây nhầm khi đọc nhanh câu "ít nhất 5/9 clear/self" — nên agent khi viết report phải ghi rõ "5/9 của tập cage-ray", tránh lẫn với path 9/9.
+- Danh sách 7 literal "eligible surface" cho first-hit downward là một tập đóng. Nếu first-hit thực tế tại một trong 9 điểm patch là một mesh hợp lệ về mặt chơi được (ví dụ cỏ/đá trang trí nằm sát mặt đất) nhưng không có tên trong 7 literal, phương pháp sẽ reject toàn bộ patch là INVALID dù nền thực tế có thể vẫn ổn — đây là rủi ro false-negative đã được chấp nhận chủ động (spec cấm tự nới), nhưng nên được ghi rõ là giới hạn đã biết trong report nếu xảy ra, không chỉ dừng lại ở "INVALID".
+
+**Thiếu tiêu chí nhỏ**
+- Không có epsilon tường minh cho "d_i length>0" (phân biệt với 0 do trùng origin) hay cho so sánh biên `≤.85`, `≥PI`, `≤1e-3m` khi có floating-point gần biên — nên dùng đúng phép so sánh toán tử đã cho, không tự thêm dung sai, nhưng report nên nêu giá trị thô gần biên (nếu có) để minh bạch.
+- Đoạn "tách finite chunks ... vào functions.store RAM trước display" là hướng dẫn thao tác môi trường thực thi, hơi mơ hồ về cơ chế cụ thể, nhưng không ảnh hưởng đến tính đúng của phép đo hay acceptance criteria — chỉ là rủi ro vận hành (log/report có thể thiếu một phần nếu hiểu sai bước này), nên report cần xác nhận đã ghi đủ "full numeric evidence" bất kể cách stdout bị cắt.
+
+**Kết luận:** Phạm vi, origin/target cố định, công thức đo, ngưỡng, guard freeze8, và ràng buộc không ghi đè/không ảnh đều rõ ràng và nhất quán nội tại; không phát hiện lỗi logic chặn cứng. Các điểm trên là rủi ro/mơ hồ nên được agent 07 lưu ý và ghi minh bạch trong report, không phải lý do để BLOCK đề xuất.

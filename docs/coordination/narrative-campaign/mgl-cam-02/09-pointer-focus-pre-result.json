@@ -1,0 +1,9 @@
+{
+  "exitCode": 0,
+  "isError": false,
+  "terminalReason": "completed",
+  "proposalSha256": "18f6a39c66da03189af1bcade50fe247c1b9dc3b6897249017c8324aa3345e90",
+  "promptSha256": "516f33474660a1f917dcdda558d49f8e0958b400c8748774db6790f7605a2911",
+  "credentialRoute": "Claude Code account session; no API key supplied",
+  "conclusion": "PASS"
+}

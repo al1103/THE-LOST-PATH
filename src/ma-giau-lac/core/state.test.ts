@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DOOR_IDS, LANDMARK_CLUES, LANDMARK_ORDER, STORY_CLUE_IDS, type RunClueId } from '../contracts';
 import {
   SAVE_KEY,
+  cloneRunState,
   createRunState,
   loadRunSave,
   makeRunSave,
@@ -9,6 +10,8 @@ import {
   retryFromCheckpoint,
   storeRunSave,
 } from './state';
+import { collectStoryClue } from './progression';
+import { markCutsceneSeen } from './cutscenes';
 
 describe('MA GIẤU — LẠC run state and save', () => {
   let values: Map<string, string>;
@@ -251,5 +254,181 @@ describe('MA GIẤU — LẠC run state and save', () => {
       for (const id of DOOR_IDS) expect(retry.doors[id]).not.toBe(state.doors[id]);
       expect(retry.ghost).not.toBe(state.ghost);
     }
+  });
+
+  it('starts every new run with an unreleased bridge and five independently closed doors', () => {
+    const previous = createRunState();
+    previous.bridgeReleased = true;
+    previous.doors = { ...previous.doors, 'pond-house-rear': { open: true } };
+
+    const fresh = createRunState();
+
+    expect(fresh.bridgeReleased).toBe(false);
+    expect(Object.keys(fresh.doors)).toEqual([
+      'village-gate', 'house-front', 'pond-house-front', 'pond-house-room', 'pond-house-rear',
+    ]);
+    expect(fresh.doors['pond-house-rear']).toEqual({ open: false });
+    expect(fresh.doors).not.toBe(previous.doors);
+    expect(previous.bridgeReleased).toBe(true);
+    expect(previous.doors['pond-house-rear'].open).toBe(true);
+  });
+
+  it.each([
+    [false, false], [false, true], [true, false], [true, true],
+  ])('preserves bridge=%s and rear-open=%s independently through clone, save and load', (bridgeReleased, rearOpen) => {
+    const state = createRunState();
+    state.bridgeReleased = bridgeReleased;
+    state.doors = { ...state.doors, 'pond-house-rear': { open: rearOpen } };
+    state.seenCutscenes = ['cs1', 'cs6'];
+    const before = structuredClone(state);
+
+    const clone = cloneRunState(state);
+    const save = makeRunSave(state);
+    expect(storeRunSave(state)).toBe(true);
+    const loaded = loadRunSave();
+
+    for (const result of [clone, save.state, loaded?.state]) {
+      expect(result).toEqual(before);
+      expect(result?.bridgeReleased).toBe(bridgeReleased);
+      expect(result?.doors['pond-house-rear']).toEqual({ open: rearOpen });
+      expect(result?.completedLandmarks).not.toBe(state.completedLandmarks);
+      expect(result?.clues).not.toBe(state.clues);
+      expect(result?.doors).not.toBe(state.doors);
+      for (const id of DOOR_IDS) expect(result?.doors[id]).not.toBe(state.doors[id]);
+      expect(result?.ghost).not.toBe(state.ghost);
+      expect(result?.seenCutscenes).not.toBe(state.seenCutscenes);
+    }
+    clone.bridgeReleased = !bridgeReleased;
+    clone.doors['pond-house-rear'].open = !rearOpen;
+    save.state.seenCutscenes.push('cs2');
+    expect(state).toEqual(before);
+  });
+
+  it.each([
+    [true, false], [false, true], [true, true],
+  ])('normalizes only missing legacy bridge=%s and rear=%s without inferring CS6 progress', (missingBridge, missingRear) => {
+    const save = makeRunSave(createRunState());
+    save.state.bridgeReleased = true;
+    save.state.doors = { ...save.state.doors, 'pond-house-rear': { open: true } };
+    save.state.completedLandmarks = ['well', 'communal-yard', 'pond'];
+    save.state.clues = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'];
+    save.state.checkpoint = 'shrine';
+    save.state.seenCutscenes = ['cs6'];
+    const legacyState = structuredClone(save.state) as unknown as Record<string, unknown>;
+    if (missingBridge) delete legacyState.bridgeReleased;
+    if (missingRear) delete (legacyState.doors as Record<string, unknown>)['pond-house-rear'];
+    const before = structuredClone(legacyState);
+
+    const loaded = parseRunSave(JSON.stringify({ ...save, state: legacyState }));
+
+    expect(loaded?.state.bridgeReleased).toBe(missingBridge ? false : true);
+    expect(loaded?.state.doors['pond-house-rear']).toEqual({ open: missingRear ? false : true });
+    expect(loaded?.state.completedLandmarks).toEqual(['well', 'communal-yard', 'pond']);
+    expect(loaded?.state.clues).toEqual(['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers']);
+    expect(loaded?.state.checkpoint).toBe('shrine');
+    expect(loaded?.state.seenCutscenes).toEqual(['cs6']);
+    expect(legacyState).toEqual(before);
+  });
+
+  it('keeps legacy migration for missing seenCutscenes alongside both new defaults', () => {
+    const save = makeRunSave(createRunState());
+    const legacyState = { ...save.state } as unknown as Record<string, unknown>;
+    delete legacyState.bridgeReleased;
+    delete legacyState.seenCutscenes;
+    delete (legacyState.doors as Record<string, unknown>)['pond-house-rear'];
+
+    const loaded = parseRunSave(JSON.stringify({ ...save, state: legacyState }));
+
+    expect(loaded?.state.bridgeReleased).toBe(false);
+    expect(loaded?.state.doors['pond-house-rear']).toEqual({ open: false });
+    expect(loaded?.state.seenCutscenes).toEqual([]);
+  });
+
+  it.each([null, 'false', 'true', 0, 1, {}, []].map(value => [value]))('rejects an explicitly malformed bridge flag: %j', bridgeReleased => {
+    const save = makeRunSave(createRunState());
+    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, bridgeReleased } }))).toBeNull();
+  });
+
+  it.each([null, false, 'closed', 0, [], {}, { open: null }, { open: 'false' }, { open: 0 }].map(value => [value]))('rejects an explicitly malformed rear door: %j', rear => {
+    const save = makeRunSave(createRunState());
+    expect(parseRunSave(JSON.stringify({
+      ...save,
+      state: { ...save.state, doors: { ...save.state.doors, 'pond-house-rear': rear } },
+    }))).toBeNull();
+  });
+
+  it.each(['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const)('never fills missing or malformed legacy door %s', id => {
+    const save = makeRunSave(createRunState());
+    const doors = { ...save.state.doors } as Record<string, unknown>;
+    delete doors['pond-house-rear'];
+    delete doors[id];
+    const legacyState = { ...save.state } as unknown as Record<string, unknown>;
+    delete legacyState.bridgeReleased;
+    for (const malformed of [undefined, null, {}, { open: 'false' }]) {
+      const damagedDoors = { ...doors };
+      if (malformed !== undefined) damagedDoors[id] = malformed;
+      expect(parseRunSave(JSON.stringify({ ...save, state: { ...legacyState, doors: damagedDoors } }))).toBeNull();
+    }
+  });
+
+  it('rejects foreign and newer legacy-shaped saves and ignores foreign storage keys', () => {
+    const save = makeRunSave(createRunState());
+    const state = { ...save.state } as unknown as Record<string, unknown>;
+    delete state.bridgeReleased;
+    delete (state.doors as Record<string, unknown>)['pond-house-rear'];
+    expect(parseRunSave(JSON.stringify({ ...save, product: 'foreign-horror-game', state }))).toBeNull();
+    expect(parseRunSave(JSON.stringify({ ...save, version: 2, state }))).toBeNull();
+    values.set('foreign-horror-save-v1', JSON.stringify({ ...save, state }));
+    expect(loadRunSave()).toBeNull();
+    expect(SAVE_KEY).toBe('ma-giau-lac-save-v1');
+  });
+
+  it.each([false, true])('retains bridge=%s on retry while closing all five doors without mutating earned state', bridgeReleased => {
+    const state = createRunState();
+    state.bridgeReleased = bridgeReleased;
+    state.phase = 'dead';
+    state.completedLandmarks = ['well', 'communal-yard', 'pond'];
+    state.clues = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'];
+    state.checkpoint = 'pond';
+    state.seenCutscenes = ['cs1', 'cs6'];
+    state.doors = { ...state.doors, 'pond-house-rear': { open: true } };
+    for (const id of DOOR_IDS) state.doors[id].open = true;
+    state.ghost = { phase: 'caught', anchorId: 'pond-house' };
+    state.deathReason = 'Bị bắt.';
+    const before = structuredClone(state);
+
+    const retry = retryFromCheckpoint(state);
+
+    expect(retry.bridgeReleased).toBe(bridgeReleased);
+    expect(retry.doors).toEqual({
+      'village-gate': { open: false }, 'house-front': { open: false },
+      'pond-house-front': { open: false }, 'pond-house-room': { open: false },
+      'pond-house-rear': { open: false },
+    });
+    expect(retry.completedLandmarks).toEqual(before.completedLandmarks);
+    expect(retry.clues).toEqual(before.clues);
+    expect(retry.checkpoint).toBe('pond');
+    expect(retry.seenCutscenes).toEqual(['cs1', 'cs6']);
+    expect(retry.ghost).toEqual({ phase: 'hidden', anchorId: null });
+    expect(state).toEqual(before);
+    expect(retry.doors['pond-house-rear']).not.toBe(state.doors['pond-house-rear']);
+  });
+
+  it('does not release the bridge when collecting the pond clue or recording CS6', () => {
+    const state = createRunState();
+    state.phase = 'playing';
+    state.completedLandmarks = ['well', 'communal-yard'];
+    state.clues = ['clue-well-youngest', 'clue-yard-household'];
+    state.checkpoint = 'communal-yard';
+
+    const collected = collectStoryClue(state, 'clue-pond-brothers');
+    const seen = markCutsceneSeen(collected.state, 'cs6');
+
+    expect(collected.status).toBe('collected');
+    expect(collected.state.bridgeReleased).toBe(false);
+    expect(collected.state.checkpoint).toBe('pond');
+    expect(seen.seenCutscenes).toEqual(['cs6']);
+    expect(seen.bridgeReleased).toBe(false);
+    expect(state.bridgeReleased).toBe(false);
   });
 });

@@ -1,0 +1,323 @@
+{
+  "timestamp": "2026-12-01T16:42:55.757Z",
+  "task": "PRE30b / FREEZE7 actual earned route30",
+  "agent": "05 QA",
+  "status": "READY_FOR_REVIEW",
+  "behavior": "PASS",
+  "visual": {
+    "status": "NEEDS_VISUAL_FIX",
+    "issue": "QA27-A-01",
+    "severity": "P1",
+    "issueState": "OPEN",
+    "inspectedNativeImages": [
+      "30-cs6-current-a.png",
+      "30-cs6-current-b.png",
+      "30-cs6-current-c.png",
+      "30-cs6-a-off.png"
+    ],
+    "method": "Opened and visually inspected all four original PNGs using view_image after the single actual run; no images sent to Claude.",
+    "grip": "Grip separates clearly through pale sepia faces and black outline in A F-on and A-off.",
+    "pawl": "A small lighter face is present, but it still reads as a thin sliver among dark members rather than a separately readable latch/ratchet component linked to the bridge. The same limitation remains in F-on and F-off at native1280x800. Knowing the target location is still needed to identify it.",
+    "style": "The two contact surfaces remain sepia, not white emissive or yellow marker-like. Dark masses and graphic outlines remain. This is a scoped observation from four shots, not whole-scene certification.",
+    "otherOpen": [
+      "B partial doorway/floodline obstruction",
+      "C foreground post and path/shrine obstruction",
+      "fallback/state/replay-culling/weak-beam/whole-CS6/Gates outside this run"
+    ]
+  },
+  "cap": 1,
+  "browserRunCount": 1,
+  "start": {
+    "timestamp": "2026-12-01T16:35:57.702Z",
+    "wrapperPid": 13976,
+    "node": "C:\\Program Files\\nodejs\\node.exe",
+    "cwd": "C:\\Users\\phamt\\.codex\\worktrees\\b306\\game",
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "cs6-route\\.spec\\.ts$",
+      "--config=playwright.cam02-local.config.ts",
+      "--workers=1",
+      "--retries=0",
+      "--output=docs/qa/ma-giau-lac/cs6-repair/30-playwright-results"
+    ],
+    "freeze7Sha256": "4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a",
+    "cap": 1,
+    "pid": 28912,
+    "spawnedAt": "2026-12-01T16:35:57.711Z"
+  },
+  "end": {
+    "timestamp": "2026-12-01T16:40:14.359Z",
+    "pid": 28912,
+    "exitCode": 0,
+    "signal": null
+  },
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "cs6-route\\.spec\\.ts$",
+    "--config=playwright.cam02-local.config.ts",
+    "--workers=1",
+    "--retries=0",
+    "--output=docs/qa/ma-giau-lac/cs6-repair/30-playwright-results"
+  ],
+  "rawExit": 0,
+  "playwright": "1 passed (4.3m)",
+  "routeWallMs": 253425,
+  "runtimeFaults": [],
+  "freeze7": {
+    "path": "docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json",
+    "sha256": "4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a",
+    "references": 71,
+    "sources": 49,
+    "beforeSha256": "4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a",
+    "afterSha256": "4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a",
+    "beforeMismatches": [],
+    "afterMismatches": [],
+    "freshMismatches": []
+  },
+  "self": {
+    "path": "tests/e2e/ma-giau-lac/cs6-route.spec.ts",
+    "sha256": "f5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42",
+    "bytes": 26168,
+    "mtimeUnchangedSincePreparation": true
+  },
+  "oldArtifacts": {
+    "count": 89,
+    "prefixCounts": {
+      "19": 31,
+      "21": 18,
+      "23": 19,
+      "27": 21
+    },
+    "pathsetUnchanged": true,
+    "hashChanges": []
+  },
+  "captures": [
+    {
+      "shot": "A",
+      "file": "30-cs6-current-a.png",
+      "sha256": "394b901decaf59d259633c68e9b61c61557495ced16842b2bd8b9e07408821cc",
+      "nativeFrames": [
+        7361,
+        7369
+      ],
+      "phase": [
+        "playing",
+        "playing"
+      ],
+      "renderPositionBefore": [
+        -14.825606694295978,
+        1.6,
+        -15.68890974068524
+      ],
+      "renderPositionAfter": [
+        -14.825606694295978,
+        1.6,
+        -15.68890974068524
+      ],
+      "fixedDistance": 4.320612232204823e-10,
+      "torchBefore": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "torchAfter": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "lampIntensity": [
+        8.927130256929189,
+        8.422797768593826
+      ]
+    },
+    {
+      "shot": "B",
+      "file": "30-cs6-current-b.png",
+      "sha256": "18bd076ee50dd0a00fee402be2331d3e9c3c5d0d16ee41fd49fdeb0c32a4b42c",
+      "nativeFrames": [
+        7555,
+        7563
+      ],
+      "phase": [
+        "playing",
+        "playing"
+      ],
+      "renderPositionBefore": [
+        -18.610000016689302,
+        1.6,
+        -6.850000000000001
+      ],
+      "renderPositionAfter": [
+        -18.610000016689302,
+        1.6,
+        -6.850000000000001
+      ],
+      "fixedDistance": 3.1069902207089697e-10,
+      "torchBefore": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "torchAfter": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "lampIntensity": [
+        9.474791529904671,
+        8.780706166590411
+      ]
+    },
+    {
+      "shot": "C",
+      "file": "30-cs6-current-c.png",
+      "sha256": "7e1dbccc2a1a095b5fa2536db997bd0500ef9983e2882deef8c5a41bc5b242c9",
+      "nativeFrames": [
+        7808,
+        7816
+      ],
+      "phase": [
+        "playing",
+        "playing"
+      ],
+      "renderPositionBefore": [
+        -12.87893477947514,
+        1.9567869558950273,
+        -15.695360867685084
+      ],
+      "renderPositionAfter": [
+        -12.90765101217229,
+        1.9625302024344573,
+        -15.712590607303374
+      ],
+      "t": 0.31786955895027474,
+      "error": 2.9110293291727306e-16,
+      "torchBefore": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "torchAfter": {
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 420
+      },
+      "lampIntensity": [
+        9.57629957043989,
+        9.092106795534454
+      ]
+    },
+    {
+      "shot": "A-off",
+      "file": "30-cs6-a-off.png",
+      "sha256": "940987d139569ee4bee0826954a2ab48f43788198a835f18ba193ec2161a7cfc",
+      "nativeFrames": [
+        7981,
+        7984
+      ],
+      "phase": [
+        "paused",
+        "paused"
+      ],
+      "renderPositionBefore": [
+        -14.825606694295978,
+        1.6,
+        -15.68890974068524
+      ],
+      "renderPositionAfter": [
+        -14.825606694295978,
+        1.6,
+        -15.68890974068524
+      ],
+      "torchBefore": {
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0
+      },
+      "torchAfter": {
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0
+      },
+      "lampIntensity": [
+        9.2481209156648,
+        9.077283202924983
+      ]
+    }
+  ],
+  "earned": {
+    "checkpoint": "pond",
+    "clues": [
+      "paper-map",
+      "clue-well-youngest",
+      "clue-yard-household",
+      "clue-pond-brothers"
+    ],
+    "landmarks": [
+      "well",
+      "communal-yard",
+      "pond"
+    ],
+    "seen": [
+      "cs1",
+      "cs2",
+      "cs3",
+      "cs4",
+      "cs5",
+      "cs6"
+    ]
+  },
+  "movie": {
+    "finishedNaturally": true,
+    "cameraRestored": true,
+    "playerPositionDelta": [
+      0,
+      0.00256445598842836,
+      0
+    ],
+    "playerQuaternionDelta": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "replay": {
+    "aOffFramesAfterReplayStart": 2,
+    "aOffMillisecondsAfterReplayStart": 34,
+    "skippedPhase": "paused",
+    "skippedPointerLock": false,
+    "skipPoseDelta": [
+      0,
+      0,
+      0
+    ],
+    "pausedWPoseDelta": [
+      0,
+      0,
+      0
+    ],
+    "resumedInputBefore": {
+      "x": -14.79,
+      "y": 1.6,
+      "z": -14.64,
+      "yawDeg": 359,
+      "lookingAt": null
+    },
+    "resumedInputAfter": {
+      "x": -14.78,
+      "y": 1.6,
+      "z": -15.33,
+      "yawDeg": 359,
+      "lookingAt": null
+    },
+    "resumedMoveDistance": 0.6900724599634442
+  },
+  "scope": "No runtime/config/source edits during run. No forced save, scene edits, forced torch, seek, seed or rerun. No repeat of earlier unit/type/UI/build stages. PRE32 readonly RAM measurements do not change this source or substitute for images.",
+  "testStopWrite": true,
+  "reportStopWriteAfterHandoff": true
+}

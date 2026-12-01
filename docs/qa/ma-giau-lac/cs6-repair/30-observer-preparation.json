@@ -1,0 +1,77 @@
+{
+  "timestamp": "2026-12-01T16:32:29.231Z",
+  "phase": "PRE30b prepared; browser NOT RUN",
+  "proposalSha256": "0d2ea44013f3ef5697db1fc11914cae37101ee76396c44a211b5cde5c767b2bf",
+  "reviewSha256": "51168fa82dea1b151abe45cdfdbda4c4720d6bd25814f634a935eca370a2e899",
+  "testShaBefore": "d0a12c51a0e27c246d44526e8f83e81bbbbea7d4ac596cef7e18991d535c9bce",
+  "testShaAfter": "f5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42",
+  "testBytesBefore": 26168,
+  "testBytesAfter": 26168,
+  "testMtimeAfter": "2026-12-01T16:30:58.158Z",
+  "reference": "docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json",
+  "referenceExistsAtPreparation": false,
+  "expectedReferenceCount": 71,
+  "expectedSourceCount": 49,
+  "changedLines": [
+    {
+      "line": 10,
+      "before": "const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/28-freeze6-before-manifest.json';",
+      "after": "const REFERENCE = 'docs/coordination/narrative-campaign/mgl-cam-02/31-freeze7-before-manifest.json';"
+    },
+    {
+      "line": 12,
+      "before": "const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `27-${name}.json`), JSON.stringify(value, null, 2));",
+      "after": "const write = (name: string, value: unknown) => fs.writeFileSync(path.join(QA, `30-${name}.json`), JSON.stringify(value, null, 2));"
+    },
+    {
+      "line": 287,
+      "before": "      const file = `27-cs6-current-${shot.toLowerCase()}.png`;",
+      "after": "      const file = `30-cs6-current-${shot.toLowerCase()}.png`;"
+    },
+    {
+      "line": 381,
+      "before": "    const offFile = '27-cs6-a-off.png';",
+      "after": "    const offFile = '30-cs6-a-off.png';"
+    },
+    {
+      "line": 438,
+      "before": "    try { await page.screenshot({ path: path.join(QA, '27-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }",
+      "after": "    try { await page.screenshot({ path: path.join(QA, '30-route-failure.png') }); } catch (imageError) { result.imageError = String(imageError); }"
+    }
+  ],
+  "byteIdenticalAfterReversingAuthorizedReplacements": true,
+  "syntaxCommand": [
+    "node",
+    "--experimental-strip-types",
+    "--check",
+    "tests/e2e/ma-giau-lac/cs6-route.spec.ts"
+  ],
+  "syntaxExit": 0,
+  "syntaxStdout": "",
+  "syntaxStderr": "",
+  "previousArtifactCount": 89,
+  "previousArtifactPrefixCounts": {
+    "19": 31,
+    "21": 18,
+    "23": 19,
+    "27": 21
+  },
+  "previousArtifactChanges": [],
+  "unexpectedReferenceChanges": [],
+  "browserRuns30": 0,
+  "testStopWrite": true,
+  "awaitRootFreezeCommand": true,
+  "recovery": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "reason": "Git no-index diff returned expected1 but wrapper rejected LF/CRLF warnings after SELF write; exact readback then no second SELF write."
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "reason": "An extra TypeScript module API syntax attempt failed because ScriptTarget was undefined; saved raw error. Native Node --experimental-strip-types --check completed Exit0. No browser/test stage was executed."
+    }
+  ],
+  "scope": "Only four artifact prefixes27->30 and REFERENCE28-freeze6->31-freeze7. All route/Resume/profile/atomic/end/replay-F-off/pauseSkip/savepose/input logic kept byte-for-byte. No browser, unit/full test, typecheck, UI checker, build or prior stage rerun."
+}

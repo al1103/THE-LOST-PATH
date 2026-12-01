@@ -1,0 +1,7234 @@
+[
+  {
+    "label": "skip-cs1",
+    "wallMs": 1960,
+    "telemetry": null,
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7,
+      "nativeNow": 1955.800000000745,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.034527427102791,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": 0,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          0,
+          1.6,
+          4.4
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -0.5506231507775913,
+          0.7897369934382598,
+          1.8393145341446495
+        ],
+        "quaternion": [
+          -0.03459358323303114,
+          0.34002867424793687,
+          0.012517686680731636,
+          0.939695212400517
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      ""
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 9279,
+    "telemetry": {
+      "x": -0.65,
+      "y": 1.6,
+      "z": 2.06,
+      "yawDeg": 1,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 290,
+      "nativeNow": 9317.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.482183078630277,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": 0,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.6530696065588874,
+          1.5999825344821312,
+          2.060708066015885
+        ],
+        "quaternion": [
+          0,
+          0.008999878500492069,
+          0,
+          0.9999595002733742
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.6530696065588874,
+          1.5999825344821312,
+          2.060708066015885
+        ],
+        "quaternion": [
+          0,
+          0.008999878500492069,
+          0,
+          0.9999595002733742
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      "DEV: x=-0.65 y=1.60 z=2.06 yaw=1°"
+    ]
+  },
+  {
+    "label": "arrived:-0.65,1.6",
+    "wallMs": 14126,
+    "telemetry": {
+      "x": -0.7,
+      "y": 1.6,
+      "z": 2.02,
+      "yawDeg": -30,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 492,
+      "nativeNow": 14162.300000000745,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.94390377734537,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": 0,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.7038550097933804,
+          1.6000000597967852,
+          2.0228496616431797
+        ],
+        "quaternion": [
+          0,
+          -0.2590128163989719,
+          0,
+          0.9658738845941909
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.7038550097933804,
+          1.6000000597967852,
+          2.0228496616431797
+        ],
+        "quaternion": [
+          0,
+          -0.2590128163989719,
+          0,
+          0.9658738845941909
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.",
+      "",
+      "DEV: x=-0.70 y=1.60 z=2.02 yaw=-30°"
+    ]
+  },
+  {
+    "label": "earned:paper-map",
+    "wallMs": 16410,
+    "telemetry": {
+      "x": -0.7,
+      "y": 1.6,
+      "z": 2.02,
+      "yawDeg": 31,
+      "lookingAt": "map-note"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 588,
+      "nativeNow": 16444.699999999255,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.328008829805825,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -30.8251293780383,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.7038550097933804,
+          1.6,
+          2.0228496616431797
+        ],
+        "quaternion": [
+          -0.25592519513362355,
+          0.2599251844669654,
+          0.0716566526807126,
+          0.928335347329954
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.7038550097933804,
+          1.6,
+          2.0228496616431797
+        ],
+        "quaternion": [
+          -0.25592519513362355,
+          0.2599251844669654,
+          0.0716566526807126,
+          0.928335347329954
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh."
+    ]
+  },
+  {
+    "label": "arrived:0,0.4",
+    "wallMs": 21955,
+    "telemetry": {
+      "x": -0.04,
+      "y": 1.6,
+      "z": 0.72,
+      "yawDeg": -6,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": false
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 815,
+      "nativeNow": 21993.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.66032674330923,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.03716200170692024,
+          1.6000005934048156,
+          0.7187489666653049
+        ],
+        "quaternion": [
+          -1.0394271949645909e-16,
+          -0.05197656850149623,
+          -5.4098984148157295e-18,
+          0.9986483046232089
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.03716200170692024,
+          1.6000005934048156,
+          0.7187489666653049
+        ],
+        "quaternion": [
+          -1.0394271949645909e-16,
+          -0.05197656850149623,
+          -5.4098984148157295e-18,
+          0.9986483046232089
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-0.04 y=1.60 z=0.72 yaw=-6° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "arrived:0,-2.8",
+    "wallMs": 25558,
+    "telemetry": {
+      "x": -0.04,
+      "y": 1.6,
+      "z": -2.43,
+      "yawDeg": 0,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 966,
+      "nativeNow": 25594.699999999255,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.001636600205835,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.04346279750638819,
+          1.6000003179165545,
+          -2.431644732536783
+        ],
+        "quaternion": [
+          -1.0408335651690848e-16,
+          0.0009999998333334067,
+          1.040833912113813e-19,
+          0.9999995000000417
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.04346279750638819,
+          1.6000003179165545,
+          -2.431644732536783
+        ],
+        "quaternion": [
+          -1.0408335651690848e-16,
+          0.0009999998333334067,
+          1.040833912113813e-19,
+          0.9999995000000417
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "DEV: x=-0.04 y=1.60 z=-2.43 yaw=0°"
+    ]
+  },
+  {
+    "label": "skip-cs2",
+    "wallMs": 41440,
+    "telemetry": {
+      "x": -5.43,
+      "y": 1.6,
+      "z": -3.15,
+      "yawDeg": 91,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1499,
+      "nativeNow": 41476.099999997765,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.95729986385853,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -6.607108934331758,
+          1.5964429213047275,
+          -3.126048601183327
+        ],
+        "quaternion": [
+          -7.281368762234532e-17,
+          0.7145635326525913,
+          7.43742081101622e-17,
+          0.6995705524127277
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          0.611145067046882,
+          1.8272899500545305,
+          -11.378622192800044
+        ],
+        "quaternion": [
+          -0.03057458056405005,
+          0.8940937757954466,
+          0.06177125401828742,
+          0.4425447178355904
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "Giếng đá phủ rêu, miệng giếng tối đen như nuốt hết ánh đèn."
+    ]
+  },
+  {
+    "label": "arrived:-7.8,-3.1",
+    "wallMs": 43513,
+    "telemetry": {
+      "x": -7.57,
+      "y": 1.6,
+      "z": -3.11,
+      "yawDeg": 91,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [],
+        "clues": [
+          "paper-map"
+        ],
+        "checkpoint": "gate",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-shaft"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1582,
+      "nativeNow": 43550.599999997765,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.74294748172259,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -7.568172848723045,
+          1.6000001721352433,
+          -3.1056674614971596
+        ],
+        "quaternion": [
+          -7.281368762234532e-17,
+          0.7145635326525913,
+          7.43742081101622e-17,
+          0.6995705524127277
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -7.568172848723045,
+          1.6000001721352433,
+          -3.1056674614971596
+        ],
+        "quaternion": [
+          -7.281368762234532e-17,
+          0.7145635326525913,
+          7.43742081101622e-17,
+          0.6995705524127277
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới giếng đá cuối ngõ.",
+      "",
+      "DEV: x=-7.57 y=1.60 z=-3.11 yaw=91°"
+    ]
+  },
+  {
+    "label": "earned:clue-well-youngest",
+    "wallMs": 45367,
+    "telemetry": {
+      "x": -7.57,
+      "y": 1.6,
+      "z": -3.11,
+      "yawDeg": 90,
+      "lookingAt": "level02-well-paper"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 1657,
+      "nativeNow": 45402.89999999851,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.901650599362084,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -31.971044968299946,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -7.568172848723045,
+          1.6,
+          -3.1056674614971596
+        ],
+        "quaternion": [
+          -0.1940306275867294,
+          0.6822078744696372,
+          0.19543341951320323,
+          0.6773110881325478
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -7.568172848723045,
+          1.6,
+          -3.1056674614971596
+        ],
+        "quaternion": [
+          -0.1940306275867294,
+          0.6822078744696372,
+          0.19543341951320323,
+          0.6773110881325478
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Mảnh giấy dó nhét dưới gờ giếng",
+      "Cò là em út. Nó vẫn đợi người đi tìm."
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 69038,
+    "telemetry": {
+      "x": -1.7,
+      "y": 1.6,
+      "z": -2.65,
+      "yawDeg": 271,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2177,
+      "nativeNow": 69210.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.091035513185773,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -1.7014422960129416,
+          1.6000000000232613,
+          -2.6534050737884525
+        ],
+        "quaternion": [
+          7.453448496563796e-17,
+          0.6979941905589166,
+          7.264961450747891e-17,
+          -0.7161034212639978
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -1.7014422960129416,
+          1.6000000000232613,
+          -2.6534050737884525
+        ],
+        "quaternion": [
+          7.453448496563796e-17,
+          0.6979941905589166,
+          7.264961450747891e-17,
+          -0.7161034212639978
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-1.70 y=1.60 z=-2.65 yaw=271° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "arrived:0,-2.6",
+    "wallMs": 72256,
+    "telemetry": {
+      "x": -0.34,
+      "y": 1.6,
+      "z": -2.82,
+      "yawDeg": 240,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2284,
+      "nativeNow": 72294.89999999851,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.672127277859706,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.3361805165623886,
+          1.5999999880742681,
+          -2.8174270501183853
+        ],
+        "quaternion": [
+          5.218630086165453e-17,
+          0.8652218400165267,
+          9.005523826827108e-17,
+          -0.5013892375773694
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -0.3361805165623886,
+          1.5999999880742681,
+          -2.8174270501183853
+        ],
+        "quaternion": [
+          5.218630086165453e-17,
+          0.8652218400165267,
+          9.005523826827108e-17,
+          -0.5013892375773694
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=-0.34 y=1.60 z=-2.82 yaw=240° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 82546,
+    "telemetry": {
+      "x": 1.11,
+      "y": 1.6,
+      "z": -2.73,
+      "yawDeg": 269,
+      "lookingAt": "village-gate"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "well-trough"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2449,
+      "nativeNow": 82691.39999999851,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.20685157338372,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          1.1076553381197511,
+          1.6000000013126001,
+          -2.732755986361436
+        ],
+        "quaternion": [
+          7.314077226929842e-17,
+          0.7114733527908459,
+          7.405257165709257e-17,
+          -0.7027130767735523
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          1.1076553381197511,
+          1.6000000013126001,
+          -2.732755986361436
+        ],
+        "quaternion": [
+          7.314077226929842e-17,
+          0.7114733527908459,
+          7.405257165709257e-17,
+          -0.7027130767735523
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "Cổng phên tre đầu xóm",
+      "DEV: x=1.11 y=1.60 z=-2.73 yaw=269° · nhìn: village-gate"
+    ]
+  },
+  {
+    "label": "skip-cs3",
+    "wallMs": 94131,
+    "telemetry": {
+      "x": 11.87,
+      "y": 1.6,
+      "z": -2.8,
+      "yawDeg": 263,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2884,
+      "nativeNow": 94171.39999999851,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.949476304292881,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          12.611248922995276,
+          1.6059200370696516,
+          -2.706339498705555
+        ],
+        "quaternion": [
+          6.895933639965817e-17,
+          0.7490272571066546,
+          7.796131002296577e-17,
+          -0.66253918232153
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          11.02115266330735,
+          1.606229528954404,
+          -1.7026255960885275
+        ],
+        "quaternion": [
+          -0.06083226700518319,
+          -0.2349225648351997,
+          -0.014732906740089745,
+          0.9699967862221242
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "Sân đình vắng ngắt, mái ngói im lìm che một khoảng tối không người."
+    ]
+  },
+  {
+    "label": "arrived:13.4,-2.6",
+    "wallMs": 95984,
+    "telemetry": {
+      "x": 13.14,
+      "y": 1.6,
+      "z": -2.64,
+      "yawDeg": 263,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 2961,
+      "nativeNow": 96022.89999999851,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.511585552324723,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.141016298339398,
+          1.6000005468710923,
+          -2.6411761223277153
+        ],
+        "quaternion": [
+          6.895933639965817e-17,
+          0.7490272571066546,
+          7.796131002296577e-17,
+          -0.66253918232153
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.141016298339398,
+          1.6000005468710923,
+          -2.6411761223277153
+        ],
+        "quaternion": [
+          6.895933639965817e-17,
+          0.7490272571066546,
+          7.796131002296577e-17,
+          -0.66253918232153
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=13.14 y=1.60 z=-2.64 yaw=263°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 108975,
+    "telemetry": {
+      "x": 15.22,
+      "y": 1.6,
+      "z": -2.81,
+      "yawDeg": 270,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3143,
+      "nativeNow": 109126.19999999925,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.5367491502122,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.221294188145283,
+          1.5999999998767949,
+          -2.807416179764913
+        ],
+        "quaternion": [
+          7.373084603119274e-17,
+          0.7058289411154491,
+          7.346508205060926e-17,
+          -0.7083823161851542
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.221294188145283,
+          1.5999999998767949,
+          -2.807416179764913
+        ],
+        "quaternion": [
+          7.373084603119274e-17,
+          0.7058289411154491,
+          7.346508205060926e-17,
+          -0.7083823161851542
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=15.22 y=1.60 z=-2.81 yaw=270°"
+    ]
+  },
+  {
+    "label": "arrived:16,-2.8",
+    "wallMs": 115377,
+    "telemetry": {
+      "x": 15.9,
+      "y": 1.6,
+      "z": -3,
+      "yawDeg": 220,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest"
+        ],
+        "checkpoint": "well",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3266,
+      "nativeNow": 115608.30000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.829086960815001,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.1927080055488189e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.902709968833998,
+          1.6,
+          -3.001249844613031
+        ],
+        "quaternion": [
+          3.5514282635437097e-17,
+          0.9399871534567537,
+          9.783706693308265e-17,
+          -0.34120983475900796
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.902709968833998,
+          1.6,
+          -3.001249844613031
+        ],
+        "quaternion": [
+          3.5514282635437097e-17,
+          0.9399871534567537,
+          9.783706693308265e-17,
+          -0.34120983475900796
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.",
+      "",
+      "DEV: x=15.90 y=1.60 z=-3.00 yaw=220°"
+    ]
+  },
+  {
+    "label": "earned:clue-yard-household",
+    "wallMs": 121335,
+    "telemetry": {
+      "x": 15.9,
+      "y": 1.6,
+      "z": -3,
+      "yawDeg": 355,
+      "lookingAt": "level03-yard-notice"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3400,
+      "nativeNow": 121372,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.497871536882704,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -7.2192682186483905,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.902709968833998,
+          1.6,
+          -3.001249844613031
+        ],
+        "quaternion": [
+          0.06288704500414714,
+          0.04748030816892294,
+          0.002995223143783063,
+          -0.9968860860425074
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.902709968833998,
+          1.6,
+          -3.001249844613031
+        ],
+        "quaternion": [
+          0.06288704500414714,
+          0.04748030816892294,
+          0.002995223143783063,
+          -0.9968860860425074
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "Tờ tìm trẻ dán dưới hiên đình",
+      "Cò thuộc nhà họ Trần, ở bên ao. Tờ tìm trẻ vẫn còn đó."
+    ]
+  },
+  {
+    "label": "arrived:13.4,-4.4",
+    "wallMs": 127517,
+    "telemetry": {
+      "x": 13.66,
+      "y": 1.6,
+      "z": -4.24,
+      "yawDeg": 421,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3580,
+      "nativeNow": 127757,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.50058025332327,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.65848126190107,
+          1.6,
+          -4.238905453164171
+        ],
+        "quaternion": [
+          1.3144867025998522e-16,
+          -0.5084702834699732,
+          -7.76208697063311e-17,
+          -0.8610795380381333
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.65848126190107,
+          1.6,
+          -4.238905453164171
+        ],
+        "quaternion": [
+          1.3144867025998522e-16,
+          -0.5084702834699732,
+          -7.76208697063311e-17,
+          -0.8610795380381333
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.66 y=1.60 z=-4.24 yaw=421°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 137089,
+    "telemetry": {
+      "x": 13.61,
+      "y": 1.6,
+      "z": -4.45,
+      "yawDeg": 364,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 3826,
+      "nativeNow": 137127.09999999776,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.591568000027452,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.611546851325238,
+          1.6,
+          -4.4519245080303165
+        ],
+        "quaternion": [
+          1.525803806663619e-16,
+          -0.03140218318505692,
+          -4.79372118438773e-18,
+          -0.9995068298372013
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.611546851325238,
+          1.6,
+          -4.4519245080303165
+        ],
+        "quaternion": [
+          1.525803806663619e-16,
+          -0.03140218318505692,
+          -4.79372118438773e-18,
+          -0.9995068298372013
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.61 y=1.60 z=-4.45 yaw=364°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-2",
+    "wallMs": 141567,
+    "telemetry": {
+      "x": 13.61,
+      "y": 1.6,
+      "z": -4.45,
+      "yawDeg": 364,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4009,
+      "nativeNow": 141603.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.201371726240236,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.611546851325238,
+          1.6,
+          -4.452480500495081
+        ],
+        "quaternion": [
+          1.525803806663619e-16,
+          -0.03140218318505692,
+          -4.79372118438773e-18,
+          -0.9995068298372013
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.611546851325238,
+          1.6,
+          -4.452480500495081
+        ],
+        "quaternion": [
+          1.525803806663619e-16,
+          -0.03140218318505692,
+          -4.79372118438773e-18,
+          -0.9995068298372013
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.61 y=1.60 z=-4.45 yaw=364°"
+    ]
+  },
+  {
+    "label": "arrived:13.4,-8.5",
+    "wallMs": 147091,
+    "telemetry": {
+      "x": 13.56,
+      "y": 1.6,
+      "z": -8.22,
+      "yawDeg": 385,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4231,
+      "nativeNow": 147142.59999999776,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.368178707882244,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.558145387209619,
+          1.5999998158962168,
+          -8.224834486408898
+        ],
+        "quaternion": [
+          1.4909499889735918e-16,
+          -0.2147221607876781,
+          -3.2778554435514963e-17,
+          -0.9766751730573837
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          13.558145387209619,
+          1.5999998158962168,
+          -8.224834486408898
+        ],
+        "quaternion": [
+          1.4909499889735918e-16,
+          -0.2147221607876781,
+          -3.2778554435514963e-17,
+          -0.9766751730573837
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=13.56 y=1.60 z=-8.22 yaw=385°"
+    ]
+  },
+  {
+    "label": "arrived:15,-10.5",
+    "wallMs": 151370,
+    "telemetry": {
+      "x": 14.85,
+      "y": 1.6,
+      "z": -10.22,
+      "yawDeg": 330,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "exposed",
+          "anchorId": "yard-column-west"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4408,
+      "nativeNow": 151404.19999999925,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.375930225576258,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          14.850692230945782,
+          1.6000002665433952,
+          -10.222782968976546
+        ],
+        "quaternion": [
+          1.4734311263726113e-16,
+          0.2615161194652001,
+          3.992191735687213e-17,
+          -0.965199108609132
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          14.850692230945782,
+          1.6000002665433952,
+          -10.222782968976546
+        ],
+        "quaternion": [
+          1.4734311263726113e-16,
+          0.2615161194652001,
+          3.992191735687213e-17,
+          -0.965199108609132
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=14.85 y=1.60 z=-10.22 yaw=330°"
+    ]
+  },
+  {
+    "label": "skip-cs4",
+    "wallMs": 152962,
+    "telemetry": {
+      "x": 14.85,
+      "y": 1.6,
+      "z": -10.22,
+      "yawDeg": 322,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4476,
+      "nativeNow": 152995.09999999776,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.793395041683208,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          15.315585847717381,
+          1.6023288342935698,
+          -10.808154710253014
+        ],
+        "quaternion": [
+          1.4413981498854598e-16,
+          0.3293288202632231,
+          5.0273910352719636e-17,
+          -0.9442152975587896
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          16.32091886332171,
+          1.415,
+          -12.646054091118856
+        ],
+        "quaternion": [
+          -0.27684234657540435,
+          0.36667167983918764,
+          0.11526142674844607,
+          0.8806957464700533
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "Ngõ sau đình hẹp và rợn, cỏ dại mọc lút cả lối mòn cũ."
+    ]
+  },
+  {
+    "label": "arrived:16.4,-12.2",
+    "wallMs": 155069,
+    "telemetry": {
+      "x": 16.21,
+      "y": 1.6,
+      "z": -11.94,
+      "yawDeg": 322,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4568,
+      "nativeNow": 155106,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.440961135728186,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.212336976644043,
+          1.6000012505572887,
+          -11.93730071461584
+        ],
+        "quaternion": [
+          1.4413981498854598e-16,
+          0.3293288202632231,
+          5.0273910352719636e-17,
+          -0.9442152975587896
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.212336976644043,
+          1.6000012505572887,
+          -11.93730071461584
+        ],
+        "quaternion": [
+          1.4413981498854598e-16,
+          0.3293288202632231,
+          5.0273910352719636e-17,
+          -0.9442152975587896
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.21 y=1.60 z=-11.94 yaw=322°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-1",
+    "wallMs": 161449,
+    "telemetry": {
+      "x": 16.41,
+      "y": 1.6,
+      "z": -12.15,
+      "yawDeg": 359,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 4848,
+      "nativeNow": 161481.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.490825822308414,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.41414966554017,
+          1.5999762318167647,
+          -12.15015510851494
+        ],
+        "quaternion": [
+          1.526486423287372e-16,
+          0.009592506472731818,
+          1.4643504631102477e-18,
+          -0.9999539908513644
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.41414966554017,
+          1.5999762318167647,
+          -12.15015510851494
+        ],
+        "quaternion": [
+          1.526486423287372e-16,
+          0.009592506472731818,
+          1.4643504631102477e-18,
+          -0.9999539908513644
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.41 y=1.60 z=-12.15 yaw=359°"
+    ]
+  },
+  {
+    "label": "corrective-strafe-2",
+    "wallMs": 170682,
+    "telemetry": {
+      "x": 16.39,
+      "y": 1.6,
+      "z": -12.17,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 5250,
+      "nativeNow": 170716.19999999925,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.99203869937253,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.39246892069854,
+          1.5999812007764773,
+          -12.167444997752476
+        ],
+        "quaternion": [
+          1.5265522354220477e-16,
+          -0.0024073440849872924,
+          -3.6749471431035987e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.39246892069854,
+          1.5999812007764773,
+          -12.167444997752476
+        ],
+        "quaternion": [
+          1.5265522354220477e-16,
+          -0.0024073440849872924,
+          -3.6749471431035987e-19,
+          -0.9999971023430301
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.39 y=1.60 z=-12.17 yaw=360°"
+    ]
+  },
+  {
+    "label": "arrived:16.4,-15.3",
+    "wallMs": 179622,
+    "telemetry": {
+      "x": 16.53,
+      "y": 1.6,
+      "z": -14.99,
+      "yawDeg": 415,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 5510,
+      "nativeNow": 179655.3999999985,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.378406238466155,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.528516142891316,
+          1.5999998979478518,
+          -14.99405889518844
+        ],
+        "quaternion": [
+          1.3530545815154638e-16,
+          -0.46302702694449416,
+          -7.068369912140764e-17,
+          -0.8863441613272706
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          16.528516142891316,
+          1.5999998979478518,
+          -14.99405889518844
+        ],
+        "quaternion": [
+          1.3530545815154638e-16,
+          -0.46302702694449416,
+          -7.068369912140764e-17,
+          -0.8863441613272706
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=16.53 y=1.60 z=-14.99 yaw=415°"
+    ]
+  },
+  {
+    "label": "arrived:0,-15.3",
+    "wallMs": 193871,
+    "telemetry": {
+      "x": 0.35,
+      "y": 1.6,
+      "z": -15.25,
+      "yawDeg": 449,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6033,
+      "nativeNow": 193915.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.73010926178725,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          0.3526621214207935,
+          1.5999995921389136,
+          -15.252597485098834
+        ],
+        "quaternion": [
+          1.0880296069785342e-16,
+          -0.7014339050599658,
+          -1.0707785985191764e-16,
+          -0.7127345065536864
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          0.3526621214207935,
+          1.5999995921389136,
+          -15.252597485098834
+        ],
+        "quaternion": [
+          1.0880296069785342e-16,
+          -0.7014339050599658,
+          -1.0707785985191764e-16,
+          -0.7127345065536864
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=0.35 y=1.60 z=-15.25 yaw=449°"
+    ]
+  },
+  {
+    "label": "arrived:-12.9,-15.3",
+    "wallMs": 206660,
+    "telemetry": {
+      "x": -12.51,
+      "y": 1.6,
+      "z": -15.3,
+      "yawDeg": 452,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6463,
+      "nativeNow": 206697.8999999985,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.711933201356336,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -12.513098319291217,
+          1.5999994800147617,
+          -15.303443605064263
+        ],
+        "quaternion": [
+          1.0609229388706152e-16,
+          -0.7190312250233638,
+          -1.0976419044873844e-16,
+          -0.6949777675878566
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -12.513098319291217,
+          1.5999994800147617,
+          -15.303443605064263
+        ],
+        "quaternion": [
+          1.0609229388706152e-16,
+          -0.7190312250233638,
+          -1.0976419044873844e-16,
+          -0.6949777675878566
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-12.51 y=1.60 z=-15.30 yaw=452°"
+    ]
+  },
+  {
+    "label": "arrived:-13.1,-13.9",
+    "wallMs": 209709,
+    "telemetry": {
+      "x": -12.97,
+      "y": 1.6,
+      "z": -14.22,
+      "yawDeg": 517,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6577,
+      "nativeNow": 209746.3999999985,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.355403069237708,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -12.971272597540294,
+          1.6000000473618914,
+          -14.222105688060081
+        ],
+        "quaternion": [
+          3.038619309961426e-17,
+          -0.9799892252256244,
+          -1.4960090773788277e-16,
+          -0.1990505424300083
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -12.971272597540294,
+          1.6000000473618914,
+          -14.222105688060081
+        ],
+        "quaternion": [
+          3.038619309961426e-17,
+          -0.9799892252256244,
+          -1.4960090773788277e-16,
+          -0.1990505424300083
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-12.97 y=1.60 z=-14.22 yaw=517°"
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-13.6",
+    "wallMs": 212449,
+    "telemetry": {
+      "x": -14.54,
+      "y": 1.6,
+      "z": -13.69,
+      "yawDeg": 469,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "approaching",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6690,
+      "nativeNow": 212484.5,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.942119533578248,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.538373139861564,
+          1.6000006802203954,
+          -13.68880219111275
+        ],
+        "quaternion": [
+          8.88707950272121e-17,
+          -0.8130706253871377,
+          -1.2411983773078664e-16,
+          -0.5821650608998867
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.538373139861564,
+          1.6000006802203954,
+          -13.68880219111275
+        ],
+        "quaternion": [
+          8.88707950272121e-17,
+          -0.8130706253871377,
+          -1.2411983773078664e-16,
+          -0.5821650608998867
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-14.54 y=1.60 z=-13.69 yaw=469°"
+    ]
+  },
+  {
+    "label": "skip-cs5",
+    "wallMs": 215021,
+    "telemetry": {
+      "x": -14.54,
+      "y": 1.6,
+      "z": -13.69,
+      "yawDeg": 530,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6792,
+      "nativeNow": 215060.09999999776,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.427741436571539,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.564934081236261,
+          1.5987804640189605,
+          -13.531022229161653
+        ],
+        "quaternion": [
+          1.271505220795431e-17,
+          -0.9965251532686874,
+          -1.5212521084433885e-16,
+          -0.083292370015621
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -16.961003922770402,
+          1.8270078455408003,
+          -6.836287955868801
+        ],
+        "quaternion": [
+          -0.07432633147489744,
+          0.2640160981585714,
+          0.020410508494993127,
+          0.9614335689508573
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "Căn nhà bên ao đóng cửa im lìm, như còn ai đó ở trong."
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-12.1",
+    "wallMs": 217228,
+    "telemetry": {
+      "x": -14.79,
+      "y": 1.6,
+      "z": -12.21,
+      "yawDeg": 530,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6877,
+      "nativeNow": 217269,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.581504340799754,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.78655857606673,
+          1.600000879581824,
+          -12.214506226641754
+        ],
+        "quaternion": [
+          1.271505220795431e-17,
+          -0.9965251532686874,
+          -1.5212521084433885e-16,
+          -0.083292370015621
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.78655857606673,
+          1.600000879581824,
+          -12.214506226641754
+        ],
+        "quaternion": [
+          1.271505220795431e-17,
+          -0.9965251532686874,
+          -1.5212521084433885e-16,
+          -0.083292370015621
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-14.79 y=1.60 z=-12.21 yaw=530°"
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-11.5",
+    "wallMs": 219153,
+    "telemetry": {
+      "x": -14.79,
+      "y": 1.6,
+      "z": -11.52,
+      "yawDeg": 540,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 6952,
+      "nativeNow": 219193.69999999925,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.884269650999396,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.789874850459674,
+          1.5999998413697336,
+          -11.520434149171315
+        ],
+        "quaternion": [
+          3.646910445166417e-19,
+          -0.999997146387718,
+          -1.5265523026587592e-16,
+          -0.0023889781122770977
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.789874850459674,
+          1.5999998413697336,
+          -11.520434149171315
+        ],
+        "quaternion": [
+          3.646910445166417e-19,
+          -0.999997146387718,
+          -1.5265523026587592e-16,
+          -0.0023889781122770977
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-14.79 y=1.60 z=-11.52 yaw=540°"
+    ]
+  },
+  {
+    "label": "arrived:-15.5,-11.5",
+    "wallMs": 222247,
+    "telemetry": {
+      "x": -15.43,
+      "y": 1.6,
+      "z": -11.51,
+      "yawDeg": 451,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household"
+        ],
+        "checkpoint": "communal-yard",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7076,
+      "nativeNow": 222285.30000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.51900489947658,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.7493050748049344e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -15.430359562893212,
+          1.5999998218754645,
+          -11.5063294429053
+        ],
+        "quaternion": [
+          1.0674896542268892e-16,
+          -0.7148484409137704,
+          -1.0912566475523125e-16,
+          -0.6992794194906294
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -15.430359562893212,
+          1.5999998218754645,
+          -11.5063294429053
+        ],
+        "quaternion": [
+          1.0674896542268892e-16,
+          -0.7148484409137704,
+          -1.0912566475523125e-16,
+          -0.6992794194906294
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Tới căn nhà bên ao, tìm lời nhắn trong gian trong.",
+      "",
+      "DEV: x=-15.43 y=1.60 z=-11.51 yaw=451°"
+    ]
+  },
+  {
+    "label": "earned:clue-pond-brothers",
+    "wallMs": 224000,
+    "telemetry": {
+      "x": -15.43,
+      "y": 1.6,
+      "z": -11.51,
+      "yawDeg": 459,
+      "lookingAt": "level05-pond-house-letter"
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7147,
+      "nativeNow": 224037.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.344565894586358,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -30.825129378038305,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -15.430359562893212,
+          1.6,
+          -11.5063294429053
+        ],
+        "quaternion": [
+          0.17331463807852776,
+          -0.730844531016227,
+          -0.20148056384003035,
+          -0.6286762999398686
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -15.430359562893212,
+          1.6,
+          -11.5063294429053
+        ],
+        "quaternion": [
+          0.17331463807852776,
+          -0.730844531016227,
+          -0.20148056384003035,
+          -0.6286762999398686
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "Mảnh giấy dó trên phản",
+      "Văn Lộc là anh, Văn Lâm là em. Cò là em út nhà họ Trần."
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-11.5",
+    "wallMs": 230075,
+    "telemetry": {
+      "x": -14.9,
+      "y": 1.6,
+      "z": -11.5,
+      "yawDeg": 269,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7391,
+      "nativeNow": 230121,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.904717561962254,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.8963698611529,
+          1.600000224870094,
+          -11.496508809765325
+        ],
+        "quaternion": [
+          1.1180803815664747e-16,
+          0.7135782872312719,
+          1.1388321262628157e-16,
+          -0.7005754977103356
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.8963698611529,
+          1.600000224870094,
+          -11.496508809765325
+        ],
+        "quaternion": [
+          1.1180803815664747e-16,
+          0.7135782872312719,
+          1.1388321262628157e-16,
+          -0.7005754977103356
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "DEV: x=-14.90 y=1.60 z=-11.50 yaw=269°"
+    ]
+  },
+  {
+    "label": "arrived:-14.8,-13.6",
+    "wallMs": 234427,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -13.52,
+      "yawDeg": 357,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7561,
+      "nativeNow": 234472.30000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.812975906681087,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.7965914732615,
+          1.6000001457463513,
+          -13.523494499628477
+        ],
+        "quaternion": [
+          1.5954630093817125e-16,
+          0.024590174730964882,
+          3.924458111344233e-18,
+          -0.999697615935289
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.7965914732615,
+          1.6000001457463513,
+          -13.523494499628477
+        ],
+        "quaternion": [
+          1.5954630093817125e-16,
+          0.024590174730964882,
+          3.924458111344233e-18,
+          -0.999697615935289
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "DEV: x=-14.80 y=1.60 z=-13.52 yaw=357°"
+    ]
+  },
+  {
+    "label": "pond-earned-before-level06",
+    "wallMs": 234530,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -13.52,
+      "yawDeg": 357,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "warning",
+          "anchorId": "pond-house-porch"
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7565,
+      "nativeNow": 234566.19999999925,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.858835668597623,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.7965914732615,
+          1.6000000243995824,
+          -13.523494499628477
+        ],
+        "quaternion": [
+          1.5954630093817125e-16,
+          0.024590174730964882,
+          3.924458111344233e-18,
+          -0.999697615935289
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.7965914732615,
+          1.6000000243995824,
+          -13.523494499628477
+        ],
+        "quaternion": [
+          1.5954630093817125e-16,
+          0.024590174730964882,
+          3.924458111344233e-18,
+          -0.999697615935289
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "DEV: x=-14.80 y=1.60 z=-13.52 yaw=357°"
+    ]
+  },
+  {
+    "label": "cs6-start",
+    "wallMs": 237597,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -14.48,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 7687,
+      "nativeNow": 237634.80000000075,
+      "phase": "playing",
+      "movie": true,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.951725115102779,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6024073904142828,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "d69a61b2-8837-42e7-b21d-591cf3cfc179",
+        "position": [
+          -14.825606694295978,
+          1.6,
+          -15.68890974068524
+        ],
+        "quaternion": [
+          -0.04260154488629632,
+          0.3822763702245529,
+          0.01764613766995011,
+          0.922896797570874
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  {
+    "label": "cs6-finished",
+    "wallMs": 252447,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -14.48,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "playing",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 8295,
+      "nativeNow": 252484.09999999776,
+      "phase": "playing",
+      "movie": false,
+      "locked": false,
+      "torchOn": true,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.416189335392575,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": true,
+        "intensity": 420,
+        "effectiveVisible": true,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": true
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6002865153555497,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6002865153555497,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  {
+    "label": "cs6-replay-F-off-ready",
+    "wallMs": 253709,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -14.48,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "paused",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 8330,
+      "nativeNow": 253705.69999999925,
+      "phase": "paused",
+      "movie": false,
+      "locked": false,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.093066650527987,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  {
+    "label": "cs6-replay-F-off-skipped-paused",
+    "wallMs": 254349,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -14.48,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "paused",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 8368,
+      "nativeNow": 254343.59999999776,
+      "phase": "paused",
+      "movie": false,
+      "locked": false,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 9.093066650527987,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.801797387907175,
+          1.6000000000000232,
+          -14.60474196716435
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối."
+    ]
+  },
+  {
+    "label": "cs6-replay-F-off-resumed-input",
+    "wallMs": 255752,
+    "telemetry": {
+      "x": -14.8,
+      "y": 1.6,
+      "z": -15.27,
+      "yawDeg": 360,
+      "lookingAt": null
+    },
+    "save": {
+      "product": "ma-giau-lac",
+      "version": 1,
+      "state": {
+        "phase": "paused",
+        "completedLandmarks": [
+          "well",
+          "communal-yard",
+          "pond"
+        ],
+        "clues": [
+          "paper-map",
+          "clue-well-youngest",
+          "clue-yard-household",
+          "clue-pond-brothers"
+        ],
+        "checkpoint": "pond",
+        "doors": {
+          "village-gate": {
+            "open": true
+          },
+          "house-front": {
+            "open": false
+          },
+          "pond-house-front": {
+            "open": false
+          },
+          "pond-house-room": {
+            "open": false
+          }
+        },
+        "ghost": {
+          "phase": "hidden",
+          "anchorId": null
+        },
+        "playTimeSeconds": 0,
+        "deathReason": null,
+        "seenCutscenes": [
+          "cs1",
+          "cs2",
+          "cs3",
+          "cs4",
+          "cs5",
+          "cs6"
+        ]
+      }
+    },
+    "profile": {
+      "nativeFrame": 8432,
+      "nativeNow": 255787.80000000075,
+      "phase": "playing",
+      "movie": false,
+      "locked": true,
+      "torchOn": false,
+      "landingLantern": {
+        "uuid": "dc6d79a2-3bc3-4090-8a28-335f7dab1572",
+        "position": [
+          -13.420000000000002,
+          1.7149999999999999,
+          -16.3
+        ],
+        "intensity": 8.993134180992223,
+        "distance": 6,
+        "decay": 2,
+        "color": 16753230,
+        "visible": true
+      },
+      "torchLight": {
+        "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+        "visible": false,
+        "intensity": 0,
+        "effectiveVisible": false,
+        "ancestors": [
+          {
+            "uuid": "03c8ae58-647f-4220-ad54-65c52c019476",
+            "name": "torch-lens-spotlight",
+            "visible": false
+          },
+          {
+            "uuid": "45464506-df80-4c0b-81d9-90e41cd2ed68",
+            "name": "torch-lens-origin",
+            "visible": true
+          },
+          {
+            "uuid": "d32b2272-6075-4997-a800-081759314baf",
+            "name": "mgl-right-hand-torch-rig",
+            "visible": true
+          },
+          {
+            "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+            "name": "",
+            "visible": true
+          },
+          {
+            "uuid": "bf1b1bce-91dc-4309-955a-739b085b8b40",
+            "name": "ma-giau-lac-1900s-thatched-hamlet",
+            "visible": true
+          }
+        ]
+      },
+      "pitch": -1.828818941841522e-14,
+      "player": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.804979694978748,
+          1.6000267882477277,
+          -15.265694306234016
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ]
+      },
+      "render": {
+        "uuid": "dd398a22-19c6-47aa-ac55-2ebbbd0faffb",
+        "position": [
+          -14.804979694978748,
+          1.6000267882477277,
+          -15.265694306234016
+        ],
+        "quaternion": [
+          1.5959409733957771e-16,
+          -0.0024073440849877365,
+          -3.841990195063562e-19,
+          -0.9999971023430301
+        ],
+        "fov": 68,
+        "aspect": 1.6
+      },
+      "anchors": {
+        "lever": [
+          -16.3,
+          0.05499999999999999,
+          -17.12
+        ],
+        "flood": [
+          -17.205000000000002,
+          1.605,
+          -9
+        ],
+        "doorway": [
+          -15.55,
+          2.26,
+          -9.100000000000001
+        ],
+        "lamp": [
+          -13.420000000000002,
+          1.7249999999999999,
+          -16.3
+        ]
+      }
+    },
+    "ui": [
+      "Theo dải vải tới miếu, gọi đúng tên đứa trẻ.",
+      "",
+      "DEV: x=-14.80 y=1.60 z=-15.27 yaw=360°"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "phase": "23",
+  "files": [
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-captures.json",
+      "sha256": "b8ed599aa03a6c008dbe6cff004c77656112748d68b419fb39089fb936e25906"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-cs6-current-a.png",
+      "sha256": "32728f8d9e0d95ab1b0b7d6c8d38ae508095476821d45467e7cc8be99ba13026"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-cs6-current-b.png",
+      "sha256": "3c24ba3132a3a9bec8d3aa4bee06dcb77a15c9b790c7fc9d1e623edfb50e312c"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-cs6-current-c.png",
+      "sha256": "53d95a68ebf8d62985971340ed97fdee0facbd944b44b13783ba4fe2246d582d"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-guard-after.json",
+      "sha256": "5ed2dc694400e36c9abe42c5c839a7e5b93566948843c3f0ea1a4be841aac303"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-guard-before.json",
+      "sha256": "4dfd0800f0922c168056068c506ea15d2e33c4b02dc553f027571a9d1d02d07f"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-handoff-result.json",
+      "sha256": "14dc1dc347a6534770eea05ae0e02a8d64dc7e31f2e2979ac328a54e5d900803"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-handoff.md",
+      "sha256": "287075de21189ee322d440400ee5857512ce04b6c1dca81ff2cded9d5a852316"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-image-review.md",
+      "sha256": "bd6b4dc63e315dd7b455da1b81baad608748e2da41befa4a6b1d19fec811f64e"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-observer-before.spec.ts",
+      "sha256": "f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-observer-preparation.json",
+      "sha256": "ecd90579d6d8ed25c2aea004f47c7fde5cd08c8214206b13f93a4bcb9136c7ea"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-observer.diff",
+      "sha256": "bebf1bdb6afdad1f960b4e8c4fe912269fbc16d80a41d784a1a60f7e845f5b5e"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-playwright-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-playwright.log",
+      "sha256": "6ccbdb2dd79d007e01660a825ee942716197cab3eb03dfd8c143d3249dc81de9"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-previous-artifact-manifest.json",
+      "sha256": "59c724b6305f8b36658582dffb945068a4095a5c97d1b03a26b08cb79e57130b"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-route-result.json",
+      "sha256": "f3e571768f966a26f0daa70cc391b178d45156ff7c9e62d4bd57d57d73438030"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-trace.json",
+      "sha256": "cd7f042643346096d2dfca0ac5f4f1e599a49a50f2f9d981439d69fb1beb4bc9"
+    },
+    {
+      "path": "docs/qa/ma-giau-lac/cs6-repair/23-playwright-results/.last-run.json",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    }
+  ]
+}

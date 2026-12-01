@@ -18,6 +18,7 @@ function allDoors(open: boolean): Record<DoorId, DoorState> {
     'house-front': { open },
     'pond-house-front': { open },
     'pond-house-room': { open },
+    'pond-house-rear': { open },
   };
 }
 

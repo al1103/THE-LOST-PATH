@@ -1,0 +1,76 @@
+{
+  "reviewedUtc": "2026-12-01T12:59:02.6447608Z",
+  "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575",
+  "frozenFileCount": 67,
+  "sourceStable": true,
+  "captureExitCode": 0,
+  "openedImages": [
+    "14-ui-settled-menu-immediate.png",
+    "14-ui-settled-menu-after-animation.png"
+  ],
+  "stages": [
+    {
+      "label": "immediate-before-screenshot",
+      "performanceMs": 2636,
+      "screenOpacity": "0",
+      "animationCurrentTimeMs": 0,
+      "animationDurationMs": 210,
+      "animationPlayState": "running",
+      "phase": "paused",
+      "resumeFocused": true
+    },
+    {
+      "label": "immediate-after-screenshot",
+      "performanceMs": 2735.5,
+      "screenOpacity": "0.659106",
+      "animationCurrentTimeMs": 100.07699999979502,
+      "animationDurationMs": 210,
+      "animationPlayState": "running",
+      "phase": "paused",
+      "resumeFocused": true
+    },
+    {
+      "label": "settled-before-screenshot",
+      "performanceMs": 3116.4000000003725,
+      "screenOpacity": "1",
+      "animationCurrentTimeMs": 210,
+      "animationDurationMs": 210,
+      "animationPlayState": "finished",
+      "phase": "paused",
+      "resumeFocused": true
+    },
+    {
+      "label": "settled-after-screenshot",
+      "performanceMs": 3186.4000000003725,
+      "screenOpacity": "1",
+      "animationCurrentTimeMs": 210,
+      "animationDurationMs": 210,
+      "animationPlayState": "finished",
+      "phase": "paused",
+      "resumeFocused": true
+    }
+  ],
+  "colors": {
+    "screenBackground": "rgba(3, 5, 6, 0.73)",
+    "dialogBackground": "rgba(13, 10, 8, 0.94)",
+    "titleColor": "rgb(241, 238, 229)",
+    "resumeBackground": "rgb(232, 188, 125)",
+    "resumeColor": "rgb(23, 19, 15)"
+  },
+  "conclusion": "Earlier low-contrast observation matches the transient mgl-arrive fade; no steady-state low-contrast defect reproduced at screen opacity 1 in this captured scene",
+  "original03Sha256": "839063f15b76012b347a2c5bfc266e3c5307ba4a2b0bb0724c895fe17c3237e5",
+  "original03Preserved": true,
+  "images": [
+    {
+      "file": "14-ui-settled-menu-immediate.png",
+      "sha256": "2dcdeb6ad6eb2f48e2e770fcb1ecc72bfd82a60e9cd8ed007cfd1c18b0936870"
+    },
+    {
+      "file": "14-ui-settled-menu-after-animation.png",
+      "sha256": "fa3d8807b29df27cfbc8aafb44d98d41e0bb8cca6bcfd4a220dd75c5845ab9f2"
+    }
+  ],
+  "controlledServerStopped": true,
+  "faults": [],
+  "scope": "Visual followup only; no full-suite rerun, source/test/config writes, state injection, F9, or direct storage writes; no Gate/global art conclusion"
+}

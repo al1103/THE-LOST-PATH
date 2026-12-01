@@ -1,0 +1,29 @@
+[
+  {
+    "file": "01-cs1-durable-while-visible.png",
+    "archivePath": "11-freeze2-captures/01-cs1-durable-while-visible.png",
+    "sha256": "7627e96627e418a89273ccff4b515da3bc24a2ea573db8d19726dcef7c24cdb3",
+    "width": 1280,
+    "height": 800,
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  },
+  {
+    "file": "02-paused-replay-visible.png",
+    "archivePath": "11-freeze2-captures/02-paused-replay-visible.png",
+    "sha256": "40ae6ab0f3514bf8b2371341198274851977e519f7b145e17b753484ae2486fa",
+    "width": 1280,
+    "height": 800,
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  },
+  {
+    "file": "03-paused-menu-restored.png",
+    "archivePath": "11-freeze2-captures/03-paused-menu-restored.png",
+    "sha256": "839063f15b76012b347a2c5bfc266e3c5307ba4a2b0bb0724c895fe17c3237e5",
+    "width": 1280,
+    "height": 800,
+    "openedAndReviewed": true,
+    "freezeManifestSha256": "ae0ff7341666736b4c3989e671e4a19109c14f913ed53e98cd5a94185852e575"
+  }
+]
