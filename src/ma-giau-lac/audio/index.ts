@@ -1,4 +1,7 @@
 import type { AudioCueId, GameAudio } from '../contracts';
+import type { LevelId } from '../world/levels/layout';
+import { ZONE_ACOUSTICS, buildZoneLayer } from './zones';
+import { makeCicadas, makeDistantDog, makeNoise } from './textures';
 
 type Tone = {
   frequency: number;
@@ -16,75 +19,17 @@ function contextIsClosed(context: AudioContext): boolean {
   return context.state === 'closed';
 }
 
-function makeNoise(context: AudioContext, seconds: number, seed: number): AudioBuffer {
-  const sampleRate = context.sampleRate;
-  const length = Math.max(1, Math.floor(sampleRate * seconds));
-  const buffer = context.createBuffer(1, length, sampleRate);
-  const samples = buffer.getChannelData(0);
-  let random = seed >>> 0, low = 0;
-  const edge = Math.max(1, Math.floor(sampleRate * .025));
-
-  for (let i = 0; i < length; i++) {
-    random ^= random << 13; random ^= random >>> 17; random ^= random << 5;
-    const white = (random / 0x80000000 - 1) * .7;
-    low += (white - low) * .012;
-    const fade = Math.min(1, i / edge, (length - 1 - i) / edge);
-    samples[i] = low * Math.max(0, fade);
-  }
-  return buffer;
-}
-
-function makeCicadas(context: AudioContext): AudioBuffer {
-  const sampleRate = context.sampleRate;
-  const seconds = 4;
-  const length = Math.max(1, Math.floor(sampleRate * seconds));
-  const buffer = context.createBuffer(1, length, sampleRate);
-  const samples = buffer.getChannelData(0);
-
-  for (let i = 0; i < length; i++) {
-    const time = i / sampleRate;
-    const pulse = time % .09;
-    const chirp = pulse < .046 ? Math.sin(Math.PI * pulse / .046) ** 2 : 0;
-    const phrase = time % 1.15;
-    const phraseFade = Math.min(1, phrase / .045, (.91 - phrase) / .14);
-    samples[i] = Math.sin(2 * Math.PI * (5450 + 110 * Math.sin(2 * Math.PI * .7 * time)) * time)
-      * chirp * Math.max(0, phraseFade) * .085;
-  }
-  return buffer;
-}
-
-function makeDistantDog(context: AudioContext): AudioBuffer {
-  const sampleRate = context.sampleRate;
-  const seconds = 8;
-  const length = Math.max(1, Math.floor(sampleRate * seconds));
-  const buffer = context.createBuffer(1, length, sampleRate);
-  const samples = buffer.getChannelData(0);
-  let random = 0x34851;
-
-  for (let i = 0; i < length; i++) {
-    const time = i / sampleRate;
-    const phraseTime = time % seconds;
-    const first = phraseTime - .65, second = phraseTime - .98;
-    const barkTime = first >= 0 && first < .2 ? first : second >= 0 && second < .2 ? second : -1;
-    if (barkTime < 0) continue;
-    const envelope = Math.sin(Math.PI * barkTime / .2) ** 1.5;
-    const pitch = 138 - 76 * barkTime / .2;
-    random ^= random << 13; random ^= random >>> 17; random ^= random << 5;
-    const rasp = random / 0x80000000 - 1;
-    samples[i] = envelope * (.56 * Math.sin(2 * Math.PI * pitch * barkTime)
-      + .2 * Math.sin(4 * Math.PI * pitch * barkTime) + .12 * rasp) * .24;
-  }
-  return buffer;
-}
-
 export function createAudio(): GameAudio {
   let context: AudioContext | undefined;
   let master: GainNode | undefined;
   let started = false, ambienceStarted = false, paused = false, disposed = false;
   let volume = QUIET_VOLUME, muted = false;
   let burstSeed = 0;
+  let nightBedGain: GainNode | undefined;
+  let zoneAmbienceStarted = false;
   const sources = new Set<AudioScheduledSourceNode>();
   const nodes = new Set<AudioNode>();
+  const zoneLayers = new Map<LevelId, GainNode>();
 
   function own<T extends AudioNode>(node: T): T { nodes.add(node); return node; }
 
@@ -113,13 +58,18 @@ export function createAudio(): GameAudio {
   function startAmbience() {
     if (!context || !master || ambienceStarted || disposed) return;
     try {
+      const bed = own(context.createGain());
+      bed.gain.value = 1;
+      bed.connect(master);
+      nightBedGain = bed;
+
       const wind = own(context.createBufferSource());
       const windFilter = own(context.createBiquadFilter());
       const windGain = own(context.createGain());
       wind.buffer = makeNoise(context, 4, 0x71a93);
       wind.loop = true; windFilter.type = 'lowpass'; windFilter.frequency.value = 420;
       windGain.gain.value = .12;
-      wind.connect(windFilter); windFilter.connect(windGain); windGain.connect(master);
+      wind.connect(windFilter); windFilter.connect(windGain); windGain.connect(bed);
       finishWhenEnded(wind, [wind, windFilter, windGain]);
       wind.start();
 
@@ -127,7 +77,7 @@ export function createAudio(): GameAudio {
       const cricketGain = own(context.createGain());
       cicadas.buffer = makeCicadas(context); cicadas.loop = true;
       cricketGain.gain.value = .045;
-      cicadas.connect(cricketGain); cricketGain.connect(master);
+      cicadas.connect(cricketGain); cricketGain.connect(bed);
       finishWhenEnded(cicadas, [cicadas, cricketGain]);
       cicadas.start();
 
@@ -137,12 +87,47 @@ export function createAudio(): GameAudio {
       dog.buffer = makeDistantDog(context); dog.loop = true;
       dogFilter.type = 'lowpass'; dogFilter.frequency.value = 680;
       dogGain.gain.value = .014;
-      dog.connect(dogFilter); dogFilter.connect(dogGain); dogGain.connect(master);
+      dog.connect(dogFilter); dogFilter.connect(dogGain); dogGain.connect(bed);
       finishWhenEnded(dog, [dog, dogFilter, dogGain]);
       dog.start();
       ambienceStarted = true;
     } catch {
       // Ambience is optional; a failed node must not stop the game or later cues.
+    }
+  }
+
+  function startZoneAmbience() {
+    if (!context || !master || zoneAmbienceStarted || disposed) return;
+    try {
+      for (const zone of ZONE_ACOUSTICS) {
+        const gain = buildZoneLayer(context, { own, finishWhenEnded }, zone.id);
+        gain.connect(master);
+        zoneLayers.set(zone.id, gain);
+      }
+      zoneAmbienceStarted = true;
+    } catch { /* Zone ambience layers are optional and must not stop the game or later cues. */ }
+  }
+
+  function updateZoneMix(position: [number, number, number]) {
+    if (!context || !master || disposed) return;
+    startZoneAmbience();
+    const now = context.currentTime;
+    let hushFactor = 0;
+    for (const zone of ZONE_ACOUSTICS) {
+      const gainNode = zoneLayers.get(zone.id);
+      if (!gainNode) continue;
+      const dx = position[0] - zone.origin[0];
+      const dz = position[2] - zone.origin[2];
+      const distance = Math.hypot(dx, dz);
+      const influence = Math.max(0, Math.min(1, 1 - distance / zone.radius));
+      const eased = influence * influence * (3 - 2 * influence);
+      const value = eased * zone.peak;
+      try { gainNode.gain.setTargetAtTime(value, now, .8); } catch { gainNode.gain.value = value; }
+      if (zone.hush) hushFactor = Math.max(hushFactor, eased);
+    }
+    if (nightBedGain) {
+      const target = 1 - hushFactor * .72;
+      try { nightBedGain.gain.setTargetAtTime(target, now, .8); } catch { nightBedGain.gain.value = target; }
     }
   }
 
@@ -238,8 +223,15 @@ export function createAudio(): GameAudio {
         try {
           const nextMaster = nextContext.createGain();
           nextMaster.gain.value = muted ? 0 : volume;
-          nextMaster.connect(nextContext.destination);
-          context = nextContext; master = own(nextMaster);
+          const limiter = nextContext.createDynamicsCompressor();
+          limiter.threshold.setValueAtTime(-24, nextContext.currentTime);
+          limiter.knee.setValueAtTime(24, nextContext.currentTime);
+          limiter.ratio.setValueAtTime(3, nextContext.currentTime);
+          limiter.attack.setValueAtTime(.01, nextContext.currentTime);
+          limiter.release.setValueAtTime(.25, nextContext.currentTime);
+          nextMaster.connect(limiter);
+          limiter.connect(nextContext.destination);
+          context = nextContext; master = own(nextMaster); own(limiter);
         } catch {
           try { void nextContext.close().catch(() => {}); } catch { /* A broken audio graph must not block play. */ }
           return;
@@ -258,6 +250,9 @@ export function createAudio(): GameAudio {
     cue(id, position) {
       if (!started || disposed || paused) return;
       if (id === 'night-ambience') { startAmbience(); return; }
+      if ((id === 'footstep' || id === 'engine-stall') && position && position.every(Number.isFinite)) {
+        try { updateZoneMix(position); } catch { /* Zone ambience is optional and must not interrupt gameplay. */ }
+      }
       try { playCue(id, position); } catch { /* Audio is optional and must not interrupt gameplay. */ }
     },
     setPaused(value) {
@@ -282,6 +277,8 @@ export function createAudio(): GameAudio {
       }
       sources.clear();
       disconnect([...nodes]);
+      zoneLayers.clear();
+      nightBedGain = undefined;
       if (context && context.state !== 'closed') {
         try { void context.close().catch(() => {}); } catch { /* Teardown must stay safe on unsupported devices. */ }
       }

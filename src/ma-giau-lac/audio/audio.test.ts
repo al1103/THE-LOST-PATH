@@ -62,6 +62,15 @@ class FakePanner extends FakeNode {
   positionZ = new FakeParam();
 }
 
+class FakeCompressor extends FakeNode {
+  threshold = new FakeParam();
+  knee = new FakeParam();
+  ratio = new FakeParam();
+  attack = new FakeParam();
+  release = new FakeParam();
+  reduction = 0;
+}
+
 class FakeContext {
   static instances: FakeContext[] = [];
   readonly destination = new FakeNode();
@@ -70,6 +79,7 @@ class FakeContext {
   readonly sources: FakeBufferSource[] = [];
   readonly filters: FakeFilter[] = [];
   readonly panners: FakePanner[] = [];
+  readonly compressors: FakeCompressor[] = [];
   state: AudioContextState = 'suspended';
   currentTime = 0;
   readonly sampleRate = 8000;
@@ -84,6 +94,7 @@ class FakeContext {
   createBuffer(_channels: number, length: number) { return new FakeBuffer(length); }
   createBufferSource() { const node = new FakeBufferSource(); this.sources.push(node); return node; }
   createPanner() { const node = new FakePanner(); this.panners.push(node); return node; }
+  createDynamicsCompressor() { const node = new FakeCompressor(); this.compressors.push(node); return node; }
 }
 
 let createAudio: (() => GameAudio) | undefined;
@@ -112,7 +123,8 @@ describe('MA GIẤU — LẠC local audio', () => {
     expect(context.sources).toHaveLength(3);
     expect(context.sources.every(source => source.started && source.loop)).toBe(true);
     expect(context.sources.every(source => source.buffer !== null)).toBe(true);
-    expect(context.gains.slice(1).every(node => node.gain.value > 0 && node.gain.value < .2)).toBe(true);
+    expect(context.gains[1]!.gain.value).toBe(1);
+    expect(context.gains.slice(2).every(node => node.gain.value > 0 && node.gain.value < .2)).toBe(true);
     const distantDog = context.sources[2]!.buffer!.samples;
     expect(distantDog.slice(0, 4800).every(sample => sample === 0)).toBe(true);
     expect(distantDog.some(sample => sample !== 0)).toBe(true);
@@ -192,6 +204,52 @@ describe('MA GIẤU — LẠC local audio', () => {
     expect(context.close).toHaveBeenCalledTimes(1);
     expect(context.sources.every(source => source.stopped && source.disconnected)).toBe(true);
     expect(ownedNodes.every(node => node.disconnected)).toBe(true);
+    expect(context.compressors[0]!.disconnected).toBe(true);
     expect(() => sound.cue('interact')).not.toThrow();
+  });
+
+  it('inserts an anti-clipping limiter between the master bus and the output', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+
+    expect(context.compressors).toHaveLength(1);
+    const limiter = context.compressors[0]!;
+    expect(limiter.threshold.value).toBeLessThan(0);
+    expect(limiter.ratio.value).toBeGreaterThan(1);
+    expect(context.gains[0]!.connections).toContain(limiter);
+    expect(limiter.connections).toContain(context.destination);
+  });
+
+  it('raises the matching zone bed as the player nears it and ducks the base bed near the eerie back alley', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const sourcesBefore = context.sources.length;
+
+    sound.cue('footstep', [6.4, 0, 2.6]);
+    expect(context.sources.length).toBeGreaterThan(sourcesBefore);
+    const gatePeaks = context.gains.flatMap(node => node.gain.events).filter(value => value > 0 && value < .2);
+    expect(gatePeaks.length).toBeGreaterThan(0);
+
+    sound.cue('footstep', [16.4, 0, -13.6]);
+    const bed = context.gains[1]!;
+    expect(bed.gain.events.at(-1)).toBeLessThan(1);
+  });
+
+  it('does not grow zone ambience loop nodes once built, even as the player keeps walking', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const loopingSources = () => context.sources.filter(source => source.loop).length;
+
+    sound.cue('footstep', [6.4, 0, 2.6]);
+    const loopingAfterFirstZoneUpdate = loopingSources();
+    expect(loopingAfterFirstZoneUpdate).toBeGreaterThan(3);
+
+    sound.cue('footstep', [-9.4, 0, -3.4]);
+    sound.cue('engine-stall', [-16.1, 0, -17.1]);
+
+    expect(loopingSources()).toBe(loopingAfterFirstZoneUpdate);
   });
 });
