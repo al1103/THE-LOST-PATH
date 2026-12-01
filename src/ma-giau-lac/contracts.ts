@@ -31,8 +31,12 @@ export interface NameChoiceDefinition {
 export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
 export type CheckpointId = typeof CHECKPOINT_ORDER[number];
 
+export const CUTSCENE_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CutsceneId = typeof CUTSCENE_IDS[number];
+
 export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
-export type DoorId = 'village-gate' | 'house-front';
+export const DOOR_IDS = ['village-gate', 'house-front', 'pond-house-front', 'pond-house-room'] as const;
+export type DoorId = typeof DOOR_IDS[number];
 export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
 
 export interface DoorState {
@@ -44,6 +48,33 @@ export interface GhostState {
   anchorId: string | null;
 }
 
+export type GhostSamplePointId = 'head' | 'chest' | 'shoulder-left' | 'shoulder-right';
+
+export interface HidingEdge {
+  to: string;
+  distance: number;
+  doorId?: DoorId;
+}
+
+export interface HidingNode {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  edges: readonly HidingEdge[];
+}
+
+export interface GhostAppearancePoint {
+  id: string;
+  landmark: LandmarkId;
+  position: [number, number, number];
+  anchorId: string;
+}
+
+export interface HidingGraph {
+  nodes: readonly HidingNode[];
+  appearances: readonly GhostAppearancePoint[];
+}
+
 export interface RunState {
   phase: GamePhase;
   completedLandmarks: LandmarkId[];
@@ -53,6 +84,7 @@ export interface RunState {
   ghost: GhostState;
   playTimeSeconds: number;
   deathReason: string | null;
+  seenCutscenes: CutsceneId[];
 }
 
 export interface SaveData {
@@ -83,6 +115,7 @@ export interface WorldContext {
   state: Readonly<RunState>;
   time: number;
   peekingDoorId?: DoorId | null;
+  playerPosition?: [number, number, number];
 }
 
 export interface TorchState {
@@ -107,6 +140,7 @@ export interface FlashlightContext {
   crouching: boolean;
   reducedMotion: boolean;
   occluders: THREE.Object3D[];
+  presentingCutscene?: boolean;
 }
 
 export interface FlashlightRig {
@@ -118,12 +152,26 @@ export interface FlashlightRig {
   dispose(): void;
 }
 
+export interface CutscenePresenterContext {
+  id: CutsceneId;
+  pose: PlayerSpawn;
+  reducedMotion: boolean;
+}
+
+export interface CutscenePresenter {
+  camera?: THREE.Camera;
+  begin(context: CutscenePresenterContext): void;
+  update(dt: number): boolean;
+  skip(): void;
+}
+
 export interface GameWorld {
   scene: THREE.Scene;
   spawn: PlayerSpawn;
   targets: InteractionTarget[];
   colliders: THREE.Box3[];
   occluders: THREE.Object3D[];
+  cutscenes?: CutscenePresenter;
   update(dt: number, context: WorldContext): void;
   dispose(): void;
 }
@@ -149,6 +197,7 @@ export interface UISnapshot {
   objective: string;
   prompt?: InteractionPrompt;
   message?: string;
+  activeCutscene?: CutsceneId | null;
 }
 
 export interface UICallbacks {
@@ -159,6 +208,8 @@ export interface UICallbacks {
   onInteract(action?: InteractionAction): void;
   onRetry(): void;
   onMenu(): void;
+  onSkipCutscene(): void;
+  onReplayCutscene(id: CutsceneId): void;
 }
 
 export interface GameUI {
@@ -167,7 +218,15 @@ export interface GameUI {
   dispose(): void;
 }
 
-export type AudioCueId = 'engine-stall' | 'night-ambience' | 'footstep' | 'interact' | 'torch-toggle' | 'map-found';
+export type AudioCueId =
+  | 'engine-stall'
+  | 'night-ambience'
+  | 'footstep'
+  | 'interact'
+  | 'torch-toggle'
+  | 'map-found'
+  | 'hunt-warning'
+  | 'hunt-caught';
 
 export interface GameAudio {
   start(): Promise<void> | void;

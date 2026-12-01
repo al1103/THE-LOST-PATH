@@ -301,10 +301,10 @@ export function buildLevel02(ctx: LevelContext): void {
     [lanternX, g + WELL_WALL_HEIGHT + WELL_RIM_THICKNESS + 0.24, lanternZ],
     well,
   );
-  const wellLanternGlow = new THREE.PointLight(0xff8a2e, 2.2, 3.4, 2);
+  const wellLanternGlow = new THREE.PointLight(0xff8a2e, 2.8, 3.4, 2);
   wellLanternGlow.name = 'level02-well-oil-lantern-glow';
   wellLantern.add(wellLanternGlow);
-  ctx.addLanternLight(wellLanternGlow, 2.2, 1.7);
+  ctx.addLanternLight(wellLanternGlow, 2.8, 1.7);
 
   const windlass = ctx.group('level02-well-windlass', [WELL_CENTER_X, 0, WELL_CENTER_Z]);
   windlass.rotation.y = quarterTurn;

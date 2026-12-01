@@ -495,11 +495,11 @@ export function buildLevel01(ctx: LevelContext): void {
   const lanternY = armY - 0.42;
   ctx.cylinder(`${prefix}-signpost-lantern-hook`, 0.008, 0.008, 0.2, [lanternHookX, armY - 0.115, 0.02], palette.rustedIron, signpost, 6);
   const lantern = ctx.buildOilLantern(`${prefix}-signpost-oil-lantern`, [lanternHookX, lanternY, 0.02], signpost);
-  const lanternGlow = new THREE.PointLight(0xffa247, 1.55, 3.4, 2);
+  const lanternGlow = new THREE.PointLight(0xffa247, 2.0, 3.4, 2);
   lanternGlow.name = `${prefix}-signpost-lantern-glow`;
   lanternGlow.castShadow = false;
   lantern.add(lanternGlow);
-  ctx.addLanternLight(lanternGlow, 1.55, 1.7);
+  ctx.addLanternLight(lanternGlow, 2.0, 1.7);
   const lanternFlame = lantern.getObjectByName(`${prefix}-signpost-oil-lantern-flame`);
   if (lanternFlame instanceof THREE.Mesh) {
     const flameCore = ctx.mesh(`${prefix}-signpost-oil-lantern-flame-core`, ctx.own(new THREE.ConeGeometry(0.022, 0.082, 5)), palette.candleCore, lantern, false);

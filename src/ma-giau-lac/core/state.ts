@@ -1,7 +1,10 @@
 import {
+  CUTSCENE_IDS,
+  DOOR_IDS,
   LANDMARK_CLUES,
   LANDMARK_ORDER,
   type CheckpointId,
+  type CutsceneId,
   type DoorId,
   type DoorState,
   type GamePhase,
@@ -15,15 +18,14 @@ import {
 export const SAVE_KEY = 'ma-giau-lac-save-v1';
 const PRODUCT_ID = 'ma-giau-lac';
 const SAVE_VERSION = 1;
-const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
 const GAME_PHASES: GamePhase[] = ['menu', 'playing', 'paused', 'dead', 'ending'];
 const GHOST_PHASES: GhostPhase[] = ['hidden', 'approaching', 'warning', 'exposed', 'caught'];
 
 function freshDoors(): Record<DoorId, DoorState> {
-  return {
-    'village-gate': { open: false },
-    'house-front': { open: false },
-  };
+  return DOOR_IDS.reduce((doors, id) => {
+    doors[id] = { open: false };
+    return doors;
+  }, {} as Record<DoorId, DoorState>);
 }
 
 export function createRunState(): RunState {
@@ -36,7 +38,18 @@ export function createRunState(): RunState {
     ghost: { phase: 'hidden', anchorId: null },
     playTimeSeconds: 0,
     deathReason: null,
+    seenCutscenes: [],
   };
+}
+
+function normalizeSeenCutscenes(seenCutscenes: unknown): CutsceneId[] {
+  if (!Array.isArray(seenCutscenes)) return [];
+  const known = new Set<string>(CUTSCENE_IDS);
+  const unique = new Set<CutsceneId>();
+  for (const id of seenCutscenes) {
+    if (typeof id === 'string' && known.has(id)) unique.add(id as CutsceneId);
+  }
+  return [...unique];
 }
 
 export function cloneRunState(state: RunState): RunState {
@@ -44,11 +57,12 @@ export function cloneRunState(state: RunState): RunState {
     ...state,
     completedLandmarks: [...state.completedLandmarks],
     clues: [...state.clues],
-    doors: {
-      'village-gate': { ...state.doors['village-gate'] },
-      'house-front': { ...state.doors['house-front'] },
-    },
+    doors: DOOR_IDS.reduce((doors, id) => {
+      doors[id] = { ...state.doors[id] };
+      return doors;
+    }, {} as Record<DoorId, DoorState>),
     ghost: { ...state.ghost },
+    seenCutscenes: normalizeSeenCutscenes(state.seenCutscenes),
   };
 }
 
@@ -98,7 +112,12 @@ function isRunState(value: unknown): value is RunState {
   if (!isRecord(doors) || !DOOR_IDS.every(id => isDoorState(doors[id]))) return false;
   if (!isGhostState(value.ghost)) return false;
   if (typeof value.playTimeSeconds !== 'number' || !Number.isFinite(value.playTimeSeconds) || value.playTimeSeconds < 0) return false;
-  return value.deathReason === null || typeof value.deathReason === 'string';
+  if (value.deathReason !== null && typeof value.deathReason !== 'string') return false;
+  if (value.seenCutscenes !== undefined) {
+    if (!isStringArray(value.seenCutscenes) || new Set(value.seenCutscenes).size !== value.seenCutscenes.length) return false;
+    if (!value.seenCutscenes.every(id => (CUTSCENE_IDS as readonly string[]).includes(id))) return false;
+  }
+  return true;
 }
 
 export function parseRunSave(text: string): SaveData | null {

@@ -432,7 +432,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     light,
     update(_dt: number, context: FlashlightContext) {
       if (disposed) return;
-      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead';
+      group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead' && !context.presentingCutscene;
       if (context.phase === 'playing' || !initialized) {
         animationTime = context.time;
         const moving = context.walking && !context.reducedMotion;

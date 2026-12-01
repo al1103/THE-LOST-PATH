@@ -185,11 +185,11 @@ export function buildLevel08(ctx: LevelContext): void {
     const sideKey = side < 0 ? 'west' : 'east';
     const lantern = ctx.buildOilLantern(`level08-gate-lantern-${sideKey}`, [side * 0.68, groundY + 2.56, -0.24], gate);
     ctx.cylinder(`level08-gate-lantern-rod-${sideKey}`, 0.008, 0.008, 0.17, [side * 0.68, groundY + 2.83, -0.24], palette.rustedIron, gate, 6);
-    const glow = new THREE.PointLight(0xffa247, 3.2, 5.6, 2);
+    const glow = new THREE.PointLight(0xffa247, 4.0, 5.6, 2);
     glow.name = `level08-gate-lantern-glow-${sideKey}`;
     glow.castShadow = false;
     lantern.add(glow);
-    ctx.addLanternLight(glow, side < 0 ? 7.4 : 5.8, side < 0 ? 0.6 : 2.4);
+    ctx.addLanternLight(glow, side < 0 ? 9.3 : 7.3, side < 0 ? 0.6 : 2.4);
     if (side < 0) {
       ctx.addTarget({
         id: 'level08-exit-gate-lantern',

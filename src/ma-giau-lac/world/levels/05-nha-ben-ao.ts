@@ -650,11 +650,11 @@ export function buildLevel05(ctx: LevelContext): void {
   const shelfAsh = detail('level05-altar-spilled-ash', [0.26, 0.012, 0.16], [-0.1, shelfTopY + 0.012, 0.21], palette.ashPile, altar);
   shelfAsh.castShadow = false;
 
-  const altarGlow = new THREE.PointLight(0xffa857, 6.5, 5.4, 1.5);
+  const altarGlow = new THREE.PointLight(0xffa857, 8.2, 5.4, 1.5);
   altarGlow.name = 'level05-altar-candle-glow';
   altarGlow.position.set(0, 1.5, 0.3);
   altar.add(altarGlow);
-  ctx.addLanternLight(altarGlow, 6.5, 2.4);
+  ctx.addLanternLight(altarGlow, 8.2, 2.4);
 
   const altarShroud = ctx.mesh('level05-altar-hanging-shroud', raggedClothGeometry(0.72, 0.34, 5), palette.shroudCloth, house, false);
   altarShroud.position.set(-1.05, floorTopY + 2.0, partitionZ + 0.11);
@@ -814,11 +814,11 @@ export function buildLevel05(ctx: LevelContext): void {
   stubHalo.receiveShadow = false;
   stubHalo.userData.outlineParameters = { visible: false };
   ctx.addCandleFlame(stubFlame, stubCore, stubHalo, 1.9);
-  const stubGlow = new THREE.PointLight(0xffb066, 2.4, 3.4, 1.6);
+  const stubGlow = new THREE.PointLight(0xffb066, 3.0, 3.4, 1.6);
   stubGlow.name = 'level05-back-room-candle-glow';
   stubGlow.position.set(0.45, stubCandleTopY + 0.1, -1.52);
   backRoom.add(stubGlow);
-  ctx.addLanternLight(stubGlow, 2.4, 5.1);
+  ctx.addLanternLight(stubGlow, 3.0, 5.1);
 
   const brokenPot = ctx.cylinder('level05-back-room-broken-pot', 0.15, 0.12, 0.2, [-0.2, floorTopY + 0.12, -0.56], palette.clayJar, backRoom, 9);
   brokenPot.rotation.z = -0.22;
@@ -905,11 +905,11 @@ export function buildLevel05(ctx: LevelContext): void {
     false,
   );
   lanternHook.castShadow = false;
-  const porchGlow = new THREE.PointLight(0xffac5c, 5.0, 5.6, 1.5);
+  const porchGlow = new THREE.PointLight(0xffac5c, 6.3, 5.6, 1.5);
   porchGlow.name = 'level05-porch-lantern-glow';
   porchGlow.position.set(0, 0, 0);
   porchLantern.add(porchGlow);
-  ctx.addLanternLight(porchGlow, 5.0, 0.9);
+  ctx.addLanternLight(porchGlow, 6.3, 0.9);
   cobweb('level05-porch-cobweb', 0.5, [1.46, porchBeamY - 0.1, 2.56], -H / 4, house);
 
   const bananaClump = (name: string, x: number, z: number, scale: number, seed: number) => {

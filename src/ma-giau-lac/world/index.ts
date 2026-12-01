@@ -1,8 +1,17 @@
 import * as THREE from 'three';
 import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+import { createCutscenePresenter } from './cutscenes';
 import { createDoor, type DoorRuntime } from './doors';
 import type { LevelContext, LevelPalette, LevelZone } from './levels';
-import { CAMPAIGN_LEVELS_ROOT_NAME, HAMLET_GROUND_TOP_Y, LEVEL_BUILDERS, LEVEL_ZONES, buildLevelApron } from './levels';
+import {
+  CAMPAIGN_LEVELS_ROOT_NAME,
+  HAMLET_GROUND_TOP_Y,
+  LEVEL_BUILDERS,
+  LEVEL_ZONES,
+  buildLevelApron,
+  levelZoneRect,
+  type GroundRect,
+} from './levels';
 
 const H = Math.PI;
 
@@ -33,8 +42,8 @@ const clampSegment = (
 export function createWorld(): GameWorld {
   const scene = new THREE.Scene();
   scene.name = 'ma-giau-lac-1900s-thatched-hamlet';
-  scene.background = new THREE.Color(0x020202);
-  scene.fog = new THREE.FogExp2(0x030302, 0.042);
+  scene.background = new THREE.Color(0x040302);
+  scene.fog = new THREE.FogExp2(0x080604, 0.028);
 
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
@@ -421,9 +430,9 @@ export function createWorld(): GameWorld {
     return lantern;
   }
 
-  const hemiLight = new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.38);
+  const hemiLight = new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.52);
   scene.add(hemiLight);
-  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.52);
+  const moon = new THREE.DirectionalLight(0xb2c4dc, 0.63);
   moon.name = 'pale-1900s-moonlight';
   moon.position.set(-6, 13.5, 9);
   moon.castShadow = true;
@@ -495,10 +504,10 @@ export function createWorld(): GameWorld {
   gateThatchHood.rotation.x = 0.08;
   const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.91, -1.35], gate);
   cylinder('gate-warm-lantern-hanger', 0.008, 0.008, 0.18, [0, 3.23, -1.35], rustedIron, gate, 6);
-  const gateGlow = new THREE.PointLight(0xffa447, 4.0, 5.8, 2);
+  const gateGlow = new THREE.PointLight(0xffa447, 5.0, 5.8, 2);
   gateGlow.name = 'gate-lantern-glow';
   gateLamp.add(gateGlow);
-  lanternLights.push({ light: gateGlow, base: 9.5, phase: 0.4 });
+  lanternLights.push({ light: gateGlow, base: 12.0, phase: 0.4 });
   for (let tassel = 0; tassel < 7; tassel++) {
     const tx = -1.55 + tassel * 0.52;
     const strand = cylinder(
@@ -932,11 +941,11 @@ export function createWorld(): GameWorld {
     flameHalo.userData.outlineParameters = { visible: false };
     candleFlames.push({ flame: candleFlame, core: flameCore, halo: flameHalo, phase: candleX < 0 ? 0.7 : 2.9 });
   }
-  const altarGlow = new THREE.PointLight(0xffad58, 12.0, 6.5, 1.4);
+  const altarGlow = new THREE.PointLight(0xffad58, 14.5, 6.5, 1.4);
   altarGlow.name = 'house-altar-candle-glow';
   altarGlow.position.set(0, 1.42, 0.25);
   altar.add(altarGlow);
-  lanternLights.push({ light: altarGlow, base: 12.0, phase: 2.6 });
+  lanternLights.push({ light: altarGlow, base: 14.5, phase: 2.6 });
 
   box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
@@ -958,11 +967,11 @@ export function createWorld(): GameWorld {
     box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
   }
 
-  const interiorGlow = new THREE.PointLight(0xffb46b, 10.5, 10.0, 1.4);
+  const interiorGlow = new THREE.PointLight(0xffb46b, 13.0, 10.0, 1.4);
   interiorGlow.name = 'house-interior-ambient-glow';
   interiorGlow.position.set(0, 2.45, -0.4);
   house.add(interiorGlow);
-  lanternLights.push({ light: interiorGlow, base: 10.5, phase: 1.1 });
+  lanternLights.push({ light: interiorGlow, base: 13.0, phase: 1.1 });
 
   const hauntedAlcove = new THREE.Group();
   hauntedAlcove.name = 'house-haunted-alcove';
@@ -1092,10 +1101,10 @@ export function createWorld(): GameWorld {
   const porchLampZ = houseFrontZ + 0.58;
   const porchLamp = buildOilLantern('house-porch-oil-lantern', [porchLampX, porchBeamY - 0.36, porchLampZ], house);
   cylinder('house-porch-oil-lantern-hanger', 0.008, 0.008, 0.18, [porchLampX, porchBeamY - 0.12, porchLampZ], rustedIron, house, 6);
-  const porchLight = new THREE.PointLight(0xff9c3f, 7.5, 7.2, 1.5);
+  const porchLight = new THREE.PointLight(0xff9c3f, 9.5, 7.2, 1.5);
   porchLight.name = 'house-porch-oil-lantern-glow';
   porchLamp.add(porchLight);
-  lanternLights.push({ light: porchLight, base: 7.5, phase: 1.9 });
+  lanternLights.push({ light: porchLight, base: 9.5, phase: 1.9 });
 
   const jarProfile = [
     new THREE.Vector2(0.13, 0),
@@ -1205,10 +1214,10 @@ export function createWorld(): GameWorld {
     own,
     false,
   );
-  const markerGlow = new THREE.PointLight(0xff9b3d, 3.6, 5.4, 2);
+  const markerGlow = new THREE.PointLight(0xff9b3d, 4.5, 5.4, 2);
   markerGlow.name = 'route-marker-oil-lantern-glow';
   oilLantern.add(markerGlow);
-  lanternLights.push({ light: markerGlow, base: 8.5, phase: 3.1 });
+  lanternLights.push({ light: markerGlow, base: 10.5, phase: 3.1 });
   for (const side of [-1, 1]) {
     cylinder(`route-marker-well-stone-${side}`, 0.22, 0.27, 0.18, [side * 0.48, 0.09, 0.18], mossyBase, marker, 7);
   }
@@ -1497,22 +1506,25 @@ export function createWorld(): GameWorld {
     };
   }
 
+  const levelCullZones: Array<{ root: THREE.Object3D; rect: GroundRect }> = [];
+  const LEVEL_CULL_MARGIN = 10;
+
   for (const zone of LEVEL_ZONES) {
     const levelContext = createLevelContext(zone);
     LEVEL_BUILDERS[zone.id](levelContext);
     buildLevelApron(levelContext);
+    levelCullZones.push({ root: levelContext.root, rect: levelZoneRect(zone) });
   }
 
-  function update(_dt: number, context?: WorldContext) {
-    if (disposed) return;
-    const t = context?.time ?? 0;
-    for (const id of ['village-gate', 'house-front'] as const) {
-      const runtime = doorRuntimes[id];
-      if (!runtime) continue;
-      runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
-      const target = doorTargets[id];
-      if (target) target.actions = context?.state?.doors?.[id]?.open ? ['close'] : ['open'];
-    }
+  const cutscenePresenter = createCutscenePresenter(scene, targets, animateCosmetics);
+
+  function rectDistanceXZ(px: number, pz: number, rect: GroundRect) {
+    const dx = Math.max(rect.minX - px, 0, px - rect.maxX);
+    const dz = Math.max(rect.minZ - pz, 0, pz - rect.maxZ);
+    return Math.hypot(dx, dz);
+  }
+
+  function animateCosmetics(t: number) {
     for (const item of lanternLights) {
       if (item.flicker === 'erratic') {
         const pulse = Math.sin(t * 2.1 + item.phase) * Math.sin(t * 9.3 + item.phase * 2.3);
@@ -1544,6 +1556,28 @@ export function createWorld(): GameWorld {
       const scale = 0.65 + cycle * 1.85;
       puff.mesh.scale.set(scale, scale * 1.15, scale);
     }
+  }
+
+  function update(_dt: number, context?: WorldContext) {
+    if (disposed) return;
+    const t = context?.time ?? 0;
+    const playerPosition = context?.playerPosition;
+    if (playerPosition) {
+      const [px, , pz] = playerPosition;
+      for (const zoneCull of levelCullZones) {
+        zoneCull.root.visible = rectDistanceXZ(px, pz, zoneCull.rect) <= LEVEL_CULL_MARGIN;
+      }
+    } else {
+      for (const zoneCull of levelCullZones) zoneCull.root.visible = true;
+    }
+    for (const id of ['village-gate', 'house-front'] as const) {
+      const runtime = doorRuntimes[id];
+      if (!runtime) continue;
+      runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
+      const target = doorTargets[id];
+      if (target) target.actions = context?.state?.doors?.[id]?.open ? ['close'] : ['open'];
+    }
+    animateCosmetics(t);
     scene.updateMatrixWorld(true);
   }
 
@@ -1553,10 +1587,12 @@ export function createWorld(): GameWorld {
     targets,
     colliders,
     occluders,
+    cutscenes: cutscenePresenter,
     update,
     dispose() {
       if (disposed) return;
       disposed = true;
+      cutscenePresenter.skip();
       for (const door of Object.values(doorRuntimes)) door?.dispose();
       moon.dispose();
       hemiLight.dispose();

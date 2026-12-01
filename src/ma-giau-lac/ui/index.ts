@@ -1,5 +1,6 @@
 import './style.css';
-import type { GameUI, InteractionAction, UICallbacks, UISnapshot } from '../contracts';
+import type { CutsceneId, GameUI, InteractionAction, UICallbacks, UISnapshot } from '../contracts';
+import { CUTSCENE_SUBTITLES } from '../content/narrative';
 
 const ACTION_LABELS: Record<InteractionAction, string> = {
   inspect: 'Quan sát',
@@ -7,6 +8,19 @@ const ACTION_LABELS: Record<InteractionAction, string> = {
   close: 'Đóng cửa',
   use: 'Sử dụng',
 };
+
+const CUTSCENE_LABELS: Record<CutsceneId, string> = {
+  cs1: 'Cổng tre',
+  cs2: 'Giếng đá',
+  cs3: 'Sân đình',
+  cs4: 'Ngõ sau đình',
+  cs5: 'Nhà bên ao',
+  cs6: 'Bến ao',
+  cs7: 'Miếu nhỏ',
+  cs8: 'Lối ra',
+};
+
+const CUTSCENE_SUBTITLE_LINE_MS = 4200;
 
 const MARKUP = `
   <section class="mgl-screen mgl-menu" data-panel="menu" aria-labelledby="mgl-title" hidden>
@@ -61,6 +75,9 @@ const MARKUP = `
         <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
       </div>
       <p class="mgl-button-hint">Nhấn Esc để tiếp tục.</p>
+      <div class="mgl-menu-rule" aria-hidden="true"></div>
+      <p class="mgl-controls-title" id="mgl-replay-title">XEM LẠI ĐOẠN PHIM</p>
+      <div class="mgl-replay-list" data-value="replay-list" role="group" aria-labelledby="mgl-replay-title"></div>
     </div>
   </section>
 
@@ -86,6 +103,15 @@ const MARKUP = `
   </section>
 
   <p class="mgl-toast" data-value="toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+  <section class="mgl-cutscene" data-panel="cutscene" aria-label="Đoạn phim cắt cảnh" hidden>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-top" aria-hidden="true"></div>
+    <div class="mgl-cutscene-middle" aria-hidden="true"></div>
+    <div class="mgl-cutscene-bar mgl-cutscene-bar-bottom">
+      <p class="mgl-cutscene-subtitle" data-value="cutscene-subtitle" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <button class="mgl-button mgl-button-secondary mgl-cutscene-skip" type="button" data-ui-action="skip-cutscene" aria-label="Bỏ qua đoạn phim. Phím tắt: Space hoặc Enter">Bỏ qua</button>
+  </section>
 `;
 
 export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI {
@@ -105,9 +131,16 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
   };
   const continueButton = root.querySelector<HTMLButtonElement>('[data-ui-action="continue"]')!;
   const actionContainer = value('prompt-actions');
+  const cutscenePanel = panel('cutscene');
+  const cutsceneSubtitle = value('cutscene-subtitle');
+  const cutsceneSkipButton = root.querySelector<HTMLButtonElement>('[data-ui-action="skip-cutscene"]')!;
+  const replayList = value('replay-list');
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   let lastPhase: UISnapshot['state']['phase'] | undefined;
   let lastPromptSignature: string | null = null;
+  let activeCutscene: CutsceneId | null = null;
+  let cutsceneStartedAt: number | null = null;
+  let lastReplaySignature: string | null = null;
 
   function handleClick(event: MouseEvent) {
     const target = event.target;
@@ -121,6 +154,12 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
       case 'pause': callbacks.onPause(); break;
       case 'retry': callbacks.onRetry(); break;
       case 'menu': callbacks.onMenu(); break;
+      case 'skip-cutscene': callbacks.onSkipCutscene(); break;
+      case 'replay-cutscene': {
+        const id = button.dataset.cutsceneId as CutsceneId | undefined;
+        if (id && Object.hasOwn(CUTSCENE_LABELS, id)) callbacks.onReplayCutscene(id);
+        break;
+      }
       case 'interact': {
         const action = button.dataset.interactionAction as InteractionAction | undefined;
         if (action && Object.hasOwn(ACTION_LABELS, action)) callbacks.onInteract(action);
@@ -172,6 +211,50 @@ export function createUI(container: HTMLElement, callbacks: UICallbacks): GameUI
       const message = value('message');
       message.textContent = snapshot.message ?? '';
       message.hidden = !snapshot.message;
+
+      const cutscene = snapshot.activeCutscene ?? null;
+      if (cutscene !== activeCutscene) {
+        activeCutscene = cutscene;
+        if (cutscene) {
+          cutsceneStartedAt = performance.now();
+          cutscenePanel.hidden = false;
+          cutsceneSkipButton.focus({ preventScroll: true });
+        } else {
+          cutsceneStartedAt = null;
+          cutscenePanel.hidden = true;
+        }
+      }
+      if (cutscene) {
+        const lines = CUTSCENE_SUBTITLES[cutscene] ?? [];
+        const elapsedMs = cutsceneStartedAt !== null ? Math.max(0, performance.now() - cutsceneStartedAt) : 0;
+        const lineIndex = Math.min(lines.length - 1, Math.floor(elapsedMs / CUTSCENE_SUBTITLE_LINE_MS));
+        cutsceneSubtitle.textContent = lines[lineIndex] ?? '';
+      }
+
+      const seenCutscenes = Array.isArray(snapshot.state.seenCutscenes) ? snapshot.state.seenCutscenes : [];
+      const replaySignature = seenCutscenes.join(',');
+      if (replaySignature !== lastReplaySignature) {
+        lastReplaySignature = replaySignature;
+        replayList.replaceChildren();
+        if (!seenCutscenes.length) {
+          const empty = document.createElement('p');
+          empty.className = 'mgl-button-hint';
+          empty.textContent = 'Chưa có đoạn phim nào được xem.';
+          replayList.append(empty);
+        } else {
+          for (const id of seenCutscenes) {
+            const label = CUTSCENE_LABELS[id] ?? id;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mgl-button mgl-button-quiet mgl-replay-button';
+            button.dataset.uiAction = 'replay-cutscene';
+            button.dataset.cutsceneId = id;
+            button.setAttribute('aria-label', `Xem lại đoạn phim: ${label}`);
+            button.textContent = label;
+            replayList.append(button);
+          }
+        }
+      }
     },
 
     toast(message: string) {

@@ -1,8 +1,9 @@
-import { expect, test, readEarnedSave } from './test-support';
+import { expect, test, readEarnedSave, skipCutsceneIfShown } from './test-support';
 
 test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu' }).click();
+  await skipCutsceneIfShown(page);
   const canvas = page.locator('canvas');
   await expect(canvas).toBeFocused();
   await page.keyboard.down('w');

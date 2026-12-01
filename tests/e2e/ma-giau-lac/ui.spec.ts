@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, test, readEarnedSave, settleRendering } from './test-support';
+import { expect, test, readEarnedSave, settleRendering, skipCutsceneIfShown } from './test-support';
 
 async function expectStableFocusThroughFrames(page: Page, button: Locator) {
   const original = await button.elementHandle();
@@ -24,6 +24,7 @@ async function expectStableFocusThroughFrames(page: Page, button: Locator) {
 test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await skipCutsceneIfShown(page);
   await expect(page.locator('canvas')).toBeFocused();
   await page.keyboard.down('w');
   await page.waitForTimeout(2200);
@@ -42,6 +43,7 @@ test('keeps the real gate action button focused across frames and opens it with 
 test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await skipCutsceneIfShown(page);
   await expect(page.locator('canvas')).toBeFocused();
   await page.keyboard.down('w');
   await page.waitForTimeout(2200);

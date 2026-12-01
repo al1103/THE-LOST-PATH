@@ -1,7 +1,10 @@
 import type { AudioCueId, GameAudio } from '../contracts';
 import type { LevelId } from '../world/levels/layout';
 import { ZONE_ACOUSTICS, buildZoneLayer } from './zones';
-import { makeCicadas, makeDistantDog, makeNoise } from './textures';
+import {
+  createSeededRandom, makeBambooClapper, makeBuffaloLow, makeChildCounting,
+  makeCicadas, makeDistantDog, makeFrogPond, makeNoise, makeOwlHoot, makeRoosterCrow,
+} from './textures';
 
 type Tone = {
   frequency: number;
@@ -26,10 +29,13 @@ export function createAudio(): GameAudio {
   let volume = QUIET_VOLUME, muted = false;
   let burstSeed = 0;
   let nightBedGain: GainNode | undefined;
+  let childCountingGain: GainNode | undefined;
   let zoneAmbienceStarted = false;
   const sources = new Set<AudioScheduledSourceNode>();
   const nodes = new Set<AudioNode>();
   const zoneLayers = new Map<LevelId, GainNode>();
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const scheduleRandom = createSeededRandom(0x9f2c61);
 
   function own<T extends AudioNode>(node: T): T { nodes.add(node); return node; }
 
@@ -53,6 +59,37 @@ export function createAudio(): GameAudio {
     panner.positionX.value = position[0]; panner.positionY.value = position[1]; panner.positionZ.value = position[2];
     node.connect(panner); panner.connect(master);
     return panner;
+  }
+
+  function scheduleRareSound(buffer: AudioBuffer, gainValue: number, filterFreq: number, minGapMs: number, maxGapMs: number) {
+    const playOnce = () => {
+      if (disposed || paused || !context || !master) return;
+      const owned: AudioNode[] = [];
+      try {
+        const source = own(context.createBufferSource()); owned.push(source);
+        const filter = own(context.createBiquadFilter()); owned.push(filter);
+        const envelope = own(context.createGain()); owned.push(envelope);
+        source.buffer = buffer;
+        filter.type = 'lowpass'; filter.frequency.value = filterFreq;
+        envelope.gain.value = gainValue;
+        source.connect(filter); filter.connect(envelope); envelope.connect(nightBedGain ?? master);
+        finishWhenEnded(source, owned);
+        source.start();
+      } catch {
+        disconnect(owned);
+      }
+    };
+    const scheduleNext = () => {
+      if (disposed) return;
+      const gap = minGapMs + scheduleRandom() * (maxGapMs - minGapMs);
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        playOnce();
+        scheduleNext();
+      }, gap);
+      timers.add(timer);
+    };
+    scheduleNext();
   }
 
   function startAmbience() {
@@ -90,6 +127,40 @@ export function createAudio(): GameAudio {
       dog.connect(dogFilter); dogFilter.connect(dogGain); dogGain.connect(bed);
       finishWhenEnded(dog, [dog, dogFilter, dogGain]);
       dog.start();
+
+      const frogs = own(context.createBufferSource());
+      const frogGain = own(context.createGain());
+      frogs.buffer = makeFrogPond(context, 0x4a91c2); frogs.loop = true;
+      frogGain.gain.value = .03;
+      frogs.connect(frogGain); frogGain.connect(bed);
+      finishWhenEnded(frogs, [frogs, frogGain]);
+      frogs.start();
+
+      const clapper = own(context.createBufferSource());
+      const clapperFilter = own(context.createBiquadFilter());
+      const clapperGain = own(context.createGain());
+      clapper.buffer = makeBambooClapper(context, 0x5b02d3); clapper.loop = true;
+      clapperFilter.type = 'highpass'; clapperFilter.frequency.value = 900;
+      clapperGain.gain.value = .024;
+      clapper.connect(clapperFilter); clapperFilter.connect(clapperGain); clapperGain.connect(bed);
+      finishWhenEnded(clapper, [clapper, clapperFilter, clapperGain]);
+      clapper.start();
+
+      const child = own(context.createBufferSource());
+      const childFilter = own(context.createBiquadFilter());
+      const childGain = own(context.createGain());
+      child.buffer = makeChildCounting(context, 0x6c73e4); child.loop = true;
+      childFilter.type = 'lowpass'; childFilter.frequency.value = 1050;
+      childGain.gain.value = .012;
+      child.connect(childFilter); childFilter.connect(childGain); childGain.connect(bed);
+      finishWhenEnded(child, [child, childFilter, childGain]);
+      child.start();
+      childCountingGain = childGain;
+
+      scheduleRareSound(makeRoosterCrow(context, 0x1c5e2a), .02, 1100, 150000, 320000);
+      scheduleRareSound(makeBuffaloLow(context, 0x2d7f31), .018, 700, 180000, 360000);
+      scheduleRareSound(makeOwlHoot(context, 0x3ea142), .024, 1400, 90000, 240000);
+
       ambienceStarted = true;
     } catch {
       // Ambience is optional; a failed node must not stop the game or later cues.
@@ -128,6 +199,16 @@ export function createAudio(): GameAudio {
     if (nightBedGain) {
       const target = 1 - hushFactor * .72;
       try { nightBedGain.gain.setTargetAtTime(target, now, .8); } catch { nightBedGain.gain.value = target; }
+    }
+    const gateZone = ZONE_ACOUSTICS.find(zone => zone.id === 'level-01');
+    if (childCountingGain && gateZone) {
+      const dx = position[0] - gateZone.origin[0];
+      const dz = position[2] - gateZone.origin[2];
+      const distance = Math.hypot(dx, dz);
+      const influence = Math.max(0, Math.min(1, 1 - distance / (gateZone.radius * 2.2)));
+      const eased = influence * influence * (3 - 2 * influence);
+      const childValue = .012 + eased * .022;
+      try { childCountingGain.gain.setTargetAtTime(childValue, now, .9); } catch { childCountingGain.gain.value = childValue; }
     }
   }
 
@@ -198,6 +279,28 @@ export function createAudio(): GameAudio {
         noiseBurst(.13, .015, position, 1100);
         tone({ frequency: 587.33, duration: .19, level: .018, type: 'sine' }, position);
         tone({ frequency: 784, duration: .23, level: .016, type: 'sine', offset: .15 }, position);
+        break;
+      case 'hunt-warning': {
+        const wellZone = ZONE_ACOUSTICS.find(zone => zone.id === 'level-02');
+        let gentle = false;
+        if (wellZone && position) {
+          const dx = position[0] - wellZone.origin[0];
+          const dz = position[2] - wellZone.origin[2];
+          gentle = Math.hypot(dx, dz) <= wellZone.radius;
+        }
+        if (gentle) {
+          noiseBurst(.09, .018, position, 760);
+          tone({ frequency: 260, endFrequency: 215, duration: .22, level: .018, type: 'sine' }, position);
+        } else {
+          noiseBurst(.07, .03, position, 260);
+          tone({ frequency: 190, endFrequency: 148, duration: .16, level: .026, type: 'triangle' }, position);
+          tone({ frequency: 232, endFrequency: 188, duration: .13, level: .022, type: 'triangle', offset: .22 }, position);
+        }
+        break;
+      }
+      case 'hunt-caught':
+        noiseBurst(.24, .052, position, 220);
+        tone({ frequency: 220, endFrequency: 38, duration: .28, level: .036, type: 'sawtooth' }, position);
         break;
     }
   }
@@ -272,6 +375,8 @@ export function createAudio(): GameAudio {
     dispose() {
       if (disposed) return;
       disposed = true; started = false;
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
       for (const source of sources) {
         try { source.stop(); } catch { /* It may already have ended or the context may be closed. */ }
       }
@@ -279,6 +384,7 @@ export function createAudio(): GameAudio {
       disconnect([...nodes]);
       zoneLayers.clear();
       nightBedGain = undefined;
+      childCountingGain = undefined;
       if (context && context.state !== 'closed') {
         try { void context.close().catch(() => {}); } catch { /* Teardown must stay safe on unsupported devices. */ }
       }

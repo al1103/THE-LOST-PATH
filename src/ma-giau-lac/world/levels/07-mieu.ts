@@ -407,17 +407,17 @@ export function buildLevel07(ctx: LevelContext): void {
   doorwayCandleStone.rotation.y = 0.24;
   buildCandle('doorway', shrine, [-0.88, floorTop + 0.1, 0.46], 0, 0.11, 4.4);
 
-  const altarGlow = new THREE.PointLight(0xff9a45, 9.4, 5.4, 1.6);
+  const altarGlow = new THREE.PointLight(0xff9a45, 11.8, 5.4, 1.6);
   altarGlow.name = named('shrine-altar-candle-glow');
   altarGlow.position.set(0, altarTopY + 0.5, -0.3);
   shrine.add(altarGlow);
-  ctx.addLanternLight(altarGlow, 9.4, 0.85);
+  ctx.addLanternLight(altarGlow, 11.8, 0.85);
 
-  const doorwayGlow = new THREE.PointLight(0xffb259, 3.1, 2.8, 1.8);
+  const doorwayGlow = new THREE.PointLight(0xffb259, 3.9, 2.8, 1.8);
   doorwayGlow.name = named('shrine-doorway-candle-glow');
   doorwayGlow.position.set(-0.86, floorTop + 0.3, 0.46);
   shrine.add(doorwayGlow);
-  ctx.addLanternLight(doorwayGlow, 3.1, 3.2);
+  ctx.addLanternLight(doorwayGlow, 3.9, 3.2);
 
   const offeringTray = ctx.cylinder(named('shrine-rotted-offering-tray'), 0.19, 0.17, 0.07, [-0.9, floorTop + 0.193, 0.02], p.wood, shrine, 10);
   offeringTray.rotation.set(1.42, 0.3, 0.12);
@@ -698,11 +698,11 @@ export function buildLevel07(ctx: LevelContext): void {
     false,
   );
   ctx.buildOilLantern(named('hanging-lantern'), [1.95, soil + 2.33, 0.36]);
-  const hangingLanternGlow = new THREE.PointLight(0xffa348, 4.4, 4.4, 1.8);
+  const hangingLanternGlow = new THREE.PointLight(0xffa348, 5.5, 4.4, 1.8);
   hangingLanternGlow.name = named('hanging-lantern-glow');
   hangingLanternGlow.position.set(1.95, soil + 2.3, 0.36);
   ctx.root.add(hangingLanternGlow);
-  ctx.addLanternLight(hangingLanternGlow, 4.4, 1.9, 'erratic');
+  ctx.addLanternLight(hangingLanternGlow, 5.5, 1.9, 'erratic');
 
   const jar = ctx.cylinder(named('cracked-offering-jar'), 0.17, 0.22, 0.46, [-2.92, soil + 0.23, 0.92], p.clayJar, ctx.root, 10);
   jar.rotation.set(0.14, 0.4, 0.1);

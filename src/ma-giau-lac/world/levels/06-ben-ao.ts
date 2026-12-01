@@ -610,7 +610,7 @@ export function buildLevel06(ctx: LevelContext): void {
   lanternGlow.name = 'level06-landing-lantern-glow';
   lanternGlow.position.set(0, -0.01, 0);
   lantern.add(lanternGlow);
-  ctx.addLanternLight(lanternGlow, 2.4, 1.7);
+  ctx.addLanternLight(lanternGlow, 3.0, 1.7);
 
   const mist = ctx.group('level06-pond-mist', [0, -1.24, 0]);
   const mistPlan: Array<[number, number, number, number]> = [

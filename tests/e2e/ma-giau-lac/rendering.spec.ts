@@ -1,9 +1,10 @@
-import { expect, test, sampleLitScene, settleRendering } from './test-support';
+import { expect, test, sampleLitScene, settleRendering, skipCutsceneIfShown } from './test-support';
 
 test('renders the lit scene through successive viewport changes without framebuffer failures', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await skipCutsceneIfShown(page);
   const canvas = page.locator('canvas');
   await expect(canvas).toBeFocused();
   await page.keyboard.press('f');
@@ -28,6 +29,7 @@ test('renders the lit scene through successive viewport changes without framebuf
 test('F changes the actual lit scene and keyboard and mouse input remain usable', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await skipCutsceneIfShown(page);
   await settleRendering(page);
   const off = await sampleLitScene(page);
   await page.keyboard.press('f');

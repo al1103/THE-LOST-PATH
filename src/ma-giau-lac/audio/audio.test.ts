@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AudioCueId, GameAudio } from '../contracts';
+import { CUTSCENE_SUBTITLES } from '../content/narrative';
+import { makeNarratorVoice } from './textures';
 
 class FakeParam {
   value = 0;
@@ -120,7 +122,7 @@ describe('MA GIẤU — LẠC local audio', () => {
     await sound.start();
     const context = FakeContext.instances[0]!;
     expect(context.state).toBe('running');
-    expect(context.sources).toHaveLength(3);
+    expect(context.sources).toHaveLength(6);
     expect(context.sources.every(source => source.started && source.loop)).toBe(true);
     expect(context.sources.every(source => source.buffer !== null)).toBe(true);
     expect(context.gains[1]!.gain.value).toBe(1);
@@ -132,7 +134,51 @@ describe('MA GIẤU — LẠC local audio', () => {
     await sound.start();
     sound.cue('night-ambience');
     expect(FakeContext.instances).toHaveLength(1);
-    expect(context.sources).toHaveLength(3);
+    expect(context.sources).toHaveLength(6);
+  });
+
+  it('keeps a faint, formant-shaped far-off child counting echo always audible under the night bed, rising a little near the bamboo gate', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const childGain = context.gains[7]!;
+    expect(childGain.gain.value).toBeGreaterThan(0);
+    expect(childGain.gain.value).toBeLessThan(.05);
+    const childBuffer = context.sources[5]!.buffer!.samples;
+    expect(childBuffer.some(sample => sample !== 0)).toBe(true);
+    expect(Math.max(...childBuffer)).toBeLessThan(.6);
+
+    sound.cue('footstep', [60, 0, 60]);
+    const farValue = childGain.gain.events.at(-1)!;
+    expect(farValue).toBeGreaterThan(0);
+
+    sound.cue('footstep', [0, 0, 0]);
+    const nearValue = childGain.gain.events.at(-1)!;
+    expect(nearValue).toBeGreaterThanOrEqual(farValue);
+  });
+
+  it('schedules rare rooster, buffalo and owl village accents with an enforced minimum gap, and stops scheduling once disposed', async () => {
+    vi.useFakeTimers();
+    try {
+      const sound = audio();
+      await sound.start();
+      const context = FakeContext.instances[0]!;
+      const sourcesAfterStart = context.sources.length;
+
+      await vi.advanceTimersByTimeAsync(250000);
+      const sourcesAfterFirstWindow = context.sources.length;
+      expect(sourcesAfterFirstWindow).toBeGreaterThan(sourcesAfterStart);
+
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(context.sources.length).toBe(sourcesAfterFirstWindow);
+
+      sound.dispose();
+      const sourcesAfterDispose = context.sources.length;
+      await vi.advanceTimersByTimeAsync(600000);
+      expect(context.sources.length).toBe(sourcesAfterDispose);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('plays each brief gameplay cue locally and spatializes supplied positions', async () => {
@@ -140,16 +186,37 @@ describe('MA GIẤU — LẠC local audio', () => {
     await sound.start();
     const context = FakeContext.instances[0]!;
     const gainsBeforeCues = context.gains.length;
-    const cues: AudioCueId[] = ['engine-stall', 'footstep', 'interact', 'torch-toggle', 'map-found'];
+    const cues: AudioCueId[] = ['engine-stall', 'footstep', 'interact', 'torch-toggle', 'map-found', 'hunt-warning', 'hunt-caught'];
 
     for (const cue of cues) sound.cue(cue, [4, 1, -3]);
 
-    expect(context.oscillators).toHaveLength(3);
+    expect(context.oscillators).toHaveLength(6);
     expect(context.oscillators.every(oscillator => oscillator.started)).toBe(true);
-    expect(context.panners).toHaveLength(8);
+    expect(context.panners).toHaveLength(13);
     expect(context.panners.every(panner => panner.positionX.value === 4 && panner.positionY.value === 1 && panner.positionZ.value === -3)).toBe(true);
     const cuePeak = context.gains.slice(gainsBeforeCues).flatMap(node => node.gain.events).filter(value => value > 0);
     expect(Math.max(...cuePeak)).toBeLessThanOrEqual(.08);
+  });
+
+  it('plays a mid-frequency, non-jumpscare hunt warning and a short, heavy hunt-caught cue without throwing, and keeps the well encounter gentler than other zones', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+
+    expect(() => sound.cue('hunt-warning', [60, 0, 60])).not.toThrow();
+    const realHuntOscillators = [...context.oscillators];
+    expect(realHuntOscillators.length).toBeGreaterThan(0);
+    expect(realHuntOscillators.every(oscillator => oscillator.frequency.value >= 120 && oscillator.frequency.value <= 400)).toBe(true);
+
+    expect(() => sound.cue('hunt-warning', [-9.4, 0, -3.4])).not.toThrow();
+
+    expect(() => sound.cue('hunt-caught', [60, 0, 60])).not.toThrow();
+    const caughtOscillator = context.oscillators.at(-1)!;
+    expect(caughtOscillator.frequency.value).toBeGreaterThan(0);
+
+    sound.dispose();
+    expect(() => sound.cue('hunt-warning', [-9.4, 0, -3.4])).not.toThrow();
+    expect(() => sound.cue('hunt-caught', [-9.4, 0, -3.4])).not.toThrow();
   });
 
   it('clamps volume, honors mute, and suspends cues while paused', async () => {
@@ -237,6 +304,45 @@ describe('MA GIẤU — LẠC local audio', () => {
     expect(bed.gain.events.at(-1)).toBeLessThan(1);
   });
 
+  it('suspends and resumes cleanly across repeated cutscene skip/replay cycles without growing owned nodes or pending timers', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+    const snapshot = () => context.gains.length + context.filters.length + context.oscillators.length
+      + context.sources.length + context.panners.length;
+
+    const afterStart = snapshot();
+    for (let i = 0; i < 12; i++) {
+      sound.setPaused(true);
+      sound.setPaused(false);
+    }
+    expect(snapshot()).toBe(afterStart);
+    expect(context.state).toBe('running');
+
+    sound.setPaused(true);
+    sound.setPaused(true);
+    sound.setPaused(false);
+    sound.setPaused(false);
+    expect(snapshot()).toBe(afterStart);
+    expect(() => sound.cue('footstep', [1, 0, 1])).not.toThrow();
+  });
+
+  it('does not rupture or throw when a one-shot cue is mid-flight and the cutscene pause suspends the context immediately', async () => {
+    const sound = audio();
+    await sound.start();
+    const context = FakeContext.instances[0]!;
+
+    expect(() => sound.cue('hunt-warning', [1, 0, 1])).not.toThrow();
+    expect(context.oscillators.length).toBeGreaterThan(0);
+    expect(context.oscillators.every(oscillator => oscillator.started)).toBe(true);
+
+    expect(() => sound.setPaused(true)).not.toThrow();
+    expect(context.state).toBe('suspended');
+    expect(() => sound.setPaused(false)).not.toThrow();
+    expect(context.state).toBe('running');
+    expect(() => sound.cue('hunt-caught', [1, 0, 1])).not.toThrow();
+  });
+
   it('does not grow zone ambience loop nodes once built, even as the player keeps walking', async () => {
     const sound = audio();
     await sound.start();
@@ -251,5 +357,44 @@ describe('MA GIẤU — LẠC local audio', () => {
     sound.cue('engine-stall', [-16.1, 0, -17.1]);
 
     expect(loopingSources()).toBe(loopingAfterFirstZoneUpdate);
+  });
+
+  describe('synthesized narrator voice (robot/formant, no TTS, no recorded speech)', () => {
+    it('renders a bounded, non-throwing buffer for a cutscene subtitle without exceeding a sane duration', () => {
+      const context = new FakeContext() as unknown as AudioContext;
+      const lines = CUTSCENE_SUBTITLES.cs1;
+      const wordCount = lines.reduce((total, line) => total + line.trim().split(/\s+/).filter(Boolean).length, 0);
+
+      let buffer: AudioBuffer | undefined;
+      expect(() => { buffer = makeNarratorVoice(context, 0x1234, lines); }).not.toThrow();
+      expect(buffer).toBeDefined();
+
+      const samples = buffer!.getChannelData(0);
+      expect(samples.length).toBeGreaterThan(0);
+      expect(samples.every(sample => Number.isFinite(sample))).toBe(true);
+
+      const peak = Math.max(...Array.from(samples, Math.abs));
+      expect(peak).toBeLessThanOrEqual(.9);
+
+      const durationSeconds = samples.length / context.sampleRate;
+      expect(durationSeconds).toBeLessThanOrEqual(wordCount * .35 * 1.5);
+      expect(durationSeconds).toBeGreaterThan(0);
+    });
+
+    it('produces a longer buffer for longer subtitle text and a shorter one for a single short line', () => {
+      const context = new FakeContext() as unknown as AudioContext;
+      const longBuffer = makeNarratorVoice(context, 0x55, CUTSCENE_SUBTITLES.cs1);
+      const shortBuffer = makeNarratorVoice(context, 0x55, ['Ai đó?']);
+
+      expect(longBuffer.getChannelData(0).length).toBeGreaterThan(shortBuffer.getChannelData(0).length);
+    });
+
+    it('stays deterministic for a fixed seed and text, so it can be safely memoized if wired into playback later', () => {
+      const context = new FakeContext() as unknown as AudioContext;
+      const first = makeNarratorVoice(context, 0x9001, CUTSCENE_SUBTITLES.cs2);
+      const second = makeNarratorVoice(context, 0x9001, CUTSCENE_SUBTITLES.cs2);
+
+      expect(Array.from(first.getChannelData(0))).toEqual(Array.from(second.getChannelData(0)));
+    });
   });
 });

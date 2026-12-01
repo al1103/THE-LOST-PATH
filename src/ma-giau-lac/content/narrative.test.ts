@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { LANDMARK_CLUES, NAME_CHOICE_IDS, STORY_CLUE_IDS } from '../contracts';
+import { LEVEL_IDS } from '../world/levels/layout';
 import * as narrative from './narrative';
-import { CLUES, NAME_CHOICES, NARRATIVE_COPY } from './narrative';
+import { CLUES, CUTSCENE_SUBTITLES, LEVEL_INTROS, NAME_CHOICES, NARRATIVE_COPY } from './narrative';
 
 const EXPECTED_CLUES = {
   'clue-well-youngest': {
@@ -88,11 +89,34 @@ const allStrings = [
   ...Object.values(CLUES).flatMap(clue => [...clue.text, clue.journal]),
   ...NAME_CHOICES.map(choice => choice.label),
   ...copyStrings,
+  ...Object.values(LEVEL_INTROS),
 ];
 
 describe('MA GIẤU — LẠC approved narrative data', () => {
-  it('exports only the three approved data collections', () => {
-    expect(Object.keys(narrative).sort()).toEqual(['CLUES', 'NAME_CHOICES', 'NARRATIVE_COPY']);
+  it('exports only the five approved data collections', () => {
+    expect(Object.keys(narrative).sort()).toEqual([
+      'CLUES',
+      'CUTSCENE_SUBTITLES',
+      'LEVEL_INTROS',
+      'NAME_CHOICES',
+      'NARRATIVE_COPY',
+    ]);
+  });
+
+  it('provides a non-empty intro line for every one of the eight levels', () => {
+    expect(Object.keys(LEVEL_INTROS)).toEqual([...LEVEL_IDS]);
+    for (const id of LEVEL_IDS) {
+      expect(LEVEL_INTROS[id].trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps level intros free of the three approved name choices and the answer name', () => {
+    for (const intro of Object.values(LEVEL_INTROS)) {
+      for (const choice of NAME_CHOICES) {
+        expect(intro).not.toContain(choice.label);
+      }
+      expect(intro).not.toMatch(/Trần Văn Lâm|Trần Văn Lộc|Lê Văn Lâm/u);
+    }
   });
 
   it('preserves every paper line and journal entry verbatim', () => {
@@ -189,5 +213,64 @@ describe('MA GIẤU — LẠC approved narrative data', () => {
     for (const line of [NARRATIVE_COPY.tutorial.childLine, NARRATIVE_COPY.shrine.correctNameLine, NARRATIVE_COPY.ending.exitLine]) {
       expect(line).not.toMatch(/^(An|Trẻ):/u);
     }
+  });
+
+  it('provides non-empty NFC subtitle lines for all eight cutscenes', () => {
+    expect(Object.keys(CUTSCENE_SUBTITLES)).toEqual(['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8']);
+    for (const lines of Object.values(CUTSCENE_SUBTITLES)) {
+      expect(lines.length).toBeGreaterThan(0);
+      for (const line of lines) {
+        expect(line.trim().length).toBeGreaterThan(0);
+        expect(line).toBe(line.normalize('NFC'));
+      }
+    }
+  });
+
+  it('keeps cs6 as three independent close-up lines in A/B/C order', () => {
+    expect(CUTSCENE_SUBTITLES.cs6).toHaveLength(3);
+  });
+
+  it('never reveals the full answer name before cs8', () => {
+    for (const id of ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7'] as const) {
+      const joined = CUTSCENE_SUBTITLES[id].join(' ');
+      expect(joined).not.toMatch(/Trần Văn Lâm|Trần Văn Lộc|Lê Văn Lâm/u);
+    }
+  });
+
+  it('keeps cs1 to cs4 free of the brothers\' given names and future landmarks', () => {
+    for (const id of ['cs1', 'cs2', 'cs3', 'cs4'] as const) {
+      const joined = CUTSCENE_SUBTITLES[id].join(' ');
+      expect(joined).not.toMatch(/Văn Lộc|Văn Lâm/u);
+    }
+    for (const id of ['cs1', 'cs2'] as const) {
+      const joined = CUTSCENE_SUBTITLES[id].join(' ');
+      expect(joined).not.toMatch(/Trần|Lê|nước|bên ao|miếu/iu);
+    }
+  });
+
+  it('keeps cs3 limited to information already known from the well paper', () => {
+    const joined = CUTSCENE_SUBTITLES.cs3.join(' ');
+    expect(joined).not.toMatch(/Trần|Lê|bên ao|miếu/iu);
+  });
+
+  it('keeps cs5 and cs6 from naming the brothers or quoting the third paper', () => {
+    for (const id of ['cs5', 'cs6'] as const) {
+      const joined = CUTSCENE_SUBTITLES[id].join(' ');
+      expect(joined).not.toMatch(/Văn Lộc|Văn Lâm/u);
+      expect(joined).not.toMatch(/thuyền|sơ tán/iu);
+    }
+  });
+
+  it('keeps cs7 free of names and of the three name choices', () => {
+    const joined = CUTSCENE_SUBTITLES.cs7.join(' ');
+    expect(joined).not.toMatch(/Trần|Lê|Văn Lộc|Văn Lâm/u);
+    for (const choice of NAME_CHOICES) {
+      expect(joined).not.toContain(choice.label);
+    }
+  });
+
+  it('keeps cs8 from announcing the ending or ghost line', () => {
+    const joined = CUTSCENE_SUBTITLES.cs8.join(' ');
+    expect(joined).not.toMatch(/đã thoát|MA GIẤU|Tôi tìm thấy em rồi/u);
   });
 });

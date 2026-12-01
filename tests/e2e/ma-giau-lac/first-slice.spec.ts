@@ -1,4 +1,4 @@
-import { expect, test, readEarnedSave } from './test-support';
+import { expect, test, readEarnedSave, skipCutsceneIfShown } from './test-support';
 
 test('starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors', async ({ page }) => {
   await page.goto('/');
@@ -6,6 +6,7 @@ test('starts the Vietnamese MA GIẤU roadside scene from the menu without runti
   await expect(page.getByText('TRẢI NGHIỆM NGOẠI TUYẾN')).toBeVisible();
   if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/01-menu.png' });
   await page.getByRole('button', { name: 'Bắt đầu' }).click();
+  await skipCutsceneIfShown(page);
 
   await expect(page.getByText('MỤC TIÊU HIỆN TẠI')).toBeVisible();
   await expect(page.locator('canvas')).toBeVisible();
@@ -44,6 +45,7 @@ for (const invalid of [
 test('continues a gate state earned through real gameplay after reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await skipCutsceneIfShown(page);
   await page.keyboard.down('w');
   await page.waitForTimeout(2200);
   await page.keyboard.up('w');

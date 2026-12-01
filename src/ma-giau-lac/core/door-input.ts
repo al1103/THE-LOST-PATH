@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { DoorId, InteractionTarget, RunState } from '../contracts';
+import { DOOR_IDS, type DoorId, type InteractionTarget, type RunState } from '../contracts';
 
 export interface PeekIntent {
   readonly id: DoorId;
@@ -26,7 +26,7 @@ function visibleWithin(object: THREE.Object3D, root: THREE.Object3D): boolean {
 
 export function resolvePeekTarget(intent: PeekIntent | null, context: PeekContext): InteractionTarget | undefined {
   if (!intent || !context.qHeld || context.state.phase !== 'playing') return undefined;
-  if (intent.id !== 'village-gate' && intent.id !== 'house-front') return undefined;
+  if (!DOOR_IDS.includes(intent.id)) return undefined;
   const target = intent.target;
   if (context.state.doors[intent.id].open || !context.targets.includes(target)) return undefined;
   if (target.id !== intent.id || target.object !== intent.object || !target.actions.includes('open')) return undefined;

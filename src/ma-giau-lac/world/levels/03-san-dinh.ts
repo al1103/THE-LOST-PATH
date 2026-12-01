@@ -591,10 +591,10 @@ export function buildLevel03(ctx: LevelContext): void {
     6,
   );
   ctx.box('level03-dinh-eave-lantern-hook-arm', [0.06, 0.05, 0.44], [eaveLampX, beamY - 0.11, eaveLampZ + 0.17], P.rustedIron, hall);
-  const eaveLampGlow = new THREE.PointLight(0xff9a3c, 3.4, 6.0, 1.7);
+  const eaveLampGlow = new THREE.PointLight(0xff9a3c, 4.3, 6.0, 1.7);
   eaveLampGlow.name = 'level03-dinh-eave-lantern-glow';
   eaveLamp.add(eaveLampGlow);
-  ctx.addLanternLight(eaveLampGlow, 3.4, 1.9);
+  ctx.addLanternLight(eaveLampGlow, 4.3, 1.9);
 
   const noticeZ = -1.1 - 0.142;
   const notice = ctx.mesh(
@@ -1027,10 +1027,10 @@ export function buildLevel03(ctx: LevelContext): void {
     'level03-yard-tree-lantern-branch',
     tree,
   );
-  const treeLampGlow = new THREE.PointLight(0xffa24a, 2.6, 5.2, 1.8);
+  const treeLampGlow = new THREE.PointLight(0xffa24a, 3.3, 5.2, 1.8);
   treeLampGlow.name = 'level03-yard-tree-lantern-glow';
   treeLamp.add(treeLampGlow);
-  ctx.addLanternLight(treeLampGlow, 2.6, 4.3);
+  ctx.addLanternLight(treeLampGlow, 3.3, 4.3);
 
   for (let shard = 0; shard < 4; shard++) {
     const shardMesh = ctx.mesh(

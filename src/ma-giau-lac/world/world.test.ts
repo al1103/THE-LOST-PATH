@@ -764,7 +764,7 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       }
       expect(glow.parent).toBe(altar);
       expect(glow.position.toArray()).toEqual([0, 1.42, 0.25]);
-      expect(glow.intensity).toBe(12);
+      expect(glow.intensity).toBe(14.5);
       expect(glow.distance).toBe(6.5);
       expect(glow.decay).toBe(1.4);
       expect(glow.castShadow).toBe(false);
@@ -780,9 +780,9 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(lightCount).toBe(6);
       for (let frame = 0; frame < 180; frame++) {
         world.update(1 / 60, { state: { phase: 'playing' } as never, time: frame / 60 });
-        expect(glow.intensity).toBeCloseTo(12 + Math.sin(frame / 60 * 6.3 + 2.6) * 0.45 + Math.sin(frame / 60 * 13.7 + 2.6 * 1.7) * 0.22, 8);
-        expect(glow.intensity).toBeGreaterThanOrEqual(12 - 0.67);
-        expect(glow.intensity).toBeLessThanOrEqual(12 + 0.67);
+        expect(glow.intensity).toBeCloseTo(14.5 + Math.sin(frame / 60 * 6.3 + 2.6) * 0.45 + Math.sin(frame / 60 * 13.7 + 2.6 * 1.7) * 0.22, 8);
+        expect(glow.intensity).toBeGreaterThanOrEqual(14.5 - 0.67);
+        expect(glow.intensity).toBeLessThanOrEqual(14.5 + 0.67);
       }
       const altarMaterialDispose = vi.spyOn(flames[0].material, 'dispose');
       world.dispose();

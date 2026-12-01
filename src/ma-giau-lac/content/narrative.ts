@@ -1,4 +1,5 @@
-import type { ClueDefinition, NameChoiceDefinition, StoryClueId } from '../contracts';
+import type { ClueDefinition, CutsceneId, NameChoiceDefinition, StoryClueId } from '../contracts';
+import type { LevelId } from '../world/levels/layout';
 
 export const CLUES = {
   'clue-well-youngest': {
@@ -35,6 +36,17 @@ export const NAME_CHOICES = [
   { id: 'name-tran-van-loc', label: 'Trần Văn Lộc' },
   { id: 'name-le-van-lam', label: 'Lê Văn Lâm' },
 ] as const satisfies readonly NameChoiceDefinition[];
+
+export const LEVEL_INTROS: Readonly<Record<LevelId, string>> = {
+  'level-01': 'Cổng tre mục đứng xiêu, xe kéo gãy bánh im lìm trong sương lạnh.',
+  'level-02': 'Giếng đá phủ rêu, miệng giếng tối đen như nuốt hết ánh đèn.',
+  'level-03': 'Sân đình vắng ngắt, mái ngói im lìm che một khoảng tối không người.',
+  'level-04': 'Ngõ sau đình hẹp và rợn, cỏ dại mọc lút cả lối mòn cũ.',
+  'level-05': 'Căn nhà bên ao đóng cửa im lìm, như còn ai đó ở trong.',
+  'level-06': 'Bến ao lặng sóng, hơi nước bốc lên lành lạnh giữa đêm tối.',
+  'level-07': 'Miếu nhỏ khuất sau rặng cây, khói nhang đã tắt tự bao giờ.',
+  'level-08': 'Lối ra mờ dần trong sương, chỉ còn tiếng bước chân mình vang lại.',
+} as const;
 
 export const NARRATIVE_COPY = {
   map: {
@@ -87,4 +99,40 @@ export const NARRATIVE_COPY = {
     title: 'MA GIẤU — LẠC',
     body: 'An đã ra khỏi xóm. Tiếng đếm không theo sang bên kia cổng.',
   },
+} as const;
+
+export const CUTSCENE_SUBTITLES: Readonly<Record<CutsceneId, readonly string[]>> = {
+  cs1: [
+    'Cổng tre mục đứng xiêu giữa sương, như còn chờ ai bước qua.',
+    'Xa trong ngõ tối, có tiếng đếm vọng lại, đứt quãng rồi lại tiếp.',
+  ],
+  cs2: [
+    'Dải vải buộc quanh thân cây, dẫn lối tới giếng đá cũ.',
+    'Dưới gờ giếng, hình như có thứ gì đó gấp lại, đợi người tìm ra.',
+  ],
+  cs3: [
+    'Sân đình vắng ngắt, chỉ còn mái hiên che một khoảng tối im lìm.',
+    'Nếu đứa em út còn trốn, hẳn phải có ai ghi lại tên nó ở một nơi như thế này.',
+  ],
+  cs4: [
+    'Mảng tường sập chắn lối thẳng, chỉ còn khe sáng hẹp giữa hai sân.',
+    'Nhà họ Trần bên ao hẳn ở khuất phía sau, nhưng lối cũ đã không còn nguyên vẹn.',
+  ],
+  cs5: [
+    'Chân cột in vệt nước cũ, cao hơn đầu người - đây đúng là nhà họ Trần bên ao.',
+    'Ánh đèn dầu còn cháy trong gian ngoài, nhưng gian trong chìm trong bóng tối im lặng.',
+  ],
+  cs6: [
+    'Chốt cầu bến ao đã gỡ, lối sang bờ bên kia giờ bỏ ngỏ.',
+    'Cửa gian ngoài nhà họ Trần khép hờ, dấu nước cũ vẫn hằn trên khung - như căn nhà này đã bị bỏ sót khi người lớn vội đưa nhau ra đình.',
+    'Ngọn đèn dầu cuối bến còn cháy, hắt sáng về phía lối mòn sang miếu - không biết Cò có kịp theo người lớn, hay vẫn còn trốn đâu đó chờ người tìm.',
+  ],
+  cs7: [
+    'Bài vị mờ nét, tên đã phai theo năm tháng, chỉ còn khoảng trống chờ được gọi đúng.',
+    'Đứa trẻ vẫn đang trốn đâu đó. Gọi sai một lần, nó sẽ lùi xa thêm.',
+  ],
+  cs8: [
+    'Tiếng đếm xa dần rồi tắt hẳn, để lại một khoảng yên lạ lẫm.',
+    'Ngọn đèn dầu soi rõ lối ra, nhưng cổng vẫn còn đó, chờ bước chân thật đi qua.',
+  ],
 } as const;

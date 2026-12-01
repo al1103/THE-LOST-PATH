@@ -3,15 +3,29 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { createAudio } from './audio';
-import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, StoryClueId, UISnapshot } from './contracts';
+import { DOOR_IDS, type CutsceneId, type DoorId, type GameAudio, type GameSettings, type GameUI, type HidingGraph, type InteractionAction, type InteractionTarget, type RunState, type StoryClueId, type UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
 import { collectStoryClue } from './core/progression';
 import { advancePlayer, PlayerController } from './core/player';
 import { resolvePeekTarget, type PeekIntent } from './core/door-input';
-import { CLUES, NARRATIVE_COPY } from './content/narrative';
+import { createGhostRuntime, stepGhost, type GhostRuntimeState } from './core/ghost';
+import { sampleGhostVision } from './core/ghost-vision';
+import { COMMUNAL_YARD_HIDING_GRAPH, POND_HIDING_GRAPH, WELL_HIDING_GRAPH } from './core/ghost-graphs';
+import {
+  advanceCutscenePlayback,
+  beginCutscenePlayback,
+  canReplayCutscene,
+  eligibleCutsceneForState,
+  markCutsceneSeen,
+  requestCutsceneSkip,
+  shouldAdvanceGameplayClocks,
+  type CutscenePlaybackState,
+} from './core/cutscenes';
+import { CLUES, LEVEL_INTROS, NARRATIVE_COPY } from './content/narrative';
 import { createFlashlight } from './flashlight';
 import { createUI } from './ui';
 import { createWorld } from './world';
+import { LEVEL_ZONES, levelZoneRect, type LevelId } from './world/levels/layout';
 
 const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
 
@@ -48,7 +62,33 @@ function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): Interac
 }
 
 function isDoorId(id: string): id is DoorId {
-  return id === 'village-gate' || id === 'house-front';
+  return (DOOR_IDS as readonly string[]).includes(id);
+}
+
+function levelIdAtPosition(x: number, z: number): LevelId | null {
+  for (const zone of LEVEL_ZONES) {
+    const rect = levelZoneRect(zone);
+    if (x >= rect.minX && x <= rect.maxX && z >= rect.minZ && z <= rect.maxZ) return zone.id;
+  }
+  return null;
+}
+
+interface HuntConfig {
+  graph: HidingGraph;
+  appearanceId: string;
+  nonlethal: boolean;
+  active: boolean;
+}
+
+function selectHuntConfig(runState: RunState, wellEncounterResolved: boolean): HuntConfig | null {
+  if (runState.completedLandmarks.includes('pond')) return null;
+  if (runState.completedLandmarks.includes('communal-yard')) {
+    return { graph: POND_HIDING_GRAPH, appearanceId: 'pond-house-hunt-start', nonlethal: false, active: true };
+  }
+  if (runState.completedLandmarks.includes('well')) {
+    return { graph: COMMUNAL_YARD_HIDING_GRAPH, appearanceId: 'yard-hunt-start', nonlethal: false, active: true };
+  }
+  return { graph: WELL_HIDING_GRAPH, appearanceId: 'well-first-encounter', nonlethal: true, active: !wellEncounterResolved };
 }
 
 export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
@@ -89,26 +129,19 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     magFilter: THREE.LinearFilter,
     depthTexture: beautyDepth,
   });
-  const normalTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
-    minFilter: THREE.NearestFilter,
-    magFilter: THREE.NearestFilter,
-  });
-  const normalMaterial = new THREE.MeshNormalMaterial();
-
   const composer = new EffectComposer(renderer, beautyTarget);
   const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
   composer.setPixelRatio(1);
   composer.setSize(initialW, initialH);
-  composer.addPass(new RenderPass(world.scene, player.camera));
+  const renderPass = new RenderPass(world.scene, player.camera);
+  composer.addPass(renderPass);
 
   const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
     uniforms: {
       tDiffuse: { value: null },
-      tNormal: { value: normalTarget.texture },
       tDepth: { value: composer.readBuffer.depthTexture },
       uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
-      uCameraNear: { value: player.camera.near },
-      uCameraFar: { value: player.camera.far },
+      uProjectionInverse: { value: new THREE.Matrix4().copy(player.camera.projectionMatrixInverse) },
       uOutlineThickness: { value: 2.6 },
       uNormalThreshold: { value: 0.3 },
       uDepthThreshold: { value: 0.012 },
@@ -122,40 +155,66 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     `,
     fragmentShader: `
       uniform sampler2D tDiffuse;
-      uniform sampler2D tNormal;
       uniform sampler2D tDepth;
       uniform vec2 uTexelSize;
-      uniform float uCameraNear;
-      uniform float uCameraFar;
+      uniform mat4 uProjectionInverse;
       uniform float uOutlineThickness;
       uniform float uNormalThreshold;
       uniform float uDepthThreshold;
       varying vec2 vUv;
 
-      float readLinearDepth(vec2 uv) {
-        float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
-        return (2.0 * uCameraNear * uCameraFar) / (uCameraFar + uCameraNear - z * (uCameraFar - uCameraNear));
+      vec3 viewPosFromDepth(vec2 uv, float rawZ) {
+        vec4 ndc = vec4(uv * 2.0 - 1.0, rawZ * 2.0 - 1.0, 1.0);
+        vec4 viewPos = uProjectionInverse * ndc;
+        return viewPos.xyz / viewPos.w;
+      }
+
+      vec3 viewPosAt(vec2 uv) {
+        return viewPosFromDepth(uv, texture2D(tDepth, uv).x);
+      }
+
+      vec3 reconstructNormal(vec2 uv, vec2 texel) {
+        vec3 pC = viewPosAt(uv);
+        vec3 pL = viewPosAt(uv - vec2(texel.x, 0.0));
+        vec3 pR = viewPosAt(uv + vec2(texel.x, 0.0));
+        vec3 pD = viewPosAt(uv - vec2(0.0, texel.y));
+        vec3 pU = viewPosAt(uv + vec2(0.0, texel.y));
+
+        vec3 l = pC - pL;
+        vec3 r = pR - pC;
+        vec3 d = pC - pD;
+        vec3 u = pU - pC;
+
+        vec3 hDeriv = abs(l.z) < abs(r.z) ? l : r;
+        vec3 vDeriv = abs(d.z) < abs(u.z) ? d : u;
+
+        return normalize(cross(hDeriv, vDeriv));
+      }
+
+      float linearDepthAt(vec2 uv) {
+        return -viewPosAt(uv).z;
       }
 
       void main() {
         vec4 beauty = texture2D(tDiffuse, vUv);
         vec2 stepUv = uTexelSize * uOutlineThickness;
+        vec2 normalTexel = uTexelSize;
 
-        vec3 nC = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
-        vec3 nL = texture2D(tNormal, vUv - vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
-        vec3 nR = texture2D(tNormal, vUv + vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
-        vec3 nD = texture2D(tNormal, vUv - vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
-        vec3 nU = texture2D(tNormal, vUv + vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
+        vec3 nC = reconstructNormal(vUv, normalTexel);
+        vec3 nL = reconstructNormal(vUv - vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nR = reconstructNormal(vUv + vec2(stepUv.x, 0.0), normalTexel);
+        vec3 nD = reconstructNormal(vUv - vec2(0.0, stepUv.y), normalTexel);
+        vec3 nU = reconstructNormal(vUv + vec2(0.0, stepUv.y), normalTexel);
         float normalDiff = max(
           max(length(nR - nL), length(nU - nD)) * 0.5,
           max(max(length(nC - nL), length(nC - nR)), max(length(nC - nD), length(nC - nU)))
         );
 
-        float dC = readLinearDepth(vUv);
-        float dL = readLinearDepth(vUv - vec2(stepUv.x, 0.0));
-        float dR = readLinearDepth(vUv + vec2(stepUv.x, 0.0));
-        float dD = readLinearDepth(vUv - vec2(0.0, stepUv.y));
-        float dU = readLinearDepth(vUv + vec2(0.0, stepUv.y));
+        float dC = linearDepthAt(vUv);
+        float dL = linearDepthAt(vUv - vec2(stepUv.x, 0.0));
+        float dR = linearDepthAt(vUv + vec2(stepUv.x, 0.0));
+        float dD = linearDepthAt(vUv - vec2(0.0, stepUv.y));
+        float dU = linearDepthAt(vUv + vec2(0.0, stepUv.y));
         float depthDiff = max(
           max(abs(dC - dL), abs(dC - dR)),
           max(abs(dC - dD), abs(dC - dU))
@@ -219,6 +278,16 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   let qHeld = false;
   let ui!: GameUI;
   let devScreenshotRequested = false;
+  let ghostRuntime: GhostRuntimeState | null = null;
+  let activeHuntKey: string | null = null;
+  let wellEncounterResolved = false;
+  let huntWarningCueAt = -Infinity;
+  let currentLevelId: LevelId | null = null;
+  let isNewRunSession = false;
+  let activeCutscene: CutsceneId | null = null;
+  let cutscenePlayback: CutscenePlaybackState | null = null;
+  const profileEnabled = typeof location !== 'undefined' && /[?&]profile=1(&|$)/.test(location.search);
+  const profileSamples: Array<{ composerPassMs: number; composerCalls: number; composerTriangles: number }> = [];
 
   function saveDevScreenshot() {
     const link = document.createElement('a');
@@ -236,6 +305,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   }
 
   const isPlaying = () => state.phase === 'playing';
+  const isGameplayActive = () => isPlaying() && shouldAdvanceGameplayClocks(activeCutscene);
   const clearPeek = () => {
     peekIntent = null;
     peekingDoorId = null;
@@ -265,11 +335,58 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     canContinue = storeRunSave(state) || !!loadRunSave();
     if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
   };
-  const begin = (nextState: RunState) => {
+  const checkLevelIntro = (position: [number, number, number]) => {
+    const nextLevelId = levelIdAtPosition(position[0], position[2]);
+    if (nextLevelId === currentLevelId) return;
+    currentLevelId = nextLevelId;
+    if (nextLevelId) ui.toast(LEVEL_INTROS[nextLevelId]);
+  };
+  const tryTriggerCutscene = (previousZoneId: LevelId | null) => {
+    if (activeCutscene || !isPlaying()) return;
+    const candidate = eligibleCutsceneForState({
+      state,
+      zoneId: currentLevelId,
+      previousZoneId,
+      isNewRun: isNewRunSession,
+    });
+    if (candidate) beginCutscene(candidate, false);
+  };
+
+  const beginCutscene = (id: CutsceneId, isReplay: boolean) => {
+    const pose = player.pose();
+    activeCutscene = id;
+    cutscenePlayback = beginCutscenePlayback(id, pose, isReplay);
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    promptTarget = undefined;
+    world.cutscenes?.begin({ id, pose, reducedMotion: settings.reducedMotion });
+  };
+
+  const endCutscene = () => {
+    const playback = cutscenePlayback;
+    cutscenePlayback = null;
+    activeCutscene = null;
+    if (!playback) return;
+    player.reset(playback.pose);
+    qHeld = false;
+    clearPeek();
+    promptTarget = undefined;
+    if (!playback.isReplay) {
+      state = markCutsceneSeen(state, playback.id);
+      save();
+    }
+    if (isPlaying()) canvas.focus({ preventScroll: true });
+  };
+
+  const begin = (nextState: RunState, origin: 'new' | 'continue' | 'retry') => {
     qHeld = false;
     clearPeek();
     state = nextState;
     state.phase = 'playing';
+    isNewRunSession = origin === 'new';
+    activeCutscene = null;
+    cutscenePlayback = null;
     canvas.focus({ preventScroll: true });
     player.reset(world.spawn);
     torch.on = false;
@@ -277,6 +394,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     torch.toggledAt = 0;
     time = 0;
     stepTime = 0;
+    ghostRuntime = null;
+    activeHuntKey = null;
+    wellEncounterResolved = false;
+    huntWarningCueAt = -Infinity;
+    currentLevelId = null;
+    checkLevelIntro(player.pose().position);
+    tryTriggerCutscene(null);
     const audioStarted = audio.start();
     if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
       void (audioStarted as Promise<void>).then(() => {
@@ -287,7 +411,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       audio.setPaused(false);
       audio.cue('engine-stall', world.spawn.position);
     }
-    world.update(0, { state, time, peekingDoorId });
+    world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
     world.scene.updateMatrixWorld(true);
     save();
     try {
@@ -300,17 +424,27 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     onStart() {
       const fresh = createRunState();
       fresh.phase = 'playing';
-      begin(fresh);
+      begin(fresh, 'new');
     },
     onContinue() {
       const saved = loadRunSave();
       if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
-      begin(structuredClone(saved.state));
+      begin(structuredClone(saved.state), 'continue');
     },
     onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
-    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onPause() { if (isPlaying() && !activeCutscene) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onSkipCutscene() {
+      if (!activeCutscene) return;
+      if (cutscenePlayback) cutscenePlayback = requestCutsceneSkip(cutscenePlayback);
+      world.cutscenes?.skip();
+      endCutscene();
+    },
+    onReplayCutscene(id: CutsceneId) {
+      if (activeCutscene || !canReplayCutscene(state, id)) return;
+      beginCutscene(id, true);
+    },
     onInteract(action?: InteractionAction) {
-      if (!isPlaying()) return;
+      if (!isPlaying() || activeCutscene) return;
       promptTarget = currentTarget();
       if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
       if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
@@ -341,11 +475,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       }
     },
     onRetry() {
-      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state), 'retry');
     },
     onMenu() {
       if (state.phase !== 'menu') save();
       state.phase = 'menu';
+      activeCutscene = null;
+      cutscenePlayback = null;
       promptTarget = undefined;
       releaseInput();
       audio.setPaused(true);
@@ -353,12 +489,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
   };
 
   ui = createUI(overlay, callbacks);
-  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+  const detachPlayer = player.attach(canvas, () => settings, isGameplayActive);
 
   function onKeyDown(event: KeyboardEvent) {
     if (event.repeat) return;
     if (event.code === 'Escape') {
       event.preventDefault();
+      if (activeCutscene) return;
       if (state.phase === 'paused') callbacks.onResume();
       else if (isPlaying()) callbacks.onPause();
       return;
@@ -366,6 +503,13 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     if (event.code === 'F9') {
       event.preventDefault();
       devScreenshotRequested = true;
+      return;
+    }
+    if (activeCutscene) {
+      if (!isControl(event.target) && (event.code === 'Space' || event.code === 'Enter')) {
+        event.preventDefault();
+        callbacks.onSkipCutscene();
+      }
       return;
     }
     if (!isPlaying() || isControl(event.target)) return;
@@ -397,7 +541,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
   };
 
-  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const blur = () => { if (isPlaying() && !activeCutscene) callbacks.onPause(); else releaseInput(); };
   const resize = () => {
     renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
     renderer.getDrawingBufferSize(drawingSize);
@@ -411,10 +555,10 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         depth.needsUpdate = true;
       }
     }
-    normalTarget.setSize(w, h);
     inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
     player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
     player.camera.updateProjectionMatrix();
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(player.camera.projectionMatrixInverse);
   };
   const onPointerDown = () => canvas.focus({ preventScroll: true });
   window.addEventListener('keydown', onKeyDown);
@@ -436,6 +580,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
         ? 'Giữ Q để hé cửa, nhấn E để mở.'
         : undefined,
+      activeCutscene,
     };
   }
 
@@ -444,12 +589,15 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     const elapsed = Math.max(0, (now - previous) / 1000);
     previous = now;
     const dt = Math.min(.05, elapsed);
-    if (isPlaying()) time += dt;
+    const gameplayActive = isGameplayActive();
+    if (gameplayActive) time += dt;
 
-    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+    world.update(gameplayActive ? dt : 0, { state, time, peekingDoorId, playerPosition: player.pose().position });
     world.scene.updateMatrixWorld(true);
-    if (isPlaying()) {
+    const previousLevelId = currentLevelId;
+    if (gameplayActive) {
       advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      checkLevelIntro(player.pose().position);
       if (player.moving) {
         stepTime += dt;
         if (stepTime >= (player.sprinting ? .34 : .55)) {
@@ -457,9 +605,69 @@ export function startGame(container: HTMLElement = document.getElementById('app'
           audio.cue('footstep', player.pose().position);
         }
       } else stepTime = 0;
-    } else player.clear();
+    } else if (!isPlaying()) player.clear();
 
-    flashlight.update(isPlaying() ? dt : 0, {
+    tryTriggerCutscene(previousLevelId);
+
+    if (activeCutscene) {
+      const presenter = world.cutscenes;
+      let presentationFinished = cutscenePlayback?.skipRequested ?? false;
+      if (presenter) {
+        try {
+          presentationFinished = presentationFinished || presenter.update(dt);
+        } catch {
+          presentationFinished = true;
+        }
+      } else {
+        presentationFinished = true;
+      }
+      if (cutscenePlayback) cutscenePlayback = advanceCutscenePlayback(cutscenePlayback, dt);
+      if (presentationFinished) endCutscene();
+    }
+
+    if (isGameplayActive()) {
+      const huntConfig = selectHuntConfig(state, wellEncounterResolved);
+      if (!huntConfig) {
+        ghostRuntime = null;
+        activeHuntKey = null;
+        state.ghost = { phase: 'hidden', anchorId: null };
+      } else {
+        if (!ghostRuntime || activeHuntKey !== huntConfig.appearanceId) {
+          ghostRuntime = createGhostRuntime(huntConfig.graph, huntConfig.appearanceId);
+          activeHuntKey = huntConfig.appearanceId;
+        }
+        const playerPosition = player.camera.getWorldPosition(new THREE.Vector3()).toArray() as [number, number, number];
+        const vision = sampleGhostVision(player.camera, ghostRuntime.position, world.occluders);
+        const stepResult = stepGhost(ghostRuntime, {
+          dt,
+          graph: huntConfig.graph,
+          doors: state.doors,
+          playerPosition,
+          vision,
+          huntEnabled: huntConfig.active,
+          nonlethal: huntConfig.nonlethal,
+        });
+        ghostRuntime = stepResult.state;
+        state.ghost = { phase: ghostRuntime.phase, anchorId: ghostRuntime.anchorId };
+        if (stepResult.scriptedEncounterResolved) wellEncounterResolved = true;
+        if (ghostRuntime.warningElapsed !== null && time - huntWarningCueAt >= 1) {
+          huntWarningCueAt = time;
+          audio.cue('hunt-warning', ghostRuntime.position as [number, number, number]);
+        }
+        if (stepResult.caught) {
+          state.deathReason = 'Con ma tóm được An khi nó khuất trong bóng tối.';
+          state.phase = 'dead';
+          audio.cue('hunt-caught', ghostRuntime.position as [number, number, number]);
+          releaseInput();
+          save();
+        }
+      }
+    } else if (state.phase === 'menu' && ghostRuntime) {
+      ghostRuntime = null;
+      activeHuntKey = null;
+    }
+
+    flashlight.update(isGameplayActive() ? dt : 0, {
       torch,
       phase: state.phase === 'dead' ? 'ending' : state.phase,
       time,
@@ -468,41 +676,44 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       crouching: player.crouching,
       reducedMotion: settings.reducedMotion,
       occluders: world.occluders,
+      presentingCutscene: !!activeCutscene,
     });
     world.scene.updateMatrixWorld(true);
 
-    if (isPlaying()) {
+    if (isGameplayActive()) {
       promptTarget = currentTarget();
     } else {
       qHeld = false;
       clearPeek();
       promptTarget = undefined;
     }
-    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase) || !!activeCutscene);
     ui.update(snapshot());
-    const previousOverride = world.scene.overrideMaterial;
-    const hiddenForOutline: THREE.Object3D[] = [];
-    world.scene.traverse(obj => {
-      if (obj.visible && obj.userData?.outlineParameters?.visible === false) {
-        obj.visible = false;
-        hiddenForOutline.push(obj);
-      }
-    });
-    world.scene.overrideMaterial = normalMaterial;
-    renderer.setRenderTarget(normalTarget);
-    renderer.clear();
-    renderer.render(world.scene, player.camera);
-    world.scene.overrideMaterial = previousOverride;
-    for (const obj of hiddenForOutline) obj.visible = true;
-    renderer.setRenderTarget(null);
-    inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
     inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
+    const renderCamera: THREE.Camera = (activeCutscene ? world.cutscenes?.camera : undefined) ?? player.camera;
+    renderPass.camera = renderCamera;
+    inkSepiaPass.uniforms.uProjectionInverse.value.copy(renderCamera.projectionMatrixInverse);
+    const composerPassStart = profileEnabled ? performance.now() : 0;
     composer.render();
+    if (profileEnabled) {
+      const composerPassMs = performance.now() - composerPassStart;
+      profileSamples.push({
+        composerPassMs,
+        composerCalls: renderer.info.render.calls,
+        composerTriangles: renderer.info.render.triangles,
+      });
+    }
     if (devScreenshotRequested) {
       devScreenshotRequested = false;
       saveDevScreenshot();
     }
     frameId = requestAnimationFrame(frame);
+  }
+
+  if (profileEnabled) {
+    (globalThis as Record<string, unknown>).__mglProfile = {
+      renderer, composer, camera: player.camera, scene: world.scene, samples: profileSamples,
+    };
   }
 
   frameId = requestAnimationFrame(frame);
@@ -525,8 +736,6 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       inkSepiaPass.dispose();
       composer.dispose();
       for (const depth of beautyDepths) depth.dispose();
-      normalTarget.dispose();
-      normalMaterial.dispose();
       renderer.dispose();
       canvas.remove();
       overlay.remove();

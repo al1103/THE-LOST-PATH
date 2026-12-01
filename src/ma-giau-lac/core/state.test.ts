@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LANDMARK_CLUES, LANDMARK_ORDER, STORY_CLUE_IDS, type RunClueId } from '../contracts';
+import { DOOR_IDS, LANDMARK_CLUES, LANDMARK_ORDER, STORY_CLUE_IDS, type RunClueId } from '../contracts';
 import {
   SAVE_KEY,
   createRunState,
@@ -84,8 +84,7 @@ describe('MA GIẤU — LẠC run state and save', () => {
     state.checkpoint = 'well';
     state.clues = ['clue-well-youngest'];
     state.playTimeSeconds = 125;
-    state.doors['village-gate'].open = true;
-    state.doors['house-front'].open = true;
+    for (const id of DOOR_IDS) state.doors[id].open = true;
     state.ghost = { phase: 'caught', anchorId: 'pond-house' };
 
     const retry = retryFromCheckpoint(state);
@@ -96,12 +95,10 @@ describe('MA GIẤU — LẠC run state and save', () => {
     expect(retry.clues).toEqual(['clue-well-youngest']);
     expect(retry.playTimeSeconds).toBe(125);
     expect(retry.deathReason).toBeNull();
-    expect(retry.doors['village-gate'].open).toBe(false);
-    expect(retry.doors['house-front'].open).toBe(false);
+    for (const id of DOOR_IDS) expect(retry.doors[id].open).toBe(false);
     expect(retry.ghost).toEqual({ phase: 'hidden', anchorId: null });
     expect(state.phase).toBe(phase);
-    expect(state.doors['village-gate'].open).toBe(true);
-    expect(state.doors['house-front'].open).toBe(true);
+    for (const id of DOOR_IDS) expect(state.doors[id].open).toBe(true);
   });
 
   it.each([0, 1, 2, 3])('round-trips prefix %i with optional map anywhere and story clues in any order', length => {
@@ -161,13 +158,61 @@ describe('MA GIẤU — LẠC run state and save', () => {
     expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, ghost: { phase: 'unknown', anchorId: null } } }))).toBeNull();
   });
 
+  it('loads legacy saves that predate seenCutscenes, defaulting it to an empty run', () => {
+    const state = createRunState();
+    const save = makeRunSave(state);
+    const legacyState = { ...save.state } as Record<string, unknown>;
+    delete legacyState.seenCutscenes;
+    const legacySave = { ...save, state: legacyState };
+
+    const loaded = parseRunSave(JSON.stringify(legacySave));
+
+    expect(loaded).not.toBeNull();
+    expect(loaded!.state.seenCutscenes).toEqual([]);
+  });
+
+  it('rejects saves with duplicate, unknown or malformed seenCutscenes entries', () => {
+    const save = makeRunSave(createRunState());
+
+    expect(parseRunSave(JSON.stringify({
+      ...save,
+      state: { ...save.state, seenCutscenes: ['cs1', 'cs1'] },
+    }))).toBeNull();
+    expect(parseRunSave(JSON.stringify({
+      ...save,
+      state: { ...save.state, seenCutscenes: ['cs9'] },
+    }))).toBeNull();
+    expect(parseRunSave(JSON.stringify({
+      ...save,
+      state: { ...save.state, seenCutscenes: 'cs1' },
+    }))).toBeNull();
+  });
+
+  it('round-trips a save that already has earned cutscenes recorded', () => {
+    const state = createRunState();
+    state.seenCutscenes = ['cs1', 'cs2', 'cs3'];
+    const save = makeRunSave(state);
+
+    expect(parseRunSave(JSON.stringify(save))).toEqual(save);
+  });
+
+  it('retains seenCutscenes across retry and keeps it independent of the source state array', () => {
+    const state = createRunState();
+    state.phase = 'dead';
+    state.seenCutscenes = ['cs1', 'cs2'];
+
+    const retry = retryFromCheckpoint(state);
+
+    expect(retry.seenCutscenes).toEqual(['cs1', 'cs2']);
+    expect(retry.seenCutscenes).not.toBe(state.seenCutscenes);
+  });
+
   it('copies all nested state when making a save', () => {
     const state = createRunState();
     const save = makeRunSave(state);
     save.state.clues.push('paper-map');
     save.state.completedLandmarks.push('well');
-    save.state.doors['village-gate'].open = true;
-    save.state.doors['house-front'].open = true;
+    for (const id of DOOR_IDS) save.state.doors[id].open = true;
     save.state.ghost.anchorId = 'changed';
     expect(state).toEqual(createRunState());
   });
@@ -181,14 +226,12 @@ describe('MA GIẤU — LẠC run state and save', () => {
       state.checkpoint = state.completedLandmarks[length - 1] ?? 'gate';
       state.playTimeSeconds = 125;
       state.deathReason = 'Bị bắt.';
-      state.doors['village-gate'].open = true;
-      state.doors['house-front'].open = true;
+      for (const id of DOOR_IDS) state.doors[id].open = true;
       state.ghost = { phase: 'caught', anchorId: 'pond-house' };
       const before = structuredClone(state);
       Object.freeze(state.completedLandmarks);
       Object.freeze(state.clues);
-      Object.freeze(state.doors['village-gate']);
-      Object.freeze(state.doors['house-front']);
+      for (const id of DOOR_IDS) Object.freeze(state.doors[id]);
       Object.freeze(state.doors);
       Object.freeze(state.ghost);
       Object.freeze(state);
@@ -197,7 +240,7 @@ describe('MA GIẤU — LẠC run state and save', () => {
       expect(retry).toEqual({
         ...before,
         phase: 'playing',
-        doors: { 'village-gate': { open: false }, 'house-front': { open: false } },
+        doors: DOOR_IDS.reduce((doors, id) => ({ ...doors, [id]: { open: false } }), {}),
         ghost: { phase: 'hidden', anchorId: null },
         deathReason: null,
       });
@@ -205,8 +248,7 @@ describe('MA GIẤU — LẠC run state and save', () => {
       expect(state).toEqual(before);
       expect(retry.clues).not.toBe(state.clues);
       expect(retry.completedLandmarks).not.toBe(state.completedLandmarks);
-      expect(retry.doors['village-gate']).not.toBe(state.doors['village-gate']);
-      expect(retry.doors['house-front']).not.toBe(state.doors['house-front']);
+      for (const id of DOOR_IDS) expect(retry.doors[id]).not.toBe(state.doors[id]);
       expect(retry.ghost).not.toBe(state.ghost);
     }
   });
