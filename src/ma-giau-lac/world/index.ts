@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
 import { createDoor, type DoorRuntime } from './doors';
 import type { LevelContext, LevelPalette, LevelZone } from './levels';
-import { CAMPAIGN_LEVELS_ROOT_NAME, HAMLET_GROUND_TOP_Y, LEVEL_BUILDERS, LEVEL_ZONES } from './levels';
+import { CAMPAIGN_LEVELS_ROOT_NAME, HAMLET_GROUND_TOP_Y, LEVEL_BUILDERS, LEVEL_ZONES, buildLevelApron } from './levels';
 
 const H = Math.PI;
 
@@ -1477,7 +1477,11 @@ export function createWorld(): GameWorld {
     };
   }
 
-  for (const zone of LEVEL_ZONES) LEVEL_BUILDERS[zone.id](createLevelContext(zone));
+  for (const zone of LEVEL_ZONES) {
+    const levelContext = createLevelContext(zone);
+    LEVEL_BUILDERS[zone.id](levelContext);
+    buildLevelApron(levelContext);
+  }
 
   function update(_dt: number, context?: WorldContext) {
     if (disposed) return;

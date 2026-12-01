@@ -22,5 +22,6 @@ export const LEVEL_BUILDERS: Readonly<Record<LevelId, LevelBuilder>> = {
   'level-08': buildLevel08,
 };
 
+export { buildLevelApron } from './apron';
 export type { LevelBuilder, LevelContext, LevelPalette, SurfacePattern } from './context';
 export * from './layout';
