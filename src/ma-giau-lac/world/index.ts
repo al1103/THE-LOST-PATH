@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
 import { createDoor, type DoorRuntime } from './doors';
+import type { LevelContext, LevelPalette, LevelZone } from './levels';
+import { CAMPAIGN_LEVELS_ROOT_NAME, HAMLET_GROUND_TOP_Y, LEVEL_BUILDERS, LEVEL_ZONES } from './levels';
 
 const H = Math.PI;
 
@@ -1344,6 +1346,138 @@ export function createWorld(): GameWorld {
     hut.updateWorldMatrix(true, true);
     for (const solid of solids) colliders.push(new THREE.Box3().setFromObject(solid));
   }
+
+  const campaignLevels = new THREE.Group();
+  campaignLevels.name = CAMPAIGN_LEVELS_ROOT_NAME;
+  scene.add(campaignLevels);
+
+  const levelPalette: LevelPalette = {
+    ground,
+    lane,
+    packedEarth,
+    mudWall,
+    mudWallDark,
+    mossyBase,
+    concreteWall,
+    concreteDark,
+    concreteMold,
+    concretePillar,
+    wattle: wattleMat,
+    wood,
+    woodLight,
+    bamboo,
+    bambooDry,
+    thatchMain,
+    thatchDark,
+    thatchDry,
+    rustedIron,
+    tarnishedBrass,
+    hempRope,
+    parchment,
+    ink,
+    fadedRedCloth,
+    fadedIndigoCloth,
+    lanternPane,
+    lanternFlame: lanternFlameMat,
+    altarFlame: altarFlameMat,
+    candleWax: candleWaxMat,
+    altarGoldTrim,
+    altarRedCloth,
+    foliage,
+    foliageLight,
+    bananaLeaf,
+    clayJar,
+    sootStone,
+    water: waterMaterial,
+    reed: reedMaterial,
+    charScar,
+    deadVine,
+    cobweb,
+    shroudCloth,
+    boardedPlank: boardedPlankMat,
+    ashPile,
+    haunterGlint,
+    candleCore: candleCoreMat,
+    candleHalo: candleHaloMat,
+    incenseEmber: incenseEmberMat,
+    incenseSmoke: incenseSmokeMat,
+  };
+
+  function createLevelContext(zone: LevelZone): LevelContext {
+    const root = new THREE.Group();
+    root.name = zone.rootName;
+    root.position.set(zone.origin[0], zone.origin[1], zone.origin[2]);
+    campaignLevels.add(root);
+    root.updateWorldMatrix(true, false);
+    return {
+      scene,
+      root,
+      zone,
+      origin: zone.origin,
+      halfExtentX: zone.halfExtentX,
+      halfExtentZ: zone.halfExtentZ,
+      groundTopY: HAMLET_GROUND_TOP_Y,
+      H,
+      palette: levelPalette,
+      own,
+      boxGeometry,
+      matte,
+      surfaceTexture,
+      group(name, position = [0, 0, 0], parent = root) {
+        const nested = new THREE.Group();
+        nested.name = name;
+        nested.position.set(position[0], position[1], position[2]);
+        parent.add(nested);
+        return nested;
+      },
+      mesh: (name, geometry, material, parent = root, opaque = true) => mesh(name, geometry, material, parent, opaque),
+      box: (name, size, position, material, parent = root, collider = false) =>
+        box(name, size, position, material, parent, collider),
+      cylinder: (name, radiusTop, radiusBottom, height, position, material, parent = root, radialSegments = 8, collider = false) =>
+        cylinder(name, radiusTop, radiusBottom, height, position, material, parent, radialSegments, collider),
+      clampSegment: (from, to, radiusTop, radiusBottom, material, name, parent = root, opaque = true) =>
+        clampSegment(from, to, radiusTop, radiusBottom, material, name, parent, own, opaque, occluders),
+      buildOilLantern: (name, position, parent = root) => buildOilLantern(name, position, parent),
+      toWorld: (x, y, z) => new THREE.Vector3(x + zone.origin[0], y + zone.origin[1], z + zone.origin[2]),
+      worldPositionOf: object => {
+        object.updateWorldMatrix(true, false);
+        return object.getWorldPosition(new THREE.Vector3());
+      },
+      addCollider: bounds => {
+        colliders.push(bounds);
+        return bounds;
+      },
+      addColliderFrom: object => {
+        object.updateWorldMatrix(true, true);
+        const bounds = new THREE.Box3().setFromObject(object);
+        colliders.push(bounds);
+        return bounds;
+      },
+      addOccluder: object => {
+        occluders.push(object);
+        return object;
+      },
+      addTarget: target => {
+        targets.push(target);
+        return target;
+      },
+      addLanternLight: (light, base, phase, flicker) => {
+        lanternLights.push(flicker ? { light, base, phase, flicker } : { light, base, phase });
+        return light;
+      },
+      addCandleFlame: (flame, core, halo, phase) => {
+        candleFlames.push({ flame, core, halo, phase });
+      },
+      addIncenseEmber: (ember, phase) => {
+        incenseEmbers.push({ mesh: ember, phase });
+      },
+      addIncenseSmoke: (smoke, phase, speed, baseX, baseZ) => {
+        incenseSmoke.push({ mesh: smoke, phase, speed, baseX, baseZ });
+      },
+    };
+  }
+
+  for (const zone of LEVEL_ZONES) LEVEL_BUILDERS[zone.id](createLevelContext(zone));
 
   function update(_dt: number, context?: WorldContext) {
     if (disposed) return;

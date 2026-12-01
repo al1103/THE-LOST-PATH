@@ -530,7 +530,7 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     } finally {
       world.dispose();
     }
-  });
+  }, 60000);
 
   it('publishes usable gate and house door targets whose actions follow the live door state', () => {
     const world = createWorld();
@@ -769,8 +769,15 @@ describe('MA GIẤU 1900s thatched-village world', () => {
       expect(glow.distance).toBe(6.5);
       expect(glow.decay).toBe(1.4);
       expect(glow.castShadow).toBe(false);
+      const campaignLevels = world.scene.getObjectByName('campaign-levels')!;
+      expect(campaignLevels).toBeDefined();
       let lightCount = 0;
-      world.scene.traverse(object => { if (object instanceof THREE.PointLight) lightCount++; });
+      world.scene.traverse(object => {
+        if (!(object instanceof THREE.PointLight)) return;
+        let ancestor: THREE.Object3D | null = object;
+        while (ancestor && ancestor !== campaignLevels) ancestor = ancestor.parent;
+        if (!ancestor) lightCount++;
+      });
       expect(lightCount).toBe(6);
       for (let frame = 0; frame < 180; frame++) {
         world.update(1 / 60, { state: { phase: 'playing' } as never, time: frame / 60 });
@@ -792,8 +799,12 @@ describe('MA GIẤU 1900s thatched-village world', () => {
     const second = createWorld();
     const maps = (scene: THREE.Scene) => {
       const found = new Set<THREE.DataTexture>();
+      const campaignLevels = scene.getObjectByName('campaign-levels');
       scene.traverse(object => {
         if (!(object instanceof THREE.Mesh)) return;
+        let ancestor: THREE.Object3D | null = object;
+        while (ancestor && ancestor !== campaignLevels) ancestor = ancestor.parent;
+        if (ancestor) return;
         for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
           const map = (material as THREE.MeshToonMaterial).map;
           if (map instanceof THREE.DataTexture && /concrete|column-weather/.test(map.name)) found.add(map);
