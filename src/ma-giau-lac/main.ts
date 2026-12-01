@@ -3,17 +3,31 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { createAudio } from './audio';
-import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, StoryClueId, UISnapshot } from './contracts';
 import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { collectStoryClue } from './core/progression';
 import { advancePlayer, PlayerController } from './core/player';
 import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { CLUES, NARRATIVE_COPY } from './content/narrative';
 import { createFlashlight } from './flashlight';
 import { createUI } from './ui';
 import { createWorld } from './world';
 
 const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
-const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
-const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
+
+const CLUE_TARGET_IDS: Readonly<Record<string, StoryClueId>> = {
+  'level02-well-paper': 'clue-well-youngest',
+  'level03-yard-notice': 'clue-yard-household',
+  'level05-pond-house-letter': 'clue-pond-brothers',
+};
+
+function objectiveText(state: RunState): string {
+  if (state.completedLandmarks.includes('pond')) return NARRATIVE_COPY.hud.afterPond;
+  if (state.completedLandmarks.includes('communal-yard')) return NARRATIVE_COPY.hud.afterYard;
+  if (state.completedLandmarks.includes('well')) return NARRATIVE_COPY.hud.afterWell;
+  if (state.clues.includes('paper-map')) return NARRATIVE_COPY.hud.afterMap;
+  return NARRATIVE_COPY.hud.beforeMap;
+}
 
 function isControl(target: EventTarget | null): boolean {
   return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
@@ -309,6 +323,19 @@ export function startGame(container: HTMLElement = document.getElementById('app'
         audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
         ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
         save();
+      } else if (promptTarget.id in CLUE_TARGET_IDS && action === 'inspect') {
+        const clueId = CLUE_TARGET_IDS[promptTarget.id];
+        const result = collectStoryClue(state, clueId);
+        state = result.state;
+        if (result.status === 'collected') {
+          audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+          ui.toast(CLUES[clueId].journal);
+        } else if (result.status === 'repeat') {
+          ui.toast(NARRATIVE_COPY.feedback.clueRepeated);
+        } else if (result.status === 'out-of-order') {
+          ui.toast(clueId === 'clue-pond-brothers' ? NARRATIVE_COPY.feedback.pondTooEarly : NARRATIVE_COPY.feedback.yardTooEarly);
+        }
+        save();
       } else {
         audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
       }
@@ -362,7 +389,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       audio.cue('torch-toggle');
     } else if (event.code === 'KeyJ') {
       event.preventDefault();
-      ui.toast(state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE);
+      ui.toast(objectiveText(state));
     }
   }
 
@@ -404,7 +431,7 @@ export function startGame(container: HTMLElement = document.getElementById('app'
       settings,
       canContinue,
       title: 'MA GIẤU — LẠC',
-      objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
+      objective: objectiveText(state),
       prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
       message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
         ? 'Giữ Q để hé cửa, nhấn E để mở.'
