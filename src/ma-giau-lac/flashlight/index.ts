@@ -268,6 +268,11 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
   beam.renderOrder = 2;
   beam.visible = false;
   beam.userData.outlineParameters = { visible: false };
+  const viewmodelMeshes: THREE.Mesh[] = [];
+  group.traverse(object => {
+    if (object instanceof THREE.Mesh && object !== beam) viewmodelMeshes.push(object);
+  });
+  let viewmodelVisibility: Map<THREE.Mesh, boolean> | null = null;
 
   const origin = new THREE.Vector3();
   const direction = new THREE.Vector3();
@@ -427,10 +432,27 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     return length;
   }
 
+  function restoreViewmodelVisibility() {
+    if (!viewmodelVisibility) return;
+    for (const [object, visible] of viewmodelVisibility) object.visible = visible;
+    viewmodelVisibility = null;
+  }
+
   const rig: FlashlightRig = {
     group,
     lens,
     light,
+    setViewmodelHidden(hidden: boolean) {
+      if (disposed) return;
+      if (!hidden) {
+        restoreViewmodelVisibility();
+        return;
+      }
+      if (viewmodelVisibility) return;
+      viewmodelVisibility = new Map();
+      for (const object of viewmodelMeshes) viewmodelVisibility.set(object, object.visible);
+      for (const object of viewmodelMeshes) object.visible = false;
+    },
     update(_dt: number, context: FlashlightContext) {
       if (disposed) return;
       if (context.presentingCutscene && !cutsceneMaterialVisibility) {
@@ -488,6 +510,7 @@ export function createFlashlight(camera: THREE.PerspectiveCamera, scene: THREE.S
     },
     dispose() {
       if (disposed) return;
+      restoreViewmodelVisibility();
       disposed = true;
       light.visible = false;
       light.intensity = 0;

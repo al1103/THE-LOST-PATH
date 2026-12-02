@@ -583,3 +583,51 @@
   .mgl-button,
   .mgl-interact-button { transition: none; }
 }
+
+.mgl-presentation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.mgl-presentation-skip {
+  position: absolute;
+  top: clamp(14px, 3vh, 24px);
+  right: clamp(14px, 3vw, 28px);
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+}
+
+.mgl-presentation-cues {
+  position: absolute;
+  bottom: clamp(20px, 6vh, 60px);
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  width: min(720px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.mgl-presentation-cues p {
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--mgl-ink);
+  border: 1px solid var(--mgl-line);
+  background: var(--mgl-panel);
+  font-size: clamp(.95rem, 2.2vw, 1.1rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mgl-ui[data-reduced-motion="true"] .mgl-presentation,
+.mgl-ui[data-reduced-motion="true"] .mgl-presentation-skip {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgl-presentation { animation: none; }
+}

@@ -151,6 +151,7 @@ export interface FlashlightRig {
   update(dt: number, context: FlashlightContext): void;
   getLensPose(): LensPose;
   dispose(): void;
+  setViewmodelHidden?(hidden: boolean): void;
 }
 
 export interface CutscenePresenterContext {
@@ -235,4 +236,135 @@ export interface GameAudio {
   setPaused(paused: boolean): void;
   setVolume(volume: number, muted: boolean): void;
   dispose(): void;
+}
+
+export const CAMPAIGN_MISSION_ORDER = [
+  'mission-1-gate', 'mission-2-well', 'mission-3-yard', 'mission-4-rear-lane',
+  'mission-5-pond-house', 'mission-6-jetty', 'mission-7-shrine', 'mission-8-exit',
+] as const;
+export type CampaignMissionId = typeof CAMPAIGN_MISSION_ORDER[number];
+export const CAMPAIGN_INTRO_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CampaignIntroId = typeof CAMPAIGN_INTRO_IDS[number];
+export const CAMPAIGN_CHECKPOINT_IDS = [
+  'gate-start', 'village-inner', 'well-paper', 'rear-lane',
+  'pond-porch', 'jetty', 'shrine-bank', 'shrine-resolved',
+] as const;
+export type CampaignCheckpointId = typeof CAMPAIGN_CHECKPOINT_IDS[number];
+export const CAMPAIGN_BOUNDARY_IDS = [
+  'village-inside', 'yard-approach', 'rear-lane-entry', 'pond-porch-arrival',
+  'jetty-entry', 'shrine-bank-arrival', 'exit-player-trigger',
+] as const;
+export type CampaignBoundaryId = typeof CAMPAIGN_BOUNDARY_IDS[number];
+export const CAMPAIGN_WORLD_FACT_IDS = ['pond-shortcut-open', 'jetty-bridge-lowered'] as const;
+export type CampaignWorldFactId = typeof CAMPAIGN_WORLD_FACT_IDS[number];
+
+export interface CampaignProgress {
+  completedMissions: CampaignMissionId[];
+  clues: RunClueId[];
+  checkpoint: CampaignCheckpointId;
+  tutorialProvided: boolean;
+  resolved: boolean;
+  worldFacts: CampaignWorldFactId[];
+  providedIntros: CampaignIntroId[];
+  autoplaySuppressedThrough: number;
+}
+
+export interface CampaignCapabilities {
+  schema: 'campaign-1';
+  revision: string;
+  missions: readonly CampaignMissionId[];
+  checkpoints: readonly CampaignCheckpointId[];
+  boundaries: readonly CampaignBoundaryId[];
+  worldFacts: readonly CampaignWorldFactId[];
+  tutorialOpportunity: boolean;
+  shrineNameTransaction: boolean;
+  resolvedExitState: boolean;
+  realPlayerExitTrigger: boolean;
+}
+
+export interface CampaignRequirements {
+  missions: readonly CampaignMissionId[];
+  checkpoint: CampaignCheckpointId;
+  boundaries: readonly CampaignBoundaryId[];
+  worldFacts: readonly CampaignWorldFactId[];
+  tutorialOpportunity: boolean;
+  shrineNameTransaction: boolean;
+  resolvedExitState: boolean;
+  realPlayerExitTrigger: boolean;
+}
+
+export type CampaignEvent =
+  | { type: 'map-inspected' }
+  | { type: 'collect-paper'; id: StoryClueId }
+  | { type: 'tutorial-provided'; opportunity: 'well-approach' | 'yard-fallback' }
+  | { type: 'route-fact-earned'; id: CampaignWorldFactId }
+  | { type: 'reevaluate-boundaries' }
+  | { type: 'shrine-resolved' };
+
+export interface CampaignObservation {
+  phase: GamePhase;
+  gameplayInputAvailable: boolean;
+  hunt: 'inactive' | 'active' | 'unknown';
+  playerBoundaries: readonly CampaignBoundaryId[];
+}
+
+export interface CampaignTransitionResult {
+  status: 'changed' | 'repeat' | 'locked' | 'unavailable' | 'capability-blocked';
+  progress: CampaignProgress;
+  newlyUnlocked: CampaignMissionId[];
+  introCandidate: CampaignIntroId | null;
+  checkpointChanged: boolean;
+}
+
+export interface CampaignIntroStartContext {
+  phase: GamePhase;
+  origin: 'new-run' | 'mission-unlock' | 'manual-replay' | 'restore';
+  presentationOwnership: 'granted' | 'blocked';
+  presentationStartReady: boolean;
+}
+
+export type CampaignIntroStartResult =
+  | { status: 'accepted'; receipt: 'added' | 'existing'; progress: CampaignProgress }
+  | { status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'; progress: CampaignProgress };
+
+export interface CampaignSaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  schema: 'campaign-1';
+  state: { progress: CampaignProgress; playTimeSeconds: number };
+}
+
+export type CampaignSaveParseResult =
+  | { ok: true; source: 'campaign' | 'own-legacy-gate' | 'own-legacy-well'; save: CampaignSaveData }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-schema' | 'own-legacy-advanced-migration-blocked' };
+export type CampaignSaveBuildResult =
+  | { ok: true; save: CampaignSaveData }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-world' };
+export type CampaignRestorePlan =
+  | { kind: 'checkpoint'; progress: CampaignProgress; checkpoint: CampaignCheckpointId; playTimeSeconds: number }
+  | { kind: 'completed'; progress: CampaignProgress; playTimeSeconds: number };
+export type CampaignRestoreResult =
+  | { ok: true; plan: CampaignRestorePlan }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-world' };
+
+export type CutsceneTextCueId =
+  | 'cs-text-01-opening-a'
+  | 'cs-text-01-opening-b'
+  | 'cs-text-01-a'
+  | 'cs-text-04-a'
+  | 'cs-text-06-a'
+  | 'cs-text-06-b'
+  | 'cs-text-06-c'
+  | 'cs-text-08-a';
+
+export interface CutsceneTextCue {
+  readonly id: CutsceneTextCueId;
+  readonly speaker: 'an-thought' | 'adult-memory';
+  readonly voiceText: string;
+  readonly subtitleText: string;
+}
+
+export interface CutsceneTextBoard {
+  readonly introId: CampaignIntroId;
+  readonly cues: readonly CutsceneTextCue[];
 }

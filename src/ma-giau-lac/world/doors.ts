@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 
+const DOOR_ENDPOINT_EPSILON = 1e-6;
+
 export interface DoorSpec {
   parent: THREE.Object3D;
   id: string;
@@ -117,7 +119,10 @@ export function createDoor(spec: DoorSpec): DoorRuntime {
       const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
       const degrees = open ? 90 : peeking ? 18 : 0;
       const target = THREE.MathUtils.degToRad(degrees * spec.swingDirection);
-      group.rotation.y = THREE.MathUtils.damp(group.rotation.y, target, 14, safeDt);
+      if (safeDt > 0) {
+        const angle = THREE.MathUtils.damp(group.rotation.y, target, 14, safeDt);
+        group.rotation.y = Math.abs(angle - target) <= DOOR_ENDPOINT_EPSILON ? target : angle;
+      }
       refreshCollider();
     },
     dispose() {
