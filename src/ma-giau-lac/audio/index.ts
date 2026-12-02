@@ -314,14 +314,29 @@ export function createAudio(): GameAudio {
     try {
       master.gain.setTargetAtTime(value, context.currentTime, .04);
     } catch {
-      openingControl?.invalidate('media-error');
-      const active = context;
-      context = undefined;
-      master = undefined;
-      started = false;
-      ambienceStarted = false;
-      if (active.state !== 'closed') {
-        try { void active.close().catch(() => {}); } catch {}
+      try {
+        master.gain.value = value;
+      } catch {
+        openingControl?.invalidate('media-error');
+        for (const timer of timers) clearTimeout(timer);
+        timers.clear();
+        for (const source of sources) {
+          try { source.stop(); } catch {}
+          try { source.disconnect(); } catch {}
+          try { if ('buffer' in source) source.buffer = null; } catch {}
+          source.onended = null;
+        }
+        sources.clear();
+        disconnect([...nodes]);
+        zoneLayers.clear();
+        const active = context;
+        context = undefined;
+        master = undefined;
+        started = false;
+        ambienceStarted = false;
+        if (active.state !== 'closed') {
+          try { void active.close().catch(() => {}); } catch {}
+        }
       }
     }
   }

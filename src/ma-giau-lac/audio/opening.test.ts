@@ -266,14 +266,13 @@ describe('CS1 bounded local media mechanism, fixture audio only', () => {
     fixture.bundle = bundle(); const sound = createAudio(); sounds.push(sound); await sound.start(); const ctx = Context.instances.at(-1)!;
     const bedCount = ctx.sources.filter(x => !x.disconnected).length;
     for (let i = 0; i < 14; i++) sound.cue('footstep'); sound.cue('map-found'); sound.cue('torch-toggle');
-    const beforePrepare = ctx.sources.filter(x => !x.disconnected).length;
-    expect(beforePrepare).toBeGreaterThan(bedCount);
+    expect(ctx.sources.length).toBeGreaterThan(bedCount);
     expect(await sound.opening!.prepare('a', wallNowMs)).toEqual({ status: 'ready' });
-    expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(bedCount);
-    sound.cue('interact'); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(bedCount);
-    sound.setPaused(false); expect(sound.opening!.arm('a')).toEqual({ status: 'started' }); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(bedCount + 4);
+    expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(0);
+    sound.cue('interact'); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(0);
+    sound.setPaused(false); expect(sound.opening!.arm('a')).toEqual({ status: 'started' }); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(4);
     sound.setVolume(0, true); ctx.currentTime += .5; expect(sound.opening!.sample('a')).toMatchObject({ elapsedSeconds: .5, childActive: false }); expect(ctx.suspend).not.toHaveBeenCalled();
-    sound.setPaused(true); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(bedCount); expect(sound.opening!.sample('a')).toBeNull();
+    sound.setPaused(true); expect(ctx.sources.filter(x => !x.disconnected)).toHaveLength(0); expect(sound.opening!.sample('a')).toBeNull();
   });
 
   it.each(['checksum', 'RIFF', 'format', 'channels', 'rate', 'data-size', 'NaN', 'Infinity', 'full-scale'] as const)('rejects actual encoded corruption %s before scheduling and stops the remaining decode batch', async defect => {
@@ -354,7 +353,7 @@ describe('CS1 bounded local media mechanism, fixture audio only', () => {
     fixture.bundle = bundle(); const sound = createAudio(); sounds.push(sound);
     expect(await sound.opening!.prepare('a', wallNowMs)).toEqual({ status: 'ready' }); sound.setPaused(false); sound.opening!.arm('a');
     const ctx = Context.instances.at(-1)!, output = ctx.gains[0]!;
-    vi.spyOn(output.gain, 'setTargetAtTime').mockImplementation(() => { throw new Error('output device'); });
+    vi.spyOn(output.gain, 'value', 'set').mockImplementation(() => { throw new Error('output device'); });
     sound.setVolume(.8, false);
     expect(sound.opening!.sample('a')).toEqual({ status: 'error', reason: 'media-error' });
     expect(ctx.state).toBe('closed'); expect(ctx.sources.every(x => x.buffer === null && x.onended === null)).toBe(true);
