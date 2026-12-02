@@ -1,5 +1,6 @@
 import type { AudioCueId, GameAudio } from '../contracts';
 import type { LevelId } from '../world/levels/layout';
+import { createOpeningMedia, type OpeningMediaController } from './opening';
 import { ZONE_ACOUSTICS, buildZoneLayer } from './zones';
 import {
   createSeededRandom, makeBambooClapper, makeBuffaloLow, makeChildCounting,
@@ -25,6 +26,8 @@ function contextIsClosed(context: AudioContext): boolean {
 export function createAudio(): GameAudio {
   let context: AudioContext | undefined;
   let master: GainNode | undefined;
+  let openingControl: OpeningMediaController | undefined;
+  let graphGeneration = 0;
   let started = false, ambienceStarted = false, paused = false, disposed = false;
   let volume = QUIET_VOLUME, muted = false;
   let burstSeed = 0;
@@ -308,10 +311,22 @@ export function createAudio(): GameAudio {
   function setMasterVolume() {
     if (!master || !context || context.state === 'closed') return;
     const value = muted ? 0 : volume;
-    try { master.gain.setTargetAtTime(value, context.currentTime, .04); } catch { master.gain.value = value; }
+    try {
+      master.gain.setTargetAtTime(value, context.currentTime, .04);
+    } catch {
+      openingControl?.invalidate('media-error');
+      const active = context;
+      context = undefined;
+      master = undefined;
+      started = false;
+      ambienceStarted = false;
+      if (active.state !== 'closed') {
+        try { void active.close().catch(() => {}); } catch {}
+      }
+    }
   }
 
-  return {
+  const audioBase: Omit<GameAudio, 'opening'> = {
     async start() {
       if (disposed) return;
       if (!context) {
@@ -335,7 +350,9 @@ export function createAudio(): GameAudio {
           nextMaster.connect(limiter);
           limiter.connect(nextContext.destination);
           context = nextContext; master = own(nextMaster); own(limiter);
+          graphGeneration++;
         } catch {
+          openingControl?.invalidate('media-error');
           try { void nextContext.close().catch(() => {}); } catch { /* A broken audio graph must not block play. */ }
           return;
         }
@@ -351,6 +368,7 @@ export function createAudio(): GameAudio {
       }
     },
     cue(id, position) {
+      if (openingControl?.holds()) return;
       if (!started || disposed || paused) return;
       if (id === 'night-ambience') { startAmbience(); return; }
       if ((id === 'footstep' || id === 'engine-stall') && position && position.every(Number.isFinite)) {
@@ -359,6 +377,7 @@ export function createAudio(): GameAudio {
       try { playCue(id, position); } catch { /* Audio is optional and must not interrupt gameplay. */ }
     },
     setPaused(value) {
+      if (value === true) openingControl?.cancelArmedOrPlaying();
       if (paused === value) return;
       paused = value;
       if (!started || !context || context.state === 'closed') return;
@@ -375,6 +394,7 @@ export function createAudio(): GameAudio {
     dispose() {
       if (disposed) return;
       disposed = true; started = false;
+      openingControl?.dispose();
       for (const timer of timers) clearTimeout(timer);
       timers.clear();
       for (const source of sources) {
@@ -390,4 +410,34 @@ export function createAudio(): GameAudio {
       }
     },
   };
+  openingControl = createOpeningMedia({
+    start: () => audio.start(),
+    graph: () => context && master && !contextIsClosed(context)
+      ? { context, generation: graphGeneration, input: master, ready: started && ambienceStarted }
+      : null,
+    paused: () => paused,
+    pauseForPreparation() {
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
+      for (const source of sources) {
+        try { source.stop(); } catch {}
+        try { source.disconnect(); } catch {}
+      }
+      sources.clear();
+    },
+    retireLegacy() {
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
+      for (const source of sources) {
+        try { source.stop(); } catch {}
+        try { source.disconnect(); } catch {}
+      }
+      sources.clear();
+    },
+  });
+  const audio: GameAudio = {
+    ...audioBase,
+    opening: openingControl.api,
+  };
+  return audio;
 }

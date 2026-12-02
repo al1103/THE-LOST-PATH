@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+import type { DoorId, DoorState, GameWorld, InteractionTarget, WorldContext } from '../contracts';
 import { createCutscenePresenter } from './cutscenes';
 import { createDoor, type DoorRuntime } from './doors';
 import type { LevelContext, LevelPalette, LevelZone } from './levels';
@@ -600,7 +600,7 @@ export function createWorld(): GameWorld {
     doorTargets[id] = target;
     return target;
   };
-  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+  const gateTarget = addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
 
   const cart = new THREE.Group();
   cart.name = 'broken-wooden-cart';
@@ -1062,7 +1062,7 @@ export function createWorld(): GameWorld {
   doorShroud.position.set(doorWidth / 2 + 0.44, doorHeight + 0.1, houseFrontZ + 0.19);
   doorShroud.rotation.y = 0.06;
   house.updateWorldMatrix(true, false);
-  addDoorTarget(
+  const houseTarget = addDoorTarget(
     'house-front',
     'Cửa gỗ trước nhà',
     frontDoor.group,
@@ -1595,13 +1595,64 @@ export function createWorld(): GameWorld {
     scene.updateMatrixWorld(true);
   }
 
-  return {
+  const colliderRefs = [...colliders], occluderRefs = [...occluders], targetRefs = [...targets];
+  const gateTargetPosition = gateTarget.position, houseTargetPosition = houseTarget.position;
+  const sameMembers = <T>(array: T[], refs: T[]) => array.length === refs.length && array.every((item, index) => refs[index] === item);
+  const ownValue = (value: object, key: string): unknown => {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    return descriptor && Object.prototype.hasOwnProperty.call(descriptor, 'value') ? descriptor.value : undefined;
+  };
+  const plainRecord = (value: unknown): value is Record<string, unknown> => {
+    if (value === null || typeof value !== 'object') return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  };
+  const doorFlag = (value: unknown): boolean | undefined => {
+    if (!plainRecord(value)) return undefined;
+    const open = ownValue(value, 'open');
+    return typeof open === 'boolean' ? open : undefined;
+  };
+  const readyActions = (target: InteractionTarget, id: DoorId, object: THREE.Object3D, position: THREE.Vector3, reach: number): InteractionTarget['actions'] | null => {
+    if (doorTargets[id] !== target || target.id !== id || target.object !== object
+      || target.position !== position || target.reach !== reach
+      || ![position.x, position.y, position.z].every(Number.isFinite)) return null;
+    const actions = ownValue(target, 'actions');
+    if (!Array.isArray(actions) || Object.getPrototypeOf(actions) !== Array.prototype || ownValue(actions, 'length') !== 1) return null;
+    const action = Object.getOwnPropertyDescriptor(actions, '0'), length = Object.getOwnPropertyDescriptor(actions, 'length');
+    return action && Object.prototype.hasOwnProperty.call(action, 'value') && action.writable === true
+      && (action.value === 'open' || action.value === 'close') && length?.writable === true ? actions : null;
+  };
+  function prepareRunDoors(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean {
+    let prepared: { gateOpen: boolean; houseOpen: boolean; gateActions: InteractionTarget['actions']; houseActions: InteractionTarget['actions'] };
+    try {
+      if (disposed || !plainRecord(doors) || world.scene !== scene || world.colliders !== colliders
+        || world.occluders !== occluders || world.targets !== targets
+        || !sameMembers(colliders, colliderRefs) || !sameMembers(occluders, occluderRefs) || !sameMembers(targets, targetRefs)) return false;
+      const gateOpen = doorFlag(ownValue(doors, 'village-gate')), houseOpen = doorFlag(ownValue(doors, 'house-front'));
+      if (gateOpen === undefined || houseOpen === undefined || doorRuntimes['village-gate'] !== gateRuntime || doorRuntimes['house-front'] !== frontDoor
+        || typeof gateRuntime.canPrepareRunPose !== 'function' || typeof gateRuntime.prepareRunPose !== 'function'
+        || typeof frontDoor.canPrepareRunPose !== 'function' || typeof frontDoor.prepareRunPose !== 'function'
+        || !gateRuntime.canPrepareRunPose(gateOpen) || !frontDoor.canPrepareRunPose(houseOpen)) return false;
+      const gateActions = readyActions(gateTarget, 'village-gate', gateDoors, gateTargetPosition, 2.45);
+      const houseActions = readyActions(houseTarget, 'house-front', frontDoor.group, houseTargetPosition, 2.25);
+      if (!gateActions || !houseActions) return false;
+      prepared = { gateOpen, houseOpen, gateActions, houseActions };
+    } catch { return false; }
+    gateRuntime.prepareRunPose(prepared.gateOpen);
+    frontDoor.prepareRunPose(prepared.houseOpen);
+    prepared.gateActions[0] = prepared.gateOpen ? 'close' : 'open';
+    prepared.houseActions[0] = prepared.houseOpen ? 'close' : 'open';
+    return true;
+  }
+
+  const world: GameWorld = {
     scene,
     spawn,
     targets,
     colliders,
     occluders,
     cutscenes: cutscenePresenter,
+    prepareRunDoors,
     update,
     dispose() {
       if (disposed) return;
@@ -1628,4 +1679,5 @@ export function createWorld(): GameWorld {
       targets.length = 0;
     },
   };
+  return world;
 }
