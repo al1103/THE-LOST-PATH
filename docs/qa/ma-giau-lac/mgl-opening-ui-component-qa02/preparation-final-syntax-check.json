@@ -1,0 +1,8 @@
+{
+  "command": "node --check /tmp/mgl-opening-ui-component-qa02.mjs",
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "meaning": "Syntax only; no imports, main, browser, HTTP or case execution",
+  "checkedSHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10"
+}

@@ -1,0 +1,756 @@
+--- /dev/null
++++ b/src/ma-giau-lac/core/opening.test.ts
+@@ -0,0 +1,451 @@
++import { describe, expect, it } from 'vitest';
++import * as api from './opening';
++import {
++  createOpeningState, getOpeningView, reduceOpening, validateOpeningPlan,
++  type OpeningEndReason, type OpeningEvent, type OpeningIssue, type OpeningReturnContext,
++  type OpeningState, type OpeningStep,
++} from './opening';
++
++type Request = Extract<OpeningEvent, { type: 'request' }>;
++type Preparing = Extract<OpeningState, { status: 'preparing' }>;
++type Playing = Extract<OpeningState, { status: 'playing' }>;
++const sessionId = 'opening-session-1';
++const newRun: OpeningReturnContext = { origin: 'new-run', phase: 'playing', focus: 'canvas' };
++const contexts: readonly OpeningReturnContext[] = [
++  newRun,
++  { origin: 'replay-paused', phase: 'paused', focus: 'replay-opening' },
++  { origin: 'replay-paused', phase: 'paused', focus: 'resume' },
++];
++
++function rawPlan(durationSeconds = 24) {
++  const one = durationSeconds / 3, two = durationSeconds * 2 / 3;
++  return {
++    introId: 'cs1', durationSeconds,
++    shots: [
++      { id: 'A', startSeconds: 0, endSeconds: one },
++      { id: 'B', startSeconds: one, endSeconds: two },
++      { id: 'C', startSeconds: two, endSeconds: durationSeconds },
++    ],
++    cues: [
++      { id: 'cs-text-01-opening-a', startSeconds: 0, endSeconds: 2 },
++      { id: 'cs-text-01-opening-b', startSeconds: one, endSeconds: one + 2 },
++      { id: 'cs-text-01-a', startSeconds: two, endSeconds: two + 2 },
++    ],
++  };
++}
++
++function freezeOwned(value: unknown): void {
++  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
++    for (const child of Object.values(value)) freezeOwned(child);
++    Object.freeze(value);
++  }
++}
++
++function owned(result: OpeningStep, input: OpeningState): void {
++  expect(result.state === input).toBe(false);
++  if ((result.state.status === 'preparing' || result.state.status === 'playing')
++    && (input.status === 'preparing' || input.status === 'playing')) {
++    expect(result.state.context === input.context).toBe(false);
++    expect(result.state.plan === input.plan).toBe(false);
++    expect(result.state.plan.shots === input.plan.shots).toBe(false);
++    expect(result.state.plan.cues === input.plan.cues).toBe(false);
++    for (let i = 0; i < 3; i++) {
++      expect(result.state.plan.shots[i] === input.plan.shots[i]).toBe(false);
++      expect(result.state.plan.cues[i] === input.plan.cues[i]).toBe(false);
++    }
++  }
++  if (result.state.status === 'returning' && input.status === 'returning') expect(result.state.exit === input.exit).toBe(false);
++  if (result.state.status === 'returning') {
++    for (const effect of result.effects) if (effect.type === 'return') expect(effect.exit === result.state.exit).toBe(false);
++  }
++}
++
++function step(state: OpeningState, event: OpeningEvent): OpeningStep {
++  const before = JSON.stringify(state);
++  freezeOwned(state);
++  const result = reduceOpening(state, event);
++  expect(JSON.stringify(state)).toBe(before);
++  owned(result, state);
++  return result;
++}
++
++// This boundary helper alone injects invalid JavaScript callers into the typed API.
++function rawStep(state: OpeningState, event: unknown): OpeningStep {
++  return step(state, event as OpeningEvent);
++}
++
++function request(overrides: Partial<Request> = {}): Request {
++  return { type: 'request', sessionId, context: newRun, plan: rawPlan(), requestedAtMs: 0, nowMs: 0, ...overrides };
++}
++
++function preparing(overrides: Partial<Request> = {}): Preparing {
++  const result = step(createOpeningState(), request(overrides));
++  expect(result.issue).toBeNull();
++  expect(result.effects).toEqual([{ type: 'prepare-media', sessionId }]);
++  if (result.state.status !== 'preparing') throw new Error('Expected a preparing factory/reducer state');
++  return result.state;
++}
++
++function playing(overrides: Partial<Request> = {}): Playing {
++  const initial = preparing(overrides);
++  const result = step(initial, { type: 'media-ready', sessionId, nowMs: initial.lastNowMs });
++  expect(result.issue).toBeNull();
++  expect(result.effects).toEqual([{ type: 'started', sessionId }]);
++  if (result.state.status !== 'playing') throw new Error('Expected a playing reducer state');
++  return result.state;
++}
++
++function returned(result: OpeningStep, reason: OpeningEndReason, target: 'playing' | 'paused' | 'caller-owned' = 'paused', issue: OpeningIssue = null) {
++  expect(result.issue).toBe(issue);
++  expect(result.state.status).toBe('returning');
++  if (result.state.status !== 'returning') throw new Error('Expected return transaction');
++  expect(result.state.exit.reason).toBe(reason);
++  expect(result.state.exit.target).toBe(target);
++  expect(result.effects).toEqual([{ type: 'return', sessionId, exit: result.state.exit }]);
++  return result.state;
++}
++
++function returning() {
++  const initial = preparing();
++  return returned(step(initial, { type: 'skip', sessionId, nowMs: 0 }), 'skipped', 'playing');
++}
++
++function noOp(state: OpeningState, event: unknown, issue: OpeningIssue): OpeningStep {
++  const result = rawStep(state, event);
++  expect(result).toEqual({ state, effects: [], issue });
++  return result;
++}
++
++function atElapsed(seconds: number, plan = rawPlan()): OpeningState {
++  let state: OpeningState = playing({ plan });
++  let nowMs = 0;
++  while (nowMs < seconds * 1000) {
++    nowMs = Math.min(nowMs + 1000, seconds * 1000);
++    state = step(state, { type: 'tick', sessionId, nowMs, mediaElapsedSeconds: nowMs / 1000 }).state;
++  }
++  return state;
++}
++
++function atWall(nowMs: number): Playing {
++  let state = playing(), now = 0;
++  while (now < nowMs) {
++    now = Math.min(now + 1000, nowMs);
++    const result = step(state, { type: 'tick', sessionId, nowMs: now, mediaElapsedSeconds: 0 });
++    if (result.state.status !== 'playing') throw new Error('Expected a legal fake-clock hold');
++    state = result.state;
++  }
++  return state;
++}
++
++describe('B02 pure module and own-data CS1 plan', () => {
++  it('has exactly four runtime exports, no idle session and fresh factory identities', () => {
++    expect(Object.keys(api).sort()).toEqual(['createOpeningState', 'getOpeningView', 'reduceOpening', 'validateOpeningPlan']);
++    const a = createOpeningState(), b = createOpeningState();
++    expect(a).toEqual({ status: 'idle' }); expect(a === b).toBe(false); expect(getOpeningView(a)).toBeNull();
++  });
++  it.each([20, 24, 25])('accepts inclusive production duration %s with owned canonical windows', duration => {
++    const raw = rawPlan(duration), result = validateOpeningPlan(raw);
++    expect(result.ok).toBe(true);
++    if (!result.ok) throw new Error('Expected valid fixture');
++    expect(result.plan.durationSeconds).toBe(duration);
++    expect(Object.is(result.plan, raw)).toBe(false); expect(Object.is(result.plan.shots, raw.shots)).toBe(false); expect(Object.is(result.plan.cues, raw.cues)).toBe(false);
++    for (let i = 0; i < 3; i++) {
++      expect(result.plan.shots[i] === raw.shots[i]).toBe(false); expect(result.plan.cues[i] === raw.cues[i]).toBe(false);
++    }
++    expect(validateOpeningPlan(result.plan)).toEqual(result);
++  });
++  it.each([19.999, 25.001, 0, -1, NaN, Infinity, -Infinity])('rejects invalid duration %s', duration => {
++    expect(validateOpeningPlan(rawPlan(duration))).toEqual({ ok: false, reason: 'invalid-plan' });
++  });
++  const mutations: readonly [string, (p: ReturnType<typeof rawPlan>) => void][] = [
++    ['foreign intro', p => { p.introId = 'cs2'; }],
++    ['wrong shot order', p => { p.shots[0]!.id = 'B'; }],
++    ['shot gap', p => { p.shots[1]!.startSeconds += .1; }],
++    ['shot overlap', p => { p.shots[0]!.endSeconds += .1; }],
++    ['first shot not zero', p => { p.shots[0]!.startSeconds = .1; }],
++    ['last shot does not end at duration', p => { p.shots[2]!.endSeconds -= .1; }],
++    ['zero window', p => { p.cues[0]!.endSeconds = 0; }],
++    ['negative start', p => { p.cues[0]!.startSeconds = -.1; }],
++    ['window outside duration', p => { p.cues[2]!.endSeconds = 25; }],
++    ['nonfinite window', p => { p.shots[1]!.endSeconds = NaN; }],
++    ['VO overlap', p => { p.cues[0]!.endSeconds = 9; }],
++    ['fourth shot', p => { p.shots.push({ id: 'D', startSeconds: 24, endSeconds: 25 }); }],
++    ['missing cue', p => { p.cues.pop(); }],
++  ];
++  it.each(mutations)('rejects malformed plan: %s', (_name, mutate) => {
++    const raw = rawPlan(); mutate(raw); expect(validateOpeningPlan(raw)).toEqual({ ok: false, reason: 'invalid-plan' });
++  });
++  it.each(['cs-text-01-opening-c', 'cs-text-01-c', 'cs-text-04-a'])('keeps legacy C exact and rejects alias/future ID %s', id => {
++    const raw = rawPlan(); raw.cues[2]!.id = id; expect(validateOpeningPlan(raw).ok).toBe(false);
++  });
++  it('keeps the legacy C ID, strips unknowns and never queries input array methods or iterators', () => {
++    const raw = rawPlan(); let hooks = 0;
++    Object.defineProperty(raw, 'unknown', { get() { hooks++; throw new Error('Unknown getter'); } });
++    for (const array of [raw.shots, raw.cues]) {
++      for (const key of ['every', 'includes', Symbol.iterator]) Object.defineProperty(array, key, { get() { hooks++; throw new Error('Input method'); } });
++    }
++    const result = validateOpeningPlan(raw); expect(result.ok).toBe(true);
++    if (!result.ok) throw new Error('Expected own dense arrays');
++    expect(result.plan.cues[2].id).toBe('cs-text-01-a'); expect(Object.keys(result.plan).sort()).toEqual(['cues', 'durationSeconds', 'introId', 'shots']);
++    expect(hooks).toBe(0);
++  });
++  it('accepts own nonenumerable values and null-prototype records without aliases', () => {
++    const raw = rawPlan(); Object.setPrototypeOf(raw, null); Object.setPrototypeOf(raw.shots[0]!, null);
++    Object.defineProperty(raw, 'durationSeconds', { value: 24, enumerable: false });
++    expect(validateOpeningPlan(raw).ok).toBe(true);
++  });
++  it('rejects own array index getters without invoking them', () => {
++    const raw = rawPlan(); let calls = 0;
++    Object.defineProperty(raw.cues, '1', { get() { calls++; return {}; } });
++    expect(validateOpeningPlan(raw).ok).toBe(false); expect(calls).toBe(0);
++  });
++  it('rejects inherited array holes and custom array prototypes without inherited progress', () => {
++    const raw = rawPlan(); let calls = 0; delete raw.shots[1];
++    const prototype = Object.create(Array.prototype);
++    Object.defineProperty(prototype, '1', { get() { calls++; return { id: 'B', startSeconds: 8, endSeconds: 16 }; } });
++    Object.setPrototypeOf(raw.shots, prototype);
++    expect(validateOpeningPlan(raw).ok).toBe(false); expect(calls).toBe(0);
++  });
++  it('rejects a plain array hole and required-record accessors without invoking getters', () => {
++    const sparse = rawPlan(); delete sparse.cues[1]; expect(validateOpeningPlan(sparse).ok).toBe(false);
++    const raw = rawPlan(); let calls = 0;
++    Object.defineProperty(raw.shots[0]!, 'startSeconds', { get() { calls++; return 0; } });
++    expect(validateOpeningPlan(raw).ok).toBe(false); expect(calls).toBe(0);
++  });
++  it.each([null, undefined, [], {}, 'cs1', 24])('rejects raw non-plan case %#', value => {
++    expect(validateOpeningPlan(value)).toEqual({ ok: false, reason: 'invalid-plan' });
++  });
++});
++
++describe('R0–R12 routing, issue precedence and no-op ownership', () => {
++  it.each([null, 5, [], 'request', {}, { type: 'future' }, new Date(0)])('R0 rejects an invalid envelope case %#', raw => {
++    noOp(createOpeningState(), raw, 'invalid-event');
++  });
++  it('R0 never invokes type getters or inherited type and catches envelope reflection failure', () => {
++    let calls = 0; const getter = { get type() { calls++; return 'request'; } };
++    noOp(playing(), getter, 'invalid-event');
++    noOp(playing(), Object.create({ type: 'tick', sessionId }), 'invalid-event');
++    noOp(playing(), new Proxy({}, { getPrototypeOf() { throw new Error('Reflection'); } }), 'invalid-event');
++    expect(calls).toBe(0);
++  });
++  it('R1 returns busy before reading malformed request body in all non-idle phases', () => {
++    let calls = 0; const raw = { type: 'request', get context() { calls++; throw new Error('Body'); }, get plan() { calls++; throw new Error('Plan'); } };
++    for (const state of [preparing(), playing(), returning()]) noOp(state, raw, 'busy');
++    expect(calls).toBe(0);
++  });
++  const invalidRequests: readonly [string, Record<string, unknown>][] = [
++    ['empty token', { sessionId: '' }], ['non-string token', { sessionId: 1 }],
++    ['bad context', { context: { origin: 'new-run', phase: 'paused', focus: 'canvas' } }],
++    ['bad focus', { context: { origin: 'replay-paused', phase: 'paused', focus: 'canvas' } }],
++    ['nonfinite request', { requestedAtMs: NaN }], ['nonfinite now', { nowMs: Infinity }],
++    ['string now', { nowMs: '0' }], ['backward request', { requestedAtMs: 1, nowMs: 0 }],
++    ['late request', { requestedAtMs: 0, nowMs: 5000.001 }],
++  ];
++  it.each(invalidRequests)('R2 invalid-request: %s', (_name, override) => {
++    noOp(createOpeningState(), { ...request(), ...override, plan: null }, 'invalid-request');
++  });
++  it('R2 rejects required request getters and inherited context fields without invoking them', () => {
++    let calls = 0; const raw = request();
++    Object.defineProperty(raw, 'sessionId', { get() { calls++; return sessionId; } });
++    noOp(createOpeningState(), raw, 'invalid-request');
++    noOp(createOpeningState(), { ...request(), context: Object.create(newRun) }, 'invalid-request');
++    expect(calls).toBe(0);
++  });
++  it('R3 validates plan only after request metadata and never invokes a plan getter', () => {
++    noOp(createOpeningState(), request({ plan: null }), 'invalid-plan');
++    const raw = { ...request() }; let calls = 0;
++    Object.defineProperty(raw, 'plan', { get() { calls++; return rawPlan(); } });
++    noOp(createOpeningState(), raw, 'invalid-plan'); expect(calls).toBe(0);
++  });
++  it('R4 accepts equality and finite negative wall origins with canonical owned request data', () => {
++    const raw = request({ requestedAtMs: -10, nowMs: -10 }); const result = step(createOpeningState(), raw);
++    expect(result.issue).toBeNull();
++    if (result.state.status !== 'preparing') throw new Error('Expected preparing');
++    expect(result.state.lastNowMs).toBe(-10); expect(result.state.context === raw.context).toBe(false); expect(result.state.plan === raw.plan).toBe(false);
++  });
++  it.each(['media-ready', 'tick', 'skip', 'abort', 'cancel', 'restored'])('R5/R6 distinguish missing token from idle-stale %s', type => {
++    noOp(createOpeningState(), { type }, 'invalid-event'); noOp(createOpeningState(), { type, sessionId }, 'stale');
++    noOp(playing(), { type, sessionId: '' }, 'invalid-event');
++  });
++  it('R7 token mismatch beats invalid clock/reason and never reads their getters in any active phase', () => {
++    let calls = 0;
++    for (const state of [preparing(), playing(), returning()]) for (const type of ['media-ready', 'tick', 'skip', 'abort', 'cancel', 'restored']) {
++      noOp(state, { type, sessionId: 'old-session', get nowMs() { calls++; return NaN; }, get reason() { calls++; return 'bad'; } }, 'stale');
++    }
++    expect(calls).toBe(0);
++  });
++  it('R8 ACK alone releases returning hold and a repeated ACK becomes stale', () => {
++    const pending = returning(); expect(getOpeningView(pending)).toBeNull();
++    const ack = step(pending, { type: 'restored', sessionId }); expect(ack).toEqual({ state: { status: 'idle' }, effects: [], issue: null });
++    noOp(ack.state, { type: 'restored', sessionId }, 'stale');
++  });
++  it('R9 ignores duplicate ends/ticks/ready with corrupt payload without changing return reason', () => {
++    const pending = returning(); let calls = 0;
++    for (const type of ['media-ready', 'tick', 'skip', 'abort', 'cancel']) {
++      noOp(pending, { type, sessionId, get nowMs() { calls++; return NaN; }, get reason() { calls++; return 'bad'; } }, null);
++    }
++    expect(calls).toBe(0);
++  });
++  it('R10 ignores duplicate ready, does not rebase lastNowMs, and later gap is still detected', () => {
++    const state = playing(); let calls = 0;
++    noOp(state, { type: 'media-ready', sessionId, get nowMs() { calls++; return 9000; } }, null);
++    returned(step(state, { type: 'tick', sessionId, nowMs: 1001, mediaElapsedSeconds: 1 }), 'frame-gap'); expect(calls).toBe(0);
++  });
++  it('R11 rejects early restore in both active phases with no release effect', () => {
++    for (const state of [preparing(), playing()]) noOp(state, { type: 'restored', sessionId }, 'invalid-event');
++  });
++  it('allows a new request after ACK without claiming to prove token freshness across sessions', () => {
++    const idle = step(returning(), { type: 'restored', sessionId }).state;
++    const next = step(idle, request()); expect(next.issue).toBeNull(); expect(next.effects).toEqual([{ type: 'prepare-media', sessionId }]);
++  });
++  it('returns independent effects arrays for repeated no-ops and independent returning exits', () => {
++    const state = returning(), a = noOp(state, { type: 'skip', sessionId }, null), b = noOp(state, { type: 'skip', sessionId }, null);
++    expect(a.effects === b.effects).toBe(false);
++    const result = step(playing(), { type: 'skip', sessionId, nowMs: 0 });
++    const pending = returned(result, 'skipped', 'playing'); const effect = result.effects[0];
++    if (!effect || effect.type !== 'return') throw new Error('Expected return effect');
++    Object.defineProperty(effect.exit, 'reason', { value: 'stop' }); expect(pending.exit.reason).toBe('skipped');
++  });
++});
++
++describe('C0–C11 explicit actions, clock faults, budgets and return targets', () => {
++  it.each(['abort', 'cancel'])('C0 invalid %s reason is no-op before examining clock', type => {
++    let calls = 0;
++    noOp(playing(), { type, sessionId, reason: 'future-reason', get nowMs() { calls++; return NaN; } }, 'invalid-event');
++    expect(calls).toBe(0);
++  });
++  it.each(['menu', 'superseded', 'stop'] as const)('C1 cancel %s takes caller-owned exit without clock', reason => {
++    const result = step(playing(), { type: 'cancel', sessionId, reason }); const pending = returned(result, reason, 'caller-owned');
++    expect(pending.exit).toMatchObject({ focus: 'none', actualStarted: true, watchedToEnd: false });
++  });
++  it.each([NaN, Infinity, -Infinity, '0', undefined])('C2 malformed matching wall clock %# returns one clock-error safety effect', nowMs => {
++    for (const payload of [{ type: 'tick', mediaElapsedSeconds: 0 }, { type: 'skip' }, { type: 'abort', reason: 'blur' }]) {
++      returned(rawStep(playing(), { ...payload, sessionId, nowMs }), 'clock-error', 'paused', 'invalid-event');
++    }
++    returned(rawStep(preparing(), { type: 'media-ready', sessionId, nowMs }), 'clock-error', 'paused', 'invalid-event');
++  });
++  it('C2 rejects backward time and required clock accessors without invoking them', () => {
++    returned(step(playing({ nowMs: 10 }), { type: 'tick', sessionId, nowMs: 9, mediaElapsedSeconds: 0 }), 'clock-error', 'paused', 'invalid-event');
++    let calls = 0;
++    returned(rawStep(playing(), { type: 'tick', sessionId, get nowMs() { calls++; return 0; }, mediaElapsedSeconds: 0 }), 'clock-error', 'paused', 'invalid-event');
++    returned(rawStep(playing(), { type: 'tick', sessionId, nowMs: 0, get mediaElapsedSeconds() { calls++; return 0; } }), 'clock-error', 'paused', 'invalid-event');
++    expect(calls).toBe(0);
++  });
++  it.each([null, -1, NaN, Infinity, '0', undefined])('C2 playing rejects media scalar %#', mediaElapsedSeconds => {
++    returned(rawStep(playing(), { type: 'tick', sessionId, nowMs: 0, mediaElapsedSeconds }), 'clock-error', 'paused', 'invalid-event');
++  });
++  it('C2 preparing requires null and playing rejects backward media before budget/gap', () => {
++    returned(step(preparing(), { type: 'tick', sessionId, nowMs: 0, mediaElapsedSeconds: 0 }), 'clock-error', 'paused', 'invalid-event');
++    const state = atElapsed(.5);
++    returned(step(state, { type: 'tick', sessionId, nowMs: 31000, mediaElapsedSeconds: .4 }), 'clock-error', 'paused', 'invalid-event');
++  });
++  it.each(['blur', 'hidden', 'media-error', 'clock-error'] as const)('C3 explicit abort %s wins over elapsed budgets and frame gaps', reason => {
++    for (const context of contexts) for (const state of [preparing({ context }), playing({ context })]) {
++      const result = step(state, { type: 'abort', sessionId, nowMs: 60000, reason }); const pending = returned(result, reason);
++      expect(pending.exit.focus).toBe('resume'); expect(pending.exit.watchedToEnd).toBe(false);
++    }
++  });
++  it('C4 Skip before ready remains immediate, including accepted request at preparation deadline', () => {
++    const pending = returned(step(preparing({ nowMs: 5000 }), { type: 'skip', sessionId, nowMs: 60000 }), 'skipped', 'playing');
++    expect(pending.exit).toMatchObject({ actualStarted: false, watchedToEnd: false, focus: 'canvas' });
++  });
++  it.each(contexts)('C4 skip return respects context $origin/$focus and never claims watched-to-end', context => {
++    for (const state of [preparing({ context }), playing({ context })]) {
++      const pending = returned(step(state, { type: 'skip', sessionId, nowMs: 60000 }), 'skipped', context.phase);
++      expect(pending.exit.focus).toBe(context.focus); expect(pending.exit.actualStarted).toBe(state.status === 'playing'); expect(pending.exit.watchedToEnd).toBe(false);
++    }
++  });
++  it.each(['tick', 'media-ready'] as const)('C5 precedes C6: preparing %s at age30000 vs30000.001', type => {
++    const initial = preparing();
++    const exact = rawStep(initial, { type, sessionId, nowMs: 30000, mediaElapsedSeconds: null }); returned(exact, 'prepare-timeout');
++    const over = rawStep(initial, { type, sessionId, nowMs: 30000.001, mediaElapsedSeconds: null }); returned(over, 'start-budget-exceeded');
++  });
++  it('C5 age30000 equality can remain playing or complete; over30s beats completion/gap', () => {
++    const state = atWall(29900);
++    expect(step(state, { type: 'tick', sessionId, nowMs: 30000, mediaElapsedSeconds: 0 }).state.status).toBe('playing');
++    const finished = returned(step(state, { type: 'tick', sessionId, nowMs: 30000, mediaElapsedSeconds: 24 }), 'completed', 'playing');
++    expect(finished.exit.watchedToEnd).toBe(true);
++    returned(step(state, { type: 'tick', sessionId, nowMs: 30000.001, mediaElapsedSeconds: 24 }), 'start-budget-exceeded');
++  });
++  it.each([5000, 5000.001])('C6 tick at age%s uses >=5000, including exact boundary', nowMs => {
++    returned(step(preparing({ nowMs: 4000 }), { type: 'tick', sessionId, nowMs, mediaElapsedSeconds: null }), 'prepare-timeout');
++  });
++  it.each([5000, 5000.001])('C6 ready at age%s uses >5000, intentionally unlike tick', nowMs => {
++    const result = step(preparing({ nowMs: 4000 }), { type: 'media-ready', sessionId, nowMs });
++    if (nowMs === 5000) { expect(result.issue).toBeNull(); expect(result.state.status).toBe('playing'); expect(result.effects).toEqual([{ type: 'started', sessionId }]); }
++    else returned(result, 'prepare-timeout');
++  });
++  it('R2/C6: accepted exactly at age5000 is already expired for the same-now tick, by design', () => {
++    const state = preparing({ requestedAtMs: 0, nowMs: 5000 }); expect(state.lastNowMs).toBe(5000);
++    returned(step(state, { type: 'tick', sessionId, nowMs: 5000, mediaElapsedSeconds: null }), 'prepare-timeout');
++  });
++  it('C6 ready-before-tick and tick-before-ready at5000 have intentional queue-order semantics', () => {
++    const initial = preparing({ nowMs: 4000 });
++    const ready = step(initial, { type: 'media-ready', sessionId, nowMs: 5000 });
++    expect(step(ready.state, { type: 'tick', sessionId, nowMs: 5000, mediaElapsedSeconds: 0 }).state.status).toBe('playing');
++    const timeout = step(initial, { type: 'tick', sessionId, nowMs: 5000, mediaElapsedSeconds: null });
++    noOp(timeout.state, { type: 'media-ready', sessionId, nowMs: 5000 }, null);
++  });
++  it.each([1000, 1001])('C7 preparing ready/tick and playing tick distinguish gap%s', nowMs => {
++    const a = step(preparing(), { type: 'media-ready', sessionId, nowMs });
++    const b = step(preparing(), { type: 'tick', sessionId, nowMs, mediaElapsedSeconds: null });
++    const c = step(playing(), { type: 'tick', sessionId, nowMs, mediaElapsedSeconds: nowMs / 1000 });
++    if (nowMs === 1000) { expect(a.state.status).toBe('playing'); expect(b.state.status).toBe('preparing'); expect(c.state.status).toBe('playing'); }
++    else for (const result of [a, b, c]) returned(result, 'frame-gap');
++  });
++  it('C7 wins over completion and C6 wins over simultaneous preparing frame-gap', () => {
++    const pending = returned(step(playing(), { type: 'tick', sessionId, nowMs: 1001, mediaElapsedSeconds: 24 }), 'frame-gap');
++    expect(pending.exit.watchedToEnd).toBe(false);
++    returned(step(preparing(), { type: 'tick', sessionId, nowMs: 5000, mediaElapsedSeconds: null }), 'prepare-timeout');
++  });
++  it('C8/C9 seed lastNowMs from request.nowMs and update only accepted foreground time events', () => {
++    const initial = preparing({ requestedAtMs: 0, nowMs: 4000 }); expect(initial.lastNowMs).toBe(4000);
++    const tick = step(initial, { type: 'tick', sessionId, nowMs: 4500, mediaElapsedSeconds: null });
++    expect(tick.state).toMatchObject({ status: 'preparing', lastNowMs: 4500, requestedAtMs: 0 });
++    const ready = step(tick.state, { type: 'media-ready', sessionId, nowMs: 4500 });
++    expect(ready.state).toMatchObject({ status: 'playing', lastNowMs: 4500, elapsedSeconds: 0 });
++  });
++  it.each(contexts)('C10 completion uses origin target $origin/$focus and holds until ACK', context => {
++    let state: OpeningState = playing({ context });
++    for (let nowMs = 1000; nowMs < 24000; nowMs += 1000) state = step(state, { type: 'tick', sessionId, nowMs, mediaElapsedSeconds: nowMs / 1000 }).state;
++    const result = step(state, { type: 'tick', sessionId, nowMs: 24000, mediaElapsedSeconds: 24 });
++    const pending = returned(result, 'completed', context.phase);
++    expect(pending.exit).toMatchObject({ focus: context.focus, actualStarted: true, watchedToEnd: true });
++    expect(Object.keys(pending).sort()).toEqual(['exit', 'sessionId', 'status']);
++    noOp(pending, { type: 'tick', sessionId, nowMs: NaN }, null);
++  });
++  it('C11 projects a legal0.5s media jump fully and accepts equal clock samples without catch-up', () => {
++    const state = playing(), tick = step(state, { type: 'tick', sessionId, nowMs: 500, mediaElapsedSeconds: .5 });
++    expect(tick.state).toMatchObject({ status: 'playing', elapsedSeconds: .5, lastNowMs: 500 });
++    expect(getOpeningView(tick.state)).toMatchObject({ shotId: 'A', shotProgress: .0625, cueId: 'cs-text-01-opening-a' });
++    const equal = step(tick.state, { type: 'tick', sessionId, nowMs: 500, mediaElapsedSeconds: .5 }); expect(equal.effects).toEqual([]); expect(equal.issue).toBeNull();
++  });
++});
++
++describe('pure current projection, cue windows and no queued history', () => {
++  it('preparing projects no cue at0, while playing at0 projects cue A if its start is0', () => {
++    const before = preparing(); expect(getOpeningView(before)).toEqual({ sessionId, shotId: 'A', shotProgress: 0, cueId: null });
++    expect(getOpeningView(playing())).toEqual({ sessionId, shotId: 'A', shotProgress: 0, cueId: 'cs-text-01-opening-a' });
++    const later = rawPlan(); later.cues[0]!.startSeconds = 1;
++    expect(getOpeningView(playing({ plan: later }))?.cueId).toBeNull();
++  });
++  it.each([
++    [0, 'cs-text-01-opening-a'], [1.999, 'cs-text-01-opening-a'], [2, null],
++    [8, 'cs-text-01-opening-b'], [10, null], [16, 'cs-text-01-a'], [18, null],
++  ] as const)('projects half-open cue at%s seconds', (seconds, expected) => {
++    expect(getOpeningView(atElapsed(seconds))?.cueId).toBe(expected);
++  });
++  it('chooses next cue at touching boundary and never returns more than one current cue', () => {
++    const raw = rawPlan(); raw.cues[1]!.startSeconds = 2; raw.cues[1]!.endSeconds = 4;
++    const view = getOpeningView(atElapsed(2, raw)); expect(view?.cueId).toBe('cs-text-01-opening-b');
++    expect(view && Object.keys(view).sort()).toEqual(['cueId', 'sessionId', 'shotId', 'shotProgress']);
++  });
++  it.each([[8, 'B'], [16, 'C']] as const)('cuts to exact shot boundary%s with progress0', (seconds, shotId) => {
++    expect(getOpeningView(atElapsed(seconds))).toMatchObject({ shotId, shotProgress: 0 });
++  });
++  it('returns no view after duration and new projection objects without exposing plan', () => {
++    expect(getOpeningView(atElapsed(24))).toBeNull();
++    const state = playing(), a = getOpeningView(state), b = getOpeningView(state); expect(a === b).toBe(false);
++    expect(JSON.stringify(a)).not.toContain('durationSeconds');
++  });
++});
+--- /dev/null
++++ b/src/ma-giau-lac/core/opening.ts
+@@ -0,0 +1,299 @@
++export type OpeningShotId = 'A' | 'B' | 'C';
++export type OpeningCueId = 'cs-text-01-opening-a' | 'cs-text-01-opening-b' | 'cs-text-01-a';
++
++type TimedWindow<Id extends string> = {
++  readonly id: Id;
++  readonly startSeconds: number;
++  readonly endSeconds: number;
++};
++
++export interface OpeningPlan {
++  readonly introId: 'cs1';
++  readonly durationSeconds: number;
++  readonly shots: readonly [TimedWindow<'A'>, TimedWindow<'B'>, TimedWindow<'C'>];
++  readonly cues: readonly [TimedWindow<'cs-text-01-opening-a'>, TimedWindow<'cs-text-01-opening-b'>, TimedWindow<'cs-text-01-a'>];
++}
++
++export type OpeningPlanValidation =
++  | { readonly ok: true; readonly plan: OpeningPlan }
++  | { readonly ok: false; readonly reason: 'invalid-plan' };
++
++export type OpeningReturnContext =
++  | { readonly origin: 'new-run'; readonly phase: 'playing'; readonly focus: 'canvas' }
++  | { readonly origin: 'replay-paused'; readonly phase: 'paused'; readonly focus: 'replay-opening' | 'resume' };
++
++export type OpeningEndReason =
++  | 'completed' | 'skipped' | 'blur' | 'hidden' | 'media-error' | 'clock-error'
++  | 'prepare-timeout' | 'frame-gap' | 'start-budget-exceeded' | 'menu' | 'superseded' | 'stop';
++
++type AbortReason = 'blur' | 'hidden' | 'media-error' | 'clock-error';
++type CancelReason = 'menu' | 'superseded' | 'stop';
++
++export interface OpeningExit {
++  readonly reason: OpeningEndReason;
++  readonly target: 'playing' | 'paused' | 'caller-owned';
++  readonly focus: 'canvas' | 'replay-opening' | 'resume' | 'none';
++  readonly actualStarted: boolean;
++  readonly watchedToEnd: boolean;
++}
++
++type ActiveFields = {
++  readonly sessionId: string;
++  readonly context: OpeningReturnContext;
++  readonly plan: OpeningPlan;
++  readonly requestedAtMs: number;
++  readonly lastNowMs: number;
++};
++
++export type OpeningState =
++  | { readonly status: 'idle' }
++  | (ActiveFields & { readonly status: 'preparing' })
++  | (ActiveFields & { readonly status: 'playing'; readonly elapsedSeconds: number })
++  | { readonly status: 'returning'; readonly sessionId: string; readonly exit: OpeningExit };
++
++type ActiveState = Extract<OpeningState, { status: 'preparing' | 'playing' }>;
++
++export type OpeningEvent =
++  | { readonly type: 'request'; readonly sessionId: string; readonly context: OpeningReturnContext; readonly plan: unknown; readonly requestedAtMs: number; readonly nowMs: number }
++  | { readonly type: 'media-ready'; readonly sessionId: string; readonly nowMs: number }
++  | { readonly type: 'tick'; readonly sessionId: string; readonly nowMs: number; readonly mediaElapsedSeconds: number | null }
++  | { readonly type: 'skip'; readonly sessionId: string; readonly nowMs: number }
++  | { readonly type: 'abort'; readonly sessionId: string; readonly nowMs: number; readonly reason: AbortReason }
++  | { readonly type: 'cancel'; readonly sessionId: string; readonly reason: CancelReason }
++  | { readonly type: 'restored'; readonly sessionId: string };
++
++export type OpeningEffect =
++  | { readonly type: 'prepare-media'; readonly sessionId: string }
++  | { readonly type: 'started'; readonly sessionId: string }
++  | { readonly type: 'return'; readonly sessionId: string; readonly exit: OpeningExit };
++
++export type OpeningIssue = null | 'invalid-request' | 'invalid-plan' | 'busy' | 'stale' | 'invalid-event';
++
++export interface OpeningStep {
++  readonly state: OpeningState;
++  readonly effects: readonly OpeningEffect[];
++  readonly issue: OpeningIssue;
++}
++
++export interface OpeningView {
++  readonly sessionId: string;
++  readonly shotId: OpeningShotId;
++  readonly shotProgress: number;
++  readonly cueId: OpeningCueId | null;
++}
++
++function plainRecord(value: unknown): value is Record<string, unknown> {
++  if (value === null || typeof value !== 'object') return false;
++  try {
++    const prototype = Object.getPrototypeOf(value);
++    return prototype === Object.prototype || prototype === null;
++  } catch { return false; }
++}
++
++function own(value: object, key: string): unknown {
++  try {
++    const descriptor = Object.getOwnPropertyDescriptor(value, key);
++    return descriptor && Object.prototype.hasOwnProperty.call(descriptor, 'value') ? descriptor.value : undefined;
++  } catch { return undefined; }
++}
++
++function finite(value: unknown): value is number {
++  return typeof value === 'number' && Number.isFinite(value);
++}
++
++function token(value: unknown): value is string {
++  return typeof value === 'string' && value.length > 0;
++}
++
++function denseTriple(value: unknown): value is unknown[] {
++  try {
++    return Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype
++      && own(value, 'length') === 3
++      && ['0', '1', '2'].every(key => {
++        const descriptor = Object.getOwnPropertyDescriptor(value, key);
++        return descriptor !== undefined && Object.prototype.hasOwnProperty.call(descriptor, 'value');
++      });
++  } catch { return false; }
++}
++
++function windowValue<Id extends string>(value: unknown, id: Id, duration: number): TimedWindow<Id> | null {
++  if (!plainRecord(value) || own(value, 'id') !== id) return null;
++  const startSeconds = own(value, 'startSeconds'), endSeconds = own(value, 'endSeconds');
++  if (!finite(startSeconds) || !finite(endSeconds) || startSeconds < 0
++    || endSeconds <= startSeconds || endSeconds > duration) return null;
++  return { id, startSeconds, endSeconds };
++}
++
++export function validateOpeningPlan(value: unknown): OpeningPlanValidation {
++  const invalid: OpeningPlanValidation = { ok: false, reason: 'invalid-plan' };
++  if (!plainRecord(value) || own(value, 'introId') !== 'cs1') return invalid;
++  const durationSeconds = own(value, 'durationSeconds');
++  if (!finite(durationSeconds) || durationSeconds < 20 || durationSeconds > 25) return invalid;
++  const shots = own(value, 'shots'), cues = own(value, 'cues');
++  if (!denseTriple(shots) || !denseTriple(cues)) return invalid;
++  const a = windowValue(own(shots, '0'), 'A', durationSeconds);
++  const b = windowValue(own(shots, '1'), 'B', durationSeconds);
++  const c = windowValue(own(shots, '2'), 'C', durationSeconds);
++  const first = windowValue(own(cues, '0'), 'cs-text-01-opening-a', durationSeconds);
++  const second = windowValue(own(cues, '1'), 'cs-text-01-opening-b', durationSeconds);
++  const third = windowValue(own(cues, '2'), 'cs-text-01-a', durationSeconds);
++  if (!a || !b || !c || !first || !second || !third || a.startSeconds !== 0
++    || a.endSeconds !== b.startSeconds || b.endSeconds !== c.startSeconds
++    || c.endSeconds !== durationSeconds || first.endSeconds > second.startSeconds
++    || second.endSeconds > third.startSeconds) return invalid;
++  return { ok: true, plan: { introId: 'cs1', durationSeconds, shots: [a, b, c], cues: [first, second, third] } };
++}
++
++function copyPlan(plan: OpeningPlan): OpeningPlan {
++  return {
++    introId: 'cs1', durationSeconds: plan.durationSeconds,
++    shots: [{ ...plan.shots[0] }, { ...plan.shots[1] }, { ...plan.shots[2] }],
++    cues: [{ ...plan.cues[0] }, { ...plan.cues[1] }, { ...plan.cues[2] }],
++  };
++}
++
++function copyContext(context: OpeningReturnContext): OpeningReturnContext {
++  return context.origin === 'new-run'
++    ? { origin: 'new-run', phase: 'playing', focus: 'canvas' }
++    : { origin: 'replay-paused', phase: 'paused', focus: context.focus };
++}
++
++function contextValue(value: unknown): OpeningReturnContext | null {
++  if (!plainRecord(value)) return null;
++  const origin = own(value, 'origin'), phase = own(value, 'phase'), focus = own(value, 'focus');
++  if (origin === 'new-run' && phase === 'playing' && focus === 'canvas') return { origin, phase, focus };
++  if (origin === 'replay-paused' && phase === 'paused' && (focus === 'replay-opening' || focus === 'resume')) return { origin, phase, focus };
++  return null;
++}
++
++function copyFields(state: ActiveState): ActiveFields {
++  return { sessionId: state.sessionId, context: copyContext(state.context), plan: copyPlan(state.plan), requestedAtMs: state.requestedAtMs, lastNowMs: state.lastNowMs };
++}
++
++function copyExit(exit: OpeningExit): OpeningExit {
++  return { reason: exit.reason, target: exit.target, focus: exit.focus, actualStarted: exit.actualStarted, watchedToEnd: exit.watchedToEnd };
++}
++
++function copyState(state: OpeningState): OpeningState {
++  switch (state.status) {
++    case 'idle': return { status: 'idle' };
++    case 'preparing': return { status: 'preparing', ...copyFields(state) };
++    case 'playing': return { status: 'playing', ...copyFields(state), elapsedSeconds: state.elapsedSeconds };
++    case 'returning': return { status: 'returning', sessionId: state.sessionId, exit: copyExit(state.exit) };
++  }
++}
++
++function unchanged(state: OpeningState, issue: OpeningIssue): OpeningStep {
++  return { state: copyState(state), effects: [], issue };
++}
++
++function end(state: ActiveState, reason: OpeningEndReason, issue: OpeningIssue = null): OpeningStep {
++  const normal = reason === 'completed' || reason === 'skipped';
++  const cancelled = reason === 'menu' || reason === 'superseded' || reason === 'stop';
++  const exit: OpeningExit = {
++    reason,
++    target: cancelled ? 'caller-owned' : normal ? state.context.phase : 'paused',
++    focus: cancelled ? 'none' : normal ? state.context.focus : 'resume',
++    actualStarted: state.status === 'playing',
++    watchedToEnd: reason === 'completed' && state.status === 'playing',
++  };
++  return {
++    state: { status: 'returning', sessionId: state.sessionId, exit: copyExit(exit) },
++    effects: [{ type: 'return', sessionId: state.sessionId, exit: copyExit(exit) }], issue,
++  };
++}
++
++function eventType(value: unknown): OpeningEvent['type'] | null {
++  switch (value) {
++    case 'request': case 'media-ready': case 'tick': case 'skip': case 'abort': case 'cancel': case 'restored': return value;
++    default: return null;
++  }
++}
++
++function cancelReason(value: unknown): value is CancelReason {
++  return value === 'menu' || value === 'superseded' || value === 'stop';
++}
++
++function abortReason(value: unknown): value is AbortReason {
++  return value === 'blur' || value === 'hidden' || value === 'media-error' || value === 'clock-error';
++}
++
++export function createOpeningState(): OpeningState {
++  return { status: 'idle' };
++}
++
++export function reduceOpening(state: OpeningState, event: OpeningEvent): OpeningStep {
++  const raw: unknown = event;
++  if (!plainRecord(raw)) return unchanged(state, 'invalid-event');
++  const type = eventType(own(raw, 'type'));
++  if (type === null) return unchanged(state, 'invalid-event');
++  if (type === 'request') {
++    if (state.status !== 'idle') return unchanged(state, 'busy');
++    const sessionId = own(raw, 'sessionId'), context = contextValue(own(raw, 'context'));
++    const requestedAtMs = own(raw, 'requestedAtMs'), nowMs = own(raw, 'nowMs');
++    if (!token(sessionId) || !context || !finite(requestedAtMs) || !finite(nowMs)
++      || requestedAtMs > nowMs || nowMs - requestedAtMs > 5000) return unchanged(state, 'invalid-request');
++    const validated = validateOpeningPlan(own(raw, 'plan'));
++    if (!validated.ok) return unchanged(state, 'invalid-plan');
++    return {
++      state: { status: 'preparing', sessionId, context, plan: validated.plan, requestedAtMs, lastNowMs: nowMs },
++      effects: [{ type: 'prepare-media', sessionId }], issue: null,
++    };
++  }
++  const sessionId = own(raw, 'sessionId');
++  if (!token(sessionId)) return unchanged(state, 'invalid-event');
++  if (state.status === 'idle') return unchanged(state, 'stale');
++  if (sessionId !== state.sessionId) return unchanged(state, 'stale');
++  if (state.status === 'returning') return type === 'restored'
++    ? { state: { status: 'idle' }, effects: [], issue: null } : unchanged(state, null);
++  if (state.status === 'playing' && type === 'media-ready') return unchanged(state, null);
++  if (type === 'restored') return unchanged(state, 'invalid-event');
++  const reason = type === 'cancel' || type === 'abort' ? own(raw, 'reason') : undefined;
++  if (type === 'cancel') return cancelReason(reason) ? end(state, reason) : unchanged(state, 'invalid-event');
++  let explicitAbort: AbortReason | undefined;
++  if (type === 'abort') {
++    if (!abortReason(reason)) return unchanged(state, 'invalid-event');
++    explicitAbort = reason;
++  }
++  const nowMs = own(raw, 'nowMs');
++  if (!finite(nowMs) || nowMs < state.lastNowMs) return end(state, 'clock-error', 'invalid-event');
++  let elapsedSeconds = 0;
++  if (type === 'tick') {
++    const media = own(raw, 'mediaElapsedSeconds');
++    if (state.status === 'preparing') {
++      if (media !== null) return end(state, 'clock-error', 'invalid-event');
++    } else {
++      if (!finite(media) || media < 0 || media < state.elapsedSeconds) return end(state, 'clock-error', 'invalid-event');
++      elapsedSeconds = media;
++    }
++  }
++  if (explicitAbort !== undefined) return end(state, explicitAbort);
++  if (type === 'skip') return end(state, 'skipped');
++  const age = nowMs - state.requestedAtMs;
++  if (age > 30000) return end(state, 'start-budget-exceeded');
++  if (state.status === 'preparing' && (type === 'tick' ? age >= 5000 : age > 5000)) return end(state, 'prepare-timeout');
++  if (nowMs - state.lastNowMs > 1000) return end(state, 'frame-gap');
++  if (type === 'media-ready') return {
++    state: { status: 'playing', ...copyFields(state), lastNowMs: nowMs, elapsedSeconds: 0 },
++    effects: [{ type: 'started', sessionId }], issue: null,
++  };
++  if (state.status === 'preparing') return {
++    state: { status: 'preparing', ...copyFields(state), lastNowMs: nowMs }, effects: [], issue: null,
++  };
++  if (elapsedSeconds >= state.plan.durationSeconds) return end(state, 'completed');
++  return {
++    state: { status: 'playing', ...copyFields(state), lastNowMs: nowMs, elapsedSeconds }, effects: [], issue: null,
++  };
++}
++
++export function getOpeningView(state: OpeningState): OpeningView | null {
++  if (state.status === 'idle' || state.status === 'returning') return null;
++  if (state.status === 'preparing') return { sessionId: state.sessionId, shotId: 'A', shotProgress: 0, cueId: null };
++  const elapsed = state.elapsedSeconds, shots = state.plan.shots;
++  const shot = elapsed < shots[0].endSeconds ? shots[0] : elapsed < shots[1].endSeconds ? shots[1] : shots[2];
++  let cueId: OpeningCueId | null = null;
++  for (const cue of state.plan.cues) {
++    if (elapsed >= cue.startSeconds && elapsed < cue.endSeconds) { cueId = cue.id; break; }
++  }
++  return { sessionId: state.sessionId, shotId: shot.id, shotProgress: (elapsed - shot.startSeconds) / (shot.endSeconds - shot.startSeconds), cueId };
++}

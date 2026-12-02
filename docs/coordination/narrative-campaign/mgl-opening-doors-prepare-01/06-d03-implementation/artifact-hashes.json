@@ -1,0 +1,209 @@
+{
+  "artifacts": [
+    {
+      "path": "01-red.result.json",
+      "sha256": "b51f058c5652286987d3d61d80520f6bb97292aca25267e09e60640033052bc6",
+      "size": 292
+    },
+    {
+      "path": "01-red.stderr.log",
+      "sha256": "525e3793d7a2e042dc9d234347e34a803d0bb04207f9751a2f4ac7651c4777cc",
+      "size": 14547
+    },
+    {
+      "path": "01-red.stdout.log",
+      "sha256": "4ec37f1233b89294ddb0e75c404a68a4165efb6703e89107dde389ac97326ad1",
+      "size": 5105
+    },
+    {
+      "path": "02-green.result.json",
+      "sha256": "9870becaaf0fc4779d387ba42e3124bc9ab52ad3e9e7b68ed81d06507b211f7c",
+      "size": 292
+    },
+    {
+      "path": "02-green.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "02-green.stdout.log",
+      "sha256": "19603988ba49fed01401c66aebbe2cc800f1d05b82056580228290767094092b",
+      "size": 351
+    },
+    {
+      "path": "03-typecheck.result.json",
+      "sha256": "fe0647602ee401abbcd9f4a4a8bdeb39cc24b463a961d1b1f1da5dd28ed81eef",
+      "size": 213
+    },
+    {
+      "path": "03-typecheck.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "03-typecheck.stdout.log",
+      "sha256": "2170513dad8170c22a9045f8055bd32ccf71a44f6a8f406e7d21a7bbb268e877",
+      "size": 367
+    },
+    {
+      "path": "07-typecheck-after-spy-narrowing.result.json",
+      "sha256": "9ee5e7a6aabd0804eda7adfb4ccde970eb2dc77eac0197b17ab604b9c9caa630",
+      "size": 213
+    },
+    {
+      "path": "07-typecheck-after-spy-narrowing.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "07-typecheck-after-spy-narrowing.stdout.log",
+      "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+      "size": 76
+    },
+    {
+      "path": "08-full-tests.result.json",
+      "sha256": "6b2f212d1538fd39387929bda4a91dac73bc79484ebaa9d328a6ed7301069739",
+      "size": 197
+    },
+    {
+      "path": "08-full-tests.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "08-full-tests.stdout.log",
+      "sha256": "413f629cffc6b8dfe220b5df5f944c488425527f7e8a939b2308cd2469596c8f",
+      "size": 281
+    },
+    {
+      "path": "09-ui-check.result.json",
+      "sha256": "629dce854d8fd04ee80995d810c6defbe7041b8c203bc8b1658fed805dd17674",
+      "size": 227
+    },
+    {
+      "path": "09-ui-check.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "09-ui-check.stdout.log",
+      "sha256": "f158b688f99fcd38269e71223c7c103353fe253e7d5c50161d9c30a0c4200d0f",
+      "size": 162
+    },
+    {
+      "path": "10-diff-check.result.json",
+      "sha256": "ae85af31186747150e346f81f671a0ed7af888ad5e344d5f76e1bd2777253f5b",
+      "size": 214
+    },
+    {
+      "path": "10-diff-check.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "10-diff-check.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "1a2c780ef53b3bcc947b02731bb194632ef323eca238ea4f3fcbf62c5611c867",
+      "size": 6400
+    },
+    {
+      "path": "add-tests.py",
+      "sha256": "fb7d90c8ea170f921c6050d467002afcc59ad3d3f3c065bcb9f464b482de69c4",
+      "size": 19154
+    },
+    {
+      "path": "before-guard.json",
+      "sha256": "1c334d5ea6d460558d70e547a61fe3b811c98fb8f5665e1cf2185aedd5fe5c12",
+      "size": 23179
+    },
+    {
+      "path": "doors.test.ts.after",
+      "sha256": "fdd1a2a27d409ba8c913046b37807ccac303a3a8241ee65802e8bcb6abbaee35",
+      "size": 13733
+    },
+    {
+      "path": "doors.test.ts.before",
+      "sha256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+      "size": 8523
+    },
+    {
+      "path": "doors.ts.after",
+      "sha256": "3a1842ab79f1b12dfa23f17e8a79ee352b610d7f3e655ab87283eb9a58d90952",
+      "size": 7919
+    },
+    {
+      "path": "doors.ts.before",
+      "sha256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+      "size": 4951
+    },
+    {
+      "path": "exact-four-file.patch",
+      "sha256": "5d8ccd02a3aefb9b48c5ddc28e02ae8aac56ff0a163d5b1ed958070377c087e8",
+      "size": 32342
+    },
+    {
+      "path": "final-guard.json",
+      "sha256": "1dc2b4b733c269a9507d51892fdf24c5a13c2291f71d78afed19680ca573c362",
+      "size": 24381
+    },
+    {
+      "path": "git-diff-stat.txt",
+      "sha256": "e440fb05db5e6da703ffa25a8c3d833adb3fa21beb38632129553cf9c56376cf",
+      "size": 304
+    },
+    {
+      "path": "git-status.txt",
+      "sha256": "00c23ae469f971658e9f0f6510c8b176fc6ce9d5e1d6aa48ab33ac6934832a0d",
+      "size": 1108
+    },
+    {
+      "path": "implement.py",
+      "sha256": "5e7030fc9c056d88471d1c6bee3bd19ba7d29add2e9018f991e3cd059217e366",
+      "size": 9983
+    },
+    {
+      "path": "index.ts.after",
+      "sha256": "a4709d668f2bb96313d8ecbcca61849a3ef7a2c636defe1fd730e4fd8960490d",
+      "size": 63462
+    },
+    {
+      "path": "index.ts.before",
+      "sha256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "size": 58725
+    },
+    {
+      "path": "preserved-update-bodies.json",
+      "sha256": "30dec95f91d8dabba4c2f93cda09574bf539f805d79e57850c7ab1e4468adc65",
+      "size": 586
+    },
+    {
+      "path": "shared-consumers-after.txt",
+      "sha256": "f19d50f280713b80bbb8af364579ca9350f1c89c1ad94abbd17f0460a52ed665",
+      "size": 8746
+    },
+    {
+      "path": "shared-consumers-before.txt",
+      "sha256": "5b747dea4b8a6cc0977537f816359cc9560997a289d2dd92b546e3e329bd3379",
+      "size": 5754
+    },
+    {
+      "path": "typecheck-repair.json",
+      "sha256": "28ff4ee3e4418b0c40e571bdedce7e03314d558d09a1b1a4af9b37e33cdf5f38",
+      "size": 327
+    },
+    {
+      "path": "world.test.ts.after",
+      "sha256": "b54357415bb8e14cb1263efd9507550763b4b4879291a7574c0184a9fceaea6a",
+      "size": 61895
+    },
+    {
+      "path": "world.test.ts.before",
+      "sha256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "size": 48065
+    }
+  ]
+}

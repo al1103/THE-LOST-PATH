@@ -1,0 +1,10 @@
+--- a/src/ma-giau-lac/contracts.ts
++++ b/src/ma-giau-lac/contracts.ts
+@@ -127,6 +127,7 @@
+   occluders: THREE.Object3D[];
+   update(dt: number, context: WorldContext): void;
+   dispose(): void;
++  prepareRunDoors?(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean;
+ }
+ 
+ export interface GameSettings {

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "test"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T07:15:07.368957+00:00",
+  "endUTC": "2026-12-02T07:15:19.359399+00:00",
+  "wallSeconds": 11.991076292004436,
+  "exitCode": 0
+}

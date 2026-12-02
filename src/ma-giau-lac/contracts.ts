@@ -176,6 +176,7 @@ export interface GameWorld {
   cutscenes?: CutscenePresenter;
   update(dt: number, context: WorldContext): void;
   dispose(): void;
+  prepareRunDoors?(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean;
 }
 
 export interface GameSettings {
@@ -236,6 +237,7 @@ export interface GameAudio {
   setPaused(paused: boolean): void;
   setVolume(volume: number, muted: boolean): void;
   dispose(): void;
+  readonly opening?: OpeningMedia;
 }
 
 export const CAMPAIGN_MISSION_ORDER = [
@@ -367,4 +369,30 @@ export interface CutsceneTextCue {
 export interface CutsceneTextBoard {
   readonly introId: CampaignIntroId;
   readonly cues: readonly CutsceneTextCue[];
+}
+
+export interface OpeningMediaTimeline {
+  readonly durationSeconds: number;
+  readonly cues: readonly [
+    Readonly<{ id: 'cs-text-01-opening-a'; startSeconds: number; endSeconds: number }>,
+    Readonly<{ id: 'cs-text-01-opening-b'; startSeconds: number; endSeconds: number }>,
+    Readonly<{ id: 'cs-text-01-a'; startSeconds: number; endSeconds: number }>
+  ];
+  readonly child: Readonly<{ startSeconds: number; endSeconds: number }>;
+}
+export type OpeningMediaPrepareResult =
+  | Readonly<{ status: 'ready' | 'unavailable' | 'cancelled' | 'timeout' }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export type OpeningMediaArmResult =
+  | Readonly<{ status: 'started' | 'not-ready' | 'stale' | 'timeout' }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export type OpeningMediaSample =
+  | Readonly<{ status: 'playing' | 'ended'; elapsedSeconds: number; childActive: boolean }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export interface OpeningMedia {
+  getTimeline(): OpeningMediaTimeline | null;
+  prepare(sessionId: string, requestedAtMs: number): Promise<OpeningMediaPrepareResult>;
+  arm(sessionId: string): OpeningMediaArmResult;
+  sample(sessionId: string): OpeningMediaSample | null;
+  cancel(sessionId: string): void;
 }

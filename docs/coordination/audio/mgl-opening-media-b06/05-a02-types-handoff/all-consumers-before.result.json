@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "GameAudio|AudioCueId|OpeningMedia",
+    "src",
+    "tests"
+  ],
+  "exitCode": 0
+}

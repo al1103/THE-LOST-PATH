@@ -1,0 +1,14 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-opening-ui-component-qa02-attempt02.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/05-root-run-binding-attempt02.json"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T05:11:06.916384+00:00",
+  "runCount": 1,
+  "retries": 0,
+  "reruns": 0,
+  "priorAttemptPreserved": true,
+  "health5EndpointsHTTP200": true
+}

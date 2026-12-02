@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "src/ma-giau-lac/ui/check-ui.mjs"
+  ],
+  "exitCode": 0,
+  "startUTC": "2026-12-02T05:05:34.742456+00:00",
+  "endUTC": "2026-12-02T05:05:34.795203+00:00",
+  "wallSeconds": 0.052762582898139954
+}

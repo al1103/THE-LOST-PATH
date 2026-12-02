@@ -1,0 +1,138 @@
+{
+  "01-focused.result.json": {
+    "sha256": "69161b24d2b42f1be34e09e67d4846c8c32b8e5e24f89151d365e76dd8c30e1b",
+    "size": 321
+  },
+  "01-focused.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "01-focused.stdout.log": {
+    "sha256": "1f21ef69f6e4c4b1b606556ee43bfacc767f212be3d49c24d283acacf0d01feb",
+    "size": 335
+  },
+  "02-typecheck.result.json": {
+    "sha256": "ab7e70224c93e76aae925940af98239093a4d91ffbac19bdfb52a438d9e2e661",
+    "size": 275
+  },
+  "02-typecheck.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "02-typecheck.stdout.log": {
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+    "size": 76
+  },
+  "03-full-tests.result.json": {
+    "sha256": "a86c9636cc8cb6c8130975c1ac92cc3b7a3a945616e7dca4aa59ec69f5a39656",
+    "size": 259
+  },
+  "03-full-tests.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "03-full-tests.stdout.log": {
+    "sha256": "75fce25350b05284dd3753d7a37dfc80a5c18cde415556cf1e4e073ed88d5da3",
+    "size": 282
+  },
+  "04-ui-check.result.json": {
+    "sha256": "1f18e9065a93fb89fb6c5878f77e4e99d56b5e2ddc5bbab1b7d2ac73924cae27",
+    "size": 289
+  },
+  "04-ui-check.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "04-ui-check.stdout.log": {
+    "sha256": "f158b688f99fcd38269e71223c7c103353fe253e7d5c50161d9c30a0c4200d0f",
+    "size": 162
+  },
+  "05-diff-check.result.json": {
+    "sha256": "cd91d146c1e1947518210cedb809102469d9d1df9de11079dd35166098aae33c",
+    "size": 275
+  },
+  "05-diff-check.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "05-diff-check.stdout.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "HANDOFF.md": {
+    "sha256": "a4fcd71c1e221060710381d4bd313f5bd9f19bd86010960316f46ce46ab52e69",
+    "size": 7220
+  },
+  "apply.json": {
+    "sha256": "02f820534f355cb1aecba2c7fea0a06d8bf326033a84e7befdb89e267fb065c7",
+    "size": 228
+  },
+  "before-guard.json": {
+    "sha256": "f746043f785a83c51882e4b6cd25ed71fea9c6d23093871060985ebb35705737",
+    "size": 11207
+  },
+  "consumer-inventory.result.json": {
+    "sha256": "82bc983ff164a82766d6d83ef256159d637704b9036c95a77001a450d9c92315",
+    "size": 206
+  },
+  "consumer-inventory.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "consumer-inventory.stdout.log": {
+    "sha256": "b3a3a45170cf11ad964bef9d2f5c465c874795a3034f3ff93173681296598f58",
+    "size": 2683
+  },
+  "final-manifest.json": {
+    "sha256": "72ff6a4ef30fe93db31d10c9565c999f655ccbc403e3be7c86ce36368523b64d",
+    "size": 15105
+  },
+  "git-status.result.json": {
+    "sha256": "eb896ab99efa4ac4bdf6450d61b1fe800902360f1a2b1eed8a150b6309eea62d",
+    "size": 79
+  },
+  "git-status.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "git-status.stdout.log": {
+    "sha256": "6bf96f86df2bc5aca47760074d0868f945384ebe807103445fc0ccae93d038ac",
+    "size": 1318
+  },
+  "main-git-diff.result.json": {
+    "sha256": "eb73390423c9ef4d853297b2cff0ad8ad79e4ce587a40d46fbc192ffda824cda",
+    "size": 103
+  },
+  "main-git-diff.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "main-git-diff.stdout.log": {
+    "sha256": "bb9649ff5225d624acd83b1da3f7f76ff1bd842eaded6ec06dbbed1e28c948a7",
+    "size": 10583
+  },
+  "main.before.ts": {
+    "sha256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+    "size": 19573
+  },
+  "renderer.final.patch": {
+    "sha256": "9a29b6de14ccd64aee2181afc3b43ad58f1d73b112304d307b705b9d504dbdca",
+    "size": 50000
+  },
+  "shader-and-main-block-byteproof.json": {
+    "sha256": "3002f2f51fa408c2d3292c40da79498266f80b5cb33dc13de04aa3ac538e9236",
+    "size": 897
+  },
+  "source-after/core/render-pipeline.test.ts": {
+    "sha256": "25411f6cc4cf938219572de765ce687358c649af352b7df23958fe68823db8e5",
+    "size": 24564
+  },
+  "source-after/core/render-pipeline.ts": {
+    "sha256": "637b9a15c819c6cc306a6430d58b23cf34f59ff464db8151e1e4674081d9935c",
+    "size": 14404
+  },
+  "source-after/main.ts": {
+    "sha256": "e4343dbd391c4b40d521f4e9f6fc22d966ca7959362b5618fbc8c81861ab1530",
+    "size": 13317
+  }
+}

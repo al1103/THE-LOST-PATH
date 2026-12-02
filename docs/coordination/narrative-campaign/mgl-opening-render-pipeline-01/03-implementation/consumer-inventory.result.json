@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "createGameRenderPipeline|render-pipeline|EffectComposer|RenderPass|ShaderPass|inkSepiaPass|normalTarget",
+    "src/ma-giau-lac",
+    "tests"
+  ],
+  "exitCode": 0
+}

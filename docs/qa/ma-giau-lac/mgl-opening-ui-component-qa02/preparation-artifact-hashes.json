@@ -1,0 +1,82 @@
+[
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/PREPARED.md",
+    "sha256": "15a7259b71092ec250d1f54fc59fe12121b847954667c4d39592dc429f4ad158",
+    "size": 2196
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html",
+    "sha256": "e5c1b8a6f200062dc9cfb5c1572817033ff74dbde6d0a0516527a6be51734e4b",
+    "size": 574
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/harness-attempt-02.mjs",
+    "sha256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+    "size": 43226
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/harness-preparation-a9f8e23.mjs",
+    "sha256": "a9f8e23a74f1d0b07e2d1d76b7b2453b44dfc874ee19fc0601bc4bcee949a5c1",
+    "size": 43180
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-build-attempt01.json",
+    "sha256": "d6e2c600823e59a60e5bc0c6011c09fff6368d2a689382afcf4f4b3d49489ad7",
+    "size": 525
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-build-attempt02.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-build-attempt02.stdout.log",
+    "sha256": "c60a35bca26afa13ae80c6aedafafad87bb21378352eef9f20d21b0c0790aadf",
+    "size": 2125
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-check-result.json",
+    "sha256": "4f2d773210f2943b5c07c94e5f99b76c5ee32d474faa29d05ee4dffac3b0c46a",
+    "size": 168
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-diff.patch",
+    "sha256": "e327dbf8d5434442cc28dbe291dde0e307cfb37e0272e963748c9d196180d805",
+    "size": 19854
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-final-diff.patch",
+    "sha256": "266802204d77a6cb4b4da2e2196baacd04e224de577e33f0b9eadcf6483e8039",
+    "size": 20407
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-final-syntax-check.json",
+    "sha256": "682f30e68f18c40ef75eef3a626e69ba702a322c054e784a99c77a7a6d251fe7",
+    "size": 286
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-final.json",
+    "sha256": "b6c03e85f62168be17828033b7a65ab80e8175a4194ce540ae3faaa5df41f6aa",
+    "size": 1496
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-syntax-check.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation-syntax-check.stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/preparation.json",
+    "sha256": "523aa5b667092779dbd83702cfa85304dbcb0bcff9a69ea13c0612f89a707389",
+    "size": 10899
+  },
+  {
+    "path": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-binding.example.json",
+    "sha256": "1070f98c5e4efe624873653c56457b4c8121ff69d49f4ce923c1a80ef877abf2",
+    "size": 454
+  }
+]

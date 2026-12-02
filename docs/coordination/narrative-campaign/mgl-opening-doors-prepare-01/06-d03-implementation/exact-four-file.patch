@@ -1,0 +1,552 @@
+diff --git a/src/ma-giau-lac/world/doors.test.ts b/src/ma-giau-lac/world/doors.test.ts
+index 222e731..7d1e061 100644
+--- a/src/ma-giau-lac/world/doors.test.ts
++++ b/src/ma-giau-lac/world/doors.test.ts
+@@ -3,7 +3,7 @@ import * as THREE from 'three';
+ import { createDoor } from './doors';
+ import { createWorld } from './index';
+ 
+-function makeDoor() {
++function makeDoor(swingDirection: 1 | -1 = 1) {
+   const parent = new THREE.Group();
+   const colliders: THREE.Box3[] = [];
+   const occluders: THREE.Object3D[] = [];
+@@ -14,7 +14,7 @@ function makeDoor() {
+     width: 1.6,
+     height: 2,
+     thickness: 0.12,
+-    swingDirection: 1,
++    swingDirection,
+     hinge: 'left',
+     material: new THREE.MeshStandardMaterial({ color: 0x4b2818 }),
+     handleMaterial: new THREE.MeshStandardMaterial({ color: 0x9a7844 }),
+@@ -194,3 +194,103 @@ describe('reusable physical door', () => {
+     expect(disposals.every(dispose => dispose.mock.calls.length === 1)).toBe(true);
+   });
+ });
++
++
++describe('explicit run-boundary door preparation', () => {
++  const pose = (door: ReturnType<typeof createDoor>) => [
++    door.group.rotation.y, ...door.group.quaternion.toArray(), ...door.group.matrix.elements,
++    ...door.group.matrixWorld.elements, ...door.leaf.matrix.elements, ...door.leaf.matrixWorld.elements,
++    ...door.collider.min.toArray(), ...door.collider.max.toArray(),
++  ];
++  const sameBits = (a: number[], b: number[]) => {
++    expect(a.length).toBe(b.length);
++    a.forEach((n, i) => expect(Object.is(n, b[i])).toBe(true));
++  };
++
++  it.each([1, -1] as const)('prepares exact endpoints from cold, peek, open and mid-angle poses for swing %s', sign => {
++    const { door, colliders, occluders } = makeDoor(sign);
++    const collider = door.collider, min = collider.min, max = collider.max;
++    const cs = [...colliders], os = [...occluders];
++    try {
++      for (const from of [0, -0, sign * .4, sign * Math.PI / 10, sign * Math.PI / 2, sign * .5e-6]) {
++        for (const open of [false, true]) {
++          door.group.rotation.y = from;
++          door.update(false, false, 0);
++          const before = pose(door);
++          expect(door.canPrepareRunPose(open)).toBe(true);
++          sameBits(pose(door), before);
++          door.prepareRunPose(open);
++          expect(Object.is(door.group.rotation.y, THREE.MathUtils.degToRad((open ? 90 : 0) * sign))).toBe(true);
++          expect(door.collider).toBe(collider);
++          expect(door.collider.min).toBe(min);
++          expect(door.collider.max).toBe(max);
++          expect(door.collider.equals(new THREE.Box3().setFromObject(door.leaf))).toBe(true);
++          expect(colliders).toEqual(cs);
++          expect(occluders).toEqual(os);
++          expect(occluders.filter(o => o === door.leaf)).toHaveLength(1);
++          const prepared = pose(door);
++          for (let i = 0; i < 100; i++) door.prepareRunPose(open);
++          sameBits(pose(door), prepared);
++        }
++      }
++    } finally { door.dispose(); }
++  });
++
++  it.each(['disposed', 'detached-group', 'detached-panel', 'collider-missing', 'occluder-missing', 'collider-duplicate', 'occluder-duplicate', 'bounds-null', 'bounds-empty', 'bounds-degenerate', 'bounds-nonfinite', 'position-empty', 'nonfinite-transform', 'manual-matrix', 'wrong-leaf'] as const)('rejects %s without a query or direct-misuse mutation', defect => {
++    const { parent, door, colliders, occluders } = makeDoor();
++    const geometry = door.leaf.geometry, savedBounds = geometry.boundingBox, savedPosition = geometry.getAttribute('position'), leaf = door.leaf;
++    try {
++      door.group.rotation.y = .4;
++      door.update(false, false, 0);
++      if (defect === 'disposed') door.dispose();
++      if (defect === 'detached-group') parent.remove(door.group);
++      if (defect === 'detached-panel') door.leaf.removeFromParent();
++      if (defect === 'collider-missing') colliders.splice(colliders.indexOf(door.collider), 1);
++      if (defect === 'occluder-missing') occluders.splice(occluders.indexOf(door.leaf), 1);
++      if (defect === 'collider-duplicate') colliders.push(door.collider);
++      if (defect === 'occluder-duplicate') occluders.push(door.leaf);
++      if (defect === 'bounds-null') geometry.boundingBox = null;
++      if (defect === 'bounds-empty') geometry.boundingBox = new THREE.Box3();
++      if (defect === 'bounds-degenerate') geometry.boundingBox = new THREE.Box3(new THREE.Vector3(), new THREE.Vector3());
++      if (defect === 'bounds-nonfinite') geometry.boundingBox!.max.x = Infinity;
++      if (defect === 'position-empty') geometry.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
++      if (defect === 'nonfinite-transform') door.group.position.z = NaN;
++      if (defect === 'manual-matrix') door.group.matrixAutoUpdate = false;
++      if (defect === 'wrong-leaf') door.leaf = new THREE.Mesh();
++      const before = pose(door);
++      expect(door.canPrepareRunPose(false)).toBe(false);
++      sameBits(pose(door), before);
++      expect(() => door.prepareRunPose(false)).toThrow();
++      sameBits(pose(door), before);
++    } finally {
++      door.leaf = leaf;
++      geometry.boundingBox = savedBounds;
++      geometry.setAttribute('position', savedPosition);
++      door.dispose();
++    }
++  });
++
++  it('requires a boolean and preserves the update-only pause semantics after preparation', () => {
++    const { door } = makeDoor(-1);
++    try {
++      for (const value of [null, 0, 1, 'false', undefined]) {
++        const before = pose(door);
++        expect(door.canPrepareRunPose(value as never)).toBe(false);
++        expect(() => door.prepareRunPose(value as never)).toThrow();
++        sameBits(pose(door), before);
++      }
++      door.prepareRunPose(true);
++      for (const angle of [-0, -.4, -Math.PI / 10, -Math.PI / 2 + .5e-6]) {
++        door.group.rotation.y = angle;
++        door.update(false, false, 0);
++        const before = pose(door);
++        for (const dt of [0, -0, -.05, NaN, Infinity, -Infinity]) {
++          for (const [open, peek] of [[false, false], [false, true], [true, false], [true, true]]) {
++            door.update(open, peek, dt);
++            sameBits(pose(door), before);
++          }
++        }
++      }
++    } finally { door.dispose(); }
++  });
++});
+diff --git a/src/ma-giau-lac/world/doors.ts b/src/ma-giau-lac/world/doors.ts
+index 74a551e..1d38168 100644
+--- a/src/ma-giau-lac/world/doors.ts
++++ b/src/ma-giau-lac/world/doors.ts
+@@ -23,6 +23,8 @@ export interface DoorRuntime {
+   collider: THREE.Box3;
+   rightLeaf?: THREE.Mesh;
+   rightCollider?: THREE.Box3;
++  canPrepareRunPose(open: boolean): boolean;
++  prepareRunPose(open: boolean): void;
+   update(open: boolean, peeking: boolean, dt: number): void;
+   dispose(): void;
+ }
+@@ -110,10 +112,46 @@ export function createDoor(spec: DoorSpec): DoorRuntime {
+   spec.colliders.push(collider);
+   spec.occluders.push(panel);
+ 
+-  return {
++  const parent = spec.parent, colliders = spec.colliders, occluders = spec.occluders;
++  const swingDirection = spec.swingDirection;
++  const colliderSlot = colliders.length - 1, occluderSlot = occluders.length - 1;
++  const geometry = panel.geometry, position = geometry.getAttribute('position'), bounds = geometry.boundingBox;
++  const ancestry: Array<{ object: THREE.Object3D; parent: THREE.Object3D | null }> = [];
++  for (let object: THREE.Object3D | null = panel; object; object = object.parent) ancestry.push({ object, parent: object.parent });
++  const finiteTransform = (object: THREE.Object3D) => object.matrixAutoUpdate === true
++    && object.matrixWorldAutoUpdate === true
++    && [object.position.x, object.position.y, object.position.z, object.rotation.x, object.rotation.y, object.rotation.z,
++      object.quaternion.x, object.quaternion.y, object.quaternion.z, object.quaternion.w,
++      object.scale.x, object.scale.y, object.scale.z, ...object.matrix.elements, ...object.matrixWorld.elements].every(Number.isFinite);
++  const canPrepareRunPose = (open: boolean): boolean => {
++    try {
++      return typeof open === 'boolean' && !disposed
++        && spec.parent === parent && spec.colliders === colliders && spec.occluders === occluders && spec.swingDirection === swingDirection
++        && runtime.group === group && runtime.leaf === panel && runtime.collider === collider
++        && group.parent === parent && leafGroup.parent === group && panel.parent === leafGroup
++        && ancestry.every(item => item.object.parent === item.parent && finiteTransform(item.object)
++          && (!item.parent || (item.parent.children.indexOf(item.object) >= 0
++            && item.parent.children.indexOf(item.object) === item.parent.children.lastIndexOf(item.object))))
++        && colliders[colliderSlot] === collider && colliders.indexOf(collider) === colliderSlot && colliders.lastIndexOf(collider) === colliderSlot
++        && occluders[occluderSlot] === panel && occluders.indexOf(panel) === occluderSlot && occluders.lastIndexOf(panel) === occluderSlot
++        && panel.geometry === geometry && geometry.getAttribute('position') === position && position.count > 0
++        && bounds !== null && geometry.boundingBox === bounds
++        && [bounds.min.x, bounds.min.y, bounds.min.z, bounds.max.x, bounds.max.y, bounds.max.z,
++          collider.min.x, collider.min.y, collider.min.z, collider.max.x, collider.max.y, collider.max.z].every(Number.isFinite)
++        && bounds.min.x < bounds.max.x && bounds.min.y < bounds.max.y && bounds.min.z < bounds.max.z;
++    } catch { return false; }
++  };
++
++  const runtime: DoorRuntime = {
+     group,
+     leaf: panel,
+     collider,
++    canPrepareRunPose,
++    prepareRunPose(open) {
++      if (!canPrepareRunPose(open)) throw new Error('Door cannot prepare a run pose.');
++      group.rotation.y = THREE.MathUtils.degToRad((open ? 90 : 0) * swingDirection);
++      refreshCollider();
++    },
+     update(open, peeking, dt) {
+       if (disposed) return;
+       const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+@@ -137,4 +175,5 @@ export function createDoor(spec: DoorSpec): DoorRuntime {
+       geometries.clear();
+     },
+   };
++  return runtime;
+ }
+diff --git a/src/ma-giau-lac/world/index.ts b/src/ma-giau-lac/world/index.ts
+index 67ccc1a..622062b 100644
+--- a/src/ma-giau-lac/world/index.ts
++++ b/src/ma-giau-lac/world/index.ts
+@@ -1,5 +1,5 @@
+ import * as THREE from 'three';
+-import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
++import type { DoorId, DoorState, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+ import { createDoor, type DoorRuntime } from './doors';
+ 
+ const H = Math.PI;
+@@ -494,26 +494,40 @@ export function createWorld(): GameWorld {
+       occluders,
+     }),
+   ];
+-  doorRuntimes['village-gate'] = {
++  let gateDisposed = false;
++  const gateRuntime: DoorRuntime = {
+     group: gateDoors,
+     leaf: gateLeaves[0]!.leaf,
+     collider: gateLeaves[0]!.collider,
+     rightLeaf: gateLeaves[1]!.leaf,
+     rightCollider: gateLeaves[1]!.collider,
++    canPrepareRunPose(open) {
++      return !gateDisposed && gateDoors.parent === scene && gateRuntime.group === gateDoors
++        && gateRuntime.leaf === gateLeaves[0]!.leaf && gateRuntime.collider === gateLeaves[0]!.collider
++        && gateRuntime.rightLeaf === gateLeaves[1]!.leaf && gateRuntime.rightCollider === gateLeaves[1]!.collider
++        && gateLeaves.every(leaf => typeof leaf.canPrepareRunPose === 'function' && typeof leaf.prepareRunPose === 'function' && leaf.canPrepareRunPose(open));
++    },
++    prepareRunPose(open) {
++      if (!gateRuntime.canPrepareRunPose(open)) throw new Error('Gate cannot prepare a run pose.');
++      for (const leaf of gateLeaves) leaf.prepareRunPose(open);
++    },
+     update(open, peeking, dt) {
+       for (const leaf of gateLeaves) leaf.update(open, peeking, dt);
+     },
+     dispose() {
++      if (gateDisposed) return;
++      gateDisposed = true;
+       for (const leaf of gateLeaves) leaf.dispose();
+     },
+   };
++  doorRuntimes['village-gate'] = gateRuntime;
+   const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
+     const target: InteractionTarget = { id, label, actions: ['open'], object, position, reach };
+     targets.push(target);
+     doorTargets[id] = target;
+     return target;
+   };
+-  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
++  const gateTarget = addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+ 
+   const cart = new THREE.Group();
+   cart.name = 'broken-wooden-cart';
+@@ -915,7 +929,7 @@ export function createWorld(): GameWorld {
+   doorShroud.position.set(doorWidth / 2 + 0.35, doorHeight + 0.1, houseFrontZ + 0.07);
+   doorShroud.rotation.y = 0.18;
+   house.updateWorldMatrix(true, false);
+-  addDoorTarget(
++  const houseTarget = addDoorTarget(
+     'house-front',
+     'Cửa gỗ trước nhà',
+     frontDoor.group,
+@@ -1229,6 +1243,56 @@ export function createWorld(): GameWorld {
+     for (const solid of solids) colliders.push(new THREE.Box3().setFromObject(solid));
+   }
+ 
++  const colliderRefs = [...colliders], occluderRefs = [...occluders], targetRefs = [...targets];
++  const gateTargetPosition = gateTarget.position, houseTargetPosition = houseTarget.position;
++  const sameMembers = <T>(array: T[], refs: T[]) => array.length === refs.length && refs.every((item, index) => array[index] === item);
++  const ownValue = (value: object, key: string): unknown => {
++    const descriptor = Object.getOwnPropertyDescriptor(value, key);
++    return descriptor && Object.prototype.hasOwnProperty.call(descriptor, 'value') ? descriptor.value : undefined;
++  };
++  const plainRecord = (value: unknown): value is Record<string, unknown> => {
++    if (value === null || typeof value !== 'object') return false;
++    const prototype = Object.getPrototypeOf(value);
++    return prototype === Object.prototype || prototype === null;
++  };
++  const doorFlag = (value: unknown): boolean | undefined => {
++    if (!plainRecord(value)) return undefined;
++    const open = ownValue(value, 'open');
++    return typeof open === 'boolean' ? open : undefined;
++  };
++  const readyActions = (target: InteractionTarget, id: DoorId, object: THREE.Object3D, position: THREE.Vector3, reach: number): InteractionTarget['actions'] | null => {
++    if (doorTargets[id] !== target || target.id !== id || target.object !== object
++      || target.position !== position || target.reach !== reach
++      || ![position.x, position.y, position.z].every(Number.isFinite)) return null;
++    const actions = ownValue(target, 'actions');
++    if (!Array.isArray(actions) || Object.getPrototypeOf(actions) !== Array.prototype || ownValue(actions, 'length') !== 1) return null;
++    const action = Object.getOwnPropertyDescriptor(actions, '0'), length = Object.getOwnPropertyDescriptor(actions, 'length');
++    return action && Object.prototype.hasOwnProperty.call(action, 'value') && action.writable === true
++      && (action.value === 'open' || action.value === 'close') && length?.writable === true ? actions : null;
++  };
++  function prepareRunDoors(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean {
++    let prepared: { gateOpen: boolean; houseOpen: boolean; gateActions: InteractionTarget['actions']; houseActions: InteractionTarget['actions'] };
++    try {
++      if (disposed || !plainRecord(doors) || world.scene !== scene || world.colliders !== colliders
++        || world.occluders !== occluders || world.targets !== targets
++        || !sameMembers(colliders, colliderRefs) || !sameMembers(occluders, occluderRefs) || !sameMembers(targets, targetRefs)) return false;
++      const gateOpen = doorFlag(ownValue(doors, 'village-gate')), houseOpen = doorFlag(ownValue(doors, 'house-front'));
++      if (gateOpen === undefined || houseOpen === undefined || doorRuntimes['village-gate'] !== gateRuntime || doorRuntimes['house-front'] !== frontDoor
++        || typeof gateRuntime.canPrepareRunPose !== 'function' || typeof gateRuntime.prepareRunPose !== 'function'
++        || typeof frontDoor.canPrepareRunPose !== 'function' || typeof frontDoor.prepareRunPose !== 'function'
++        || !gateRuntime.canPrepareRunPose(gateOpen) || !frontDoor.canPrepareRunPose(houseOpen)) return false;
++      const gateActions = readyActions(gateTarget, 'village-gate', gateDoors, gateTargetPosition, 2.45);
++      const houseActions = readyActions(houseTarget, 'house-front', frontDoor.group, houseTargetPosition, 2.25);
++      if (!gateActions || !houseActions) return false;
++      prepared = { gateOpen, houseOpen, gateActions, houseActions };
++    } catch { return false; }
++    gateRuntime.prepareRunPose(prepared.gateOpen);
++    frontDoor.prepareRunPose(prepared.houseOpen);
++    prepared.gateActions[0] = prepared.gateOpen ? 'close' : 'open';
++    prepared.houseActions[0] = prepared.houseOpen ? 'close' : 'open';
++    return true;
++  }
++
+   function update(_dt: number, context?: WorldContext) {
+     if (disposed) return;
+     const t = context?.time ?? 0;
+@@ -1251,12 +1315,13 @@ export function createWorld(): GameWorld {
+     scene.updateMatrixWorld(true);
+   }
+ 
+-  return {
++  const world: GameWorld = {
+     scene,
+     spawn,
+     targets,
+     colliders,
+     occluders,
++    prepareRunDoors,
+     update,
+     dispose() {
+       if (disposed) return;
+@@ -1275,4 +1340,5 @@ export function createWorld(): GameWorld {
+       targets.length = 0;
+     },
+   };
++  return world;
+ }
+diff --git a/src/ma-giau-lac/world/world.test.ts b/src/ma-giau-lac/world/world.test.ts
+index 8edda08..a277550 100644
+--- a/src/ma-giau-lac/world/world.test.ts
++++ b/src/ma-giau-lac/world/world.test.ts
+@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
+ import * as THREE from 'three';
+ import { PlayerController, advancePlayer } from '../core/player';
+ import { createWorld } from './index';
++import * as doorModule from './doors';
++import type { DoorRuntime } from './doors';
+ 
+ describe('MA GIẤU 1900s thatched-village world', () => {
+   it('spawns behind a clear, walkable bamboo-gate opening facing the mud lane', () => {
+@@ -882,3 +884,204 @@ describe('MA GIẤU 1900s thatched-village world', () => {
+     expect(disposedMaterials.every(spy => spy.mock.calls.length === 1)).toBe(true);
+   });
+ });
++
++
++describe('run-boundary world door preparation', () => {
++  function fixture() {
++    const factory = vi.spyOn(doorModule, 'createDoor');
++    try {
++      const world = createWorld();
++      const leaves: DoorRuntime[] = factory.mock.results.map(result => result.value);
++      expect(leaves.map(leaf => leaf.group.name)).toEqual(['door-village-gate-left', 'door-village-gate-right', 'door-house-front']);
++      return { world, leaves, prepare: (value: unknown) => world.prepareRunDoors!(value as never) };
++    } finally { factory.mockRestore(); }
++  }
++  const flags = (gate: boolean, house: boolean) => ({ 'village-gate': { open: gate }, 'house-front': { open: house } });
++  function numeric(world: ReturnType<typeof createWorld>, leaves: DoorRuntime[]) {
++    const values: number[] = [];
++    for (const leaf of leaves) values.push(leaf.group.rotation.y, ...leaf.group.quaternion.toArray(), ...leaf.group.matrix.elements, ...leaf.group.matrixWorld.elements, ...leaf.leaf.matrixWorld.elements, ...leaf.collider.min.toArray(), ...leaf.collider.max.toArray());
++    world.scene.traverse(object => { if (object instanceof THREE.Light) values.push(object.intensity); });
++    return values;
++  }
++  function sameBits(a: number[], b: number[]) {
++    expect(a.length).toBe(b.length);
++    a.forEach((value, i) => expect(Object.is(value, b[i])).toBe(true));
++  }
++  function census(world: ReturnType<typeof createWorld>) {
++    const objects: THREE.Object3D[] = [], geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>(), textures = new Set<THREE.Texture>();
++    world.scene.traverse(object => {
++      objects.push(object);
++      if (object instanceof THREE.Mesh) {
++        geometries.add(object.geometry);
++        for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
++          materials.add(material);
++          for (const value of Object.values(material)) if (value instanceof THREE.Texture) textures.add(value);
++        }
++      }
++    });
++    return { objects, geometries, materials, textures };
++  }
++
++  it.each([[false, false], [false, true], [true, false], [true, true]])('prepares all three leaves/actions immediately gate=%s house=%s', (gate, house) => {
++    const { world, leaves, prepare } = fixture();
++    try {
++      const input = Object.freeze({ 'village-gate': Object.freeze({ open: gate }), 'house-front': Object.freeze({ open: house }) });
++      const targets = world.targets.filter(target => target.id === 'village-gate' || target.id === 'house-front');
++      const actions = targets.map(target => target.actions), positions = targets.map(target => target.position);
++      const cs = [...world.colliders], os = [...world.occluders], ts = [...world.targets], resources = census(world);
++      const bounds = leaves.map(leaf => [leaf.collider, leaf.collider.min, leaf.collider.max]);
++      leaves.forEach((leaf, i) => leaf.update(i !== 1, i === 1, .035));
++      const lights = numeric(world, []).slice();
++      const update = vi.spyOn(world, 'update');
++      expect(prepare(input)).toBe(true);
++      expect(update).not.toHaveBeenCalled();
++      [gate ? 90 : 0, gate ? -90 : -0, house ? -90 : -0].forEach((deg, i) => {
++        expect(Object.is(leaves[i].group.rotation.y, THREE.MathUtils.degToRad(deg))).toBe(true);
++        expect(leaves[i].collider.equals(new THREE.Box3().setFromObject(leaves[i].leaf))).toBe(true);
++        expect(leaves[i].collider).toBe(bounds[i][0]);
++        expect(leaves[i].collider.min).toBe(bounds[i][1]);
++        expect(leaves[i].collider.max).toBe(bounds[i][2]);
++      });
++      targets.forEach((target, i) => {
++        expect(target.actions).toBe(actions[i]);
++        expect(target.actions).toEqual([(target.id === 'village-gate' ? gate : house) ? 'close' : 'open']);
++        expect(target.position).toBe(positions[i]);
++        expect(target.reach).toBe(target.id === 'village-gate' ? 2.45 : 2.25);
++      });
++      const after = numeric(world, leaves);
++      for (let i = 0; i < 100; i++) expect(prepare(input)).toBe(true);
++      sameBits(numeric(world, leaves), after);
++      sameBits(numeric(world, []), lights);
++      expect(world.colliders).toEqual(cs);expect(world.occluders).toEqual(os);expect(world.targets).toEqual(ts);
++      expect(census(world)).toEqual(resources);
++      update.mockRestore();
++    } finally { world.dispose(); }
++  });
++
++  it('closes warm open/peek/mid-angle leaves before any update, then opens to a body-clear endpoint', () => {
++    const { world, leaves, prepare } = fixture();
++    try {
++      for (const angle of [Math.PI / 2, Math.PI / 10, .41]) {
++        leaves.forEach((leaf, i) => { leaf.group.rotation.y = angle * (i ? -1 : 1);leaf.update(false, false, 0); });
++        const before = numeric(world, leaves);
++        for (const dt of [0, -0, -.05, NaN, Infinity, -Infinity]) world.update(dt, { state: { doors: flags(false, false) } as never, time: 0, peekingDoorId: null });
++        sameBits(numeric(world, leaves).slice(0, before.length - numeric(world, []).length), before.slice(0, before.length - numeric(world, []).length));
++        expect(prepare(flags(false, false))).toBe(true);
++        const ray = new THREE.Raycaster(new THREE.Vector3(0, 1.6, .44), new THREE.Vector3(0, 0, -1), 0, 2.5);
++        expect(new Set(ray.intersectObjects(leaves.slice(0, 2).map(leaf => leaf.leaf)).map(hit => hit.object))).toEqual(new Set(leaves.slice(0, 2).map(leaf => leaf.leaf)));
++        expect(leaves[0].collider.max.x).toBe(0);expect(leaves[1].collider.min.x).toBe(0);
++        const body = new THREE.Box3(new THREE.Vector3(-.23, .1, -1.58), new THREE.Vector3(.23, 1.9, -1.12));
++        expect(leaves.slice(0, 2).every(leaf => leaf.collider.intersectsBox(body))).toBe(true);
++        const houseNormal = new THREE.Vector3(0, 0, 1).transformDirection(leaves[2].group.parent!.matrixWorld);
++        const center = leaves[2].collider.getCenter(new THREE.Vector3());
++        const houseRay = new THREE.Raycaster(center.clone().addScaledVector(houseNormal, .8), houseNormal.clone().negate(), 0, 1.6);
++        expect(houseRay.intersectObject(leaves[2].leaf)).not.toHaveLength(0);
++        expect(prepare(flags(true, true))).toBe(true);
++        expect(ray.intersectObjects(leaves.slice(0, 2).map(leaf => leaf.leaf))).toHaveLength(0);
++        expect(leaves.slice(0, 2).some(leaf => leaf.collider.intersectsBox(body))).toBe(false);
++      }
++    } finally { world.dispose(); }
++  });
++
++  it.each(['null', 'array', 'missing-house', 'missing-gate', 'inherited-house', 'inherited-open', 'house-string', 'gate-number', 'house-null', 'house-array', 'house-getter', 'open-getter'] as const)('fails atomically for %s without reading input hooks', defect => {
++    const { world, leaves, prepare } = fixture();let hooks = 0;
++    try {
++      prepare(flags(true, true));
++      let input: unknown = flags(false, false);
++      if (defect === 'null') input = null;
++      if (defect === 'array') input = [];
++      if (defect === 'missing-house') input = { 'village-gate': { open: false } };
++      if (defect === 'missing-gate') input = { 'house-front': { open: false } };
++      if (defect === 'inherited-house') input = Object.assign(Object.create({ 'house-front': { open: false } }), { 'village-gate': { open: false } });
++      if (defect === 'inherited-open') input = { 'village-gate': { open: false }, 'house-front': Object.create({ open: false }) };
++      if (defect === 'house-string') input = { 'village-gate': { open: false }, 'house-front': { open: 'false' } };
++      if (defect === 'gate-number') input = { 'village-gate': { open: 0 }, 'house-front': { open: false } };
++      if (defect === 'house-null') input = { 'village-gate': { open: false }, 'house-front': null };
++      if (defect === 'house-array') input = { 'village-gate': { open: false }, 'house-front': Object.assign([], { open: false }) };
++      if (defect === 'house-getter') input = { 'village-gate': { open: false }, get 'house-front'() { hooks++;return { open: false }; } };
++      if (defect === 'open-getter') input = { 'village-gate': { open: false }, 'house-front': { get open() { hooks++;return false; } } };
++      const before = numeric(world, leaves), actions = world.targets.map(target => target.actions);
++      expect(prepare(input)).toBe(false);
++      expect(hooks).toBe(0);
++      sameBits(numeric(world, leaves), before);
++      world.targets.forEach((target, i) => expect(target.actions).toBe(actions[i]));
++    } finally { world.dispose(); }
++  });
++
++  it.each(['right-occluder', 'right-collider', 'duplicate-right', 'house-target', 'house-object', 'house-position', 'house-reach', 'house-actions-frozen', 'house-actions-accessor', 'house-actions-length', 'detached-right', 'detached-house', 'collider-order', 'occluder-order', 'target-order', 'returned-arrays'] as const)('prevalidates %s before changing the first leaf', defect => {
++    const { world, leaves, prepare } = fixture();
++    try {
++      expect(prepare(flags(true, true))).toBe(true);
++      const house = world.targets.find(target => target.id === 'house-front')!;
++      if (defect === 'right-occluder') world.occluders.splice(world.occluders.indexOf(leaves[1].leaf), 1);
++      if (defect === 'right-collider') world.colliders.splice(world.colliders.indexOf(leaves[1].collider), 1);
++      if (defect === 'duplicate-right') world.occluders.push(leaves[1].leaf);
++      if (defect === 'house-target') world.targets.splice(world.targets.indexOf(house), 1);
++      if (defect === 'house-object') house.object = leaves[0].group;
++      if (defect === 'house-position') house.position = house.position.clone();
++      if (defect === 'house-reach') house.reach = 2.2;
++      if (defect === 'house-actions-frozen') Object.freeze(house.actions);
++      if (defect === 'house-actions-accessor') Object.defineProperty(house.actions, '0', { get: () => 'close' });
++      if (defect === 'house-actions-length') Object.defineProperty(house.actions, 'length', { writable: false });
++      if (defect === 'detached-right') leaves[1].group.removeFromParent();
++      if (defect === 'detached-house') leaves[2].group.parent!.removeFromParent();
++      if (defect === 'collider-order') [world.colliders[0], world.colliders[1]] = [world.colliders[1], world.colliders[0]];
++      if (defect === 'occluder-order') [world.occluders[0], world.occluders[1]] = [world.occluders[1], world.occluders[0]];
++      if (defect === 'target-order') world.targets.reverse();
++      if (defect === 'returned-arrays') world.colliders = [...world.colliders];
++      const before = numeric(world, leaves), actions = world.targets.map(target => target.actions);
++      expect(prepare(flags(false, false))).toBe(false);
++      sameBits(numeric(world, leaves), before);
++      world.targets.forEach((target, i) => expect(target.actions).toBe(actions[i]));
++    } finally { world.dispose(); }
++  });
++
++  it.each([0, 1, 2])('rejects independently disposed physical leaf %s before any commit', index => {
++    const { world, leaves, prepare } = fixture();
++    try {
++      expect(prepare(flags(true, true))).toBe(true);
++      leaves[index].dispose();
++      const before = numeric(world, leaves);
++      expect(prepare(flags(false, false))).toBe(false);
++      sameBits(numeric(world, leaves), before);
++      expect(leaves[index].canPrepareRunPose(false)).toBe(false);
++    } finally { world.dispose(); }
++  });
++
++  it('marks the gate wrapper disposed even when both physical dispose calls are replaced by no-ops', () => {
++    const { world, leaves, prepare } = fixture();
++    const left = vi.spyOn(leaves[0], 'dispose').mockImplementation(() => {}), right = vi.spyOn(leaves[1], 'dispose').mockImplementation(() => {});
++    const nativeValues = Object.values;let wrapper: DoorRuntime | undefined;
++    const values = vi.spyOn(Object, 'values').mockImplementation(object => {
++      const result = nativeValues(object);
++      const candidate = result.find((value): value is DoorRuntime => value !== null && typeof value === 'object'
++        && 'group' in value && value.group instanceof THREE.Group && value.group.name === 'village-gate-hinged-panels'
++        && 'leaf' in value && value.leaf instanceof THREE.Mesh && 'collider' in value && value.collider instanceof THREE.Box3
++        && 'canPrepareRunPose' in value && typeof value.canPrepareRunPose === 'function'
++        && 'prepareRunPose' in value && typeof value.prepareRunPose === 'function'
++        && 'update' in value && typeof value.update === 'function' && 'dispose' in value && typeof value.dispose === 'function');
++      if (candidate) wrapper = candidate;
++      return result;
++    });
++    try {
++      world.dispose();
++      expect(wrapper).toBeDefined();
++      expect(left).toHaveBeenCalledTimes(1);expect(right).toHaveBeenCalledTimes(1);
++      expect(wrapper!.canPrepareRunPose(false)).toBe(false);
++      expect(() => wrapper!.prepareRunPose(false)).toThrow();
++      wrapper!.dispose();expect(left).toHaveBeenCalledTimes(1);expect(right).toHaveBeenCalledTimes(1);
++      expect(prepare(flags(false, false))).toBe(false);
++    } finally { values.mockRestore();left.mockRestore();right.mockRestore();leaves[0].dispose();leaves[1].dispose();world.dispose(); }
++  });
++
++  it.each([1, 2])('propagates a native refresh exception at leaf %s instead of pretending false or rollback', index => {
++    const { world, leaves, prepare } = fixture();
++    const failure = new Error('native refresh failure');
++    const refresh = vi.spyOn(leaves[index].group, 'updateWorldMatrix').mockImplementation(() => { throw failure; });
++    try {
++      expect(() => prepare(flags(true, true))).toThrow(failure);
++      expect(Object.is(leaves[0].group.rotation.y, Math.PI / 2)).toBe(true);
++      expect(world.targets.find(target => target.id === 'village-gate')!.actions).toEqual(['open']);
++    } finally { refresh.mockRestore();world.dispose(); }
++  });
++});

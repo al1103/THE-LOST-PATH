@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "exitCode": 0,
+  "startUTC": "2026-12-02T04:58:43.414009+00:00",
+  "endUTC": "2026-12-02T04:58:53.131884+00:00",
+  "wallSeconds": 9.717934333020821
+}

@@ -1,0 +1,2331 @@
+{
+  "status": "CAPTURED_7_PENDING_05_ROOT_VISUAL_ENTRY_READABILITY_REVIEW",
+  "startedUTC": "2026-12-02T07:32:58.915Z",
+  "endedUTC": "2026-12-02T07:33:36.245Z",
+  "wallSeconds": 37.330407875,
+  "browserVersion": "158.0.8127.89",
+  "config": {
+    "baseURL": "http://127.0.0.1:5174",
+    "launch": {
+      "channel": "chrome",
+      "headless": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "stepTimeoutMS": 10000,
+    "journeyTimeoutMS": 90000,
+    "journeys": [
+      "B-exterior",
+      "A-interior"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "plannedPNGs": 7,
+    "maxPNGs": 8,
+    "trace": false,
+    "video": false,
+    "mainNativeOnly": true
+  },
+  "scriptSHA256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f",
+  "images": [
+    {
+      "name": "B1-parallax-lane.png",
+      "journey": "B-exterior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/B1-parallax-lane.png",
+      "sha256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35",
+      "bytes": 92434,
+      "utc": "2026-12-02T07:33:08.612Z",
+      "requiredSubjects": [
+        "house roof/edge",
+        "banana-hay-tree junction or occlusion for comparison with B2"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 32,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "B2-parallax-yard.png",
+      "journey": "B-exterior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/B2-parallax-yard.png",
+      "sha256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91",
+      "bytes": 108834,
+      "utc": "2026-12-02T07:33:16.664Z",
+      "requiredSubjects": [
+        "same house and banana-hay-tree junction from second native body vantage"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 74,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "H4L-base-jar.png",
+      "journey": "B-exterior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/H4L-base-jar.png",
+      "sha256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2",
+      "bytes": 131930,
+      "utc": "2026-12-02T07:33:20.596Z",
+      "requiredSubjects": [
+        "column-to-ground contact",
+        "jar-ladle-secondary-prop foot/contact"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 111,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "H4R-base-cot.png",
+      "journey": "B-exterior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/H4R-base-cot.png",
+      "sha256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f",
+      "bytes": 128336,
+      "utc": "2026-12-02T07:33:22.878Z",
+      "requiredSubjects": [
+        "column-to-ground contact",
+        "bamboo cot feet/ground contact"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 153,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "E0-door-open-before-entry.png",
+      "journey": "A-interior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/E0-door-open-before-entry.png",
+      "sha256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d",
+      "bytes": 112245,
+      "utc": "2026-12-02T07:33:32.527Z",
+      "requiredSubjects": [
+        "opened wooden house door and front doorway",
+        "outside entry checkpoint context"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 188,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "I0-interior-f-off.png",
+      "journey": "A-interior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/I0-interior-f-off.png",
+      "sha256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904",
+      "bytes": 101672,
+      "utc": "2026-12-02T07:33:35.374Z",
+      "requiredSubjects": [
+        "interior floor",
+        "interior wall",
+        "ancestral altar; off-axis interior entry judged from image"
+      ],
+      "expectedTorchFromNativeInputLedger": false,
+      "stepIndex": 198,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "name": "I1-interior-f-on.png",
+      "journey": "A-interior",
+      "path": "/tmp/mgl-house-native-route01/capture/images/I1-interior-f-on.png",
+      "sha256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a",
+      "bytes": 104561,
+      "utc": "2026-12-02T07:33:36.157Z",
+      "requiredSubjects": [
+        "interior floor",
+        "interior wall",
+        "ancestral altar; off-axis interior entry judged from image"
+      ],
+      "expectedTorchFromNativeInputLedger": true,
+      "stepIndex": 200,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "name": "B-exterior",
+      "startUTC": "2026-12-02T07:33:00.061Z",
+      "startMono": "537067810429833",
+      "status": "CAPTURED_PENDING_VISUAL_REVIEW",
+      "endUTC": "2026-12-02T07:33:23.873Z",
+      "wallSeconds": 23.811649667
+    },
+    {
+      "name": "A-interior",
+      "startUTC": "2026-12-02T07:33:23.992Z",
+      "startMono": "537091741535041",
+      "status": "CAPTURED_PENDING_VISUAL_REVIEW",
+      "endUTC": "2026-12-02T07:33:36.158Z",
+      "wallSeconds": 12.165575167
+    }
+  ],
+  "error": null,
+  "faults": [],
+  "consoleMessages": [
+    {
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.119Z",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.157Z",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.028Z",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.040Z",
+      "type": "debug",
+      "text": "[vite] connected."
+    }
+  ],
+  "requests": [
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/",
+      "resourceType": "document",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@vite/client",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/main.ts?t=1796195331553",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/render-pipeline.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts?t=1796195331553",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts?t=1796194998191",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?t=1796193829399&v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?t=1796193829399&v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts?t=1796194998191",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening-bundle.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+      "resourceType": "other",
+      "method": "GET"
+    },
+    {
+      "journey": "B-exterior",
+      "url": "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+      "resourceType": "other",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/",
+      "resourceType": "document",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@vite/client",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/main.ts?t=1796195331553",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/render-pipeline.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts?t=1796195331553",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts?t=1796194998191",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?t=1796193829399&v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?t=1796193829399&v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts?t=1796194998191",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=c0501adf",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening-bundle.ts",
+      "resourceType": "script",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+      "resourceType": "other",
+      "method": "GET"
+    },
+    {
+      "journey": "A-interior",
+      "url": "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+      "resourceType": "other",
+      "method": "GET"
+    }
+  ],
+  "steps": [
+    {
+      "kind": "navigation",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.528Z",
+      "url": "http://127.0.0.1:5174/",
+      "status": 200,
+      "serverAddr": {
+        "ipAddress": "127.0.0.1",
+        "port": 5174
+      },
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-length": "1005",
+        "content-type": "text/html",
+        "date": "Wed, 02 Dec 2026 07:33:00 GMT",
+        "etag": "W/\"3ed-l34byoVDZ45zJLG5HV+0cxMK+XM\"",
+        "keep-alive": "timeout=5",
+        "vary": "Origin, Sec-Fetch-Dest"
+      }
+    },
+    {
+      "kind": "start-click",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.771Z",
+      "origin": {
+        "x": 320,
+        "y": 421
+      }
+    },
+    {
+      "kind": "key-press",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.809Z",
+      "key": "f",
+      "expectedTorch": true
+    },
+    {
+      "kind": "key-down",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:00.810Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-up",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:03.012Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-press",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:03.016Z",
+      "key": "e",
+      "scope": "open-gate"
+    },
+    {
+      "kind": "key-down",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:03.423Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-up",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.030Z",
+      "key": "w"
+    },
+    {
+      "kind": "common-route-complete",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.049Z",
+      "intendedPostGateHoldMS": 2600,
+      "poseMeasured": false,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.087Z",
+      "x": 340,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.211Z",
+      "x": 360,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.328Z",
+      "x": 380,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.428Z",
+      "x": 400,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.542Z",
+      "x": 420,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.656Z",
+      "x": 440,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.764Z",
+      "x": 460,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.893Z",
+      "x": 480,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:06.997Z",
+      "x": 500,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.134Z",
+      "x": 520,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.263Z",
+      "x": 540,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.426Z",
+      "x": 560,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.568Z",
+      "x": 580,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.727Z",
+      "x": 600,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.884Z",
+      "x": 620,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.934Z",
+      "x": 640,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:07.984Z",
+      "x": 660,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.034Z",
+      "x": 680,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.084Z",
+      "x": 700,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.135Z",
+      "x": 720,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.184Z",
+      "x": 720,
+      "y": 401,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.234Z",
+      "x": 720,
+      "y": 381,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.284Z",
+      "x": 720,
+      "y": 361,
+      "label": "B1"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.612Z",
+      "name": "B1-parallax-lane.png",
+      "sha256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.617Z",
+      "x": 720,
+      "y": 381,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.667Z",
+      "x": 720,
+      "y": 401,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.717Z",
+      "x": 720,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.767Z",
+      "x": 700,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.818Z",
+      "x": 680,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.868Z",
+      "x": 660,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.917Z",
+      "x": 640,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:08.967Z",
+      "x": 620,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.017Z",
+      "x": 600,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.173Z",
+      "x": 580,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.329Z",
+      "x": 560,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.469Z",
+      "x": 540,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.629Z",
+      "x": 520,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.760Z",
+      "x": 500,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:09.898Z",
+      "x": 480,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.004Z",
+      "x": 460,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.137Z",
+      "x": 440,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.247Z",
+      "x": 420,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.363Z",
+      "x": 400,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.479Z",
+      "x": 380,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.580Z",
+      "x": 360,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.698Z",
+      "x": 340,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.823Z",
+      "x": 320,
+      "y": 421,
+      "label": "B1"
+    },
+    {
+      "kind": "native-waypoints-reversed",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.897Z",
+      "label": "B1",
+      "poseMeasured": false
+    },
+    {
+      "kind": "key-down",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:10.915Z",
+      "key": "d"
+    },
+    {
+      "kind": "key-up",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.022Z",
+      "key": "d"
+    },
+    {
+      "kind": "key-down",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.023Z",
+      "key": "s"
+    },
+    {
+      "kind": "key-up",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.725Z",
+      "key": "s"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.734Z",
+      "x": 340,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.784Z",
+      "x": 360,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.834Z",
+      "x": 380,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.884Z",
+      "x": 400,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.934Z",
+      "x": 420,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:15.983Z",
+      "x": 440,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.033Z",
+      "x": 460,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.083Z",
+      "x": 480,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.133Z",
+      "x": 500,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.183Z",
+      "x": 520,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.233Z",
+      "x": 520,
+      "y": 401,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.284Z",
+      "x": 520,
+      "y": 381,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.333Z",
+      "x": 520,
+      "y": 361,
+      "label": "B2"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.664Z",
+      "name": "B2-parallax-yard.png",
+      "sha256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.667Z",
+      "x": 520,
+      "y": 381,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.717Z",
+      "x": 520,
+      "y": 401,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.768Z",
+      "x": 520,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.818Z",
+      "x": 500,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.867Z",
+      "x": 480,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.917Z",
+      "x": 460,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:16.967Z",
+      "x": 440,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.017Z",
+      "x": 420,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.067Z",
+      "x": 400,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.118Z",
+      "x": 380,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.167Z",
+      "x": 360,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.218Z",
+      "x": 340,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.267Z",
+      "x": 320,
+      "y": 421,
+      "label": "B2"
+    },
+    {
+      "kind": "native-waypoints-reversed",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.306Z",
+      "label": "B2",
+      "poseMeasured": false
+    },
+    {
+      "kind": "key-down",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:17.307Z",
+      "key": "a"
+    },
+    {
+      "kind": "key-up",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.309Z",
+      "key": "a"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.316Z",
+      "x": 300,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.366Z",
+      "x": 280,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.417Z",
+      "x": 260,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.467Z",
+      "x": 240,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.516Z",
+      "x": 220,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.567Z",
+      "x": 200,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.617Z",
+      "x": 180,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.667Z",
+      "x": 160,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.717Z",
+      "x": 140,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.767Z",
+      "x": 120,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.816Z",
+      "x": 120,
+      "y": 441,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.867Z",
+      "x": 120,
+      "y": 461,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.917Z",
+      "x": 120,
+      "y": 481,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:19.967Z",
+      "x": 120,
+      "y": 501,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.017Z",
+      "x": 120,
+      "y": 521,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.066Z",
+      "x": 120,
+      "y": 541,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.117Z",
+      "x": 120,
+      "y": 561,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.167Z",
+      "x": 120,
+      "y": 581,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.217Z",
+      "x": 120,
+      "y": 601,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.267Z",
+      "x": 120,
+      "y": 621,
+      "label": "H4L"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.596Z",
+      "name": "H4L-base-jar.png",
+      "sha256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.600Z",
+      "x": 120,
+      "y": 601,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.650Z",
+      "x": 120,
+      "y": 581,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.700Z",
+      "x": 120,
+      "y": 561,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.750Z",
+      "x": 120,
+      "y": 541,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.800Z",
+      "x": 120,
+      "y": 521,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.851Z",
+      "x": 120,
+      "y": 501,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.900Z",
+      "x": 120,
+      "y": 481,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:20.950Z",
+      "x": 120,
+      "y": 461,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.000Z",
+      "x": 120,
+      "y": 441,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.050Z",
+      "x": 120,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.101Z",
+      "x": 140,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.150Z",
+      "x": 160,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.200Z",
+      "x": 180,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.251Z",
+      "x": 200,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.300Z",
+      "x": 220,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.350Z",
+      "x": 240,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.400Z",
+      "x": 260,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.450Z",
+      "x": 280,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.500Z",
+      "x": 300,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.550Z",
+      "x": 320,
+      "y": 421,
+      "label": "H4L"
+    },
+    {
+      "kind": "native-waypoints-reversed",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.590Z",
+      "label": "H4L",
+      "poseMeasured": false
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.600Z",
+      "x": 340,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.650Z",
+      "x": 360,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.700Z",
+      "x": 380,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.751Z",
+      "x": 400,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.800Z",
+      "x": 420,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.850Z",
+      "x": 440,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.900Z",
+      "x": 460,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:21.950Z",
+      "x": 480,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.000Z",
+      "x": 500,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.050Z",
+      "x": 520,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.100Z",
+      "x": 520,
+      "y": 441,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.151Z",
+      "x": 520,
+      "y": 461,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.200Z",
+      "x": 520,
+      "y": 481,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.250Z",
+      "x": 520,
+      "y": 501,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.300Z",
+      "x": 520,
+      "y": 521,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.351Z",
+      "x": 520,
+      "y": 541,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.400Z",
+      "x": 520,
+      "y": 561,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.450Z",
+      "x": 520,
+      "y": 581,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.500Z",
+      "x": 520,
+      "y": 601,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.550Z",
+      "x": 520,
+      "y": 621,
+      "label": "H4R"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.878Z",
+      "name": "H4R-base-cot.png",
+      "sha256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.883Z",
+      "x": 520,
+      "y": 601,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.933Z",
+      "x": 520,
+      "y": 581,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:22.984Z",
+      "x": 520,
+      "y": 561,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.033Z",
+      "x": 520,
+      "y": 541,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.084Z",
+      "x": 520,
+      "y": 521,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.134Z",
+      "x": 520,
+      "y": 501,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.183Z",
+      "x": 520,
+      "y": 481,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.234Z",
+      "x": 520,
+      "y": 461,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.283Z",
+      "x": 520,
+      "y": 441,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.334Z",
+      "x": 520,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.384Z",
+      "x": 500,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.433Z",
+      "x": 480,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.484Z",
+      "x": 460,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.533Z",
+      "x": 440,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.583Z",
+      "x": 420,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.633Z",
+      "x": 400,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.684Z",
+      "x": 380,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.733Z",
+      "x": 360,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.784Z",
+      "x": 340,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.833Z",
+      "x": 320,
+      "y": 421,
+      "label": "H4R"
+    },
+    {
+      "kind": "native-waypoints-reversed",
+      "journey": "B-exterior",
+      "utc": "2026-12-02T07:33:23.873Z",
+      "label": "H4R",
+      "poseMeasured": false
+    },
+    {
+      "kind": "navigation",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.294Z",
+      "url": "http://127.0.0.1:5174/",
+      "status": 200,
+      "serverAddr": {
+        "ipAddress": "127.0.0.1",
+        "port": 5174
+      },
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-length": "1005",
+        "content-type": "text/html",
+        "date": "Wed, 02 Dec 2026 07:33:23 GMT",
+        "etag": "W/\"3ed-l34byoVDZ45zJLG5HV+0cxMK+XM\"",
+        "keep-alive": "timeout=5",
+        "vary": "Origin, Sec-Fetch-Dest"
+      }
+    },
+    {
+      "kind": "start-click",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.359Z",
+      "origin": {
+        "x": 320,
+        "y": 421
+      }
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.454Z",
+      "key": "f",
+      "expectedTorch": true
+    },
+    {
+      "kind": "key-down",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:24.466Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-up",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:26.670Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:26.674Z",
+      "key": "e",
+      "scope": "open-gate"
+    },
+    {
+      "kind": "key-down",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:27.077Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-up",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:29.694Z",
+      "key": "w"
+    },
+    {
+      "kind": "common-route-complete",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:29.712Z",
+      "intendedPostGateHoldMS": 2600,
+      "poseMeasured": false,
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      \n      \n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "kind": "key-down",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:29.730Z",
+      "key": "d"
+    },
+    {
+      "kind": "key-up",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:31.837Z",
+      "key": "d"
+    },
+    {
+      "kind": "house-open-prompt",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:31.841Z",
+      "text": "EMở cửa",
+      "publicDOM": {
+        "url": "http://127.0.0.1:5174/",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800,
+          "drawingWidth": 1280,
+          "drawingHeight": 800
+        },
+        "canvasCount": 1,
+        "overlayCount": 1,
+        "uiCount": 1,
+        "activeTag": "CANVAS",
+        "activeAction": null,
+        "canvasFocused": true,
+        "pointerLockCanvas": true,
+        "phase": "playing",
+        "promptText": "\n      Cửa gỗ trước nhà\n      EMở cửa\n    ",
+        "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+      }
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:31.842Z",
+      "key": "e",
+      "scope": "house-open"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:32.528Z",
+      "name": "E0-door-open-before-entry.png",
+      "sha256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d"
+    },
+    {
+      "kind": "key-down",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:32.529Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-up",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.031Z",
+      "key": "w"
+    },
+    {
+      "kind": "key-down",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.037Z",
+      "key": "d"
+    },
+    {
+      "kind": "key-up",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.439Z",
+      "key": "d"
+    },
+    {
+      "kind": "entry-candidate",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.439Z",
+      "forwardHoldMS": 1500,
+      "lateralHoldMS": 400,
+      "actualCrossingProven": false
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.448Z",
+      "x": 320,
+      "y": 441,
+      "label": "interior-pair"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.498Z",
+      "x": 320,
+      "y": 461,
+      "label": "interior-pair"
+    },
+    {
+      "kind": "native-mouse-move",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.548Z",
+      "x": 320,
+      "y": 481,
+      "label": "interior-pair"
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.588Z",
+      "key": "f",
+      "expectedTorch": false,
+      "pair": "I0"
+    },
+    {
+      "kind": "screenshot",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:35.374Z",
+      "name": "I0-interior-f-off.png",
+      "sha256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904"
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:35.375Z",
+      "key": "f",
+      "expectedTorch": true,
+      "pair": "I1",
+      "noMovementInputSinceI0": true
+    },
+    {
+      "kind": "screenshot",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:36.158Z",
+      "name": "I1-interior-f-on.png",
+      "sha256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a"
+    }
+  ],
+  "source54Inventory41Matched": true,
+  "browserClosed": true,
+  "entryConfirmation": "PENDING_VISUAL_NOT_PROVEN_BY_SAVE_OR_INPUT_DURATION",
+  "interiorReadability": "PENDING_VISUAL",
+  "isolatedFEffect": "UNVERIFIED_IF_FRAMING_OR_Y_DELTA",
+  "nativeGPUListenerDisposal100Percent": "UNPROVEN",
+  "gateAcceptance": false
+}

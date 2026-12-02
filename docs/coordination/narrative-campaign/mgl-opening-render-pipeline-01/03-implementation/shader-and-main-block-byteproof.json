@@ -1,0 +1,30 @@
+{
+  "shaderLiterals": {
+    "vertexShader": {
+      "bytes": 155,
+      "sha256": "2bbf6fe9fef1965761313500169025067f64bba49ed865500f1946251e4a867d"
+    },
+    "fragmentShader": {
+      "bytes": 3022,
+      "sha256": "9f825aab59d772bd7f2e3c4f502881b18bcdfb5b3c778a9917f259c73883a17a"
+    }
+  },
+  "mainProtectedBlocks": {
+    "settings-target-helpers-canvas": {
+      "bytes": 1766,
+      "sha256": "6ffe6da46ee81af0c9ade22000fa8ee9e8eadb00c7a6f4910bcfa7a7bb3cda86",
+      "byteEquivalent": true
+    },
+    "audio-state-begin-callbacks-input": {
+      "bytes": 6726,
+      "sha256": "0af057476ea7b81bfacf948f9b1a834f31fc52b8940510413b283785e542d838",
+      "byteEquivalent": true
+    },
+    "snapshot-frame-gameplay": {
+      "bytes": 1835,
+      "sha256": "35da08f160dd457088152e7ce56cdb15fa517c0d22f2854f95fa7ad7750b4d3c",
+      "byteEquivalent": true
+    }
+  },
+  "singleFactoryInMain": true
+}

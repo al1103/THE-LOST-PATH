@@ -1,0 +1,13 @@
+{
+  "UTC": "2026-12-02T06:51:19.507860+00:00",
+  "authority": "SOURCE_FREEZE_11_RENDER_NATIVE_QA",
+  "baseline": "docs/coordination/narrative-campaign/mgl-opening-render-pipeline-01/source-freeze-11-manifest.json",
+  "baselineSHA256": "d78474cd6bbc195dba036e54e20592f2ed9373e66c6db8e582cddd1b475754c3",
+  "metadataCompared": 51,
+  "differences": [],
+  "inventoryCount": 38,
+  "added": [],
+  "removed": [],
+  "sourceWrites": 0,
+  "testsCompilerInferenceBrowser": "NOT_RUN"
+}

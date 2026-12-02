@@ -1,0 +1,8 @@
+{
+  "status": "exact two candidate files applied",
+  "utc": "2026-12-02T04:46:48.899670+00:00",
+  "paths": [
+    "src/ma-giau-lac/core/opening.ts",
+    "src/ma-giau-lac/core/opening.test.ts"
+  ]
+}

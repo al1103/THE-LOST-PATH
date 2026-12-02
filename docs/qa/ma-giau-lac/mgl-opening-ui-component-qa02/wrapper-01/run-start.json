@@ -1,0 +1,13 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-opening-ui-component-qa02.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/03-root-run-binding.json"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T05:06:52.834513+00:00",
+  "sourceGuard49Inventory36": true,
+  "runCount": 1,
+  "retries": 0,
+  "reruns": 0
+}

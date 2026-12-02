@@ -1,0 +1,41 @@
+{
+  "config": {
+    "baseURL": "http://127.0.0.1:5174",
+    "launch": {
+      "channel": "chrome",
+      "headless": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "stepTimeoutMS": 10000,
+    "journeyDeadlineMS": 90000,
+    "retries": 0,
+    "workers": 1,
+    "trace": false,
+    "video": false,
+    "mainNativeOnly": true
+  },
+  "bindings": [
+    {
+      "path": "docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/proposal.md",
+      "sha256": "8a680d9fef451af9c626453eac79f83188a6f41fa3b2e97e21f47f5b8f2e3317"
+    },
+    {
+      "path": "docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/01-native-v1-pre-review.md",
+      "sha256": "18ddf5f56dc376117ef568b56aa74081f4221f1cc86f39908b1f8eeacd5177b4"
+    },
+    {
+      "path": "docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/02-implementation-clarifications.md",
+      "sha256": "827962f9edc4c2a43201e425142ee3539b3775695b40b17154089a1c6726bc02"
+    }
+  ],
+  "scriptSHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+  "argv": [
+    "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+    "/tmp/mgl-renderer-native-capture01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startedUTC": "2026-12-02T06:49:33.971Z"
+}

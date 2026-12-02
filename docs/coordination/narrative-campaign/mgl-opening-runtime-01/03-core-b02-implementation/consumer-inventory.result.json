@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "createOpeningState|validateOpeningPlan|reduceOpening|getOpeningView|core/opening|['\"]\\./opening['\"]",
+    "src/ma-giau-lac",
+    "tests"
+  ],
+  "exitCode": 0
+}

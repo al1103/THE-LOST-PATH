@@ -1,0 +1,86 @@
+Please perform an independent technical design review of the following narrowly scoped browser-test infrastructure recovery. Review only; do not edit files or execute tools. Find ambiguous behavior, false-positive risks, missing acceptance criteria, and real implementation risks. Conclude exactly OVERALL PASS or OVERALL BLOCKED for this recovery as written. A previous run kept all fault checks but failed immediately on Vite HMR WebSocket ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS. The proposed fix is to serve the same fixture HTML through the existing loopback Vite server instead of Playwright route.fulfill. This does not alter game production code or relax any case assertion. The 58 case bodies are unchanged, bound by the old harness hash. A successor source manifest will be supplied after the currently authorized two pure opening files are finished; all actual UI/CSS byte hashes must remain the same. Please judge whether the recovery is safe and testable, not whether the hypothesized browser root cause is already proven.
+
+PROPOSAL
+# MGL-OPENING-UI-COMPONENT-QA02 — Khôi phục document HTTP thật
+
+## 1. Phạm vi và trạng thái
+
+Đề xuất thay phương thức cung cấp duy nhất document fixture của QA01. Chưa triển khai/chưa chạy lại. Chỉ QA05 tạo harness dưới /tmp và fixture/evidence dưới docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/** sau Claude PRE PASS và Root ghi ledger/GO. Không sửa production, test E2E hiện có, config, package/dependency, server hoặc cổng.
+
+Mọi tiêu chí UI component đã PASS trong method-v1 + R13 giữ nguyên: 58 cases hiện có, Chrome thật một browser/worker, retries0, deadline10000ms/case, native pointer/keyboard, public createUI/CSS thật, no screenshot/trace/video. Không native opening/main/media/camera/world/audio/Gate/VIS claim. Giữ source Freeze9 nếu Root chưa chuyển authority; nếu Root đã chuyển một phần khác, phải chờ source ổn định và Root bind manifest kế nhiệm trước run, không âm thầm bỏ guard.
+
+## 2. Bằng chứng thất bại được bảo toàn
+
+- QA01 report SHA256 e3def13bd9fb7167a1f65ea860ba1b1d10198eb25f539a2af59daf9b2db72d93.
+- Harness-attempt-01 SHA256 ccafa66f7b4b1ffe1aeb0549c3a48eb01aea715a7890d9f64bec52e15bf725a3.
+- Run01: Node Exit1, 0 PASS / 1 FAIL / 57 NOT-RUN, stop R01; browser đã đóng, formal STOPRUN/STOPWRITE. DOM assertions R01 cho giá trị đúng nhưng fault check fail nên R01 vẫn FAIL.
+- Lỗi đầu: WebSocket ws://127.0.0.1:5174 của Vite HMR ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS; tiếp theo Vite failed-to-connect/send(undefined). Không whitelist hoặc đổi thành warning/pass; không gọi UI defect từ evidence hiện tại.
+- Actual harness line107 dùng page.route(HARNESS_URL).fulfill HTML; HTML URL có origin127.0.0.1 nhưng document không đi qua HTTP server thật. UI index/CSS tải thật và CSS kéo /@vite/client.
+- Source Freeze9 47 metadata SHA/mtime_ns/size + runtime inventory34 giữ nguyên ở original before/after/final và kiểm tra chỉ đọc của nhiệm vụ recovery. Không chạy lại browser hoặc HTTP probe để đoán lỗi.
+
+## 3. Chẩn đoán có giới hạn
+
+Nghi vấn hẹp: fulfillment ngoài network khiến Chrome không gán document địa chỉ loopback giống một navigation HTTP thật, rồi HMR WebSocket bị xem là crossing address-space. Log cũ không lưu IPAddressSpace nên CHƯA chứng minh nguyên nhân sâu. Không tuyên bố chắc chắn sẽ sửa được hoặc production UI có lỗi.
+
+Căn cứ chính thức đã đọc, chỉ để chọn recovery:
+- Playwright Network: route.fulfill trả lời trước network stack và không chạm network: https://playwright.dev/docs/network
+- Chrome Local Network Access: LNA giới hạn crossing public/local tới loopback; app thực sự served từ localhost/loopback không crossing mặc định: https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access?hl=en
+- Vite Getting Started, index.html and Project Root: các file được serve từ root và hỗ trợ multiple .html entries: https://vite.dev/guide/#index-html-and-project-root
+- Playwright Response.serverAddr hỗ trợ đọc địa chỉ/port server của response navigation: https://playwright.dev/docs/api/class-response#response-server-addr
+
+Không thêm Chromium flag, không thay IP-address-space/permissions/site settings, không xin quyền mới, không tắt HMR, không mock WebSocket, không strip Vite client, không patch browser API.
+
+## 4. Exact recovery delta dự kiến
+
+1. Tạo một file mới QA05-owned docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html. Nội dung byte-exact từ HTML constant line28 của harness01 (UTF-8, không thêm newline nếu bản gốc không có). File chỉ chứa underlay button, container, focus-sink và fixture layout CSS hiện tại. Không script main, save, storage, catalog hoặc game bootstrap.
+2. Vite5174 đang có sẵn root canonical sẽ phục vụ file này qua HTTP thật. Native Vite HTML processing/HMR được giữ; không cần thêm middleware, sửa Vite config, thay port, restart/kill server hay đụng original5173.
+3. Harness mới /tmp/mgl-opening-ui-component-qa02.mjs dùng BASE không đổi, HARNESS_URL = BASE + '/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html'. OUT mới /tmp/mgl-opening-ui-component-qa02-run. Không ghi đè harness/raw run01.
+4. Bỏ đúng dòng page.route(HARNESS_URL, route=>route.fulfill(...)). Dùng response = await page.goto(HARNESS_URL,{waitUntil:'load'}); kiểm response tồn tại, status200, URL đúng, fromServiceWorker false, response.serverAddr() trả ipAddress127.0.0.1/port5174. Lưu response URL/status/address/content-type và hash body thực nhận (Vite có thể inject HMR nên không ép response body bằng fixture source). Nếu thiếu/khác địa chỉ hoặc navigation lỗi: STOP setup trước component assertions, không fallback.
+5. Fixture(page, options), public dynamic import('/src/ma-giau-lac/ui/index.ts'), real CSS do module kéo, toàn bộ 58 case bodies/expected/options/deadlines và R13 giữ byte-exact. Reference capture vẫn ghi rõ KHÔNG production main. Không nhúng hoặc nhân bản production UI/CSS/DOM/focus APIs.
+6. Fault listener pageerror/console.error/requestfailed/externalHTTP/forbidden imports giữ nguyên. Thêm thụ động page.on('websocket') socketerror/frames để lưu lỗi và quan sát frame server connected nếu xảy ra; socketerror cũng FAIL chứ không whitelist. Chỉ parse JSON HMR frame; không can thiệp gửi/nhận. Việc không thấy connected không tự đổi assertion UI đã có; báo raw không suy diễn HMR healthy từ im lặng. Không đợi vô hạn HMR.
+7. Guard fixture input hash, harness hash, approved-method/recovery hashes và canonical frozen-source manifest trước/sau; giữ nanosecond so sánh lossless. Kiểm original47 metadata/inventory34 khi Freeze9 còn active. Nếu Root có successors: danh sách allowed deltas phải Root cấp tường minh trước run; guard UI/CSS/contracts binding không bị bỏ qua.
+8. Lưu raw vào thư mục QA02 mới: command/cwd/UTC/monotonic time/Node exit/browser version/exact case subsets/navigation metadata/requests/faults và guards. Copy-readback/hash report. Mỗi run một browser, không retry. First failure: đóng page/browser trong finally, STOPRUN và báo lỗi, không tự sửa test/source rồi chạy lại.
+
+## 5. Acceptance của recovery, không phải của sản phẩm
+
+Recovery chỉ thành công về hạ tầng khi navigation có HTTP200 từ loopback127.0.0.1:5174 thật, không route interception, actual UI/CSS cùng nguồn frozen, và không còn runtime/network fault trong run được cấp. HMR error bất kỳ vẫn FAIL dù DOM assertions đúng. Nếu xảy ra defect UI sau recovery, báo đúng first failure và các case chưa chạy; không nhận whole-suite PASS.
+
+Muốn component PASS phải cả58case actual PASS/0FAIL/0NOT-RUN, NodeExit0, source guard giữ nguyên, dispose sạch trong scope, report đọc lại. Không hạ hoặc bỏ criteria để đạt kết quả. Nếu LNA còn xuất hiện sau document HTTP thật, không bật flag/permission/whitelist; STOP và phân tích evidence mới.
+
+## 6. Ranh giới hiện tại
+
+Đây là proposal-only read-only analysis; không fixture/harness02/browser/HTTP test được tạo/chạy. Freeze9 vẫn thuộc Root. Không tạo thêm nhiệm vụ CLAUDE hoặc tự gán PASS; gửi đúng proposal này để Root PRE và quyết định triển khai tự động sau PASS theo AGENTS.
+
+PRIOR METHOD REVIEW (scope context)
+Tôi đã đọc kỹ toàn bộ thiết kế harness (mục 2–8) và bản làm rõ v3 cùng contracts đã cài đặt. Dưới đây là đánh giá theo từng nhóm rủi ro, không kèm bất kỳ xác nhận tool/file/provenance/execution/listening/visual nào.
+
+## 1. False-proof risks
+- Thiết kế **không stub/fake DOM**, import `ui/index.ts` + CSS thật qua Vite, dùng Chrome thật — loại bỏ rủi ro false-positive kinh điển của jsdom/happy-dom.
+- Test R05 (`isConnected=true` riêng không đủ nếu sai container/root), R08 (từng lý do disabled/tabIndex/name test riêng, không gộp) và R10 (focus-sink dùng `.focus()` DOM thật, không patch focus API) đều chủ động chặn các false-proof thường gặp (chỉ check `isConnected`, chỉ check một điều kiện rồi coi là pass toàn bộ, hoặc patch API để giả lập kết quả).
+- Mục 6 tách rõ "UI click thật" và "main-policy fixture adapter" — adapter được dán nhãn rõ là tham chiếu, không thay cho test khả năng chặn phím thật của main. Đây là điểm mạnh, tránh việc sau này ai đó hiểu nhầm adapter PASS = native input-gate PASS.
+- Không rủi ro nào tôi thấy mà một bản implement sai vẫn có thể "lách" qua bộ test này.
+
+## 2. Untestable assertions
+- Không có khẳng định nào vượt quá những gì DOM/public API thật có thể đo (không có tuyên bố về screen reader, âm thanh, camera...). Các đoạn có khả năng bị hiểu lầm như vậy đều được disclaim tường minh ngay tại chỗ (ví dụ mục 4: "không gắn nhãn đã đo số lần screen reader đọc").
+
+## 3. Input/focus/event mistakes
+- R10 dùng DOM focus thật để test race điều kiện focus-entry — hợp lệ.
+- Mục 6 dùng `page.keyboard.down/up` thật thay vì `dispatchEvent` synthetic — đúng yêu cầu tránh false event.
+- **Một khoảng trống nhỏ**: yêu cầu trong prompt "thêm positive test sau khi entry thành công: chuyển focus sang fixture button, query vẫn true, không tự refocus" được nêu đúng về mặt nguyên tắc ở cuối mục 3 ("Query sau người dùng chủ động đổi focus phải không giành lại focus...") và trong v3 điểm 5, nhưng **chưa được liệt kê thành một case cụ thể có setup/expected rõ ràng như R01–R12** (ví dụ thiếu một "R13"). Nên bổ sung một dòng ma trận tường minh trước khi viết script, để không bị bỏ sót khi hiện thực hóa.
+
+## 4. Scope violations
+- Không thấy vi phạm: QA05 chỉ sở hữu `/tmp` script + `docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/**` (cần lease Root), không đụng 5 tệp thuộc sở hữu `04`, không đụng contracts/main/config/dependencies, không chạy legacy/E2E ngầm. Đúng nguyên tắc single-writer của AGENTS.md.
+
+## 5. Missing acceptance criteria
+- Ngân sách thời gian "đề xuất 10s/case, tổng không natural 24s" khá chặt nếu một số case (ma trận readiness R01–R12) thực sự yêu cầu "mỗi isolated case tạo instance/document mới" trên Chrome thật — nên coi đây là số liệu cần Root xác nhận lại bằng con số thật sau khi có hạ tầng, không phải lỗi cấu trúc.
+- Ngoài điểm R13 còn thiếu ở mục 3, các tiêu chí pass/fail còn lại (rect px, boundary 43/44, flag `clickHandlerBound`, fault-listener whitelist) đều đã cụ thể, đo được bằng Chrome thật.
+
+## Kết luận
+Không phát hiện lỗ hổng cấu trúc, false-proof thật sự, hay vi phạm phạm vi. Thiết kế tuân thủ chặt các ràng buộc v3 (hook chính xác, bookkeeping thay vì introspect registry, entry-latch thay vì live-activeElement, không screenshot/trace/video). Khoảng trống duy nhất đáng lưu ý là thiếu một case ma trận tường minh cho kịch bản "sau entry thành công, dời focus sang fixture button, vẫn true, không refocus" — nên thêm trước khi viết script thật.
+
+**OVERALL PASS** (với yêu cầu bổ sung case R13 nêu trên trước khi tạo/chạy harness thật).
+
+EXISTING VITE CONFIG
+import { mergeConfig } from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules/vite/dist/node/index.js';
+import base from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/vite.config.ts';
+export default mergeConfig(base,{ root: "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH", cacheDir: '/tmp/mgl-isolated-vite-cache-dea0', server: { host: '127.0.0.1', port: 5174, strictPort: true } });

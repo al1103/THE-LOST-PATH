@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--check",
+    "/tmp/mgl-opening-ui-component-qa02-attempt02.mjs"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "harnessSHA256": "8ca45563ddf304d943e04fb9ab4e8969ac9578a962515b08cc1c6fa99ce98ed0"
+}

@@ -1,0 +1,20 @@
+ M docs/ARCHITECTURE.md
+ M docs/coordination/SOURCE-AUTHORITY-ISOLATED.json
+ M docs/coordination/STATUS.md
+ M docs/coordination/TASK-LEDGER.md
+ M src/ma-giau-lac/contracts.ts
+ M src/ma-giau-lac/world/doors.test.ts
+ M src/ma-giau-lac/world/doors.ts
+ M src/ma-giau-lac/world/index.ts
+ M src/ma-giau-lac/world/world.test.ts
+?? docs/coordination/audio/mgl-opening-voice-b0/03-candidate-handoff/
+?? docs/coordination/audio/mgl-opening-voice-b1/
+?? docs/coordination/narrative-campaign/mgl-opening-doors-prepare-01/05-type-a02-implementation/
+?? docs/coordination/narrative-campaign/mgl-opening-doors-prepare-01/source-type-a02-handoff-manifest.json
+?? docs/coordination/narrative-campaign/mgl-opening-render-pipeline-01/
+?? docs/coordination/narrative-campaign/mgl-opening-runtime-01/03-core-b02-implementation/
+?? docs/coordination/narrative-campaign/mgl-opening-runtime-01/source-core-b02-handoff-manifest.json
+?? docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/
+?? docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/
+?? src/ma-giau-lac/core/opening.test.ts
+?? src/ma-giau-lac/core/opening.ts

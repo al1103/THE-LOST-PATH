@@ -1,0 +1,64 @@
+src/player/controller.ts:2:import type {GameWorld,Settings,SurfaceDefinition,Vec3} from '../contracts';
+src/player/controller.ts:18: climb(world:GameWorld,gravity=false,mirror=false){
+src/player/controller.ts:23: update(dt:number,world:GameWorld,gravity=false,mirror=false){
+tests/e2e/v2/physical.spec.ts:6:import type { GameWorld, WorldContext } from '../../../src/contracts';
+tests/e2e/v2/physical.spec.ts:8:function context(world: GameWorld): WorldContext {
+tests/e2e/v2/physical.spec.ts:12:function meshAtHeight(world: GameWorld, x: number, z: number, height: number) {
+src/ma-giau-lac/world/doors.test.ts:3:import { createDoor } from './doors';
+src/ma-giau-lac/world/doors.test.ts:10:  const door = createDoor({
+src/ma-giau-lac/world/doors.test.ts:28:function settle(door: ReturnType<typeof createDoor>, open: boolean, peeking: boolean) {
+src/ma-giau-lac/world/doors.test.ts:200:  const pose = (door: ReturnType<typeof createDoor>) => [
+src/ma-giau-lac/world/doors.test.ts:222:          door.prepareRunPose(open);
+src/ma-giau-lac/world/doors.test.ts:232:          for (let i = 0; i < 100; i++) door.prepareRunPose(open);
+src/ma-giau-lac/world/doors.test.ts:263:      expect(() => door.prepareRunPose(false)).toThrow();
+src/ma-giau-lac/world/doors.test.ts:279:        expect(() => door.prepareRunPose(value as never)).toThrow();
+src/ma-giau-lac/world/doors.test.ts:282:      door.prepareRunPose(true);
+src/ma-giau-lac/world/index.ts:2:import type { DoorId, DoorState, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+src/ma-giau-lac/world/index.ts:3:import { createDoor, type DoorRuntime } from './doors';
+src/ma-giau-lac/world/index.ts:31:export function createWorld(): GameWorld {
+src/ma-giau-lac/world/index.ts:44:  const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+src/ma-giau-lac/world/index.ts:468:    createDoor({
+src/ma-giau-lac/world/index.ts:482:    createDoor({
+src/ma-giau-lac/world/index.ts:498:  const gateRuntime: DoorRuntime = {
+src/ma-giau-lac/world/index.ts:508:        && gateLeaves.every(leaf => typeof leaf.canPrepareRunPose === 'function' && typeof leaf.prepareRunPose === 'function' && leaf.canPrepareRunPose(open));
+src/ma-giau-lac/world/index.ts:510:    prepareRunPose(open) {
+src/ma-giau-lac/world/index.ts:512:      for (const leaf of gateLeaves) leaf.prepareRunPose(open);
+src/ma-giau-lac/world/index.ts:905:  const frontDoor = createDoor({
+src/ma-giau-lac/world/index.ts:1273:  function prepareRunDoors(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean {
+src/ma-giau-lac/world/index.ts:1281:        || typeof gateRuntime.canPrepareRunPose !== 'function' || typeof gateRuntime.prepareRunPose !== 'function'
+src/ma-giau-lac/world/index.ts:1282:        || typeof frontDoor.canPrepareRunPose !== 'function' || typeof frontDoor.prepareRunPose !== 'function'
+src/ma-giau-lac/world/index.ts:1289:    gateRuntime.prepareRunPose(prepared.gateOpen);
+src/ma-giau-lac/world/index.ts:1290:    frontDoor.prepareRunPose(prepared.houseOpen);
+src/ma-giau-lac/world/index.ts:1318:  const world: GameWorld = {
+src/ma-giau-lac/world/index.ts:1324:    prepareRunDoors,
+src/ma-giau-lac/world/world.test.ts:6:import type { DoorRuntime } from './doors';
+src/ma-giau-lac/world/world.test.ts:891:    const factory = vi.spyOn(doorModule, 'createDoor');
+src/ma-giau-lac/world/world.test.ts:894:      const leaves: DoorRuntime[] = factory.mock.results.map(result => result.value);
+src/ma-giau-lac/world/world.test.ts:896:      return { world, leaves, prepare: (value: unknown) => world.prepareRunDoors!(value as never) };
+src/ma-giau-lac/world/world.test.ts:900:  function numeric(world: ReturnType<typeof createWorld>, leaves: DoorRuntime[]) {
+src/ma-giau-lac/world/world.test.ts:1054:    const nativeValues = Object.values;let wrapper: DoorRuntime | undefined;
+src/ma-giau-lac/world/world.test.ts:1057:      const candidate = result.find((value): value is DoorRuntime => value !== null && typeof value === 'object'
+src/ma-giau-lac/world/world.test.ts:1061:        && 'prepareRunPose' in value && typeof value.prepareRunPose === 'function'
+src/ma-giau-lac/world/world.test.ts:1071:      expect(() => wrapper!.prepareRunPose(false)).toThrow();
+src/ma-giau-lac/world/doors.ts:20:export interface DoorRuntime {
+src/ma-giau-lac/world/doors.ts:27:  prepareRunPose(open: boolean): void;
+src/ma-giau-lac/world/doors.ts:33:export function createDoor(spec: DoorSpec): DoorRuntime {
+src/ma-giau-lac/world/doors.ts:145:  const runtime: DoorRuntime = {
+src/ma-giau-lac/world/doors.ts:150:    prepareRunPose(open) {
+src/ma-giau-lac/contracts.ts:122:export interface GameWorld {
+src/ma-giau-lac/contracts.ts:130:  prepareRunDoors?(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean;
+src/ma-giau-lac/core/door-input.test.ts:4:import { createDoor } from '../world/doors';
+src/ma-giau-lac/core/door-input.test.ts:16:  const door = createDoor({ parent, id, position: [0, 0, 0], width: 1.2, height: 2.4, thickness: 0.07,
+src/ma-giau-lac/core/door-input.test.ts:121:    const other = createDoor({ parent: f.door.group, id: 'far-leaf', position: [8, 0, 0], width: 1.2, height: 2.4, thickness: 0.07,
+tests/state.test.ts:10:import type {GameWorld,Mechanic} from '../src/contracts';
+tests/state.test.ts:32: it('jumps,lands,climbs and falls without an invisible common floor',()=>{vi.stubGlobal('window',new EventTarget());vi.stubGlobal('innerWidth',800);vi.stubGlobal('innerHeight',600);const p=new PlayerController(new EventTarget() as HTMLCanvasElement,{volume:0,brightness:1,sensitivity:1,reducedMotion:true});const w={bounds:{minX:-10,maxX:10,minZ:-10,maxZ:10},colliders:[],surfaces:[{id:'start',minX:-2,maxX:2,minZ:-2,maxZ:2,height:0},{id:'ledge',minX:2,maxX:5,minZ:-2,maxZ:2,height:1,climbable:true}]} as unknown as GameWorld;try{p.reset([0,1.7,0]);p.enabled=true;p.jump();for(let i=0;i<15;i++)p.update(1/60,w);expect(p.feetY).toBeGreaterThan(.5);for(let i=0;i<90;i++)p.update(1/60,w);expect(p.feetY).toBeCloseTo(0,4);p.camera.position.x=1.5;expect(p.climb(w)).toBe(true);expect(p.feetY).toBe(1);p.camera.position.set(8,2.7,8);for(let i=0;i<120;i++)p.update(1/60,w);expect(p.falls).toBeGreaterThan(0);expect(p.camera.position.x).toBeLessThan(6);}finally{p.dispose();vi.unstubAllGlobals();}});
+tests/state.test.ts:39: it('samples its own camera, advances world-event time and skips without touching the player camera',()=>{const timeline=new CinematicTimeline(),player=new THREE.PerspectiveCamera();player.position.set(5,2,9);player.rotation.set(.1,.2,0);const pose=player.matrix.clone(),position=player.position.clone(),rotation=player.rotation.clone();timeline.start([{id:'stand',event:'awake',duration:2,from:[0,.15,18],to:[0,1.7,18],lookAt:[0,1,0],lines:[{speaker:'Elias',text:'Where is everyone?'}]}]);timeline.tick(1);expect(timeline.state?.time).toBe(1);expect(timeline.state?.progress).toBe(.5);const camera=timeline.sample({} as GameWorld,false,1.6);expect(camera).not.toBe(player);expect(camera.position.y).toBeGreaterThan(.15);expect(player.position).toEqual(position);expect(player.rotation.toArray()).toEqual(rotation.toArray());expect(player.matrix).toEqual(pose);timeline.skip();timeline.skip();expect(timeline.active).toBe(false);});
+src/contracts.ts:51:export interface GameWorld{scene:THREE.Scene;spawn:Vec3;bounds:{minX:number;maxX:number;minZ:number;maxZ:number};targets:WorldTarget[];colliders:THREE.Box3[];surfaces:SurfaceDefinition[];enemy:THREE.Group|null;update(dt:number,context:WorldContext):void;setMemoryMode(enabled:boolean):void;dispose():void;getCinematicCamera?(event:CinematicEvent,time:number):{position:Vec3;target:Vec3;fov?:number}|null}
+tests/e2e/v2/navigation.ts:3:import type { GameWorld } from '../../../src/contracts';
+tests/e2e/v2/navigation.ts:8:  constructor(readonly page: Page, readonly world: GameWorld) {}
+src/world/index.ts:5:  type GameAudio, type GameWorld, type InteractionDef, type SurfaceDefinition, type Vec3, type WorldContext, type WorldTarget,
+src/world/index.ts:18:export function createWorld(chapter:ChapterDefinition|null):GameWorld{
+src/main.ts:12:import type {ChapterDefinition,CinematicEvent,CinematicShot,CinematicState,EndingChoice,EndingResult,GameAudio,GameUI,GameWorld,Phase,Settings,UiSnapshot,Vec3,WorldTarget} from './contracts';
+src/main.ts:20: let world:GameWorld=createWorld(null),chapter:ChapterDefinition|null=null,mechanics=new Mechanics('awakening',save),audio:GameAudio|null=null;
+src/core/cinematic.ts:2:import type {CinematicShot,CinematicState,GameWorld} from '../contracts';
+src/core/cinematic.ts:10: sample(world:GameWorld,reduced:boolean,aspect:number){const s=this.shot;if(!s)return this.camera;const override=world.getCinematicCamera?.(s.event,this.time);this.camera.aspect=aspect;this.camera.fov=override?.fov??67;

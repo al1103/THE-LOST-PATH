@@ -1,0 +1,8 @@
+{
+  "oldPreparedSHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+  "finalHarnessSHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+  "refinement": "Static escape audit found0 doubled-backslash pairs; generated JS already correct. No harness code change. Syntax-only check Exit0; no prior capture browser run.",
+  "syntaxExitCode": 0,
+  "captureBrowserRunsBeforeRefinement": 0,
+  "preservedOriginalPreparation": "/tmp/mgl-renderer-native-capture01-preparation-rawescape.mjs"
+}

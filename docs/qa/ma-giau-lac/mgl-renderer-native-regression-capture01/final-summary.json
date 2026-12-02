@@ -1,0 +1,29 @@
+{
+  "status": "NATIVE_REGRESSION_PASS / CAPTURE_JOURNEY_PASS / VISUAL_SCOPE_OPEN / STOPRUN / STOPWRITE",
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/report.md",
+  "reportSHA256": "24409351a2955c1eeb9d06492b4d08c93a98cbfd6a6e486433ea29d86dee3cbd",
+  "selfReview05": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/self-review-05.md",
+  "selfReview05SHA256": "e53686a5034d76cea5e8f8731ff4a493f07a3ab222119e8f9d8655bbee9b757e",
+  "native10Passed": 10,
+  "native10Failed": 0,
+  "native10NodeExitCode": 0,
+  "captureNodeExitCode": 0,
+  "captureImages": 6,
+  "allImagesOpenedBy05": true,
+  "viewVerdicts05": {
+    "01-spawn-f-off.png": "PASS_OBSERVED_VIEW",
+    "02-spawn-f-on.png": "PASS_OBSERVED_VIEW",
+    "03-gate-cart-f-on.png": "UNVERIFIED",
+    "04-gate-peek-f-on.png": "PASS_OBSERVED_VIEW",
+    "05-gate-open-leaf-f-on.png": "PASS_OBSERVED_VIEW",
+    "06-house-exterior-f-on.png": "UNVERIFIED"
+  },
+  "rootVisualReviewStatus": "PENDING_ROOT_INDEPENDENT_IMAGE_REVIEW",
+  "source51MetadataBeforeAfterFinalMatched": true,
+  "runtimeInventory38Matched": true,
+  "interiorReadability": "UNVERIFIED",
+  "nativeGPUListenerDisposal100Percent": "UNPROVEN",
+  "browserClosed": true,
+  "newSourceWrites": [],
+  "gateAccepted": false
+}

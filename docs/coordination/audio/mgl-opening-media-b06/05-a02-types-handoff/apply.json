@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-02T07:03:18.086296+00:00",
+  "declarations": [
+    "OpeningMediaTimeline",
+    "OpeningMediaPrepareResult",
+    "OpeningMediaArmResult",
+    "OpeningMediaSample",
+    "OpeningMedia"
+  ],
+  "newDeclarationCount": 5,
+  "blockSHA256": "b85c4b9642fb498d1de751b09ee6e60eb0fe0f4bc0160e27da68b79395a06715",
+  "contractsSHA256": "cac064e55604c5904d498d4bb2796bc1af74fe9ec215abb24cc8edb35488b7d6",
+  "exactV1Section3": true
+}

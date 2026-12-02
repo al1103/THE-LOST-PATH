@@ -1,0 +1,8 @@
+{
+  "UTC": "2026-12-01T10:05:10.786734+00:00",
+  "pid": 60282,
+  "probe": "AF_INET TCP127.0.0.1:9; require OS EPERM/EACCES, not ECONNREFUSED",
+  "denied": true,
+  "errno": 1,
+  "error": "[Errno 1] Operation not permitted"
+}

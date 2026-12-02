@@ -1,0 +1,261 @@
+[
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/binding.json",
+    "sourceSHA256": "62be2422e3a7334e349c72a725c1b57dfb69a83dd187e1f34aa3b8e06e227e0f",
+    "copySHA256": "62be2422e3a7334e349c72a725c1b57dfb69a83dd187e1f34aa3b8e06e227e0f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/guard-after-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/guard-after-js.json",
+    "sourceSHA256": "79f17c4b13ed0c3b459585bff48347c923ee8545ac7cad917f752cbf1973a570",
+    "copySHA256": "79f17c4b13ed0c3b459585bff48347c923ee8545ac7cad917f752cbf1973a570",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/guard-before-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/guard-before-js.json",
+    "sourceSHA256": "cadcf19a58edb227a8aef9cfbe98b3b53d38f7acc705e59373f6ec30c5397eab",
+    "copySHA256": "cadcf19a58edb227a8aef9cfbe98b3b53d38f7acc705e59373f6ec30c5397eab",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/01-spawn-f-off.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/01-spawn-f-off.png",
+    "sourceSHA256": "59700bc80ddd4a1e17c7b6a5dd353673a24dca97072e3f9524d9a229181bfc93",
+    "copySHA256": "59700bc80ddd4a1e17c7b6a5dd353673a24dca97072e3f9524d9a229181bfc93",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/02-spawn-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/02-spawn-f-on.png",
+    "sourceSHA256": "1328d7b5affdec09a795a9f59f29ed476e6115035c63c29b89ffb51fc032f6cf",
+    "copySHA256": "1328d7b5affdec09a795a9f59f29ed476e6115035c63c29b89ffb51fc032f6cf",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/03-gate-cart-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/03-gate-cart-f-on.png",
+    "sourceSHA256": "49b89f67295290bd2bab598c2abe825af4d5222bd98f1ce14837c8aa52563b6b",
+    "copySHA256": "49b89f67295290bd2bab598c2abe825af4d5222bd98f1ce14837c8aa52563b6b",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/04-gate-peek-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/04-gate-peek-f-on.png",
+    "sourceSHA256": "df1844cb548ab8054a292a1329da8320eb1f4759e96844a01459e9c252f0b024",
+    "copySHA256": "df1844cb548ab8054a292a1329da8320eb1f4759e96844a01459e9c252f0b024",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/05-gate-open-leaf-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/05-gate-open-leaf-f-on.png",
+    "sourceSHA256": "4554d7109021bfcf898aa0f16d7301c617de864f29dc1dd5295ca9627df84307",
+    "copySHA256": "4554d7109021bfcf898aa0f16d7301c617de864f29dc1dd5295ca9627df84307",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images/06-house-exterior-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images/06-house-exterior-f-on.png",
+    "sourceSHA256": "33bd17467a8a6320a47b908bd6e1e3c2eb7c21fb295392e4176e421183282e63",
+    "copySHA256": "33bd17467a8a6320a47b908bd6e1e3c2eb7c21fb295392e4176e421183282e63",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/images.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/images.json",
+    "sourceSHA256": "1a6e9c47cd7cb4bd7293848da9272c7670d7e7d53395e7d01ddbc73ac47c33fe",
+    "copySHA256": "1a6e9c47cd7cb4bd7293848da9272c7670d7e7d53395e7d01ddbc73ac47c33fe",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture/result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture/result.json",
+    "sourceSHA256": "7923f2a449499b13e58b34e8ab06de14aa204ae5f765f36270a64997b807e5e4",
+    "copySHA256": "7923f2a449499b13e58b34e8ab06de14aa204ae5f765f36270a64997b807e5e4",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-after-guard.json",
+    "sourceSHA256": "e36a12a20b890fe75af8c2ba0104f4fd889d365a3b4f5f7862c48bb5eee649e7",
+    "copySHA256": "e36a12a20b890fe75af8c2ba0104f4fd889d365a3b4f5f7862c48bb5eee649e7",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-before-guard.json",
+    "sourceSHA256": "bb98226cfc4b16ce32040ff128bc1583fe398eb5aed47b6a5e3e85967695dd13",
+    "copySHA256": "bb98226cfc4b16ce32040ff128bc1583fe398eb5aed47b6a5e3e85967695dd13",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-health-before-browser.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-health-before-browser.json",
+    "sourceSHA256": "1cc642f3378f6a7f3c941ddb1b26dde65b3619b7c22485f4e29894b0ebfe5a03",
+    "copySHA256": "1cc642f3378f6a7f3c941ddb1b26dde65b3619b7c22485f4e29894b0ebfe5a03",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-preparation.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-preparation.json",
+    "sourceSHA256": "ac655bc590cd90e46b1fa82029b596ddb38ee80ec1f82b94e47bee42dd874ee7",
+    "copySHA256": "ac655bc590cd90e46b1fa82029b596ddb38ee80ec1f82b94e47bee42dd874ee7",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-run-start.json",
+    "sourceSHA256": "f0a3879af2ff6eaa361420d93567aaa3b25961e6f1bae0a9ee8e90a8b4598f98",
+    "copySHA256": "f0a3879af2ff6eaa361420d93567aaa3b25961e6f1bae0a9ee8e90a8b4598f98",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-stderr.log",
+    "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "copySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-stdout.log",
+    "sourceSHA256": "01d136e61dfe321a4bfdc8b7d4a5ca90d6854ff82f2299978111442699049ec9",
+    "copySHA256": "01d136e61dfe321a4bfdc8b7d4a5ca90d6854ff82f2299978111442699049ec9",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/capture-wrapper-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-wrapper-result.json",
+    "sourceSHA256": "6c6d02febf9e64aa96786ae88af39b53d23aabd24a71d965cb4a17060832e442",
+    "copySHA256": "6c6d02febf9e64aa96786ae88af39b53d23aabd24a71d965cb4a17060832e442",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-after-guard.json",
+    "sourceSHA256": "40632e376e76b5ed9156f36697333874994a6f340b6e145f665203b7e3fbbcc8",
+    "copySHA256": "40632e376e76b5ed9156f36697333874994a6f340b6e145f665203b7e3fbbcc8",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-before-guard.json",
+    "sourceSHA256": "c4d9816639d97a7f267aa4f4b3734ef1163c6a17a39c49acba7b608a0f7ba0eb",
+    "copySHA256": "c4d9816639d97a7f267aa4f4b3734ef1163c6a17a39c49acba7b608a0f7ba0eb",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-health-before-browser.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-health-before-browser.json",
+    "sourceSHA256": "48c1b18d4611aacd5e2719e303b432ea76383c7927fb9cf04057ac33a7bb972f",
+    "copySHA256": "48c1b18d4611aacd5e2719e303b432ea76383c7927fb9cf04057ac33a7bb972f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-result.json",
+    "sourceSHA256": "e8fb16f164c893fabfc64a9eaef868630e4d00247660ce133edd0cf1d6e23e5f",
+    "copySHA256": "e8fb16f164c893fabfc64a9eaef868630e4d00247660ce133edd0cf1d6e23e5f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-run-start.json",
+    "sourceSHA256": "58d5937fc807d17b7789163e2f585fe4d67cb0ba3da9f75408d8d15accd6a1bb",
+    "copySHA256": "58d5937fc807d17b7789163e2f585fe4d67cb0ba3da9f75408d8d15accd6a1bb",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-stderr.log",
+    "sourceSHA256": "fb5c1a35cc412f0b2634a4c9a0c6d1c3fc40c2c7ea8bc80819d0a06d0bafc979",
+    "copySHA256": "fb5c1a35cc412f0b2634a4c9a0c6d1c3fc40c2c7ea8bc80819d0a06d0bafc979",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native-stdout.log",
+    "sourceSHA256": "d34bbd8c7bf7a34f321033cf8582f00f3cc0b86831f915de009bf3607c43ab43",
+    "copySHA256": "d34bbd8c7bf7a34f321033cf8582f00f3cc0b86831f915de009bf3607c43ab43",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-regression-capture01/native10/.last-run.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/native10/.last-run.json",
+    "sourceSHA256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "copySHA256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-renderer-native-capture01.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/capture-harness.mjs",
+    "sourceSHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+    "copySHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/proposal.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/approved-proposal.md",
+    "sourceSHA256": "8a680d9fef451af9c626453eac79f83188a6f41fa3b2e97e21f47f5b8f2e3317",
+    "copySHA256": "8a680d9fef451af9c626453eac79f83188a6f41fa3b2e97e21f47f5b8f2e3317",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/01-native-v1-pre-review.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/method-pre-review.md",
+    "sourceSHA256": "18ddf5f56dc376117ef568b56aa74081f4221f1cc86f39908b1f8eeacd5177b4",
+    "copySHA256": "18ddf5f56dc376117ef568b56aa74081f4221f1cc86f39908b1f8eeacd5177b4",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/01-native-v1-pre-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/method-pre-result.json",
+    "sourceSHA256": "426c460a404d52bf226da8d6f494ba51e60b2bc58c0d1fd019651850c6357303",
+    "copySHA256": "426c460a404d52bf226da8d6f494ba51e60b2bc58c0d1fd019651850c6357303",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-renderer-native-regression-capture01/02-implementation-clarifications.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/implementation-clarifications.md",
+    "sourceSHA256": "827962f9edc4c2a43201e425142ee3539b3775695b40b17154089a1c6726bc02",
+    "copySHA256": "827962f9edc4c2a43201e425142ee3539b3775695b40b17154089a1c6726bc02",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-render-pipeline-01/source-freeze-11-manifest.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/source-freeze-11-manifest.json",
+    "sourceSHA256": "d78474cd6bbc195dba036e54e20592f2ed9373e66c6db8e582cddd1b475754c3",
+    "copySHA256": "d78474cd6bbc195dba036e54e20592f2ed9373e66c6db8e582cddd1b475754c3",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/frozen-source-authority.json",
+    "sourceSHA256": "f28cec0a64772bbf5805e51c203a33cc1cfb90f3cbbcb35688e62f799236d842",
+    "copySHA256": "f28cec0a64772bbf5805e51c203a33cc1cfb90f3cbbcb35688e62f799236d842",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-qa.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/unchanged-legacy-qa-config.ts.txt",
+    "sourceSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "copySHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-vite.config.mts",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/unchanged-isolated-vite-config.mts.txt",
+    "sourceSHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "copySHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/QUALITY-GATES.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/attempt-01/quality-gates-at-review.md",
+    "sourceSHA256": "509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949",
+    "copySHA256": "509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949",
+    "matched": true
+  }
+]

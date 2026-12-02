@@ -1,0 +1,11 @@
+{
+  "schema": "mgl-ui-component-qa02-run-binding-v1",
+  "runId": "QA02-run01",
+  "runtimeRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceManifestRelativePath": "ROOT_TO_SUPPLY_SUCCESSOR_FROZEN_MANIFEST",
+  "sourceManifestSHA256": "ROOT_TO_SUPPLY_SHA256",
+  "expectedFileCount": 49,
+  "expectedRuntimeInventoryCount": 36,
+  "sourceAuthorityStatus": "SOURCE_FREEZE_ROOT_TO_SUPPLY",
+  "sourceAuthoritySHA256": "ROOT_TO_SUPPLY_SHA256"
+}

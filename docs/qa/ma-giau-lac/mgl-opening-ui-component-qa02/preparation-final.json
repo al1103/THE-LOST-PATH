@@ -1,0 +1,26 @@
+{
+  "status": "READY_PREPARATION_ONLY_STOPRUN_STOPWRITE_WAIT_ROOT_ONE_RUN_GO",
+  "completedUTC": "2026-12-02T04:55:19.798227+00:00",
+  "harness": "/tmp/mgl-opening-ui-component-qa02.mjs",
+  "harnessSHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+  "copySHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+  "fixtureSHA256": "e5c1b8a6f200062dc9cfb5c1572817033ff74dbde6d0a0516527a6be51734e4b",
+  "expectedDecodedOriginalHTMLSHA256": "e5c1b8a6f200062dc9cfb5c1572817033ff74dbde6d0a0516527a6be51734e4b",
+  "fixtureHelperBlockSHA256": "a1b8534dd3c87b7fb7b1cac6058032a2601b42727e93fc962b0ecb2039f58539",
+  "caseBlockSHA256": "fed71d29c6ff2598043161d1c468ba24b896edd94c026f157c7d4c2199b3f67b",
+  "caseBodiesOptionsUnchanged": true,
+  "expectedCases": 58,
+  "finalDiffSHA256": "266802204d77a6cb4b4da2e2196baacd04e224de577e33f0b9eadcf6483e8039",
+  "syntaxCheckExitCode": 0,
+  "browserRunCount": 0,
+  "httpProbeCount": 0,
+  "runOutputDirectoryAbsent": true,
+  "successorFreezeBindingPending": true,
+  "requiredCommand": [
+    "node",
+    "/tmp/mgl-opening-ui-component-qa02.mjs",
+    "ABSOLUTE_ROOT_RUN_BINDING_JSON_PATH"
+  ],
+  "sourceWrites": [],
+  "preparationHistory": "Builder attempt01 internal block delimiter failed before HTML/harness writes; corrected builder attempt02 and syntax check Exit0. Final refinement only records full argv including mandatory Root run-binding; final syntax Exit0. No browser executed in any preparation attempt."
+}

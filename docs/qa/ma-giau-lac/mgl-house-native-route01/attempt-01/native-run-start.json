@@ -1,0 +1,21 @@
+{
+  "commandArgv": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=/tmp/mgl-isolated-qa.config.ts",
+    "--workers=1",
+    "--retries=0",
+    "--max-failures=1",
+    "--output=/tmp/mgl-house-native-route01/native10"
+  ],
+  "envOverrides": {
+    "MGL_SKIP_SCREENSHOTS": "1"
+  },
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T07:28:19.510823+00:00",
+  "runCount": 1,
+  "retries": 0,
+  "sourceVersion": "Freeze12 newaudio/types; previousFreeze11 PASS not reused",
+  "installedChromeVersion": "158.0.8127.89"
+}

@@ -1,0 +1,10 @@
+{
+  "actualExitCode": 1,
+  "phase": "preparation builder internal block-boundary assertion; before fixture/harness file writes",
+  "error": "AssertionError: Case boundary accidentally includes setup",
+  "secondaryCheck": "node --check attempted absent output file and returned MODULE_NOT_FOUND; no script execution",
+  "browserRuns": 0,
+  "httpProbes": 0,
+  "builderPreservedAt": "/tmp/mgl-qa02-prepare-attempt01.py",
+  "fix": "Use earliest pre-run setup marker to delimit exact immutable case block; assertions unchanged"
+}

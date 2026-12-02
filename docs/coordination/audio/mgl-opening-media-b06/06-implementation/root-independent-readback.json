@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T07:26:30.485369+00:00",
+  "fullRuntimeOpening350LinesRead": true,
+  "indexIntegrationPatchRead": true,
+  "inverseIndexEqualsBaseline": true,
+  "legacyTestLinesInsertionsOnly": true,
+  "ownerArtifactHashesMatched": 70,
+  "all54MetadataMatched": true,
+  "runtimeInventoryMatched": 41,
+  "rootBuildExit": 0,
+  "priorPrebuildGuard": "Một assert nhầm số tệp TS đã dừng trước mọi write/build; đọc lại nguồn rồi đối chiếu chính xác inventory41 (gồm CSS/MJS), không sửa nguồn hoặc rerun test."
+}

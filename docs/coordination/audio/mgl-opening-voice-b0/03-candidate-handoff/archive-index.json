@@ -1,0 +1,57 @@
+{
+  "source": "/private/tmp/mgl-opening-voice-b0",
+  "copied": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "a1c5f63a41d9e3506eaabd8ea1dd55263ddae3e9d1768daed5af90b0904f3b90",
+      "size": 5701
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha256": "a67924614fcde789580c23ba782f2a03f670c0bb47eec084ee774501e8de8449",
+      "size": 5216
+    },
+    {
+      "path": "metadata/output-manifest.json",
+      "sha256": "a6b644ef237f0b4009ae964db7d3940f62533a8bf884c49294d680259384467e",
+      "size": 27799
+    },
+    {
+      "path": "metadata/hf-lookup-audit.json",
+      "sha256": "5672d828934836cfaeaa0afa73cec61b1b2db728aee661fcb125bde92880700a",
+      "size": 3657
+    },
+    {
+      "path": "metadata/offline-guard-probe.json",
+      "sha256": "53b8a2f7b84fa0b76d3b3a2ee5261a3f0a0205213a31054447e4afcb3472cf5a",
+      "size": 224
+    },
+    {
+      "path": "metadata/source-final.json",
+      "sha256": "e721d657350d927ee422626c04ff858614b9e90957560907e2327718088bbe00",
+      "size": 11861
+    },
+    {
+      "path": "metadata/process-sessions.json",
+      "sha256": "ba8ff057e1d711bc7768501f68e0cef8f4b8b711e9b0ffeeb5dab1107d0030d0",
+      "size": 868
+    },
+    {
+      "path": "logs/generation.stdout.log",
+      "sha256": "70b1e495fe069a00f2e28b0c7c319507e895c9fdffe0ea37191f558fa2ee5185",
+      "size": 3372
+    },
+    {
+      "path": "logs/generation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/generation.jsonl",
+      "sha256": "70b1e495fe069a00f2e28b0c7c319507e895c9fdffe0ea37191f558fa2ee5185",
+      "size": 3372
+    }
+  ],
+  "candidateWAVsRemainScratch": true,
+  "status": "CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED; NOT production assets"
+}

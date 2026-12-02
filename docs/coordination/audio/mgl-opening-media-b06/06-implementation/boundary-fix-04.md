@@ -1,0 +1,1 @@
+Run04 preserved Exit1/2fails: ±2sample cases rejected by float-seconds subtraction. Runtime now compares actual integer decoded length to expected resampled length in frame units, retains >2 rejection. This is a precision correction, not a tolerance relaxation. Tests798..802 accepted,797 rejected were introduced before fix.

@@ -1,0 +1,1439 @@
+Please review this narrow rendering refactor design independently. Do not use tools or edit files. Find concrete ambiguity, resource/state errors, API problems or missing acceptance criteria. Conclude OVERALL PASS or OVERALL BLOCKED for these exact three source files only. This extracts the existing game renderer into one shared production factory; main must consume it. No opening activation, artwork change, camera choreography, or shader changes are included. Mock unit tests are explicitly not GPU or visual proof; real component and native gameplay QA remain required after implementation with their own detailed methods. Review the actual current main and installed Three source pasted below, especially render-target/depth ownership, error cleanup, camera routing and immediate default-canvas readback. The later source baseline will include the separately authorized door preparation implementation; it cannot authorize this part to edit world.
+
+PROPOSAL
+# MGL-OPENING-RENDER-PIPELINE-01 — Đề xuất refactor tối thiểu cho PRE
+
+Ngày02/12/2026;02 Gameplay Lead, UUID `01a225c9-2ec1-7b02-8b4a-2ddd750903a4`. **PROPOSAL ONLY / READY_FOR_CLAUDE_PRE**, chưa implementation, chưa tests hoặc phép đo. Chỉ ghi tệp/tmp này. Không productionwrite, browser, capture, readPixels, Claude, cài tool/dependency hoặc sửa consumer ở lượt này.
+
+## 1. Vấn đề và exact scope
+
+Main hiện giữ renderer/normal/depth/ink-sepia trong closure, nên component không thể dùng đúng pipeline thật để đo finalcanvas. Việc chép shader sang harness hoặc đọc composer.readBuffer không chứng minh ảnh cuối. Đề xuất chuyển đúng một implementation hiện hành thành factory production dùng chung; main bắt buộc chuyển sang chính factory đó trong cùng part.
+
+Write set sau exact PRE/ledger/thaw chỉ02 ba tệp:
+
+1. `src/ma-giau-lac/core/render-pipeline.ts` mới.
+2. `src/ma-giau-lac/core/render-pipeline.test.ts` mới.
+3. `src/ma-giau-lac/main.ts`, chỉ setup/resize/render/cleanup của pipeline.
+
+Không contracts mới, không đổi shader/settings/art/geometry/light/fog, không gọi opening controller, không camera timeline/VO/input hold hoặc kích hoạt campaign. Không sửa world/flashlight/UI/audio/save/coreplayer/E2E/config/package. Factory chỉ import Three và ba postprocessing classes, không import world/main/UI/audio/storage. Core/render-pipeline là module rendering, không mở dependency ngược vào các core reducer thuần.
+
+## 2. Source binding và primary implementation đã đọc
+
+- Main486dòng SHA `10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46`, đã đọc toàn bộ gồm stop/autorun.
+- Contracts SHA `54b330a7f8f3e17585ef9bb21c7bfe7d84772ce1a5618b4bcf8fac7b4f06980d`.
+- Criteria07 mục8 đọc thực tế: `docs/reviews/ma-giau-lac/spatial-audit-opening01-criteria.md`, SHA `cbd5688c18ce3097f08189dc40197cf39cb43562ca12c8650b5bc732f5505750`. Đề xuất này chốt API; không phê duyệt geometry/luma thresholds của report07.
+- Installed Three0.187.0: EffectComposer SHA `4e079a5886152d7e529a59aef644e968ab4d32c6a33ce016b36bf29b2eac26f7`, RenderPass `817f6c3cdcd0fd41515d112359ea0532568eefb5aabd3b33903957ebca1b8a6a`, ShaderPass `e2500a5913b26bbf5148ceaae644c6edcff06a18b01494ee37bf856353d2ab9d`.
+- Đã đọc installed RenderTarget/WebGLRenderer/WebGLTextures/Timer và typings. Composer dùng passed target+clone, RenderPass ghi readBuffer và không needsSwap; ShaderPass cuối renderToScreen/null rồi composer swap. Composer/RenderPass không có finally đảm bảo restore khi render throw. Composer.dispose thu hồi hai targets+copyPass, không dispose added passes; factory phải dispose added ShaderPass riêng. RenderTarget clone có depthTexture riêng khi target sở hữu depth.
+
+**Shader byte-proof khóa trước move**, SHA256 của UTF-8 nội dung giữa backticks, giữ mọi whitespace/newline bên trong:
+
+| Literal | Bytes | SHA256 |
+| --- | ---: | --- |
+| vertexShader |155|`2bbf6fe9fef1965761313500169025067f64bba49ed865500f1946251e4a867d`|
+| fragmentShader |3022|`9f825aab59d772bd7f2e3c4f502881b18bcdfb5b3c778a9917f259c73883a17a`|
+
+Không mang một bản implementation shader vào test/harness để đối chiếu. Test chỉ giữ hash kỳ vọng hoặc đọc byte snapshot đã bind; runtime chỉ còn một shader implementation ở factory.
+
+## 3. Public API chính xác, local readonly types
+
+Các declarations dưới đây là contract để review, chưa source. Runtime export duy nhất là factory; các tên khác là type exports tại cùng module, không sharedcontracts.
+
+```ts
+export interface RenderSizeInput {
+  readonly cssWidth: number;
+  readonly cssHeight: number;
+  readonly devicePixelRatio: number;
+}
+export interface GameFrameSize {
+  readonly cssWidth: number;
+  readonly cssHeight: number;
+  readonly pixelRatio: number;
+  readonly drawingWidth: number;
+  readonly drawingHeight: number;
+}
+export interface FinalGameFrame {
+  readonly frameSerial: number;
+  readonly size: GameFrameSize;
+  readonly rgba: Uint8Array;
+  readonly rowOrigin: 'bottom-left';
+  readonly encoding: 'canvas-rgba8-display-encoded';
+  readonly camera: Readonly<{
+    near: number; far: number; fov: number; aspect: number; zoom: number;
+  }>;
+}
+export interface GameRenderPipeline {
+  resize(size: RenderSizeInput): GameFrameSize;
+  render(
+    camera: THREE.PerspectiveCamera,
+    options?: Readonly<{ readback?: boolean }>,
+  ): FinalGameFrame | undefined;
+  dispose(): void;
+}
+export function createGameRenderPipeline(options: Readonly<{
+  canvas: HTMLCanvasElement;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  size: RenderSizeInput;
+}>): GameRenderPipeline;
+```
+
+Factory mượn scene/camera/canvas; không dispose scene/camera, không gắn camera, không đổi pose/FOV/near/far/zoom, không thêm/xóa DOM hoặc scene objects. Factory sở hữu renderer+GPU targets/material/pass/timer do mình tạo. Không expose renderer/composer/targets/shader uniforms, không dependency-injection options, debug getters, private hooks hoặc GameState. Camera constructor và mỗi render là native PerspectiveCamera trusted của caller; không generic raw-input/parser API.
+
+Factory quản lý **aspect và updateProjectionMatrix** theo CSS size hiện tại; camera được truyền vào render trở thành current camera. Resize cập nhật aspect/projection của current camera ngay, giữ raycasting sau resize của main như cũ; render cập nhật aspect/projection của camera được chọn trước cả hai passes. Không thay position/quaternion/up/zoom/film/view settings. Future C02 vẫn chịu trách nhiệm snapshot/restore camera của nó, không nhận đây là cutscene integration.
+
+Mỗi size result/metadata là owned plain copy; rgba là buffer mới đúng một frame, caller có thể sửa bytes mà không ảnh hưởng frame sau. frameSerial bắt đầu0, tăng một sau mỗi render thành công kể cả không readback; FinalGameFrame ghi serial vừa tăng. render không readback trảundefined, không allocate/read RGBA. Resize không tăng serial.
+
+## 4. Renderer/settings/size phải giữ đúng baseline
+
+Move nguyên settings: WebGLRenderer `{canvas,antialias:true,powerPreference:'high-performance'}`; shadow enabled/PCFShadowMap; SRGBColorSpace; NoToneMapping/exposure1. Không thêm OutputPass, tone mapping, gamma/colorspace conversion, lights, clearColor, antialias mode hoặc preserveDrawingBuffer. Giữ alpha/context defaults.
+
+Giữ DepthTexture UnsignedIntType/Nearest filters; HalfFloat beauty target/Linear filters/depthTexture; normal target Nearest; MeshNormalMaterial; EffectComposer(renderer,beautyTarget), composer pixelRatio1, RenderPass(scene,currentCamera), ShaderPass nguyên shader/uniforms. Giữ outlineThickness2.6, normalThreshold.3, depthThreshold.012 cùng cel/sepia/vignette constants. Không sửa shader near/far formula.
+
+Size input finite; cssWidth/cssHeight>0, devicePixelRatio>0, nếu sai throw RangeError trước resize mutation. PixelRatio=min(inputDPR,1.5), không nhân composer DPR lần hai. Renderer.setSize(cssWidth,cssHeight,false); lấy drawing size thật bằng getDrawingBufferSize (floor của Three), target width/height=max(1,drawingSize). GameFrameSize dùng dimensions thực, không giả bằng CSS×DPR đã làm tròn khác.
+
+Resize sau validate: cập nhật renderer DPR nếu khác, renderer size, composer.setSize bằng physical size; giữ đoạn cập nhật image.width/height/needsUpdate cho **cả hai beauty depth textures**; normalTarget.setSize; uTexelSize=1/physicalSize; current camera aspect/projection. Không recreate renderer/composer/pass mỗi resize, không dispose borrowed world. Không hứa rollback nếu native setSize throw giữa call; đánh faulted và rethrow.
+
+Main capture DPR một lần bằng `globalThis.devicePixelRatio || 1` như baseline, truyền cùng giá trị vào các resize; không tự đổi chính sách main thành DPR động. Component tương lai có thể truyền DPR khác để kiểm public API. Main normalize innerWidth/innerHeight bằng max(1,value) trước factory size để minimization không cấp size0; trên viewport hợp lệ hiện hành không đổi kết quả. Không thêm letterbox hoặc CSS sizing mới.
+
+## 5. Render transaction và finally restoration
+
+Instance active; render/resize sau dispose hoặc faulted throw Error, không silent no-op thành success. Dispose luôn dùng được. Không tự fallback shader/light/camera khác. Native render error phát ra caller; part này không thêm GamePhase/error UI policy hoặc che exception bằng tiếp tục FPS.
+
+Thứ tự mỗi frame:
+
+1. Kiểm instance active và camera perspective/finite clipping/projection inputs hợp lệ (near>0,far>near,0<fov<180,zoom>0). Set current camera, aspect/projection; đặt cùng reference vào beautyRenderPass.camera. Đồng bộ uCameraNear/uCameraFar từ camera này **mỗi frame**, không giữ FPS camera near/far cũ.
+2. Capture scene.overrideMaterial, renderer current target/active cube face/mipmap level và autoClear trước operations. Tạo danh sách objects có visible=true và `userData?.outlineParameters?.visible===false` bằng đúng traverse rule hiện hành; chỉ chúng bị ẩn cho normal pass. Objects vốn hidden không bị bật lại.
+3. Inner try: áp normalMaterial, set normalTarget, clear, renderer.render(scene,**chính camera đó**). Inner finally: restore exact previous overrideMaterial và mọi visibility đã đổi trước khi beauty bắt đầu, kể cả clear/render throw. Nếu normal throw không render beauty hoặc đọc pixels.
+4. SetRenderTarget(null) trước composer để entry target của nó làdefaultcanvas. Set tNormal=normalTarget.texture, **tDepth=composer.readBuffer.depthTexture ngay trước composer.render**; không cache một texture across swaps. Composer.render() đúng một lần với clock/timer mặc định như baseline; không thêm time parameter ảnh hưởng gameplay. Beauty scene đã được restore, RenderPass cũng dùng đúng camera ở bước1. Last ShaderPass renderToScreen=true như composer policy.
+5. Nếu requested, đọc finalcanvas đồng bộ ở§6 **ngay sau composer.render trong cùng stack**, trước outer finally/return. Nếu không readback không gọi getContext/readPixels/gl error checks của diagnostic.
+6. Outer finally luôn restore scene override/visibility nếu có outstanding changes, renderer autoClear và target/cube/mip snapshot. setRenderTarget đã phục hồi viewport/scissor thích hợp theo renderer; không rawbind framebuffer làm lệch cache Three. Renderer private của factory không cho caller đổi viewport/scissor, pass flags hoặc external targets.
+
+Mọi normal/composer/readback failure mark faulted, giữ finally cleanup/rethrow, không nhận frame thành công/không tăng serial. Caller dispose instance trước recovery; không hứa composer read/write buffers rollback sau native exception. Không sửa arbitrary onBeforeRender/onAfterRender callbacks hoặc hứa undo mutations ngoài phần factory sở hữu.
+
+## 6. Optional immediate finalcanvas readback
+
+Chỉ thực hiện readback===true. Không rerender, đổi target/shader, đổi ánh sáng hoặc bật preserveDrawingBuffer. Không đọc beautyTarget/normalTarget/composer.readBuffer thay ảnh cuối.
+
+Sau composer thành công, yêu cầu renderer.getRenderTarget()===null; context không lost, drawingBufferWidth/Height đúng snapshot, >0; không pre-existing GL error. Xác nhận default framebuffer đang bound. Với WebGL2 kiểm cả READ_FRAMEBUFFER_BINDING và DRAW_FRAMEBUFFER_BINDING đều null, PIXEL_PACK_BUFFER_BINDING null; WebGL1 kiểm FRAMEBUFFER_BINDING null. Context types được narrow theo API có thật, không assume typings chỉWebGL2. Không bind/reset một framebuffer khác để hợp thức hóa số đo.
+
+Allocate Uint8Array(width*height*4) rồi `gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,rgba)` ngay trong render. Kiểm context và GL error sau đọc; SecurityError/GLerror/context loss/binding mismatch/dimension mismatch là throw, không rgba0 giả hoặc fallback. Bốn channels RGBA8; rows **bottom-left**, không tự yflip. Component đổi GL→CSS y một lần. rgba chứa canvas color cuối của shader; encoding ghi display-encoded, không claim linear luminance/photometric lux hoặc sRGB transfer chuẩn (shader hiện dùngpow1/2.2).
+
+Không giải thích all-zero pixels là lỗi nếu GL không lỗi: hình toànđen thật có thể hợp lệ về kỹ thuật nhưng FAIL chẩn đoán đọc cảnh. Ngược lại không coi số liệu plausible là chứng minh đúng frame; realrenderer QA riêng cần kiểm marker/resize/camera phase ở§9. Readback flags không mở quyền chụp hoặc lưu ảnh; policy capture theo người dùng và task QA riêng.
+
+## 7. Lifecycle và init-failure ownership
+
+Factory register handles ngay sau constructor trả thành công; try/catch init thu hồi mọi handle đã nhận rồi rethrow, không trả instance thiếu target/pass. Không bắt lỗi rồi tạo pipeline giản lược. Constructor native ném trước khi trả handle không cho wrapper truy cập object nội bộ chưa trả; không hứa kiểm chứng arbitrary partial constructor internals. Renderer.dispose là cleanup boundary cho renderer đã nhận.
+
+Normal dispose idempotent, mark disposed trước cleanup và cố gắng thu hồi các handles còn lại ngay cả nếu một disposer throw, rồi rethrow lỗi đầu sau khi hoàn tất attempts. Added ink ShaderPass owns ShaderMaterial/fullscreenquad; không dispose ShaderMaterial lần hai. Composer owns beautyTarget+clone+copyPass; không gọi beautyTarget.dispose riêng khi composer tồn tại. Giữ cleanup explicit unique beautyDepth textures một lần như baseline; normalTarget/normalMaterial/renderer riêng. Composer.timer.dispose cho timer do composer sở hữu (không connectDocument hoặc thêm listener). Nếu init chưa tới composer, cleanup beautyTarget/depth đã nhận trực tiếp; nếu ShaderPass chưa nhận material thì cleanup standalone ShaderMaterial. Không dispose borrowed world/rig/camera/canvas/UI/audio hoặc forceContextLoss.
+
+Main setup chuyển renderer creation sau world/player/rig vì factory cần scene/camera. Setup dùng local guarded initialization để nếu factory throws thì dispose rig/world đã nhận, remove canvas+overlay đã append rồi rethrow; player attach/audio/UI/listeners/rAF chưa bắt đầu ở điểm đó. Nếu world/rig constructor throw trước trả handle, không hứa thu hồi private allocations không truy cập được của module khác; không mở lease để sửa constructors world/rig trong refactor này. stop hiện hành giữ lifecycle order các subsystem, chỉ thay block pipeline disposers bằng pipeline.dispose, không sửa clear/releaseInput/detachPlayer/audio/UI behavior hoặc xử lý event khác.
+
+## 8. Main diff và consumer inventory
+
+Đã quét toàn `src/ma-giau-lac` và `tests` cho EffectComposer/RenderPass/ShaderPass, depthTexture, normalTarget, inkSepiaPass, render-pipeline, NoToneMapping/PCFShadowMap. Runtime pipeline duy nhất của sản phẩm hiện ởmain; targets và passes không export. Không có hai tệp mới hoặc consumer render-pipeline. Legacy namespace src/main/src/core/cinematic không được nhập/sửa hoặc dùng lại.
+
+Main mechanical edits cho phép:
+
+- Bỏ ba postprocessing imports và thêm factory/localtype import.
+- Thay setup renderer+targets+materials+composer+shader ở main49–182 bằng factory setup với cùng world/player/rig; không sửa createWorld/flashlight factory internals.
+- Resize chỉ gọi pipeline.resize với same-startupDPR/normalizedCSS size; camera aspect/projection được factory cập nhật ngay như§3. Không đổi listener/timer/rAF chính sách.
+- Thay normal/outline/composer render block main434–451 bằng `pipeline.render(player.camera)` ở **đúng vị trí sau ui.update**, không bật readback ở main.
+- stop thay renderer-resource cleanup bằng pipeline.dispose; FPS/input/audio/begin/snapshot/save/door logic toàn bộ byte-equivalent ngoài setup references. Không thêm prepareRunDoors caller hoặc fix lateaudio.start trong part này.
+
+Trước apply phải fresh-read main/contracts/authority, grep lại toànsrc/tests, guard baseline mới sau D03 và giữ mọi path khác. Nếu main bị writer khác đổi: STOP, không revert. Hai tệp mới tăng inventory36→38, main làexistingchange duy nhất. Không dùng current D03 baselineworld bytes làm expected cho tương lai.
+
+## 9. Exact acceptance sau PRE/thaw — chưa chạy
+
+### A. Source và unit orchestration (02)
+
+1. Move shaders nguyên byte theo hashes§2; AST/source audit chỉ còn một runtime shader implementation/factory; main import chính factory, không bảncopy pipeline hoặc shader hidden khác. Bảng settings/filters/constants so exact current source; không chỉ grep tên shader để nhận artPASS.
+2. Test chỉ import publicfactory; Vitest module mocks thay WebGLRenderer và postprocessing classes, giữ actual math/Scene/PerspectiveCamera/CPU target/material khi phù hợp. Spy constructor args/uniforms/pass camera và call order qua test mocks; không production DI/debug API hoặc import main để inject state. Mock metadata/readPixels không là GPU proof.
+3. Test camera sequence68/90→42/90→46/90→44/4.8→35/5.8→68/90; cùng camera reference cho normal và beauty trong từngframe, near/far uniforms đúng lúc composer.render, camera pose/FOV/near/far/zoom không đổi và aspect/projection đồng bộ.
+4. Resize/repeatedresize với4:3/16:10/16:9, DPR1/2(cap1.5) vàfractional size: renderer actual drawing size, composer pixelRatio1, both depth images/normal target/texel size đúng, camera aspect ngay; invalid numbers/0 reject trướcmutation. Main startupDPR policy giữ nguyên.
+5. Giữ outline exclusion behavior cho nested objects và originallyhidden; scene override có sẵn phục hồi trướcbeauty và sauframe. Throw-injection ở normalclear/normalrender/composerrender/readback chứng minh finally restore override/visibility/target/cubeface/mip/autoClear, không đọc/rerender saufailednormal; instancefaulted tiếp theo reject. Không hứa rollback mutations của arbitrary scene callbacks.
+6. tDepth lấy readBuffer.depthTexture mới mỗiframe khi composer mock swap; tNormal cùng targettexture. render chỉnormal+composer một lần, không beauty redo riêng. Readbackoff khônggetContext/allocatepixels/readPixels.
+7. Readbackon order compose→assertdefault→readPixels→restore; dimensions/RGBA/ownedbuffer/metadata/serial/bottomleft, arrays khôngalias; wrongbinding/contextlost/GLerror/throw khôngfakesuccess. Dispose/latecall/idempotence và initfailure từngreturnedhandle, không dispose borrowedscene/camera/rig/UI/DOM. Source test lưu shader hashes, không duplicate shader strings.
+8. Actual commands khi triển khai: focusedrender-pipeline tests, full `npm run typecheck`, `npm test`, UIchecker, `git diff --check`, `npm run build`; ghi rawexit/time/failures. Test counts thực tế sau run, không gán số trước. Full regession phải giữ127opening vàexistingdoor/worldtests trên source D03 mới.
+
+### B. Realrenderer component QA tiếp theo (Root/05, PRE/handoff riêng)
+
+Fresh sourcefreeze, real installedChrome/WebGL, import publicfactory+actualworld/rig/UI, không main/private state injection, không shadercopy, không debugglobal. Cần chứng minh bytes từ finalcanvas đúng frame, kích thước/roworigin/resize/DPR/camera transitions khôngstale, default framebuffer đúng, GL/context errors=fail. Có thể đặt một known public diagnostic mesh/material trong **fixture riêng chỉ kiểm kỹ thuật readback**, nhưng không dùng fixture đó thay scene thật cho geometry/luma/art; không tuyên bố fixturemarker là game capture. Phép kiểm chi tiết phải PRE riêng trước chạy.
+
+Sau đó đo actualworld/rig F-off/mask trên sáuposes vớicriteria07 đãđược duyệt riêng; không dùng mock/unit hoặcreadBuffer thay realfinalRGBA. B06/campaign/actualStart chưacó nêncomponent chỉrendererreadiness, khôngnativeopening20–30s hoặcGate.
+
+### C. Nativegame regression và ảnh thực (05/agent tựreview)
+
+UserAGENTS gửi lại **02/12/2026** yêu cầu capture gameplay thật rồi agent mở/xem ảnh sau phần ảnh hưởng hiển thị; mới hơn câu lệnh khôngchụp cũ trongreport07. Sau refactor main thật, freezehash/reload và chạy nativegame: menu→Start FPS, Ftoggle, Q/Edoor, pause/resume/menu/restart/resize/stop và console/networkerrors. Giữ assertions/timeouts, không lặp pass cũ để gắn sang source mới.
+
+Chụp bằng **main đang chạy thật và factory mới**: tổng thể mắtngười chơi, cổng/xe, cậncửa/đèn pin đủthấy pipeline. Agent phải mởxem đối chiếu ink toàncảnh/cel/chiaroscuro/sepia, vật xuyên/chìm/tối vàđènpin; lưu image/source hashes/selfreview vàoQA theo đúnglease. Khônggửiảnh choClaude. Nếuảnhchưacó hoặcchưađượcxem thìVISOPEN, khôngbùbằng sốluma/tests. Refactor giữpixelintent khôngtựđóng cácP1visual/torch/contact vốnđangmở; lỗigốc phải ghi phânbiệt regression vàexistingissue. Khôngảnh/capturetrongproposal-only này.
+
+## 10. Guard hiện tại và bàn giao
+
+Authority khi soạn là LIMITED_THAW_OPENING_DOOR_PREPARE_D03,03 là solewriter đúngbốnworldfiles. Baseline49 `source-type-a02-handoff-manifest.json` SHA `f2334213e5cdca908d2140e52ca92c5f26d265b3329722d00a253a7025e69263`. Guard45unrelated SHA256/mtime_ns/size nguyên, inventory36 đúng; khôngkhẳngđịnh49stable tronglúc03đượcphépghi. Main10f76/contracts54b330/core2filesnằmtrong45guard. KhôngsourcewritehoặctestCPUtranh03.
+
+Đãthựchiệnchỉ cat/sed/rg/readhash/metadata vàwrite-readback đềxuất/tmp. Chưacompiler/test/build/browser/render/readPixels/capture/Claude. Source/screenshot/numericacceptance kểtrên đều làtiêu chí tươnglai, khôngkếtquả đãchạy. Root gửi đúngproposal/version này PRE trướccode; nếuBLOCKED sẽsửađềxuất, khôngtựduyệt. SauPASS vẫncầnledger/thaw/ownerdispatch; khôngvượtGate hoặcnhậnsáuposesđạt. **STOPWRITE / STOPRUN — proposal only.**
+
+CURRENT MAIN
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { createAudio } from './audio';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
+const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return id === 'village-gate' || id === 'house-front';
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
+
+  const world = createWorld();
+  const player = new PlayerController();
+  player.reset(world.spawn);
+  world.scene.add(player.camera);
+  const flashlight = createFlashlight(player.camera, world.scene);
+
+  const drawingSize = new THREE.Vector2();
+  renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+  renderer.getDrawingBufferSize(drawingSize);
+  const initialW = Math.max(1, drawingSize.x);
+  const initialH = Math.max(1, drawingSize.y);
+
+  const beautyDepth = new THREE.DepthTexture(initialW, initialH, THREE.UnsignedIntType);
+  beautyDepth.minFilter = THREE.NearestFilter;
+  beautyDepth.magFilter = THREE.NearestFilter;
+  const beautyTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: beautyDepth,
+  });
+  const normalTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+  });
+  const normalMaterial = new THREE.MeshNormalMaterial();
+
+  const composer = new EffectComposer(renderer, beautyTarget);
+  const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
+  composer.setPixelRatio(1);
+  composer.setSize(initialW, initialH);
+  composer.addPass(new RenderPass(world.scene, player.camera));
+
+  const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      tNormal: { value: normalTarget.texture },
+      tDepth: { value: composer.readBuffer.depthTexture },
+      uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
+      uCameraNear: { value: player.camera.near },
+      uCameraFar: { value: player.camera.far },
+      uOutlineThickness: { value: 2.6 },
+      uNormalThreshold: { value: 0.3 },
+      uDepthThreshold: { value: 0.012 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D tNormal;
+      uniform sampler2D tDepth;
+      uniform vec2 uTexelSize;
+      uniform float uCameraNear;
+      uniform float uCameraFar;
+      uniform float uOutlineThickness;
+      uniform float uNormalThreshold;
+      uniform float uDepthThreshold;
+      varying vec2 vUv;
+
+      float readLinearDepth(vec2 uv) {
+        float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
+        return (2.0 * uCameraNear * uCameraFar) / (uCameraFar + uCameraNear - z * (uCameraFar - uCameraNear));
+      }
+
+      void main() {
+        vec4 beauty = texture2D(tDiffuse, vUv);
+        vec2 stepUv = uTexelSize * uOutlineThickness;
+
+        vec3 nC = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
+        vec3 nL = texture2D(tNormal, vUv - vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
+        vec3 nR = texture2D(tNormal, vUv + vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
+        vec3 nD = texture2D(tNormal, vUv - vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
+        vec3 nU = texture2D(tNormal, vUv + vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
+        float normalDiff = max(
+          max(length(nR - nL), length(nU - nD)) * 0.5,
+          max(max(length(nC - nL), length(nC - nR)), max(length(nC - nD), length(nC - nU)))
+        );
+
+        float dC = readLinearDepth(vUv);
+        float dL = readLinearDepth(vUv - vec2(stepUv.x, 0.0));
+        float dR = readLinearDepth(vUv + vec2(stepUv.x, 0.0));
+        float dD = readLinearDepth(vUv - vec2(0.0, stepUv.y));
+        float dU = readLinearDepth(vUv + vec2(0.0, stepUv.y));
+        float depthDiff = max(
+          max(abs(dC - dL), abs(dC - dR)),
+          max(abs(dC - dD), abs(dC - dU))
+        ) / max(dC, 0.35);
+
+        float edge = step(uNormalThreshold, normalDiff) + step(uDepthThreshold, depthDiff);
+        edge = clamp(edge, 0.0, 1.0);
+
+        vec3 col = max(beauty.rgb, vec3(0.0));
+        col = col / (vec3(1.0) + col * 0.75);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 desat = mix(col, vec3(luma), 0.30);
+        vec3 sepiaTone = desat * vec3(1.08, 0.96, 0.80);
+        vec3 graded = mix(desat * 0.92, sepiaTone, smoothstep(0.03, 0.55, luma));
+
+        vec2 centered = vUv - 0.5;
+        float vignette = smoothstep(0.95, 0.25, dot(centered, centered) * 1.25);
+        graded *= mix(0.65, 1.0, vignette);
+
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
+        vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
+      }
+    `,
+  }));
+  composer.addPass(inkSepiaPass);
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+
+  const isPlaying = () => state.phase === 'playing';
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = () => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+  };
+  const begin = (nextState: RunState) => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh);
+    },
+    onContinue() {
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state));
+    },
+    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying()) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save();
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
+    },
+    onMenu() {
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE);
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const resize = () => {
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.getDrawingBufferSize(drawingSize);
+    const w = Math.max(1, drawingSize.x);
+    const h = Math.max(1, drawingSize.y);
+    composer.setSize(w, h);
+    for (const depth of beautyDepths) {
+      if (depth.image.width !== w || depth.image.height !== h) {
+        depth.image.width = w;
+        depth.image.height = h;
+        depth.needsUpdate = true;
+      }
+    }
+    normalTarget.setSize(w, h);
+    inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
+    player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
+    player.camera.updateProjectionMatrix();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    if (isPlaying()) time += dt;
+
+    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    if (isPlaying()) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else player.clear();
+
+    flashlight.update(isPlaying() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isPlaying()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+    ui.update(snapshot());
+    const previousOverride = world.scene.overrideMaterial;
+    const hiddenForOutline: THREE.Object3D[] = [];
+    world.scene.traverse(obj => {
+      if (obj.visible && obj.userData?.outlineParameters?.visible === false) {
+        obj.visible = false;
+        hiddenForOutline.push(obj);
+      }
+    });
+    world.scene.overrideMaterial = normalMaterial;
+    renderer.setRenderTarget(normalTarget);
+    renderer.clear();
+    renderer.render(world.scene, player.camera);
+    world.scene.overrideMaterial = previousOverride;
+    for (const obj of hiddenForOutline) obj.visible = true;
+    renderer.setRenderTarget(null);
+    inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
+    inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
+    composer.render();
+    frameId = requestAnimationFrame(frame);
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      inkSepiaPass.dispose();
+      composer.dispose();
+      for (const depth of beautyDepths) depth.dispose();
+      normalTarget.dispose();
+      normalMaterial.dispose();
+      renderer.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}
+
+INSTALLED THREE examples/jsm/postprocessing/EffectComposer.js
+import {
+	HalfFloatType,
+	NoBlending,
+	Timer,
+	Vector2,
+	WebGLRenderTarget
+} from 'three';
+import { CopyShader } from '../shaders/CopyShader.js';
+import { ShaderPass } from './ShaderPass.js';
+import { ClearMaskPass, MaskPass } from './MaskPass.js';
+
+/**
+ * Used to implement post-processing effects in three.js.
+ * The class manages a chain of post-processing passes to produce the final visual result.
+ * Post-processing passes are executed in order of their addition/insertion.
+ * The last pass is automatically rendered to screen.
+ *
+ * This module can only be used with {@link WebGLRenderer}.
+ *
+ * ```js
+ * const composer = new EffectComposer( renderer );
+ *
+ * // adding some passes
+ * const renderPass = new RenderPass( scene, camera );
+ * composer.addPass( renderPass );
+ *
+ * const glitchPass = new GlitchPass();
+ * composer.addPass( glitchPass );
+ *
+ * const outputPass = new OutputPass()
+ * composer.addPass( outputPass );
+ *
+ * function animate() {
+ *
+ * 	composer.render(); // instead of renderer.render()
+ *
+ * }
+ * ```
+ *
+ * @three_import import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+ */
+class EffectComposer {
+
+	/**
+	 * Constructs a new effect composer.
+	 *
+	 * @param {WebGLRenderer} renderer - The renderer.
+	 * @param {WebGLRenderTarget} [renderTarget] - This render target and a clone will
+	 * be used as the internal read and write buffers. If not given, the composer creates
+	 * the buffers automatically.
+	 */
+	constructor( renderer, renderTarget ) {
+
+		/**
+		 * The renderer.
+		 *
+		 * @type {WebGLRenderer}
+		 */
+		this.renderer = renderer;
+
+		this._pixelRatio = renderer.getPixelRatio();
+
+		if ( renderTarget === undefined ) {
+
+			const size = renderer.getSize( new Vector2() );
+			this._width = size.width;
+			this._height = size.height;
+
+			renderTarget = new WebGLRenderTarget( this._width * this._pixelRatio, this._height * this._pixelRatio, { type: HalfFloatType } );
+			renderTarget.texture.name = 'EffectComposer.rt1';
+
+		} else {
+
+			this._width = renderTarget.width;
+			this._height = renderTarget.height;
+
+		}
+
+		this.renderTarget1 = renderTarget;
+		this.renderTarget2 = renderTarget.clone();
+		this.renderTarget2.texture.name = 'EffectComposer.rt2';
+
+		/**
+		 * A reference to the internal write buffer. Passes usually write
+		 * their result into this buffer.
+		 *
+		 * @type {WebGLRenderTarget}
+		 */
+		this.writeBuffer = this.renderTarget1;
+
+		/**
+		 * A reference to the internal read buffer. Passes usually read
+		 * the previous render result from this buffer.
+		 *
+		 * @type {WebGLRenderTarget}
+		 */
+		this.readBuffer = this.renderTarget2;
+
+		/**
+		 * Whether the final pass is rendered to the screen (default framebuffer) or not.
+		 *
+		 * @type {boolean}
+		 * @default true
+		 */
+		this.renderToScreen = true;
+
+		/**
+		 * An array representing the (ordered) chain of post-processing passes.
+		 *
+		 * @type {Array<Pass>}
+		 */
+		this.passes = [];
+
+		/**
+		 * A copy pass used for internal swap operations.
+		 *
+		 * @private
+		 * @type {ShaderPass}
+		 */
+		this.copyPass = new ShaderPass( CopyShader );
+		this.copyPass.material.blending = NoBlending;
+
+		/**
+		 * The internal timer for managing time data.
+		 *
+		 * @private
+		 * @type {Timer}
+		 */
+		this.timer = new Timer();
+
+	}
+
+	/**
+	 * Swaps the internal read/write buffers.
+	 */
+	swapBuffers() {
+
+		const tmp = this.readBuffer;
+		this.readBuffer = this.writeBuffer;
+		this.writeBuffer = tmp;
+
+	}
+
+	/**
+	 * Adds the given pass to the pass chain.
+	 *
+	 * @param {Pass} pass - The pass to add.
+	 */
+	addPass( pass ) {
+
+		this.passes.push( pass );
+		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+	}
+
+	/**
+	 * Inserts the given pass at a given index.
+	 *
+	 * @param {Pass} pass - The pass to insert.
+	 * @param {number} index - The index into the pass chain.
+	 */
+	insertPass( pass, index ) {
+
+		this.passes.splice( index, 0, pass );
+		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+	}
+
+	/**
+	 * Removes the given pass from the pass chain.
+	 *
+	 * @param {Pass} pass - The pass to remove.
+	 */
+	removePass( pass ) {
+
+		const index = this.passes.indexOf( pass );
+
+		if ( index !== - 1 ) {
+
+			this.passes.splice( index, 1 );
+
+		}
+
+	}
+
+	/**
+	 * Returns `true` if the pass for the given index is the last enabled pass in the pass chain.
+	 *
+	 * @param {number} passIndex - The pass index.
+	 * @return {boolean} Whether the pass for the given index is the last pass in the pass chain.
+	 */
+	isLastEnabledPass( passIndex ) {
+
+		for ( let i = passIndex + 1; i < this.passes.length; i ++ ) {
+
+			if ( this.passes[ i ].enabled ) {
+
+				return false;
+
+			}
+
+		}
+
+		return true;
+
+	}
+
+	/**
+	 * Executes all enabled post-processing passes in order to produce the final frame.
+	 *
+	 * @param {number} deltaTime - The delta time in seconds. If not given, the composer computes
+	 * its own time delta value.
+	 */
+	render( deltaTime ) {
+
+		// deltaTime value is in seconds
+
+		this.timer.update();
+
+		if ( deltaTime === undefined ) {
+
+			deltaTime = this.timer.getDelta();
+
+		}
+
+		const currentRenderTarget = this.renderer.getRenderTarget();
+
+		let maskActive = false;
+
+		for ( let i = 0, il = this.passes.length; i < il; i ++ ) {
+
+			const pass = this.passes[ i ];
+
+			if ( pass.enabled === false ) continue;
+
+			pass.renderToScreen = ( this.renderToScreen && this.isLastEnabledPass( i ) );
+			pass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime, maskActive );
+
+			if ( pass.needsSwap ) {
+
+				if ( maskActive ) {
+
+					const context = this.renderer.getContext();
+					const stencil = this.renderer.state.buffers.stencil;
+
+					//context.stencilFunc( context.NOTEQUAL, 1, 0xffffffff );
+					stencil.setFunc( context.NOTEQUAL, 1, 0xffffffff );
+
+					this.copyPass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime );
+
+					//context.stencilFunc( context.EQUAL, 1, 0xffffffff );
+					stencil.setFunc( context.EQUAL, 1, 0xffffffff );
+
+				}
+
+				this.swapBuffers();
+
+			}
+
+			if ( MaskPass !== undefined ) {
+
+				if ( pass instanceof MaskPass ) {
+
+					maskActive = true;
+
+				} else if ( pass instanceof ClearMaskPass ) {
+
+					maskActive = false;
+
+				}
+
+			}
+
+		}
+
+		this.renderer.setRenderTarget( currentRenderTarget );
+
+	}
+
+	/**
+	 * Resets the internal state of the EffectComposer.
+	 *
+	 * @param {WebGLRenderTarget} [renderTarget] - This render target has the same purpose like
+	 * the one from the constructor. If set, it is used to setup the read and write buffers.
+	 */
+	reset( renderTarget ) {
+
+		if ( renderTarget === undefined ) {
+
+			const size = this.renderer.getSize( new Vector2() );
+			this._pixelRatio = this.renderer.getPixelRatio();
+			this._width = size.width;
+			this._height = size.height;
+
+			renderTarget = this.renderTarget1.clone();
+			renderTarget.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
+
+		}
+
+		this.renderTarget1.dispose();
+		this.renderTarget2.dispose();
+		this.renderTarget1 = renderTarget;
+		this.renderTarget2 = renderTarget.clone();
+
+		this.writeBuffer = this.renderTarget1;
+		this.readBuffer = this.renderTarget2;
+
+	}
+
+	/**
+	 * Resizes the internal read and write buffers as well as all passes. Similar to {@link WebGLRenderer#setSize},
+	 * this method honors the current pixel ration.
+	 *
+	 * @param {number} width - The width in logical pixels.
+	 * @param {number} height - The height in logical pixels.
+	 */
+	setSize( width, height ) {
+
+		this._width = width;
+		this._height = height;
+
+		const effectiveWidth = this._width * this._pixelRatio;
+		const effectiveHeight = this._height * this._pixelRatio;
+
+		this.renderTarget1.setSize( effectiveWidth, effectiveHeight );
+		this.renderTarget2.setSize( effectiveWidth, effectiveHeight );
+
+		for ( let i = 0; i < this.passes.length; i ++ ) {
+
+			this.passes[ i ].setSize( effectiveWidth, effectiveHeight );
+
+		}
+
+	}
+
+	/**
+	 * Sets device pixel ratio. This is usually used for HiDPI device to prevent blurring output.
+	 * Setting the pixel ratio will automatically resize the composer.
+	 *
+	 * @param {number} pixelRatio - The pixel ratio to set.
+	 */
+	setPixelRatio( pixelRatio ) {
+
+		this._pixelRatio = pixelRatio;
+
+		this.setSize( this._width, this._height );
+
+	}
+
+	/**
+	 * Frees the GPU-related resources allocated by this instance. Call this
+	 * method whenever the composer is no longer used in your app.
+	 */
+	dispose() {
+
+		this.renderTarget1.dispose();
+		this.renderTarget2.dispose();
+
+		this.copyPass.dispose();
+
+	}
+
+}
+
+export { EffectComposer };
+
+INSTALLED THREE examples/jsm/postprocessing/RenderPass.js
+import {
+	Color
+} from 'three';
+import { Pass } from './Pass.js';
+
+/**
+ * This class represents a render pass. It takes a camera and a scene and produces
+ * a beauty pass for subsequent post processing effects.
+ *
+ * ```js
+ * const renderPass = new RenderPass( scene, camera );
+ * composer.addPass( renderPass );
+ * ```
+ *
+ * @augments Pass
+ * @three_import import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+ */
+class RenderPass extends Pass {
+
+	/**
+	 * Constructs a new render pass.
+	 *
+	 * @param {Scene} scene - The scene to render.
+	 * @param {Camera} camera - The camera.
+	 * @param {?Material} [overrideMaterial=null] - The override material. If set, this material is used
+	 * for all objects in the scene.
+	 * @param {?(number|Color|string)} [clearColor=null] - The clear color of the render pass.
+	 * @param {?number} [clearAlpha=null] - The clear alpha of the render pass.
+	 */
+	constructor( scene, camera, overrideMaterial = null, clearColor = null, clearAlpha = null ) {
+
+		super();
+
+		/**
+		 * The scene to render.
+		 *
+		 * @type {Scene}
+		 */
+		this.scene = scene;
+
+		/**
+		 * The camera.
+		 *
+		 * @type {Camera}
+		 */
+		this.camera = camera;
+
+		/**
+		 * The override material. If set, this material is used
+		 * for all objects in the scene.
+		 *
+		 * @type {?Material}
+		 * @default null
+		 */
+		this.overrideMaterial = overrideMaterial;
+
+		/**
+		 * The clear color of the render pass.
+		 *
+		 * @type {?(number|Color|string)}
+		 * @default null
+		 */
+		this.clearColor = clearColor;
+
+		/**
+		 * The clear alpha of the render pass.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.clearAlpha = clearAlpha;
+
+		/**
+		 * Overwritten to perform a clear operation by default.
+		 *
+		 * @type {boolean}
+		 * @default true
+		 */
+		this.clear = true;
+
+		/**
+		 * If set to `true`, only the depth can be cleared when `clear` is to `false`.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.clearDepth = false;
+
+		/**
+		 * Overwritten to disable the swap.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.needsSwap = false;
+
+		/**
+		 * This flag indicates that this pass renders the scene itself.
+		 *
+		 * @type {boolean}
+		 * @readonly
+		 * @default true
+		 */
+		this.isRenderPass = true;
+
+		this._oldClearColor = new Color();
+
+	}
+
+	/**
+	 * Performs a beauty pass with the configured scene and camera.
+	 *
+	 * @param {WebGLRenderer} renderer - The renderer.
+	 * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+	 * destination for the pass.
+	 * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+	 * previous pass from this buffer.
+	 * @param {number} deltaTime - The delta time in seconds.
+	 * @param {boolean} maskActive - Whether masking is active or not.
+	 */
+	render( renderer, writeBuffer, readBuffer /*, deltaTime, maskActive */ ) {
+
+		const oldAutoClear = renderer.autoClear;
+		renderer.autoClear = false;
+
+		let oldClearAlpha, oldOverrideMaterial;
+
+		if ( this.overrideMaterial !== null ) {
+
+			oldOverrideMaterial = this.scene.overrideMaterial;
+
+			this.scene.overrideMaterial = this.overrideMaterial;
+
+		}
+
+		if ( this.clearColor !== null ) {
+
+			renderer.getClearColor( this._oldClearColor );
+			renderer.setClearColor( this.clearColor, renderer.getClearAlpha() );
+
+		}
+
+		if ( this.clearAlpha !== null ) {
+
+			oldClearAlpha = renderer.getClearAlpha();
+			renderer.setClearAlpha( this.clearAlpha );
+
+		}
+
+		if ( this.clearDepth == true ) {
+
+			renderer.clearDepth();
+
+		}
+
+		renderer.setRenderTarget( this.renderToScreen ? null : readBuffer );
+
+		if ( this.clear === true ) {
+
+			// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+			renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
+
+		}
+
+		renderer.render( this.scene, this.camera );
+
+		// restore
+
+		if ( this.clearColor !== null ) {
+
+			renderer.setClearColor( this._oldClearColor );
+
+		}
+
+		if ( this.clearAlpha !== null ) {
+
+			renderer.setClearAlpha( oldClearAlpha );
+
+		}
+
+		if ( this.overrideMaterial !== null ) {
+
+			this.scene.overrideMaterial = oldOverrideMaterial;
+
+		}
+
+		renderer.autoClear = oldAutoClear;
+
+	}
+
+}
+
+export { RenderPass };
+
+INSTALLED THREE examples/jsm/postprocessing/ShaderPass.js
+import {
+	ShaderMaterial,
+	UniformsUtils
+} from 'three';
+import { Pass, FullScreenQuad } from './Pass.js';
+
+/**
+ * This pass can be used to create a post processing effect
+ * with a raw GLSL shader object. Useful for implementing custom
+ * effects.
+ *
+ * ```js
+ * const fxaaPass = new ShaderPass( FXAAShader );
+ * composer.addPass( fxaaPass );
+ * ```
+ *
+ * @augments Pass
+ * @three_import import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+ */
+class ShaderPass extends Pass {
+
+	/**
+	 * Constructs a new shader pass.
+	 *
+	 * @param {Object|ShaderMaterial} [shader] - A shader object holding vertex and fragment shader as well as
+	 * defines and uniforms. It's also valid to pass a custom shader material.
+	 * @param {string} [textureID='tDiffuse'] - The name of the texture uniform that should sample
+	 * the read buffer.
+	 */
+	constructor( shader, textureID = 'tDiffuse' ) {
+
+		super();
+
+		/**
+		 * The name of the texture uniform that should sample the read buffer.
+		 *
+		 * @type {string}
+		 * @default 'tDiffuse'
+		 */
+		this.textureID = textureID;
+
+		/**
+		 * The pass uniforms.
+		 *
+		 * @type {?Object}
+		 */
+		this.uniforms = null;
+
+		/**
+		 * The pass material.
+		 *
+		 * @type {?ShaderMaterial}
+		 */
+		this.material = null;
+
+		if ( shader instanceof ShaderMaterial ) {
+
+			this.uniforms = shader.uniforms;
+
+			this.material = shader;
+
+		} else if ( shader ) {
+
+			this.uniforms = UniformsUtils.clone( shader.uniforms );
+
+			this.material = new ShaderMaterial( {
+
+				name: ( shader.name !== undefined ) ? shader.name : 'unspecified',
+				defines: Object.assign( {}, shader.defines ),
+				uniforms: this.uniforms,
+				vertexShader: shader.vertexShader,
+				fragmentShader: shader.fragmentShader
+
+			} );
+
+		}
+
+		// internals
+
+		this._fsQuad = new FullScreenQuad( this.material );
+
+	}
+
+	/**
+	 * Performs the shader pass.
+	 *
+	 * @param {WebGLRenderer} renderer - The renderer.
+	 * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+	 * destination for the pass.
+	 * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+	 * previous pass from this buffer.
+	 * @param {number} deltaTime - The delta time in seconds.
+	 * @param {boolean} maskActive - Whether masking is active or not.
+	 */
+	render( renderer, writeBuffer, readBuffer /*, deltaTime, maskActive */ ) {
+
+		if ( this.uniforms[ this.textureID ] ) {
+
+			this.uniforms[ this.textureID ].value = readBuffer.texture;
+
+		}
+
+		this._fsQuad.material = this.material;
+
+		if ( this.renderToScreen ) {
+
+			renderer.setRenderTarget( null );
+			this._fsQuad.render( renderer );
+
+		} else {
+
+			renderer.setRenderTarget( writeBuffer );
+			// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+			if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
+			this._fsQuad.render( renderer );
+
+		}
+
+	}
+
+	/**
+	 * Frees the GPU-related resources allocated by this instance. Call this
+	 * method whenever the pass is no longer used in your app.
+	 */
+	dispose() {
+
+		this.material.dispose();
+
+		this._fsQuad.dispose();
+
+	}
+
+}
+
+export { ShaderPass };
+
+PRIMARY WEBGLTEXTURES deallocateRenderTarget excerpt
+		info.memory.textures --;
+
+	}
+
+	function deallocateRenderTarget( renderTarget ) {
+
+		const renderTargetProperties = properties.get( renderTarget );
+
+		if ( renderTargetProperties.__depthDisposeCallback ) renderTargetProperties.__depthDisposeCallback();
+
+		const depthTexture = renderTarget.depthTexture;
+
+		// only destroy depth texture the render target owns
+
+		if ( depthTexture && depthTexture.renderTarget === renderTarget ) destroyTexture( depthTexture );
+
+		if ( renderTarget.isWebGLCubeRenderTarget ) {
+
+			for ( let i = 0; i < 6; i ++ ) {
+
+				if ( Array.isArray( renderTargetProperties.__webglFramebuffer[ i ] ) ) {
+
+					for ( let level = 0; level < renderTargetProperties.__webglFramebuffer[ i ].length; level ++ ) _gl.deleteFramebuffer( renderTargetProperties.__webglFramebuffer[ i ][ level ] );
+
+				} else {
+
+					_gl.deleteFramebuffer( renderTargetProperties.__webglFramebuffer[ i ] );
+
+				}
+
+				if ( renderTargetProperties.__webglDepthbuffer ) _gl.deleteRenderbuffer( renderTargetProperties.__webglDepthbuffer[ i ] );
+
+			}
+
+		} else {
+
+			if ( Array.isArray( renderTargetProperties.__webglFramebuffer ) ) {
+
+				for ( let level = 0; level < renderTargetProperties.__webglFramebuffer.length; level ++ ) _gl.deleteFramebuffer( renderTargetProperties.__webglFramebuffer[ level ] );
+
+			} else {
+
+				_gl.deleteFramebuffer( renderTargetProperties.__webglFramebuffer );
+
+			}
+
+			if ( renderTargetProperties.__webglDepthbuffer ) _gl.deleteRenderbuffer( renderTargetProperties.__webglDepthbuffer );
+			if ( renderTargetProperties.__webglMultisampledFramebuffer ) _gl.deleteFramebuffer( renderTargetProperties.__webglMultisampledFramebuffer );
+
+			if ( renderTargetProperties.__webglColorRenderbuffer ) {
+
+				for ( let i = 0; i < renderTargetProperties.__webglColorRenderbuffer.length; i ++ ) {
+
+					if ( renderTargetProperties.__webglColorRenderbuffer[ i ] ) _gl.deleteRenderbuffer( renderTargetProperties.__webglColorRenderbuffer[ i ] );
+
+				}
+
+			}
+
+			if ( renderTargetProperties.__webglDepthRenderbuffer ) _gl.deleteRenderbuffer( renderTargetProperties.__webglDepthRenderbuffer );
+
+		}
+
+		const textures = renderTarget.textures;
+
+		for ( let i = 0, il = textures.length; i < il; i ++ ) {
+
+			const attachmentProperties = properties.get( textures[ i ] );
+
+			if ( attachmentProperties.__webglTexture ) {
+
+				_gl.deleteTexture( attachmentProperties.__webglTexture );
+
+				info.memory.textures --;
+
+			}

@@ -1,0 +1,329 @@
+[
+  {
+    "id": "R01",
+    "description": "false before presentation and after menu/paused without presentation",
+    "options": {}
+  },
+  {
+    "id": "R02",
+    "description": "synchronous real DOM mount true, exact hook/name/type/44px/focus",
+    "options": {}
+  },
+  {
+    "id": "R03-empty",
+    "description": "invalid session cannot use mounted latch",
+    "options": {}
+  },
+  {
+    "id": "R03-whitespace",
+    "description": "invalid session cannot use mounted latch",
+    "options": {}
+  },
+  {
+    "id": "R04",
+    "description": "missing skip callback false with no native click callback",
+    "options": {
+      "skipCallback": false
+    }
+  },
+  {
+    "id": "R05-container-detached",
+    "description": "independent live false path container-remove",
+    "options": {}
+  },
+  {
+    "id": "R05-root-detached",
+    "description": "independent live false path root-remove",
+    "options": {}
+  },
+  {
+    "id": "R05-skip-detached",
+    "description": "independent live false path skip-remove",
+    "options": {}
+  },
+  {
+    "id": "R05-wrong-container",
+    "description": "independent live false path root-move",
+    "options": {}
+  },
+  {
+    "id": "R05-skip-outside-panel",
+    "description": "independent live false path skip-move",
+    "options": {}
+  },
+  {
+    "id": "R06-container-hidden",
+    "description": "independent live false path container-hidden",
+    "options": {}
+  },
+  {
+    "id": "R06-root-hidden",
+    "description": "independent live false path root-hidden",
+    "options": {}
+  },
+  {
+    "id": "R06-panel-hidden",
+    "description": "independent live false path panel-hidden",
+    "options": {}
+  },
+  {
+    "id": "R06-skip-hidden",
+    "description": "independent live false path skip-hidden",
+    "options": {}
+  },
+  {
+    "id": "R06-display-none",
+    "description": "independent live false path display-none",
+    "options": {}
+  },
+  {
+    "id": "R06-visibility-hidden",
+    "description": "independent live false path visibility-hidden",
+    "options": {}
+  },
+  {
+    "id": "R07-container-inert",
+    "description": "independent live false path inert",
+    "options": {}
+  },
+  {
+    "id": "R07-ancestor-aria-hidden",
+    "description": "independent live false path aria-hidden",
+    "options": {}
+  },
+  {
+    "id": "R08-disabled",
+    "description": "independent live false path disabled",
+    "options": {}
+  },
+  {
+    "id": "R08-tabindex",
+    "description": "independent live false path tabindex",
+    "options": {}
+  },
+  {
+    "id": "R08-empty-name",
+    "description": "independent live false path empty-name",
+    "options": {}
+  },
+  {
+    "id": "R08-aria-disabled",
+    "description": "independent live false path aria-disabled",
+    "options": {}
+  },
+  {
+    "id": "R09-43x44",
+    "description": "real CSS pixel threshold boundary",
+    "options": {}
+  },
+  {
+    "id": "R09-44x43",
+    "description": "real CSS pixel threshold boundary",
+    "options": {}
+  },
+  {
+    "id": "R09-44x44",
+    "description": "real CSS pixel threshold boundary",
+    "options": {}
+  },
+  {
+    "id": "R10",
+    "description": "real focus redirect fails entry latch; new session recovers",
+    "options": {}
+  },
+  {
+    "id": "R11-unset",
+    "description": "unset clears presentation and latch",
+    "options": {}
+  },
+  {
+    "id": "R12",
+    "description": "readiness query read-only on valid DOM",
+    "options": {}
+  },
+  {
+    "id": "R13",
+    "description": "entry latch remains true after deliberate fixture focus; new session reacquires",
+    "options": {}
+  },
+  {
+    "id": "S01",
+    "description": "stable same Skip node and focus through twelve real frames/cues/sessions",
+    "options": {}
+  },
+  {
+    "id": "A01",
+    "description": "ARIA same cue zero mutations; one changed-payload commit; safe text",
+    "options": {}
+  },
+  {
+    "id": "O01",
+    "description": "presentation owns overlay; toast/panels hidden; transparent component",
+    "options": {}
+  },
+  {
+    "id": "L01-1280x800",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "options": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": "L01-640x480",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "options": {
+      "viewport": {
+        "width": 640,
+        "height": 480
+      }
+    }
+  },
+  {
+    "id": "L01-360x640",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "options": {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      }
+    }
+  },
+  {
+    "id": "M01-setting",
+    "description": "reduced-motion computed style, component only",
+    "options": {}
+  },
+  {
+    "id": "M01-os",
+    "description": "reduced-motion computed style, component only",
+    "options": {}
+  },
+  {
+    "id": "M02-muted",
+    "description": "required text remains under snapshot muted/volume0",
+    "options": {}
+  },
+  {
+    "id": "M02-zero",
+    "description": "required text remains under snapshot muted/volume0",
+    "options": {}
+  },
+  {
+    "id": "P01-matrix-false",
+    "description": "all phase/flag/presentation predicate cells",
+    "options": {
+      "replayCallback": false
+    }
+  },
+  {
+    "id": "P01-matrix-true",
+    "description": "all phase/flag/presentation predicate cells",
+    "options": {
+      "replayCallback": true
+    }
+  },
+  {
+    "id": "P02-tab-false",
+    "description": "paused Tab order preserves Retry before optional Replay",
+    "options": {}
+  },
+  {
+    "id": "P02-tab-true",
+    "description": "paused Tab order preserves Retry before optional Replay",
+    "options": {}
+  },
+  {
+    "id": "P03-replay-pointer",
+    "description": "replay semantic activation exactly once and focused origin",
+    "options": {}
+  },
+  {
+    "id": "P03-replay-Enter",
+    "description": "replay semantic activation exactly once and focused origin",
+    "options": {}
+  },
+  {
+    "id": "P03-replay-Space",
+    "description": "replay semantic activation exactly once and focused origin",
+    "options": {}
+  },
+  {
+    "id": "F01-exit-playing",
+    "description": "UI removal does not select return focus; consumer hook can focus",
+    "options": {}
+  },
+  {
+    "id": "F01-exit-paused",
+    "description": "UI removal does not select return focus; consumer hook can focus",
+    "options": {}
+  },
+  {
+    "id": "C01-pointer-skip",
+    "description": "native Skip click exactly once, no underlay/gameplay callback",
+    "options": {}
+  },
+  {
+    "id": "K01-reference-Escape",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "options": {
+      "referenceCapture": true
+    }
+  },
+  {
+    "id": "K01-reference-Enter",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "options": {
+      "referenceCapture": true
+    }
+  },
+  {
+    "id": "K01-reference-Space",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "options": {
+      "referenceCapture": true
+    }
+  },
+  {
+    "id": "K02-reference-return-Enter",
+    "description": "REFERENCE keyup cannot activate fixture-focused Resume",
+    "options": {
+      "referenceCapture": true,
+      "referenceAutoClose": true
+    }
+  },
+  {
+    "id": "K02-reference-return-Space",
+    "description": "REFERENCE keyup cannot activate fixture-focused Resume",
+    "options": {
+      "referenceCapture": true,
+      "referenceAutoClose": true
+    }
+  },
+  {
+    "id": "K03-reference-held-Enter",
+    "description": "REFERENCE initiating held key is quarantined until up/new press",
+    "options": {
+      "referenceCapture": true
+    }
+  },
+  {
+    "id": "K03-reference-held-Space",
+    "description": "REFERENCE initiating held key is quarantined until up/new press",
+    "options": {
+      "referenceCapture": true
+    }
+  },
+  {
+    "id": "D01-presentation-dispose",
+    "description": "dispose idempotent; late public methods/click cannot resurrect callbacks",
+    "options": {}
+  },
+  {
+    "id": "D02-toast-dispose",
+    "description": "dispose cancels pending toast timer and late updates in same document",
+    "options": {}
+  }
+]

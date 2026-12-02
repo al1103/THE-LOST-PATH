@@ -1,0 +1,491 @@
+Please independently review this exact native-regression and gameplay-screenshot QA method. Do not execute tools, edit files, or claim to have viewed screenshots. Identify ambiguous recipes, false-proof risks, missing acceptance criteria, and conclude OVERALL PASS or OVERALL BLOCKED for this method only. Production shader extraction is implemented with644 unit tests and build success, but native/GPU/visual acceptance is deliberately pending. The user requires agents to capture the real game and open each original image, with no images sent to Claude. Both successful and failing historical QA runs remain preserved. Judge the small method as written; unverified house/interior and GPU lifecycle must remain explicit, not silently passed.
+
+PROPOSAL
+# MGL-RENDERER-NATIVE-REGRESSION-CAPTURE-01
+
+**Đề xuất nhỏ để Claude PRE; chưa chạy test/browser/capture.** QA05,02/12/2026. Chỉ ghi/tmp. QA02-run02 đã formalSTOP với58componentPASS; không dùng kết quả đó thay kiểm game main sau refactor.
+
+## 1. Scope và nguồn nghiệm thu
+
+Mục tiêu: chạy lại Native10 trên main đã dùng renderer factory; chụp sáu góc gameplay main thật, agent05 vàRoot mở xem. Không renderer fixture, shadercopy, privatecamera/state/pose injection, debugglobal, sửa source/test/config/dependency hoặc kích hoạt opening/media/campaign.
+
+Root đã báo independent644tests/typecheck/UI/build/diff Exit0; đó là evidence owner/Root riêng. Trước run05 phải bind và kiểm đầy đủ **Freeze11:51files/inventory38**, manifest `docs/coordination/narrative-campaign/mgl-opening-render-pipeline-01/source-freeze-11-manifest.json` SHA d78474cd6bbc195dba036e54e20592f2ed9373e66c6db8e582cddd1b475754c3; authority SHA f28cec0a64772bbf5805e51c203a33cc1cfb90f3cbbcb35688e62f799236d842. Không dùng manifest49/36 cũ. Mọi writer vàCPU inference/compiler giữSTOP trong browser window.
+
+05 chỉ tạo/tmp harness+outputs và `docs/qa/ma-giau-lac/mgl-renderer-native-regression-capture01/**`. Root quản lý server5174; trước browser kiểm HTTP200 root/UI/CSS/@vite/client và marker main thật, ghiheaders/hash/time. Server/health lỗi thìSTOP, không tựrestart hoặc retry.
+
+## 2. Pha A — một suite Native10 không đổi assertions
+
+Giữ nguyên bốn specs doors/first-slice/rendering/ui vàhai helpers test-support/native-door-aim (hashphụlục). Không thêm test vào testDir hoặc sửa selectors/assertions/luma criteria.
+
+Giữ `/tmp/mgl-isolated-qa.config.ts` SHA9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9: timeout45000ms/expect10000ms, installedChrome channelchrome/headless, viewport1280×800,1worker,retries0,baseURL127.0.0.1:5174, screenshot/trace/videooff. Không dùng repo config30s/port5176 hoặc tăng timeout.
+
+```sh
+MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config=/tmp/mgl-isolated-qa.config.ts --workers=1 --retries=0 --max-failures=1 --output=/tmp/mgl-renderer-native-regression-capture01/native10
+```
+
+CLI max-failures1 chỉ dừng sau lỗi đầu; report đúng PASS/FAIL/NOT-RUN, không sửa test. Env giữ suite không ghi đè ảnhlegacy. Giữ fault fixture hiện hành: pageerror/console.error/requestfailed/externalHTTP/graphics errors fail; không whitelist mới.32sample readPixels trong helper Native10 giữ nguyên, **không thêm readPixelsprobe/factorycomponent**. One suite trênsource mới; chỉ10/10PASS+guard nguyên mới sangPhaB. Failure→formalSTOP, không fix/rerun mù. Native10PASS không làVIS/GatePASS.
+
+## 3. Pha B — một hành trình main, sáu PNG native
+
+Harnesstmp riêng, một realChrome/browser/worker,1280×800, record actualDPR/browser; retries0;10s cho mỗi condition/action,90s tổng journey. Load `/` thật, freshcontext không fake save/settings. Screenshot page viewportPNG/fullPagefalse; giữHUD và ánhsáng/hậu kỳ game. Không dùng preview-world.html, render riêng, CSSẩnHUD, chỉnhsáng/crop/retouch ảnh hoặc pause giả để lấy frame.
+
+NativeStartclick tại centernút thật, ghi mouseorigin; require canvasfocus/HUDplaying và realpointerlock cho mọi mouseaim. Mỗi ảnh chờ2RAF+200ms như helper hiện có, lưu publicDOM/prompt/focus/viewport/canvassize/inputledger/UTC. Không đọc world/player/camera internals. Keyup mọi phím owned trongfinally, kể cả lỗi.
+
+| PNG | Native recipe và phạm vi |
+| --- | --- |
+|01-spawn-f-off.png|ClickBắtđầu, chưaF/chưa di chuyển. FreshStart source đặtFoff; không có publicHUDtorchstate nên ghi expectedstate từinputledger và kiểm ảnh, khônginventprivatebool. Tổngthể tầmmắtngười chơi.|
+|02-spawn-f-on.png|NativeF đúng1lần khi canvasfocus; cùngvịtrí/hướng. Xembeam/viewmodel/ink/cel; actualFtoggle numeric regression đã ởNative10.|
+|03-gate-cart-f-on.png|HoldW2200ms/up theoexistingtest; publicprompt Cổng phên tre đầu xóm:Mởcửa xuất hiện trong5s. Chụp gate/cart. Nếu xe không thấyđủ thìUNVERIFIED choxe.|
+|04-gate-peek-f-on.png|Closedgateprompt→Qdown220ms, giữQ khi chụp. Ảnhkhecửa/tay/đèn; không suy ra góc18° chínhxác chỉ từảnh.|
+|05-gate-open-leaf-f-on.png|ĐangQdown pressE rồiQup; read-only earnedgamesave gateopen nhưexistinghelper, khôngsavewrite. Native20pxmouse-step scan trái tốiđa32steps đếnpubliccloseprompt nhưaimAtOpenGateLeaf; chụpleaf/hinge/viewmodel rồi reverse nativepath vềorigin.|
+|06-house-exterior-f-on.png|Gateopen/restoreaim→holdW1700ms/up nhưexistingpassage route; canvasfocus/promptẩn. Nativeaimphải20px×tốiđa20steps (<=400px, trongviewport) từđườngđãđiquacổngthật; nhàởphảilàn theo source. Đây proposedanglechưađo; nếu khôngthấy rõnhà/tree junction thìhouseUNVERIFIED, khôngtiêmpose đểlấyảnh.|
+
+Mouse inputs phải là page.mouse/nativeevents, không syntheticmovementX/dispatchEvent. Lượnginput không được ghi thành yaw/pose3D đo thật. Không cópointerlock/promptđúng→STOP, không bypasscollision. Nếu screenshot không đủ framing thì ghiUNVERIFIED vàRoot tựgiao targetedrecapture theo scope/PRE phùhợp; không coi đãthấy subject.
+
+Sauảnh06, publiclifecycle smoke bằng Escape→paused→Tab đếnMenu/Enter→menu→nativeStart mới; expect1canvas/1overlay/HUDplaying/canvasfocus. Không gọi closure/privategame.stop hoặc importmain/startGame lần2. Browserclosefinally. Lỗi→giữmọiảnhđãcó vàSTOP, không sửa nguồn.
+
+## 4. Nhà và nội thất — giữ phản hồi người dùng mở rõ
+
+Người dùng đã báo **cây/vật phụ trông xuyên nhà và nội thất tối không thấy**. Shot06 phải xem cột/mái/vậtphụ/táncây nối/chekhuất ra sao; spawn/gate ảnhkhông thay kiểmnhà. Nếu nhàkhông đủrõ thìUNVERIFIED.
+
+Existing Native10/helpers chỉ có routecổng, **chưa có nativehouse/interiorroute đã kiểm**. Không hứa vàođượcnhà trongpartnhỏ này. **Interiorreadability vẫnUNVERIFIED**, không đóng lỗi nhà từảnhngoài. Phần kế riêng MGL-HOUSE-NATIVE-ROUTE-01 cầnPRE: điWASDtheolốithật→publichouse-front prompt→E→quacửa/colliderthật→F soi nội thất/bànthờ/tree-vậtphụ. Không teleport/fakeopen/poseinjection. Root tựtiếp tục phần thiếu, không hỏi xácnhận người dùng chungchung.
+
+## 5. Agent xem ảnh và phân loại lỗi
+
+UserAGENTS02/12 yêu cầu capture gameplay+selfreview, mới hơn lệnh cũ khôngchụp. **05 phải mởtừngPNGgốc bằngimageviewer;Root cũngphải mởảnhthật**, không chỉ đọc report/metadata. Không gửi ảnh choClaude.
+
+Mỗiảnh ghi source/imageSHA,angle/inputstep,đãmởxem, vùngảnh/lỗi/severity/owner/expectedfix. Xem ink toàncảnh ởvùngđủsáng, celbậcphẳng, torchchủđạo nhưngbeam vẫn đọcđượcsubject, sepia→đen, aspect/outlinekhôngcắt/méo, tay/đèn khôngmất/xuyêncửa rõràng, cổng/xe/nhà/cây khôngchìm/xuyên/bồngbềnh thấyđược, tiếngViệt/UI khônglỗi. Không đòi nhìnthấyoutline trênvậtđen tuyệtđối, không lấy Fofftối làmcớ cho Fonđen.
+
+Kếtluận từngview: PASS_OBSERVED_VIEW / FAIL_P0_OR_P1 / UNVERIFIED. Khôngảnh/ảnhchưamở/subjectkhôngrõ→UNVERIFIED;05/Rootbấtđồng giữOPEN. KhôngwholegameVISPASS.
+
+TagEXISTING chỉ khi cóprioractualevidence đúngissuefingerprint; geometryunchanged không chứngminh hìnhảnhunchanged. Thiếu baselineảnh tươngứng→REGRESSION_UNDETERMINED. P0/P1 dùexisting/new vẫnblock visual/Gate; không dùng oldtorch/contactP1 đểchoqua. Giaođúngowner sửa, freeze/hashmới và chỉrecheckphầnbịảnhhưởng;QA05 không sửasource.
+
+## 6. Disposal và giới hạn bằng chứng
+
+Đọc ownerfactorytests/logs về disposeidempotence/resourceownership/initfailure/latecalls và mainstopwiring. Currentmain không publicUI đểgọistopinstance đangchạy;page.reload/page.close/menu không chứngminh stop→startGame GPU/listener100%. Vìvậy publiclifecycle smoke+browserclose chỉbắt lỗiobvious; **nativeGPU/listener100% UNPROVEN** nếuchưa có lifecycleobservability đượcPREriêng. Không cài counters/hooks/debugglobal hoặc sửaSOURCEFREEZE đểtriggerHMR. Mocktests không làGPUproof.
+
+## 7. Bằng chứng và kết thúc
+
+Bind51source files/inventory38+6E2Einputs+config/harness hashes trước/sauNative10, trước/saucapture/cuốicopy; SHA256/size/mtime_ns lossless. Drift→STOP/invalidate phầnliênquan, không bỏfilemới hoặc silent rebase. Lưu actualcommand/exits/UTC/monotonicwall, pass/fail/notrun, allconsole/requestfaults, healthheaders/hash, publicDOM/focus/inputledger, PNGpaths/hashes,05+Rootselfreview vàartifactindex/copyreadback. Không overwriteQA02 hoặc Native10 cũ. Không khẳngđịnh Windowsfile://offline từlocalhostdev.
+
+SaupartdùPASS,05formalSTOP vàRoot đọc raw/report trướcthaw. Không chạy lại Native10đãPASS chỉđểlấykếtquảcósẵn; không thaymethod/timeout/assertion/route ngoàiđềxuất màchưaPRElại. Khôngcutscene/media/posecomponent/visualGate acceptance trongpartnày.
+
+## Phụ lục — hash Native10 inputs giữ nguyên
+
+- `tests/e2e/ma-giau-lac/doors.spec.ts`: `129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97`
+- `tests/e2e/ma-giau-lac/first-slice.spec.ts`: `8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299`
+- `tests/e2e/ma-giau-lac/rendering.spec.ts`: `2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd`
+- `tests/e2e/ma-giau-lac/ui.spec.ts`: `5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a`
+- `tests/e2e/ma-giau-lac/test-support.ts`: `1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96`
+- `tests/e2e/ma-giau-lac/native-door-aim.ts`: `c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115`
+
+PROPOSAL ONLY: chưa browser/test/capture/readPixelsprobe mới. Root gửi đúngbản nàyClaudePRE;chỉsauPASS+ledger+GO mớithực hiện.
+
+ACTUAL QA CONFIG
+import { defineConfig } from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules/@playwright/test/index.mjs';
+export default defineConfig({ testDir: "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac", outputDir: '/tmp/mgl-isolated-qa-attempt3', timeout:45000, expect:{timeout:10000}, fullyParallel:false,workers:1,reporter:[['line']],use:{baseURL:'http://127.0.0.1:5174',browserName:'chromium',channel:'chrome',headless:true,viewport:{width:1280,height:800},screenshot:'off',trace:'off',video:'off'} });
+
+ACTUAL tests/e2e/ma-giau-lac/doors.spec.ts
+import { expect, test, readEarnedSave } from './test-support';
+import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+
+test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
+  await page.goto('/');
+  const mouseOrigin = await startWithNativeMouseOrigin(page);
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/04-door-approach.png' });
+
+  const openPrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openPrompt).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText('Giữ Q để hé cửa, nhấn E để mở.')).toBeVisible();
+
+  await page.keyboard.down('q');
+  await page.waitForTimeout(220);
+  await page.keyboard.press('e');
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+  await page.keyboard.up('q');
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
+  await page.keyboard.press('e');
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+
+  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
+  try {
+    await expect(closePrompt).toBeVisible();
+    await page.keyboard.press('e');
+    await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+    expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+  } finally {
+    await restoreAim();
+  }
+  await expect(openPrompt).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  await page.waitForTimeout(400);
+  await page.keyboard.down('q');
+  await page.keyboard.down('w');
+  await page.waitForTimeout(1700);
+  await page.keyboard.up('w');
+  await page.keyboard.up('q');
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+ACTUAL tests/e2e/ma-giau-lac/first-slice.spec.ts
+import { expect, test, readEarnedSave } from './test-support';
+
+test('starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'MA GIẤU — LẠC' })).toBeVisible();
+  await expect(page.getByText('TRẢI NGHIỆM NGOẠI TUYẾN')).toBeVisible();
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/01-menu.png' });
+  await page.getByRole('button', { name: 'Bắt đầu' }).click();
+
+  await expect(page.getByText('MỤC TIÊU HIỆN TẠI')).toBeVisible();
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe('CANVAS');
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/02-duong-vao-xom.png' });
+  await page.mouse.move(430, 410);
+  await page.mouse.move(760, 410, { steps: 15 });
+  await page.waitForTimeout(300);
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/03-nha-va-den-pin.png' });
+  await page.keyboard.press('w');
+  await page.keyboard.press('e');
+});
+
+test('does not offer a foreign legacy save as Continue', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('legacy-foreign-save-v1', JSON.stringify({
+      product: 'foreign-game', version: 1, checkpoint: { stage: 3 },
+    }));
+  });
+  await page.goto('/');
+
+  await expect(page.getByRole('button', { name: 'Tiếp tục' })).toBeDisabled();
+});
+
+for (const invalid of [
+  { name: 'malformed JSON', value: '{broken-save' },
+  { name: 'a foreign product under the current save key', value: JSON.stringify({ product: 'foreign-game', version: 1, state: {} }) },
+]) {
+  test(`rejects ${invalid.name} as Continue`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('ma-giau-lac-save-v1', value), invalid.value);
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Tiếp tục', exact: true })).toBeDisabled();
+  });
+}
+
+test('continues a gate state earned through real gameplay after reload', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ })).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  const earned = await readEarnedSave(page);
+  expect(earned.product).toBe('ma-giau-lac');
+  expect(earned.state.checkpoint).toBe('gate');
+
+  await page.reload();
+  const continueButton = page.getByRole('button', { name: 'Tiếp tục', exact: true });
+  await expect(continueButton).toBeEnabled();
+  await continueButton.click();
+  await expect(page.getByText('MỤC TIÊU HIỆN TẠI')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+ACTUAL tests/e2e/ma-giau-lac/rendering.spec.ts
+import { expect, test, sampleLitScene, settleRendering } from './test-support';
+
+test('renders the lit scene through successive viewport changes without framebuffer failures', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeFocused();
+  await page.keyboard.press('f');
+
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 960, height: 640 }, { width: 1920, height: 1080 }]) {
+    await page.setViewportSize(viewport);
+    await settleRendering(page);
+    await expect(page.getByText('MỤC TIÊU HIỆN TẠI')).toBeVisible();
+    await expect.poll(async () => {
+      const samples = await sampleLitScene(page);
+      return !samples.contextLost && samples.width > 0 && samples.height > 0
+        && samples.sampleCount === 32 && samples.peak >= 64 && samples.brightSamples >= 1;
+    }, { message: `Live lit WebGL samples at ${viewport.width}×${viewport.height}`, timeout: 5000 }).toBe(true);
+    const rect = await canvas.boundingBox();
+    expect(rect?.width).toBe(viewport.width);
+    expect(rect?.height).toBe(viewport.height);
+  }
+  expect(page.viewportSize()).toEqual({ width: 1920, height: 1080 });
+  await expect(canvas).toBeFocused();
+});
+
+test('F changes the actual lit scene and keyboard and mouse input remain usable', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await settleRendering(page);
+  const off = await sampleLitScene(page);
+  await page.keyboard.press('f');
+  await settleRendering(page);
+  const on = await sampleLitScene(page);
+  expect(on.contextLost).toBe(false);
+  expect(on.mean).toBeGreaterThan(off.mean + 5);
+  await page.keyboard.press('f');
+  await settleRendering(page);
+  const offAgain = await sampleLitScene(page);
+  expect(offAgain.mean).toBeLessThan(on.mean - 5);
+  await page.keyboard.press('f');
+
+  const locked = await page.evaluate(() => document.pointerLockElement?.tagName === 'CANVAS');
+  await page.mouse.move(640, 400);
+  if (!locked) await page.mouse.down();
+  await page.mouse.move(800, 400, { steps: 12 });
+  if (!locked) await page.mouse.up();
+  await page.keyboard.down('d');
+  await page.waitForTimeout(200);
+  await page.keyboard.up('d');
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect(page.getByText('MỤC TIÊU HIỆN TẠI')).toBeVisible();
+  expect((await sampleLitScene(page)).contextLost).toBe(false);
+});
+
+ACTUAL tests/e2e/ma-giau-lac/ui.spec.ts
+import type { Locator, Page } from '@playwright/test';
+import { expect, test, readEarnedSave, settleRendering } from './test-support';
+import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+
+async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+  const original = await button.elementHandle();
+  if (!original) throw new Error('Expected a real focused UI button');
+  try {
+    await settleRendering(page);
+    const frames = await original.evaluate(async node => {
+      const samples: { connected: boolean; focused: boolean }[] = [];
+      for (let frame = 0; frame < 12; frame++) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        samples.push({ connected: node.isConnected, focused: document.activeElement === node });
+      }
+      return samples;
+    });
+    expect(frames).toEqual(Array.from({ length: 12 }, () => ({ connected: true, focused: true })));
+    await expect(button).toBeFocused();
+  } finally {
+    await original.dispose();
+  }
+}
+
+test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
+  await page.goto('/');
+  const mouseOrigin = await startWithNativeMouseOrigin(page);
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+
+  const openButton = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openButton).toBeVisible();
+  await openButton.focus();
+  await expectStableFocusThroughFrames(page, openButton);
+  await page.keyboard.press('Enter');
+
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
+  await page.keyboard.press('e');
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+
+  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
+  try {
+    await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+  } finally {
+    await restoreAim();
+  }
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ })).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  const earned = await readEarnedSave(page);
+  expect(earned.product).toBe('ma-giau-lac');
+  expect(earned.state.checkpoint).toBe('gate');
+
+  await page.keyboard.press('Escape');
+  const paused = page.locator('[data-panel="paused"]');
+  await expect(paused).toBeVisible();
+  await expect(paused.getByRole('button', { name: 'Tiếp tục chơi', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const retryButton = paused.getByRole('button', { name: 'Chơi lại từ điểm kiểm tra', exact: true });
+  await expect(retryButton).toBeFocused();
+  await expectStableFocusThroughFrames(page, retryButton);
+  await page.keyboard.press('Enter');
+
+  await expect(paused).toBeHidden();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+  const retried = await readEarnedSave(page);
+  expect(retried.state.phase).toBe('playing');
+  expect(retried.state.checkpoint).toBe(earned.state.checkpoint);
+  expect(retried.state.clues).toEqual(earned.state.clues);
+  expect(retried.state.completedLandmarks).toEqual(earned.state.completedLandmarks);
+});
+
+ACTUAL tests/e2e/ma-giau-lac/test-support.ts
+import { expect, test as base, type Page } from '@playwright/test';
+
+const graphicsFailure = /GL_INVALID|INVALID_FRAMEBUFFER|framebuffer.*(?:incomplete|not complete|same size)|context (?:lost|creation failed)|WebGL: too many errors|cloneUniforms|Textures of render targets cannot be cloned/i;
+const graphicsWarning = /WebGL|GL Driver Message|THREE\./i;
+const harmlessGraphicsWarnings = [
+  /GL Driver Message.*GPU stall due to ReadPixels/i,
+  /Automatic fallback to software WebGL has been deprecated/i,
+];
+
+export const test = base.extend<{ runtimeFaults: string[] }>({
+  runtimeFaults: [async ({ page, baseURL }, use) => {
+    const faults: string[] = [];
+    const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
+    page.on('pageerror', error => faults.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      const text = message.text();
+      if (message.type() === 'error' || graphicsFailure.test(text)) {
+        faults.push(`console.${message.type()}: ${text}`);
+      } else if (message.type() === 'warning' && graphicsWarning.test(text)
+        && !harmlessGraphicsWarnings.some(pattern => pattern.test(text))) {
+        faults.push(`graphics warning: ${text}`);
+      }
+    });
+    page.on('requestfailed', request => faults.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== allowedOrigin) {
+        faults.push(`external request: ${url.href}`);
+      }
+    });
+    await use(faults);
+    expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+  }, { auto: true }],
+});
+
+export { expect };
+
+export async function settleRendering(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await page.waitForTimeout(200);
+}
+
+export async function sampleLitScene(page: Page) {
+  return page.locator('canvas').evaluate(async element => {
+    if (!(element instanceof HTMLCanvasElement)) throw new Error('Gameplay canvas missing');
+    const gl = element.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 context unavailable');
+    return new Promise<{ contextLost: boolean; width: number; height: number; mean: number; peak: number; brightSamples: number; sampleCount: number }>(resolve => {
+      requestAnimationFrame(() => {
+        const width = gl.drawingBufferWidth;
+        const height = gl.drawingBufferHeight;
+        let total = 0;
+        let peak = 0;
+        let brightSamples = 0;
+        let sampleCount = 0;
+        const pixel = new Uint8Array(4);
+        for (const y of [0.35, 0.43, 0.51, 0.59]) {
+          for (const x of [0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64]) {
+            gl.readPixels(Math.floor(width * x), Math.floor(height * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            const luma = pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722;
+            total += luma;
+            peak = Math.max(peak, luma);
+            brightSamples += Number(luma >= 64);
+            sampleCount++;
+          }
+        }
+        resolve({ contextLost: gl.isContextLost(), width, height, mean: total / sampleCount, peak, brightSamples, sampleCount });
+      });
+    });
+  });
+}
+
+export async function readEarnedSave(page: Page) {
+  return page.evaluate(() => {
+    const value = localStorage.getItem('ma-giau-lac-save-v1');
+    return value ? JSON.parse(value) : null;
+  });
+}
+
+ACTUAL tests/e2e/ma-giau-lac/native-door-aim.ts
+import { expect, type Page } from '@playwright/test';
+
+type MousePoint = { x: number; y: number };
+
+export async function startWithNativeMouseOrigin(page: Page): Promise<MousePoint> {
+  const start = page.getByRole('button', { name: 'Bắt đầu', exact: true });
+  await expect(start).toBeVisible();
+  await expect(start).toBeEnabled();
+  const bounds = await start.boundingBox();
+  if (!bounds) throw new Error('Start button has no public DOM bounding box');
+  const origin = {
+    x: Math.round(bounds.x + bounds.width / 2),
+    y: Math.round(bounds.y + bounds.height / 2),
+  };
+  await page.mouse.click(origin.x, origin.y);
+  return origin;
+}
+
+export async function aimAtOpenGateLeaf(page: Page, origin: MousePoint): Promise<() => Promise<void>> {
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect(closePrompt).toBeHidden();
+  const viewport = page.viewportSize();
+  if (!viewport || origin.x < 8 || origin.x >= viewport.width - 8
+    || origin.y < 8 || origin.y >= viewport.height - 8) {
+    throw new Error('Native mouse origin must be inside the fixed gameplay viewport');
+  }
+  const visited: MousePoint[] = [origin];
+  const move = async (point: MousePoint) => {
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Native aiming requires the real gameplay canvas pointer lock').toBe(true);
+    await page.mouse.move(point.x, point.y);
+    await page.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Pointer lock must remain active through native aiming').toBe(true);
+  };
+  const restore = async () => {
+    for (let index = visited.length - 2; index >= 0; index--) await move(visited[index]);
+    visited.length = 1;
+  };
+  try {
+    const maxSteps = Math.min(32, Math.floor((origin.x - 8) / 20));
+    for (let step = 1; step <= maxSteps; step++) {
+      const point = { x: origin.x - step * 20, y: origin.y };
+      await move(point);
+      visited.push(point);
+      if (await closePrompt.isVisible()) return restore;
+    }
+    throw new Error(`No real gate leaf action found within ${maxSteps} native mouse steps`);
+  } catch (error) {
+    await restore();
+    throw error;
+  }
+}

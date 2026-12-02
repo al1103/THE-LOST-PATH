@@ -56,6 +56,24 @@ src/ma-giau-lac/
 - Provided intro là đã bắt đầu cung cấp, không đã xem hết; Continue/Retry suppress cơ hội cũ, không giả receipt hoặc queue phim lịch sử. Replay chỉ nội dung đã mở, không quest credit. Chưa camera/timeline/input hold/AI/audio/actual spawn trong phần nền này.
 - Dependency phải một chiều: contracts → progress; intros có thể dùng progress; save có thể dùng progress/intros và adapter legacy state, không import ngược tạo vòng. Giữ core không DOM/Three.js/world/UI/audio/storage side effects. Shared consumers chỉ cập nhật sau bàn giao API/PRE riêng, đúng thứ tự owner và chưa activation trước dependencies/Gate.
 
+### 2.3. Chuẩn bị cửa tại ranh giới lượt chơi — A02/D03
+
+`GameWorld.prepareRunDoors?(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean` là capability bổ sung, chưa có caller trong main. D03 được giao triển khai riêng sau type handoff: prevalidate đủ hai cánh cổng và cửa nhà, rồi đặt ngay endpoint đóng/mở và đồng bộ matrix/Box3/actions trước input/render/save của lượt mới. `false` chỉ dùng trước mutation; lỗi native sau khi commit bắt đầu phải throw và caller không tiếp tục world có thể đã đổi một phần. Không đổi `update(0)` thành bước reset, không gọi preparation trong replay/frame/pause/skip. Chưa có implementation/native evidence thì không coi optional method là readiness đã đạt.
+
+### 2.4. Pipeline render dùng chung — Renderer01
+
+`core/render-pipeline.ts` giữ một implementation renderer/normal-depth/ink-sepia; main dùng cùng factory. Đây là module render phụ thuộc Three, không làm các reducer thuần phụ thuộc ngược vào world/UI/audio. Mỗi frame normal và beauty dùng cùng camera; near/far, aspect và kích thước target đồng bộ. Shader/settings đã di chuyển nguyên byte, không thay mỹ thuật hoặc kích hoạt cutscene.
+
+Factory sở hữu renderer/targets/material/pass/timer, mượn scene/camera/canvas; dispose không thu hồi world hoặc DOM của caller. Optional readback đọc canvas cuối ngay sau composer trong cùng stack, không đọc composer.readBuffer thay ảnh cuối hoặc bật preserveDrawingBuffer. Readback lỗi làm instance faulted; mocks kiểm orchestration, không thay realGPU/ảnh gameplay hoặc nghiệm thu thị giác.
+
+### 2.5. Cơ chế media mở đầu — B06, bundle mặc định chưa có
+
+`GameAudio.opening?` là capability bổ sung với `getTimeline/prepare/arm/sample/cancel`. `audio/opening.ts` dùng private bridge vào đúng AudioContext/cue bus của game; không nhận URL, context hoặc buffer tùy ý từ main. Bundle production tại `audio/opening-bundle.ts` hiện **null**: timeline null và prepare unavailable, không tạo context để giả readiness, không có thoại/caption hoặc opening được kích hoạt. B0/B1 còn chưa audition và chưa được chọn.
+
+Deadline/gesture dùng `performance.now()` theo ms; epoch/lịch bốn clip/elapsed dùng cùng `AudioContext.currentTime` theo giây. Một native pipeline có thể chưa settle sau hủy; public result/timeout và quyền chơi tiếp độc lập, không queue/retry tự động hoặc tạo graph thay thế. Hủy giữ giới hạn tài nguyên và chặn callback muộn. MainC02 còn phải ghép recovery/Resume, generation, camera/input/restore và arm→core-ready; capability hoặc unit fixtures không thay chứng cứ tích hợp.
+
+DSP/gain/bed/cap ngoài opening giữ nguyên;16 oneshot legacy+3bed hoặc4media+3bed là hai chế độ loại trừ. Pause hủy media đang phát trước cached early-return. Dispose/clearGraph invalidates worker/cache và thu hồi node ứng dụng; không tuyên bố hard-cancel native promises. Bộ kiểm cơ chế đã728/728 toàn dự án; chưa auditory/nativeWindows/file://, asset promotion, film hoặc Gate acceptance.
+
 ## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
 
 | Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |

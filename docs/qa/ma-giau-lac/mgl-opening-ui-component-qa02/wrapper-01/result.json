@@ -1,0 +1,19 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-opening-ui-component-qa02.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/03-root-run-binding.json"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T05:06:52.834513+00:00",
+  "endUTC": "2026-12-02T05:06:57.919875+00:00",
+  "wallSeconds": 5.0879689999856055,
+  "actualNodeExitCode": 1,
+  "wrapperDeadlineExpired": false,
+  "wrapperDeadlineSeconds": 660,
+  "runCount": 1,
+  "reruns": 0,
+  "harnessSHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+  "before49MetadataInventory36Matched": true,
+  "after49MetadataInventory36Matched": true
+}

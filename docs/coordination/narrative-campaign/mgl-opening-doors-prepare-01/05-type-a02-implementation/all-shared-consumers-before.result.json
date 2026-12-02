@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "GameWorld|DoorId|DoorState|prepareRunDoors",
+    "src",
+    "tests"
+  ],
+  "exitCode": 0
+}

@@ -1,0 +1,7 @@
+{
+  "builderExit": 0,
+  "syntaxCheckExit": 0,
+  "syntaxCommand": "node --check /tmp/mgl-opening-ui-component-qa02.mjs",
+  "browserRunCount": 0,
+  "httpProbeCount": 0
+}

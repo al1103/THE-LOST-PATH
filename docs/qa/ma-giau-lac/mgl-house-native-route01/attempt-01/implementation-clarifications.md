@@ -1,0 +1,11 @@
+# Làm rõ trước GO — HOUSE-NATIVE-ROUTE01
+
+00, 2026-12-02T07:14:28.649453+00:00
+
+Review thực tế PASS cho phương pháp, CLIExit0/44.173s,07:09:37–07:10:21UTC. Đề xuất9d7698de… giữ nguyên route/input/budgets/framing/acceptance. **Chưa GO browser** vì06 đang sửa audio; phải nhận STOP, manifest mới và guard mới trước run.
+
+1. I0/I1 là cùng commanded location/heading, không đo exact6DoF; còn easing/flicker. Có lệch framing/vertical thấy được thì **UNVERIFIED cho hiệu ứng F riêng biệt**, không quy toàn bộ khác biệt cho F. Vẫn đánh giá readability riêng từng ảnh nếu đủ subject; không gọi đây photometry cô lập.
+2. Các pulse là intended hold durations, không displacement đo thật; không giả position/heading đã được phục hồi sau chuỗi cân bằng, vì fps/collider có thể khác. Đạt publicprompt mới tiếp; input không chứng minh đã đi vào nhà. D400 bị chặn hoặc ảnh không chứng minh off-axis room thì ENTRY_UNVERIFIED. Không thêm read/injectprivatepose để cứu.
+3. Review nhầm gitM với drift kể từFreeze11. Main/world/doors là delta **được00 ủy quyền từ trước Freeze11** (Renderer01 và D03), không phải B06 và không mở rộng audio lease. Nguồn chuẩn là manifestFreeze11 gồm từng SHA, không gitHEAD sạch.00 vừa so chín protected runtimefiles với per-fileSHA của manifest: bytekhớp; bằng chứng02-protected-baseline-check.json. Không xác nhận sai rằng world/main là B06delta. Trước GO kiểm lại toàn bộ protected/E2E/config và actual newmanifest: ngoài đúng contracts+5audio paths đã được giao thì STOP/PRE lại, không chỉ chạyNative10. Không wildcard audio.
+4. Severity theo QUALITY-GATES hiện hành và phản hồi người dùng: cây/lá/ụ rơm đâm qua vách/mái rõ, hoặc vật/kiến trúc trông sai tiếp xúc nghiêm trọng là lỗi hình học/thị giác cần03 xử lý, có thểP1 theo mức quan sát; phân biệt projected silhouette với penetration thật và neo có chủ ý. P0/P1 nhìn thấy vẫn chặn dù view thiếu; không hạ thànhUNVERIFIED để giấu lỗi. Chưa thấy vật không được tự gán severity.
+5. Giữ7PNG planned/trần8 gồm tốiđa1diagnosticlỗi đầu, public/nativeinputs vàhai freshcontexts; không ảnh bổ sung ngoài route. Nếu nguồnB06 thay đổi thì một Native10 trênnewfreeze trước capture; không lấy PASSFreeze11 làm PASSnewsource. KhôngảnhClaude.

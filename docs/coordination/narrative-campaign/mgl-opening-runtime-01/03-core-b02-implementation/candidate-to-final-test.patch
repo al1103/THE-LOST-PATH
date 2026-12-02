@@ -1,0 +1,11 @@
+--- /tmp/mgl-opening-core01-candidate/core/opening.test.ts
++++ /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/opening.test.ts
+@@ -148,7 +148,7 @@
+     expect(result.ok).toBe(true);
+     if (!result.ok) throw new Error('Expected valid fixture');
+     expect(result.plan.durationSeconds).toBe(duration);
+-    expect(result.plan === raw).toBe(false); expect(result.plan.shots === raw.shots).toBe(false); expect(result.plan.cues === raw.cues).toBe(false);
++    expect(Object.is(result.plan, raw)).toBe(false); expect(Object.is(result.plan.shots, raw.shots)).toBe(false); expect(Object.is(result.plan.cues, raw.cues)).toBe(false);
+     for (let i = 0; i < 3; i++) {
+       expect(result.plan.shots[i] === raw.shots[i]).toBe(false); expect(result.plan.cues[i] === raw.cues[i]).toBe(false);
+     }

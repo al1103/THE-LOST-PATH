@@ -1,0 +1,15 @@
+{
+  "UTC": "2026-12-02T05:01:44.486415+00:00",
+  "scanCommand": [
+    "/bin/ps",
+    "-axo",
+    "pid=,ppid=,etime=,command="
+  ],
+  "processScanExitCode": 0,
+  "matchingGenerationProcesses": [],
+  "completedToolSession": 23554,
+  "completionChunk": "63b862",
+  "generationOwnerPID": 51862,
+  "generationChildPID": 51871,
+  "generationFullyWaited": true
+}

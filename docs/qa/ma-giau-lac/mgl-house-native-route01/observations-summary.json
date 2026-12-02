@@ -1,0 +1,59 @@
+{
+  "native10Passed": 10,
+  "native10Failed": 0,
+  "native10NodeExitCode": 0,
+  "houseNodeExitCode": 0,
+  "houseBrowserRuns": 1,
+  "freshJourneys": [
+    {
+      "name": "B-exterior",
+      "startUTC": "2026-12-02T07:33:00.061Z",
+      "startMono": "537067810429833",
+      "status": "CAPTURED_PENDING_VISUAL_REVIEW",
+      "endUTC": "2026-12-02T07:33:23.873Z",
+      "wallSeconds": 23.811649667
+    },
+    {
+      "name": "A-interior",
+      "startUTC": "2026-12-02T07:33:23.992Z",
+      "startMono": "537091741535041",
+      "status": "CAPTURED_PENDING_VISUAL_REVIEW",
+      "endUTC": "2026-12-02T07:33:36.158Z",
+      "wallSeconds": 12.165575167
+    }
+  ],
+  "imageCount": 7,
+  "diagnosticCount": 0,
+  "alignmentPulseCount": 0,
+  "faultCount": 0,
+  "consoleTypes": {
+    "debug": 4
+  },
+  "pairKeyPresses": [
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:34.588Z",
+      "key": "f",
+      "expectedTorch": false,
+      "pair": "I0"
+    },
+    {
+      "kind": "key-press",
+      "journey": "A-interior",
+      "utc": "2026-12-02T07:33:35.375Z",
+      "key": "f",
+      "expectedTorch": true,
+      "pair": "I1",
+      "noMovementInputSinceI0": true
+    }
+  ],
+  "allImagesOpenedBy05": true,
+  "entryStatus05": "VISUALLY_OBSERVED",
+  "houseJunction": "UNVERIFIED",
+  "interiorReadability": "OPEN",
+  "isolatedFEffect": "UNVERIFIED",
+  "rootMessageAcknowledgedOpeningAll7Images": true,
+  "rootWrittenReview": "PENDING_00_SEPARATE_DOCUMENT",
+  "nativeGPUListenerDisposal100Percent": "UNPROVEN"
+}

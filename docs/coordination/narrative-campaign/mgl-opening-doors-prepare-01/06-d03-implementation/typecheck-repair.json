@@ -1,0 +1,5 @@
+{
+  "beforeSHA": "755bfadc2e8a225ce9be2eadd6e4c752ae9aca3a1afdd549a5f0d70aadd80e8c",
+  "afterSHA": "b54357415bb8e14cb1263efd9507550763b4b4879291a7574c0184a9fceaea6a",
+  "change": "Test-only Object.values spy uses structural DoorRuntime type predicate for captured real gate wrapper; no runtime changes/assertion relaxation."
+}

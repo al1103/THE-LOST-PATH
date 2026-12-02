@@ -1,0 +1,20 @@
+{
+  "commandArgv": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=/tmp/mgl-isolated-qa.config.ts",
+    "--workers=1",
+    "--retries=0",
+    "--max-failures=1",
+    "--output=/tmp/mgl-renderer-native-regression-capture01/native10"
+  ],
+  "envOverrides": {
+    "MGL_SKIP_SCREENSHOTS": "1"
+  },
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T06:45:01.781808+00:00",
+  "runCount": 1,
+  "retries": 0,
+  "installedChromeVersion": "158.0.8127.89"
+}

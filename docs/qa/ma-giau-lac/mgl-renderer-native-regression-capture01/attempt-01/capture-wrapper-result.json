@@ -1,0 +1,14 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-renderer-native-capture01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T06:49:33.774617+00:00",
+  "endUTC": "2026-12-02T06:49:44.434490+00:00",
+  "wallSeconds": 10.663852707948536,
+  "actualNodeExitCode": 0,
+  "captureRunCount": 1,
+  "retries": 0,
+  "after51MetadataInventory38Matched": true
+}

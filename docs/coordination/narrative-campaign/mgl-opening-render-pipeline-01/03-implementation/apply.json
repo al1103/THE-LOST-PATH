@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-02T05:15:52.156163+00:00",
+  "paths": [
+    "src/ma-giau-lac/core/render-pipeline.ts",
+    "src/ma-giau-lac/core/render-pipeline.test.ts",
+    "src/ma-giau-lac/main.ts"
+  ],
+  "candidateExactApplied": true
+}

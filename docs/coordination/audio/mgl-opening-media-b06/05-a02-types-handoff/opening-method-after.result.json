@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "OpeningMedia|readonly opening",
+    "src",
+    "tests"
+  ],
+  "exitCode": 0
+}

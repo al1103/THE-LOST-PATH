@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { createDoor } from './doors';
 import { createWorld } from './index';
 
-function makeDoor() {
+function makeDoor(swingDirection: 1 | -1 = 1) {
   const parent = new THREE.Group();
   const colliders: THREE.Box3[] = [];
   const occluders: THREE.Object3D[] = [];
@@ -14,7 +14,7 @@ function makeDoor() {
     width: 1.6,
     height: 2,
     thickness: 0.12,
-    swingDirection: 1,
+    swingDirection,
     hinge: 'left',
     material: new THREE.MeshStandardMaterial({ color: 0x4b2818 }),
     handleMaterial: new THREE.MeshStandardMaterial({ color: 0x9a7844 }),
@@ -192,5 +192,105 @@ describe('reusable physical door', () => {
     expect(colliders).not.toContain(door.collider);
     expect(occluders).not.toContain(door.leaf);
     expect(disposals.every(dispose => dispose.mock.calls.length === 1)).toBe(true);
+  });
+});
+
+
+describe('explicit run-boundary door preparation', () => {
+  const pose = (door: ReturnType<typeof createDoor>) => [
+    door.group.rotation.y, ...door.group.quaternion.toArray(), ...door.group.matrix.elements,
+    ...door.group.matrixWorld.elements, ...door.leaf.matrix.elements, ...door.leaf.matrixWorld.elements,
+    ...door.collider.min.toArray(), ...door.collider.max.toArray(),
+  ];
+  const sameBits = (a: number[], b: number[]) => {
+    expect(a.length).toBe(b.length);
+    a.forEach((n, i) => expect(Object.is(n, b[i])).toBe(true));
+  };
+
+  it.each([1, -1] as const)('prepares exact endpoints from cold, peek, open and mid-angle poses for swing %s', sign => {
+    const { door, colliders, occluders } = makeDoor(sign);
+    const collider = door.collider, min = collider.min, max = collider.max;
+    const cs = [...colliders], os = [...occluders];
+    try {
+      for (const from of [0, -0, sign * .4, sign * Math.PI / 10, sign * Math.PI / 2, sign * .5e-6]) {
+        for (const open of [false, true]) {
+          door.group.rotation.y = from;
+          door.update(false, false, 0);
+          const before = pose(door);
+          expect(door.canPrepareRunPose(open)).toBe(true);
+          sameBits(pose(door), before);
+          door.prepareRunPose(open);
+          expect(Object.is(door.group.rotation.y, THREE.MathUtils.degToRad((open ? 90 : 0) * sign))).toBe(true);
+          expect(door.collider).toBe(collider);
+          expect(door.collider.min).toBe(min);
+          expect(door.collider.max).toBe(max);
+          expect(door.collider.equals(new THREE.Box3().setFromObject(door.leaf))).toBe(true);
+          expect(colliders).toEqual(cs);
+          expect(occluders).toEqual(os);
+          expect(occluders.filter(o => o === door.leaf)).toHaveLength(1);
+          const prepared = pose(door);
+          for (let i = 0; i < 100; i++) door.prepareRunPose(open);
+          sameBits(pose(door), prepared);
+        }
+      }
+    } finally { door.dispose(); }
+  });
+
+  it.each(['disposed', 'detached-group', 'detached-panel', 'collider-missing', 'occluder-missing', 'collider-duplicate', 'occluder-duplicate', 'bounds-null', 'bounds-empty', 'bounds-degenerate', 'bounds-nonfinite', 'position-empty', 'nonfinite-transform', 'manual-matrix', 'wrong-leaf'] as const)('rejects %s without a query or direct-misuse mutation', defect => {
+    const { parent, door, colliders, occluders } = makeDoor();
+    const geometry = door.leaf.geometry, savedBounds = geometry.boundingBox, savedPosition = geometry.getAttribute('position'), leaf = door.leaf;
+    try {
+      door.group.rotation.y = .4;
+      door.update(false, false, 0);
+      if (defect === 'disposed') door.dispose();
+      if (defect === 'detached-group') parent.remove(door.group);
+      if (defect === 'detached-panel') door.leaf.removeFromParent();
+      if (defect === 'collider-missing') colliders.splice(colliders.indexOf(door.collider), 1);
+      if (defect === 'occluder-missing') occluders.splice(occluders.indexOf(door.leaf), 1);
+      if (defect === 'collider-duplicate') colliders.push(door.collider);
+      if (defect === 'occluder-duplicate') occluders.push(door.leaf);
+      if (defect === 'bounds-null') geometry.boundingBox = null;
+      if (defect === 'bounds-empty') geometry.boundingBox = new THREE.Box3();
+      if (defect === 'bounds-degenerate') geometry.boundingBox = new THREE.Box3(new THREE.Vector3(), new THREE.Vector3());
+      if (defect === 'bounds-nonfinite') geometry.boundingBox!.max.x = Infinity;
+      if (defect === 'position-empty') geometry.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+      if (defect === 'nonfinite-transform') door.group.position.z = NaN;
+      if (defect === 'manual-matrix') door.group.matrixAutoUpdate = false;
+      if (defect === 'wrong-leaf') door.leaf = new THREE.Mesh();
+      const before = pose(door);
+      expect(door.canPrepareRunPose(false)).toBe(false);
+      sameBits(pose(door), before);
+      expect(() => door.prepareRunPose(false)).toThrow();
+      sameBits(pose(door), before);
+    } finally {
+      door.leaf = leaf;
+      geometry.boundingBox = savedBounds;
+      geometry.setAttribute('position', savedPosition);
+      door.dispose();
+    }
+  });
+
+  it('requires a boolean and preserves the update-only pause semantics after preparation', () => {
+    const { door } = makeDoor(-1);
+    try {
+      for (const value of [null, 0, 1, 'false', undefined]) {
+        const before = pose(door);
+        expect(door.canPrepareRunPose(value as never)).toBe(false);
+        expect(() => door.prepareRunPose(value as never)).toThrow();
+        sameBits(pose(door), before);
+      }
+      door.prepareRunPose(true);
+      for (const angle of [-0, -.4, -Math.PI / 10, -Math.PI / 2 + .5e-6]) {
+        door.group.rotation.y = angle;
+        door.update(false, false, 0);
+        const before = pose(door);
+        for (const dt of [0, -0, -.05, NaN, Infinity, -Infinity]) {
+          for (const [open, peek] of [[false, false], [false, true], [true, false], [true, true]]) {
+            door.update(open, peek, dt);
+            sameBits(pose(door), before);
+          }
+        }
+      }
+    } finally { door.dispose(); }
   });
 });

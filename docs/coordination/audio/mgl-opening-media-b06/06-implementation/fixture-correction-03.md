@@ -1,0 +1,1 @@
+First boundary run03 Exit1 kept. Duration fixture799frames was one sample from expected800, within approved <=2decoded samples, so runtime ready was correct. Changed invalid fixture to797 (3sample difference) and added valid798..802 equality/boundary cases. Did not relax runtime tolerance or production validation. 49 unrelated source metadata remain stable.

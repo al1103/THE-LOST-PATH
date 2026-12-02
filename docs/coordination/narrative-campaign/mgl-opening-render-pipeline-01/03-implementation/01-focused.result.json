@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/core/render-pipeline.test.ts"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T05:15:52.187742+00:00",
+  "endUTC": "2026-12-02T05:15:52.887489+00:00",
+  "wallSeconds": 0.6994953330140561,
+  "exitCode": 0
+}

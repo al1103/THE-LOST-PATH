@@ -1,0 +1,13 @@
+{
+  "modified": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/contracts.ts"
+  ],
+  "added": [
+    "src/ma-giau-lac/audio/opening-bundle.ts",
+    "src/ma-giau-lac/audio/opening.test.ts",
+    "src/ma-giau-lac/audio/opening.ts"
+  ],
+  "allOther48ProtectedPathsByteExact": true
+}

@@ -1,0 +1,9 @@
+{
+  "originalHarnessSHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+  "newHarnessSHA256": "8ca45563ddf304d943e04fb9ab4e8969ac9578a962515b08cc1c6fa99ce98ed0",
+  "exactTwoLiteralMetadataChanges": true,
+  "caseBlockSHA256": "fed71d29c6ff2598043161d1c468ba24b896edd94c026f157c7d4c2199b3f67b",
+  "fixtureHelperBlockSHA256": "a1b8534dd3c87b7fb7b1cac6058032a2601b42727e93fc962b0ecb2039f58539",
+  "syntaxCheckExitCode": 0,
+  "browserRunCountBeforeLaunch": 0
+}

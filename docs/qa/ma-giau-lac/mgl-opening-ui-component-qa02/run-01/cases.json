@@ -1,0 +1,29 @@
+[
+  {
+    "id": "R01",
+    "description": "false before presentation and after menu/paused without presentation",
+    "status": "failed",
+    "startUTC": "2026-12-02T05:06:57.143Z",
+    "endUTC": "2026-12-02T05:06:57.838Z",
+    "wallSeconds": 0.694998042,
+    "values": [],
+    "faults": [
+      {
+        "kind": "requestfailed",
+        "url": "http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html",
+        "failure": {
+          "errorText": "net::ERR_CONNECTION_REFUSED"
+        }
+      }
+    ],
+    "requests": [
+      "http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html"
+    ],
+    "websockets": [],
+    "error": {
+      "name": "Error",
+      "message": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html\", waiting until \"load\"\u001b[22m\n\n    at /private/tmp/mgl-opening-ui-component-qa02.mjs:136:31"
+    }
+  }
+]

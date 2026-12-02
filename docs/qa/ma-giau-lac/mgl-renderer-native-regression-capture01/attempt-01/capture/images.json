@@ -1,0 +1,224 @@
+[
+  {
+    "name": "01-spawn-f-off.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/01-spawn-f-off.png",
+    "sha256": "59700bc80ddd4a1e17c7b6a5dd353673a24dca97072e3f9524d9a229181bfc93",
+    "bytes": 91687,
+    "utc": "2026-12-02T06:49:36.133Z",
+    "requiredSubjects": [
+      "spawn eye-level road/gate context",
+      "visible viewmodel if in frame"
+    ],
+    "expectedTorchFromNativeInputLedger": false,
+    "stepIndex": 2,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  },
+  {
+    "name": "02-spawn-f-on.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/02-spawn-f-on.png",
+    "sha256": "1328d7b5affdec09a795a9f59f29ed476e6115035c63c29b89ffb51fc032f6cf",
+    "bytes": 95690,
+    "utc": "2026-12-02T06:49:36.463Z",
+    "requiredSubjects": [
+      "spawn lit scene",
+      "viewmodel and flashlight beam"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 4,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  },
+  {
+    "name": "03-gate-cart-f-on.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/03-gate-cart-f-on.png",
+    "sha256": "49b89f67295290bd2bab598c2abe825af4d5222bd98f1ce14837c8aa52563b6b",
+    "bytes": 124829,
+    "utc": "2026-12-02T06:49:38.949Z",
+    "requiredSubjects": [
+      "closed bamboo gate",
+      "broken wooden handcart"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 8,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  },
+  {
+    "name": "04-gate-peek-f-on.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/04-gate-peek-f-on.png",
+    "sha256": "df1844cb548ab8054a292a1329da8320eb1f4759e96844a01459e9c252f0b024",
+    "bytes": 126364,
+    "utc": "2026-12-02T06:49:39.467Z",
+    "requiredSubjects": [
+      "gate peek gap and leaf",
+      "viewmodel near gate"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 10,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  },
+  {
+    "name": "05-gate-open-leaf-f-on.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/05-gate-open-leaf-f-on.png",
+    "sha256": "4554d7109021bfcf898aa0f16d7301c617de864f29dc1dd5295ca9627df84307",
+    "bytes": 98752,
+    "utc": "2026-12-02T06:49:40.513Z",
+    "requiredSubjects": [
+      "open bamboo gate leaf and hinge",
+      "viewmodel by opened gate"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 28,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  },
+  {
+    "name": "06-house-exterior-f-on.png",
+    "path": "/tmp/mgl-renderer-native-regression-capture01/capture/images/06-house-exterior-f-on.png",
+    "sha256": "33bd17467a8a6320a47b908bd6e1e3c2eb7c21fb295392e4176e421183282e63",
+    "bytes": 118575,
+    "utc": "2026-12-02T06:49:44.249Z",
+    "requiredSubjects": [
+      "house exterior columns/roof",
+      "tree or secondary prop junction with house"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 67,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    }
+  }
+]

@@ -1,0 +1,357 @@
+[
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/01-focused.result.json",
+    "sha256": "347da83936e158d3f4058f8ebf93d14d916d808eeb3ddc3078408a02834d8f2d",
+    "size": 357
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/01-focused.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/01-focused.stdout.log",
+    "sha256": "0f918ddc4571e21469ac116973683061a252aafa7ca13f86e790707c44b17541",
+    "size": 365
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/02-typecheck.result.json",
+    "sha256": "b39a747aff58182038d981b90291850c30af9a2d98b0b28f65846de0d06c721c",
+    "size": 276
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/02-typecheck.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/02-typecheck.stdout.log",
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+    "size": 76
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/03-focused-boundaries.result.json",
+    "sha256": "89dcbade3b1c4ca2b408b037e8481c9405c6992ae57a0305e46029afe28acfcb",
+    "size": 357
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/03-focused-boundaries.stderr.log",
+    "sha256": "8d0aeb01e903774dec5a0c3aae03a37d45d621e83d9b57de75a039c3405d5d52",
+    "size": 846
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/03-focused-boundaries.stdout.log",
+    "sha256": "27ea5ab6b4c6cffe406a99db2475a357d9cc04f62722b0fad7c5a00f2e87baf5",
+    "size": 604
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/04-focused-corrected.result.json",
+    "sha256": "647263920683f0463288ddf695693a6f9d33626d7514bd16741174a35eeb0507",
+    "size": 357
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/04-focused-corrected.stderr.log",
+    "sha256": "d3303979123319f7f0f96204685ee91cb5203a0c834d0815953221f4c3fb17d3",
+    "size": 1096
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/04-focused-corrected.stdout.log",
+    "sha256": "9616b3295884494a30bc4fe3219981cc16f3a2d0ba422dcfa8410b16fae83099",
+    "size": 706
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/05-focused-frame-fix.result.json",
+    "sha256": "49988c2852fc83ffd2cc472481d646a8778efd35966f802fc8d18a9aa16e0d4a",
+    "size": 357
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/05-focused-frame-fix.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/05-focused-frame-fix.stdout.log",
+    "sha256": "d596aafb7c0d2470e3a3ea4832e705226d42c686648c54205bfb0d3ac4b0b981",
+    "size": 365
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/06-typecheck-final.result.json",
+    "sha256": "4c0c78b79b644d1e99ec6de99bfc3d3403b1f7e1ce19d0b3c5d386bcd7ad74b8",
+    "size": 276
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/06-typecheck-final.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/06-typecheck-final.stdout.log",
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+    "size": 76
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/07-full-typecheck.result.json",
+    "sha256": "cf664bd8fd591d816835d466df8cf52aa166ed0f68b5ee6ee7bbfc0e79a84b12",
+    "size": 276
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/07-full-typecheck.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/07-full-typecheck.stdout.log",
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+    "size": 76
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/08-full-tests.result.json",
+    "sha256": "77e7d5e244a3fc44825216eb87b64b0e9c28621e5e24e1a92e296c6f861d387d",
+    "size": 259
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/08-full-tests.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/08-full-tests.stdout.log",
+    "sha256": "432117d579d5a21285a2e12ed5c89b708b4b6f76933c62ab46e605e0bfa37630",
+    "size": 282
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/09-ui.result.json",
+    "sha256": "094439256156a72af741448128096262cf396ff7f1c23bee5b02587c3d658056",
+    "size": 288
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/09-ui.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/09-ui.stdout.log",
+    "sha256": "f158b688f99fcd38269e71223c7c103353fe253e7d5c50161d9c30a0c4200d0f",
+    "size": 162
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/10-diff.result.json",
+    "sha256": "23079f39ace5f73d79ae48a700e3f7a87f6764f01a6c9870b158b8c5cdb6bf42",
+    "size": 276
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/10-diff.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/10-diff.stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/11-lifecycle-focus.result.json",
+    "sha256": "f5b026895ceb278dc19849712edea5d207592e33dece47e7c80e901f70c64acf",
+    "size": 356
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/11-lifecycle-focus.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/11-lifecycle-focus.stdout.log",
+    "sha256": "39d65642e06add2cae95b51297e70e4e75d7eff24c6a4c578d036e6d24d069f7",
+    "size": 365
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/12-lifecycle-typecheck.result.json",
+    "sha256": "919d9550eb6a4b24db8250dbe0bfedf0b11f253dfd8dd937cf6ae6dcffc5bd83",
+    "size": 275
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/12-lifecycle-typecheck.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/12-lifecycle-typecheck.stdout.log",
+    "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632",
+    "size": 76
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/13-lifecycle-full.result.json",
+    "sha256": "dc930708a285395bf281619e6a5de17d8ec6fe078586eafda0390b8dd3f01db9",
+    "size": 259
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/13-lifecycle-full.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/13-lifecycle-full.stdout.log",
+    "sha256": "e0a2d92521151ea0cf62c5eb1822b5c1921e5aebbafaaaf4e061b2b9478ff66f",
+    "size": 282
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/14-lifecycle-ui.result.json",
+    "sha256": "374dc3093106e79079f77803b0f3b627a0062e93f65693cad4128bba98cffc39",
+    "size": 288
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/14-lifecycle-ui.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/14-lifecycle-ui.stdout.log",
+    "sha256": "f158b688f99fcd38269e71223c7c103353fe253e7d5c50161d9c30a0c4200d0f",
+    "size": 162
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/15-lifecycle-diff.result.json",
+    "sha256": "8bdb7055716cebaa8e2d0af9db0316bc60f9a08c0091e09bba14111becfb73ed",
+    "size": 275
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/15-lifecycle-diff.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/15-lifecycle-diff.stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/HANDOFF.md",
+    "sha256": "7fcfacd868eeb76b15ea7deef9755c578dffae01da9d4a199dbcaf53ff21b564",
+    "size": 6851
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/PLAN.md",
+    "sha256": "d8bd8c1352dc4246676036580d0b76d85cf6c0811c3e60b4d48294b433be2ee1",
+    "size": 1318
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/all-consumers-after.log",
+    "sha256": "dad772b73dffc96a6ff8039a907c07fa37d2945af3ec6c1800a2ebce0fb5e00d",
+    "size": 7789
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/artifact-hashes.json",
+    "sha256": "3b2be81fff86a615115d3db725be60a989be85bdc4611caba9d909a31cba64f0",
+    "size": 11100
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio/audio.test.ts",
+    "sha256": "49b58258b9128dc8f40c8f83bd3c253302b9d62489c5b0fd0095fbb4a47f02ea",
+    "size": 33825
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio/index.ts",
+    "sha256": "7c59b344f6b000a6939bef3bc8f285ece40e81ac6a00c4236d11028af8f91a73",
+    "size": 18088
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio/opening-bundle.ts",
+    "sha256": "f571a296eda479ab55a89ebf8f208852e317c9d270c7a660d24e717c44342a05",
+    "size": 122
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio/opening.test.ts",
+    "sha256": "5962c8003f2d82b2902961ac7c983a3047937ef22c3da9be226b948608cee97f",
+    "size": 21278
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio/opening.ts",
+    "sha256": "ea620e5ecc34ee2635f886a339ababf69ef0bf6eed818d577ac12f8aca772ac9",
+    "size": 17276
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/audio.test.ts.before",
+    "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6",
+    "size": 32353
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/b06-exact.patch",
+    "sha256": "47f4e32a56885761b59ed6de91f084bd4c7dfb49271aaa1ecb64b1f4cb3c5d5c",
+    "size": 52376
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/before-guard.json",
+    "sha256": "0fdf8aff82ab302250726e83fea0bdc7a4784d1fa141a5e28b8eaa4180edb50b",
+    "size": 11904
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/boundary-fix-04.md",
+    "sha256": "55f8a99f905036b230d786651515b640f52c1737843c4d128494ed9469414d0a",
+    "size": 327
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final/audio/audio.test.ts",
+    "sha256": "49b58258b9128dc8f40c8f83bd3c253302b9d62489c5b0fd0095fbb4a47f02ea",
+    "size": 33825
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final/audio/index.ts",
+    "sha256": "7c59b344f6b000a6939bef3bc8f285ece40e81ac6a00c4236d11028af8f91a73",
+    "size": 18088
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final/audio/opening-bundle.ts",
+    "sha256": "f571a296eda479ab55a89ebf8f208852e317c9d270c7a660d24e717c44342a05",
+    "size": 122
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final/audio/opening.test.ts",
+    "sha256": "33ea696dfdd4117837b308bffcd298cfed78aed40ab6f3743ecd2c1b900999b3",
+    "size": 28280
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final/audio/opening.ts",
+    "sha256": "c6c356787889b724d6cf4c8b6f3819a58c5dff5d7fda525305dcf208dce5841f",
+    "size": 17918
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/final-manifest.json",
+    "sha256": "6fc47ee440e2726a31fad5f65fa976ad3b76fa3cf34daf39a373044c9cb217ec",
+    "size": 19456
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/fixture-correction-03.md",
+    "sha256": "057680fb2d40bdf244b0562aa839b72962bbef9d0da1618a41b49d0c27f99726",
+    "size": 360
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/git-diff-final.log",
+    "sha256": "d08243d3fd2f229e7e6bb66ec32ec6ee1c72ae95de50f59ef41148a2353c57a8",
+    "size": 5745
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/git-status-final.log",
+    "sha256": "30ee9553c0a6a73ada02d67f2ce6558baa05079cd2c6d72c683b9598a2c322ef",
+    "size": 1900
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/index.ts.before",
+    "sha256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+    "size": 17220
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/pre-final-lifecycle-manifest.json",
+    "sha256": "15dbe6fcaa8844cf2bca5a0e40834d2773cd574ee35e7f224beca748b6996b29",
+    "size": 16773
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/preservation-proof.json",
+    "sha256": "53c573dd19fd27f796e95c62480768612e531861d0d93bb3220e6437ffe9bd52",
+    "size": 262
+  },
+  {
+    "path": "docs/coordination/audio/mgl-opening-media-b06/06-implementation/run-check.py",
+    "sha256": "ac89e627a5630d7ced34c6a7f4948b738563e5b755ff5fe1fb7b7c1164491008",
+    "size": 892
+  }
+]

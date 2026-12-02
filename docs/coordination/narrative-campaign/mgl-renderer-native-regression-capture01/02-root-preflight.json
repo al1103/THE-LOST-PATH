@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-02T06:43:49.295022+00:00",
+  "sourceMetadata": 51,
+  "runtimeInventory": 38,
+  "health": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1005,
+      "sha256": "a565e3f4444f54a7c3d747e98ec9420d2935dee29832561e2696b5a5ac675772"
+    },
+    {
+      "path": "/src/ma-giau-lac/main.ts",
+      "status": 200,
+      "bytes": 41039,
+      "sha256": "262265f85a78e6b14b56386ad484665679e31adc0d32e0bbfe364e2d00ea04d7"
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "status": 200,
+      "bytes": 46285,
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9"
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "status": 200,
+      "bytes": 12119,
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a"
+    },
+    {
+      "path": "/@vite/client",
+      "status": 200,
+      "bytes": 224370,
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb"
+    }
+  ]
+}

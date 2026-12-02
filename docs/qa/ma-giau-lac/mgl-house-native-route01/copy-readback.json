@@ -1,0 +1,303 @@
+[
+  {
+    "source": "/tmp/mgl-house-native-route01/authorized-source-delta.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/authorized-source-delta.json",
+    "sourceSHA256": "6a483305ac30b409892ecb416aae76f57e6059a4e105396e02ddf7f6a5aa9a0c",
+    "copySHA256": "6a483305ac30b409892ecb416aae76f57e6059a4e105396e02ddf7f6a5aa9a0c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/binding.json",
+    "sourceSHA256": "1e44c22ce95d4b99ad4b67e22ec688f560b9bcd0f80960c6508a419d02868a9b",
+    "copySHA256": "1e44c22ce95d4b99ad4b67e22ec688f560b9bcd0f80960c6508a419d02868a9b",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-after-A-interior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-after-A-interior.json",
+    "sourceSHA256": "4c85ba7da761b69eff58a1819048c849951ce2cf9ed291abbd10463402cfa458",
+    "copySHA256": "4c85ba7da761b69eff58a1819048c849951ce2cf9ed291abbd10463402cfa458",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-after-B-exterior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-after-B-exterior.json",
+    "sourceSHA256": "c6b589c0abdbedb9ac855fb9cfc0eecd60739762013ccce6e53d8b2db6ee0aa8",
+    "copySHA256": "c6b589c0abdbedb9ac855fb9cfc0eecd60739762013ccce6e53d8b2db6ee0aa8",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-after-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-after-js.json",
+    "sourceSHA256": "759e5497bf18bb9e06cb7382dc6a4492526bf6fd1f3e217e2c177e86124c5db4",
+    "copySHA256": "759e5497bf18bb9e06cb7382dc6a4492526bf6fd1f3e217e2c177e86124c5db4",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-before-A-interior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-before-A-interior.json",
+    "sourceSHA256": "ea63e006f5b7a6e58f4ba00933b58fe2a50c3c891b2ff733b45a9856e28bc091",
+    "copySHA256": "ea63e006f5b7a6e58f4ba00933b58fe2a50c3c891b2ff733b45a9856e28bc091",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-before-B-exterior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-before-B-exterior.json",
+    "sourceSHA256": "5353349b7d55fb4ea9c5f190707fa6a8dc1c12525efb74cba03ef4f1c720ab61",
+    "copySHA256": "5353349b7d55fb4ea9c5f190707fa6a8dc1c12525efb74cba03ef4f1c720ab61",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/guard-before-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/guard-before-js.json",
+    "sourceSHA256": "38376102789972ab6211d537de9a035a08dbe8ca8320c999be9d07da19c4ce0c",
+    "copySHA256": "38376102789972ab6211d537de9a035a08dbe8ca8320c999be9d07da19c4ce0c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/B1-parallax-lane.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/B1-parallax-lane.png",
+    "sourceSHA256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35",
+    "copySHA256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/B2-parallax-yard.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/B2-parallax-yard.png",
+    "sourceSHA256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91",
+    "copySHA256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/E0-door-open-before-entry.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/E0-door-open-before-entry.png",
+    "sourceSHA256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d",
+    "copySHA256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/H4L-base-jar.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/H4L-base-jar.png",
+    "sourceSHA256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2",
+    "copySHA256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/H4R-base-cot.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/H4R-base-cot.png",
+    "sourceSHA256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f",
+    "copySHA256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/I0-interior-f-off.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/I0-interior-f-off.png",
+    "sourceSHA256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904",
+    "copySHA256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images/I1-interior-f-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/I1-interior-f-on.png",
+    "sourceSHA256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a",
+    "copySHA256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/images.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images.json",
+    "sourceSHA256": "c2369751278d711756adc8289e9008741381febdc0948ef3d436f74bfd5fec41",
+    "copySHA256": "c2369751278d711756adc8289e9008741381febdc0948ef3d436f74bfd5fec41",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/capture/result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/result.json",
+    "sourceSHA256": "80554a1ebde248a65f7901a45fcb72fefff947756c2866064c781d6d1582dc7f",
+    "copySHA256": "80554a1ebde248a65f7901a45fcb72fefff947756c2866064c781d6d1582dc7f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-after-guard.json",
+    "sourceSHA256": "f0fa44d0951b8906bf625dd42852f4c7c354cb59ea3db1fe9b56108b4460c4da",
+    "copySHA256": "f0fa44d0951b8906bf625dd42852f4c7c354cb59ea3db1fe9b56108b4460c4da",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-before-guard.json",
+    "sourceSHA256": "7fc34639f8cbbd690a4f585c6266fafea95615b37c2c8d2dc53e189787b7d542",
+    "copySHA256": "7fc34639f8cbbd690a4f585c6266fafea95615b37c2c8d2dc53e189787b7d542",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-harness-preparation.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-harness-preparation.json",
+    "sourceSHA256": "f44b1283bee3e5b461e58b6085639a42a0e5f8717f0be5a8a88bd734efbf5049",
+    "copySHA256": "f44b1283bee3e5b461e58b6085639a42a0e5f8717f0be5a8a88bd734efbf5049",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-health-before-browser.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-health-before-browser.json",
+    "sourceSHA256": "2e9608831622d97e3889e26def229155f2e8d09ebb1bc19bea2fb9635da34913",
+    "copySHA256": "2e9608831622d97e3889e26def229155f2e8d09ebb1bc19bea2fb9635da34913",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-run-start.json",
+    "sourceSHA256": "ccdc9f856c4af9c8436b7f45944eafca206e0f82ac344c7365630aeb59564f91",
+    "copySHA256": "ccdc9f856c4af9c8436b7f45944eafca206e0f82ac344c7365630aeb59564f91",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-stderr.log",
+    "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "copySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-stdout.log",
+    "sourceSHA256": "19c4192b22f334212b127a491355e044075ddf71a8648eff5b1558c0e33643f1",
+    "copySHA256": "19c4192b22f334212b127a491355e044075ddf71a8648eff5b1558c0e33643f1",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/house-wrapper-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-wrapper-result.json",
+    "sourceSHA256": "e304509d0459153d1cba940c2cc025bf890611498ab0577948a7064bd6094bad",
+    "copySHA256": "e304509d0459153d1cba940c2cc025bf890611498ab0577948a7064bd6094bad",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-after-guard.json",
+    "sourceSHA256": "8ebf5495dc5499ac9512869b1103d3961972a3b4c59963cb0b56ee41d7360f62",
+    "copySHA256": "8ebf5495dc5499ac9512869b1103d3961972a3b4c59963cb0b56ee41d7360f62",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-before-guard.json",
+    "sourceSHA256": "8da750aca045eb804f5f0d4bebc9e4622f8456d19b249b6567c1e630dd5c29fb",
+    "copySHA256": "8da750aca045eb804f5f0d4bebc9e4622f8456d19b249b6567c1e630dd5c29fb",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-health-before-browser.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-health-before-browser.json",
+    "sourceSHA256": "17631b390533a1e3b2c757ca086cf1af9a858495f828dad96911dc266ed14a09",
+    "copySHA256": "17631b390533a1e3b2c757ca086cf1af9a858495f828dad96911dc266ed14a09",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-result.json",
+    "sourceSHA256": "fd9a91b38a136cd2f02c7e88e50fc42a8ac00c99b0962af28b6c8d3912848b90",
+    "copySHA256": "fd9a91b38a136cd2f02c7e88e50fc42a8ac00c99b0962af28b6c8d3912848b90",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-run-start.json",
+    "sourceSHA256": "50f1b372aebe1ec2631f46e501fb15d262b053eb786a8f752c3b7951becbfe43",
+    "copySHA256": "50f1b372aebe1ec2631f46e501fb15d262b053eb786a8f752c3b7951becbfe43",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-stderr.log",
+    "sourceSHA256": "02e7bd3fd0140f722758afd71fa2be8ed355d44255b9532e1f2cc7cb3a0b996f",
+    "copySHA256": "02e7bd3fd0140f722758afd71fa2be8ed355d44255b9532e1f2cc7cb3a0b996f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native-stdout.log",
+    "sourceSHA256": "4a4ff21583e90fede9c2e0ee69f10cd9a949955b2415ab22484d2ea917e8dbe6",
+    "copySHA256": "4a4ff21583e90fede9c2e0ee69f10cd9a949955b2415ab22484d2ea917e8dbe6",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01/native10/.last-run.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/native10/.last-run.json",
+    "sourceSHA256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "copySHA256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/house-harness.mjs",
+    "sourceSHA256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f",
+    "copySHA256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-native-route01-proposal.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/approved-proposal.md",
+    "sourceSHA256": "9d7698deb1672e6912d78fb502f3d27667c82b0abc212c6a8c4baaaa660a41dd",
+    "copySHA256": "9d7698deb1672e6912d78fb502f3d27667c82b0abc212c6a8c4baaaa660a41dd",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-native-route01/01-house-v1-pre-review.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/method-pre-review.md",
+    "sourceSHA256": "e65057d113d77cd9d0f06a4f0832ba50a60e9f1065ffa611a70c7e808f79b8e0",
+    "copySHA256": "e65057d113d77cd9d0f06a4f0832ba50a60e9f1065ffa611a70c7e808f79b8e0",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-native-route01/01-house-v1-pre-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/method-pre-result.json",
+    "sourceSHA256": "a632b54a50eb4bfb48e6554fc32ce698234d9dbfc6e1e1a925cca9e970a3d9ec",
+    "copySHA256": "a632b54a50eb4bfb48e6554fc32ce698234d9dbfc6e1e1a925cca9e970a3d9ec",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-native-route01/02-implementation-clarifications.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/implementation-clarifications.md",
+    "sourceSHA256": "1d3c07e1def1f1b16faf4f88b177e1b8d49d13cb6fda801d07e22f137c9f89e7",
+    "copySHA256": "1d3c07e1def1f1b16faf4f88b177e1b8d49d13cb6fda801d07e22f137c9f89e7",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/audio/mgl-opening-media-b06/source-freeze-12-manifest.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/source-freeze-12-manifest.json",
+    "sourceSHA256": "2bd5cf4734cf05730ac7f9736f322dcd7e5b6a1914fa3669520c6780e396d85b",
+    "copySHA256": "2bd5cf4734cf05730ac7f9736f322dcd7e5b6a1914fa3669520c6780e396d85b",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/frozen-source-authority.json",
+    "sourceSHA256": "9137942224a10a89abd97bc39d98e00e482c0a04357caaa1a4d1210b26277b78",
+    "copySHA256": "9137942224a10a89abd97bc39d98e00e482c0a04357caaa1a4d1210b26277b78",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-qa.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/unchanged-legacy-qa-config.ts.txt",
+    "sourceSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "copySHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-vite.config.mts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/unchanged-isolated-vite-config.mts.txt",
+    "sourceSHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "copySHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/QUALITY-GATES.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/quality-gates-at-review.md",
+    "sourceSHA256": "509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949",
+    "copySHA256": "509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949",
+    "matched": true
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "note": "Actual client tool sessions, all completed and waited; no detached/nohup work. Session identifiers are tool-owned handles, not OS PIDs.",
+  "sessions": [
+    {
+      "stage": "bootstrap",
+      "sessionID": 56336,
+      "ownerPID": 56181,
+      "exitCode": 0
+    },
+    {
+      "stage": "sdk-source-preparation",
+      "sessionID": 74147,
+      "ownerPID": 56775,
+      "exitCode": 0
+    },
+    {
+      "stage": "core-environment-sync",
+      "sessionID": 62708,
+      "ownerPID": 57863,
+      "childPID": 57872,
+      "exitCode": 0
+    },
+    {
+      "stage": "model-preparation",
+      "sessionID": 31230,
+      "ownerPID": 59241,
+      "exitCode": 0
+    },
+    {
+      "stage": "four-candidate-generation",
+      "sessionID": 91612,
+      "ownerPID": 62978,
+      "childPID": 62981,
+      "exitCode": 0,
+      "completionChunkID": "9776a0"
+    }
+  ]
+}

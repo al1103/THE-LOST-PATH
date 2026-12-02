@@ -1,0 +1,128 @@
+[
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/binding.json",
+    "sourceSHA256": "bda696517a701480207d6ffb313461bbc731d2cc74c1b572873cd77e667d002c",
+    "copySHA256": "bda696517a701480207d6ffb313461bbc731d2cc74c1b572873cd77e667d002c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/cases.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/cases.json",
+    "sourceSHA256": "71fc2782159feea7ebf037c2c070482c154d1411e6834a525e247b30ca08f62c",
+    "copySHA256": "71fc2782159feea7ebf037c2c070482c154d1411e6834a525e247b30ca08f62c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/cases.jsonl",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/cases.jsonl",
+    "sourceSHA256": "26628fba39164e8e7490ba0a0b6be06d894df4b338716f7db864e1c7cb7e88c7",
+    "copySHA256": "26628fba39164e8e7490ba0a0b6be06d894df4b338716f7db864e1c7cb7e88c7",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/guard-after-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/guard-after-js.json",
+    "sourceSHA256": "9d072a25ba94cdb64730369e9dcf186100b0eda49d430d514e36b92ad9c55849",
+    "copySHA256": "9d072a25ba94cdb64730369e9dcf186100b0eda49d430d514e36b92ad9c55849",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/guard-before-js.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/guard-before-js.json",
+    "sourceSHA256": "9d072a25ba94cdb64730369e9dcf186100b0eda49d430d514e36b92ad9c55849",
+    "copySHA256": "9d072a25ba94cdb64730369e9dcf186100b0eda49d430d514e36b92ad9c55849",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/plan.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/plan.json",
+    "sourceSHA256": "57d2e7add88d5dd853acbdfc7cfeb1af659f5715bba03a98e597c38dcd37bad6",
+    "copySHA256": "57d2e7add88d5dd853acbdfc7cfeb1af659f5715bba03a98e597c38dcd37bad6",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-run/result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/run-01/result.json",
+    "sourceSHA256": "d1b3760c7f330c4625d2ecd417a2d395de0522dbc04644912cb6f054b4c26eeb",
+    "copySHA256": "d1b3760c7f330c4625d2ecd417a2d395de0522dbc04644912cb6f054b4c26eeb",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/after-guard.json",
+    "sourceSHA256": "5959f0fc3c9f85996b69359e478d5754d5c8acf6f1b76ad1331b3eb3f58817cc",
+    "copySHA256": "5959f0fc3c9f85996b69359e478d5754d5c8acf6f1b76ad1331b3eb3f58817cc",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/before-guard.json",
+    "sourceSHA256": "b45ca5f469d97e335754b4017914fa5252d632dcba9230285a3a075b76123936",
+    "copySHA256": "b45ca5f469d97e335754b4017914fa5252d632dcba9230285a3a075b76123936",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/result.json",
+    "sourceSHA256": "0fa48b0b3132399b5cc1cd077a08f180c0dcd6eb913b10f7faaa11c7dbd7e049",
+    "copySHA256": "0fa48b0b3132399b5cc1cd077a08f180c0dcd6eb913b10f7faaa11c7dbd7e049",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/run-start.json",
+    "sourceSHA256": "b9cfe20d8a46ed3fa5cf76d191127ec5f40a75d287a03ec1edb170c3f2c92141",
+    "copySHA256": "b9cfe20d8a46ed3fa5cf76d191127ec5f40a75d287a03ec1edb170c3f2c92141",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/stderr.log",
+    "sourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "copySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa02-wrapper01/stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/wrapper-01/stdout.log",
+    "sourceSHA256": "5bf4c40c63d73d9e9e7eb40a7e5b05608c8369e25a156c5486d91c5f9f5d7e32",
+    "copySHA256": "5bf4c40c63d73d9e9e7eb40a7e5b05608c8369e25a156c5486d91c5f9f5d7e32",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/03-root-run-binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/root-run-binding.json",
+    "sourceSHA256": "0011e2c568eae6cd490f7789c0c293fc59546b8f3c6a30f4314bd7c6ee2278c6",
+    "copySHA256": "0011e2c568eae6cd490f7789c0c293fc59546b8f3c6a30f4314bd7c6ee2278c6",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/source-freeze-10-manifest.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/source-freeze-10-manifest.json",
+    "sourceSHA256": "b91f84298460658bd2175764f8e9ef696c86d38c71a34b9c85848595cc01602d",
+    "copySHA256": "b91f84298460658bd2175764f8e9ef696c86d38c71a34b9c85848595cc01602d",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/frozen-source-authority.json",
+    "sourceSHA256": "357e66e9175c947665c10bc364d219fe0fc1363f28dc1fb1e843d7a5e50d8578",
+    "copySHA256": "357e66e9175c947665c10bc364d219fe0fc1363f28dc1fb1e843d7a5e50d8578",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-qa.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/unchanged-legacy-qa-config.ts.txt",
+    "sourceSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "copySHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-vite.config.mts",
+    "copy": "docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/unchanged-isolated-vite-config.mts.txt",
+    "sourceSHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "copySHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "matched": true
+  }
+]

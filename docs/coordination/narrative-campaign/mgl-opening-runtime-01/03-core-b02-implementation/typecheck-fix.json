@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T04:47:29.109297+00:00",
+  "reason": "TS2367 incompatible static types in reference-identity assertions; Object.is preserves same no-alias test without cast",
+  "old": "expect(result.plan === raw).toBe(false); expect(result.plan.shots === raw.shots).toBe(false); expect(result.plan.cues === raw.cues).toBe(false);",
+  "new": "expect(Object.is(result.plan, raw)).toBe(false); expect(Object.is(result.plan.shots, raw.shots)).toBe(false); expect(Object.is(result.plan.cues, raw.cues)).toBe(false);",
+  "runtimeUnchangedSHA256": "7eea686df4f56389b78b7a72c2448f331e453ca4f445b8ed3d44bc6662494ba1",
+  "testSHA256": "0691f6d49a3b234ba0fee0402f2183665f2edc6bb987f12347cdf3b22adaffac"
+}

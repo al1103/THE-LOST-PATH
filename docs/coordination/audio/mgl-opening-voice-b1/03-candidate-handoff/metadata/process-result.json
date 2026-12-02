@@ -1,0 +1,56 @@
+{
+  "startUTC": "2026-12-02T04:59:35.311990+00:00",
+  "ownerPID": 51862,
+  "noDetachedProcesses": true,
+  "childProcessGroupOwned": true,
+  "newDownloads": 0,
+  "wholeStageLimitSeconds": 600,
+  "perInferLimitSeconds": 120,
+  "B1DiskLimitBytes": 67108864,
+  "combinedDiskLimitBytes": 4294967296,
+  "commands": [
+    {
+      "stage": "offline-guard",
+      "command": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/mgl-opening-voice-b1/offline.sb",
+        "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+        "-u",
+        "/private/tmp/mgl-opening-voice-b1/check-offline.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"UTC\": \"2026-12-02T04:59:35.383834+00:00\", \"pid\": 51870, \"probe\": \"AF_INET TCP127.0.0.1:9 must EPERM/EACCES; ECONNREFUSED not acceptable\", \"denied\": true, \"errno\": 1, \"error\": \"[Errno 1] Operation not permitted\"}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "generation-composition-previews",
+      "command": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/mgl-opening-voice-b1/offline.sb",
+        "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+        "-u",
+        "/private/tmp/mgl-opening-voice-b1/generate.py"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "generationStartUTC": "2026-12-02T04:59:35.386731+00:00",
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/tmp/mgl-opening-voice-b1/offline.sb",
+    "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+    "-u",
+    "/private/tmp/mgl-opening-voice-b1/generate.py"
+  ],
+  "wholeStageDeadlineMonotonic": 528463.06748825,
+  "childPID": 51871,
+  "scratchBytesLastMonitor": 122880,
+  "combinedBytesLastMonitor": 2305085440,
+  "exitCode": 0,
+  "wallSeconds": 3.2207678330596536,
+  "generationEndUTC": "2026-12-02T04:59:38.607486+00:00",
+  "endUTC": "2026-12-02T04:59:38.607639+00:00"
+}

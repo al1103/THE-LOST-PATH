@@ -1,0 +1,665 @@
+{
+  "UTC": "2026-12-01T10:13:16.570395+00:00",
+  "status": "CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED",
+  "scratchRoot": "/tmp/mgl-opening-voice-b0",
+  "sourceRepositoryReadOnly": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "expectedCandidates": 4,
+  "actualCandidates": 4,
+  "actualInferCalls": 4,
+  "retakes": 0,
+  "synthetic": true,
+  "auditoryQA": {
+    "performed": false,
+    "literalCorrectness": "UNVERIFIED_BY_LISTENING",
+    "naturalness": "UNVERIFIED",
+    "childAgeQuality": "UNVERIFIED",
+    "finalAcceptance": false
+  },
+  "literalApproval": {
+    "approvalLiteralSHA256": "2718917d09dd83455181791b9a6e0633b1eae7cf570bede77e9fc7946da56208",
+    "reviewResultSHA256": "417b506ace181adfb73c4af0cccb78f44f99e302685211e50a4017fd5340c29c",
+    "entries": [
+      {
+        "name": "an-a",
+        "literal": "Mình lạc đường rồi.",
+        "literalUTF8SHA256": "32bfa5aaffafabf3164e04eb9474e435531fd819188ed659bd49867adb021c72",
+        "generated": false
+      },
+      {
+        "name": "an-b",
+        "literal": "Chẳng biết hỏi ai.",
+        "literalUTF8SHA256": "58ad974d40150427bfd0b95d16b199a92c49a12a80055f37c8fa4df4dd92ea0e",
+        "generated": false
+      },
+      {
+        "name": "child-count",
+        "literal": "Một... hai... ba...",
+        "literalUTF8SHA256": "42b686de87a6865b1dc457aa2133614262792648ceee1ea43ed3a6e43f957a57",
+        "generated": false
+      },
+      {
+        "name": "an-c",
+        "literal": "Ai còn ở trong xóm thế này?",
+        "literalUTF8SHA256": "9e782c776fe42372f3681c23f2284adeba70d60cfc9a1e04e019be5f5af061cd",
+        "generated": false
+      }
+    ],
+    "audioGenerated": false
+  },
+  "preApproval": {
+    "GO": true,
+    "preResultSHA256": "943959587f700b32667157183a942162a9f26533b070d5a9d2a9f348d9e9767b",
+    "clarificationSHA256": "198b2a5f94c0bc90405b9110af69100b8ad6c9e45c59d121c9c591ce7e0b5256",
+    "sourceWritesAllowed": false,
+    "exactInferenceCallLimit": 4
+  },
+  "SDK": {
+    "commit": "2e3532fd65c00fc1862cf8ba89f309899453b4f7",
+    "version": "3.8.5",
+    "exactSourceFiles": 45,
+    "importMethod": "Unmodified verified sparse SDK source via PYTHONPATH; --no-install-project --no-build avoids unpinned build dependencies.",
+    "lockSHA256": "273840436d30ca658b6666d5d397db1f0655894ae15dcede794bdf002b7db77f",
+    "SDKLicense": {
+      "path": "/tmp/mgl-opening-voice-b0/sdk/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  "models": [
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/config.json",
+      "filename": "config.json",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/config.json",
+      "expectedSize": 2152,
+      "expectedLfsSHA256": null,
+      "expectedGitBlobSHA1": "9d6c81dbafafaf833371207f5efe35664cb917ba",
+      "actualBytes": 2152,
+      "actualSHA256": "17d89d414ee302a82db7b330bf57b4cdf8541569392119c81f552178cafcb79b",
+      "downloadWallSeconds": 0.5951992920017801,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/tokenizer.json",
+      "filename": "tokenizer.json",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/tokenizer.json",
+      "expectedSize": 22320,
+      "expectedLfsSHA256": null,
+      "expectedGitBlobSHA1": "5c9785c19639481f69f407f8b96859f0ea0d65af",
+      "actualBytes": 22320,
+      "actualSHA256": "6cc6bcbe380b8c37bd9f2514e37c5dfa3e00e122c6e3125dae5c4afe48e39158",
+      "downloadWallSeconds": 0.5031104999943636,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/vieneu_acoustic_cached.onnx",
+      "filename": "vieneu_acoustic_cached.onnx",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/vieneu_acoustic_cached.onnx",
+      "expectedSize": 7207223,
+      "expectedLfsSHA256": "f631e3387c788c3d8b9a5ac5df94952af5bc4c4d1049ff8a751e76a246fff2d4",
+      "expectedGitBlobSHA1": "23b4642fbf8940ce2abaf8e052065925e1c79680",
+      "actualBytes": 7207223,
+      "actualSHA256": "f631e3387c788c3d8b9a5ac5df94952af5bc4c4d1049ff8a751e76a246fff2d4",
+      "downloadWallSeconds": 2.7733361670398153,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/vieneu_backbone_shared.data",
+      "filename": "vieneu_backbone_shared.data",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/vieneu_backbone_shared.data",
+      "expectedSize": 415319040,
+      "expectedLfsSHA256": "c7c072193db33d0542457e2612c7272c44c4279d1cafaf0aa4c379964911db2f",
+      "expectedGitBlobSHA1": "861bb38eec7ee27055285e74fd847a4994194ba9",
+      "actualBytes": 415319040,
+      "actualSHA256": "c7c072193db33d0542457e2612c7272c44c4279d1cafaf0aa4c379964911db2f",
+      "downloadWallSeconds": 147.71169933403144,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/vieneu_decode_step.onnx",
+      "filename": "vieneu_decode_step.onnx",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/vieneu_decode_step.onnx",
+      "expectedSize": 306134,
+      "expectedLfsSHA256": "bedc379cea61ea5d616312750d95ad3924e055856662d19187a889a5edc24ceb",
+      "expectedGitBlobSHA1": "f7f4dc384f86f01cc0fbd941aeee12215038edca",
+      "actualBytes": 306134,
+      "actualSHA256": "bedc379cea61ea5d616312750d95ad3924e055856662d19187a889a5edc24ceb",
+      "downloadWallSeconds": 0.7909256659913808,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/vieneu_prefill.onnx",
+      "filename": "vieneu_prefill.onnx",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/vieneu_prefill.onnx",
+      "expectedSize": 324499,
+      "expectedLfsSHA256": "27f8b064f6b57b5448e95d095f1959588c005d614678045c2b97ecccf3b7a0f7",
+      "expectedGitBlobSHA1": "d132cbac82e9a5771d1a391b8403cc0ae0b5714d",
+      "actualBytes": 324499,
+      "actualSHA256": "27f8b064f6b57b5448e95d095f1959588c005d614678045c2b97ecccf3b7a0f7",
+      "downloadWallSeconds": 0.6903185829869471,
+      "verified": true
+    },
+    {
+      "repo": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "revision": "61b85e3d937fbbacb387714180e8182823512523",
+      "originalPath": "onnx_update/vieneu_v3_heads.npz",
+      "filename": "vieneu_v3_heads.npz",
+      "subfolder": "onnx_update",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/tts/vieneu_v3_heads.npz",
+      "expectedSize": 52219622,
+      "expectedLfsSHA256": "fb22484baa424bbb775133a6e5f0d00d6299b2b256fbe3312a864b85b9aed01e",
+      "expectedGitBlobSHA1": "5aacf07cb1e45ec1182b60a5cac66be997e12307",
+      "actualBytes": 52219622,
+      "actualSHA256": "fb22484baa424bbb775133a6e5f0d00d6299b2b256fbe3312a864b85b9aed01e",
+      "downloadWallSeconds": 25.00749079202069,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "codec_browser_onnx_meta.json",
+      "filename": "codec_browser_onnx_meta.json",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/codec_browser_onnx_meta.json",
+      "expectedSize": 17036,
+      "expectedLfsSHA256": null,
+      "expectedGitBlobSHA1": "886953a56489516b847b7c1c953bde063eb78faa",
+      "actualBytes": 17036,
+      "actualSHA256": "3e291c883bb7d11ff2fe8e964e3e495519760358859f35c951254c7741592731",
+      "downloadWallSeconds": 0.3756284590344876,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "moss_audio_tokenizer_decode_full.onnx",
+      "filename": "moss_audio_tokenizer_decode_full.onnx",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_full.onnx",
+      "expectedSize": 681902,
+      "expectedLfsSHA256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac",
+      "expectedGitBlobSHA1": "364cf6154c209cc8f709e8931dc9e21dc94132f7",
+      "actualBytes": 681902,
+      "actualSHA256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac",
+      "downloadWallSeconds": 1.0405637919902802,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "moss_audio_tokenizer_decode_shared.data",
+      "filename": "moss_audio_tokenizer_decode_shared.data",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_shared.data",
+      "expectedSize": 44198912,
+      "expectedLfsSHA256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad",
+      "expectedGitBlobSHA1": "435aa9e8047313a6ceaaa643a4ee754317719719",
+      "actualBytes": 44198912,
+      "actualSHA256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad",
+      "downloadWallSeconds": 14.50429841701407,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "moss_audio_tokenizer_decode_step.onnx",
+      "filename": "moss_audio_tokenizer_decode_step.onnx",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_step.onnx",
+      "expectedSize": 351400,
+      "expectedLfsSHA256": "9527c86a29e1837edec1f74db57d5eeaadb3a715af3382703566460afed25855",
+      "expectedGitBlobSHA1": "c1eee2aaf1dbcb551c0adfdc87722cbe5c90a004",
+      "actualBytes": 351400,
+      "actualSHA256": "9527c86a29e1837edec1f74db57d5eeaadb3a715af3382703566460afed25855",
+      "downloadWallSeconds": 0.741356500016991,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "moss_audio_tokenizer_encode.data",
+      "filename": "moss_audio_tokenizer_encode.data",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.data",
+      "expectedSize": 44507136,
+      "expectedLfsSHA256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c",
+      "expectedGitBlobSHA1": "2ee3e74a1b956b8472c149cda271d85f0d737eab",
+      "actualBytes": 44507136,
+      "actualSHA256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c",
+      "downloadWallSeconds": 14.676126417005435,
+      "verified": true
+    },
+    {
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "revision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "originalPath": "moss_audio_tokenizer_encode.onnx",
+      "filename": "moss_audio_tokenizer_encode.onnx",
+      "subfolder": null,
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.onnx",
+      "expectedSize": 815775,
+      "expectedLfsSHA256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a",
+      "expectedGitBlobSHA1": "e7b213e4b35bc4fe7d975829bc2234048bb4bab0",
+      "actualBytes": 815775,
+      "actualSHA256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a",
+      "downloadWallSeconds": 0.7365657089976594,
+      "verified": true
+    }
+  ],
+  "setupEvidence": {
+    "bootstrap-result.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/bootstrap-result.json",
+      "sha256": "0788bc2d9958bb75b7b360a095c19bd84fca47dbb4bfcef96bac138f0c394eec"
+    },
+    "sdk-source-result.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/sdk-source-result.json",
+      "sha256": "c3abe0cc4d33fea9cd1f0089eb9c0e8f9289c6ba359fbe36c6c2748cc2e97d6a"
+    },
+    "core-install-result.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/core-install-result.json",
+      "sha256": "b27c49700e39b48cb7e48795c795687bc0157361ce7dcc3518e27e835888db02"
+    },
+    "installed-environment.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/installed-environment.json",
+      "sha256": "fd5f83d4b75cc13d898fa89d629c587da8927728ab19b5735d62cb57601f5eb0"
+    },
+    "model-prep-result.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/model-prep-result.json",
+      "sha256": "bec2f7bb0639e1c1cbe15920f9f8ba3f9469ff405042ed88368c99f79dd5f042"
+    },
+    "offline-guard-probe.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/offline-guard-probe.json",
+      "sha256": "53b8a2f7b84fa0b76d3b3a2ee5261a3f0a0205213a31054447e4afcb3472cf5a"
+    },
+    "generation-process-result.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/generation-process-result.json",
+      "sha256": "2ab28f1cebfba7d6429f239157cbf70305919a4c204d3c57e31ae02b049e08e0"
+    },
+    "process-sessions.json": {
+      "path": "/tmp/mgl-opening-voice-b0/metadata/process-sessions.json",
+      "sha256": "ba8ff057e1d711bc7768501f68e0cef8f4b8b711e9b0ffeeb5dab1107d0030d0"
+    }
+  },
+  "engineAudit": {
+    "backend": "onnx",
+    "sampleRate": 48000,
+    "threads": 2,
+    "providers": {
+      "sess_pre": [
+        "CPUExecutionProvider"
+      ],
+      "sess_dec": [
+        "CPUExecutionProvider"
+      ],
+      "sess_ac": [
+        "CPUExecutionProvider"
+      ],
+      "sess_codec_dec": [
+        "CPUExecutionProvider"
+      ],
+      "sess_codec_step": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "denoiser": null,
+    "speakerEncoder": null,
+    "codecEncoder": null,
+    "babbleRetries": 0,
+    "modulePath": "/tmp/mgl-opening-voice-b0/sdk/src/vieneu/v3turbo.py",
+    "presetFile": "/tmp/mgl-opening-voice-b0/sdk/src/vieneu/assets/voices_v3_turbo.json",
+    "presetSHA256": "e1f13cd2c2e0d29fdab5e15bfd7a30f3d7b768e6132bb43dd2b853f8efefdce9",
+    "anCanonicalPreset": "Hải Đăng",
+    "childCanonicalPreset": "Trúc Ly",
+    "presetCount": 25,
+    "optionalDenoiserLookup": "known-optional-denied"
+  },
+  "lookupAudit": {
+    "mappedKnownCodecLookups": 6,
+    "knownOptionalDenoiserDenied": 1,
+    "unknownLookups": 0,
+    "networkAuditAttempts": 0,
+    "enrollmentAttempts": 0,
+    "sandboxProfile": "/tmp/mgl-opening-voice-b0/offline.sb",
+    "sandboxSHA256": "e18e52fbb33ef5a31b1f3f97cbde6740b101aa24e3a3b9cf58f074f75ff95a32",
+    "OSNetworkProbe": "AF_INET TCP127.0.0.1:9 denied EPERM errno1; separate setup probe. Inference itself made no audited connect/DNS/sendto attempts.",
+    "limitation": "No syscall observed is not a claim that every SDK optional lookup was observed. hf_hub_download module attribute patched before import/init and every actual intercepted lookup logged."
+  },
+  "entries": [
+    {
+      "call": 1,
+      "file": "01-an-a.wav",
+      "literal": "Mình lạc đường rồi.",
+      "literalUTF8SHA256": "32bfa5aaffafabf3164e04eb9474e435531fd819188ed659bd49867adb021c72",
+      "voiceArgument": null,
+      "canonicalPreset": "Hải Đăng",
+      "seed": 1701,
+      "seedReproducibility": "NumPy seed best effort, no cross-machine bit-exact claim",
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-01T10:11:22.805529+00:00",
+      "status": "NUMERIC_CHECKED",
+      "synthetic": true,
+      "audition": "NOT_PERFORMED",
+      "inferWallSeconds": 0.3629206659970805,
+      "endUTC": "2026-12-01T10:11:23.168768+00:00",
+      "path": "/tmp/mgl-opening-voice-b0/candidates/01-an-a.wav",
+      "bytes": 215120,
+      "sha256": "5062d98639f07bba0a48272c45c0d7250186e4f020ad6c13248a843cc3806ad0",
+      "format": {
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sampleRate": 48000
+      },
+      "waveformBitExactReadback": true,
+      "metrics": {
+        "frames": 53760,
+        "durationSeconds": 1.12,
+        "sampleMin": -0.5270397663116455,
+        "sampleMax": 0.7754900455474854,
+        "peak": 0.7754900455474854,
+        "peakDBFS": -2.208475451309115,
+        "rms": 0.100071137861459,
+        "rmsDBFS": -19.993823240609668,
+        "dcMean": -3.0897546045022545e-05,
+        "crestDB": 17.785347789300555,
+        "finiteSamples": 53760,
+        "fullScaleSamples": 0,
+        "nearFullScaleSamplesAt0_99": 0,
+        "activeThresholdDBFS": -60,
+        "activeOnsetSeconds": 0.08735416666666666,
+        "activeOffsetSecondsExclusive": 1.12,
+        "activeSpanSeconds": 1.0326458333333333,
+        "leadingSilenceSeconds": 0.08735416666666666,
+        "trailingSilenceSeconds": 0.0,
+        "window20msHop5msRMS": {
+          "count": 221,
+          "min": 7.008264127669129e-07,
+          "max": 0.22265134228904326,
+          "maxDBFS": -13.047493646229618,
+          "quietThresholdDBFS": -60,
+          "internalQuietSpansAtLeast100ms": [],
+          "limitation": "Overlapping energy windows; gaps do not prove word boundaries or literal correctness."
+        },
+        "technicalFlags": [],
+        "headroomWarning": true
+      },
+      "windowTrace": "/tmp/mgl-opening-voice-b0/metadata/01-an-a-windows.json",
+      "postDSP": "NONE; raw SDK waveform unchanged"
+    },
+    {
+      "call": 2,
+      "file": "02-an-b.wav",
+      "literal": "Chẳng biết hỏi ai.",
+      "literalUTF8SHA256": "58ad974d40150427bfd0b95d16b199a92c49a12a80055f37c8fa4df4dd92ea0e",
+      "voiceArgument": null,
+      "canonicalPreset": "Hải Đăng",
+      "seed": 1702,
+      "seedReproducibility": "NumPy seed best effort, no cross-machine bit-exact claim",
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-01T10:11:23.170842+00:00",
+      "status": "NUMERIC_CHECKED",
+      "synthetic": true,
+      "audition": "NOT_PERFORMED",
+      "inferWallSeconds": 0.2177875000052154,
+      "endUTC": "2026-12-01T10:11:23.388897+00:00",
+      "path": "/tmp/mgl-opening-voice-b0/candidates/02-an-b.wav",
+      "bytes": 199760,
+      "sha256": "cfe0ff71a39fe67f4bbe8dedf6e0ce528fc028011bb11c3418080b11e0723312",
+      "format": {
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sampleRate": 48000
+      },
+      "waveformBitExactReadback": true,
+      "metrics": {
+        "frames": 49920,
+        "durationSeconds": 1.04,
+        "sampleMin": -0.5452340841293335,
+        "sampleMax": 0.6559135913848877,
+        "peak": 0.6559135913848877,
+        "peakDBFS": -3.6630673971353223,
+        "rms": 0.10742070633363784,
+        "rmsDBFS": -19.378239925862257,
+        "dcMean": -3.599612479309957e-05,
+        "crestDB": 15.715172528726935,
+        "finiteSamples": 49920,
+        "fullScaleSamples": 0,
+        "nearFullScaleSamplesAt0_99": 0,
+        "activeThresholdDBFS": -60,
+        "activeOnsetSeconds": 0.07195833333333333,
+        "activeOffsetSecondsExclusive": 1.032375,
+        "activeSpanSeconds": 0.9604166666666667,
+        "leadingSilenceSeconds": 0.07195833333333333,
+        "trailingSilenceSeconds": 0.007625,
+        "window20msHop5msRMS": {
+          "count": 205,
+          "min": 8.824715813042519e-07,
+          "max": 0.21887502799436692,
+          "maxDBFS": -13.196075707234638,
+          "quietThresholdDBFS": -60,
+          "internalQuietSpansAtLeast100ms": [],
+          "limitation": "Overlapping energy windows; gaps do not prove word boundaries or literal correctness."
+        },
+        "technicalFlags": [],
+        "headroomWarning": false
+      },
+      "windowTrace": "/tmp/mgl-opening-voice-b0/metadata/02-an-b-windows.json",
+      "postDSP": "NONE; raw SDK waveform unchanged"
+    },
+    {
+      "call": 3,
+      "file": "03-child-count.wav",
+      "literal": "Một... hai... ba...",
+      "literalUTF8SHA256": "42b686de87a6865b1dc457aa2133614262792648ceee1ea43ed3a6e43f957a57",
+      "voiceArgument": "Trúc Ly",
+      "canonicalPreset": "Trúc Ly",
+      "seed": 1703,
+      "seedReproducibility": "NumPy seed best effort, no cross-machine bit-exact claim",
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-01T10:11:23.390749+00:00",
+      "status": "NUMERIC_CHECKED",
+      "synthetic": true,
+      "audition": "NOT_PERFORMED",
+      "inferWallSeconds": 0.1966866669827141,
+      "endUTC": "2026-12-01T10:11:23.588026+00:00",
+      "path": "/tmp/mgl-opening-voice-b0/candidates/03-child-count.wav",
+      "bytes": 184400,
+      "sha256": "d3de704790e60e4a1079a678201097f872493027e0b5be075605571192f65506",
+      "format": {
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sampleRate": 48000
+      },
+      "waveformBitExactReadback": true,
+      "metrics": {
+        "frames": 46080,
+        "durationSeconds": 0.96,
+        "sampleMin": -0.5186363458633423,
+        "sampleMax": 0.46481853723526,
+        "peak": 0.5186363458633423,
+        "peakDBFS": -5.702741025734443,
+        "rms": 0.1041091587971735,
+        "rmsDBFS": -19.650221252227936,
+        "dcMean": -2.8242231389842462e-05,
+        "crestDB": 13.947480226493491,
+        "finiteSamples": 46080,
+        "fullScaleSamples": 0,
+        "nearFullScaleSamplesAt0_99": 0,
+        "activeThresholdDBFS": -60,
+        "activeOnsetSeconds": 0.0619375,
+        "activeOffsetSecondsExclusive": 0.8973958333333333,
+        "activeSpanSeconds": 0.8354583333333333,
+        "leadingSilenceSeconds": 0.0619375,
+        "trailingSilenceSeconds": 0.06260416666666667,
+        "window20msHop5msRMS": {
+          "count": 189,
+          "min": 7.552796786794062e-07,
+          "max": 0.21086401289265463,
+          "maxDBFS": -13.519950656108872,
+          "quietThresholdDBFS": -60,
+          "internalQuietSpansAtLeast100ms": [],
+          "limitation": "Overlapping energy windows; gaps do not prove word boundaries or literal correctness."
+        },
+        "technicalFlags": [],
+        "headroomWarning": false
+      },
+      "windowTrace": "/tmp/mgl-opening-voice-b0/metadata/03-child-count-windows.json",
+      "postDSP": "NONE; raw SDK waveform unchanged"
+    },
+    {
+      "call": 4,
+      "file": "04-an-c.wav",
+      "literal": "Ai còn ở trong xóm thế này?",
+      "literalUTF8SHA256": "9e782c776fe42372f3681c23f2284adeba70d60cfc9a1e04e019be5f5af061cd",
+      "voiceArgument": null,
+      "canonicalPreset": "Hải Đăng",
+      "seed": 1704,
+      "seedReproducibility": "NumPy seed best effort, no cross-machine bit-exact claim",
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-01T10:11:23.589971+00:00",
+      "status": "NUMERIC_CHECKED",
+      "synthetic": true,
+      "audition": "NOT_PERFORMED",
+      "inferWallSeconds": 0.2965254590380937,
+      "endUTC": "2026-12-01T10:11:23.886812+00:00",
+      "path": "/tmp/mgl-opening-voice-b0/candidates/04-an-c.wav",
+      "bytes": 276560,
+      "sha256": "d93ae46dcad7390da92fb092ff14c9207a81b3f25fbdd191dc32f4a25a7bd8b6",
+      "format": {
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sampleRate": 48000
+      },
+      "waveformBitExactReadback": true,
+      "metrics": {
+        "frames": 69120,
+        "durationSeconds": 1.44,
+        "sampleMin": -0.6596517562866211,
+        "sampleMax": 0.8365726470947266,
+        "peak": 0.8365726470947266,
+        "peakDBFS": -1.549926787697441,
+        "rms": 0.10350665892542661,
+        "rmsDBFS": -19.700634194181397,
+        "dcMean": -1.3528450481253352e-05,
+        "crestDB": 18.150707406483956,
+        "finiteSamples": 69120,
+        "fullScaleSamples": 0,
+        "nearFullScaleSamplesAt0_99": 0,
+        "activeThresholdDBFS": -60,
+        "activeOnsetSeconds": 0.09366666666666666,
+        "activeOffsetSecondsExclusive": 1.4094375,
+        "activeSpanSeconds": 1.3157708333333333,
+        "leadingSilenceSeconds": 0.09366666666666666,
+        "trailingSilenceSeconds": 0.0305625,
+        "window20msHop5msRMS": {
+          "count": 285,
+          "min": 7.460140864979605e-07,
+          "max": 0.2535860966587793,
+          "maxDBFS": -11.91749122321111,
+          "quietThresholdDBFS": -60,
+          "internalQuietSpansAtLeast100ms": [],
+          "limitation": "Overlapping energy windows; gaps do not prove word boundaries or literal correctness."
+        },
+        "technicalFlags": [],
+        "headroomWarning": true
+      },
+      "windowTrace": "/tmp/mgl-opening-voice-b0/metadata/04-an-c-windows.json",
+      "postDSP": "NONE; raw SDK waveform unchanged"
+    }
+  ],
+  "numericLimitations": [
+    "No naturalness, pronunciation, exact spoken words, child age or actor performance claims.",
+    "All durations below proposal estimates; no time stretch, trimming, padding, normalization, retakes or altered words performed.",
+    "Child0.96s; no internal quiet20ms-RMS span>=100ms at-60dBFS. Numeric data does not substantiate requested0.4-0.7s pauses or natural count delivery.",
+    "AnA andAnC raw peaks exceed-3dBFS; preserve originals, future mix must assess headroom.",
+    "AnA active threshold reaches last sample; listening/ending integrity remains unverified.",
+    "No runtime cue schedule, game API, B06 readiness, production promotion or Windowsfile:// asset QA."
+  ],
+  "sourceGuard": {
+    "path": "/tmp/mgl-opening-voice-b0/metadata/source-final.json",
+    "sha256": "e721d657350d927ee422626c04ff858614b9e90957560907e2327718088bbe00",
+    "unrelatedMetadataStable": 42,
+    "protectedFiveStable": true,
+    "inventoryCount": 34,
+    "authorizedUIExceptions": [
+      "src/ma-giau-lac/ui/index.ts",
+      "src/ma-giau-lac/ui/style.css",
+      "src/ma-giau-lac/ui/check-ui.mjs",
+      "src/ma-giau-lac/flashlight/index.ts",
+      "src/ma-giau-lac/flashlight/presentation-visibility.test.ts"
+    ],
+    "actualAuthorizedUIChangesSinceOwnBaseline": 0
+  },
+  "resourceBudgets": {
+    "downloadConservativeChargeBytes": 1404390479,
+    "downloadBudgetBytes": 2147483648,
+    "chargeLimitation": "uv cache uncompressed size charged conservatively, not exact wire byte metering; pinned download actual ledger retained.",
+    "scratchBytesLastGenerationMonitor": 2313109504,
+    "scratchBudgetBytes": 4294967296,
+    "CPUThreads": 2,
+    "generationWallSeconds": 10.650956291006878,
+    "wholeGenerationDeadlineSeconds": 600,
+    "inferDeadlineSecondsPerCall": 120
+  },
+  "productionSourceWrites": 0,
+  "productionAssetsWritten": 0,
+  "promotion": "STOP; auditory QA and rhythm/literal review required; no further generation authorized in this run"
+}

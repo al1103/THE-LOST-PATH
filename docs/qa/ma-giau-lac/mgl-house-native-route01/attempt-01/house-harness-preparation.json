@@ -1,0 +1,16 @@
+{
+  "harness": "/tmp/mgl-house-native-route01.mjs",
+  "sha256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f",
+  "bytes": 17333,
+  "syntaxCheckExitCode": 0,
+  "newHouseBrowserRuns": 0,
+  "plannedPNGCount": 7,
+  "maxPNGCount": 8,
+  "journeys": [
+    "B-exterior",
+    "A-interior"
+  ],
+  "methodProposalSHA256": "9d7698deb1672e6912d78fb502f3d27667c82b0abc212c6a8c4baaaa660a41dd",
+  "initialPreparedSHA256": "8a760a7656b401b8b9a6da8cb2c6d4d41367ecc465e2c44ad7170b27c1d1c7c3",
+  "refinement": "Before browser launch, check pending faults before next journey and after browser closure so late teardown faults cannot remain successful."
+}

@@ -1,0 +1,1532 @@
+Please independently review this exact additive audio API and default-null implementation design. Do not execute tools or edit files. Identify concrete ambiguities, race/resource/clock errors, missing acceptance criteria. Conclude separately A02 shared types PASS/BLOCKED, B06 mechanism PASS/BLOCKED, and OVERALL PASS or OVERALL BLOCKED. This is not asset promotion or opening activation: generated B0/B1 speech remains unauditioned and cannot be selected by this part; production bundle is null, fixtures only in unit tests. Review the actual existing AudioContext graph/lifecycle and pure controller pasted below. The exact five audio source/test files and prior contracts-only step are the full future source write set. Main will be changed only in a later independently reviewed integration. In particular audit requestedAtMs5sec deadlines, cancellation vs unresolved promises, atomic scheduling with50ms lead, same running AudioContext clock through mute, metadata/decode duration tolerances and resource caps.
+
+PROPOSAL
+# MGL-OPENING-MEDIA-B06 — Một nhánh audio CS1, chưa kích hoạt game
+
+Ngày 2026-12-02; owner06. **Proposal-only tại /tmp**, để Root gửi Claude PRE đúng phần trước code. Không infer/retake/download/ASR/browser, không chạy tests, không ghi source/assets/ledger. Theo dispatch,06 chỉ đọc và soạn; không chạy CPU kiểm thử hoặc inference cạnh tranh.
+
+## 1. Kết quả cần đạt và giới hạn hiện tại
+
+Thêm một nhánh media nhỏ vào `createAudio()` hiện có: đọc timeline đã biên tập của đúng CS1, chuẩn bị bốn clip cục bộ, arm một lần trên chính AudioContext của game, đọc elapsed/child-event từ cùng clock và hủy sạch theo session. Giữ năm method hiện có và sáu AudioCueId nguyên trạng. Không media framework nhiều màn, arbitrary URL, video player, runtime TTS, world actor, mixer editor hoặc event bus.
+
+**B0/B1 chưa được chọn làm bundle.** Cả hai mới `CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED`; child-age/literal/diễn cảm/âm cuối chưa nghe. B1 chỉ có nhịp ghép đo được; AnA alternative vẫn cần nghe âm cuối. Vì vậy triển khai API có thể chạy với fixture trong tests, còn module bundle production ban đầu là **null**. `getTimeline()` trả null, `prepare()` trả unavailable, không schedule giọng/caption hay tự nhận opening hoàn chỉnh. Không chép một B0/B1 WAV vào game trong B06 này.
+
+Ba câu giữ chính xác: `Mình lạc đường rồi.` / `Chẳng biết hỏi ai.` / `Ai còn ở trong xóm thế này?`. Child chỉ một lượt `Một... hai... ba...`, sau AnB, trước khoảng yên rồi AnC. Child không thành cue VO thứ chín, nhiệm vụ, puzzle hay hunt. Subtitle/caption text vẫn ở content/main/UI đúng owner, audio không giữ một bản An text song song.
+
+## 2. Source thật và cơ sở kỹ thuật
+
+Actual audio hiện có Graph với ambience/cue buses → highpass35Hz → compressor → safety shaper → headroom.75 → pause → output volume/mute. Bed3loops, cap16cue groups, `engine-stall` no-op; index42ca/audio.testf420. `start()` bắt resume và có thể resolve sau lỗi nội bộ, nên resolve không phải readiness. `setPaused` dùng gain20ms, mute/volume0 ở node cuối; không suspend context. Chưa có VO/intro clock/cancel API.
+
+Actual main `begin()` hiện có `.start().then(() => setPaused(false))` không generation guard. B06 không được sửa main; **02 phải bỏ đường late-unpause đó trong C02 trước activation**. UI đã có presentation/Skip query, core có preparing→playing→returning và giữ hold tới restored; những phần ấy không thay bằng audio-ready.
+
+Đối chiếu primary W3C Web Audio API1.1 ngày02/12/2026: lịch source dùng `currentTime`; context running tiến theo render quantum; decodeAudioData có thể resample về context sample rate; non-loop source tự kết thúc hết buffer. Vì vậy không buộc decoded frames bằng native48k frames trên máy44100Hz, không dùng wall/game clock thay media clock và không cắt source bằng metadata để ép khớp. Nguồn tham chiếu: `https://www.w3.org/TR/webaudio/`, mục BaseAudioContext/currentTime/decodeAudioData và AudioBufferSourceNode. Chưa có bằng chứng decode FLOAT WAV/WebCrypto của bản Windowsfile://; native verification sau này vẫn bắt buộc.
+
+## 3. Delta shared API đề nghị — 02 append trước
+
+Giữ `GameAudio.start/cue/setPaused/setVolume/dispose` và `AudioCueId` hoàn toàn như hiện tại. Chỉ thêm một optional readonly member `opening?: OpeningMedia` và các type dữ liệu sau vào contracts.ts; không import core vào contracts hoặc thêm GamePhase.
+
+```ts
+export interface OpeningMediaTimeline {
+  readonly durationSeconds: number;
+  readonly cues: readonly [
+    Readonly<{ id: 'cs-text-01-opening-a'; startSeconds: number; endSeconds: number }>,
+    Readonly<{ id: 'cs-text-01-opening-b'; startSeconds: number; endSeconds: number }>,
+    Readonly<{ id: 'cs-text-01-a'; startSeconds: number; endSeconds: number }>
+  ];
+  readonly child: Readonly<{ startSeconds: number; endSeconds: number }>;
+}
+export type OpeningMediaPrepareResult =
+  | Readonly<{ status: 'ready' | 'unavailable' | 'cancelled' | 'timeout' }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export type OpeningMediaArmResult =
+  | Readonly<{ status: 'started' | 'not-ready' | 'stale' | 'timeout' }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export type OpeningMediaSample =
+  | Readonly<{ status: 'playing' | 'ended'; elapsedSeconds: number; childActive: boolean }>
+  | Readonly<{ status: 'error'; reason: 'media-error' | 'clock-error' }>;
+export interface OpeningMedia {
+  getTimeline(): OpeningMediaTimeline | null;
+  prepare(sessionId: string, requestedAtMs: number): Promise<OpeningMediaPrepareResult>;
+  arm(sessionId: string): OpeningMediaArmResult;
+  sample(sessionId: string): OpeningMediaSample | null;
+  cancel(sessionId: string): void;
+}
+// Chỉ member additive mới trong GameAudio:
+// readonly opening?: OpeningMedia;
+```
+
+`getTimeline()` cần đồng bộ vì pure core yêu cầu OpeningPlan ngay trong request, trước effect prepare-media. Nó chỉ là metadata của bundle được duyệt, **không chứng minh bytes/decode/context/UI ready**; không tạo AudioContext. Trả whitelist deep-copy mới, không alias private bundle. Main02 lấy duration/cues để kết hợp shot windows đã07 proof thành OpeningPlan rồi core validate; private child window phải nằm trọn shotC theo C02. Không thêm child vào OpeningPlan.cues hoặc public catalog content.
+
+Methods chỉ nhận token primitive và một timestamp trusted `performance.now()` của actual gesture; reject empty/nonstring/nonfinite/future time. Không save/raw parser, URL, arbitrary AudioBuffer, arbitrary plan/gain hay callback do caller truyền. Result/sample là object owned mới; nội bộ không dùng object trả caller làm state. Token reuse sau cancel là lỗi trusted caller; main02 phải sinh unique generation tokens. Audio không chứng thực permission/earned-CS1.
+
+## 4. Bundle private, không runtime fetch
+
+Phương pháp cục bộ: `audio/opening-bundle.ts` giữ một hằng trusted bundle hoặc null. B06 cơ chế ban đầu chỉ ghi null. Khi có asset nghe/duyệt và handoff measured thật, **một phần asset promotion riêng** mới được review/ghi bundle sinh từ đúng bốn WAV approved, provenance/license/audition references và SHA cụ thể. Một chuỗi approvalRef hoặc boolean do caller đưa không là quyền promotion; không có public setter/featureflag để bật fixture trong game.
+
+Bundle tương lai chứa đúng4 slot private AnA/AnB/child/AnC, WAV bytes dạng base64 build-time, size/SHA256/native format/frame count, timeline20..25s inclusive và phiên bản gắn audition/package handoff. Child có thể là một composition đã nghe/duyệt; B06 không tự ghép/biến đổi lời. Không nhận filesystem absolute path, data URL/Blob URL do caller, CDN, fetch/XHR, HTMLAudio, dynamic import mạng, service worker hay TTS. Base64→bounded ArrayBuffer→digest SHA256→decodeAudioData; không dựa file:// fetch/CORS hoặc cờ tắt bảo mật. Thiếu atob/SubtleCrypto/decodeAudioData/context thì unavailable/error; không bỏ checksum để cho ready.
+
+Giới hạn application-owned cố định:4clip, mỗi WAV≤1MiB, tổng encoded binary≤4MiB; file native RIFF/WAVE FLOAT32 mono48000Hz, mỗi clip0<duration≤8s, tổng raw duration≤16s. Validate header/RIFF bounds và expected raw size/frames, hash khớp, samples finite và |sample|<1 trước decode. Không tự normalize/trim/pad/speed/pitch hoặc thay voice. Decode từng clip tuần tự; decoded buffers4max, aggregate `length*channels*4`≤16MiB. Context sampleRate hỗ trợ trong nhánh này8000..192000; output mono, decoded sample rate phải bằng context, decoded duration lệch native≤2decoded samples; finite/|sample|<1 được kiểm lại. Nếu resampling làm overshoot thì error, không limiter ngầm để làm pass. Các bound này cần điều chỉnh/PRE lại nếu final assets thực vượt, không tự đổi lúc triển khai.
+
+Private metadata validator yêu cầu exact3An IDs/order, finite windows, end-start khớp native clip duration trong sai số1/48000s, mọi clip nằm trong duration, AnA→AnB→child→AnC không overlap, có khoảng yên dương giữa child và AnC. Target pause0.5–1s từ outline chỉ hướng dựng; giá trị thực cần asset handoff/PRE, chưa hardcode. First An cue start **ít nhất0.050s** trong plan; khoảng lead này nằm trong20..25s, không cộng ngoài duration, dùng cho atomic scheduling ở§6. Cues/child windows không là timestamp đã đo cho tới khi bundle thật được duyệt. Metadata tests dùng fixture20s, không báo measured24s.
+
+## 5. prepare: gesture, readiness và bounded async
+
+1. Caller02 đồng bộ capture requestedAtMs ngay Start/Replay gesture, nhận owner/core preparing, mount shotA+Skip/mask, clear input. Chỉ sau đó gọi prepare cùng token trong chính gesture stack. Không await trước khi gọi phương thức có resume.
+2. Bundle null/bad metadata hoặc module disposed → unavailable, không tạo context/nodes/VO/caption. Request mới trong khi token khác còn owner → unavailable, không tự supersede. Caller phải cancel/unwind trước request mới. Duplicate matching prepare dùng một underlying attempt, không reset deadline/resume/decode hoặc giành owner; mỗi caller nhận result copy.
+3. Accepted prepare đặt output-policy paused=true đồng bộ trước start để graph mới/bed không phát trong chuẩn bị, retire các legacy oneshot đang có; không unpause. Gọi chính cơ chế start/resume hiện có ngay trong gesture stack, dùng cùng graph/context, không context decode thứ hai. start vẫn giữ legacy behavior ngoài opening. Kiểm actual graph generation/context/state running/started/bed3loops ready sau resume; Promise resolve đơn thuần không đủ. Replay-paused cũng cần gesture/resume, không tự phát ở menu.
+4. Một attempt giữ `(sessionId, openingGeneration, graphGeneration, deadline=requestedAtMs+5000)`. Kiểm lại cả bốn và current desired owner sau MỌI await (resume/digest/decode), trước cache/ready/arm. Mỗi stage kiểm now finite/không lùi/age≤5000; không lấy Date.now hoặc cộng thêm5s từ lúc decode. Khi now>deadline→timeout. Equality ready5000 chỉ có thể thắng nếu main xử lý media-ready trước timeout tick như corev3; main còn quyết định arm tại deadline.
+5. Chỉ một owned timeout chuẩn bị, đặt theo remaining deadline và clear khi cancel/arm/dispose; callback đọc lại now, không coi timer gọi sớm là timeout thật. Resume/digest/decode không có hủy cứng chuẩn trong API này: cancel khiến result cancelled và invalidates ngay; late result chỉ bỏ refs, không cache/ready/unpause/arm. **Tối đa một unresolved prepare/decode pipeline**, kể cả đã logical-cancel; slot chỉ nhả khi promise đang ở hệ thống settle. Prepare mới khi slot cũ chưa settle trả unavailable thay vì tạo hàng chờ/unbounded contexts. Main có paused/Resume recovery, không giữ input chờ promise ấy.
+6. Chỉ ready khi cả4 bytes/digest/decode/check thành công trên cùng graph running, bed3loops sẵn, token còn current và trong deadline. Cache4 buffers chỉ cho cùng verified bundle+graph generation; cancel giữ cache đã hoàn tất hợp lệ để replay, clearGraph/dispose thả cache. Late cancelled decode không được populate cache. Có partial fail→drop partial buffers, settle error và không call/decode các clip còn lại. Không retry ngầm.
+
+Readiness này chỉ media-prepared. Nó không thay UI.isPresentationReady, permission board, camera proof, cửa/torch, core hold hoặc asset auditory acceptance. Main không gửi media-ready khi chỉ prepare.ready.
+
+## 6. arm và một epoch duy nhất, không phát nửa schedule
+
+`arm(token)` đồng bộ, chỉ nhận current prepared token, same running graph, chưa hết5s, và **caller đã explicit setPaused(false)** trong transaction all-dependencies-ready. B06 không tự unpause từ callback/promise. Main02 phải kiểm desired phase/generation ngay trước setPaused(false)/arm và rollback setPaused(true) nếu arm không started.
+
+- Allocate/connect trước đủ4 BufferSource (loop=false, playbackRate1, detune0) và một presentation GainNode ban đầu0. Bốn source đi qua gain chung→existing cueBus→toàn bộ safety/pause/volume graph cũ. Gain release dùng constant0.5; đây là headroom cơ chế được test, chưa là mix/loudness/art PASS. Không mới panner/occlusion/reverb/ducking/distance hoặc actor hidden; mix khoảng cách/giọng trẻ thật vẫn asset/audio QA riêng.
+- Capture `epoch=context.currentTime` một lần ngay trước scheduling; source i `.start(epoch+window.startSeconds)` cho4clip. Không stop theo native metadata end; để buffer tự kết thúc trọn clip sau resample. First start≥epoch+.050 giữ mọi source tương lai trong lúc hoàn tất schedule. Sau cả4start, kiểm currentTime còn trước earliest start, running/context/token/deadline còn đúng; chỉ lúc đó mở media gain0.5. Nếu bất kỳ allocate/connect/start/param/check thất bại hoặc miss lead: gain0, stop/disconnect tất cả phần đã tạo, release refs, trả error/timeout. Không có partial audible schedule hoặc tự rearm/đặt epoch mới.
+- Khi started, main cùng synchronous turn gửi đúng một core media-ready với current performance.now, giữ logical elapsed0, không await rồi mới kiểm UI. Nếu core đã returning/timeout/stale thì cancel ngay trước trao quyền, giữ paused. `epoch` dùng từ lúc arm trong currentTime, lead50ms đã ở trong plan, không làm clock đứng/chạy hình trước audio epoch hoặc cộng loading ngoài budget.
+- Duplicate arm đúng token sau started trả started idempotently, không tạo node/start lần hai/rebase epoch; stale arm trả stale, không chạm session current. `sample(token)` trước arm hoặc sai token trả null.
+
+Core20..25 plan và Start→FPS20..30 không tự PASS từ cơ chế này. T_ready là successful arm/core commit; actual T_fps và cleanup budget do02/05 đo. Nếu byte/decode hết4.999s mà không còn đủ transaction an toàn, main abort/timeout, không ưu tiên đẹp số success.
+
+## 7. sample, caption, mute và lỗi clock
+
+Mỗi foreground frame main02 gọi sample MỘT lần và dùng đúng sample đó cho core tick→shot/progress/subtitle cùng child flag; không gọi hai clock tạo chênh lệch. Với current running context hợp lệ, elapsed=`currentTime-epoch`, phải finite/nonnegative/monotonic (equal hợp lệ do quantum); không clamp hồi quy/NaN hoặc dùng dt/gameTime/performance elapsed để kéo hình. Context suspended/interrupted/closed/mất graph/clock bất thường → fail latching, stop media và trả error reason clock-error; 02 gửi core abort tương ứng, paused/Resume. Unexpected resource/early source failure→media-error. Không tự resume khi tab trở lại. Blur/hidden event main02 hủy ngay, không đợi polling.
+
+Mute=true hoặc volume0 chỉ làm output gain0; không suspend clock/context, không ngừng scheduling/elapsed và không tự mất readiness. setPaused(true) khi armed/playing phải cancel media ngay (kể cả pause boolean đãtrue do caller sai) trước legacy early-return; **không** tự cancel preparing chỉ vì output đang paused để decode. Legacy paused policy ngoài opening giữ20ms ramp như cũ. Trong replay với GamePhasepaused nhưng presentation playing, C02 phải map output policy theo owner thành false; gameplay vẫn hold, không lấy mỗi state.phase để setPaused(true) mỗi frame.
+
+`childActive=true` chỉ khi đúng current session đã arm thành công, approved child buffer thật đã schedule, context running và elapsed thuộc child `[start,end)`. Trước child/ở end/skip/cancel/error/bundle absent/prepare-only/nullsample đều false. Muted/volume0 vẫn có logical scheduled event thật. Main dùng exact caption `[Tiếng trẻ đếm ở cuối ngõ]` chỉ theo flag, không theo clock giả/cueboard/một timeout; ID DOM có thể local `opening-child-count`, không thêm AudioCueId/CutsceneTextCueId. Main giữ child trọn shotC và AnC chỉ sau child+silence theo measured binding. Audio không nhận caption text, không nhận quyền earned hoặc tự cấp receipt.
+
+At elapsed≥duration sample trả ended/elapsed hiện tại/childfalse; giải phóng nodes đã xong, giữ bounded ended latch cho đúng session để core nhận completion. Không loop/replay đã nhảy qua, không cue từ rAF. Foreground0.5s gap phải đưa đủ media elapsed0.5; >1s/30s wall budget do core xử lý theo precedence đã duyệt. Không coi ended là đã xem/quest/progress hoặc FPS đã hoàn trả.
+
+## 8. Cancellation, caps và dispose chính xác
+
+`cancel(token)` đúng owner: invalidate generation trước; clear prepare timeout, settle cancelled nếu còn pending public result; media gain0 ngay, null tất cả onended, stop+disconnect từng source, buffer=null, disconnect media gain, clear active/caption/epoch/ended latch. Callback lỗi stop/disconnect không được ngăn cleanup các node khác. Stale cancel không tác động owner khác; duplicate cancel/dispose no-op. Async close/decode resolve sau cancel không unpause, không start bed lại cho opening, không set ready/caption, không tạo schedule mới. Existing clearGraph do gain/start fault phải invalidate media và drop decoded cache trước đóng context; graph replacement không dùng buffers/clock/session cũ.
+
+Resource caps của B06:0AudioContext mới ngoài graph game, 1session owner, 1unresolved prep pipeline, 1prepare timer, 4decoded buffers≤16MiB, 4scheduled media sources+1media GainNode, 4temporary onended handlers,0DOM/global listeners mới,0rAF/interval/network/media elements. Onended tự release source và handler; handler đến muộn bị generation guard. Không tuyên bố giới hạn native/GC allocations không quan sát được; caps là object/ref do application sở hữu.
+
+Không cho4media chồng thêm16legacy oneshots: accepted prepare retire toàn bộ legacy oneshots; `cue()` trong preparing/armed/playing của opening drop, không queue. Bed3loops giữ nguyên; không retune gain/cap/PRNG/DSP/pause/output. Vì hai chế độ loại trừ nhau, tổng scheduled sources ứng dụng tối đa vẫn19 ở legacy(16+3); opening tối đa7(4+3). Sau cancel thoát owner, sáu cueIDs trở lại legacy bình thường; không phát bù. `start()` promise cũ có thể làm started/bed nội bộ đúng legacy khi hợp lệ nhưng tuyệt đối không làm unpause/arm mở lại session đã hủy; C02 bỏ late-unpause caller như§2.
+
+`GameAudio.dispose()` hủy media/caches/timer trước legacy clearGraph/disconnect/context.close, idempotent. Worker không mở context riêng, không sở hữu renderer/player/UI hoặc save. Cancel không restore GamePhase/focus/camera; trusted caller02 synchronous unwind→ACK mới nhả hold. Main menu/stop/new transaction ưu tiên hơn callback session cũ.
+
+## 9. Phạm vi code/owner và thứ tự không chồng lease
+
+Đây chưa là GO. Sau Claude PASS exact B06+Root ledger/thaw:
+
+1. **02** append các type/one optional member§3 vào contracts.ts, inventory toàn src/tests, full typecheck/tests/UI/diff; STOP/handoff hash.
+2. **06** dùng contract đó, chỉ `audio/index.ts`, `audio/audio.test.ts`, ba NEW `audio/opening.ts`, `audio/opening.test.ts`, `audio/opening-bundle.ts`. Worker private CS1 nhận bridge hẹp của index (start/currentgraph-generation/cue-input/paused/bedready/retirelegacy), không public getterAudioContext/debug API; index invalidate worker trong clearGraph/dispose và block legacy cue khi owner active. Giữ actual A outside-opening behavior; không refactor DSP. Bundle production null; fixture chỉ bằng module mock trong unit tests, không runtime setter. Full focused/whole project typecheck/tests/UI/diff, bàn giao hashes/failures; chưa main/assets/browser.
+3. **06/Root asset stage riêng** sau nghe thật mới chọn4files/provenance/measured bundle/timings/gain mix; Root cho Claude review exact phần promotion/packaging, không dựa PASS cơ chế để tự nhập B0/B1. **03/07** phải có shot/current-context proof.
+4. **02 C02** PRE riêng rồi tích hợp actual accepted-new-run/replay capability, core/UI/mask/camera/door hold, desired-phase generation và exception unwind. Không autoContinue/Retry, không asset-null text+bed fallback. **05** native QA/freeze đúng source mới và Windowsfile:// về sau; không thay QA/07/08/Gates bằng unit green.
+
+Actual consumer inventory toàn `src/ma-giau-lac` và `tests` đã search: GameAudio/AudioCueId/createAudio hiện chỉ contracts.ts, audio/index.ts, audio/audio.test.ts, main.ts. OpeningPlan/OpeningCueId hiện ở core/opening.ts và core/opening.test.ts; đối chiếu cấu trúc timeline nhưng không sửa hai file ấy ởB06. UI hiện nhận presentation plain snapshot, không import audio; content producer không import audio. Tests/e2e hiện không direct GameAudio implementation. B06 không đổi producer8IDs, save, door/ghost/torch/rules/render/package. Tái inventory fresh trước handoff để phát hiện consumer thêm hợp lệ, không chỉ tin list này.
+
+## 10. Acceptance/test được đề xuất, CHƯA chạy
+
+- Default production bundle null: getTimeline null, prepare unavailable, no context/decode/source/timer; main chưa đổi và không caption/VO ready. Public API optional không phá legacy mocks/consumer; năm oldmethods/sáuIDs và55legacy checks vẫn cần giữ xanh.
+- Fixtures chỉ unit-memory: metadata invalid/missing/extra/overlap/order/firstcue<.05/duration19.999/25.001; getTimeline owned copy; SHA mismatch/RIFF bad/binarycap/frame/channel/nativeformat mismatch/decode reject/resampled duration/sr/finite/overshoot/caps. Không gọi fixture là giọng thật hoặc naturalness test.
+- Gesture resume ngay trước await; resumed running thật mới decode/ready. Deferred resolve/reject sau cancel/menu/stop/dispose/graphchange không ready/unpause/schedule/cache. Duplicate prepare1attempt, khác token không giành owner, slot cancelled-unresolved không sinh queue; timeout dùng cùng requestedAtMs/5s, test4999/5000/5000.001 và deadline không reset.
+- Arm fault injection ở mỗi allocate/connect/start/gain step:0partial audible schedule, tất cả node đã tạo dọn sạch, no autoretry; firstfuturelead miss→error; duplicate arm không rebase/start lại. Preexisting16legacy voices retire trước4media; cue trong hold drop, bed3loops/caps/DSP ngoài owner không đổi.
+- Fake AudioContext clock running với outputmute/volume0 vẫn sample/child/time đi đúng; suspended/closed/backward/nonfinite→clock-error, không wall fallback. Sample0.5s jump project đủ, half-open boundaries childstart/end, neverfakecaption trên null/error/absent/unarmed. Ended không tự cấp receipt/progress/phase.
+- Exact source start times epoch+4offset, full buffer/no rate edits; source natural-end handler cleanup; cancel trướcready/sauarm/giữaframe/nhiềulần, stale handler sau newtoken, all nodes disconnected/buffernull/timer0/handlers0/cacheclear khi dispose. Setterfault clearGraph invalidate media cùng lifetime. No global listeners/network/extra context.
+- Chạy sau implementation (không phải proposal): focused B06 tests, `npm run typecheck`, `npm test`, `node src/ma-giau-lac/ui/check-ui.mjs`, `git diff --check` với Exit thật; giữ failure logs. Sau asset/C02 activation riêng: native decode/hash underactualWindowsfile://, real scheduled4clips/frame0Skip/mutedcaption/sessionrace/timeTstart/Tready/Tfps/restore; PCM mix+audition thật. Không hứa số PASS/testcount trước khi chạy.
+
+## 11. Blockers không được che
+
+Chưa có4asset được auditory-review/rights/provenance/final-mix phê chuẩn; childTrúcLy chưa được xác nhận trẻ, AnA chưa xác nhận âm cuối. Chưa measured whole-plan/shot windows hoặc proof sáu camera profiles; UI DOM mới chỉ ở stage QA riêng. Main chưa dùng core/UI/door-prepare/media API, và late `.then(unpause)` còn nguyên. Chưa Windowsfile:// decode/digest/offline bundle/nativeClockQA. Những điểm đó chặn activation/asset readiness/opening complete, **không chặn thiết kế và tests cho cơ chế với production null bundle** sau exact PRE/lease.
+
+Root gửi Claude đúng hai mục **A02 additive types** và **B06 audio mechanism/default-null fixtures**, yêu cầu PASS/BLOCKED/mơ hồ/rủi ro/thiếu acceptance. PRE không bao gồm actualassetpromotion, finalmix, mainactivation, visual/Gate hoặc dấu đãnghe. Chưa tự duyệt, chưa sourcewrite. **06 STOP proposal** sau readback/hash.
+
+## Input hashes tại lúc soạn (không là chứng nhận QA)
+
+- `src/ma-giau-lac/contracts.ts`: `54b330a7f8f3e17585ef9bb21c7bfe7d84772ce1a5618b4bcf8fac7b4f06980d`
+- `src/ma-giau-lac/audio/index.ts`: `42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9`
+- `src/ma-giau-lac/audio/audio.test.ts`: `f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6`
+- `src/ma-giau-lac/main.ts`: `e4343dbd391c4b40d521f4e9f6fc22d966ca7959362b5618fbc8c81861ab1530`
+- `src/ma-giau-lac/core/opening.ts`: `7eea686df4f56389b78b7a72c2448f331e453ca4f445b8ed3d44bc6662494ba1`
+- `src/ma-giau-lac/core/opening.test.ts`: `0691f6d49a3b234ba0fee0402f2183665f2edc6bb987f12347cdf3b22adaffac`
+- `src/ma-giau-lac/ui/index.ts`: `79ec62216e7dda4aae7c52e6502498df72e52dd64774425d4a168b5b6959b862`
+- `src/ma-giau-lac/content/cutscene-text.ts`: `20ff9ee6547c02dda430121d71c00e4bbf88216fa390724e4c5d1557fd7740e5`
+
+Authority khi ghi proposal: `LIMITED_THAW_RENDER_PIPELINE_02`. Chỉ/tmp; source production không ghi.
+
+Readback cuối: trong lúc soạn,02 đượcRoot chuyển sang LIMITED_THAW_RENDER_PIPELINE_02 và main đổi hash10f76→e4343 sau renderer extraction.06 đã đọc lại các consumer GameAudio/begin/frame/dispose trên actual main mới: chưa có opening activation, late then(unpause) vẫn còn. Đây là authorizeddelta của02, không phải external overwrite; không sửa/revert main. Hashmain bảng trên là snapshot đọc lại,02 còn giữ lease nên không dùng nó làm freeze assertion. Cácinputcontracts/audio/core/UI/content còn bytekhớp.
+
+ACTUAL src/ma-giau-lac/contracts.ts
+import type * as THREE from 'three';
+
+export const LANDMARK_ORDER = ['well', 'communal-yard', 'pond'] as const;
+export type LandmarkId = typeof LANDMARK_ORDER[number];
+
+export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+export type StoryClueId = typeof STORY_CLUE_IDS[number];
+export type RunClueId = 'paper-map' | StoryClueId;
+
+export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+  well: 'clue-well-youngest',
+  'communal-yard': 'clue-yard-household',
+  pond: 'clue-pond-brothers',
+};
+
+export interface ClueDefinition {
+  id: StoryClueId;
+  landmark: LandmarkId;
+  text: readonly string[];
+  journal: string;
+}
+
+export const NAME_CHOICE_IDS = ['name-tran-van-lam', 'name-tran-van-loc', 'name-le-van-lam'] as const;
+export type NameChoiceId = typeof NAME_CHOICE_IDS[number];
+
+export interface NameChoiceDefinition {
+  id: NameChoiceId;
+  label: string;
+}
+
+export const CHECKPOINT_ORDER = ['gate', ...LANDMARK_ORDER, 'shrine'] as const;
+export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+
+export type GamePhase = 'menu' | 'playing' | 'paused' | 'dead' | 'ending';
+export type DoorId = 'village-gate' | 'house-front';
+export type GhostPhase = 'hidden' | 'approaching' | 'warning' | 'exposed' | 'caught';
+
+export interface DoorState {
+  open: boolean;
+}
+
+export interface GhostState {
+  phase: GhostPhase;
+  anchorId: string | null;
+}
+
+export interface RunState {
+  phase: GamePhase;
+  completedLandmarks: LandmarkId[];
+  clues: RunClueId[];
+  checkpoint: CheckpointId;
+  doors: Record<DoorId, DoorState>;
+  ghost: GhostState;
+  playTimeSeconds: number;
+  deathReason: string | null;
+}
+
+export interface SaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  state: RunState;
+}
+
+export type InteractionAction = 'inspect' | 'open' | 'close' | 'use';
+
+export interface PlayerSpawn {
+  position: [number, number, number];
+  yaw: number;
+  pitch: number;
+  crouching: boolean;
+}
+
+export interface InteractionTarget {
+  id: string;
+  label: string;
+  actions: InteractionAction[];
+  object: THREE.Object3D;
+  position: THREE.Vector3;
+  reach?: number;
+}
+
+export interface WorldContext {
+  state: Readonly<RunState>;
+  time: number;
+  peekingDoorId?: DoorId | null;
+}
+
+export interface TorchState {
+  on: boolean;
+  charge: number;
+  cells: number;
+  toggledAt: number;
+  replacedAt: number;
+}
+
+export interface LensPose {
+  position: [number, number, number];
+  direction: [number, number, number];
+}
+
+export interface FlashlightContext {
+  torch: Readonly<TorchState>;
+  phase: GamePhase;
+  time: number;
+  walking: boolean;
+  sprinting: boolean;
+  crouching: boolean;
+  reducedMotion: boolean;
+  occluders: THREE.Object3D[];
+}
+
+export interface FlashlightRig {
+  group: THREE.Group;
+  lens: THREE.Object3D;
+  light: THREE.SpotLight;
+  update(dt: number, context: FlashlightContext): void;
+  getLensPose(): LensPose;
+  dispose(): void;
+  setViewmodelHidden?(hidden: boolean): void;
+}
+
+export interface GameWorld {
+  scene: THREE.Scene;
+  spawn: PlayerSpawn;
+  targets: InteractionTarget[];
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+  update(dt: number, context: WorldContext): void;
+  dispose(): void;
+  prepareRunDoors?(doors: Readonly<Record<DoorId, Readonly<DoorState>>>): boolean;
+}
+
+export interface GameSettings {
+  volume: number;
+  muted: boolean;
+  sensitivity: number;
+  reducedMotion: boolean;
+}
+
+export interface InteractionPrompt {
+  target: string;
+  label: string;
+  actions: InteractionAction[];
+}
+
+export interface UISnapshot {
+  state: Readonly<RunState>;
+  settings: GameSettings;
+  canContinue: boolean;
+  title: string;
+  objective: string;
+  prompt?: InteractionPrompt;
+  message?: string;
+  presentation?: Readonly<{ sessionId: string; subtitle?: Readonly<{ cueId: string; text: string }>; caption?: Readonly<{ cueId: string; text: string }> }>;
+  canReplayOpening?: boolean;
+}
+
+export interface UICallbacks {
+  onStart(): void;
+  onContinue(): void;
+  onResume(): void;
+  onPause(): void;
+  onInteract(action?: InteractionAction): void;
+  onRetry(): void;
+  onMenu(): void;
+  onSkipPresentation?(): void;
+  onReplayOpening?(): void;
+}
+
+export interface GameUI {
+  update(snapshot: UISnapshot): void;
+  toast(message: string): void;
+  dispose(): void;
+  isPresentationReady?(): boolean;
+}
+
+export type AudioCueId = 'engine-stall' | 'night-ambience' | 'footstep' | 'interact' | 'torch-toggle' | 'map-found';
+
+export interface GameAudio {
+  start(): Promise<void> | void;
+  cue(id: AudioCueId, position?: [number, number, number]): void;
+  setPaused(paused: boolean): void;
+  setVolume(volume: number, muted: boolean): void;
+  dispose(): void;
+}
+
+export const CAMPAIGN_MISSION_ORDER = [
+  'mission-1-gate', 'mission-2-well', 'mission-3-yard', 'mission-4-rear-lane',
+  'mission-5-pond-house', 'mission-6-jetty', 'mission-7-shrine', 'mission-8-exit',
+] as const;
+export type CampaignMissionId = typeof CAMPAIGN_MISSION_ORDER[number];
+export const CAMPAIGN_INTRO_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+export type CampaignIntroId = typeof CAMPAIGN_INTRO_IDS[number];
+export const CAMPAIGN_CHECKPOINT_IDS = [
+  'gate-start', 'village-inner', 'well-paper', 'rear-lane',
+  'pond-porch', 'jetty', 'shrine-bank', 'shrine-resolved',
+] as const;
+export type CampaignCheckpointId = typeof CAMPAIGN_CHECKPOINT_IDS[number];
+export const CAMPAIGN_BOUNDARY_IDS = [
+  'village-inside', 'yard-approach', 'rear-lane-entry', 'pond-porch-arrival',
+  'jetty-entry', 'shrine-bank-arrival', 'exit-player-trigger',
+] as const;
+export type CampaignBoundaryId = typeof CAMPAIGN_BOUNDARY_IDS[number];
+export const CAMPAIGN_WORLD_FACT_IDS = ['pond-shortcut-open', 'jetty-bridge-lowered'] as const;
+export type CampaignWorldFactId = typeof CAMPAIGN_WORLD_FACT_IDS[number];
+
+export interface CampaignProgress {
+  completedMissions: CampaignMissionId[];
+  clues: RunClueId[];
+  checkpoint: CampaignCheckpointId;
+  tutorialProvided: boolean;
+  resolved: boolean;
+  worldFacts: CampaignWorldFactId[];
+  providedIntros: CampaignIntroId[];
+  autoplaySuppressedThrough: number;
+}
+
+export interface CampaignCapabilities {
+  schema: 'campaign-1';
+  revision: string;
+  missions: readonly CampaignMissionId[];
+  checkpoints: readonly CampaignCheckpointId[];
+  boundaries: readonly CampaignBoundaryId[];
+  worldFacts: readonly CampaignWorldFactId[];
+  tutorialOpportunity: boolean;
+  shrineNameTransaction: boolean;
+  resolvedExitState: boolean;
+  realPlayerExitTrigger: boolean;
+}
+
+export interface CampaignRequirements {
+  missions: readonly CampaignMissionId[];
+  checkpoint: CampaignCheckpointId;
+  boundaries: readonly CampaignBoundaryId[];
+  worldFacts: readonly CampaignWorldFactId[];
+  tutorialOpportunity: boolean;
+  shrineNameTransaction: boolean;
+  resolvedExitState: boolean;
+  realPlayerExitTrigger: boolean;
+}
+
+export type CampaignEvent =
+  | { type: 'map-inspected' }
+  | { type: 'collect-paper'; id: StoryClueId }
+  | { type: 'tutorial-provided'; opportunity: 'well-approach' | 'yard-fallback' }
+  | { type: 'route-fact-earned'; id: CampaignWorldFactId }
+  | { type: 'reevaluate-boundaries' }
+  | { type: 'shrine-resolved' };
+
+export interface CampaignObservation {
+  phase: GamePhase;
+  gameplayInputAvailable: boolean;
+  hunt: 'inactive' | 'active' | 'unknown';
+  playerBoundaries: readonly CampaignBoundaryId[];
+}
+
+export interface CampaignTransitionResult {
+  status: 'changed' | 'repeat' | 'locked' | 'unavailable' | 'capability-blocked';
+  progress: CampaignProgress;
+  newlyUnlocked: CampaignMissionId[];
+  introCandidate: CampaignIntroId | null;
+  checkpointChanged: boolean;
+}
+
+export interface CampaignIntroStartContext {
+  phase: GamePhase;
+  origin: 'new-run' | 'mission-unlock' | 'manual-replay' | 'restore';
+  presentationOwnership: 'granted' | 'blocked';
+  presentationStartReady: boolean;
+}
+
+export type CampaignIntroStartResult =
+  | { status: 'accepted'; receipt: 'added' | 'existing'; progress: CampaignProgress }
+  | { status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'; progress: CampaignProgress };
+
+export interface CampaignSaveData {
+  product: 'ma-giau-lac';
+  version: 1;
+  schema: 'campaign-1';
+  state: { progress: CampaignProgress; playTimeSeconds: number };
+}
+
+export type CampaignSaveParseResult =
+  | { ok: true; source: 'campaign' | 'own-legacy-gate' | 'own-legacy-well'; save: CampaignSaveData }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-schema' | 'own-legacy-advanced-migration-blocked' };
+export type CampaignSaveBuildResult =
+  | { ok: true; save: CampaignSaveData }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-world' };
+export type CampaignRestorePlan =
+  | { kind: 'checkpoint'; progress: CampaignProgress; checkpoint: CampaignCheckpointId; playTimeSeconds: number }
+  | { kind: 'completed'; progress: CampaignProgress; playTimeSeconds: number };
+export type CampaignRestoreResult =
+  | { ok: true; plan: CampaignRestorePlan }
+  | { ok: false; reason: 'invalid-save' | 'unsupported-world' };
+
+export type CutsceneTextCueId =
+  | 'cs-text-01-opening-a'
+  | 'cs-text-01-opening-b'
+  | 'cs-text-01-a'
+  | 'cs-text-04-a'
+  | 'cs-text-06-a'
+  | 'cs-text-06-b'
+  | 'cs-text-06-c'
+  | 'cs-text-08-a';
+
+export interface CutsceneTextCue {
+  readonly id: CutsceneTextCueId;
+  readonly speaker: 'an-thought' | 'adult-memory';
+  readonly voiceText: string;
+  readonly subtitleText: string;
+}
+
+export interface CutsceneTextBoard {
+  readonly introId: CampaignIntroId;
+  readonly cues: readonly CutsceneTextCue[];
+}
+
+ACTUAL src/ma-giau-lac/audio/index.ts
+import type { AudioCueId, GameAudio } from '../contracts';
+
+type CueId = Exclude<AudioCueId, 'night-ambience' | 'engine-stall'>;
+type Position = [number, number, number];
+type Ramp = { from: number; to: number; start: number; end: number };
+type Voice = {
+  id: CueId | 'night-ambience';
+  order: number;
+  nodes: AudioNode[];
+  source?: AudioBufferSourceNode;
+  envelope?: GainNode;
+  closed: boolean;
+};
+type Graph = {
+  context: AudioContext;
+  nodes: AudioNode[];
+  ambience: GainNode;
+  cues: GainNode;
+  pause: GainNode;
+  output: GainNode;
+  pauseRamp: Ramp;
+  volumeRamp: Ramp;
+};
+
+const QUIET_VOLUME = .55;
+const HEADROOM = .75;
+const REGULAR_VOICES = 14;
+const CUES: Record<CueId, { seconds: number; level: number; cutoff: number; seed: number }> = {
+  footstep: { seconds: .14, level: .19, cutoff: 1450, seed: 0x53a71 },
+  interact: { seconds: .12, level: .25, cutoff: 1800, seed: 0x2b473 },
+  'torch-toggle': { seconds: .055, level: .29, cutoff: 3400, seed: 0x74813 },
+  'map-found': { seconds: .38, level: .24, cutoff: 2200, seed: 0x8a317 },
+};
+
+function randomFrom(seed: number): () => number {
+  let value = (seed >>> 0) || 1;
+  return () => {
+    value ^= value << 13;
+    value ^= value >>> 17;
+    value ^= value << 5;
+    return (value >>> 0) / 4294967296 * 2 - 1;
+  };
+}
+
+function allocate(context: AudioContext, seconds: number): AudioBuffer {
+  const rate = Math.min(context.sampleRate, 24000);
+  return context.createBuffer(1, Math.max(1, Math.floor(rate * seconds)), rate);
+}
+
+function balance(samples: Float32Array, edge = 0) {
+  const weight = (i: number) => edge > 0 ? Math.max(0, Math.min(1, i / edge, (samples.length - 1 - i) / edge)) : 1;
+  let sum = 0, total = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const w = weight(i);
+    sum += samples[i]! * w;
+    total += w;
+  }
+  const mean = total > 0 ? sum / total : 0;
+  for (let i = 0; i < samples.length; i++) {
+    const w = weight(i);
+    samples[i] = w === 0 ? 0 : (samples[i]! - mean) * w;
+  }
+}
+
+function makeWind(context: AudioContext): AudioBuffer {
+  const buffer = allocate(context, 7);
+  const samples = buffer.getChannelData(0), rate = buffer.sampleRate;
+  const overlap = Math.max(1, Math.floor(rate * .2));
+  const noise = new Float32Array(samples.length + overlap);
+  const random = randomFrom(0x71a93);
+  let low = 0, broad = 0;
+  for (let i = 0; i < noise.length; i++) {
+    const white = random(), t = i / rate;
+    low += (white - low) * .035;
+    broad += (white - broad) * .25;
+    const swell = .6 + .16 * Math.sin(2 * Math.PI * .13 * t) + .09 * Math.sin(2 * Math.PI * .071 * t + 1.1);
+    noise[i] = (.78 * low + .22 * (broad - low)) * swell;
+  }
+  samples.set(noise.subarray(0, samples.length));
+  for (let i = 0; i < overlap; i++) {
+    const blend = i / overlap;
+    samples[i] = noise[samples.length + i]! * (1 - blend) + noise[i]! * blend;
+  }
+  balance(samples);
+  return buffer;
+}
+
+function makeCrickets(context: AudioContext): AudioBuffer {
+  const buffer = allocate(context, 11);
+  const samples = buffer.getChannelData(0), rate = buffer.sampleRate;
+  const random = randomFrom(0x438b9);
+  for (let colony = 0; colony < 2; colony++) {
+    let phrase = .28 + colony * .61;
+    while (phrase < buffer.duration - .45) {
+      const count = 2 + Math.floor((random() + 1) * 2);
+      const frequency = Math.min(rate * .38, 2360 + colony * 460 + random() * 120);
+      for (let chirp = 0; chirp < count; chirp++) {
+        const start = phrase + chirp * .087, duration = .036 + (random() + 1) * .004;
+        for (let i = Math.floor(start * rate); i < Math.min(samples.length, (start + duration) * rate); i++) {
+          const t = i / rate - start;
+          const envelope = Math.sin(Math.PI * t / duration) ** 2;
+          samples[i] = samples[i]! + Math.sin(2 * Math.PI * frequency * t) * envelope * (colony === 0 ? .34 : .2);
+        }
+      }
+      phrase += .78 + (random() + 1) * .62;
+    }
+  }
+  return buffer;
+}
+
+function makeFrogs(context: AudioContext): AudioBuffer {
+  const buffer = allocate(context, 13);
+  const samples = buffer.getChannelData(0), rate = buffer.sampleRate;
+  const random = randomFrom(0x34851);
+  let phrase = .85;
+  while (phrase < buffer.duration - 1.1) {
+    const count = 2 + Math.floor((random() + 1) * 1.4);
+    const pitch = 175 + random() * 30;
+    for (let call = 0; call < count; call++) {
+      const start = phrase + call * .31, duration = .19;
+      for (let i = Math.floor(start * rate); i < Math.min(samples.length, (start + duration) * rate); i++) {
+        const t = i / rate - start;
+        const envelope = Math.sin(Math.PI * t / duration) ** 2;
+        const phase = 2 * Math.PI * (pitch * t - 35 * t * t);
+        samples[i] = samples[i]! + envelope * (.4 * Math.sin(phase) + .12 * Math.sin(phase * 3));
+      }
+    }
+    phrase += 2.4 + (random() + 1) * 1.1;
+  }
+  return buffer;
+}
+
+function makeCue(context: AudioContext, id: CueId, variant: number): AudioBuffer {
+  const config = CUES[id], buffer = allocate(context, config.seconds);
+  const samples = buffer.getChannelData(0), rate = buffer.sampleRate;
+  const random = randomFrom(config.seed + variant * 0x731);
+  let low = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const t = i / rate, white = random();
+    low += (white - low) * .22;
+    if (id === 'footstep') {
+      samples[i] = .58 * Math.sin(2 * Math.PI * (88 + variant * 9) * t) * Math.exp(-t * 29)
+        + (.8 * low + .06 * white) * Math.exp(-t * 38);
+    } else if (id === 'interact') {
+      samples[i] = (.65 * low + .13 * Math.sin(2 * Math.PI * (310 + variant * 37) * t)) * Math.exp(-t * 38);
+    } else if (id === 'torch-toggle') {
+      samples[i] = .65 * white * (Math.exp(-t * 150) - Math.exp(-t * 700))
+        + .06 * Math.sin(2 * Math.PI * 950 * t) * Math.exp(-t * 130);
+    } else {
+      let rustle = 0;
+      for (const start of [.012, .12, .245]) {
+        const local = (t - start) / .105;
+        if (local >= 0 && local <= 1) rustle += Math.sin(Math.PI * local) ** 2;
+      }
+      samples[i] = (.44 * white + .5 * low) * rustle;
+    }
+  }
+  balance(samples, Math.max(1, Math.floor(rate * .005)));
+  return buffer;
+}
+
+function rampValue(ramp: Ramp, time: number): number {
+  if (time >= ramp.end || ramp.end <= ramp.start) return ramp.to;
+  if (time <= ramp.start) return ramp.from;
+  return ramp.from + (ramp.to - ramp.from) * (time - ramp.start) / (ramp.end - ramp.start);
+}
+
+function writeGain(param: AudioParam, ramp: Ramp, value: number, now: number, seconds: number): boolean {
+  const current = rampValue(ramp, now);
+  try {
+    param.cancelScheduledValues(now);
+    param.setValueAtTime(seconds > 0 ? current : value, now);
+    if (seconds > 0) param.linearRampToValueAtTime(value, now + seconds);
+    ramp.from = current; ramp.to = value; ramp.start = now; ramp.end = now + seconds;
+    return true;
+  } catch {
+    try {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(value, now);
+      ramp.from = value; ramp.to = value; ramp.start = now; ramp.end = now;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
+function disconnect(nodes: AudioNode[]) {
+  for (const node of nodes) {
+    try { node.disconnect(); } catch {}
+  }
+  nodes.length = 0;
+}
+
+export function createAudio(): GameAudio {
+  let graph: Graph | undefined, startPromise: Promise<void> | undefined;
+  let started = false, disposed = false, paused = false, ambienceReady = false;
+  let volume = QUIET_VOLUME, muted = false, sequence = 0, stepVariant = 0, touchVariant = 0;
+  const voices = new Set<Voice>(), ambience = new Set<Voice>();
+  const buffers = new Map<string, AudioBuffer>();
+  const closing = new WeakSet<AudioContext>();
+
+  function close(context: AudioContext) {
+    if (closing.has(context)) return;
+    closing.add(context);
+    try { if (context.state !== 'closed') void context.close().catch(() => {}); } catch {}
+  }
+
+  function retire(voice: Voice, stop = true) {
+    if (voice.closed) return;
+    voice.closed = true;
+    voices.delete(voice); ambience.delete(voice);
+    const source = voice.source;
+    if (source) {
+      source.onended = null;
+      if (stop) {
+        if (voice.envelope) {
+          try {
+            voice.envelope.gain.cancelScheduledValues(source.context.currentTime);
+            voice.envelope.gain.setValueAtTime(0, source.context.currentTime);
+          } catch {}
+        }
+        try { source.stop(); } catch {}
+      }
+    }
+    disconnect(voice.nodes);
+    if (source) { try { source.buffer = null; } catch {} }
+    voice.source = undefined; voice.envelope = undefined;
+  }
+
+  function clearGraph() {
+    started = false; ambienceReady = false;
+    for (const voice of [...voices, ...ambience]) retire(voice);
+    buffers.clear();
+    const old = graph;
+    graph = undefined;
+    if (old) { disconnect(old.nodes); close(old.context); }
+  }
+
+  function createGraph(context: AudioContext): Graph {
+    const nodes: AudioNode[] = [];
+    function own<T extends AudioNode>(node: T): T { nodes.push(node); return node; }
+    try {
+      const ambientBus = own(context.createGain()), cueBus = own(context.createGain());
+      const dc = own(context.createBiquadFilter()), compressor = own(context.createDynamicsCompressor());
+      const safety = own(context.createWaveShaper()), headroom = own(context.createGain());
+      const pause = own(context.createGain()), output = own(context.createGain());
+      ambientBus.gain.value = .63; cueBus.gain.value = 1;
+      dc.type = 'highpass'; dc.frequency.value = 35; dc.Q.value = .7;
+      compressor.threshold.value = -20; compressor.knee.value = 12; compressor.ratio.value = 4;
+      compressor.attack.value = .005; compressor.release.value = .18;
+      const curve = new Float32Array(2049);
+      for (let i = 0; i < curve.length; i++) {
+        const x = i / (curve.length - 1) * 2 - 1, magnitude = Math.abs(x);
+        curve[i] = magnitude <= .5 ? x : Math.sign(x) * (.5 + .38 * Math.tanh((magnitude - .5) / .38));
+      }
+      safety.curve = curve;
+      try { safety.oversample = '4x'; } catch { safety.oversample = 'none'; }
+      headroom.gain.value = HEADROOM;
+      pause.gain.value = paused ? 0 : 1;
+      output.gain.value = muted ? 0 : volume;
+      ambientBus.connect(dc); cueBus.connect(dc); dc.connect(compressor); compressor.connect(safety);
+      safety.connect(headroom); headroom.connect(pause); pause.connect(output); output.connect(context.destination);
+      const now = context.currentTime;
+      return {
+        context, nodes, ambience: ambientBus, cues: cueBus, pause, output,
+        pauseRamp: { from: paused ? 0 : 1, to: paused ? 0 : 1, start: now, end: now },
+        volumeRamp: { from: muted ? 0 : volume, to: muted ? 0 : volume, start: now, end: now },
+      };
+    } catch (error) {
+      disconnect(nodes); close(context);
+      throw error;
+    }
+  }
+
+  function makeVoice(active: Graph, id: Voice['id'], factory: () => AudioBuffer, level: number, cutoff: number, position?: Position, highpass = 0): Voice {
+    const voice: Voice = { id, order: sequence++, nodes: [], closed: false };
+    function own<T extends AudioNode>(node: T): T { voice.nodes.push(node); return node; }
+    const context = active.context, now = context.currentTime;
+    try {
+      const source = own(context.createBufferSource()); voice.source = source;
+      source.buffer = factory(); source.loop = id === 'night-ambience';
+      const filter = own(context.createBiquadFilter());
+      filter.type = 'lowpass'; filter.frequency.value = Math.min(cutoff, context.sampleRate * .4); filter.Q.value = .6;
+      const envelope = own(context.createGain()); voice.envelope = envelope;
+      const bus = source.loop ? active.ambience : active.cues;
+      if (source.loop) envelope.gain.value = level;
+      else {
+        envelope.gain.setValueAtTime(0, now);
+        envelope.gain.linearRampToValueAtTime(level, now + .006);
+        envelope.gain.linearRampToValueAtTime(0, now + source.buffer.duration);
+      }
+      if (highpass > 0) {
+        const high = own(context.createBiquadFilter());
+        high.type = 'highpass'; high.frequency.value = highpass; high.Q.value = .7;
+        source.connect(high); high.connect(filter);
+      } else source.connect(filter);
+      filter.connect(envelope);
+      if (position && Array.isArray(position) && position.length === 3 && position.every(Number.isFinite)) {
+        const panner = own(context.createPanner());
+        panner.panningModel = 'HRTF'; panner.distanceModel = 'inverse';
+        panner.refDistance = 2; panner.maxDistance = 32; panner.rolloffFactor = .7;
+        panner.positionX.value = position[0]; panner.positionY.value = position[1]; panner.positionZ.value = position[2];
+        envelope.connect(panner); panner.connect(bus);
+      } else envelope.connect(bus);
+      source.onended = () => {
+        if (voice.closed) return;
+        retire(voice, false);
+        if (id === 'night-ambience') {
+          ambienceReady = false;
+          for (const remaining of [...ambience]) retire(remaining);
+        }
+      };
+      source.start();
+      if (!source.loop) source.stop(now + source.buffer.duration + .01);
+      return voice;
+    } catch (error) {
+      retire(voice);
+      throw error;
+    }
+  }
+
+  function startAmbience(active: Graph) {
+    if (ambienceReady || disposed || graph !== active) return;
+    const pending: Voice[] = [];
+    try {
+      pending.push(makeVoice(active, 'night-ambience', () => makeWind(active.context), .24, 1500, undefined, 55));
+      pending.push(makeVoice(active, 'night-ambience', () => makeCrickets(active.context), .12, 3800));
+      pending.push(makeVoice(active, 'night-ambience', () => makeFrogs(active.context), .12, 750));
+      for (const voice of pending) ambience.add(voice);
+      ambienceReady = true;
+    } catch {
+      for (const voice of pending) retire(voice);
+    }
+  }
+
+  function admit(id: CueId): boolean {
+    if (id === 'map-found' || id === 'torch-toggle') {
+      for (const voice of voices) if (voice.id === id) retire(voice);
+      return true;
+    }
+    const regular = [...voices].filter(voice => voice.id === 'footstep' || voice.id === 'interact');
+    if (regular.length < REGULAR_VOICES) return true;
+    if (id === 'footstep') return false;
+    let oldest: Voice | undefined;
+    for (const voice of regular) {
+      if (voice.id === 'footstep' && (!oldest || voice.order < oldest.order)) oldest = voice;
+    }
+    if (!oldest) return false;
+    retire(oldest);
+    return true;
+  }
+
+  return {
+    start() {
+      if (disposed) return Promise.resolve();
+      if (startPromise) return startPromise;
+      const attempt = (async () => {
+        let active: Graph | undefined;
+        try {
+          if (graph?.context.state === 'closed') clearGraph();
+          if (!graph) {
+            const Context = globalThis.AudioContext;
+            if (typeof Context !== 'function') return;
+            graph = createGraph(new Context());
+          }
+          active = graph;
+          if (active.context.state !== 'running') await active.context.resume();
+          if (disposed || graph !== active || active.context.state !== 'running') return;
+          started = true;
+          startAmbience(active);
+        } catch {
+          if (active && graph === active) clearGraph();
+        }
+      })();
+      startPromise = attempt;
+      void attempt.then(() => { if (startPromise === attempt) startPromise = undefined; });
+      return attempt;
+    },
+    cue(id, position) {
+      const active = graph;
+      if (!started || disposed || paused || !active || active.context.state !== 'running') return;
+      if (id === 'night-ambience') { startAmbience(active); return; }
+      if (id === 'engine-stall' || !Object.prototype.hasOwnProperty.call(CUES, id)) return;
+      if (!admit(id)) return;
+      try {
+        const variant = id === 'footstep' ? stepVariant++ % 2 : id === 'interact' ? touchVariant++ % 2 : 0;
+        const key = `${id}:${variant}`, config = CUES[id];
+        const factory = () => {
+          let buffer = buffers.get(key);
+          if (!buffer) { buffer = makeCue(active.context, id, variant); buffers.set(key, buffer); }
+          return buffer;
+        };
+        const center = id === 'footstep' || id === 'torch-toggle';
+        const voice = makeVoice(active, id, factory, config.level, config.cutoff, center ? undefined : position);
+        voices.add(voice);
+      } catch {}
+    },
+    setPaused(value) {
+      if (paused === value) return;
+      paused = value;
+      const active = graph;
+      if (!active || disposed || active.context.state === 'closed') return;
+      if (!writeGain(active.pause.gain, active.pauseRamp, value ? 0 : 1, active.context.currentTime, .02)) clearGraph();
+    },
+    setVolume(value, mute) {
+      volume = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : QUIET_VOLUME;
+      muted = mute;
+      const active = graph;
+      if (!active || disposed || active.context.state === 'closed') return;
+      const target = muted ? 0 : volume;
+      if (!writeGain(active.output.gain, active.volumeRamp, target, active.context.currentTime, target === 0 ? 0 : .008)) clearGraph();
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      clearGraph();
+    },
+  };
+}
+
+ACTUAL src/ma-giau-lac/core/opening.ts
+export type OpeningShotId = 'A' | 'B' | 'C';
+export type OpeningCueId = 'cs-text-01-opening-a' | 'cs-text-01-opening-b' | 'cs-text-01-a';
+
+type TimedWindow<Id extends string> = {
+  readonly id: Id;
+  readonly startSeconds: number;
+  readonly endSeconds: number;
+};
+
+export interface OpeningPlan {
+  readonly introId: 'cs1';
+  readonly durationSeconds: number;
+  readonly shots: readonly [TimedWindow<'A'>, TimedWindow<'B'>, TimedWindow<'C'>];
+  readonly cues: readonly [TimedWindow<'cs-text-01-opening-a'>, TimedWindow<'cs-text-01-opening-b'>, TimedWindow<'cs-text-01-a'>];
+}
+
+export type OpeningPlanValidation =
+  | { readonly ok: true; readonly plan: OpeningPlan }
+  | { readonly ok: false; readonly reason: 'invalid-plan' };
+
+export type OpeningReturnContext =
+  | { readonly origin: 'new-run'; readonly phase: 'playing'; readonly focus: 'canvas' }
+  | { readonly origin: 'replay-paused'; readonly phase: 'paused'; readonly focus: 'replay-opening' | 'resume' };
+
+export type OpeningEndReason =
+  | 'completed' | 'skipped' | 'blur' | 'hidden' | 'media-error' | 'clock-error'
+  | 'prepare-timeout' | 'frame-gap' | 'start-budget-exceeded' | 'menu' | 'superseded' | 'stop';
+
+type AbortReason = 'blur' | 'hidden' | 'media-error' | 'clock-error';
+type CancelReason = 'menu' | 'superseded' | 'stop';
+
+export interface OpeningExit {
+  readonly reason: OpeningEndReason;
+  readonly target: 'playing' | 'paused' | 'caller-owned';
+  readonly focus: 'canvas' | 'replay-opening' | 'resume' | 'none';
+  readonly actualStarted: boolean;
+  readonly watchedToEnd: boolean;
+}
+
+type ActiveFields = {
+  readonly sessionId: string;
+  readonly context: OpeningReturnContext;
+  readonly plan: OpeningPlan;
+  readonly requestedAtMs: number;
+  readonly lastNowMs: number;
+};
+
+export type OpeningState =
+  | { readonly status: 'idle' }
+  | (ActiveFields & { readonly status: 'preparing' })
+  | (ActiveFields & { readonly status: 'playing'; readonly elapsedSeconds: number })
+  | { readonly status: 'returning'; readonly sessionId: string; readonly exit: OpeningExit };
+
+type ActiveState = Extract<OpeningState, { status: 'preparing' | 'playing' }>;
+
+export type OpeningEvent =
+  | { readonly type: 'request'; readonly sessionId: string; readonly context: OpeningReturnContext; readonly plan: unknown; readonly requestedAtMs: number; readonly nowMs: number }
+  | { readonly type: 'media-ready'; readonly sessionId: string; readonly nowMs: number }
+  | { readonly type: 'tick'; readonly sessionId: string; readonly nowMs: number; readonly mediaElapsedSeconds: number | null }
+  | { readonly type: 'skip'; readonly sessionId: string; readonly nowMs: number }
+  | { readonly type: 'abort'; readonly sessionId: string; readonly nowMs: number; readonly reason: AbortReason }
+  | { readonly type: 'cancel'; readonly sessionId: string; readonly reason: CancelReason }
+  | { readonly type: 'restored'; readonly sessionId: string };
+
+export type OpeningEffect =
+  | { readonly type: 'prepare-media'; readonly sessionId: string }
+  | { readonly type: 'started'; readonly sessionId: string }
+  | { readonly type: 'return'; readonly sessionId: string; readonly exit: OpeningExit };
+
+export type OpeningIssue = null | 'invalid-request' | 'invalid-plan' | 'busy' | 'stale' | 'invalid-event';
+
+export interface OpeningStep {
+  readonly state: OpeningState;
+  readonly effects: readonly OpeningEffect[];
+  readonly issue: OpeningIssue;
+}
+
+export interface OpeningView {
+  readonly sessionId: string;
+  readonly shotId: OpeningShotId;
+  readonly shotProgress: number;
+  readonly cueId: OpeningCueId | null;
+}
+
+function plainRecord(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== 'object') return false;
+  try {
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  } catch { return false; }
+}
+
+function own(value: object, key: string): unknown {
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    return descriptor && Object.prototype.hasOwnProperty.call(descriptor, 'value') ? descriptor.value : undefined;
+  } catch { return undefined; }
+}
+
+function finite(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function token(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0;
+}
+
+function denseTriple(value: unknown): value is unknown[] {
+  try {
+    return Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype
+      && own(value, 'length') === 3
+      && ['0', '1', '2'].every(key => {
+        const descriptor = Object.getOwnPropertyDescriptor(value, key);
+        return descriptor !== undefined && Object.prototype.hasOwnProperty.call(descriptor, 'value');
+      });
+  } catch { return false; }
+}
+
+function windowValue<Id extends string>(value: unknown, id: Id, duration: number): TimedWindow<Id> | null {
+  if (!plainRecord(value) || own(value, 'id') !== id) return null;
+  const startSeconds = own(value, 'startSeconds'), endSeconds = own(value, 'endSeconds');
+  if (!finite(startSeconds) || !finite(endSeconds) || startSeconds < 0
+    || endSeconds <= startSeconds || endSeconds > duration) return null;
+  return { id, startSeconds, endSeconds };
+}
+
+export function validateOpeningPlan(value: unknown): OpeningPlanValidation {
+  const invalid: OpeningPlanValidation = { ok: false, reason: 'invalid-plan' };
+  if (!plainRecord(value) || own(value, 'introId') !== 'cs1') return invalid;
+  const durationSeconds = own(value, 'durationSeconds');
+  if (!finite(durationSeconds) || durationSeconds < 20 || durationSeconds > 25) return invalid;
+  const shots = own(value, 'shots'), cues = own(value, 'cues');
+  if (!denseTriple(shots) || !denseTriple(cues)) return invalid;
+  const a = windowValue(own(shots, '0'), 'A', durationSeconds);
+  const b = windowValue(own(shots, '1'), 'B', durationSeconds);
+  const c = windowValue(own(shots, '2'), 'C', durationSeconds);
+  const first = windowValue(own(cues, '0'), 'cs-text-01-opening-a', durationSeconds);
+  const second = windowValue(own(cues, '1'), 'cs-text-01-opening-b', durationSeconds);
+  const third = windowValue(own(cues, '2'), 'cs-text-01-a', durationSeconds);
+  if (!a || !b || !c || !first || !second || !third || a.startSeconds !== 0
+    || a.endSeconds !== b.startSeconds || b.endSeconds !== c.startSeconds
+    || c.endSeconds !== durationSeconds || first.endSeconds > second.startSeconds
+    || second.endSeconds > third.startSeconds) return invalid;
+  return { ok: true, plan: { introId: 'cs1', durationSeconds, shots: [a, b, c], cues: [first, second, third] } };
+}
+
+function copyPlan(plan: OpeningPlan): OpeningPlan {
+  return {
+    introId: 'cs1', durationSeconds: plan.durationSeconds,
+    shots: [{ ...plan.shots[0] }, { ...plan.shots[1] }, { ...plan.shots[2] }],
+    cues: [{ ...plan.cues[0] }, { ...plan.cues[1] }, { ...plan.cues[2] }],
+  };
+}
+
+function copyContext(context: OpeningReturnContext): OpeningReturnContext {
+  return context.origin === 'new-run'
+    ? { origin: 'new-run', phase: 'playing', focus: 'canvas' }
+    : { origin: 'replay-paused', phase: 'paused', focus: context.focus };
+}
+
+function contextValue(value: unknown): OpeningReturnContext | null {
+  if (!plainRecord(value)) return null;
+  const origin = own(value, 'origin'), phase = own(value, 'phase'), focus = own(value, 'focus');
+  if (origin === 'new-run' && phase === 'playing' && focus === 'canvas') return { origin, phase, focus };
+  if (origin === 'replay-paused' && phase === 'paused' && (focus === 'replay-opening' || focus === 'resume')) return { origin, phase, focus };
+  return null;
+}
+
+function copyFields(state: ActiveState): ActiveFields {
+  return { sessionId: state.sessionId, context: copyContext(state.context), plan: copyPlan(state.plan), requestedAtMs: state.requestedAtMs, lastNowMs: state.lastNowMs };
+}
+
+function copyExit(exit: OpeningExit): OpeningExit {
+  return { reason: exit.reason, target: exit.target, focus: exit.focus, actualStarted: exit.actualStarted, watchedToEnd: exit.watchedToEnd };
+}
+
+function copyState(state: OpeningState): OpeningState {
+  switch (state.status) {
+    case 'idle': return { status: 'idle' };
+    case 'preparing': return { status: 'preparing', ...copyFields(state) };
+    case 'playing': return { status: 'playing', ...copyFields(state), elapsedSeconds: state.elapsedSeconds };
+    case 'returning': return { status: 'returning', sessionId: state.sessionId, exit: copyExit(state.exit) };
+  }
+}
+
+function unchanged(state: OpeningState, issue: OpeningIssue): OpeningStep {
+  return { state: copyState(state), effects: [], issue };
+}
+
+function end(state: ActiveState, reason: OpeningEndReason, issue: OpeningIssue = null): OpeningStep {
+  const normal = reason === 'completed' || reason === 'skipped';
+  const cancelled = reason === 'menu' || reason === 'superseded' || reason === 'stop';
+  const exit: OpeningExit = {
+    reason,
+    target: cancelled ? 'caller-owned' : normal ? state.context.phase : 'paused',
+    focus: cancelled ? 'none' : normal ? state.context.focus : 'resume',
+    actualStarted: state.status === 'playing',
+    watchedToEnd: reason === 'completed' && state.status === 'playing',
+  };
+  return {
+    state: { status: 'returning', sessionId: state.sessionId, exit: copyExit(exit) },
+    effects: [{ type: 'return', sessionId: state.sessionId, exit: copyExit(exit) }], issue,
+  };
+}
+
+function eventType(value: unknown): OpeningEvent['type'] | null {
+  switch (value) {
+    case 'request': case 'media-ready': case 'tick': case 'skip': case 'abort': case 'cancel': case 'restored': return value;
+    default: return null;
+  }
+}
+
+function cancelReason(value: unknown): value is CancelReason {
+  return value === 'menu' || value === 'superseded' || value === 'stop';
+}
+
+function abortReason(value: unknown): value is AbortReason {
+  return value === 'blur' || value === 'hidden' || value === 'media-error' || value === 'clock-error';
+}
+
+export function createOpeningState(): OpeningState {
+  return { status: 'idle' };
+}
+
+export function reduceOpening(state: OpeningState, event: OpeningEvent): OpeningStep {
+  const raw: unknown = event;
+  if (!plainRecord(raw)) return unchanged(state, 'invalid-event');
+  const type = eventType(own(raw, 'type'));
+  if (type === null) return unchanged(state, 'invalid-event');
+  if (type === 'request') {
+    if (state.status !== 'idle') return unchanged(state, 'busy');
+    const sessionId = own(raw, 'sessionId'), context = contextValue(own(raw, 'context'));
+    const requestedAtMs = own(raw, 'requestedAtMs'), nowMs = own(raw, 'nowMs');
+    if (!token(sessionId) || !context || !finite(requestedAtMs) || !finite(nowMs)
+      || requestedAtMs > nowMs || nowMs - requestedAtMs > 5000) return unchanged(state, 'invalid-request');
+    const validated = validateOpeningPlan(own(raw, 'plan'));
+    if (!validated.ok) return unchanged(state, 'invalid-plan');
+    return {
+      state: { status: 'preparing', sessionId, context, plan: validated.plan, requestedAtMs, lastNowMs: nowMs },
+      effects: [{ type: 'prepare-media', sessionId }], issue: null,
+    };
+  }
+  const sessionId = own(raw, 'sessionId');
+  if (!token(sessionId)) return unchanged(state, 'invalid-event');
+  if (state.status === 'idle') return unchanged(state, 'stale');
+  if (sessionId !== state.sessionId) return unchanged(state, 'stale');
+  if (state.status === 'returning') return type === 'restored'
+    ? { state: { status: 'idle' }, effects: [], issue: null } : unchanged(state, null);
+  if (state.status === 'playing' && type === 'media-ready') return unchanged(state, null);
+  if (type === 'restored') return unchanged(state, 'invalid-event');
+  const reason = type === 'cancel' || type === 'abort' ? own(raw, 'reason') : undefined;
+  if (type === 'cancel') return cancelReason(reason) ? end(state, reason) : unchanged(state, 'invalid-event');
+  let explicitAbort: AbortReason | undefined;
+  if (type === 'abort') {
+    if (!abortReason(reason)) return unchanged(state, 'invalid-event');
+    explicitAbort = reason;
+  }
+  const nowMs = own(raw, 'nowMs');
+  if (!finite(nowMs) || nowMs < state.lastNowMs) return end(state, 'clock-error', 'invalid-event');
+  let elapsedSeconds = 0;
+  if (type === 'tick') {
+    const media = own(raw, 'mediaElapsedSeconds');
+    if (state.status === 'preparing') {
+      if (media !== null) return end(state, 'clock-error', 'invalid-event');
+    } else {
+      if (!finite(media) || media < 0 || media < state.elapsedSeconds) return end(state, 'clock-error', 'invalid-event');
+      elapsedSeconds = media;
+    }
+  }
+  if (explicitAbort !== undefined) return end(state, explicitAbort);
+  if (type === 'skip') return end(state, 'skipped');
+  const age = nowMs - state.requestedAtMs;
+  if (age > 30000) return end(state, 'start-budget-exceeded');
+  if (state.status === 'preparing' && (type === 'tick' ? age >= 5000 : age > 5000)) return end(state, 'prepare-timeout');
+  if (nowMs - state.lastNowMs > 1000) return end(state, 'frame-gap');
+  if (type === 'media-ready') return {
+    state: { status: 'playing', ...copyFields(state), lastNowMs: nowMs, elapsedSeconds: 0 },
+    effects: [{ type: 'started', sessionId }], issue: null,
+  };
+  if (state.status === 'preparing') return {
+    state: { status: 'preparing', ...copyFields(state), lastNowMs: nowMs }, effects: [], issue: null,
+  };
+  if (elapsedSeconds >= state.plan.durationSeconds) return end(state, 'completed');
+  return {
+    state: { status: 'playing', ...copyFields(state), lastNowMs: nowMs, elapsedSeconds }, effects: [], issue: null,
+  };
+}
+
+export function getOpeningView(state: OpeningState): OpeningView | null {
+  if (state.status === 'idle' || state.status === 'returning') return null;
+  if (state.status === 'preparing') return { sessionId: state.sessionId, shotId: 'A', shotProgress: 0, cueId: null };
+  const elapsed = state.elapsedSeconds, shots = state.plan.shots;
+  const shot = elapsed < shots[0].endSeconds ? shots[0] : elapsed < shots[1].endSeconds ? shots[1] : shots[2];
+  let cueId: OpeningCueId | null = null;
+  for (const cue of state.plan.cues) {
+    if (elapsed >= cue.startSeconds && elapsed < cue.endSeconds) { cueId = cue.id; break; }
+  }
+  return { sessionId: state.sessionId, shotId: shot.id, shotProgress: (elapsed - shot.startSeconds) / (shot.endSeconds - shot.startSeconds), cueId };
+}
+
+ACTUAL src/ma-giau-lac/main.ts
+import * as THREE from 'three';
+import { createGameRenderPipeline } from './core/render-pipeline';
+import { createAudio } from './audio';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
+const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return id === 'village-gate' || id === 'house-front';
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const pixelRatio = globalThis.devicePixelRatio || 1;
+  const renderSize = () => ({
+    cssWidth: Math.max(1, globalThis.innerWidth),
+    cssHeight: Math.max(1, globalThis.innerHeight),
+    devicePixelRatio: pixelRatio,
+  });
+  const { world, player, flashlight, pipeline } = (() => {
+    let world: ReturnType<typeof createWorld> | undefined;
+    let flashlight: ReturnType<typeof createFlashlight> | undefined;
+    try {
+      world = createWorld();
+      const player = new PlayerController();
+      player.reset(world.spawn);
+      world.scene.add(player.camera);
+      flashlight = createFlashlight(player.camera, world.scene);
+      const pipeline = createGameRenderPipeline({ canvas, scene: world.scene, camera: player.camera, size: renderSize() });
+      return { world, player, flashlight, pipeline };
+    } catch (error) {
+      for (const cleanup of [() => flashlight?.dispose(), () => world?.dispose(), () => canvas.remove(), () => overlay.remove()]) {
+        try { cleanup(); } catch {}
+      }
+      throw error;
+    }
+  })();
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+
+  const isPlaying = () => state.phase === 'playing';
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = () => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+  };
+  const begin = (nextState: RunState) => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh);
+    },
+    onContinue() {
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state));
+    },
+    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying()) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save();
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
+    },
+    onMenu() {
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE);
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const resize = () => { pipeline.resize(renderSize()); };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    if (isPlaying()) time += dt;
+
+    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    if (isPlaying()) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else player.clear();
+
+    flashlight.update(isPlaying() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isPlaying()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+    ui.update(snapshot());
+    pipeline.render(player.camera);
+    frameId = requestAnimationFrame(frame);
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      pipeline.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}

@@ -1,0 +1,12 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-renderer-native-capture01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T06:49:33.774617+00:00",
+  "harnessSHA256": "26dc431db7f0d8deb8dba906eca116d72a8d19f136a7060b7cdd43481c5117ba",
+  "captureRunCount": 1,
+  "native10TenPassed": true,
+  "health5HTTP200": true
+}

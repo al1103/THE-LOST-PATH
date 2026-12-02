@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "src/ma-giau-lac/ui/check-ui.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T07:15:19.407495+00:00",
+  "endUTC": "2026-12-02T07:15:19.513413+00:00",
+  "wallSeconds": 0.10605491593014449,
+  "exitCode": 0
+}

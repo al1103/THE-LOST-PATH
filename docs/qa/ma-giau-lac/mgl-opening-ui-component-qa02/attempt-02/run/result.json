@@ -1,0 +1,42 @@
+{
+  "startedUTC": "2026-12-02T05:11:07.111Z",
+  "endedUTC": "2026-12-02T05:11:20.484Z",
+  "wallSeconds": 13.3723695,
+  "browserVersion": "158.0.8127.89",
+  "config": {
+    "baseURL": "http://127.0.0.1:5174",
+    "harnessURL": "http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html",
+    "launch": {
+      "channel": "chrome",
+      "headless": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "caseTimeoutMS": 10000,
+    "retries": 0,
+    "workers": 1,
+    "screenshot": false,
+    "trace": false,
+    "video": false,
+    "referenceAdapterIsProductionMain": false
+  },
+  "scriptSHA256": "8ca45563ddf304d943e04fb9ab4e8969ac9578a962515b08cc1c6fa99ce98ed0",
+  "planned": 58,
+  "passed": 58,
+  "failed": 0,
+  "notRun": 0,
+  "notRunCases": [],
+  "setupError": null,
+  "firstFailure": null,
+  "runCount": 1,
+  "retries": 0,
+  "sourceSHAAndSizesMatched": true,
+  "sourceMetadataMatched": true,
+  "sourceFileCount": 49,
+  "runtimeInventoryMatched": true,
+  "runtimeInventoryCount": 36,
+  "runBindingSHA256": "75872d8b1e76e9591182ce8fb38dd54d3b5424b094ebf4978886146f8318bc2b",
+  "scope": "Actual public UI/CSS in isolated realChrome document; reference adapter is not production main; no native-game/media/visual/Gate claim"
+}

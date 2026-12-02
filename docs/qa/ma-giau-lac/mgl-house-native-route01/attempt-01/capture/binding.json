@@ -1,0 +1,68 @@
+{
+  "bindings": [
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/audio/mgl-opening-media-b06/source-freeze-12-manifest.json",
+      "sha256": "2bd5cf4734cf05730ac7f9736f322dcd7e5b6a1914fa3669520c6780e396d85b"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+      "sha256": "9137942224a10a89abd97bc39d98e00e482c0a04357caaa1a4d1210b26277b78"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-native-route01/01-house-v1-pre-review.md",
+      "sha256": "e65057d113d77cd9d0f06a4f0832ba50a60e9f1065ffa611a70c7e808f79b8e0"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-native-route01/02-implementation-clarifications.md",
+      "sha256": "1d3c07e1def1f1b16faf4f88b177e1b8d49d13cb6fda801d07e22f137c9f89e7"
+    },
+    {
+      "path": "/tmp/mgl-house-native-route01-proposal.md",
+      "sha256": "9d7698deb1672e6912d78fb502f3d27667c82b0abc212c6a8c4baaaa660a41dd"
+    },
+    {
+      "path": "/tmp/mgl-house-native-route01.mjs",
+      "sha256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f"
+    }
+  ],
+  "config": {
+    "baseURL": "http://127.0.0.1:5174",
+    "launch": {
+      "channel": "chrome",
+      "headless": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "stepTimeoutMS": 10000,
+    "journeyTimeoutMS": 90000,
+    "journeys": [
+      "B-exterior",
+      "A-interior"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "plannedPNGs": 7,
+    "maxPNGs": 8,
+    "trace": false,
+    "video": false,
+    "mainNativeOnly": true
+  },
+  "argv": [
+    "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+    "/tmp/mgl-house-native-route01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startedUTC": "2026-12-02T07:32:58.915Z",
+  "authorizedModified": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/contracts.ts"
+  ],
+  "authorizedAdded": [
+    "src/ma-giau-lac/audio/opening-bundle.ts",
+    "src/ma-giau-lac/audio/opening.test.ts",
+    "src/ma-giau-lac/audio/opening.ts"
+  ]
+}

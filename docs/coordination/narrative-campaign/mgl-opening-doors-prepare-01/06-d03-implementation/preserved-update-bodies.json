@@ -1,0 +1,20 @@
+[
+  {
+    "file": "doors.ts",
+    "method": "    update(open, peeking, dt) {",
+    "byteExact": true,
+    "sha256": "f5501a3881514293f90ecb54864a7523bf8bd3ece8dbc44c951d1f9d1c553490"
+  },
+  {
+    "file": "index.ts",
+    "method": "  function update(_dt: number, context?: WorldContext) {",
+    "byteExact": true,
+    "sha256": "6f4bedfdac1800a859dca3da9b1f7b76a52f4ddb12cd7b79c14f9645ae0cc3e9"
+  },
+  {
+    "file": "index.ts",
+    "method": "    update(open, peeking, dt) {",
+    "byteExact": true,
+    "sha256": "4d26b8f3c27d4603a1ecf6a1a9501fbd0dbd08231822cfc00a8138fb5da05192"
+  }
+]

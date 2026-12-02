@@ -1,0 +1,9 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--",
+    "src/ma-giau-lac/contracts.ts"
+  ],
+  "exitCode": 0
+}

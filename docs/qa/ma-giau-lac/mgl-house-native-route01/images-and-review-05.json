@@ -1,0 +1,311 @@
+[
+  {
+    "name": "B1-parallax-lane.png",
+    "journey": "B-exterior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/B1-parallax-lane.png",
+    "sha256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35",
+    "bytes": 92434,
+    "utc": "2026-12-02T07:33:08.612Z",
+    "requiredSubjects": [
+      "house roof/edge",
+      "banana-hay-tree junction or occlusion for comparison with B2"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 32,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/B1-parallax-lane.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/B1-parallax-lane.png",
+    "openedImageSHA256": "e55506ff99d5d9c17ecc0c479bd597e03fe38bef46f39ffda19d811d4c546e35",
+    "verdict05": "UNVERIFIED",
+    "review05": "Đã mở PNG gốc: tường/cột sát camera chiếm gần toàn khung. Beam/ink/cel vẫn render nhưng không thấy đủ roof–banana/tree/hay junction bắt buộc. Không có cặp parallax cùng junction dùng được từ góc này."
+  },
+  {
+    "name": "B2-parallax-yard.png",
+    "journey": "B-exterior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/B2-parallax-yard.png",
+    "sha256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91",
+    "bytes": 108834,
+    "utc": "2026-12-02T07:33:16.664Z",
+    "requiredSubjects": [
+      "same house and banana-hay-tree junction from second native body vantage"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 74,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/B2-parallax-yard.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/B2-parallax-yard.png",
+    "openedImageSHA256": "8fac97a3379bcd74e25a41d803d3be75d288606d1e89289a57a4f21e9fb9ec91",
+    "verdict05": "UNVERIFIED",
+    "review05": "Đã mở PNG gốc: thấy mép/mái nhà bên trái, ụ rơm và cây/lá phía sau; ụ rơm có khoảng tách với mép nhà thấy được. Tuy nhiên vùng roof–banana/tree junction chưa đủ rõ và B1 thiếu subject đối ứng, nên không phân xử penetration thật với projected silhouette. Không gán PASS toànjunction."
+  },
+  {
+    "name": "H4L-base-jar.png",
+    "journey": "B-exterior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/H4L-base-jar.png",
+    "sha256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2",
+    "bytes": 131930,
+    "utc": "2026-12-02T07:33:20.596Z",
+    "requiredSubjects": [
+      "column-to-ground contact",
+      "jar-ladle-secondary-prop foot/contact"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 111,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/H4L-base-jar.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/H4L-base-jar.png",
+    "openedImageSHA256": "fbb5d65ab7bb8ed8863cd35fa589eb9531b5658ed3227ba1c1d168c7c7abf6b2",
+    "verdict05": "PASS_OBSERVED_VIEW",
+    "review05": "Đã mở PNG gốc: thấy cột/đế loe đặt trên hiên và đáy chum/chum-gáo, các điểm tiếp xúc thấy được không có floating hiển nhiên. Có silhouette/nhánh tối trên vách gần chum; không tự quy đó là cây xuyên tường, bóng hay chi tiết bề mặt khi chưa đủ evidence. Không đóng vấn đề junction chung."
+  },
+  {
+    "name": "H4R-base-cot.png",
+    "journey": "B-exterior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/H4R-base-cot.png",
+    "sha256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f",
+    "bytes": 128336,
+    "utc": "2026-12-02T07:33:22.878Z",
+    "requiredSubjects": [
+      "column-to-ground contact",
+      "bamboo cot feet/ground contact"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 153,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/H4R-base-cot.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/H4R-base-cot.png",
+    "openedImageSHA256": "b0aa5ab79a93a2db89bd0d3f967b98e3d26987fed9928de58215833a4c1cde0f",
+    "verdict05": "PASS_OBSERVED_VIEW",
+    "review05": "Đã mở PNG gốc: đế cột, mặt hiên và các chân chõng thấy được có tiếp xúc hợp lý trong góc này; chưa thấy nổi/chìm/xuyên nghiêm trọng hiển nhiên. Không dùng một góc để chứng nhận mọi mặt/chân hoặc Box3."
+  },
+  {
+    "name": "E0-door-open-before-entry.png",
+    "journey": "A-interior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/E0-door-open-before-entry.png",
+    "sha256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d",
+    "bytes": 112245,
+    "utc": "2026-12-02T07:33:32.527Z",
+    "requiredSubjects": [
+      "opened wooden house door and front doorway",
+      "outside entry checkpoint context"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 188,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/E0-door-open-before-entry.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/E0-door-open-before-entry.png",
+    "openedImageSHA256": "7304dc91240d556be76de63a0d483c6ab75469c8045c7356921f08b706fac96d",
+    "verdict05": "PASS_OBSERVED_VIEW",
+    "review05": "Đã mở PNG gốc: khung/cánh cửa gỗ đã mở tạo lối nhìn vào room và altar từ ngoài. Đây là mốc ngoài cửa, không tự là entry proof; logical houseopen trong save cũng không thay việc xem I0/I1."
+  },
+  {
+    "name": "I0-interior-f-off.png",
+    "journey": "A-interior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/I0-interior-f-off.png",
+    "sha256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904",
+    "bytes": 101672,
+    "utc": "2026-12-02T07:33:35.374Z",
+    "requiredSubjects": [
+      "interior floor",
+      "interior wall",
+      "ancestral altar; off-axis interior entry judged from image"
+    ],
+    "expectedTorchFromNativeInputLedger": false,
+    "stepIndex": 198,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/I0-interior-f-off.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/I0-interior-f-off.png",
+    "openedImageSHA256": "a5714f1b882774be99980b49069260938f7755e42cada5d75c60632957463904",
+    "verdict05": "UNVERIFIED",
+    "review05": "Đã mở PNG gốc: room bao quanh, floor foreground/tường/altar hiện rõ hơn và không còn chỉ khung cửa trước camera. Cùng E0 và I1 hỗ trợ entry từ góc lệch trục cửa. Tuy vậy dải sàn đen dưới altar và phần sàn phải rất tối; chỉ phần foreground đọc được, chưa đóng interiorreadability toàn vùng. Đây là expectedFoff từ native input, không đo privateTorchState."
+  },
+  {
+    "name": "I1-interior-f-on.png",
+    "journey": "A-interior",
+    "path": "/tmp/mgl-house-native-route01/capture/images/I1-interior-f-on.png",
+    "sha256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a",
+    "bytes": 104561,
+    "utc": "2026-12-02T07:33:36.157Z",
+    "requiredSubjects": [
+      "interior floor",
+      "interior wall",
+      "ancestral altar; off-axis interior entry judged from image"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "stepIndex": 200,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "canvasCount": 1,
+      "overlayCount": 1,
+      "uiCount": 1,
+      "activeTag": "CANVAS",
+      "activeAction": null,
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "phase": "playing",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "artifactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-native-route01/attempt-01/capture/images/I1-interior-f-on.png",
+    "openedBy05": true,
+    "openedOriginalPath": "/tmp/mgl-house-native-route01/capture/images/I1-interior-f-on.png",
+    "openedImageSHA256": "5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a",
+    "verdict05": "UNVERIFIED",
+    "review05": "Đã mở PNG gốc: thấy room/floor foreground/tường/altar và hotspot Fon ở tường sau. Dải sàn đen dưới altar và sàn phải vẫn rõ; beam hiện ở wall, không có evidence beam đã chiếu trực tiếp đủ vùng floor cần kiểm. Entry visuallyobserved nhưng readability toàn vùng cònOPEN. Không quy mọi khác biệt so I0 cho F: easing/flicker và framing/Y chưa được đo chính xác."
+  }
+]

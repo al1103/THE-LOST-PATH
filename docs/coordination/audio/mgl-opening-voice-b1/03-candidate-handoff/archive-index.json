@@ -1,0 +1,37 @@
+{
+  "source": "/private/tmp/mgl-opening-voice-b1",
+  "copied": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "ec61b9387b42d841c45fcaaea8bc49febc03452e8493d1e22ed812b3ed04b24a",
+      "size": 4319
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha256": "61fb3106d025fd133a0a0d01aa34e776653aa7b526e360145b7a68f9c481ffcc",
+      "size": 3758
+    },
+    {
+      "path": "metadata/output-manifest.json",
+      "sha256": "29a4d4cd51001cf99209bd037075fc62e11ee3c8c317354853835d9ecc3ee0c5",
+      "size": 35409
+    },
+    {
+      "path": "metadata/readback-native.json",
+      "sha256": "e170bdbff2510010ba7e2b08c54368f0edc285549a1c8af9a1a09ecdeffbf91f",
+      "size": 7024
+    },
+    {
+      "path": "metadata/process-result.json",
+      "sha256": "8439d1eafd19294d0c0fc2c16d0fde5e3c8ffc790c0a59c01b431194e7dc477a",
+      "size": 1866
+    },
+    {
+      "path": "metadata/process-observation.json",
+      "sha256": "a6d55db186f05ef21ed9e49739985354ec68181771e54c4e1ddb7b5b2dd1dbee",
+      "size": 356
+    }
+  ],
+  "WAVsRemainScratch": true,
+  "status": "CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED; no promotion"
+}

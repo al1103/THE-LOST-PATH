@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-02T05:09:10.571679+00:00",
+  "oldProcess28454Absent": true,
+  "preRestartPortConnectionRefused": true,
+  "rootServerCommand": [
+    "node",
+    "node_modules/vite/bin/vite.js",
+    "--config",
+    "/tmp/mgl-isolated-vite.config.mts"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "managedExecSessionId": 11205,
+  "configSHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+  "httpChecks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html",
+      "bodySHA256": "f3ce89692833914c54f41492a69c71c67fcbc5d434d315cf690ab924649fbd1f",
+      "size": 989
+    },
+    {
+      "path": "/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html",
+      "status": 200,
+      "contentType": "text/html",
+      "bodySHA256": "453508e4699208b56d3e5850b58d51cc27fb6310215f2d6abbb8f3ea8fc14261",
+      "size": 629,
+      "fixtureMarkers": true
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bodySHA256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "size": 46285
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bodySHA256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "size": 12119
+    },
+    {
+      "path": "/@vite/client",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bodySHA256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "size": 224370
+    }
+  ],
+  "listener": {
+    "exitCode": 0,
+    "stdout": "COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    55237 tuanpa   32u  IPv4 0xd38156c1d90c5bc3      0t0  TCP 127.0.0.1:5174 (LISTEN)\n",
+    "stderr": ""
+  },
+  "noSourceConfigDependencyWrites": true
+}

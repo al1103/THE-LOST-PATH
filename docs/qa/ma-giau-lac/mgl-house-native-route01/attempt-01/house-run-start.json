@@ -1,0 +1,15 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-house-native-route01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T07:32:58.713283+00:00",
+  "harnessSHA256": "0ec07e92ada92ad3c925ac6fd7429387a9a07d270cc9d6550a44452fb62c8b5f",
+  "newHouseBrowserRunCount": 1,
+  "journeys": [
+    "B-exterior",
+    "A-interior"
+  ],
+  "health5HTTP200": true
+}

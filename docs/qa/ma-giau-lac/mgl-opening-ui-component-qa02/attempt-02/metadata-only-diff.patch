@@ -1,0 +1,20 @@
+--- QA02-run01-harness.mjs
++++ QA02-run02-harness.mjs
+@@ -6,7 +6,7 @@
+ const ROOT='/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH';
+ const require=createRequire(path.join(ROOT,'package.json'));
+ const {chromium}=require('@playwright/test');
+-const OUT='/tmp/mgl-opening-ui-component-qa02-run';
++const OUT='/tmp/mgl-opening-ui-component-qa02-run-02';
+ const BASE='http://127.0.0.1:5174';
+ const FIXTURE_RELATIVE="docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/fixture.html";
+ const FIXTURE_FILE=path.join(ROOT,FIXTURE_RELATIVE);
+@@ -17,7 +17,7 @@
+ assert(typeof RUN_BINDING_FILE==='string'&&path.isAbsolute(RUN_BINDING_FILE),'Explicit absolute Root run-binding path required');
+ const runBinding=JSON.parse(await fs.readFile(RUN_BINDING_FILE,'utf8'));
+ assert.equal(runBinding.schema,'mgl-ui-component-qa02-run-binding-v1');
+-assert.equal(runBinding.runId,'QA02-run01');
++assert.equal(runBinding.runId,'QA02-run02');
+ assert.equal(runBinding.runtimeRoot,ROOT);
+ assert(typeof runBinding.sourceManifestRelativePath==='string'&&!path.isAbsolute(runBinding.sourceManifestRelativePath));
+ const FREEZE=path.resolve(ROOT,runBinding.sourceManifestRelativePath);

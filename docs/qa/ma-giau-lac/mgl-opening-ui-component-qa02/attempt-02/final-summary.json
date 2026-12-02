@@ -1,0 +1,21 @@
+{
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/attempt-02/report.md",
+  "reportSHA256": "84554b8a7ed22732669b12d63ccdfbef50680bbfdd8ecefa5ad1956aa639cae7",
+  "status": "PASS_COMPONENT_UI_ONLY / STOPRUN / STOPWRITE",
+  "actualNodeExitCode": 0,
+  "runCountThisAuthorization": 1,
+  "priorAttemptsPreserved": true,
+  "passed": 58,
+  "failed": 0,
+  "notRun": 0,
+  "harnessSHA256": "8ca45563ddf304d943e04fb9ab4e8969ac9578a962515b08cc1c6fa99ce98ed0",
+  "rootBindingSHA256": "75872d8b1e76e9591182ce8fb38dd54d3b5424b094ebf4978886146f8318bc2b",
+  "metadata49BeforeAfterFinalMatched": true,
+  "inventory36Matched": true,
+  "HTTP200LoopbackNavigations": 58,
+  "casesWithHMRConnectedFrame": 58,
+  "faults": 0,
+  "browserClosed": true,
+  "noProductionSourceConfigChanges": true,
+  "mainNativeMediaVisualGateAcceptance": false
+}

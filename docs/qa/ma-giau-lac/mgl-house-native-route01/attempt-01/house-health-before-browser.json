@@ -1,0 +1,86 @@
+[
+  {
+    "utc": "2026-12-02T07:32:58.703042+00:00",
+    "route": "/",
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Content-Type": "text/html",
+      "Cache-Control": "no-cache",
+      "Etag": "W/\"3ed-l34byoVDZ45zJLG5HV+0cxMK+XM\"",
+      "Date": "Wed, 02 Dec 2026 07:32:58 GMT",
+      "Connection": "close",
+      "Content-Length": "1005"
+    },
+    "bodySHA256": "b36b5fdd3f4f9f6a41022bb7b9be11a613eb5a83886330763abb5f9b52f6ca1f",
+    "size": 1005,
+    "mainMarkers": {
+      "app": true,
+      "mainEntrypoint": true
+    }
+  },
+  {
+    "utc": "2026-12-02T07:32:58.704047+00:00",
+    "route": "/src/ma-giau-lac/main.ts",
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Content-Type": "text/javascript",
+      "Cache-Control": "no-cache",
+      "Etag": "W/\"3048-NMPV2LOQZMdZLjRVyB7m+iLIlCQ\"",
+      "Date": "Wed, 02 Dec 2026 07:32:58 GMT",
+      "Connection": "close",
+      "Content-Length": "41071"
+    },
+    "bodySHA256": "236df8d112e12b7d1b1bfeb546d31296cd9482c6ebd5bf1b8560922f905c3f8f",
+    "size": 41071
+  },
+  {
+    "utc": "2026-12-02T07:32:58.705056+00:00",
+    "route": "/src/ma-giau-lac/ui/index.ts",
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Content-Type": "text/javascript",
+      "Cache-Control": "no-cache",
+      "Etag": "W/\"3cfa-KdbdgSxgddHzr+Bf/ox8LU1JGCo\"",
+      "Date": "Wed, 02 Dec 2026 07:32:58 GMT",
+      "Connection": "close",
+      "Content-Length": "46285"
+    },
+    "bodySHA256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+    "size": 46285
+  },
+  {
+    "utc": "2026-12-02T07:32:58.705745+00:00",
+    "route": "/src/ma-giau-lac/ui/style.css",
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Content-Type": "text/javascript",
+      "Cache-Control": "no-cache",
+      "Etag": "W/\"2f57-4c5LIVu1VJZMDd0KOMW9qGZ4Gdk\"",
+      "Date": "Wed, 02 Dec 2026 07:32:58 GMT",
+      "Connection": "close",
+      "Content-Length": "12119"
+    },
+    "bodySHA256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+    "size": 12119
+  },
+  {
+    "utc": "2026-12-02T07:32:58.712988+00:00",
+    "route": "/@vite/client",
+    "status": 200,
+    "headers": {
+      "Vary": "Origin",
+      "Content-Type": "text/javascript",
+      "Cache-Control": "no-cache",
+      "Etag": "W/\"a5ef-cdtFz78RySN1qxK1YDT3nMhpkmM\"",
+      "Date": "Wed, 02 Dec 2026 07:32:58 GMT",
+      "Connection": "close",
+      "Content-Length": "224370"
+    },
+    "bodySHA256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+    "size": 224370
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "schema": "mgl-ui-component-qa02-run-binding-v1",
+  "runId": "QA02-run01",
+  "runtimeRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceManifestRelativePath": "docs/coordination/narrative-campaign/mgl-opening-ui-component-qa02/source-freeze-10-manifest.json",
+  "sourceManifestSHA256": "b91f84298460658bd2175764f8e9ef696c86d38c71a34b9c85848595cc01602d",
+  "expectedFileCount": 49,
+  "expectedRuntimeInventoryCount": 36,
+  "sourceAuthorityStatus": "SOURCE_FREEZE_10_UI_COMPONENT_QA02",
+  "sourceAuthoritySHA256": "357e66e9175c947665c10bc364d219fe0fc1363f28dc1fb1e843d7a5e50d8578"
+}

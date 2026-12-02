@@ -1,0 +1,90 @@
+[
+  {
+    "UTC": "2026-12-01T10:11:20.433419+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "moss_audio_tokenizer_decode_full.onnx",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_full.onnx",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac"
+  },
+  {
+    "UTC": "2026-12-01T10:11:20.434075+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "moss_audio_tokenizer_decode_shared.data",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_shared.data",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad"
+  },
+  {
+    "UTC": "2026-12-01T10:11:20.452433+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "moss_audio_tokenizer_decode_step.onnx",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_step.onnx",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "9527c86a29e1837edec1f74db57d5eeaadb3a715af3382703566460afed25855"
+  },
+  {
+    "UTC": "2026-12-01T10:11:20.452716+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "codec_browser_onnx_meta.json",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/codec_browser_onnx_meta.json",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "3e291c883bb7d11ff2fe8e964e3e495519760358859f35c951254c7741592731"
+  },
+  {
+    "UTC": "2026-12-01T10:11:20.452842+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "moss_audio_tokenizer_encode.onnx",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.onnx",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a"
+  },
+  {
+    "UTC": "2026-12-01T10:11:20.453253+00:00",
+    "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+    "filename": "moss_audio_tokenizer_encode.data",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": "model",
+    "localFilesOnlyRequested": null,
+    "status": "verified-local",
+    "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.data",
+    "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+    "sha256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c"
+  },
+  {
+    "UTC": "2026-12-01T10:11:21.596896+00:00",
+    "repo": "/tmp/mgl-opening-voice-b0/models/tts",
+    "filename": "denoiser.onnx",
+    "subfolder": null,
+    "revisionRequested": null,
+    "repoType": null,
+    "localFilesOnlyRequested": null,
+    "status": "known-optional-denied"
+  }
+]

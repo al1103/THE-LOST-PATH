@@ -1,0 +1,974 @@
+{
+  "UTC": "2026-12-02T05:01:44.486728+00:00",
+  "status": "CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED",
+  "scratchRoot": "/private/tmp/mgl-opening-voice-b1",
+  "B0ReadOnlyReusedRoot": "/private/tmp/mgl-opening-voice-b0",
+  "synthetic": true,
+  "proposal": {
+    "path": "/tmp/mgl-opening-voice-b1-proposal.md",
+    "sha256": "b7ddc7e1ed554752b7428072859c939dedfdc924f6e05d1f1d1fbdd10a31f4c6"
+  },
+  "actualClaudeReview": {
+    "path": "docs/coordination/audio/mgl-opening-voice-b1/01-method-v1-pre-result.json",
+    "sha256": "dc92de06fc37528d7d41fffa5d404c501c2e3bd3e58678b90cc5dcc96b96fad7",
+    "exitCode": 0,
+    "verdict": "OVERALL PASS"
+  },
+  "implementationClarification": {
+    "path": "docs/coordination/audio/mgl-opening-voice-b1/02-implementation-clarifications.md",
+    "sha256": "0bfe312177730e87d68e0663c50551e9970f2789ce8c446cb4f931817190ca73"
+  },
+  "sourceBaseline": {
+    "path": "docs/coordination/narrative-campaign/mgl-opening-doors-prepare-01/source-type-a02-handoff-manifest.json",
+    "sha256": "f2334213e5cdca908d2140e52ca92c5f26d265b3329722d00a253a7025e69263",
+    "authorizedWorldExceptions": [
+      "src/ma-giau-lac/world/doors.test.ts",
+      "src/ma-giau-lac/world/doors.ts",
+      "src/ma-giau-lac/world/index.ts",
+      "src/ma-giau-lac/world/world.test.ts"
+    ],
+    "before": {
+      "compared": 49,
+      "unrelatedStable": 45,
+      "authorizedWorldChanges": 4,
+      "inventoryCount": 36
+    },
+    "after": {
+      "compared": 49,
+      "unrelatedStable": 45,
+      "authorizedWorldChanges": 4,
+      "inventoryCount": 36
+    }
+  },
+  "originalB0Candidates": "unchanged all four SHA/mtime/size; not retaken/replayed",
+  "newInferCalls": 4,
+  "maxNewInferCalls": 4,
+  "retakesBeyondAuthorizedFourCalls": 0,
+  "expectedWAVs": 9,
+  "actualWAVs": 9,
+  "engineAudit": {
+    "providers": {
+      "sess_pre": [
+        "CPUExecutionProvider"
+      ],
+      "sess_dec": [
+        "CPUExecutionProvider"
+      ],
+      "sess_ac": [
+        "CPUExecutionProvider"
+      ],
+      "sess_codec_dec": [
+        "CPUExecutionProvider"
+      ],
+      "sess_codec_step": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "threads": 2,
+    "sampleRate": 48000,
+    "denoiser": null,
+    "speakerEncoder": null,
+    "codecEncoder": null,
+    "babbleRetries": 0,
+    "defaultPreset": "Hải Đăng",
+    "childPreset": "Trúc Ly",
+    "presetSHA256": "e1f13cd2c2e0d29fdab5e15bfd7a30f3d7b768e6132bb43dd2b853f8efefdce9",
+    "SDKVersion": "3.8.5",
+    "SDKCommit": "2e3532fd65c00fc1862cf8ba89f309899453b4f7"
+  },
+  "lookups": [
+    {
+      "UTC": "2026-12-02T04:59:36.164971+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "moss_audio_tokenizer_decode_full.onnx",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_full.onnx",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "0fbbafe3fd4afa2a019af5c5ced204af6e2d1db044fa40f021525d2aee95b4ac"
+    },
+    {
+      "UTC": "2026-12-02T04:59:36.165502+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "moss_audio_tokenizer_decode_shared.data",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_shared.data",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "e69d52e0f4e84ca27850557ee54face46632d3a5a16c89bd246c7c408466dcad"
+    },
+    {
+      "UTC": "2026-12-02T04:59:36.184868+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "moss_audio_tokenizer_decode_step.onnx",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_decode_step.onnx",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "9527c86a29e1837edec1f74db57d5eeaadb3a715af3382703566460afed25855"
+    },
+    {
+      "UTC": "2026-12-02T04:59:36.185141+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "codec_browser_onnx_meta.json",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/codec_browser_onnx_meta.json",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "3e291c883bb7d11ff2fe8e964e3e495519760358859f35c951254c7741592731"
+    },
+    {
+      "UTC": "2026-12-02T04:59:36.185269+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "moss_audio_tokenizer_encode.onnx",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.onnx",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "eadea4a645abdcf98714c7aead122ee2ce7da6e080f9f80b977cd1ca8e19473a"
+    },
+    {
+      "UTC": "2026-12-02T04:59:36.185683+00:00",
+      "repo": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+      "filename": "moss_audio_tokenizer_encode.data",
+      "subfolder": null,
+      "revision": null,
+      "status": "verified-local",
+      "stagedPath": "/tmp/mgl-opening-voice-b0/models/codec/moss_audio_tokenizer_encode.data",
+      "pinnedRevision": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae",
+      "sha256": "aa751265b2bab2887eac224484546b194875aa7494b607115439b3dc6b228a2c"
+    },
+    {
+      "UTC": "2026-12-02T04:59:37.312609+00:00",
+      "repo": "/private/tmp/mgl-opening-voice-b0/models/tts",
+      "filename": "denoiser.onnx",
+      "subfolder": null,
+      "revision": null,
+      "status": "known-optional-denied"
+    }
+  ],
+  "networkAuditAttempts": 0,
+  "enrollmentAttempts": 0,
+  "guardProbe": {
+    "UTC": "2026-12-02T04:59:35.383834+00:00",
+    "pid": 51870,
+    "probe": "AF_INET TCP127.0.0.1:9 must EPERM/EACCES; ECONNREFUSED not acceptable",
+    "denied": true,
+    "errno": 1,
+    "error": "[Errno 1] Operation not permitted"
+  },
+  "process": {
+    "startUTC": "2026-12-02T04:59:35.311990+00:00",
+    "ownerPID": 51862,
+    "noDetachedProcesses": true,
+    "childProcessGroupOwned": true,
+    "newDownloads": 0,
+    "wholeStageLimitSeconds": 600,
+    "perInferLimitSeconds": 120,
+    "B1DiskLimitBytes": 67108864,
+    "combinedDiskLimitBytes": 4294967296,
+    "commands": [
+      {
+        "stage": "offline-guard",
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-f",
+          "/private/tmp/mgl-opening-voice-b1/offline.sb",
+          "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+          "-u",
+          "/private/tmp/mgl-opening-voice-b1/check-offline.py"
+        ],
+        "exitCode": 0,
+        "stdout": "{\"UTC\": \"2026-12-02T04:59:35.383834+00:00\", \"pid\": 51870, \"probe\": \"AF_INET TCP127.0.0.1:9 must EPERM/EACCES; ECONNREFUSED not acceptable\", \"denied\": true, \"errno\": 1, \"error\": \"[Errno 1] Operation not permitted\"}\n",
+        "stderr": ""
+      },
+      {
+        "stage": "generation-composition-previews",
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-f",
+          "/private/tmp/mgl-opening-voice-b1/offline.sb",
+          "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+          "-u",
+          "/private/tmp/mgl-opening-voice-b1/generate.py"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "generationStartUTC": "2026-12-02T04:59:35.386731+00:00",
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "/private/tmp/mgl-opening-voice-b1/offline.sb",
+      "/private/tmp/mgl-opening-voice-b0/venv/bin/python",
+      "-u",
+      "/private/tmp/mgl-opening-voice-b1/generate.py"
+    ],
+    "wholeStageDeadlineMonotonic": 528463.06748825,
+    "childPID": 51871,
+    "scratchBytesLastMonitor": 122880,
+    "combinedBytesLastMonitor": 2305085440,
+    "exitCode": 0,
+    "wallSeconds": 3.2207678330596536,
+    "generationEndUTC": "2026-12-02T04:59:38.607486+00:00",
+    "endUTC": "2026-12-02T04:59:38.607639+00:00"
+  },
+  "engineClosed": true,
+  "entries": [
+    {
+      "call": 1,
+      "literal": "Mình lạc đường rồi.",
+      "literalUTF8SHA256": "32bfa5aaffafabf3164e04eb9474e435531fd819188ed659bd49867adb021c72",
+      "voiceArgument": null,
+      "canonicalPreset": "Hải Đăng",
+      "seed": 2701,
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-02T04:59:37.381918+00:00",
+      "status": "NUMERIC_CHECKED",
+      "deadlineMonotonic": 527984.999971041,
+      "deadlineSecondsAtStart": 119.99999895796645,
+      "seedReproducibility": "best effort; no cross-machine bit-exact claim",
+      "wallSeconds": 0.4412887500366196,
+      "endUTC": "2026-12-02T04:59:37.823545+00:00",
+      "path": "/private/tmp/mgl-opening-voice-b1/raw/01-an-a-alt.wav",
+      "bytes": 199760,
+      "sha256": "f2eba4b877980602123f811537437ac9502489bfc85ca30f57dde678e892c662",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "b4b7b02d206c292cd3acadf10ef1af4c76205a35efb55b3a52399958db407ca8",
+      "metrics": {
+        "frames": 49920,
+        "durationSeconds": 1.04,
+        "finiteSamples": 49920,
+        "fullScaleSamples": 0,
+        "peakDBFS": -4.290707978741445,
+        "rmsDBFS": -18.90300726375644,
+        "dcMean": -1.994166444485543e-06,
+        "crestDB": 14.612299285014995,
+        "sampleMin": -0.6101893186569214,
+        "sampleMax": 0.5830991268157959,
+        "lastSample": -4.57690330222249e-05,
+        "lastSampleDBFS": -86.78856525923118,
+        "last20msRMSDBFS": -56.53116561772491,
+        "last50msRMSDBFS": -55.690363215910956,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.07954166666666666,
+          "trailingSilenceSeconds": 0.00010416666666666667,
+          "activeOffsetSecondsExclusive": 1.0398958333333332
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 3840,
+          "trailingFrames": 5760,
+          "leadingSeconds": 0.08,
+          "trailingSeconds": 0.12
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      }
+    },
+    {
+      "call": 2,
+      "literal": "Một",
+      "literalUTF8SHA256": "3e772a4d94738d9f305d18e0a9f60c13cfb9c8f4c6fe5fb7a1e4dea8803c8af7",
+      "voiceArgument": "Trúc Ly",
+      "canonicalPreset": "Trúc Ly",
+      "seed": 2702,
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-02T04:59:37.831294+00:00",
+      "status": "NUMERIC_CHECKED",
+      "deadlineMonotonic": 527985.512056125,
+      "deadlineSecondsAtStart": 119.99999841698445,
+      "seedReproducibility": "best effort; no cross-machine bit-exact claim",
+      "wallSeconds": 0.13303454197011888,
+      "endUTC": "2026-12-02T04:59:37.964610+00:00",
+      "path": "/private/tmp/mgl-opening-voice-b1/raw/02-count-mot.wav",
+      "bytes": 122960,
+      "sha256": "5e651bf322cf9fb93cde46ad817e0553bd09ae38a98f7aa6521cac34835edf15",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "584ce5fe8d3073a7a419fb71d2a07233ad66b1c0a48a7a7088481f92e64a7c2f",
+      "metrics": {
+        "frames": 30720,
+        "durationSeconds": 0.64,
+        "finiteSamples": 30720,
+        "fullScaleSamples": 0,
+        "peakDBFS": -6.114071543716325,
+        "rmsDBFS": -20.465588331557743,
+        "dcMean": 3.8862007726641065e-05,
+        "crestDB": 14.351516787841419,
+        "sampleMin": -0.4721367061138153,
+        "sampleMax": 0.49464818835258484,
+        "lastSample": 6.751432692908566e-07,
+        "lastSampleDBFS": -123.41208115196781,
+        "last20msRMSDBFS": -123.66445996683133,
+        "last50msRMSDBFS": -123.80090615067802,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.042125,
+          "trailingSilenceSeconds": 0.196,
+          "activeOffsetSecondsExclusive": 0.444
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 2880,
+          "trailingFrames": 16320,
+          "leadingSeconds": 0.06,
+          "trailingSeconds": 0.34
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [
+            {
+              "startFrame": 15840,
+              "endFrame": 21120,
+              "durationSeconds": 0.11
+            }
+          ],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      }
+    },
+    {
+      "call": 3,
+      "literal": "hai",
+      "literalUTF8SHA256": "739b9d664d77db3ee3cab40737c6386fb7b6ef9e00b31a434fd7680e69482ba0",
+      "voiceArgument": "Trúc Ly",
+      "canonicalPreset": "Trúc Ly",
+      "seed": 2703,
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-02T04:59:37.969245+00:00",
+      "status": "NUMERIC_CHECKED",
+      "deadlineMonotonic": 527985.650012541,
+      "deadlineSecondsAtStart": 119.99999937496614,
+      "seedReproducibility": "best effort; no cross-machine bit-exact claim",
+      "wallSeconds": 0.1392449999693781,
+      "endUTC": "2026-12-02T04:59:38.108752+00:00",
+      "path": "/private/tmp/mgl-opening-voice-b1/raw/03-count-hai.wav",
+      "bytes": 122960,
+      "sha256": "9d6bf8f52aeb82f492f49741331fa203a6b6ace9bd7375e042b868b52477310f",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "ea925b193ce5d20202cc66e562a91258e120523c8185281a13f9144034cc2f1f",
+      "metrics": {
+        "frames": 30720,
+        "durationSeconds": 0.64,
+        "finiteSamples": 30720,
+        "fullScaleSamples": 0,
+        "peakDBFS": -3.236352591055244,
+        "rmsDBFS": -18.761607082802165,
+        "dcMean": -3.7757582988446245e-06,
+        "crestDB": 15.525254491746917,
+        "sampleMin": -0.5772502422332764,
+        "sampleMax": 0.6889415383338928,
+        "lastSample": 6.738135880368645e-07,
+        "lastSampleDBFS": -123.42920470681514,
+        "last20msRMSDBFS": -123.52386549823365,
+        "last50msRMSDBFS": -123.41542309283841,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.04564583333333333,
+          "trailingSilenceSeconds": 0.2135625,
+          "activeOffsetSecondsExclusive": 0.4264375
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 2880,
+          "trailingFrames": 13920,
+          "leadingSeconds": 0.06,
+          "trailingSeconds": 0.29
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      }
+    },
+    {
+      "call": 4,
+      "literal": "ba",
+      "literalUTF8SHA256": "970f519c2cadbcefb1e81694f904bc6229dd2a8300e98c6d0d4fc4bfca584140",
+      "voiceArgument": "Trúc Ly",
+      "canonicalPreset": "Trúc Ly",
+      "seed": 2704,
+      "sampling": {
+        "ref_audio": null,
+        "denoise": false,
+        "use_ref_codes": true,
+        "temperature": 0.8,
+        "top_k": 25,
+        "top_p": 0.95,
+        "max_new_frames": 100,
+        "repetition_penalty": 1.2,
+        "apply_watermark": false
+      },
+      "startUTC": "2026-12-02T04:59:38.114088+00:00",
+      "status": "NUMERIC_CHECKED",
+      "deadlineMonotonic": 527985.794852833,
+      "deadlineSecondsAtStart": 119.99999862501863,
+      "seedReproducibility": "best effort; no cross-machine bit-exact claim",
+      "wallSeconds": 0.12005045893602073,
+      "endUTC": "2026-12-02T04:59:38.234526+00:00",
+      "path": "/private/tmp/mgl-opening-voice-b1/raw/04-count-ba.wav",
+      "bytes": 107600,
+      "sha256": "dec20a2075e737d6226a0c08e0ff13cae5ab96a860958f29467e19778d9bcd16",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "61bc7190397c4445d20b5d08272c255e728396582e5273915e9d28a2d2d99656",
+      "metrics": {
+        "frames": 26880,
+        "durationSeconds": 0.56,
+        "finiteSamples": 26880,
+        "fullScaleSamples": 0,
+        "peakDBFS": -2.701650107710406,
+        "rmsDBFS": -16.374944152442904,
+        "dcMean": -8.841263953544146e-05,
+        "crestDB": 13.673294044732495,
+        "sampleMin": -0.5612479448318481,
+        "sampleMax": 0.7326853275299072,
+        "lastSample": 6.283679567786749e-07,
+        "lastSampleDBFS": -124.03571939272473,
+        "last20msRMSDBFS": -124.00644043463019,
+        "last50msRMSDBFS": -123.98469132943004,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.04727083333333333,
+          "trailingSilenceSeconds": 0.14254166666666668,
+          "activeOffsetSecondsExclusive": 0.4174583333333333
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 2400,
+          "trailingFrames": 10560,
+          "leadingSeconds": 0.05,
+          "trailingSeconds": 0.22
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": true,
+        "needsListening": true
+      }
+    }
+  ],
+  "composition": {
+    "path": "/private/tmp/mgl-opening-voice-b1/composition/child-count-spaced.wav",
+    "bytes": 422480,
+    "sha256": "26b35ab3cd7edcee3902e962b47a2f4349f3e99b34d300dac374102a5c478bff",
+    "format": "WAV/FLOAT",
+    "sampleRate": 48000,
+    "channels": 1,
+    "bitExactReadback": true,
+    "pcmSHA256": "7301d3e29cac3837536cf8837664d59fcbc26e2d66bc5ed3f25b1eb65df266d4",
+    "metrics": {
+      "frames": 105600,
+      "durationSeconds": 2.2,
+      "finiteSamples": 105600,
+      "fullScaleSamples": 0,
+      "peakDBFS": -2.701650107710406,
+      "rmsDBFS": -19.084253420426446,
+      "dcMean": -1.2298126593662495e-05,
+      "crestDB": 16.38260331271604,
+      "sampleMin": -0.5772502422332764,
+      "sampleMax": 0.7326853275299072,
+      "lastSample": 6.283679567786749e-07,
+      "lastSampleDBFS": -124.03571939272473,
+      "last20msRMSDBFS": -124.00644043463019,
+      "last50msRMSDBFS": -123.98469132943004,
+      "absoluteMinus60DBFS": {
+        "leadingSilenceSeconds": 0.042125,
+        "trailingSilenceSeconds": 0.14254166666666668,
+        "activeOffsetSecondsExclusive": 2.0574583333333334
+      },
+      "edgeMeanAbsoluteMinus45DBFS10ms": {
+        "leadingFrames": 2880,
+        "trailingFrames": 10560,
+        "leadingSeconds": 0.06,
+        "trailingSeconds": 0.22
+      },
+      "RMS20msHop5msMinus60DBFS": {
+        "internalQuietSpansAtLeast100ms": [
+          {
+            "startFrame": 15840,
+            "endFrame": 21120,
+            "durationSeconds": 0.11
+          },
+          {
+            "startFrame": 21360,
+            "endFrame": 40320,
+            "durationSeconds": 0.395
+          },
+          {
+            "startFrame": 57360,
+            "endFrame": 81120,
+            "durationSeconds": 0.495
+          }
+        ],
+        "doesNotProveWordBoundaries": true
+      },
+      "headroomWarningAboveMinus3DBFS": true,
+      "needsListening": true
+    },
+    "helper": "unmodified pinned join_audio_chunks",
+    "silence_ps": [
+      0.55,
+      0.55
+    ],
+    "minimumGapTargetSeconds": 0.55,
+    "maximumNotGuaranteedByHelper": true,
+    "sourceRanges": [
+      {
+        "rawPath": "/private/tmp/mgl-opening-voice-b1/raw/02-count-mot.wav",
+        "startFrame": 0,
+        "endFrame": 30720,
+        "frames": 30720,
+        "byteExactSourceSlice": true,
+        "sourcePCM_SHA256": "584ce5fe8d3073a7a419fb71d2a07233ad66b1c0a48a7a7088481f92e64a7c2f",
+        "slicePCM_SHA256": "584ce5fe8d3073a7a419fb71d2a07233ad66b1c0a48a7a7088481f92e64a7c2f"
+      },
+      {
+        "rawPath": "/private/tmp/mgl-opening-voice-b1/raw/03-count-hai.wav",
+        "startFrame": 37920,
+        "endFrame": 68640,
+        "frames": 30720,
+        "byteExactSourceSlice": true,
+        "sourcePCM_SHA256": "ea925b193ce5d20202cc66e562a91258e120523c8185281a13f9144034cc2f1f",
+        "slicePCM_SHA256": "ea925b193ce5d20202cc66e562a91258e120523c8185281a13f9144034cc2f1f"
+      },
+      {
+        "rawPath": "/private/tmp/mgl-opening-voice-b1/raw/04-count-ba.wav",
+        "startFrame": 78720,
+        "endFrame": 105600,
+        "frames": 26880,
+        "byteExactSourceSlice": true,
+        "sourcePCM_SHA256": "61bc7190397c4445d20b5d08272c255e728396582e5273915e9d28a2d2d99656",
+        "slicePCM_SHA256": "61bc7190397c4445d20b5d08272c255e728396582e5273915e9d28a2d2d99656"
+      }
+    ],
+    "paddingRanges": [
+      {
+        "startFrame": 30720,
+        "endFrame": 37920,
+        "frames": 7200,
+        "seconds": 0.15,
+        "allZero": true,
+        "pcmSHA256": "19a9b0eb3572bcbee480f15089a756416b5ec8619f8f95fc78658f727be4fbf9"
+      },
+      {
+        "startFrame": 68640,
+        "endFrame": 78720,
+        "frames": 10080,
+        "seconds": 0.21,
+        "allZero": true,
+        "pcmSHA256": "9e2813d897f68fd2b72c0d956fc589706049cdecece0665de1efb8818dd6946e"
+      }
+    ],
+    "measuredGaps": [
+      {
+        "betweenCountIndices": [
+          0,
+          1
+        ],
+        "edgeMeanAbsoluteMinus45DBFS10msSeconds": 0.55,
+        "edgeTargetRangeSeconds": [
+          0.4,
+          0.7
+        ],
+        "edgeNumericTargetMet": true,
+        "absoluteMinus60DBFSSeconds": 0.39164583333333336,
+        "noWordBoundaryOrNaturalnessClaim": true
+      },
+      {
+        "betweenCountIndices": [
+          1,
+          2
+        ],
+        "edgeMeanAbsoluteMinus45DBFS10msSeconds": 0.55,
+        "edgeTargetRangeSeconds": [
+          0.4,
+          0.7
+        ],
+        "edgeNumericTargetMet": true,
+        "absoluteMinus60DBFSSeconds": 0.4708333333333333,
+        "noWordBoundaryOrNaturalnessClaim": true
+      }
+    ],
+    "allEdgeNumericTargetsMet": true,
+    "notModelGeneratedPauses": true,
+    "auditionPerformed": false
+  },
+  "previews": [
+    {
+      "path": "/private/tmp/mgl-opening-voice-b1/preview/01-an-a-alt.wav",
+      "bytes": 199760,
+      "sha256": "e6f9c8a8b9348202eb429ff684f8081af98cf12f3beee787c0ba71e453b65d85",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "4e2609201a4c2f78f35c1f2dc66e2e4d2291d20b7fdf71bca413a597e10157cb",
+      "metrics": {
+        "frames": 49920,
+        "durationSeconds": 1.04,
+        "finiteSamples": 49920,
+        "fullScaleSamples": 0,
+        "peakDBFS": -10.31130789202107,
+        "rmsDBFS": -24.923607177036065,
+        "dcMean": -9.970832222427716e-07,
+        "crestDB": 14.612299285014995,
+        "sampleMin": -0.3050946593284607,
+        "sampleMax": 0.29154956340789795,
+        "lastSample": -2.288451651111245e-05,
+        "lastSampleDBFS": -92.8091651725108,
+        "last20msRMSDBFS": -62.551765531004534,
+        "last50msRMSDBFS": -61.710963129190574,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.08441666666666667,
+          "trailingSilenceSeconds": 0.00020833333333333335,
+          "activeOffsetSecondsExclusive": 1.0397916666666667
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 4320,
+          "trailingFrames": 6720,
+          "leadingSeconds": 0.09,
+          "trailingSeconds": 0.14
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      },
+      "sourcePath": "/private/tmp/mgl-opening-voice-b1/raw/01-an-a-alt.wav",
+      "sourceWAV_SHA256": "f2eba4b877980602123f811537437ac9502489bfc85ca30f57dde678e892c662",
+      "gain": 0.5,
+      "gainDB": -6.020599913279624,
+      "processing": "constant float32 gain only; no normalization/fade/limiter",
+      "previewOnly": true
+    },
+    {
+      "path": "/private/tmp/mgl-opening-voice-b1/preview/02-an-b.wav",
+      "bytes": 199760,
+      "sha256": "f584ed12d61092a9099238351e71ac5af1175e482e29382776aedb0a1f30d6e9",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "89e98d8f962b6133590ca4420590770f75848834a578674187062ac2a4593738",
+      "metrics": {
+        "frames": 49920,
+        "durationSeconds": 1.04,
+        "finiteSamples": 49920,
+        "fullScaleSamples": 0,
+        "peakDBFS": -9.683667310414947,
+        "rmsDBFS": -25.39883983914188,
+        "dcMean": -1.7998062396549786e-05,
+        "crestDB": 15.715172528726935,
+        "sampleMin": -0.27261704206466675,
+        "sampleMax": 0.32795679569244385,
+        "lastSample": 4.6042641770327464e-05,
+        "lastSampleDBFS": -86.73679531971513,
+        "last20msRMSDBFS": -72.17618826495121,
+        "last50msRMSDBFS": -68.91604191987169,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.072,
+          "trailingSilenceSeconds": 0.035958333333333335,
+          "activeOffsetSecondsExclusive": 1.0040416666666667
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 3840,
+          "trailingFrames": 7680,
+          "leadingSeconds": 0.08,
+          "trailingSeconds": 0.16
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      },
+      "sourcePath": "/private/tmp/mgl-opening-voice-b0/candidates/02-an-b.wav",
+      "sourceWAV_SHA256": "cfe0ff71a39fe67f4bbe8dedf6e0ce528fc028011bb11c3418080b11e0723312",
+      "gain": 0.5,
+      "gainDB": -6.020599913279624,
+      "processing": "constant float32 gain only; no normalization/fade/limiter",
+      "previewOnly": true
+    },
+    {
+      "path": "/private/tmp/mgl-opening-voice-b1/preview/03-child-count-spaced.wav",
+      "bytes": 422480,
+      "sha256": "a0e0e41efe80b9a42dc40d2898521b6b3b75b1e0b419719846f8d6e0ab0a349c",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "7872e39b08ff2819b66b881c4b1b7c223c34d0bb0dd96aed2f74ec78ec306ee2",
+      "metrics": {
+        "frames": 105600,
+        "durationSeconds": 2.2,
+        "finiteSamples": 105600,
+        "fullScaleSamples": 0,
+        "peakDBFS": -8.72225002099003,
+        "rmsDBFS": -25.104853333706068,
+        "dcMean": -6.149063296831248e-06,
+        "crestDB": 16.38260331271604,
+        "sampleMin": -0.2886251211166382,
+        "sampleMax": 0.3663426637649536,
+        "lastSample": 3.141839783893374e-07,
+        "lastSampleDBFS": -130.05631930600435,
+        "last20msRMSDBFS": -130.02704034790983,
+        "last50msRMSDBFS": -130.00529124270966,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.042395833333333334,
+          "trailingSilenceSeconds": 0.165625,
+          "activeOffsetSecondsExclusive": 2.034375
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 3360,
+          "trailingFrames": 11040,
+          "leadingSeconds": 0.07,
+          "trailingSeconds": 0.23
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [
+            {
+              "startFrame": 14640,
+              "endFrame": 40560,
+              "durationSeconds": 0.54
+            },
+            {
+              "startFrame": 55680,
+              "endFrame": 81120,
+              "durationSeconds": 0.53
+            }
+          ],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      },
+      "sourcePath": "/private/tmp/mgl-opening-voice-b1/composition/child-count-spaced.wav",
+      "sourceWAV_SHA256": "26b35ab3cd7edcee3902e962b47a2f4349f3e99b34d300dac374102a5c478bff",
+      "gain": 0.5,
+      "gainDB": -6.020599913279624,
+      "processing": "constant float32 gain only; no normalization/fade/limiter",
+      "previewOnly": true
+    },
+    {
+      "path": "/private/tmp/mgl-opening-voice-b1/preview/04-an-c.wav",
+      "bytes": 276560,
+      "sha256": "41d621e3edadb5cb625349a3bae92ce8678cf4da8ca790f2ceffd6e5c9ae6cec",
+      "format": "WAV/FLOAT",
+      "sampleRate": 48000,
+      "channels": 1,
+      "bitExactReadback": true,
+      "pcmSHA256": "f37e5e10c18aa40536706fbee6ba056b7f264d04de76ed04efa67e25a9f8f43c",
+      "metrics": {
+        "frames": 69120,
+        "durationSeconds": 1.44,
+        "finiteSamples": 69120,
+        "fullScaleSamples": 0,
+        "peakDBFS": -7.570526700977065,
+        "rmsDBFS": -25.72123410746102,
+        "dcMean": -6.764225240626676e-06,
+        "crestDB": 18.150707406483956,
+        "sampleMin": -0.32982587814331055,
+        "sampleMax": 0.4182863235473633,
+        "lastSample": 1.140554559242446e-06,
+        "lastSampleDBFS": -118.85767870207032,
+        "last20msRMSDBFS": -118.24908736819785,
+        "last50msRMSDBFS": -61.62735312540885,
+        "absoluteMinus60DBFS": {
+          "leadingSilenceSeconds": 0.09635416666666667,
+          "trailingSilenceSeconds": 0.03195833333333333,
+          "activeOffsetSecondsExclusive": 1.4080416666666666
+        },
+        "edgeMeanAbsoluteMinus45DBFS10ms": {
+          "leadingFrames": 4800,
+          "trailingFrames": 9120,
+          "leadingSeconds": 0.1,
+          "trailingSeconds": 0.19
+        },
+        "RMS20msHop5msMinus60DBFS": {
+          "internalQuietSpansAtLeast100ms": [],
+          "doesNotProveWordBoundaries": true
+        },
+        "headroomWarningAboveMinus3DBFS": false,
+        "needsListening": true
+      },
+      "sourcePath": "/private/tmp/mgl-opening-voice-b0/candidates/04-an-c.wav",
+      "sourceWAV_SHA256": "d93ae46dcad7390da92fb092ff14c9207a81b3f25fbdd191dc32f4a25a7bd8b6",
+      "gain": 0.5,
+      "gainDB": -6.020599913279624,
+      "processing": "constant float32 gain only; no normalization/fade/limiter",
+      "previewOnly": true
+    }
+  ],
+  "AnATailComparison": {
+    "B0": {
+      "frames": 53760,
+      "durationSeconds": 1.12,
+      "finiteSamples": 53760,
+      "fullScaleSamples": 0,
+      "peakDBFS": -2.208475451309115,
+      "rmsDBFS": -19.993823240609668,
+      "dcMean": -3.0897546045022545e-05,
+      "crestDB": 17.785347789300555,
+      "sampleMin": -0.5270397663116455,
+      "sampleMax": 0.7754900455474854,
+      "lastSample": 0.0010223968420177698,
+      "lastSampleDBFS": -59.80761001267232,
+      "last20msRMSDBFS": -58.473730752561224,
+      "last50msRMSDBFS": -56.63782375647799,
+      "absoluteMinus60DBFS": {
+        "leadingSilenceSeconds": 0.08735416666666666,
+        "trailingSilenceSeconds": 0.0,
+        "activeOffsetSecondsExclusive": 1.12
+      },
+      "edgeMeanAbsoluteMinus45DBFS10ms": {
+        "leadingFrames": 4320,
+        "trailingFrames": 8160,
+        "leadingSeconds": 0.09,
+        "trailingSeconds": 0.17
+      },
+      "RMS20msHop5msMinus60DBFS": {
+        "internalQuietSpansAtLeast100ms": [],
+        "doesNotProveWordBoundaries": true
+      },
+      "headroomWarningAboveMinus3DBFS": true,
+      "needsListening": true
+    },
+    "B1Alternative": {
+      "frames": 49920,
+      "durationSeconds": 1.04,
+      "finiteSamples": 49920,
+      "fullScaleSamples": 0,
+      "peakDBFS": -4.290707978741445,
+      "rmsDBFS": -18.90300726375644,
+      "dcMean": -1.994166444485543e-06,
+      "crestDB": 14.612299285014995,
+      "sampleMin": -0.6101893186569214,
+      "sampleMax": 0.5830991268157959,
+      "lastSample": -4.57690330222249e-05,
+      "lastSampleDBFS": -86.78856525923118,
+      "last20msRMSDBFS": -56.53116561772491,
+      "last50msRMSDBFS": -55.690363215910956,
+      "absoluteMinus60DBFS": {
+        "leadingSilenceSeconds": 0.07954166666666666,
+        "trailingSilenceSeconds": 0.00010416666666666667,
+        "activeOffsetSecondsExclusive": 1.0398958333333332
+      },
+      "edgeMeanAbsoluteMinus45DBFS10ms": {
+        "leadingFrames": 3840,
+        "trailingFrames": 5760,
+        "leadingSeconds": 0.08,
+        "trailingSeconds": 0.12
+      },
+      "RMS20msHop5msMinus60DBFS": {
+        "internalQuietSpansAtLeast100ms": [],
+        "doesNotProveWordBoundaries": true
+      },
+      "headroomWarningAboveMinus3DBFS": false,
+      "needsListening": true
+    },
+    "automaticReplacementChosen": false,
+    "missingPhonemeClaim": false,
+    "needsActualListening": true
+  },
+  "edgeMeasurement": {
+    "helper": "edge_silence",
+    "thresholdDBFS": -45.0,
+    "envelope": "mean absolute sample",
+    "windowSeconds": 0.01
+  },
+  "rmsMeasurement": {
+    "thresholdDBFS": -60.0,
+    "envelope": "RMS",
+    "windowSeconds": 0.02,
+    "hopSeconds": 0.005,
+    "notWordBoundaryProof": true
+  },
+  "sourceGuardReadbacks": [
+    "metadata/source-before.json",
+    "metadata/source-after.json"
+  ],
+  "inputReadbacks": {
+    "before": "metadata/inputs-before.json",
+    "after": "metadata/inputs-after.json",
+    "models": 13,
+    "SDKFiles": 45,
+    "B0WAVs": 4,
+    "allSameMetadataBeforeAfter": true
+  },
+  "nativeVerification": {
+    "path": "metadata/readback-native.json",
+    "sha256": "e170bdbff2510010ba7e2b08c54368f0edc285549a1c8af9a1a09ecdeffbf91f",
+    "exitCode": 0
+  },
+  "noSourceOrProductionAssetWrites": true,
+  "newDownloads": 0,
+  "auditoryQA": {
+    "performed": false,
+    "literalCorrectness": "UNVERIFIED_BY_LISTENING",
+    "naturalness": "UNVERIFIED",
+    "childAgeQuality": "UNVERIFIED",
+    "wordEndIntegrity": "UNVERIFIED",
+    "finalAcceptance": false
+  },
+  "limitations": [
+    "0.55/0.55 gaps are explicit composition using edge_silence mean-absolute -45dBFS/10ms, not model-performed pauses.",
+    "Absolute -60dBFS sample threshold gaps differ: 0.3916458333/0.4708333333 seconds. Numeric conventions do not prove phonetic boundaries or audition cadence.",
+    "AnA alternative1.04s versus B0 1.12s; alternative trailing -60dBFS only0.0001041667s. No evidence of repaired phoneme; no automatic replacement.",
+    "Child composition2.20s below previous estimated2.5–4s budget, not padded/stretched to fit.",
+    "Single-word generation retains hallucination/continuity/adult-voice risks until actual listening.",
+    "Gain0.5 previews add6.0206dB headroom, no loudness/balance/naturalness/game-mix acceptance.",
+    "No runtime voice API/cue plan/caption readiness/intro activation/gameplay/Windowsfile:// QA performed."
+  ],
+  "promotion": "STOP; no more synthesis authorized; auditory review required before media readiness"
+}

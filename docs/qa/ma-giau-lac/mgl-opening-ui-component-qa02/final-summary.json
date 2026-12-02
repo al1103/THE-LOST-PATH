@@ -1,0 +1,18 @@
+{
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa02/report.md",
+  "reportSHA256": "09f9515c138894f7a1c5b216c9bbe703432ba6b009e9c2222bd1c602ec70851b",
+  "actualNodeExitCode": 1,
+  "runCount": 1,
+  "reruns": 0,
+  "passed": 0,
+  "failed": 1,
+  "notRun": 57,
+  "firstFailure": "R01",
+  "failureKind": "HTTP navigation net::ERR_CONNECTION_REFUSED before response/UI import/DOM/HMR",
+  "harnessSHA256": "58c54101e6b5e53ad35431615e8a06d1fece59436905a2d3cf2f2623bd945b10",
+  "source49MetadataBeforeAfterFinalMatched": true,
+  "runtimeInventory36Matched": true,
+  "browserClosed": true,
+  "noProductionSourceConfigChanges": true,
+  "status": "BLOCKED / STOPRUN / STOPWRITE; recovery LNA not evaluated; no component/main/native/Gate/VIS PASS"
+}

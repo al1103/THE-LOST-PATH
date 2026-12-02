@@ -1,0 +1,1457 @@
+Independently review this exact HOUSE-NATIVE-ROUTE01 method, text-only, no tools or edits, no images. Identify material ambiguities, misleading acceptance, input/collision/source-version risks and missing criteria. Conclude PASS or BLOCKED for this method only. This is native gameplay evidence collection, not scene changes, not wholeVIS/Gates/intro approval. User requires agents to capture actual main gameplay and open original PNGs themselves; images will NOT be sent to Claude. The previous exact main renderer version passed Native10 and6screenshot journey, but two views were honestlyUNVERIFIED. New method uses public UI/nativekeyboard/mouse only, bounded twojourneys to inspect house exterior and real door entry plus same-commanded-poseFoff/Fon. It acknowledges route/framing/entry unproven and stops/UNVERIFIED rather than injecting state/teleporting/fixing image. Source currently changes only approved contracts/audio by02/06; main/world/renderer/player/UI/rig remain exactFreeze11. Before any run Root must receiveformalSTOP, freezeactualnewmanifest(hashes/counts/authority) and list exactauthorizedB06delta. If source changed this method runsoneunchangedNative10 onnewfreeze, never reusesoldPASSasnew. QA writes/tmp+docs/qaonly. Below exactproposal and actual stable primarysource excerpts are supplied. Judge this small method, not whether it can guarantee all defects absent; insufficientsubject must remain UNVERIFIED. No screenshot reuse as actualinsideproof or score from testgreen.
+
+EXACT PROPOSAL
+# MGL-HOUSE-NATIVE-ROUTE01 — Đề xuất native route và ảnh nhà
+
+**PROPOSAL ONLY / READY_FOR_CLAUDE_PRE.** QA05,02/12/2026. Chỉ đọc source và ghi/tmp này; chưa browser, test, capture, runtimeprobe hoặc productionwrite. Mục tiêu là kiểm trực tiếp phản hồi cây/vật phụ trông xuyên nhà và nền/nội thất tối.
+
+## 1. Bind nguồn và Native10 theo đúng phiên bản
+
+Trước GO, Root phải nhận mọi writerSTOP và cấp actual frozen manifest/hash/counts/authorityhash, không chạy trong lúc02/06 sửa contracts/audio. Main/world/renderer/player/UI/rig và6E2Einputs phải bytekhớp Freeze11 SHA d78474cd6bbc195dba036e54e20592f2ed9373e66c6db8e582cddd1b475754c3 để dùng đúng route này. Chỉ chấp nhận chính xác delta contracts/audio do Root liệt kê từ B06handoff; ngoài danh sách→STOP/PRE lại. Không tự wildcard cho mọi audiofile. Counts mới dự kiến54/inventory41, nhưng phải lấy actualRootmanifest, không dùng guard51/38 để bỏ file mới.
+
+- Nếu toàn source/config vẫn đúng Freeze11: reuse actual Native10 đã10/10PASS tại renderer-native-regression-capture01/report.md SHA24409351a2955c1eeb9d06492b4d08c93a98cbfd6a6e486433ea29d86dee3cbd; **không rerun stage đãxong**.
+- Nếu approvedaudio/types đã đổi nguồn: chạy đúng **một suite Native10 trên newfreeze** trước hai housejourneys. Đây regression phiên bản mới, không gắn PASS cũ sang hash mới. Giữ4specs/2helpers/assertions; `/tmp/mgl-isolated-qa.config.ts` SHA9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9,45s/expect10s,Chrome/1worker/retries0/5174. Lệnh như đợt vừaPASS, `MGL_SKIP_SCREENSHOTS=1`, `--max-failures=1`, output mới `/tmp/mgl-house-native-route01/native10`. Chỉ10/10PASS+guard nguyên mới capture; lỗi→STOP, không sửa/assertionrerun.
+
+Không kích hoạt bundle/media/VO/intro hoặc renderer-readbackcomponent trong part nhà.05 chỉ ghi/tmp và `docs/qa/ma-giau-lac/mgl-house-native-route01/**`; không source/test/config/dependency/light/shader edits.
+
+## 2. Đã đọc collider trước khi chọn đường — chưa đo pose
+
+Player đi bộ1.8m/s, radius0.23m, substep<=0.06; chỉ bỏ collider cómaxY<=0.12 hoặcminY>=eyeheight. Gate bản lề có collider thật; rightfencerail tại x1.62 kéo tới z≈-3.6, nên strafeD quá sớm có thể bịrào chặn.
+
+House origin(3.8,0,-7.7), xoaynhẹ(.012,0,-.026); mặt trước localz2.4. Walls/frontposts/porchposts/doorleaf vàaltarshelf cócollider. Porchstep/plinth/threshold không đăng kýcollider (box defaultfalse), không vìvậy hứa đãwalkthrough. Door visualwidth1.08, leaf0.98, hingeleft/swing-1; cánh mở có thể chắn đường gầnjamb. Altar ởbackwall, không được đi xuyên shelf. Jar/cot ởtrước nhà; haystack(9.4,-5.4) cólowercollider; banana(10.3,-9.5), tree(10.5,-12.3). Không chọn đường qua haystack/trunk/sidewall.
+
+Vìfencerail, commonroute dùng **postgateW2600ms** thay ước2400. Ước lý tưởng tới z≈-4.24 trướcstrafe, không là poseđo thật hoặc đảm bảo điđược. Mọi khoảng/tọađộ ởđây chỉ giải thích lựa chọn input; không đọc/inject runtimepose đểhợp thức hóa đường.
+
+## 3. Vận hành chung và giới hạn
+
+Một installedChrome/headless/1280×800, mộtworker,retries0; **hai journey tuần tự**, mỗi journey dùng freshbrowsercontext/page và tựStart/mainworld thật. Đóng contexttrước khi sangjourney sau; không fake localStorage/settings/save. Mỗijourney tốiđa90s, condition/action10s, publicdoorprompt5s; tốiđa180s capture, ngoài optionalNative10. Khởi tạo/healthkhông cộng thời gianagent mởảnh saubrowserclose.
+
+NativeStartclickcenter ghi publicmouseorigin vàrequire canvasfocus/HUDplaying/realpointerlock. Mouseaim đi từng20CSSpx,2RAF giữa bước, tấtcảwaypoints nằm trong viewport; kếtthúc aim bằng reverse recordednativewaypoints, không resetcamera. Ghiinputledger; không suy yaw/pose chínhxác từ lượnginput. Nếu origin không đủbiên chooffsetđãchốt→STOP, khôngclamp/đổiangle âmthầm. GiữHUD/runtime lights/fog/pipeline vàPNGviewportgốc, không tăngexposure/crop/retouch hoặcchạy previewworld.
+
+Commonroute cho mỗijourney: nativeStart→Fonce(on)→W2200/up→publicgateOpenprompt→E→read-only gamesave gateopen=true→wait400ms→W2600/up. Không Qtest lại chỉ để lặpNative10. Chờ2RAF+200ms trướcmỗiPNG. Runtime/network/context/graphics error hay source/healthdrift→STOP/closebrowser/keyup ownedinputs; không sửa/whitelist/restart/retry.
+
+## 4. Journey B chạy trước — ngoại thất parallax và chân vật
+
+Đi commonroute, khôngstrafequa rào trướcW2600. Chụp bốnview sau, Fgiữon. Giữnguyênhướng khiWASD; chỉ aim đểchụp rồi reversepath trướcbướcdi chuyển.
+
+| PNG | Nativeinput sau commonroute | Subject bắtbuộc |
+| --- | --- | --- |
+|B1-parallax-lane.png|Từlàn: aimdx+400,dy-60 rồireverse.|Mép/mái nhà cùng junction/chekhuất cây/banana/hay thấyđủ để so viewB2.|
+|B2-parallax-yard.png|Hướngđãrestore: D4100/up, S700/up; aimdx+200,dy-60 rồireverse.|Cùng vùng nhà–banana/hay/tree từvantagebodykhác. Parallax chỉđượcnhận sau mởảnh, không từduration.|
+|H4L-base-jar.png|TừB2restore: A2000/up; aimdx-200,dy+200 rồireverse.|Châncột–nền vàchum/gáo/vậtphụ bêntrái, đủchân/tiếpxúc.|
+|H4R-base-cot.png|Cùngbodylocation: aimdx+200,dy+200 rồireverse.|Châncột–nền vàchõng bênphải, đủchân/tiếpxúc.|
+
+Đây proposedframing chưađo. Tách H4L/H4R vìmộtgócgiữa khóđủ cảchumvàchõng. Không đi tiếp vòngsauhouse/haystack đểđuổitheoảnhđẹp. Subjectthiếu/tối/crop→toànviewUNVERIFIED, không tựđổi route/chụpbổsung. BằngchứngP1 nhìnthấy vẫnghi riêng. SauB đóngcontext.
+
+## 5. Journey A — mở cửa thật và cặp nội thất
+
+Freshcontext, commonroute→**D2100/up**, headingđãrestoredefault. Chờ public `Cửa gỗ trước nhà: Mở cửa` trong5s. Nếu khôngthấy, chỉcho mộtboundedalignmentsearch, giữheading vàtestprompt sau mỗi pulse: **A100,D200,A100,W150,S300,W150 ms**, từngphímupđủ, chờ<=1s kiểmpublicprompt saupulse; dừng ngay khi thấy. Tốiđa6pulses/1s tổnghold; không hứa inverseinput khôiphụcpose vì collider cóthể chặn.
+
+Nếu sau đóvẫnkhôngprompt: chụp tốiđa1diagnosticPNG/recordDOM rồiSTOP cảtask với ROUTE_UNVERIFIED, không teleport hoặc sửa collider. Khônglookscan/đổi keysequence ngoài danh sách.
+
+Cóprompt→nativeE→read-only earnedgamesave house-front.open=true→wait400ms. Chụp **E0-door-open-before-entry.png** làm mốcngoài cửa đã mở. Sau đó **W1500/up rồiD400/up** để candidateposition nằmtrongphòng và lệchkhỏi trụcdoorway; khôngđi sâu tớialtarshelf. Lateralstep giúp tránh việc mộtảnhnhìn xuyên ôcửa từngoài bịgắn nhãn đãvào trong. Không cópublicXY/doorcrossingevent nên **entry chỉ được xácnhận khi05+Root xemảnh thấyroom từvịtrí trong/lệchdooraxis**, không suy từsaveopen hoặc elapsedW. Nếu chỉthấyvách trước/cropkhungcửa thìENTRY_UNVERIFIED, không claim đãquađượcdoorway.
+
+Aimdy+60 mộtlần trước cặp để thấyfloor/tường/altar; từđó khôngWASD/mouse/crouch/resize giữa haiảnh:
+
+1. NativeFonce(off), settle500ms+2RAF, **I0-interior-f-off.png**.
+2. NativeFonce(on), cùngnativebody/headingkhônginputdi chuyển, settle500ms+2RAF, **I1-interior-f-on.png**.
+
+Cảhaibắtbuộc thấyfloor/wall/altar đủđểđánhgiáreadability. Không snapshot/restorecamera; ghi đây làsame commandedlocation/heading, không exact6DoFđo thật. Idle/flicker tựnhiên vẫnchạy, nênkhông coi pair là isolatedphotometricFmeasurement. Nếu khungtối hoặcsubjectkhôngthấy thìUNVERIFIED/ghiP1nếuphùhợp, khôngbật đènngoài/tăngexposure. Đóngcontext/browserfinally; khôngretry/journeythứ3.
+
+## 6. Khống chế frame, đánh giá và bằng chứng
+
+**7PNGplanned** (B1,B2,H4L,H4R,E0,I0,I1), cộngtốiđa **1PNG khi lỗi đầu**, trần8; khôngvideo/trace. Hai journeys cần route mới nhưng không rerunNative10 đãPASS chỉ đểlấy lại kếtquả. Firstoperationalfailure→giữảnhđãcó/STOP; visualframing đượcđánhgiásau bằngPNGgốc, không tựsửa source.
+
+05 mởtừngảnhgốc, Root mởđộc lập; không gửiảnhClaude. Review nhắm đúnguserfeedback: quan hệkín/chekhuất nhà với cây/banana/hay ởhaivantage; châncột/chum/chõng cónổi/chìm/xuyên; cặpinteriorFoff/Fon cóđọcđượcfloor/wall/altar trongbeam, ink/cel/sepia/torch vàviewmodel. Nếu mộtmandatorysubject chưa rõ thìcảviewUNVERIFIED. Nếu cảhaiảnhparallax chưađủphânxử penetration thì HOUSE_JUNCTION_UNVERIFIED, không dùngAABB/grep hoặcgócspawn đểđóng.
+
+Severity theo QUALITY-GATES SHA509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949. P0/P1 dùexisting/new đều giữOPEN/giaođúngowner03world,04rig/UI,02renderer/state;05 khôngfixsource. Không cóprioractualevidence cùngissue thìREGRESSION_UNDETERMINED. Không tuyên bố interiorPASStừảnhngoài hoặc từlogicalhouseopen. KhôngGpu/listenerdisposal100%,opening/media/campaign/Gate/Windowsfileclaim.
+
+HealthHTTP200+mainmarker trước browser; faults giữpatterns Native10/test-support hiện có, không whitelist mới. Source/config/E2E/hash/size/mtime_ns lossless+fullinventory trước/sau optionalNative10, trước/sauhaijourneys/cuốicopy; thêmscript/image SHA,actualcommands/exits/UTC/wall/nativeinputledger/publicDOM/headers/requests/console/PNGpaths+05/Rootselfreview. Bindmanifestvàexactauthorizedaudio/type delta từRoot sauSTOP; driftngoàiđó→STOP, khôngsilentrebase. BrowserCPUkhôngcompiler/inference. Cuốiraw/report/copyreadback/index+formalSTOP dùmáyExit0; khôngsourcewrite hoặc tiếpchụpkhi chưađượcgiao.
+
+PROPOSAL ONLY: chưa codeharness/browser/test/capture/probe. Root gửi đúngbản này PRE, ghi ledger vàGO sauPASS theoAGENTS; khônghỏi userxácnhậnchungchung.
+
+
+ACTUAL docs/QUALITY-GATES.md SHA256 509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949
+# Cổng Chất lượng & Quy trình Nghiệm thu — MA GIẤU — LẠC
+
+Mọi tính năng của **MA GIẤU — LẠC** phải đi qua quy trình kiểm soát 4 lớp trước khi được đánh dấu `Done` trong `docs/coordination/TASK-LEDGER.md`.
+
+## 1. Phân loại mức độ lỗi (Severity)
+
+- **P0 — Chặn tuyệt đối (Blocker):**
+  - Lỗi biên dịch TypeScript, crash runtime (`pageerror`), màn hình đen hoặc kẹt điều khiển sau khi bấm `Bắt đầu`.
+  - Vi phạm bất biến công bằng của ma (teleport trong tầm nhìn, bắt người không có cảnh báo `≥ 5 m` / `≥ 3 s`, xuyên tường/cửa đóng).
+  - Cửa 3D lệch giữa hình học hiển thị, `Box3` va chạm và `occluders` chắn tia sáng.
+  - Phát sinh bất kỳ request mạng ngoài nào khi chạy offline hoặc đọc nhầm save ngoại lai.
+  - Hai Agent cùng sửa đè một tệp ngoài phạm vi `LEASES.json`.
+- **P1 — Nghiêm trọng (Major — phải sửa trước khi qua cổng mốc):**
+  - Đèn pin xuyên qua cánh cửa đóng hoặc bàn tay biến mất khi đứng sát tường (`0.325 m`).
+  - Lối đi hẹp làm kẹt nhân vật, vật thể bay lơ lửng không có chân đỡ, chất liệu model phẳng sạch giả tạo thiếu độ sờn cũ, hoặc chi tiết sai niên đại nghèo khổ những năm 1900 (ví dụ xe cơ giới, kim loại mạ bóng, mái ngói mới).
+  - Rò rỉ bộ nhớ GPU (`BufferGeometry`/`Material`/`Texture` không `dispose`) hoặc nhân đôi event listener khi `stop()` -> `startGame()`.
+  - Văn bản tiếng Việt thiếu tự nhiên, lỗi hiển thị tiếng Việt, thiếu điều hướng bàn phím/`:focus-visible`/`prefers-reduced-motion`.
+- **P2 — Cải thiện (Minor — ghi nhận rõ và xử lý trong đợt polish):**
+  - Tinh chỉnh nhịp sương mù, sắc độ vật liệu phụ hoặc bố cục khoảng trắng HUD ở độ phân giải nhỏ.
+
+## 2. Bốn Cổng Mốc Phát triển (Milestone Gates)
+
+| Cổng | Phạm vi nghiệm thu | Lệnh kiểm tra bắt buộc (Exit 0) | Agent ký duyệt |
+| --- | --- | --- | --- |
+| **Gate 1 — Lát cắt mở đầu** | Menu tiếng Việt, cảnh cổng tre + xe máy hỏng + bản đồ giấy, FPS di chuyển/nhìn phải–trái chuẩn, đèn pin 3D bật/tắt, cô lập save | `npm run typecheck` · `node src/ma-giau-lac/ui/check-ui.mjs` · `npm test` · `npm run test:e2e` | `05` (QA) + `08` (Gate Reviewer) |
+| **Gate 2 — Tuyến làng, Cửa 3D & AI Ma** | 3 dấu mốc đúng thứ tự (`well` -> `communal-yard` -> `pond`), nhà 2 phòng với cửa `0°`/`18°`/`90°`, luật ma 4 điểm nhìn + frustum `12°` + cảnh báo `5 m`/`3 s`/`1.1 m`, Retry từ checkpoint | Toàn bộ test `doors`, `world`, `ghost`, `progression` + kiểm toán hình học của `07` + E2E qua cửa & chạm trán ma | `07` (Spatial Auditor) + `05` + `08` |
+| **Gate 3 — Miếu nhỏ, Âm thanh & Kết thúc** | Ghép manh mối tên trẻ, chọn tên tại bài vị miếu, chọn sai kích hoạt lượt săn có cảnh báo, chọn đúng mở cổng thoát, âm thanh làng quê offline đầy đủ + phụ đề | Toàn bộ unit test (`ending`, `audio`) + kiểm định âm lượng/offline của `06` + E2E hoàn tất game & nhánh chết -> Retry | `06` (Audio) + `05` + `08` |
+| **Gate 4 — Đóng gói & Phát hành Windows** | Build Vite + Electron NSIS x64 tại `release/ma-giau-lac/0.1.0/`, chạy thực thi đóng gói ở chế độ forced-offline `file://`, mã băm SHA256 khớp manifest | `npm run build` · `npm run pack:win` · `npm run verify:win` · `npm run dist:win` | `05` + `08` + `00` (Chief) |
+
+## 3. Quy trình bắt buộc tại mỗi Cổng
+
+1. **Tự kiểm của Lead (`01`–`06`):** Chạy toàn bộ test thuộc phạm vi mình phụ trách, nộp báo cáo theo mẫu `docs/coordination/HANDOFF-TEMPLATE.md`.
+2. **Kiểm toán chéo (`07` cho không gian/công bằng, `06` cho âm thanh):** Kiểm tra trên scene và số đo thực tế, không duyệt qua lời mô tả suông.
+3. **Kiểm thử thực chiến (`05`):** Chạy test tự động và điều khiển thật trên trình duyệt/Electron.
+4. **Đánh giá độc lập chỉ đọc (`08`):** Đối chiếu diff, tài liệu đặc tả, rò rỉ tài nguyên và log kiểm thử; xuất biên bản vào `docs/reviews/ma-giau-lac/milestone-<N>-review.md` với kết luận `PASS` hoặc `BLOCKED`. Không mở mốc kế tiếp khi còn lỗi `P0` hoặc `P1`.
+
+
+ACTUAL src/ma-giau-lac/core/player.ts SHA256 a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9
+import * as THREE from 'three';
+import type { GameSettings, PlayerSpawn } from '../contracts';
+
+const PLAYER_STEP = 0.05;
+const MAX_CATCH_UP = 0.5;
+const MAX_LOOK_STEP = 0.25;
+const MOVEMENT_KEYS = new Set([
+  'KeyW',
+  'KeyA',
+  'KeyS',
+  'KeyD',
+  'ArrowUp',
+  'ArrowLeft',
+  'ArrowDown',
+  'ArrowRight',
+  'ShiftLeft',
+  'ShiftRight',
+  'KeyC',
+  'ControlLeft',
+  'ControlRight',
+]);
+
+export function shouldCaptureGameplayKey(code: string, focusedControl: boolean): boolean {
+  return !focusedControl || MOVEMENT_KEYS.has(code);
+}
+
+export function advancePlayer(
+  player: PlayerController,
+  elapsed: number,
+  colliders: THREE.Box3[],
+  reducedMotion: boolean,
+): number {
+  let remaining = Number.isFinite(elapsed) ? Math.min(MAX_CATCH_UP, Math.max(0, elapsed)) : 0;
+  let steps = 0;
+  while (remaining > Number.EPSILON) {
+    const step = Math.min(PLAYER_STEP, remaining);
+    player.update(step, colliders, reducedMotion);
+    remaining -= step;
+    steps++;
+  }
+  if (steps === 0) player.update(0, colliders, reducedMotion);
+  return steps;
+}
+
+export class PlayerController {
+  readonly camera = new THREE.PerspectiveCamera(68, 1, 0.035, 90);
+  readonly keys = new Set<string>();
+  private readonly tappedKeys = new Set<string>();
+  moving = false;
+  sprinting = false;
+  crouching = false;
+  yaw = 0;
+  pitch = 0;
+  private walkTime = 0;
+  private pendingLookX = 0;
+  private pendingLookY = 0;
+
+  constructor() {
+    this.camera.rotation.order = 'YXZ';
+  }
+
+  reset(pose: PlayerSpawn) {
+    this.camera.position.set(...pose.position);
+    this.yaw = pose.yaw;
+    this.pitch = pose.pitch;
+    this.crouching = pose.crouching;
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.clear();
+  }
+
+  clear = () => {
+    this.keys.clear();
+    this.tappedKeys.clear();
+    this.moving = false;
+    this.sprinting = false;
+    this.pendingLookX = 0;
+    this.pendingLookY = 0;
+  };
+
+  look(dx: number, dy: number, sensitivity: number) {
+    const yawStep = THREE.MathUtils.clamp(dx * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    const pitchStep = THREE.MathUtils.clamp(dy * 0.002 * sensitivity, -MAX_LOOK_STEP, MAX_LOOK_STEP);
+    this.yaw -= yawStep;
+    this.pitch = THREE.MathUtils.clamp(this.pitch - pitchStep, -1.4, 1.4);
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+  }
+
+  queueLook(dx: number, dy: number, sensitivity: number) {
+    if (!Number.isFinite(dx) || !Number.isFinite(dy) || !Number.isFinite(sensitivity)) return;
+    this.pendingLookX += dx * sensitivity;
+    this.pendingLookY += dy * sensitivity;
+  }
+
+  pose(): PlayerSpawn {
+    return {
+      position: this.camera.position.toArray() as PlayerSpawn['position'],
+      yaw: this.yaw,
+      pitch: this.pitch,
+      crouching: this.crouching,
+    };
+  }
+
+  update(dt: number, colliders: THREE.Box3[], reducedMotion: boolean) {
+    const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+    if (this.pendingLookX || this.pendingLookY) {
+      const lookX = this.pendingLookX;
+      const lookY = this.pendingLookY;
+      this.pendingLookX = 0;
+      this.pendingLookY = 0;
+      this.look(lookX, lookY, 1);
+    }
+    const p = this.camera.position;
+    const ox = p.x;
+    const oz = p.z;
+    const hasKey = (code: string) => this.keys.has(code) || (safeDt > 0 && this.tappedKeys.has(code));
+    this.crouching = hasKey('KeyC') || hasKey('ControlLeft');
+    let x = Number(hasKey('KeyD') || hasKey('ArrowRight')) - Number(hasKey('KeyA') || hasKey('ArrowLeft'));
+    let z = Number(hasKey('KeyS') || hasKey('ArrowDown')) - Number(hasKey('KeyW') || hasKey('ArrowUp'));
+    this.sprinting = !!(x || z) && !this.crouching && hasKey('ShiftLeft');
+    if (safeDt > 0) this.tappedKeys.clear();
+    const speed = this.crouching ? 0.95 : this.sprinting ? 3.2 : 1.8;
+    const length = Math.hypot(x, z) || 1;
+    x /= length;
+    z /= length;
+    const dx = (x * Math.cos(this.yaw) + z * Math.sin(this.yaw)) * speed * safeDt;
+    const dz = (z * Math.cos(this.yaw) - x * Math.sin(this.yaw)) * speed * safeDt;
+    const height = this.crouching ? 0.95 : 1.6;
+    const penetration = (c: THREE.Box3, px: number, pz: number) =>
+      Math.min(px - c.min.x + 0.23, c.max.x + 0.23 - px, pz - c.min.z + 0.23, c.max.z + 0.23 - pz);
+    const blocked = (px: number, pz: number) =>
+      colliders.some(c => {
+        if (c.max.y <= 0.12 || c.min.y >= height) return false;
+        const next = penetration(c, px, pz);
+        const current = penetration(c, p.x, p.z);
+        return next > 0 && !(current > 0 && next < current - 0.00001);
+      });
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06));
+    for (let i = 0; i < steps; i++) {
+      if (!blocked(p.x + dx / steps, p.z)) p.x += dx / steps;
+      if (!blocked(p.x, p.z + dz / steps)) p.z += dz / steps;
+    }
+    this.moving = Math.hypot(p.x - ox, p.z - oz) > 0.0001;
+    this.walkTime += this.moving ? safeDt * (this.sprinting ? 11 : 7) : 0;
+    const eye = height + (!reducedMotion && this.moving ? Math.sin(this.walkTime) * 0.009 : 0);
+    p.y += (eye - p.y) * Math.min(1, safeDt * 14);
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.camera.updateMatrixWorld(true);
+  }
+
+  attach(canvas: HTMLCanvasElement, settings: () => GameSettings, enabled: () => boolean) {
+    let dragging = false;
+    let fallbackLook = false;
+    let lastX: number | undefined;
+    let lastY: number | undefined;
+    const up = (e: KeyboardEvent) => this.keys.delete(e.code);
+    const clear = () => {
+      dragging = false;
+      lastX = undefined;
+      lastY = undefined;
+      this.clear();
+    };
+    const pointer = (e: PointerEvent) => {
+      if (!enabled()) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      try {
+        const result = canvas.requestPointerLock();
+        if (result) void result.catch(() => { fallbackLook = true; });
+      } catch { fallbackLook = true; }
+    };
+    const release = () => {
+      dragging = false;
+    };
+    const move = (e: MouseEvent) => {
+      const locked = document.pointerLockElement === canvas;
+      if (!enabled() || (!dragging && !locked && !fallbackLook)) return;
+      let dx = 0;
+      let dy = 0;
+      if (locked) {
+        dx = Number.isFinite(e.movementX) ? e.movementX : 0;
+        dy = Number.isFinite(e.movementY) ? e.movementY : 0;
+      } else if (lastX !== undefined && lastY !== undefined) {
+        dx = e.clientX - lastX;
+        dy = e.clientY - lastY;
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dx || dy) this.queueLook(dx, dy, settings().sensitivity);
+    };
+    const lockChanged = () => {
+      if (document.pointerLockElement === canvas) {
+        fallbackLook = false;
+        lastX = undefined;
+        lastY = undefined;
+      } else if (fallbackLook) {
+        lastX = undefined;
+        lastY = undefined;
+      }
+    };
+    const lockFailed = () => { fallbackLook = true; };
+    const contextMenu = (e: MouseEvent) => {
+      if (enabled()) e.preventDefault();
+    };
+    const focusedControl = (target: EventTarget | null) =>
+      typeof HTMLElement !== 'undefined' && target instanceof HTMLElement && !!target.closest('button,input,select,textarea');
+    const captureKey = (e: KeyboardEvent) => {
+      if (!enabled() || !shouldCaptureGameplayKey(e.code, focusedControl(e.target))) return;
+      if (!e.repeat && !this.keys.has(e.code) && MOVEMENT_KEYS.has(e.code)) this.tappedKeys.add(e.code);
+      this.keys.add(e.code);
+      if (e.code.startsWith('Arrow')) e.preventDefault();
+    };
+    window.addEventListener('keydown', captureKey);
+    window.addEventListener('keyup', up);
+    window.addEventListener('blur', clear);
+    canvas.addEventListener('pointerdown', pointer);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('mousemove', move);
+    document.addEventListener('pointerlockchange', lockChanged);
+    document.addEventListener('pointerlockerror', lockFailed);
+    canvas.addEventListener('contextmenu', contextMenu);
+    return () => {
+      window.removeEventListener('keydown', captureKey);
+      window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear);
+      canvas.removeEventListener('pointerdown', pointer);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('mousemove', move);
+      document.removeEventListener('pointerlockchange', lockChanged);
+      document.removeEventListener('pointerlockerror', lockFailed);
+      canvas.removeEventListener('contextmenu', contextMenu);
+    };
+  }
+}
+
+
+ACTUAL src/ma-giau-lac/main.ts SHA256 e4343dbd391c4b40d521f4e9f6fc22d966ca7959362b5618fbc8c81861ab1530
+import * as THREE from 'three';
+import { createGameRenderPipeline } from './core/render-pipeline';
+import { createAudio } from './audio';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
+const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return id === 'village-gate' || id === 'house-front';
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const pixelRatio = globalThis.devicePixelRatio || 1;
+  const renderSize = () => ({
+    cssWidth: Math.max(1, globalThis.innerWidth),
+    cssHeight: Math.max(1, globalThis.innerHeight),
+    devicePixelRatio: pixelRatio,
+  });
+  const { world, player, flashlight, pipeline } = (() => {
+    let world: ReturnType<typeof createWorld> | undefined;
+    let flashlight: ReturnType<typeof createFlashlight> | undefined;
+    try {
+      world = createWorld();
+      const player = new PlayerController();
+      player.reset(world.spawn);
+      world.scene.add(player.camera);
+      flashlight = createFlashlight(player.camera, world.scene);
+      const pipeline = createGameRenderPipeline({ canvas, scene: world.scene, camera: player.camera, size: renderSize() });
+      return { world, player, flashlight, pipeline };
+    } catch (error) {
+      for (const cleanup of [() => flashlight?.dispose(), () => world?.dispose(), () => canvas.remove(), () => overlay.remove()]) {
+        try { cleanup(); } catch {}
+      }
+      throw error;
+    }
+  })();
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+
+  const isPlaying = () => state.phase === 'playing';
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = () => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+  };
+  const begin = (nextState: RunState) => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh);
+    },
+    onContinue() {
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state));
+    },
+    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying()) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save();
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
+    },
+    onMenu() {
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE);
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const resize = () => { pipeline.resize(renderSize()); };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    if (isPlaying()) time += dt;
+
+    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    if (isPlaying()) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else player.clear();
+
+    flashlight.update(isPlaying() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isPlaying()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+    ui.update(snapshot());
+    pipeline.render(player.camera);
+    frameId = requestAnimationFrame(frame);
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      pipeline.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}
+
+
+ACTUAL tests/e2e/ma-giau-lac/native-door-aim.ts SHA256 c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115
+import { expect, type Page } from '@playwright/test';
+
+type MousePoint = { x: number; y: number };
+
+export async function startWithNativeMouseOrigin(page: Page): Promise<MousePoint> {
+  const start = page.getByRole('button', { name: 'Bắt đầu', exact: true });
+  await expect(start).toBeVisible();
+  await expect(start).toBeEnabled();
+  const bounds = await start.boundingBox();
+  if (!bounds) throw new Error('Start button has no public DOM bounding box');
+  const origin = {
+    x: Math.round(bounds.x + bounds.width / 2),
+    y: Math.round(bounds.y + bounds.height / 2),
+  };
+  await page.mouse.click(origin.x, origin.y);
+  return origin;
+}
+
+export async function aimAtOpenGateLeaf(page: Page, origin: MousePoint): Promise<() => Promise<void>> {
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect(closePrompt).toBeHidden();
+  const viewport = page.viewportSize();
+  if (!viewport || origin.x < 8 || origin.x >= viewport.width - 8
+    || origin.y < 8 || origin.y >= viewport.height - 8) {
+    throw new Error('Native mouse origin must be inside the fixed gameplay viewport');
+  }
+  const visited: MousePoint[] = [origin];
+  const move = async (point: MousePoint) => {
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Native aiming requires the real gameplay canvas pointer lock').toBe(true);
+    await page.mouse.move(point.x, point.y);
+    await page.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Pointer lock must remain active through native aiming').toBe(true);
+  };
+  const restore = async () => {
+    for (let index = visited.length - 2; index >= 0; index--) await move(visited[index]);
+    visited.length = 1;
+  };
+  try {
+    const maxSteps = Math.min(32, Math.floor((origin.x - 8) / 20));
+    for (let step = 1; step <= maxSteps; step++) {
+      const point = { x: origin.x - step * 20, y: origin.y };
+      await move(point);
+      visited.push(point);
+      if (await closePrompt.isVisible()) return restore;
+    }
+    throw new Error(`No real gate leaf action found within ${maxSteps} native mouse steps`);
+  } catch (error) {
+    await restore();
+    throw error;
+  }
+}
+
+
+ACTUAL tests/e2e/ma-giau-lac/test-support.ts SHA256 1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96
+import { expect, test as base, type Page } from '@playwright/test';
+
+const graphicsFailure = /GL_INVALID|INVALID_FRAMEBUFFER|framebuffer.*(?:incomplete|not complete|same size)|context (?:lost|creation failed)|WebGL: too many errors|cloneUniforms|Textures of render targets cannot be cloned/i;
+const graphicsWarning = /WebGL|GL Driver Message|THREE\./i;
+const harmlessGraphicsWarnings = [
+  /GL Driver Message.*GPU stall due to ReadPixels/i,
+  /Automatic fallback to software WebGL has been deprecated/i,
+];
+
+export const test = base.extend<{ runtimeFaults: string[] }>({
+  runtimeFaults: [async ({ page, baseURL }, use) => {
+    const faults: string[] = [];
+    const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
+    page.on('pageerror', error => faults.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      const text = message.text();
+      if (message.type() === 'error' || graphicsFailure.test(text)) {
+        faults.push(`console.${message.type()}: ${text}`);
+      } else if (message.type() === 'warning' && graphicsWarning.test(text)
+        && !harmlessGraphicsWarnings.some(pattern => pattern.test(text))) {
+        faults.push(`graphics warning: ${text}`);
+      }
+    });
+    page.on('requestfailed', request => faults.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== allowedOrigin) {
+        faults.push(`external request: ${url.href}`);
+      }
+    });
+    await use(faults);
+    expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+  }, { auto: true }],
+});
+
+export { expect };
+
+export async function settleRendering(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await page.waitForTimeout(200);
+}
+
+export async function sampleLitScene(page: Page) {
+  return page.locator('canvas').evaluate(async element => {
+    if (!(element instanceof HTMLCanvasElement)) throw new Error('Gameplay canvas missing');
+    const gl = element.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 context unavailable');
+    return new Promise<{ contextLost: boolean; width: number; height: number; mean: number; peak: number; brightSamples: number; sampleCount: number }>(resolve => {
+      requestAnimationFrame(() => {
+        const width = gl.drawingBufferWidth;
+        const height = gl.drawingBufferHeight;
+        let total = 0;
+        let peak = 0;
+        let brightSamples = 0;
+        let sampleCount = 0;
+        const pixel = new Uint8Array(4);
+        for (const y of [0.35, 0.43, 0.51, 0.59]) {
+          for (const x of [0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64]) {
+            gl.readPixels(Math.floor(width * x), Math.floor(height * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            const luma = pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722;
+            total += luma;
+            peak = Math.max(peak, luma);
+            brightSamples += Number(luma >= 64);
+            sampleCount++;
+          }
+        }
+        resolve({ contextLost: gl.isContextLost(), width, height, mean: total / sampleCount, peak, brightSamples, sampleCount });
+      });
+    });
+  });
+}
+
+export async function readEarnedSave(page: Page) {
+  return page.evaluate(() => {
+    const value = localStorage.getItem('ma-giau-lac-save-v1');
+    return value ? JSON.parse(value) : null;
+  });
+}
+
+
+ACTUAL world/index.ts selected line-numbered geometry/colliders SHA256 a4709d668f2bb96313d8ecbcca61849a3ef7a2c636defe1fd730e4fd8960490d
+
+280:     collider = false,
+281:   ) {
+282:     const object = mesh(name, own(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, radialSegments)), material, parent);
+283:     object.position.set(...position);
+284:     if (collider) {
+285:       object.updateWorldMatrix(true, false);
+286:       colliders.push(new THREE.Box3().setFromObject(object));
+287:     }
+288:     return object;
+289:   }
+290: 
+291:   const ground = matte(0x11110f, { map: surfaceTexture('village-ground', 64, 'earth', [6, 6]) });
+292:   const lane = matte(0x1c1915, { map: surfaceTexture('mud-earth-lane', 96, 'earth', [5, 9]) });
+293:   const packedEarth = matte(0x28241e, { map: surfaceTexture('packed-earth-verge', 64, 'earth', [4, 4]) });
+294:   const mudWall = matte(0x887255, { map: surfaceTexture('mud-straw-daub', 128, 'daub', [2, 1]) });
+295:   const mudWallDark = matte(0x63513c, { map: surfaceTexture('mud-straw-damp', 96, 'daub', [2, 1]) });
+296:   const mossyBase = matte(0x423e2e, { map: surfaceTexture('moss-earth-plinth', 64, 'earth', [3, 1]) });
+297:   const concreteWall = matte(0x9b9487, { map: surfaceTexture('aged-moldy-concrete', 256, 'concrete', [1, 1]) });
+298:   const concreteDark = matte(0x5d5950, { map: surfaceTexture('damp-moldy-concrete', 256, 'concrete', [1, 1]) });
+299:   const concreteMold = matte(0x3a3731, { map: surfaceTexture('moss-stained-concrete', 128, 'concrete', [1, 1]) });
+300:   const concretePillar = matte(0x595349, { map: surfaceTexture('concrete-column-weather', 128, 'concrete', [1, 1]) });
+301:   const wattleMat = matte(0x786142, { map: surfaceTexture('woven-bamboo-wattle', 64, 'wattle', [2, 2]) });
+302:   const wood = matte(0x4c3727, { map: surfaceTexture('rotted-timber-dark', 96, 'timber', [1, 3]) });
+303:   const woodLight = matte(0x745940, { map: surfaceTexture('weathered-timber-light', 96, 'timber', [1, 3]) });
+304:   const bamboo = matte(0x626642, { map: surfaceTexture('aged-bamboo-culm', 64, 'timber', [1, 2]) });
+305:   const bambooDry = matte(0x887d56, { map: surfaceTexture('dried-bamboo-pole', 64, 'timber', [1, 2]) });
+306:   const thatchMain = matte(0x786648, { map: surfaceTexture('dried-palm-thatch', 128, 'thatch', [3, 2]) });
+307:   const thatchDark = matte(0x5a4d37, { map: surfaceTexture('soot-rotted-thatch', 128, 'thatch', [3, 2]) });
+308:   const thatchDry = matte(0x8e7b57, { map: surfaceTexture('sun-bleached-straw', 96, 'thatch', [2, 2]) });
+309:   const rustedIron = matte(0x43352c);
+310:   const tarnishedBrass = matte(0x756042);
+311:   const hempRope = matte(0x7f6c4d);
+312:   const parchment = matte(0xb59e72, { side: THREE.DoubleSide, map: surfaceTexture('do-paper', 64, 'daub', [1, 1]) });
+313:   const ink = matte(0x2e251c);
+314:   const fadedRedCloth = matte(0x7b4035, { side: THREE.DoubleSide });
+315:   const fadedIndigoCloth = matte(0x41484d, { side: THREE.DoubleSide });
+316:   const lanternFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 1.55 });
+317:   const altarFlameMat = matte(0xffba5c, { color: 0xffb34f, emissive: 0xff8a24, emissiveIntensity: 2.4 });
+318:   const lanternPane = matte(0xc9a165, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+319:   const foliage = matte(0x293b2c);
+320:   const foliageLight = matte(0x425538);
+321:   const bananaLeaf = matte(0x4f633e, { side: THREE.DoubleSide });
+322:   const clayJar = matte(0x694231, { map: surfaceTexture('cracked-earthen-jar', 64, 'daub', [1, 2]) });
+323:   const sootStone = matte(0x312e29);
+324:   const waterMaterial = matte(0x1d3a3e, {
+325:     color: 0x1d3a3e,
+326:     transparent: true,
+327:     opacity: 0.82,
+328:     side: THREE.DoubleSide,
+329:   });
+330:   const reedMaterial = matte(0x70744b);
+331:   const charScar = matte(0x100e0c, { map: surfaceTexture('fire-charred-scar', 96, 'concrete', [1, 1]), roughness: 1 });
+332:   const deadVine = matte(0x241f16);
+333:   const cobweb = matte(0xd7dbd1, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+334:   const shroudCloth = matte(0x45433e, { side: THREE.DoubleSide, map: surfaceTexture('torn-burial-shroud', 64, 'daub', [1, 2]) });
+335:   const boardedPlankMat = matte(0x241d15, { map: surfaceTexture('nailed-boarded-plank', 64, 'timber', [1, 1]) });
+336:   const ashPile = matte(0x191713);
+337:   const haunterGlint = matte(0x8fffc4, { color: 0x274436, emissive: 0x3fffa0, emissiveIntensity: 2.1 });
+338: 
+339:   function buildOilLantern(name: string, position: [number, number, number], parent: THREE.Object3D) {
+340:     const lantern = new THREE.Group();
+341:     lantern.name = `${name}-cage`;
+342:     lantern.position.set(...position);
+343:     parent.add(lantern);
+344:     cylinder(`${name}-base`, 0.11, 0.13, 0.065, [0, -0.15, 0], rustedIron, lantern, 8);
+345:     cylinder(`${name}-upper-cap`, 0.075, 0.13, 0.075, [0, 0.15, 0], rustedIron, lantern, 8);
+
+365:   scene.add(new THREE.HemisphereLight(0x8899ad, 0x3b3022, 0.14));
+366:   const moon = new THREE.DirectionalLight(0xb2c4dc, 0.24);
+367:   moon.name = 'pale-1900s-moonlight';
+368:   moon.position.set(-6, 13.5, 9);
+369:   moon.castShadow = true;
+370:   moon.shadow.mapSize.set(1024, 1024);
+371:   moon.shadow.camera.left = -18;
+372:   moon.shadow.camera.right = 18;
+373:   moon.shadow.camera.top = 18;
+374:   moon.shadow.camera.bottom = -18;
+375:   scene.add(moon);
+376: 
+377:   const spawn = { position: [0, 1.6, 4.4] as [number, number, number], yaw: 0, pitch: 0, crouching: false };
+378:   const lawn = mesh('village-ground', own(new THREE.PlaneGeometry(46, 44)), ground);
+379:   lawn.rotation.x = -H / 2;
+380:   lawn.position.set(0, -0.065, -7);
+381: 
+382:   box('lane-packed-earth', [3.9, 0.12, 32], [0, -0.005, -10], lane);
+383:   box('lane-left-verge', [0.32, 0.08, 25], [-2.1, 0.015, -10.5], packedEarth);
+384:   box('lane-right-verge', [0.32, 0.08, 25], [2.1, 0.015, -10.5], packedEarth);
+385:   for (let row = 0; row < 9; row++) {
+386:     const z = -3.8 - row * 2.4;
+387:     const rutLeft = box(`lane-cart-rut-left-${row}`, [0.11, 0.012, 1.25], [-0.58 + (row % 2) * 0.03, 0.058, z], mudWallDark);
+388:     rutLeft.rotation.y = (row % 3 - 1) * 0.03;
+389:     const rutRight = box(`lane-cart-rut-right-${row}`, [0.11, 0.012, 1.25], [0.58 - (row % 2) * 0.03, 0.058, z], packedEarth);
+390:     rutRight.rotation.y = (row % 3 - 1) * -0.025;
+391:   }
+392: 
+393:   const gate = new THREE.Group();
+394:   gate.name = 'weathered-bamboo-village-gate';
+395:   scene.add(gate);
+396:   const gatePostZ = -1.35;
+397:   const fenceSpineZ = gatePostZ - 0.8;
+398:   for (const side of [-1, 1]) {
+399:     const x = side * 1.42;
+400:     const post = cylinder(`gate-post-${side}`, 0.11, 0.155, 3.28, [x, 1.64, gatePostZ], bambooDry, gate, 8, true);
+401:     post.rotation.z = side * -0.018;
+402:     cylinder(`gate-post-footing-stone-${side}`, 0.19, 0.24, 0.14, [x, 0.07, gatePostZ], sootStone, gate, 8);
+403:     cylinder(`gate-post-footing-stone-inner-${side}`, 0.15, 0.19, 0.1, [x, 0.17, gatePostZ], mossyBase, gate, 7);
+404:     for (let ringIdx = 0; ringIdx < 4; ringIdx++) {
+405:       const nodeRing = mesh(
+406:         `gate-post-node-${side}-${ringIdx}`,
+407:         own(new THREE.TorusGeometry(0.135 - ringIdx * 0.006, 0.014, 5, 10)),
+408:         hempRope,
+409:         gate,
+410:         false,
+411:       );
+412:       nodeRing.rotation.x = H / 2;
+413:       nodeRing.position.set(x, 0.624 + ringIdx * 0.702, -1.35);
+414:     }
+415:     const fenceSectionCount = side === 1 ? 2 : 3;
+416:     const fenceSlatCount = side === 1 ? 5 : 9;
+417:     const fenceRailLength = side === 1 ? 1.65 : 3.5;
+418:     const fenceRailCenterZ = side === 1 ? fenceSpineZ - 0.625 : fenceSpineZ - 1.1;
+419:     for (let section = 0; section < fenceSectionCount; section++) {
+420:       const z = fenceSpineZ - section * 1.25;
+421:       const fPost = cylinder(`bamboo-fence-post-${side}-${section}`, 0.05, 0.07, 1.22, [side * 1.62, 0.61, z], bamboo, gate, 7, true);
+422:       fPost.rotation.z = (section % 2 ? 1 : -1) * 0.035;
+423:     }
+424:     for (let rail = 0; rail < 2; rail++) {
+425:       box(`bamboo-fence-rail-${side}-${rail}`, [0.08, 0.08, fenceRailLength], [side * 1.62, 0.42 + rail * 0.54, fenceRailCenterZ], bambooDry, gate, true);
+426:     }
+427:     for (let slat = 0; slat < fenceSlatCount; slat++) {
+428:       const z = fenceSpineZ + 0.35 - slat * 0.42;
+429:       const picket = cylinder(`bamboo-fence-slat-${side}-${slat}`, 0.024, 0.04, 1.18, [side * 1.62, 0.59, z], bamboo, gate, 6, true);
+430:       picket.rotation.x = ((slat % 3) - 1) * 0.03;
+431:     }
+432:   }
+433:   box('gate-crossbar-lantern-hanger', [3.55, 0.09, 0.09], [0, 3.33, -1.35], bambooDry, gate);
+434:   const gateThatchHood = box('gate-thatch-hood', [3.75, 0.16, 0.72], [0, 3.54, -1.35], thatchDark, gate);
+435:   gateThatchHood.rotation.x = 0.08;
+436:   const gateLamp = buildOilLantern('gate-warm-lantern', [0, 2.91, -1.35], gate);
+437:   const gateGlow = new THREE.PointLight(0xffa447, 4.0, 5.8, 2);
+438:   gateGlow.name = 'gate-lantern-glow';
+439:   gateLamp.add(gateGlow);
+440:   lanternLights.push({ light: gateGlow, base: 9.5, phase: 0.4 });
+441:   for (let tassel = 0; tassel < 7; tassel++) {
+442:     const tx = -1.55 + tassel * 0.52;
+443:     const strand = cylinder(
+444:       `gate-straw-tassel-${tassel}`,
+445:       0.012,
+446:       0.02,
+447:       0.26 + (tassel % 3) * 0.05,
+448:       [tx, 3.09, -1.33],
+449:       thatchDry,
+450:       gate,
+451:       5,
+452:     );
+453:     strand.rotation.z = ((tassel % 3) - 1) * 0.06;
+454:   }
+455:   const talisman = mesh('gate-paper-talisman-strip', own(new THREE.PlaneGeometry(0.16, 0.42)), parchment, gate);
+456:   talisman.position.set(0.62, 2.73, -1.31);
+457:   talisman.rotation.y = 0.1;
+458:   for (let mark = 0; mark < 2; mark++) {
+459:     box(`gate-paper-talisman-mark-${mark}`, [0.09, 0.05, 0.006], [0.62, 2.89 - mark * 0.18, -1.304], ink, gate);
+460:   }
+461: 
+462:   const gateDoors = new THREE.Group();
+463:   gateDoors.name = 'village-gate-hinged-panels';
+464:   gateDoors.position.set(0, 0, -1.35);
+465:   scene.add(gateDoors);
+466:   const gateLeafWidth = Math.fround(1.42);
+467:   const gateLeaves = [
+468:     createDoor({
+469:       parent: gateDoors,
+470:       id: 'village-gate-left',
+471:       position: [-gateLeafWidth / 2, 0, 0],
+472:       width: gateLeafWidth,
+473:       height: 2.44,
+474:       thickness: 0.07,
+475:       swingDirection: 1,
+476:       hinge: 'left',
+477:       material: wattleMat,
+478:       handleMaterial: rustedIron,
+479:       colliders,
+480:       occluders,
+481:     }),
+482:     createDoor({
+483:       parent: gateDoors,
+484:       id: 'village-gate-right',
+485:       position: [gateLeafWidth / 2, 0, 0],
+486:       width: gateLeafWidth,
+487:       height: 2.44,
+488:       thickness: 0.07,
+489:       swingDirection: -1,
+490:       hinge: 'right',
+491:       material: wattleMat,
+492:       handleMaterial: rustedIron,
+493:       colliders,
+494:       occluders,
+495:     }),
+496:   ];
+497:   let gateDisposed = false;
+498:   const gateRuntime: DoorRuntime = {
+499:     group: gateDoors,
+500:     leaf: gateLeaves[0]!.leaf,
+501:     collider: gateLeaves[0]!.collider,
+502:     rightLeaf: gateLeaves[1]!.leaf,
+503:     rightCollider: gateLeaves[1]!.collider,
+504:     canPrepareRunPose(open) {
+505:       return !gateDisposed && gateDoors.parent === scene && gateRuntime.group === gateDoors
+506:         && gateRuntime.leaf === gateLeaves[0]!.leaf && gateRuntime.collider === gateLeaves[0]!.collider
+507:         && gateRuntime.rightLeaf === gateLeaves[1]!.leaf && gateRuntime.rightCollider === gateLeaves[1]!.collider
+508:         && gateLeaves.every(leaf => typeof leaf.canPrepareRunPose === 'function' && typeof leaf.prepareRunPose === 'function' && leaf.canPrepareRunPose(open));
+509:     },
+510:     prepareRunPose(open) {
+511:       if (!gateRuntime.canPrepareRunPose(open)) throw new Error('Gate cannot prepare a run pose.');
+512:       for (const leaf of gateLeaves) leaf.prepareRunPose(open);
+513:     },
+514:     update(open, peeking, dt) {
+515:       for (const leaf of gateLeaves) leaf.update(open, peeking, dt);
+516:     },
+517:     dispose() {
+518:       if (gateDisposed) return;
+519:       gateDisposed = true;
+520:       for (const leaf of gateLeaves) leaf.dispose();
+521:     },
+522:   };
+523:   doorRuntimes['village-gate'] = gateRuntime;
+524:   const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
+525:     const target: InteractionTarget = { id, label, actions: ['open'], object, position, reach };
+526:     targets.push(target);
+527:     doorTargets[id] = target;
+528:     return target;
+529:   };
+530:   const gateTarget = addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+531: 
+532:   const cart = new THREE.Group();
+533:   cart.name = 'broken-wooden-cart';
+534:   cart.position.set(-1.5, 0, 0.94);
+535:   cart.rotation.set(0.05, -0.16, -0.07);
+
+650:   colliders.push(new THREE.Box3().setFromObject(cart));
+651: 
+652:   const house = new THREE.Group();
+653:   house.name = 'village-house';
+654:   house.position.set(3.8, 0, -7.7);
+655:   house.rotation.set(0.012, 0, -0.026);
+656:   scene.add(house);
+657:   const wallHeight = 3.05;
+658:   const wallWidth = 7.4;
+659:   const houseDepth = 6.6;
+660:   const houseFrontZ = 2.4;
+661:   const houseBackZ = houseFrontZ - houseDepth;
+662:   const houseCenterZ = (houseFrontZ + houseBackZ) / 2;
+663:   const floorTop = 0.2;
+664:   const porchTop = 0.16;
+665:   const wallThickness = 0.22;
+666:   const roofOverhang = 0.55;
+667:   const roofEaveY = 3.08;
+668:   const roofPeakY = 4.55;
+669:   const roofHalfRun = wallWidth / 2 + roofOverhang;
+670:   const roofRise = roofPeakY - roofEaveY;
+671:   const gableSlopeAngle = Math.atan2(roofRise, roofHalfRun);
+672:   const roofSlopeLength = Math.hypot(roofHalfRun, roofRise);
+673:   const roofLengthZ = houseDepth + wallThickness + roofOverhang * 2;
+674:   const roofFrontZ = houseCenterZ + roofLengthZ / 2;
+675:   const roofBackZ = houseCenterZ - roofLengthZ / 2;
+676:   const porchBeamY = roofEaveY + 0.04;
+677:   const doorWidth = 1.08;
+678:   const doorHeight = 2.42;
+679:   const leftWidth = (wallWidth - doorWidth) / 2;
+680:   const porchColumnOuterX = wallWidth * 0.4696;
+681:   const porchColumnInnerX = wallWidth * 0.1811;
+682: 
+683:   box('house-earthen-mound-plinth', [wallWidth + 0.46, 0.5, houseDepth + 0.46], [0, floorTop - 0.25, houseCenterZ], concreteDark, house);
+684:   box('house-back-wall', [wallWidth, wallHeight, 0.22], [0, wallHeight / 2 + 0.12, houseBackZ], concreteWall, house, true);
+685:   for (const side of [-1, 1]) {
+686:     box(`house-side-wall-${side}`, [wallThickness, wallHeight, houseDepth], [side * (wallWidth / 2 - wallThickness / 2), wallHeight / 2 + 0.12, houseCenterZ], concreteWall, house, true);
+687:   }
+688:   const frontWallOuterX = wallWidth / 2 - 0.27;
+689:   const frontWallInnerX = doorWidth / 2 + 0.13;
+690:   const frontWallSpan = frontWallOuterX - frontWallInnerX;
+691:   const frontWallCenterX = (frontWallOuterX + frontWallInnerX) / 2;
+692:   box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+693:   box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+694:   box('house-exposed-wattle-left', [0.78, 0.68, 0.03], [-1.72, 1.12, houseBackZ + 0.12], concreteMold, house);
+695:   box('house-exposed-wattle-right', [0.72, 0.62, 0.03], [1.56, 0.96, houseBackZ + 0.12], concreteMold, house);
+696: 
+697:   box('house-fire-scorch-scar-back', [1.9, 2.1, 0.015], [-0.4, 1.3, houseBackZ + 0.135], charScar, house, false);
+698:   box('house-fire-scorch-scar-side', [0.015, 1.5, 2.2], [wallWidth / 2 - 0.1, 0.95, -0.4], charScar, house, false);
+699:   for (let strand = 0; strand < 6; strand++) {
+700:     const vx = -wallWidth / 2 + 0.3 + strand * 0.42;
+701:     const vine = clampSegment(
+702:       new THREE.Vector3(vx, 0.12, houseBackZ + 0.14),
+703:       new THREE.Vector3(vx + (strand % 2 ? 0.22 : -0.18), 2.4 - (strand % 3) * 0.3, houseBackZ + 0.13),
+704:       0.012,
+705:       0.022,
+706:       deadVine,
+707:       `house-dead-vine-${strand}`,
+708:       house,
+709:       own,
+710:       false,
+711:     );
+712:     vine.castShadow = false;
+713:   }
+714:   for (const [cx, cz, rot] of [
+715:     [-wallWidth / 2 + 0.22, houseBackZ + 0.16, 0.2],
+716:     [wallWidth / 2 - 0.22, houseFrontZ + 0.08, -0.35],
+717:   ] as const) {
+718:     const web = mesh(`house-cobweb-${cx}`, own(new THREE.CircleGeometry(0.34, 7)), cobweb, house, false);
+719:     web.position.set(cx, wallHeight + 0.02, cz);
+720:     web.rotation.set(-H / 2, 0, rot);
+721:     web.castShadow = false;
+722:   }
+723: 
+724:   const porch = new THREE.Group();
+725:   porch.name = 'house-front-porch';
+726:   porch.position.set(0, 0, houseFrontZ + 0.52);
+727:   house.add(porch);
+728:   box('house-porch-rammed-earth-step', [wallWidth + 0.46, 0.42, 1.15], [0, porchTop - 0.21, 0], concreteDark, porch);
+729:   const porchPostBottom = porchTop + 0.02;
+730:   const porchCapitalY = porchBeamY - 0.08;
+731:   const porchPostTop = porchCapitalY + 0.02;
+732:   for (const colX of [-porchColumnOuterX, -porchColumnInnerX, porchColumnInnerX, porchColumnOuterX]) {
+733:     box(`house-porch-post-${colX}`, [0.22, porchPostTop - porchPostBottom, 0.22], [colX, (porchPostBottom + porchPostTop) / 2, 0.06], concretePillar, porch, true);
+734:     cylinder(`house-porch-foot-stone-${colX}`, 0.14, 0.23, 0.26, [colX, porchTop + 0.11, 0.06], concreteWall, porch, 8);
+735:     box(`house-porch-capital-${colX}`, [0.3, 0.12, 0.3], [colX, porchCapitalY, 0.06], concreteDark, porch);
+736:   }
+737:   box('house-porch-bamboo-purlin', [wallWidth + 0.2, 0.18, 0.22], [0, porchBeamY, 0.06], concreteDark, porch);
+738:   box('house-eave-fascia-front', [wallWidth + 0.5, 0.14, 0.16], [0, porchBeamY, roofFrontZ + 0.08 - porch.position.z], concreteMold, porch);
+739: 
+740:   const altar = new THREE.Group();
+741:   altar.name = 'house-ancestral-altar-shelf';
+742:   altar.position.set(0, floorTop, houseBackZ + 0.52);
+743:   house.add(altar);
+744:   const shelfTopY = 0.95;
+745:   const shelfThickness = 0.06;
+746:   const altarLegHeight = shelfTopY - shelfThickness;
+747:   const altarVertex = new THREE.Vector3();
+748:   function restOnAltar(object: THREE.Mesh, surfaceY: number) {
+749:     object.updateMatrix();
+750:     const vertices = object.geometry.getAttribute('position');
+751:     let lowestPoint = Infinity;
+752:     for (let vertex = 0; vertex < vertices.count; vertex++) {
+753:       lowestPoint = Math.min(lowestPoint, altarVertex.fromBufferAttribute(vertices, vertex).applyMatrix4(object.matrix).y);
+754:     }
+755:     object.position.y += surfaceY - lowestPoint;
+756:   }
+757:   box('house-altar-shelf-top', [1.42, shelfThickness, 0.6], [0, shelfTopY - shelfThickness / 2, 0], woodLight, altar, true);
+758:   for (const lx of [-0.6, 0.6]) {
+759:     for (const lz of [-0.22, 0.22]) {
+760:       box(`house-altar-leg-${lx}-${lz}`, [0.06, altarLegHeight, 0.06], [lx, altarLegHeight / 2, lz], wood, altar);
+761:     }
+762:   }
+763:   const altarCloth = mesh('house-altar-shelf-cloth', own(new THREE.PlaneGeometry(1.3, 0.3)), shroudCloth, altar);
+764:   altarCloth.rotation.x = -0.32;
+765:   altarCloth.position.set(0, shelfTopY - 0.15 * Math.cos(0.32), 0.3 + 0.15 * Math.sin(0.32));
+766:   const mirrorFrame = box('house-altar-mirror-frame', [0.46, 0.6, 0.06], [-0.3, 1.26, -0.17], wood, altar);
+767:   mirrorFrame.rotation.z = 0.05;
+768:   restOnAltar(mirrorFrame, shelfTopY);
+769:   const mirrorArchShape = new THREE.Shape();
+770:   mirrorArchShape.moveTo(-0.23, 0);
+771:   mirrorArchShape.absarc(0, 0, 0.23, H, 0, true);
+772:   mirrorArchShape.closePath();
+773:   const mirrorArchGeometry = own(new THREE.ExtrudeGeometry(mirrorArchShape, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }));
+774:   mirrorArchGeometry.translate(0, 0, -0.03);
+775:   const mirrorArch = mesh('house-altar-mirror-arch', mirrorArchGeometry, wood, mirrorFrame);
+776:   mirrorArch.position.y = 0.3;
+777:   const tabletBaseHeight = 0.045;
+778:   box('house-altar-tablet-base', [0.38, tabletBaseHeight, 0.16], [0.32, shelfTopY + tabletBaseHeight / 2, -0.18], wood, altar);
+779:   const ancestorTablet = mesh('house-altar-ancestor-tablet', own(new THREE.PlaneGeometry(0.3, 0.46)), parchment, altar);
+780:   ancestorTablet.position.set(0.32, 1.22, -0.18);
+781:   ancestorTablet.rotation.set(0, 0, -0.07);
+782:   restOnAltar(ancestorTablet, shelfTopY + tabletBaseHeight - 0.005);
+783:   for (let line = 0; line < 4; line++) {
+784:     box(`house-altar-ancestor-tablet-glyph-${line}`, [0.02, 0.2, 0.004], [(line - 1.5) * 0.055, 0, 0.002], ink, ancestorTablet);
+785:   }
+786:   const trayHeight = 0.035;
+787:   box('house-altar-offering-tray', [0.3, trayHeight, 0.18], [0, shelfTopY + trayHeight / 2, 0.2], woodLight, altar);
+788:   for (const fruit of [-0.09, 0, 0.09]) {
+789:     const fruitMesh = mesh(`house-altar-offering-fruit-${fruit}`, own(new THREE.SphereGeometry(0.045, 7, 6)), clayJar, altar, false);
+790:     fruitMesh.position.set(fruit, 1.045, 0.17 + (fruit === 0 ? 0.05 : 0));
+791:     restOnAltar(fruitMesh, shelfTopY + trayHeight);
+792:   }
+793:   cylinder('house-altar-incense-bowl', 0.09, 0.1, 0.08, [0, shelfTopY + 0.04, 0.0], sootStone, altar, 10);
+794:   for (let stick = 0; stick < 5; stick++) {
+795:     const angle = (stick / 5) * H * 2;
+796:     const incenseStick = cylinder(
+797:       `house-altar-incense-stick-${stick}`,
+798:       0.004,
+799:       0.004,
+800:       0.26,
+801:       [Math.cos(angle) * 0.03, 1.12, Math.sin(angle) * 0.03],
+802:       bambooDry,
+803:       altar,
+804:       4,
+805:       false,
+806:     );
+807:     incenseStick.rotation.z = Math.sin(angle) * 0.1;
+808:     incenseStick.rotation.x = Math.cos(angle) * 0.1;
+809:     restOnAltar(incenseStick, shelfTopY + 0.025);
+810:   }
+811:   const candleHolderHeight = 0.22;
+812:   const candleHeight = 0.14;
+813:   const candleFlameHeight = 0.09;
+814:   const candleFlameBaseY = shelfTopY + candleHolderHeight + candleHeight;
+815:   for (const chanDenX of [-0.5, 0.5]) {
+816:     cylinder(`house-altar-candle-holder-${chanDenX}`, 0.03, 0.04, candleHolderHeight, [chanDenX, shelfTopY + candleHolderHeight / 2, -0.04], tarnishedBrass, altar, 8);
+817:   }
+818:   for (const candleX of [-0.5, 0.5]) {
+819:     const candle = mesh(`house-altar-candle-${candleX}`, own(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6)), parchment, altar);
+820:     candle.position.set(candleX, shelfTopY + candleHolderHeight + candleHeight / 2, -0.04);
+821:     const candleFlame = mesh(`house-altar-candle-flame-${candleX}`, own(new THREE.ConeGeometry(0.034, candleFlameHeight, 5)), altarFlameMat, altar, false);
+822:     candleFlame.position.set(candleX, candleFlameBaseY + candleFlameHeight / 2, -0.04);
+823:     candleFlame.castShadow = false;
+824:     candleFlame.userData.outlineParameters = { visible: false };
+825:   }
+826:   const altarGlow = new THREE.PointLight(0xffa44c, 8.5, 2.8, 2);
+827:   altarGlow.name = 'house-altar-candle-glow';
+828:   altarGlow.position.set(0, 1.38, 0.12);
+829:   altar.add(altarGlow);
+830:   lanternLights.push({ light: altarGlow, base: 8.5, phase: 2.6 });
+831: 
+832:   box('house-altar-ash-pile', [0.26, 0.015, 0.16], [-0.3, shelfTopY + 0.015 / 2, 0.1], ashPile, altar);
+833:   const tippedUrn = cylinder('house-altar-fallen-urn', 0.055, 0.07, 0.1, [0.32, 0.965, 0.14], clayJar, altar, 8);
+834:   tippedUrn.rotation.z = 1.25;
+835:   restOnAltar(tippedUrn, shelfTopY);
+836:   const shroudShape = new THREE.Shape();
+837:   shroudShape.moveTo(-0.32, 0);
+838:   shroudShape.lineTo(0.32, 0);
+839:   shroudShape.lineTo(0.27, -0.58);
+840:   shroudShape.lineTo(0.14, -0.46);
+841:   shroudShape.lineTo(0.03, -0.64);
+842:   shroudShape.lineTo(-0.11, -0.44);
+843:   shroudShape.lineTo(-0.24, -0.6);
+844:   shroudShape.closePath();
+845:   const altarShroud = mesh('house-altar-torn-shroud', own(new THREE.ShapeGeometry(shroudShape, 4)), shroudCloth, altar);
+846:   altarShroud.position.set(0.02, 1.7, -0.29);
+847:   box('house-altar-shroud-rail', [0.68, 0.016, 0.025], [0.02, 1.7, -0.29], wood, altar);
+848:   for (const hookX of [-0.25, 0.25]) {
+849:     box(`house-altar-shroud-hook-${hookX}`, [0.018, 0.018, 0.14], [hookX, 1.7, -0.35], rustedIron, altar);
+850:   }
+851: 
+852:   const interiorGlow = new THREE.PointLight(0xffb46b, 7.5, 8.5, 2);
+853:   interiorGlow.name = 'house-interior-ambient-glow';
+854:   interiorGlow.position.set(0, 2.35, 0.2);
+855:   house.add(interiorGlow);
+856:   lanternLights.push({ light: interiorGlow, base: 7.5, phase: 1.1 });
+857: 
+858:   const hauntedAlcove = new THREE.Group();
+859:   hauntedAlcove.name = 'house-haunted-alcove';
+860:   hauntedAlcove.position.set(2.6, 1.3, houseBackZ + 0.3);
+861:   house.add(hauntedAlcove);
+862:   box('house-haunted-alcove-recess', [0.68, 1.0, 0.3], [0, 0, 0], charScar, hauntedAlcove, false);
+863:   for (const gx of [-0.065, 0.065]) {
+864:     const glint = mesh(`house-watching-glint-${gx}`, own(new THREE.SphereGeometry(0.018, 6, 5)), haunterGlint, hauntedAlcove, false);
+865:     glint.position.set(gx, 0.08, 0.1);
+866:     glint.castShadow = false;
+867:     glint.userData.outlineParameters = { visible: false };
+868:   }
+869:   const watchingGlow = new THREE.PointLight(0x3fffa0, 0.55, 1.4, 2);
+870:   watchingGlow.name = 'house-watching-eyes-glow';
+871:   watchingGlow.position.set(0, 0.08, 0.12);
+872:   hauntedAlcove.add(watchingGlow);
+873:   lanternLights.push({ light: watchingGlow, base: 0.45, phase: 5.8, flicker: 'erratic' });
+874: 
+875:   for (const side of [-1, 1]) {
+876:     box(`house-front-structural-post-${side}`, [0.22, wallHeight + 0.08, 0.22], [side * (wallWidth / 2 - 0.16), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+877:     box(`house-door-post-${side}`, [0.16, wallHeight, 0.18], [side * (doorWidth / 2 + 0.05), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+878:   }
+879:   box('house-front-structural-beam', [wallWidth - 0.08, 0.18, 0.2], [0, wallHeight + 0.14, houseFrontZ + 0.05], concreteDark, house);
+880:   box('house-front-door-frame-left', [0.09, doorHeight, 0.18], [-doorWidth / 2 - 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+881:   box('house-front-door-frame-right', [0.09, doorHeight, 0.18], [doorWidth / 2 + 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+882:   box('house-front-door-frame-header', [doorWidth + 0.22, 0.11, 0.2], [0, doorHeight + 0.17, houseFrontZ + 0.06], wood, house);
+883:   box('house-front-door-threshold', [doorWidth + 0.14, 0.12, 0.22], [0, 0.18, houseFrontZ + 0.06], wood, house);
+884: 
+885:   const boardedWindow = new THREE.Group();
+886:   boardedWindow.name = 'house-boarded-window';
+887:   boardedWindow.position.set(-2.6, 1.65, houseBackZ + 0.13);
+888:   house.add(boardedWindow);
+889:   box('house-boarded-window-void', [0.6, 0.62, 0.05], [0, 0, -0.02], charScar, boardedWindow);
+890:   for (let plank = 0; plank < 4; plank++) {
+891:     const windowPlank = box(
+892:       `house-boarded-window-plank-${plank}`,
+893:       [0.72, 0.13, 0.04],
+894:       [0, -0.3 + plank * 0.2, 0.01],
+895:       boardedPlankMat,
+896:       boardedWindow,
+897:     );
+898:     windowPlank.rotation.z = (plank % 2 ? 1 : -1) * 0.03;
+899:     for (const nx of [-0.28, 0.28]) {
+900:       cylinder(`house-boarded-window-nail-${plank}-${nx}`, 0.01, 0.012, 0.03, [nx, -0.3 + plank * 0.2, 0.035], rustedIron, boardedWindow, 6);
+901:     }
+902:   }
+903:   const crossPlank = box('house-boarded-window-crossbar', [0.14, 0.9, 0.045], [0.18, 0, 0.012], boardedPlankMat, boardedWindow);
+904:   crossPlank.rotation.z = -0.5;
+905:   const frontDoor = createDoor({
+906:     parent: house,
+907:     id: 'house-front',
+908:     position: [0, 0.18, houseFrontZ + 0.09],
+909:     width: doorWidth - 0.1,
+910:     height: doorHeight - 0.12,
+911:     thickness: 0.08,
+912:     swingDirection: -1,
+913:     hinge: 'left',
+914:     material: woodLight,
+915:     handleMaterial: rustedIron,
+916:     colliders,
+917:     occluders,
+918:   });
+919:   doorRuntimes['house-front'] = frontDoor;
+920:   const doorShroudShape = new THREE.Shape();
+921:   doorShroudShape.moveTo(-0.26, 0);
+922:   doorShroudShape.lineTo(0.26, 0);
+923:   doorShroudShape.lineTo(0.2, -0.82);
+924:   doorShroudShape.lineTo(0.08, -0.6);
+925:   doorShroudShape.lineTo(-0.05, -0.9);
+926:   doorShroudShape.lineTo(-0.18, -0.58);
+927:   doorShroudShape.closePath();
+928:   const doorShroud = mesh('house-door-hanging-shroud', own(new THREE.ShapeGeometry(doorShroudShape, 4)), shroudCloth, house, false);
+929:   doorShroud.position.set(doorWidth / 2 + 0.35, doorHeight + 0.1, houseFrontZ + 0.07);
+930:   doorShroud.rotation.y = 0.18;
+931:   house.updateWorldMatrix(true, false);
+932:   const houseTarget = addDoorTarget(
+933:     'house-front',
+934:     'Cửa gỗ trước nhà',
+935:     frontDoor.group,
+936:     house.localToWorld(new THREE.Vector3(0, 1.04, houseFrontZ + 0.02)),
+937:     2.25,
+938:   );
+939: 
+940:   const roofGroup = new THREE.Group();
+
+1105:     const z = Math.sin(a) * (1.65 + (reed % 2) * 0.18);
+1106:     const stem = cylinder(`pond-reed-${reed}`, 0.022, 0.04, 0.62 + (reed % 4) * 0.1, [x, 0.31, z], reedMaterial, pond, 5);
+1107:     stem.rotation.z = Math.sin(a) * -0.19;
+1108:   }
+1109:   for (let lily = 0; lily < 4; lily++) {
+1110:     const pad = mesh(`pond-lily-pad-${lily}`, own(new THREE.CircleGeometry(0.25 + lily * 0.018, 7)), foliageLight, pond, false);
+1111:     pad.rotation.x = -H / 2;
+1112:     pad.position.set(-0.75 + lily * 0.48, 0.095, -0.48 + (lily % 2) * 0.62);
+1113:   }
+1114: 
+1115:   function haystack(name: string, x: number, z: number) {
+1116:     const group = new THREE.Group();
+1117:     group.name = name;
+1118:     group.position.set(x, -0.065, z);
+1119:     scene.add(group);
+1120:     cylinder(`${name}-pole`, 0.055, 0.07, 2.45, [0, 1.22, 0], bambooDry, group, 6, true);
+1121:     cylinder(`${name}-lower`, 0.92, 0.78, 0.95, [0, 0.48, 0], thatchDark, group, 10, true);
+1122:     cylinder(`${name}-middle`, 0.72, 0.95, 0.88, [0, 1.22, 0], thatchMain, group, 10);
+1123:     const cap = mesh(`${name}-cap`, own(new THREE.ConeGeometry(0.76, 0.78, 10)), thatchDry, group);
+1124:     cap.position.set(0, 1.92, 0);
+1125:     return group;
+1126:   }
+1127:   haystack('yard-old-haystack', 9.4, -5.4);
+1128: 
+1129:   function tree(name: string, x: number, z: number, height: number, broad = false) {
+1130:     const group = new THREE.Group();
+1131:     group.name = name;
+1132:     group.position.set(x, -0.065, z);
+1133:     scene.add(group);
+1134:     cylinder(`${name}-trunk`, 0.16, 0.29, height * 0.58, [0, height * 0.29, 0], wood, group, 7, true);
+1135:     const crown = new THREE.Group();
+1136:     crown.name = `${name}-leaf-crown`;
+1137:     crown.position.y = height * 0.55;
+1138:     group.add(crown);
+1139:     const crownGeo = own(new THREE.IcosahedronGeometry(broad ? 1.15 : 0.91, 1));
+1140:     for (let puff = 0; puff < 5; puff++) {
+1141:       const angle = (puff / 5) * H * 2;
+1142:       const leaf = mesh(`${name}-canopy-${puff}`, crownGeo, puff % 2 ? foliageLight : foliage, crown);
+1143:       leaf.position.set(Math.cos(angle) * 0.47, (puff % 2) * 0.25, Math.sin(angle) * 0.42);
+1144:       leaf.scale.set(broad ? 1.0 : 0.84, 0.7, broad ? 0.82 : 0.76);
+1145:     }
+1146:     return group;
+1147:   }
+1148: 
+1149:   const bananaLeafShape = new THREE.Shape();
+1150:   bananaLeafShape.moveTo(0, 0);
+1151:   bananaLeafShape.bezierCurveTo(0.34, 0.2, 1.0, 0.14, 1.48, 0);
+1152:   bananaLeafShape.bezierCurveTo(1.0, -0.14, 0.34, -0.2, 0, 0);
+1153:   const bananaLeafGeometry = own(new THREE.ShapeGeometry(bananaLeafShape, 6));
+1154:   function bananaPlant(name: string, x: number, z: number, height: number) {
+1155:     const plant = new THREE.Group();
+1156:     plant.name = name;
+1157:     plant.position.set(x, -0.065, z);
+1158:     scene.add(plant);
+1159:     cylinder(`${name}-trunk`, 0.14, 0.22, height * 0.72, [0, height * 0.36, 0], foliageLight, plant, 8);
+1160:     for (let leaf = 0; leaf < 8; leaf++) {
+1161:       const blade = mesh(`${name}-blade-${leaf}`, bananaLeafGeometry, leaf % 2 ? foliageLight : bananaLeaf, plant, false);
+1162:       blade.position.set(0, height * 0.68 + (leaf % 3) * 0.045, 0);
+1163:       blade.rotation.y = (leaf / 8) * H * 2;
+1164:       blade.rotation.z = -0.12 - (leaf % 3) * 0.1;
+1165:       blade.scale.setScalar(0.82 + (leaf % 3) * 0.1);
+1166:     }
+1167:     return plant;
+1168:   }
+1169: 
+1170:   for (let stone = 0; stone < 5; stone++) {
+1171:     const step = cylinder(
+1172:       `house-yard-stepping-stone-${stone}`,
+1173:       0.22,
+1174:       0.28,
+1175:       0.08,
+1176:       [2.32 + stone * 0.27, 0.035, -2.7 - stone * 0.68],
+1177:       mossyBase,
+1178:       scene,
+1179:       7,
+1180:     );
+1181:     step.rotation.y = stone * 0.18;
+1182:   }
+1183: 
+1184:   tree('pond-banyan-silhouette', -10.5, -12.7, 5.2, true);
+1185:   tree('lane-left-fruit-tree', -4.4, -6.4, 4.2, true);
+1186:   tree('lane-right-fruit-tree', 10.5, -12.3, 4.5, true);
+1187:   tree('distant-bamboo-shadow', -5.5, -18.3, 5.6);
+1188:   bananaPlant('banana-by-house', 10.3, -9.5, 3.1);
+1189:   bananaPlant('banana-by-pond', -5.5, -9.4, 2.7);
+1190: 
+1191:   const distantFootGeometry = own(new THREE.CylinderGeometry(0.15, 0.23, 0.26, 4));
+1192:   const distantWallWidth = 3.4;
+1193:   const distantWallDepth = 2.4;
+1194:   const distantWallHeight = 2.85;
+1195:   const distantPostX = distantWallWidth / 2 - 0.1;
+
+
+ACTUAL QA CONFIG
+import { defineConfig } from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules/@playwright/test/index.mjs';
+export default defineConfig({ testDir: "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac", outputDir: '/tmp/mgl-isolated-qa-attempt3', timeout:45000, expect:{timeout:10000}, fullyParallel:false,workers:1,reporter:[['line']],use:{baseURL:'http://127.0.0.1:5174',browserName:'chromium',channel:'chrome',headless:true,viewport:{width:1280,height:800},screenshot:'off',trace:'off',video:'off'} });

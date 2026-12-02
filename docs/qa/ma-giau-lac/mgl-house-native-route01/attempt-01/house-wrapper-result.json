@@ -1,0 +1,14 @@
+{
+  "commandArgv": [
+    "node",
+    "/tmp/mgl-house-native-route01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-02T07:32:58.713283+00:00",
+  "endUTC": "2026-12-02T07:33:36.252499+00:00",
+  "wallSeconds": 37.54950808302965,
+  "actualNodeExitCode": 0,
+  "houseBrowserRunCount": 1,
+  "retries": 0,
+  "after54MetadataInventory41Matched": true
+}

@@ -1,0 +1,21 @@
+{
+  "caseCount": 58,
+  "passed": 58,
+  "failed": 0,
+  "notRun": 0,
+  "faultCount": 0,
+  "navigationCount": 58,
+  "allHTTP200LoopbackFromNetworkWithMarkers": true,
+  "navigationResponseBodyHashes": {
+    "453508e4699208b56d3e5850b58d51cc27fb6310215f2d6abbb8f3ea8fc14261": 58
+  },
+  "websocketCount": 58,
+  "casesWithHMRConnectedFrame": 58,
+  "socketErrorCount": 0,
+  "recordedSocketCloseEventCount": 0,
+  "maxCaseWallSeconds": 4.433647958,
+  "maxCaseId": "D02-toast-dispose",
+  "uiComponentOnly": true,
+  "referenceAdapterIsProductionMain": false,
+  "browserClosedByAwaitedFinally": true
+}

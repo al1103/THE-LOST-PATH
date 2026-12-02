@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-02T07:07:01.877272+00:00",
+  "exactApprovedDeclarations": true,
+  "inverseEqualsOldByteForByte": true,
+  "priorGuardAssertion": "Root counted one surplus newline; stopped before any write; re-read verified authority/source/archive absent; corrected proof only, no source fix or test rerun."
+}
