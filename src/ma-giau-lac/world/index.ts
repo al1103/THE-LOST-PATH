@@ -567,19 +567,33 @@ export function createWorld(): GameWorld {
   const leftGateLeaf = gateLeaves[0]!;
   const gateLatchParent = leftGateLeaf.group.getObjectByName('door-village-gate-left-leaf-pivot');
   if (gateLatchParent) box('village-gate-wooden-latch', [0.07, 0.16, 0.075], [1.42, 1.6, 0.06], wood, gateLatchParent);
-  doorRuntimes['village-gate'] = {
+  let gateDisposed = false;
+  const gateRuntime: DoorRuntime = {
     group: gateDoors,
     leaf: gateLeaves[0]!.leaf,
     collider: gateLeaves[0]!.collider,
     rightLeaf: gateLeaves[1]!.leaf,
     rightCollider: gateLeaves[1]!.collider,
+    canPrepareRunPose(open) {
+      return !gateDisposed && gateDoors.parent === scene && gateRuntime.group === gateDoors
+        && gateRuntime.leaf === gateLeaves[0]!.leaf && gateRuntime.collider === gateLeaves[0]!.collider
+        && gateRuntime.rightLeaf === gateLeaves[1]!.leaf && gateRuntime.rightCollider === gateLeaves[1]!.collider
+        && gateLeaves.every(leaf => typeof leaf.canPrepareRunPose === 'function' && typeof leaf.prepareRunPose === 'function' && leaf.canPrepareRunPose(open));
+    },
+    prepareRunPose(open) {
+      if (!gateRuntime.canPrepareRunPose(open)) throw new Error('Gate cannot prepare a run pose.');
+      for (const leaf of gateLeaves) leaf.prepareRunPose(open);
+    },
     update(open, peeking, dt) {
       for (const leaf of gateLeaves) leaf.update(open, peeking, dt);
     },
     dispose() {
+      if (gateDisposed) return;
+      gateDisposed = true;
       for (const leaf of gateLeaves) leaf.dispose();
     },
   };
+  doorRuntimes['village-gate'] = gateRuntime;
   const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
     const target: InteractionTarget = { id, label, actions: ['open'], object, position, reach };
     targets.push(target);
