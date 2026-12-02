@@ -1,0 +1,1106 @@
+Bạn là Claude độc lập, review CHỈ ĐỌC, không tools/không sửa tệp. Đúng phần MGL-CS-TEXT-01 v2 SHA84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102. 01↔09 đã đúng2vòng,09READYreportSHA548bdce3de0ed6a289d87882ccf08afd567e3038ff4c9826ffab5f9433c14db5. Rootđãđọcv1vàdeltaCS4/v2closure: duy nhấtliteralCS4 từPhảicólốikhác→Tườngsậprồi,5literalVOkhác+4silentboardsbyteexact.
+Phạm vi lầnPRE này CHỈliteral/phụđề/nhãnnguồnnói+logicđượcphéptiếtlộ của8cueboards, KHÔNGapproveproductiondataAPI/typefields/voiceaudioasset/rendercamera/timestamp/UIruntime. Productionmodule/consumer phảiPREriêngsaukhi02bàngiaohợpđồngactual; khôngđòinộidungtext-onlyphảicógeometry/ảnh/audiođãtồn tại đểPASS. KhôngimagecontentchoClaude; khôngyêucầugửiảnh.
+Kiểm8board/6lượtlời, fourintentionalsilentCS2/3/5/7 vẫncutscene3Dkhôngblackplaceholder. CS1hỏichứkhôngfactnhìnma. CS4Tườngsậprồilàtrạngtháitườngđãđổ trongbaseline, KHÔNGsựkiệnmớixảyrangaytrướcmặt; vẫnđúngearlyshortcut/alreadyarrival/replay, khôngépviệcthừa. CS6A/Bchỉnguồnkýứcngườilớnvôdanhđãspecificchophépdưâm, nóiđúngđưađình/tưởng2anhemđicùngchứkhôngkhẳngđịnhđãtớiđình haythêmnhânchứng/tộiác. CAnnghĩtừ3giấyđãđọckhôngfullnamelộđápán/ghimởbến, montage3localshotskhônglinethrough. Tags [Ký ức]/[An nghĩ] đểmutedphânbiệtnguồnkhôngđọcnhãnthànhVO. CS7imlặngkhônggiảiname;CS8cổngmởsaushrineresolvednhưngchưaending/playerexit. Allskip/mute/replaykhôngquestcredit/block/nohistoryqueue; thờiđọclàướcchừngchưađo, khôngminimumwatchtime.
+Dựađúngspecđínhkèm, chỉraambiguity/blockerfact/naturalViệt/contextspoiler, khôngguvănphongmởscope/inventnewstory. Kếtluận rõ OVERALL PASS hoặc OVERALL BLOCKED chođúngliteralv2; nếupassnêuđúnggiớihạnvàkhôngcóđiềukiệnnộidungcònthiếuphảiquayreviewtrướcchốtliteral. Tốiđa1000từtiếngViệt.
+
+FILE /tmp/mgl-cs-text01-outline-v2.md SHA256 84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102
+# MGL-CS-TEXT-01 v2 — Cueboard lời/subtitle cho tám cutscene
+
+- Ngày 2026-11-30; tác giả `01`; trạng thái: literal ĐỀ XUẤT để Root chuyển `09` phản biện tối đa hai vòng, rồi Claude PRE riêng trước khi viết content. Chưa duyệt cho sản xuất hoặc tích hợp.
+- V2 chỉ xử lý C1 của vòng 1: CS4 đổi lời yêu cầu tìm lối thành nhận xét bức tường sập; giữ v1 SHA256 `65524fcf91f26116c314b8a840d861ccb8b37238944f07ef0b1971577f9c4ab3` nguyên vẹn. Chờ `09` vòng 2 xác nhận, chưa tự gắn READY hoặc gọi Claude.
+- Chỉ proposal trong `/tmp`; không sửa repo/spec/runtime, không thu voice, dựng audio/video asset, gọi Claude/browser/reviewer hoặc chạy test trong cửa sổ freeze4 QA.
+- Nguồn đối chiếu: cutscene spec `aea8127dfaad5bebebb29d8d0834685576ce9d2b6e7d51e35e79766de3df7cff`; CAM-01 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`; truyện nền `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`; NAR-02B nguyên văn giữ nguyên.
+- Đúng tám cueboard CS1–CS8; bốn cảnh có VO dự kiến, bốn cảnh im lặng có chủ đích. Tổng sáu câu/lượt lời, không thêm người kể toàn tri. Cảnh im lặng vẫn là cutscene 3D thật theo spec, không thay bằng màn đen hoặc giữ khung chờ đủ giây.
+- Toàn bộ lời và phụ đề 100% tiếng Việt. ID, tên board, trigger và ghi chú chỉ là metadata review, chưa là API/schema hoặc chữ đưa vào snapshot. Không đưa danh sách/tựa cảnh tương lai vào HUD, replay menu hoặc snapshot của người chưa mở nhiệm vụ tương ứng.
+
+## Quy ước chung cho các cueboard
+
+- Mỗi board chỉ đủ điều kiện sau mission unlock tương ứng và quyền trình bày đã được cấp; không phát do terrain early. Skip/retry/continue/replay, pause mọi clock, camera/pose/viewmodel/light/beam, clear held inputs và khôi phục focus giữ nguyên cutscene spec; task text không thay các chính sách ấy.
+- VO là lời nói nghe được dự kiến; subtitle-copy là chuỗi hiển thị đề xuất nguyên văn. Nhãn `[An nghĩ]` và `[Ký ức]` là đề xuất chữ phân biệt nguồn nói cho người tắt tiếng, cần `09`/Claude duyệt cùng literal; không thu đọc các nhãn này vào VO. Không dùng nhãn để tạo một NPC/nhiệm vụ mới.
+- Nội tâm An là phản ứng/câu hỏi hoặc suy luận từ phần đã biết, không kể điều An chưa có căn cứ biết. Ký ức chỉ được dùng ở CS6 vì spec cho phép dư âm vô danh từ sự thật cũ. Không tên/giới tính/quan hệ mới cho người nói ký ức; hai câu ký ức do cùng một nguồn người lớn vô danh, không dựng đối thoại nhiều nhân chứng.
+- Dấu `...` gợi một khoảng ngừng tự nhiên, không yêu cầu kéo dài bằng thời gian cố định. Giọng dự kiến kiệm lời, tự nhiên, có nhấn/ngắt theo ý câu; không đều đều, gào thét hoặc cố làm giọng kể huyền bí. Chưa chọn diễn viên, accent, giọng thu, âm lượng hoặc xử lý âm thanh.
+- Thời gian đọc dưới đây chỉ là ước lượng biên tập, chưa đo từ người đọc/voice thật. Không là minimum watch time, condition qua màn hoặc lý do giữ input. Bỏ qua ngay vẫn kết thúc lời/phụ đề phim sạch và có bản xem lại phần đã unlock.
+- Phụ đề của VO phải có cùng nghĩa khi muted/chưa có voice asset; bản xem lại có đủ câu của board đã mở kể cả người chơi skip giữa câu. Không bật trước transcript màn tương lai, không thêm clue ID hoặc đáp án từ việc xem transcript.
+- Các board ghi không VO/không phụ đề lời nói là quyết định im lặng có chủ đích; không hiển thị chữ “im lặng”, dấu gạch bảng hoặc ID lên game. Ambience và caption SFX tương ứng nếu có thuộc nội dung/điều kiện audio đã được duyệt riêng; không tự thêm lời thì thầm, tên trẻ hoặc cue săn giả để lấp chỗ trống.
+
+## 1. CS1 — Cổng: một câu hỏi mở
+
+- **Trigger:** CS1 hợp lệ sau mở nhiệm vụ 1 trong lượt mới; câu chỉ xuất hiện khi khung cổng/ngõ đã được trình bày, không ở menu hoặc trước gameplay Start.
+- **Được phép/không tiết lộ:** An nhận thấy dấu hiệu có người trong xóm và tự hỏi; không xác nhận đó là ma, không tên trẻ, họ, ba giấy, nước dâng, nhà ao hoặc miếu. Không đặt một hướng âm chính xác để dẫn tới actor ẩn.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-01-a` | Nội tâm An, khẽ hỏi vì chưa chắc | `Ai còn ở trong xóm thế này?` | `[An nghĩ] Ai còn ở trong xóm thế này?` | Khoảng 2,5–3,5 giây; chưa đo. |
+
+- **Ý đồ ngắt:** Một câu hỏi, không kéo thêm phần kể An tới đây bằng cách nào. Phần còn lại dành cho hình/không khí của cutscene 12–15 giây mục tiêu đã duyệt, không chèn VO cho đầy thời lượng.
+- **Replay/skip:** Chỉ board mở đầu, không tự bổ sung tên/facts mới vào replay khi người chơi về sau đã kiếm giấy. Bỏ qua không nhận họa đồ hoặc đánh dấu đã học các phím.
+
+## 2. CS2 — Giếng: im lặng trước lời trên giấy
+
+- **Trigger:** CS2 sau mở nhiệm vụ giếng; không ở một lần ghé địa hình giếng sớm.
+- **Được phép/không tiết lộ:** Cho người chơi quan sát gờ giếng và khoảng trống; chưa nói Cò/em út, họ/tên thật, lũ hoặc nhà ao trước khi đọc giấy. Không có lời chỉ cách nhìn ma trong phim.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-02-silence` | Không người nói | Không VO — im lặng có chủ đích. | Không có phụ đề lời nói mới. | Không thời gian đọc VO; nhịp hình 10–12 giây chỉ là mục tiêu spec. |
+
+- **Lý do:** Không đọc hộ thông tin giấy hoặc nhồi thêm câu hỏi giống CS1. Sự trống vắng dẫn tới hành động tự kiểm tra giếng sau phim.
+- **Replay/skip:** Xem hết, skip hoặc replay KHÔNG tính đã được cung cấp tutorial gameplay, đã nhìn ma đúng hoặc đã nhận giấy. Toàn giai đoạn màn 2 vẫn nonlethal; tutorial trên tuyến/fallback vẫn tách riêng.
+
+## 3. CS3 — Đình: để người chơi tự đọc khoảng sân
+
+- **Trigger:** Chỉ sau hoàn tất màn 2 và mở nhiệm vụ đình hợp lệ, không vì riêng CPwell hoặc đi sớm.
+- **Được phép/không tiết lộ:** Giữ phần đã biết ở giếng, chưa đọc hộ họ Trần/họ Lê/nhà ao từ tờ tìm trẻ. Không dùng lời về “nó đang tới” như một cảnh báo săn trong phim đang pause.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-03-silence` | Không người nói | Không VO — im lặng có chủ đích. | Không có phụ đề lời nói mới. | Không thời gian đọc VO; nhịp hình 12–15 giây chỉ là mục tiêu spec. |
+
+- **Lý do:** Nhường sự chú ý cho sân/hiên và lối lui, tránh narration chỉ đường hoặc một câu làm giả cue ma. Cảnh báo hình/chữ 5 m/3 giây thật chỉ ở gameplay sau khi trả điều khiển.
+- **Replay/skip:** Không cấp giấy đình, tutorial credit hoặc thời gian cảnh báo. Không thay đổi trạng thái săn khi xem lại.
+
+## 4. CS4 — Ngõ sau đình: một dấu đổ nát
+
+- **Trigger:** CS4 khi nhiệm vụ ngõ sau đình mở hợp lệ. Câu đặt sau nhịp trình bày bức tường sập có thật theo CAM-01, không kích bởi proximity một cửa bất kỳ và không phụ thuộc An còn phải tìm đường hay đã biết tuyến vòng.
+- **Được phép/không tiết lộ:** An chỉ nhận xét trạng thái bức tường sập; không nhận là chưa biết lối, không kết luận mọi lối đều bị chặn hoặc đòi tìm một đường thứ hai. Không chỉ chính xác sân/cửa/chốt nào đúng, không bật arrow/marker hoặc mở đường vì lời nói. Chưa Văn Lâm/Văn Lộc hay toàn bộ chuyện nước lên.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-04-a` | Nội tâm An, khẽ nhận xét | `Tường sập rồi.` | `[An nghĩ] Tường sập rồi.` | Khoảng 1,5–2,5 giây; chưa đo. |
+
+- **Ý đồ ngắt:** Một nhận xét ngắn về dấu đổ nát, không biến thành câu giao việc. Không nối thêm “qua cửa kia”, yêu cầu tìm đường khác hoặc một hướng không gian. Không khẳng định tường vừa mới sập hay thêm sự kiện sập tường trong phim.
+- **Replay/skip:** Câu vẫn đúng khi chưa biết tuyến, đã đi vòng, mở shortcut hoặc đạt hiên nhà; không gắn completion/shortcut với việc phát câu, không reset/đóng lối hoặc bắt quay lại nghe, giữ Q, mở chốt hay làm lại tuyến đã đạt. Phim/replay giữ trạng thái thế giới thật; Tìm được tuyến đi không làm bức tường sập biến mất.
+
+## 5. CS5 — Nhà bên ao: để ngôi nhà tự lên tiếng
+
+- **Trigger:** CS5 sau mở nhiệm vụ nhà ao, trước khi người chơi tự đọc giấy thứ ba.
+- **Được phép/không tiết lộ:** Chỉ cảm giác ngưỡng cửa căn nhà họ Trần đã biết, các dấu cũ nhìn thấy theo shot hợp lệ. Không đọc Văn Lộc/Văn Lâm, không phát lại lời giấy, không kể sự việc dưới phản hoặc xác nhận cái chết.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-05-silence` | Không người nói | Không VO — im lặng có chủ đích. | Không có phụ đề lời nói mới. | Không thời gian đọc VO; nhịp hình 15–18 giây chỉ là mục tiêu spec. |
+
+- **Lý do:** Giữ khám phá hai gian và giấy là hành động của người chơi, không thêm một câu giải nghĩa dấu nước trước mốc đọc. Không dùng tiếng nước như yêu cầu phải nghe mới đi tiếp.
+- **Replay/skip:** Không nhận giấy ao hoặc đánh dấu đã thấy gian trong. Chính sách đọc an toàn sau phim vẫn độc lập; không cấp trạng thái căn nhà là nơi trú tuyệt đối.
+
+## 6. CS6 — Bến: một lần tưởng rằng đã đi cùng
+
+- **Trigger:** CS6 sau nhiệm vụ bến đã mở theo CAM-01; đủ ba giấy, không săn đang hoạt động, đúng ranh giới hoặc tuyến tắt hợp lệ. Không ở lần tới bến sớm. Ba câu bám PRIMARY A/B/C độc lập của spec cuối, không một góc liên thông nhà → đình.
+- **Được phép/không tiết lộ:** Chỉ sự thật cũ: người lớn lo đưa người ra đình, tưởng hai anh em đã đi cùng; Cò vẫn trốn và chờ. Không địa điểm chết mới, thuyền, kẻ ác, nguyên nhân cố ý hoặc câu giải tên. Không nói “hai anh em đã tới đình”, vì bản nền chỉ xác nhận điều người lớn tưởng họ đã đi cùng nhau.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-06-a` | Tiếng người lớn vô danh trong ký ức, lo việc đưa người đi; không là lệnh hiện tại cho An | `Đưa mọi người ra đình trước đã.` | `[Ký ức] Đưa mọi người ra đình trước đã.` | Khoảng 3–4 giây; chưa đo. |
+| `cs-text-06-b` | Cùng nguồn người lớn vô danh trong ký ức, một điều đã tưởng; không lời buộc tội | `Tưởng hai anh em nó đi cùng nhau rồi...` | `[Ký ức] Tưởng hai anh em nó đi cùng nhau rồi...` | Khoảng 4–5 giây; chưa đo. |
+| `cs-text-06-c` | Nội tâm An, tự nối giấy đã đọc với dư âm vừa nhận, không nhân chứng kể toàn tri | `Còn em... vẫn trốn, vẫn chờ người tìm.` | `[An nghĩ] Còn em... vẫn trốn, vẫn chờ người tìm.` | Khoảng 3,5–4,5 giây; chưa đo. |
+
+- **Gắn nhịp hình:** A chốt/cầu ở đúng trạng thái thực làm điểm mở; B dấu nước/cửa gian ngoài đỡ phần “tưởng”; C đèn dầu/lối miếu đỡ nhận ra một đứa còn chờ. Chỉ đề xuất nhịp ý, không timestamp, camera coordinates hoặc proof shot. Không suy từ montage rằng mọi địa điểm ở cùng tầm nhìn. Nếu cầu đã mở/đi tắt, không reset hoặc buộc hạ cầu để hợp lời.
+- **Nhịp cảm xúc:** A gấp nhưng kiềm chế; B hạ giọng/ngập ngừng tự nhiên; C nhỏ, rõ và cảm thông. Không tiếng khóc/xác trẻ/cảnh lũ mới, không một lời thì thầm “đáp án” ngoài ba câu. Tổng nhịp phải được thử đọc sau review trong cửa sổ CS6 12–18 giây mục tiêu; chưa đo và không kéo scene/khóa skip nếu đọc chậm.
+- **Replay/skip/mute:** Cả ba câu và dấu nguồn nói có bản xem lại sau unlock, kể cả skip giữa A/B/C; không biến thành clue thứ tư hoặc điều kiện đã nghe/đã xem/xác nhận/camera. Tắt tiếng vẫn phân biệt ký ức với suy nghĩ An. Không bắt trở bến hoặc thao tác cầu thừa.
+
+## 7. CS7 — Miếu: trả quyền suy luận cho người chơi
+
+- **Trigger:** CS7 khi nhiệm vụ miếu vừa mở hợp lệ, trước tương tác chọn tên. Không ở thăm miếu sớm hoặc mỗi lần chọn sai.
+- **Được phép/không tiết lộ:** Giữ bài vị mất nét và khoảng ngừng. Không full name, ba lựa chọn, nhấn một tên, lặp journal theo cách ghép sẵn đáp án hoặc phát câu An gọi đúng tên trước khi giải.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-07-silence` | Không người nói | Không VO — im lặng có chủ đích. | Không có phụ đề lời nói mới. | Không thời gian đọc VO; nhịp hình 10–12 giây chỉ là mục tiêu spec. |
+
+- **Lý do:** Câu hỏi chọn tên và suy luận thuộc tương tác gameplay, không một lời nhắc “nhớ người em” giải hộ ngay trước đáp án. Không cho tiếng đếm dứt như thể đã resolved.
+- **Replay/skip:** Không đánh giá readiness, chọn hoặc tiêu thụ đáp án. Replay sau resolved không bật lại trạng thái săn/tiếng đếm trong gameplay.
+
+## 8. CS8 — Lối ra: mở đường chưa phải ra khỏi xóm
+
+- **Trigger:** CS8 sau resolved và mở nhiệm vụ lối ra hợp lệ; cửa thoát mở là hậu quả gameplay trước phim. Không do thấy cổng sớm, chọn sai hoặc tải Continue.
+- **Được phép/không tiết lộ:** An nhận biết lối đã mở, chưa tuyên bố đã thoát. Không câu đáp cuối của trẻ, dòng ending, tỉnh lộ an toàn đã tới, ma quay lại hoặc nhiệm vụ mới.
+
+| ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+| --- | --- | --- | --- | --- |
+| `cs-text-08-a` | Nội tâm An, nhẹ hơn nhưng chưa ăn mừng kết thúc | `Cổng mở rồi.` | `[An nghĩ] Cổng mở rồi.` | Khoảng 1,5–2,5 giây; chưa đo. |
+
+- **Ý đồ ngắt:** Một câu xác nhận kết quả, sau đó dành khoảng yên cho hình ảnh lối đi; không thêm “mình thoát rồi”. Không phát lời đáp cuối chỉ vì video camera quay về cổng.
+- **Replay/skip:** Không chuyển ending hoặc dùng camera phim làm exit trigger. Player vẫn phải tự đi qua cổng thật; resolved được giữ khi Retry/Continue mà không tự lặp phim. Đoạn kết/câu trẻ đã có trong NAR-02B chỉ phát ở sự kiện gameplay đúng sau đó, không chèn vào cueboard này.
+
+## Các góc cần Root/09 soi trước Claude PRE
+
+- Nhãn `[Ký ức]` phải đủ rõ nguồn quá khứ khi muted; thiếu nó, CS6-a có thể bị hiểu nhầm là nhiệm vụ phải đi đưa dân làng ra đình. Đây không phải fetch quest/NPC mới. Nhãn `[An nghĩ]` chỉ phân biệt nội tâm, không một người kể toàn tri.
+- CS6-b là giả định của người lớn, không chứng nhận cả hai anh em đã ra đình, biết đứa nào chết, hoặc cố ý bỏ một người. Giữ đúng thì/ý “tưởng... đi cùng nhau”.
+- CS6-c là suy luận từ giấy và dư âm đã được phép tại đầu màn 6. Không thêm “ở đây”, không ghim chỗ trốn vào bến, không nối montage thành hai nơi cùng tầm nhìn, không buộc tội người anh hoặc người lớn.
+- CS1 không đổi câu hỏi thành lời xác nhận đã thấy ma. CS4 không nối một hướng cụ thể hoặc bật arrow để giải đường vòng. CS7 cố ý không có câu nêu quan hệ em/anh hay tên; quyền ghép tên vẫn ở người chơi.
+- CS8 chỉ là cổng đã mở, không phải kết thúc. Không dùng lời đáp của trẻ hoặc dòng kết cũ ở đây dù những câu ấy vốn đã được duyệt cho exit gameplay.
+- Bốn board im lặng không được lấp bằng whispers/lyrics có tên hoặc sự tích mới. Nội dung actual VO/caption SFX, giao diện nguồn nói và data shape đều cần review/owner đúng phạm vi sau này.
+- Tất cả thời gian đọc là giả thuyết biên tập; không hẹn timings đo hoặc voice/video đã có. Bỏ qua/mute/replay không chặn quest, không auto-queue từ save cũ và không cấp nội dung màn tương lai.
+
+## Phản hồi C1 trong v2 — bốn trường hợp nội dung
+
+Delta duy nhất về literal: `Phải có lối khác.` → `Tường sập rồi.`; subtitle giữ cùng nghĩa với tiền tố `[An nghĩ]`. Câu mới mô tả bức tường sập đã có trong baseline, không mô tả mức biết đường của An. Không thêm điều kiện/field/API hoặc sửa cơ chế để làm câu đúng. Sáu lượt lời và bốn board im lặng vẫn như số lượng v1.
+
+| Trường hợp đã được CAM-01 hỗ trợ | Cách C1 được xử lý bằng nội dung, không đổi cơ chế |
+| --- | --- |
+| Chưa biết lối vòng | Bức tường sập là trạng thái thật; câu không tiết lộ lối/cửa/chốt đúng hoặc lời giải tuyến. |
+| Early exploration, đã thấy/tìm tuyến trước unlock | Tường vẫn sập; câu không bắt An quên tuyến đã thấy hoặc nói còn phải tìm một lối chưa biết. Không thêm phản ứng “lần đầu”. |
+| Đã mở shortcut hoặc đã đạt đích hợp lệ | Có đường đi không phủ định bức tường sập; câu không đòi một đường thứ hai, đóng/reset shortcut, quay lại hoặc làm thao tác thừa. |
+| Replay sau hoàn tất | Chỉ nhắc dấu đổ nát vốn còn trong thế giới, không giao lại nhiệm vụ tìm đường hoặc kéo lùi tiến trình. Không sửa thế giới để khớp một câu cũ. |
+
+Đây là phản hồi thiết kế với C1 để `09` chốt vòng 2, không phải kết quả kiểm runtime/ảnh. Tất cả literal CS1, CS6-a/b/c, CS8 và nguyên bốn board im lặng CS2/CS3/CS5/CS7 giữ byte-exact; nhịp, facts, skip/replay/mute và ranh giới tiết lộ khác không đổi.
+
+## Bàn giao hiện tại
+
+Chỉ bản đề xuất tám cueboard để Root chuyển `09` rồi Claude PRE riêng; chưa content write, audio/video asset, triển khai UI hoặc chứng nhận kỹ thuật. Không tự gọi `09` để bảo toàn slot trong freeze4. Bản nền và NAR-02B phải giữ nguyên; mọi thay đổi literal sau phản biện phải đối chiếu lại trước PRE/sản xuất. Dừng tại proposal này.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/reviews/ma-giau-lac/narrative-debate-mgl-cs-text-01.md SHA256 548bdce3de0ed6a289d87882ccf08afd567e3038ff4c9826ffab5f9433c14db5
+# Phản biện 01 ↔ 09 — MGL-CS-TEXT-01
+
+- **Ngày:** 2026-11-30. Người phản biện `09`, UUID vai trò `01a22810-4b16-7a04-9c14-9d70e5040009`.
+- **Phạm vi:** Sáu literal VO/subtitle trên tám cueboard trong `/tmp/mgl-cs-text01-outline-v1.md`, SHA256 `65524fcf91f26116c314b8a840d861ccb8b37238944f07ef0b1971577f9c4ab3`. Chỉ kiểm nội dung/giới hạn tiết lộ/logic trạng thái; không thêm lời thay tác giả.
+- **Nguồn có quyền:** Worktree `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`. Chỉ tạo biên bản theo lease `09`; không ghi thư mục chính, proposal, spec, source, test/config hoặc asset.
+- **Nền đã đọc và kiểm hash:** cutscene spec `aea8127dfaad5bebebb29d8d0834685576ce9d2b6e7d51e35e79766de3df7cff`; CAM-01 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`; truyện `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`; NAR-02B `content/narrative.ts` `086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962`.
+- **Quy trình:** Vòng 1 trong tối đa 2 vòng, bàn giao về Root để chuyển tác giả. Không gọi Claude, tests, browser hoặc reviewer khác; giữ SOURCE FREEZE 4. Kết luận nội dung không thay Claude PRE, QA, P1 runtime/campaign intro hoặc Gate.
+- **Kết luận mới nhất:** Vòng 2 `READY_FOR_CLAUDE` cho v2 SHA256 `84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102`; giữ nguyên CHALLENGE v1 bên dưới làm lịch sử. Source authority hiện tại đã chuyển thành `LIMITED_THAW_CAM03A_PURE_FOUNDATION_ONLY`, không coi trạng thái freeze4 ở vòng 1 là lệnh bất biến hoặc là xung đột mới. Phạm vi `09` vẫn chỉ biên bản này.
+
+## Vòng 1 — CHALLENGE
+
+### Các phần được chấp nhận ở v1
+
+| Cue/board | Đối chiếu với nền | Kết quả |
+| --- | --- | --- |
+| CS1 `cs-text-01-a` | “Ai còn ở trong xóm thế này?” là câu hỏi trước dấu hiệu có người/tiếng trẻ, không khẳng định đã thấy ma hoặc biết tên/tai nạn. Không chỉ hướng actor ẩn. | Chấp nhận. |
+| CS2/CS3/CS5/CS7 im lặng | Không nhồi lời đọc giấy, quan hệ anh/em hoặc cảnh báo săn giả. Proposal nêu rõ đây vẫn là cảnh 3D theo spec, không chữ “im lặng”, bảng placeholder, khung đen hoặc chờ đủ giây. CS2 không nhận tutorial credit; CS7 không giải tên. | Chấp nhận quyết định im lặng có chủ đích; chất lượng hình/âm vẫn cần nghiệm thu thật sau này. |
+| CS6-a | “Đưa mọi người ra đình trước đã.” chuyển đạt đúng việc người lớn lo đưa người ra đình. Nhãn `[Ký ức]`, phần mô tả quá khứ và cùng một người lớn vô danh ngăn hiểu đây là nhiệm vụ đưa dân ở hiện tại. | Chấp nhận trong phạm vi dư âm đã được spec cho phép. Không phải thêm NPC hoặc nhân chứng mới. |
+| CS6-b | “Tưởng hai anh em nó đi cùng nhau rồi...” giữ đây là điều người lớn từng tưởng, không chứng nhận hai em đã tới đình, biết địa điểm chết hoặc cố ý bỏ người em. A/B cùng nguồn vô danh, không dựng đối thoại nhiều nhân chứng. | Chấp nhận. Không cần thêm lời biện hộ hoặc tình tiết để giải thích. |
+| CS6-c | “Còn em... vẫn trốn, vẫn chờ người tìm.” là An nối giấy giếng/quan hệ em với dư âm khi đã đủ ba giấy và mở nhiệm vụ bến. Không họ/tên thật, không “ở đây”, không ghim chỗ trốn vào bến hoặc dựng liên hệ nhìn xuyên nhà/đình. | Chấp nhận. Không chọn hộ đáp án hoặc tạo vật chứng thứ tư. |
+| CS8 `cs-text-08-a` | “Cổng mở rồi.” theo sau resolved và hậu quả gameplay đã mở cổng, không tuyên bố An đã ra khỏi xóm. Câu đáp cuối/màn kết vẫn dành cho player qua trigger thật. | Chấp nhận. |
+
+Nhãn `[An nghĩ]` và `[Ký ức]` có tác dụng phân biệt nội tâm với nguồn quá khứ khi tắt âm; đề xuất không thu đọc nhãn thành VO. Các chuỗi ngắn, không có khối kể dài hoặc chữ đáp án. Phần thời gian đọc/voice mới chỉ là ước lượng, proposal không nhận là đã đo hoặc dùng để khóa skip. Không cần mở rộng task sang diễn viên, accent, phiên âm hoặc xử lý âm thanh.
+
+### C1 — CHALLENGE bắt buộc: CS4 mặc định người chơi chưa biết đường dù có thể đã tìm được tuyến hợp lệ
+
+**Vị trí:** Cueboard 4, `cs-text-04-a`: VO “Phải có lối khác.” và subtitle `[An nghĩ] Phải có lối khác.`; trigger sau mở nhiệm vụ ngõ và quy tắc replay hiện tại.
+
+**Tình huống có căn cứ từ baseline:** CAM-01 cho phép khám phá địa hình trước nhiệm vụ, mở shortcut từ phía tới và công nhận tuyến hợp lệ tương đương. Cutscene spec giữ trạng thái thế giới thật, mở CS4 sau mission unlock và cho replay. Vì vậy người chơi có thể đã tìm ra lối tới hiên/đã mở shortcut trước khi CS4 được trình bày, hoặc yêu cầu replay sau khi nhiệm vụ tìm đường đã xong. Lúc đó câu nội tâm hiện tại “Phải có lối khác.” lại đặt An vào trạng thái còn phải tìm một lời giải đã biết. Proposal chưa có giới hạn/ngữ cảnh làm câu ấy đúng cho các trường hợp này.
+
+Câu “không gắn completion/shortcut với việc phát câu” bảo vệ cơ chế nhưng chưa khắc phục nội dung mâu thuẫn. Đây là lỗi logic trạng thái của literal ở một biến thể được hỗ trợ, không chỉ là sở thích chọn từ; không phải khẳng định đã tái hiện một lỗi runtime.
+
+**Tiêu chí đóng cho vòng 2:**
+
+- Tác giả bỏ câu, hoặc thay bằng câu ngắn mô tả/nhận xét vẫn đúng khi lối vòng chưa biết, đã tìm được tuyến hợp lệ/shortcut, hoặc replay sau hoàn tất. Không cung cấp hướng/cửa đúng hoặc lời giải trọn tuyến. `09` không tự viết literal thay thế trong biên bản này.
+- Nếu chọn điều kiện ngữ nghĩa riêng cho lời nói, phải nêu rõ cách giữ replay/đường đã kiếm nhất quán ở mức nội dung, không tự thêm field/API hoặc ép một thao tác gameplay mới chỉ để làm câu thoại đúng. Phần cơ chế phải đi đúng PRE của owner sau này.
+- Bản sửa không reset/đóng đường, ép đi tìm một lối thứ hai, bắt quay lại nghe, giữ Q, mở chốt hoặc làm lại đường đã đạt. Completion tương đương/skip tức thì và trạng thái thật giữ nguyên.
+- Kiểm nội dung trên bốn trường hợp thiết kế: chưa biết lối; đã khám phá tuyến trước unlock; đã mở shortcut/đạt đích hợp lệ; replay sau hoàn tất. Câu phát ra phải còn đúng, hoặc được bỏ theo quy tắc nội dung đã chốt. Chưa cần source, test hoặc asset ở vòng này.
+
+### Kết luận và ranh giới
+
+**`CHALLENGE` cho đúng v1 hash `65524fcf…7f9c4ab3`, chỉ còn C1 cần tác giả xử lý trước `READY_FOR_CLAUDE`.** Sáu literal đã được xét; không phát hiện lỗi bắt buộc khác cần đổi sự thật, thêm nhân vật hoặc thêm lời giảng. Không mở rộng câu hỏi CS6 thành cuộc điều tra thủ phạm hoặc yêu cầu giải tên ngay tại bến.
+
+Root có thể chuyển C1 cho `01`; vòng 2 chỉ cần bản sửa có hash và phản hồi C1, rồi `09` kiểm dứt điểm trong giới hạn hai vòng. Biên bản này không tự sửa bất kỳ literal nào và không cho viết content/thu voice.
+
+## Kiểm chứng và bàn giao vòng 1
+
+- Đã đọc proposal, các phần nền liên quan và toàn `content/narrative.ts`; lệnh đọc/hash Exit `0`. Hash đầu vào/baseline/NAR-02B khớp các giá trị trên. Source authority ghi runtime root worktree và SOURCE FREEZE 4; không coi QA 10/10 hoặc việc đọc tài liệu là thaw/Gate PASS.
+- Lease `09` và việc tệp báo cáo chưa tồn tại được đọc lại ngay trước tạo. Chỉ tạo biên bản này; không source/spec/proposal/test/config/asset, không Claude/browser/tests hoặc ảnh được chạy/ghi trong tác vụ.
+- Bàn giao CHALLENGE + hash biên bản về Root rồi dừng; Root điều phối tác giả/vòng 2. Không tự mở một luồng sản xuất hoặc review thứ ba.
+
+## Vòng 2 — READY_FOR_CLAUDE
+
+### Đầu vào và tính nguyên vẹn
+
+- Đã đọc toàn v2 `/tmp/mgl-cs-text01-outline-v2.md`, SHA256 `84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102`, cùng diff trực tiếp từ v1 `65524fcf91f26116c314b8a840d861ccb8b37238944f07ef0b1971577f9c4ab3`.
+- Đọc lại biên bản trước ghi; SHA256 đúng `5a902ffe16f2e8a9f72a6aa542fdd149cdbd7fa60503a6575c658bad209a85cf`, khớp lần ghi trước của `09`, không phát hiện writer khác thay đổi. Lease `09` và source authority hiện hành được đọc lại.
+- V2 chỉ đổi literal CS4 cùng phần giải thích/closure liên quan C1 và metadata phiên bản. Không thêm sự thật, nhân vật, câu ghép tên, API/field hoặc cơ chế reset.
+
+### C1 đã đóng bằng câu mô tả trạng thái tường có thật
+
+`cs-text-04-a` đổi VO từ “Phải có lối khác.” sang **“Tường sập rồi.”**, subtitle **`[An nghĩ] Tường sập rồi.`**. Đây là câu nhận xét bức tường sập sẵn có trong CAM-01/cutscene spec, không còn đặt An vào trạng thái chưa biết tuyến. Tác giả còn nêu rõ không phải tường vừa sập hoặc sự kiện sập mới trong phim.
+
+| Trường hợp đã yêu cầu ở C1 | Đối chiếu v2 | Quyết định |
+| --- | --- | --- |
+| Chưa biết tuyến vòng | Tường sập là trở ngại thật; câu không chỉ lối/cửa/chốt hoặc tiết lộ tuyến giải. | Đóng. |
+| Đã khám phá tuyến trước unlock | Biết đường vòng không làm tường sập biến mất; câu không khẳng định đây là lần đầu thấy hoặc An chưa biết lối. | Đóng. |
+| Đã mở shortcut/đã đến đích hợp lệ | Câu không giao việc tìm lối thứ hai; proposal giữ completion tương đương, không reset/đóng đường hoặc ép Q/chốt/quay lại nghe. | Đóng. |
+| Replay sau hoàn tất | Tường đổ vẫn là trạng thái thế giới thật; câu không kéo lùi nhận thức/tiến trình hoặc đòi dựng lại trở ngại đã giải. | Đóng. |
+
+Không còn lỗi logic trạng thái của C1. Câu ba từ kiệm lời, mô tả điều được thấy mà không giải đường hoặc tên. Không cần thêm biến thể lời, điều kiện dữ liệu hoặc thao tác để làm câu đúng. Không còn bất đồng văn phong cần Root chốt hoặc một vòng thứ ba.
+
+### Đối chiếu byte các phần đã chấp nhận
+
+Đã so sánh trực tiếp byte UTF-8 của các section/cue giữa hai tệp proposal, không chỉ dựa vào lời bàn giao tác giả:
+
+- Toàn cueboard CS1, CS2, CS3, CS5, CS6, CS7 và CS8 giữ byte-exact.
+- Các dòng literal/subtitle `cs-text-01-a`, `cs-text-06-a`, `cs-text-06-b`, `cs-text-06-c`, `cs-text-08-a` đều giữ byte-exact.
+- Do toàn section CS2/CS3/CS5/CS7 không đổi, cả bốn board im lặng giữ nguyên quyết định nội dung và giới hạn; không được lấp bằng lời thì thầm/placeholder mới.
+
+Vì vậy các kết luận chấp nhận ở vòng 1 tiếp tục áp dụng: CS6 vẫn cùng một nguồn người lớn vô danh trong ký ức, chỉ là điều người lớn tưởng chứ không chứng nhận hai em tới đình; suy luận An không ghim nơi trốn vào bến hoặc lộ tên; CS8 chỉ xác nhận cổng mở và chưa ending. Nhãn nguồn nói/muted, skip/replay và giới hạn không gate giữ nguyên.
+
+### Kết luận cuối và bàn giao
+
+**`READY_FOR_CLAUDE` cho đúng MGL-CS-TEXT-01 v2 SHA256 `84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102`.** C1 là điểm bắt buộc duy nhất của vòng 1 và đã đóng; không mở vòng 3. Root có thể gửi đúng v2 cùng biên bản này sang Claude PRE riêng cho nội dung literal.
+
+Đây chưa phải Claude `PASS`, cho phép viết content/thu voice hoặc nghiệm thu runtime/intros/Gate. Không tự đổi các literal còn lại hoặc chính sách kỹ thuật khi chuyển bước.
+
+- Lệnh đọc/hash/diff bằng công cụ đọc tài liệu và so sánh byte Exit `0`; đây không phải unit/E2E/runtime test. Không chạy tests, browser, Claude, audio/asset hoặc ảnh.
+- Cutscene spec vẫn `aea8127d…e3df7cff`, CAM-01 `91d6ac9c…8c3a6c03`, truyện `27c69348…ee82a8a6`, NAR-02B `086fe593…0bb1962`; các hash đầy đủ đầu báo cáo được kiểm lại, không đổi.
+- Authority mới `LIMITED_THAW_CAM03A_PURE_FOUNDATION_ONLY` là chỉ đạo Root cho phạm vi owner tương ứng, không phải xung đột hoặc quyền `09` sửa runtime. Chỉ bổ sung trạng thái/vòng 2 vào biên bản này, giữ CHALLENGE v1 và lịch sử freeze4 nguyên văn.
+- Bàn giao kết luận và hash biên bản về Root rồi dừng; không tự gọi tác giả/Claude hoặc mở công việc sản xuất.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/AGENTS.md SHA256 e36d28089c3300deaf19ff0c55a7d8cac6649420fd38542a4b7cc448255a9b25
+# Hệ thống Đa Agent Chặt chẽ: 1 Điều phối + 5 Lead Nòng cốt + 3 Chuyên gia Kiểm định
+
+## 1. Mục tiêu Sản phẩm Hiện tại
+
+Sản phẩm duy nhất đang phát triển là **MA GIẤU — LẠC** (`0.1.0`, App ID `vn.magiau.lac`): game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh xóm quê Việt Nam cổ xưa bỏ hoang, **ma mị, rùng rợn** (nhà cột cao bê tông cũ mốc nứt nẻ đặt trên đế đá loe, mái dốc xà lộ tối màu xiêu vẹo, cổng tre mục, xe kéo gỗ gãy, đèn dầu/nến bàn thờ leo lét) — **ĐÃ loại bỏ hoàn toàn** định hướng "nhà tranh vách đất bùn trát rơm nghèo khổ" trước đây (chính thức đổi hướng theo yêu cầu người dùng 2026-11-30: "bỏ nhà tranh vách đất đi và đập hết đi làm lại từ đầu sao cho ma mị"), render theo phong cách **3D toon / graphic-novel kinh dị** (viền mực đen toàn cảnh, cel-shading phẳng, đèn pin là nguồn sáng chính, sepia→đen), chơi ngoại tuyến 100% trên Windows x64.
+
+- **Tài liệu gốc bắt buộc đọc:**
+  1. [docs/README.md](docs/README.md) — Chỉ mục toàn bộ tài liệu dự án
+  2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Kiến trúc phân lớp & hằng số vật lý/công bằng bất biến
+  3. [docs/QUALITY-GATES.md](docs/QUALITY-GATES.md) — 4 Cổng Mốc kiểm duyệt (`Gate 1` → `Gate 4`) & tiêu chí chặn `P0`/`P1`
+  4. [docs/superpowers/specs/2026-11-29-ma-giau-lac-design.md](docs/superpowers/specs/2026-11-29-ma-giau-lac-design.md) & [docs/superpowers/plans/2026-11-29-ma-giau-lac.md](docs/superpowers/plans/2026-11-29-ma-giau-lac.md)
+- **Không gian mã nguồn & công cụ:** Toàn bộ mã runtime đặt độc lập tại `src/ma-giau-lac/`, kiểm tra bằng `tsconfig.ma-giau-lac.json`, `vitest.ma-giau-lac.config.ts`, `playwright.ma-giau-lac.config.ts`. Đầu ra phát hành đặt tại `release/ma-giau-lac/0.1.0/`.
+
+## 2. Cơ cấu Đội ngũ & Phạm vi Độc quyền (`Single-Writer Leases`)
+
+Giữ nguyên UUID của `00 Coordinator` và 5 Lead nòng cốt (`01`–`05`), đồng thời bổ sung 3 Agent chuyên gia (`06`–`08`) để khóa chặt âm thanh ngoại tuyến, kiểm toán hình học/công bằng và kiểm duyệt độc lập từng mốc:
+
+| Mã | Vai trò | Hồ sơ quy chuẩn | Phạm vi được phép ghi (Không chồng chéo) |
+| --- | --- | --- | --- |
+| `00` | Chief Coordinator & Release Governor | `docs/agents/00-coordinator.md` | `AGENTS.md`, `TEAM.md`, `ORCHESTRATION.md`, `agents.json`, `docs/*.md`, `docs/coordination/**`, `docs/agents/**` |
+| `01` | Narrative, Folklore & Level Lead | `docs/agents/01-game-designer.md` | `src/ma-giau-lac/content/**`, `docs/superpowers/**` |
+| `02` | Gameplay Systems, State & Ghost AI Lead | `docs/agents/02-gameplay-developer.md` | `src/ma-giau-lac/contracts.ts`, `src/ma-giau-lac/main.ts`, `src/ma-giau-lac/core/**` |
+| `03` | 3D Environment & Physical Doors Lead | `docs/agents/03-3d-artist.md` | `src/ma-giau-lac/world/**` |
+| `04` | 3D Viewmodel & Accessible UI Lead | `docs/agents/04-ui-developer.md` | `src/ma-giau-lac/flashlight/**`, `src/ma-giau-lac/ui/**` |
+| `05` | QA, Playthrough & Release Verifier | `docs/agents/05-qa-tester.md` | `tests/e2e/ma-giau-lac/**`, `docs/qa/ma-giau-lac/**` |
+| `06` | Soundscape & Offline Audio Specialist | `docs/agents/06-audio-specialist.md` | `src/ma-giau-lac/audio/**`, `public/ma-giau-lac/audio/**` |
+| `07` | Spatial Geometry & Fairness Auditor *(Read-only)* | `docs/agents/07-spatial-fairness-auditor.md` | Chỉ ghi báo cáo kiểm toán `docs/reviews/ma-giau-lac/spatial-audit-*.md` |
+| `08` | Independent Milestone Gate Reviewer *(Read-only)* | `docs/agents/08-gate-reviewer.md` | Chỉ ghi biên bản cổng mốc `docs/reviews/ma-giau-lac/milestone-*-review.md` |
+| `09` | Narrative Critic & Devil's Advocate *(Read-only)* | `docs/agents/09-narrative-critic.md` | Chỉ ghi biên bản phản biện cốt truyện `docs/reviews/ma-giau-lac/narrative-debate-*.md` |
+| `Root` | Platform, Packaging & Build Owner | `TEAM.md` | `package.json`, `package-lock.json`, `index.html`, `vite.config.ts`, `*.config.ts`, `tsconfig*.json`, `electron/**`, `scripts/**`, `build/**`, `dist/**`, `release/ma-giau-lac/**`, `.claude/agents/**` |
+
+Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents/mgl-*.md` để gọi trực tiếp khi kiểm tra hoặc triển khai theo từng mảng.
+
+## 3. Quy tắc Kỹ thuật & Phối hợp Bắt buộc
+
+1. **Một người ghi mỗi tệp (`One Writer Per File`):** Đối chiếu `docs/coordination/LEASES.json` trước mọi thao tác ghi. Không tự ý sửa vùng của Agent khác khi chưa được `00` chuyển lease tường minh.
+   - **Bắt buộc chống ghi đè đồng thời ngoài tầm kiểm soát (bài học sự cố 2026-11-30):** nhiều phiên Claude Code có thể cùng mở trên cùng một thư mục dự án song song mà hệ thống lease tĩnh này KHÔNG tự phát hiện được. Trước khi bắt đầu sửa một tệp đã lease, agent phải `Read` lại tệp đó NGAY TRƯỚC khi ghi (không dùng bản đã đọc từ đầu phiên nếu phiên kéo dài nhiều phút). Sau khi hoàn tất một tác vụ ghi kéo dài (> ~2 phút hoặc > 5 lượt sửa), agent PHẢI kiểm tra lại `git diff`/thời gian sửa đổi của tệp đó xem có bị ai khác ghi đè trong lúc mình đang làm hay không, trước khi báo cáo hoàn tất.
+   - Nếu phát hiện tệp đã đổi nội dung theo hướng mình không kiểm soát (vật liệu/kiến trúc/giá trị số khác lạ không phải do mình vừa sửa): **TUYỆT ĐỐI không tự ý ghi đè hay âm thầm revert** — dừng lại, báo cáo rõ nội dung xung đột cho điều phối/người dùng quyết định trước khi tiếp tục (xem cách Agent 03 xử lý đúng sự cố ghi đè `world/index.ts` ngày 2026-11-30 làm mẫu).
+   - **Nguyên tắc chung (áp dụng cho MỌI thay đổi xuyên lease, không riêng ví dụ nào):** khi một thay đổi động tới bất kỳ kiểu/hàm/hằng số dùng chung (ví dụ `DoorId`, `InteractionTarget`, tên object 3D mà agent khác tra cứu theo chuỗi, key trong `SaveData`...), agent phải tự `grep` toàn bộ `src/ma-giau-lac/**` (và `tests/**`) để liệt kê HẾT nơi tiêu thụ trước khi coi là xong — không chỉ tự tin vì tệp mình sở hữu đã xanh. Người điều phối (`00`) CHỈ ĐỊNH THỨ TỰ tường minh cho từng Agent liên quan (ai sửa hợp đồng gốc trước, ai cập nhật nơi tiêu thụ sau) thay vì chạy song song không kiểm soát, để tránh trạng thái biên dịch lỗi kéo dài hoặc hai bên tự đoán sai ý nhau. (Ví dụ đã xảy ra: sửa `DoorId` trong `contracts.ts` kéo theo `world/**`.)
+   - **Tự kiểm tra trước khi báo cáo hoàn tất (Self-Verification — áp dụng cho MỌI loại việc, không chỉ xung đột ghi tệp):** không được coi một việc là "xong" chỉ vì `typecheck`/`test` của riêng phạm vi mình xanh. Trước khi gửi báo cáo hoàn tất, agent phải tự đặt câu hỏi "lỗi cơ bản nào người dùng sẽ thấy ngay khi mở game lên mà mình chưa tự kiểm?" và chủ động kiểm tra, cụ thể:
+     - Thay đổi hình học/bố cục 3D: tự rà soát toạ độ các object mới/vừa dời có `Box3`/AABB chồng lấn bất hợp lý với object khác không (ví dụ cột chồng lên ghế) — đừng để người dùng tự chụp ảnh rồi phát hiện ra.
+     - Thay đổi hợp đồng dùng chung: chạy `npm run typecheck`/`npm test` ở **toàn bộ project**, không chỉ tệp mình sửa, trước khi báo cáo Exit 0.
+     - Thay đổi liên quan hiển thị/game thật: nếu có thể, tự chạy thử (chụp ảnh gameplay thật qua `scripts/capture-worlds.mjs` hoặc tương đương) thay vì chỉ suy luận từ số liệu, để bắt lỗi "cơ bản" sớm nhất có thể thay vì để lộ ra ở vòng phản hồi sau với người dùng.
+2. **Tuân thủ cứng các bất biến trong `docs/ARCHITECTURE.md`:**
+   - Khóa lưu duy nhất `ma-giau-lac-save-v1`; không bao giờ nhận save ngoại lai.
+   - Cửa 3D xoay bản lề thật `0°` / `18°` (`Q`-peek `~0.25 m`) / `90°` (`E` hủy `Q` mở thẳng `90°`; `Q` bị bỏ qua khi cửa đang mở), đồng bộ tuyệt đối giữa mesh, `Box3` collider và `occluders`.
+   - Thực thể trốn tìm chỉ đổi chỗ khi cả 4 điểm mẫu bị che kín và nằm ngoài frustum + `12°`; bị nhìn thì dừng tối đa `2 s` rồi lùi bộ `≤ 0.8 m/s`; cảnh báo săn `≥ 5 m` và tối thiểu `3 s` trước khi bắt ở `≤ 1.1 m` khi khuất tầm nhìn.
+   - Giải phóng sạch 100% `BufferGeometry`, `Material`, `Texture`, `AudioContext` và `EventListener` trong `dispose()` / `stop()`.
+   - Offline tuyệt đối dưới `file://`, không gọi mạng ngoài ở runtime, không viết comment thừa trong code.
+   - **Phong cách hình ảnh: 3D toon / graphic-novel kinh dị — mô hình 3D thật nhưng render giống trang truyện tranh/webtoon vẽ tay: viền mực đen dày bao quanh MỌI vật thể, cel-shading phẳng từng mảng (không gradient mượt), tương phản sáng/tối cực mạnh (chiaroscuro), đèn pin là nguồn sáng chính, bảng màu nâu/sepia ở vùng sáng → gần đen tuyền ở vùng tối. Nghiệm thu bằng ẢNH CHỤP gameplay thực tế, không phải grep. Xem Mục 4 (đã cập nhật 2026-11-30, thay thế định hướng PBR-mềm trước đây).**
+3. **Bàn giao bằng bằng chứng thật (`docs/coordination/HANDOFF-TEMPLATE.md`):**
+   - Mọi báo cáo hoàn tất phải kèm lệnh đã chạy thực tế (`npm run typecheck`, `npm test`, `check-ui.mjs`, `test:e2e`) với Exit `0`.
+   - Không qua mốc mới nếu `07` (cho Gate 2–3), `05` (QA) và `08` (Gate Reviewer độc lập) chưa xác nhận sạch lỗi `P0`/`P1` theo `docs/QUALITY-GATES.md`.
+   - Trong cửa sổ `SOURCE FREEZE` (E2E hành trình hoặc đóng gói Windows), mọi nhóm ngừng sửa mã nguồn để bảo toàn hiệu lực bằng chứng kiểm thử.
+
+### Claude review trước khi làm từng phần của spec
+
+- Trước khi giao việc hoặc bắt đầu một phần, agent phụ trách phải gửi **đúng phần sắp làm** cho một phiên Claude độc lập: tên mục hoặc Task ID, yêu cầu, cách làm dự kiến, ràng buộc và tiêu chí nghiệm thu. Nếu đang soạn spec mới, gửi dàn ý của phần đó trước khi viết chi tiết. Riêng phần **cốt truyện chính / manh mối / câu đố bài vị** (không áp dụng cho text HUD nhỏ), `01` (Tác giả) và `09` (Phản biện cốt truyện) tranh biện **tối đa 2 vòng** đến khi `09` chấm `READY_FOR_CLAUDE` (sau vòng 2 nếu chỉ còn khác biệt gu văn phong thì `00` hoặc người dùng chốt) rồi mới gửi Claude duyệt. Review toàn bộ spec hoặc review phần trước không thay cho bước này.
+- Gửi nội dung trên qua stdin cho `claude -p --tools "" --strict-mcp-config --disable-slash-commands` để Claude chỉ nhận xét, không sửa tệp. Yêu cầu Claude chỉ ra điểm mơ hồ, rủi ro, tiêu chí còn thiếu và kết luận `PASS` hoặc `BLOCKED` cho đúng phần đó.
+- Chỉ triển khai khi Claude trả `PASS` cho bản hiện tại. Nếu `BLOCKED`, sửa đề xuất và gửi lại; nếu không gọi được Claude hoặc không có kết luận rõ, dừng phần đó và báo người dùng, không tự duyệt. Nếu đổi phạm vi, cách làm hoặc tiêu chí đã duyệt, phải gửi lại trước khi tiếp tục.
+- `00` ghi mục đã review, kết luận thực tế và góp ý đã xử lý vào `docs/coordination/TASK-LEDGER.md` trước khi giao triển khai. Bước này không thay thế QA và review cuối mốc.
+
+### Tự động triển khai sau khi Claude duyệt
+
+- **Claude trả `PASS` cho đúng phần và phiên bản hiện tại thì agent phải tự động làm tiếp, không hỏi lại người dùng có muốn triển khai hay tiếp tục không.** `00` ghi kết quả review, giao đúng chủ sở hữu lease; agent triển khai, chạy kiểm tra, sửa lỗi và bàn giao bằng bằng chứng thật. Không dừng công việc chỉ để báo đã có `PASS` hoặc chờ thêm một câu xác nhận.
+- Sau khi hoàn tất một phần, tự tiếp tục phần kế tiếp trong phạm vi công việc người dùng đã giao. Nếu còn phụ thuộc hoặc Gate chưa đạt, chủ động hoàn thành phần còn thiếu và thực hiện review/QA cần thiết theo đúng thứ tự; không coi Claude `PASS` là thay thế chữ ký Gate, kiểm thử hoặc quyền ghi tệp.
+- Các lựa chọn triển khai thông thường và vòng sửa → review lại → kiểm tra được thực hiện tự động. Chỉ hỏi người dùng khi có vướng mắc thực sự cần quyết định của họ theo các quy tắc hiện hành, chẳng hạn xung đột ghi đè chưa được phân xử hoặc thông tin bắt buộc không thể tự xác minh; phải nêu rõ điểm đang chặn, không hỏi xác nhận chung chung.
+
+### Vòng chất lượng hình ảnh bắt buộc cho từng phần
+
+- **Chỉ đạo người dùng ngày 2026-11-30: “chụp ảnh bạn tự review không cần Claude review ảnh”.** Agent chụp gameplay thật và tự xem, đánh giá, sửa rồi chụp lại; **không gửi ảnh cho Claude**. Claude tiếp tục review độc lập đề xuất/mã theo quy trình trước triển khai. Quy tắc này thay yêu cầu Claude review ảnh trước đây và được giữ đến khi người dùng đổi chỉ đạo; không hỏi lại giữa các bước.
+- Với mỗi phần cảnh/model, `00` giao phạm vi nhỏ, rõ ràng cho đúng chủ sở hữu: ví dụ cổng tre/xe kéo, nhà/cột/mái, nội thất/bàn thờ, môi trường/ánh sáng hoặc tay/đèn pin. Thực hiện liên tục từng phần theo phụ thuộc.
+- Sau mỗi phần và mỗi lần sửa ảnh hưởng hiển thị, chụp **gameplay MA GIẤU — LẠC đang chạy thật** bằng pipeline render, hậu kỳ, camera và đèn pin của game. Chụp tổng thể ở tầm mắt người chơi và cận/góc khác đủ để thấy phần vừa làm; không dùng ảnh game cũ, mockup hoặc render riêng với ánh sáng khác để thay bằng chứng. Chụp bộ nghiệm thu khi nguồn ổn định, reload bản mới và kiểm hash trước/sau.
+- Agent phải **mở và xem nội dung ảnh**, đánh giá hình khối/tỷ lệ, mốc nứt/sờn cũ, tiếp xúc/chồng lấn nhìn thấy, bố cục/lối đi, không khí ma mị và phong cách **viền mực toàn cảnh, cel-shading phẳng, chiaroscuro, đèn pin chủ đạo, sepia→đen**. Ghi rõ ảnh/góc, lỗi/mức độ và tiêu chí sửa; không dùng grep shader hoặc tests xanh để kết luận hình ảnh đạt.
+- Nếu chưa đạt, tự chuyển lỗi về đúng người viết, sửa → kiểm tra liên quan → chụp lại → tự review ảnh mới, lặp đến khi đạt tiêu chí của phần. Sau đó tự làm phần tiếp theo đã được giao. Không sửa ảnh để che lỗi, hạ tiêu chí hoặc coi một phần đạt là toàn cảnh/toàn game đã đạt.
+- Lưu ảnh, phiên bản/hash nguồn và ảnh, ghi chú tự review cùng kết quả kiểm tra vào hồ sơ QA/điều phối theo lease; lưu prompt/phản hồi Claude cho phần đề xuất/mã riêng và không gắn nhãn Claude visual PASS. Nếu nguồn đổi, xác minh lại trước khi dùng kết luận.
+- Review ảnh của agent bổ sung cho QA/kiểm toán/Gate, không tự thay chữ ký nghiệm thu mốc theo `docs/QUALITY-GATES.md`.
+
+## 4. Phong cách Hình ảnh Bắt buộc (3D Toon / Graphic-Novel Kinh dị — Cập nhật 2026-11-30)
+
+> **Bất biến nghệ thuật, ngang hàng các bất biến ở Mục 3. Thay thế hoàn toàn định hướng "PBR mềm + viền chỉ nhân vật" cũ, theo yêu cầu đổi hướng chính thức của người dùng ngày 2026-11-30.** Mô hình 3D vẫn dựng thật (hình học, ánh sáng thật trong scene three.js), nhưng lớp hiển thị cuối (render/post-process) phải cho cảm giác như một trang truyện tranh/webtoon kinh dị vẽ tay: **viền mực đen dày bao quanh MỌI vật thể** (môi trường lẫn nhân vật/đồ vật, không còn giới hạn chỉ nhân vật/vật chính), **cel-shading phẳng từng mảng** (không gradient mượt kiểu PBR liên tục), **tương phản sáng/tối cực mạnh (chiaroscuro)**, **đèn pin là nguồn sáng chính** dẫn dắt tầm nhìn, **bảng màu nâu/sepia ở vùng sáng → gần đen tuyền ở vùng tối**. Chỉ đổi lớp hiển thị; không đụng gameplay, cơ chế cửa 3D (góc bản lề/collider/occluder), cơ chế đèn pin (pin/sạc), save `ma-giau-lac-save-v1`, hay quy tắc dispose.
+
+1. **Viền mực (ink outline) TOÀN CẢNH:** mọi vật thể trong cảnh đều có viền đen dày, rõ nét — không còn giới hạn chỉ nhân vật/vật thể tương tác như quy định cũ. Có thể mở rộng từ pass edge-detection (normal + depth) đã có trong `main.ts`, nhưng phải tăng độ dày/độ tương phản viền và áp cho toàn bộ hình học trong cảnh.
+2. **Cel-shading phẳng từng mảng:** lượng tử hoá độ sáng vật liệu thành các bậc sáng-tối rời rạc (ví dụ 2–4 bậc rõ rệt) thay vì gradient mượt liên tục. Có thể giữ hình học/bóng đổ thật của three.js nhưng thêm bước lượng tử hoá trong shader post-process hoặc đổi sang vật liệu có gradient map rời rạc (`MeshToonMaterial` + `gradientMap`, hoặc `onBeforeCompile` lượng tử hoá ánh sáng).
+3. **Chiaroscuro cực mạnh, đèn pin là nguồn sáng chính:** giảm mạnh/triệt tiêu ánh sáng nền (hemisphere/trăng), để đèn pin là nguồn sáng chủ đạo dẫn dắt tầm nhìn; vùng ngoài chùm đèn pin tối gần như đen tuyền.
+4. **Bảng màu:** vùng được chiếu sáng ngả nâu/sepia ấm; vùng tối chuyển gần như đen tuyền (thay cho tông bạc màu/nâu-vàng nến dịu của quy định cũ).
+5. **`renderer.toneMapping`:** không bắt buộc giữ `ACESFilmicToneMapping`/`AgXToneMapping` như quy định cũ — được phép dùng `NoToneMapping` hoặc tone mapping khác nếu phù hợp với hiệu ứng cel-shading/chiaroscuro, miễn giữ `outputColorSpace = THREE.SRGBColorSpace`.
+6. **Không khí kinh dị:** `THREE.Fog`/`FogExp2` tối, **vignette + grain** (post nhẹ, bundle offline), bụi lơ lửng — giữ nguyên tinh thần nhưng có thể tăng cường độ cho khớp chiaroscuro mạnh hơn.
+7. **Nghiệm thu = SO ẢNH, KHÔNG grep:** chụp màn hình gameplay thực tế (`node scripts/capture-worlds.mjs` hoặc ảnh từ `npm run verify:win`) rồi đối chiếu với mô tả phong cách ở trên (viền mực toàn cảnh, cel-shading phẳng, chiaroscuro mạnh, đèn pin là nguồn sáng chính, palette nâu/sepia→đen). `docs/art-reference/` (khung mẫu PBR mềm cũ) không còn là chuẩn đối chiếu bắt buộc duy nhất cho tới khi có khung mẫu mới; Agent `08` + QA `05` + người dùng xác nhận trực tiếp qua ảnh chụp gameplay mới qua. Vì là đích THỊ GIÁC, tiêu chí này KHÔNG thay bằng grep từ khóa được.
+
+## 5. Ngôn ngữ
+
+- Trao đổi với người dùng và viết tài liệu điều phối bằng **tiếng Việt**.
+- Toàn bộ nội dung hiển thị trong game là **tiếng Việt tự nhiên**, đúng bối cảnh nông thôn Việt Nam xưa.
+
+## Personal video defaults
+
+For any video creation or editing task, read and apply the saved user preferences in `C:/Users/phamt/.codex/skills/video-audio-preferences/SKILL.md` when narration or audio treatment is relevant. Prioritize expressive, natural narration with meaningful emphasis, pauses and varied pacing; time the picture to the voice. Preserve explicit language, tone, narration, music and silence choices. Current user instructions take precedence.
+
+The user produces videos for international viewers. Use English as the working default for narration, on-screen text and subtitles unless the current task names another market or language. Continue communicating with the user in Vietnamese. No country or accent is fixed; adapt to a specified audience.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md SHA256 aea8127dfaad5bebebb29d8d0834685576ce9d2b6e7d51e35e79766de3df7cff
+# MA GIẤU — LẠC: cutscene mở đầu tám màn
+
+- **Task:** `MGL-CAM-02`; ngày 2026-11-30; tác giả Lead `01`.
+- **Trạng thái:** Spec thiết kế theo outline v2 đã qua Claude PRE; chưa có cinematic runtime, video asset, shot coordinates hoặc nghiệm thu hình ảnh/Gate.
+- **Yêu cầu:** Tự mở một cutscene đầu mỗi nhiệm vụ trong cả tám màn; cinematic realtime từ chính cảnh 3D/pipeline của game, phụ đề tiếng Việt, bỏ qua tức thì và không bắt xem lại khi Retry/Continue.
+- **Phạm vi:** Ý đồ từng cảnh, camera/ánh sáng/visibility, điều kiện trigger, pose/input/pause, save/replay và tiêu chí nghiệm thu. Không chọn API, field/schema, cơ chế renderer/rig/beam, tọa độ track, tài sản hoặc thoại literal mới.
+- **Nguồn soạn có quyền ghi:** Worktree cô lập `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`, theo [source authority](../../coordination/SOURCE-AUTHORITY-ISOLATED.json) và [leases](../../coordination/LEASES.json). Không ghi tài liệu này vào thư mục chính đang có writer ngoài phiên.
+
+## Nguồn duyệt, ưu tiên và giới hạn
+
+1. `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/QUALITY-GATES.md` giữ quyền ưu tiên về công bằng, vật lý, offline, dispose, phong cách và quy trình.
+2. [Truyện nền](2026-11-30-ma-giau-lac-narrative.md), SHA256 `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`, cùng dữ liệu NAR-02B giữ nguyên sự thật, ba giấy, tên/lựa chọn và kết thúc đã duyệt.
+3. [Chiến dịch tám màn](2026-11-30-ma-giau-lac-campaign.md), SHA256 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`, giữ thứ tự nhiệm vụ, điều kiện hoàn tất, khám phá sớm/đường tắt và tiến trình.
+4. [Biên bản `01 ↔ 09`](../../reviews/ma-giau-lac/narrative-debate-mgl-cam-02.md) chốt vòng 2 `READY_FOR_CLAUDE` cho outline v2 SHA256 `ed65a641cee10d11f67c1da91dd01f895675f7a523be8048ccc9c4b8dbe0ac91`.
+5. [Claude PRE v2](../../coordination/narrative-campaign/mgl-cam-02/02-cutscene-outline-v2-pre-review.md), CLI Exit `0`, PASS riêng global, CS1–CS8 và delta; [ledger](../../coordination/TASK-LEDGER.md) đã ghi/đọc lại trước khi giao viết spec.
+
+**Ưu tiên riêng CS6:** Phần dàn cảnh của tài liệu này THAY đề xuất góc nhìn liên thông nhà ao → đình/gian trong khuất tại CAM-01 §8 bằng PRIMARY ba cận cảnh cục bộ độc lập A chốt/cầu → B dấu nước/cửa gian ngoài nhà ao → C đèn dầu/lối sang miếu, nối cut/crossfade. Không còn yêu cầu một điểm nhìn liên thông đó; không chỉnh vị trí công trình hoặc quay xuyên world để thực hiện đề xuất cũ. Đây là thay cách trình bày đã được Root/09/Claude duyệt, không đổi facts, giấy, điều kiện nhiệm vụ bến hoặc khả năng đi tắt của CAM-01. Bản CAM-01 cũ được giữ nguyên để bảo toàn lịch sử, không âm thầm sửa.
+
+Mỗi cutscene nhắm khoảng 10–20 giây nếu xem hết; CS6 nhắm 12–18 giây. Tất cả là mục tiêu nhịp dựng chưa đo, không cam kết và không cộng thời gian phim để chứng minh gameplay đạt 40–60 phút. Bỏ qua không phụ thuộc độ dài hoặc cảnh quan trọng. Các nhãn CS1–CS8 là nhãn thiết kế trong tài liệu, chưa là ID runtime hoặc schema.
+
+Các proof từng primary/fallback về hình học, torch variants và nguồn sáng thật CHƯA có trong spec này. `03/07` phải PRE/kiểm bằng ảnh realtime trước build track; `02/04` PRE renderer/rig/viewmodel/beam/input và schema riêng; `06` PRE âm thanh riêng. PASS dàn ý không chứng nhận các phần đó đã sẵn sàng.
+
+## 0. Quy tắc chung áp dụng cho CS1–CS8
+
+### 0.1. Trigger và thông tin
+
+- Chỉ tự mở sau lần mở nhiệm vụ chính tương ứng trong một lượt chơi mới; không dựa vào việc đi vào địa hình sớm. CS1 theo lần bắt đầu lượt mới và nhiệm vụ 1 đã được mở, không chạy ở menu.
+- Chỉ vào phim khi được quyền tạm giữ FPS input, không chồng reader, pause hoặc một modal khác. Cách chuyển quyền trình bày/chờ điểm hợp lệ phải do `02/04` PRE riêng; không giữ người chơi trong vòng chờ hoặc tự đóng một lớp đang đọc. Replay yêu cầu chuyển quyền có kiểm soát, không hai lớp cùng giữ input và không tự unpause nếu ngữ cảnh trước vẫn đang pause.
+- Cutscene không tự mở nhiệm vụ sau, nhận giấy, giải câu đố, cấp checkpoint tương lai, mở cửa/hạ cầu hoặc thay đổi trạng thái ma. Mọi hậu quả gameplay của nhiệm vụ trước đã được xác lập hợp lệ trước khi phim bắt đầu.
+- Nội dung chỉ dùng thông tin người chơi được phép có ngay đầu nhiệm vụ đó. Không đọc hộ giấy của nhiệm vụ đang bắt đầu hoặc quay sát texture để lấy chữ tương lai. Camera không xuyên cửa/tường, không dò vị trí ma hay cho nhìn từ sau vật che để thành radar.
+- Những chi tiết cốt truyện bắt buộc có phụ đề tiếng Việt và kênh xem lại sau khi nhiệm vụ đã mở; bỏ qua vẫn được cung cấp kênh này. Mọi thoại/chữ sản xuất theo tiếng Việt của game, không dùng generic video default tiếng Anh. Replay chỉ cho phần đã mở, không liệt kê/tiết lộ nội dung các màn tương lai và không thành vật chứng tên thứ tư.
+
+### 0.2. Camera, pose và thế giới
+
+- Mỗi phim dùng camera trình bày riêng; pose vào là snapshot vị trí, yaw/pitch, FOV và tư thế đứng/cúi thực tế của người chơi tại lúc trigger, kể cả đường tắt hoặc khi đang nhìn hướng khác.
+- Pose ra, dù hết phim, bỏ qua hay xem lại, trả đúng snapshot ấy; không teleport người chơi, đổi hướng đầu, thay tư thế hoặc đặt họ tới vị trí quay. Camera phim không thay camera dùng cho đánh giá nhìn thấy/frustum của AI.
+- Quyết định trình bày thống nhất cho CẢ CS1–CS8: vì cả tám dùng camera trình bày khác FPS, giữ ẩn nhất quán phần hình học viewmodel tay và vỏ đèn pin FPS trong toàn bộ phim. Khi hết, skip, replay hoặc thoát lỗi phải khôi phục đúng trạng thái hiển thị viewmodel trước phim, trước khi resume gameplay; không mặc định bật hiện nếu trước đó nó đã ẩn.
+- Việc ẩn chỉ áp dụng viewmodel FPS, tuyệt đối không ẩn world, ma, vật cản, nguồn sáng thật hoặc beam thật; không tắt SpotLight/beam theo việc ẩn vỏ đèn, không tạo beam giả gắn trước camera trình bày. Đây không phải cách chữa clipping tay/đèn trong gameplay. Cơ chế layer/renderer/tách bề mặt viewmodel khỏi light/beam phải do `02/04` PRE riêng; spec này không chọn API hay sửa cấu trúc rig.
+- Không diễn lại bằng cách di chuyển/teleport ma, tua cảnh báo, khởi động săn hoặc đổi trạng thái cửa/cầu. Chuyển động chủ yếu là camera; chỉ cho cosmetic không tác động gameplay, ví dụ bụi/ánh đèn sẵn có. Không ẩn/di chuyển ma hoặc vật cản để làm đẹp shot.
+- Mỗi shot chính VÀ shot dự phòng trong CẢ CS1–CS8 phải có góc/hình học và ánh sáng thật đủ cho mục đích kể chuyện được `03/07` kiểm bằng ảnh realtime của chính pipeline game. Không chỉ kiểm lúc đèn pin sáng và chiếu thuận: phải thử F đang tắt, pin yếu và beam chiếu hướng khác tại đúng trigger/pose thực. Không xuyên hình học, lộ actor/giấy quá mức hoặc giả định đèn dầu ở một góc chưa có trong world.
+- Hai lý do độc lập để xét fallback: góc bị che/hình học không hợp lệ, HOẶC ánh sáng thật không đủ do các trạng thái torch trên. Chỉ cần một lý do xảy ra; không yêu cầu đồng thời cả hai. Chỉ chọn chi tiết cục bộ cùng vai trò từ world/nguồn sáng có thật của game, được PRE theo từng shot; không chuyển đèn pin, nguồn sáng, vật cản hoặc tăng sáng riêng để cứu cảnh, không chờ người chơi bật F/đổi pin/quay beam. Nếu cả primary và fallback chưa được chứng minh hợp lệ/đủ sáng thì chặn nghiệm thu track đó và quay lại phần review tương ứng, không gọi khung đen là đạt hoặc dùng fallback generic để bỏ qua một cấu trúc primary đã BLOCKED.
+- `03/07` phải cung cấp bằng chứng shot-specific, trạng thái torch/pose/cửa, nguồn sáng hiện hữu, source hash và ảnh thật cho các biến thể hỗ trợ trước khi build track; chưa có bằng chứng ấy trong spec này. Không ảnh mockup, studio light, auto-F hoặc ánh sáng render riêng. CS6 dùng primary mới cụ thể tại mục 6, không còn phụ thuộc một góc liên thông nhà → đình.
+- Không tự bật/tắt đèn pin hoặc đổi pin để chiếu sáng phim; không dựng ánh sáng studio khác game. Giữ toon, viền mực toàn cảnh, cel-shading, đèn pin/đèn dầu hiện hữu, chiaroscuro và sepia → đen. Không camera rung mạnh, flash/strobe hoặc chuyển động gây khó chịu; reduced-motion dùng góc tĩnh/crossfade thay pan/orbit mạnh; không strobe, rung giật hoặc giật FOV, vẫn bỏ qua ngay được.
+
+### 0.3. Tạm dừng, bỏ qua và hoàn trả điều khiển
+
+- Trong toàn bộ thời gian phim giữ input gameplay, dừng đồng bộ simulation và các đồng hồ liên quan: AI/di chuyển/quan sát ma, bắt giữ, cảnh báo, suy giảm/sạc/thay pin, gameplay/playtime và các survival timer nếu có trong phần đã được duyệt. Không tự thêm cơ chế survival mới. Chỉ đồng hồ trình bày phim/cosmetic được chạy.
+- Không để camera phim làm tăng thời gian bị nhìn hoặc cho ma đổi chỗ. Không dùng phim để tiêu hết ba giây cảnh báo, hồi đầy pin hoặc xóa lượt săn. Khi bỏ qua/kết thúc, trả pose và điều khiển trước khi nguy hiểm tiếp tục từ đúng trạng thái/thời gian đã dừng, không cộng bù thời gian phim.
+- Có thao tác bỏ qua bằng bàn phím và nút UI từ khung hình đầu tiên, không giữ phím/chờ logo/cảnh quan trọng hoặc xác nhận lần hai. UI phải có focus và dùng được khi tắt tiếng; thiết kế phím/nhãn sản xuất do `04` PRE riêng.
+- Khi chuyển vào/ra phim phải clear held inputs và tiêu thụ input bỏ qua; không để phím giữ hoặc sự kiện dồn lọt thành mở cửa, di chuyển, bật đèn hoặc chốt tên khi phim đóng. Trả đúng pose và focus/input context trước khi nguy hiểm được resume; xử lý Q-peek tạm thời theo hợp đồng input/cửa do `02` PRE riêng, không tự toggle E/F hoặc lưu phím vào save. Hết/bỏ qua dừng sạch audio riêng của phim và listener/camera tạm, không để cue săn giả hoặc phụ đề phim tiếp tục phủ gameplay.
+
+### 0.4. Retry, Continue, save và replay
+
+- Mỗi đầu nhiệm vụ chỉ có một cơ hội tự phát trong lượt chơi; đã bắt đầu rồi bỏ qua vẫn không tự phát lại. Retry/Continue không ép xem lại phim đang dở hoặc phim của nhiệm vụ đã mở; vẫn có replay tự chọn.
+- Với save cũ hoặc tiến trình đã qua nhiều mốc, không xếp các phim đã lỡ thành chuỗi tự phát, không phát cảnh tương lai/spoiler để bù. `02` phải giải quyết eligibility/đồng bộ các trường hợp này ở PRE contracts/migration, không tự đặt default seen flags trong spec này.
+- Save/đóng game giữa phim không làm mất nhiệm vụ, đổi pose hoặc tạo vòng lặp tự phát khi Continue. Restore phục hồi gameplay hợp lệ, không serialize camera trình bày thành pose người chơi. Phần checkpoint, seen/migration/đồng bộ save thuộc `02` PRE riêng; spec này không đặt tên field hoặc thuật toán lưu.
+- Replay chỉ do người chơi yêu cầu, không tiến nhiệm vụ, đổi clue/đáp án hoặc làm sống lại săn sau resolved. Replay chịu cùng pause/skip/pose rules, không thành cách dò nội dung tương lai. Phần thông tin cần thiết không bị khóa bởi việc đã xem hết hay chưa.
+
+## 1. CS1 — Cổng và một tiếng đếm chưa rõ
+
+- **Thời điểm:** Nhiệm vụ 1 đã mở trong lượt mới; trước hướng dẫn gameplay đầu tiên. Không tự phát khi vào menu, Retry hoặc Continue.
+- **Vai trò/nhịp:** Khoảng 12–15 giây. Mở bằng chi tiết bánh xe kéo gãy và mép họa đồ, chuyển qua cánh cổng tre/đèn dầu rồi dừng ở khoảng ngõ tối. Từ một đồ vật có thật tới khoảng trống có tiếng trẻ; không bay qua cả làng hoặc khoe tất cả khu.
+- **Props/hành động:** Xe kéo, giấy dó, cổng tre mục và đèn dầu sẵn trong cảnh; camera chuyển chậm, thế giới gameplay không thay đổi. Không tự mở cổng hay cầm họa đồ hộ An.
+- **Được phép/không tiết lộ:** Chỉ cho biết có lối vào và dấu hiệu có trẻ trong xóm. Không ba giấy, họ/tên trẻ, nước dâng, nhà ao, miếu, đáp án hoặc vị trí ma.
+- **Chữ/âm dự kiến:** Gió, gỗ/tre và tiếng đếm mang không khí theo nội dung được phép ở mở đầu; phụ đề tiếng Việt, chưa soạn literal mới. Không narration kể trước sự thật. Chữ họa đồ chỉ được đọc khi tương tác gameplay hợp lệ.
+- **Pose vào/ra:** Từ pose spawn thực tế được xác nhận cho lượt mới, trả nguyên pose ấy; không đặt người chơi qua cổng hoặc xoay sẵn về tờ giấy.
+- **Skip/Retry/save/replay:** Theo mục 0; bỏ qua không nhận họa đồ hoặc đánh dấu đã học đi/F/E. Replay chỉ giữ nội dung mở đầu, không thêm shot tương lai theo số giấy đã kiếm.
+- **Acceptance/art/geometry:** Nhìn rõ đồ vật cũ trong bảng màu game mà không bật đèn pin hộ; không chữ tương lai đọc được trên shot. Từ hết phim/skip đều vào cùng nhịp hướng dẫn đi/nhìn, không săn và không lọt input mở cổng.
+
+## 2. CS2 — Mặt giếng và khoảng trống bên kia
+
+- **Thời điểm:** Nhiệm vụ giếng vừa mở sau màn 1; không khi chỉ tới địa hình giếng quá sớm. Phim không thay cơ hội tutorial gameplay ở vòng giếng.
+- **Vai trò/nhịp:** Khoảng 10–12 giây. Từ dải vải dẫn đường tới gờ giếng, mép đá mòn và khoảng trống đối diện; gợi có người chờ trong một nơi tưởng trống vắng. Không diễn minh họa ma dừng/lùi trong phim.
+- **Props/hành động:** Đá giếng, vải, bóng tối và giấy chỉ ở mức một hình gấp dưới gờ, không nhìn thấy chữ. Không di chuyển actor ma hoặc đặt bóng giả thành vị trí thật để người chơi tra cứu.
+- **Được phép/không tiết lộ:** Có vật để kiểm tra ở giếng; chưa tự nói Cò/em út, họ, tên thật, nhà ao hoặc lũ trước khi nhận giấy. Không quay xuống một hình ảnh chết chóc trong giếng.
+- **Chữ/âm dự kiến:** Không khí gió/tiếng trẻ ở mức được phép, chưa câu thoại literal mới; không dùng phụ đề hướng âm làm radar. Hướng dẫn nhìn ma thuộc gameplay sau phim, dùng nội dung đã duyệt ở đúng cơ hội tutorial.
+- **Pose vào/ra:** Pose thật lúc nhiệm vụ giếng mở, có thể còn ở đoạn ngõ; trả nguyên vị trí/hướng ấy, không chuyển An tới vành giếng hoặc tự đưa giấy vào vùng tương tác.
+- **Skip/Retry/save/replay:** Theo mục 0. Xem hết hay bỏ qua đều KHÔNG tính là đã nhận cơ hội tutorial gameplay hoặc đã nhận giấy. Toàn màn 2 vẫn nonlethal; CPwell/phim đã xem không bật săn.
+- **Acceptance/art/geometry:** Không lộ chữ dưới gờ; camera không xuyên đá/nước/che khuất. Sau skip nhanh, tutorial vòng giếng và fallback trước đình vẫn hoạt động, không chết hoặc bị buộc xem lại.
+
+## 3. CS3 — Sân đình trống nhưng có hai lối lui
+
+- **Thời điểm:** Màn 2 đã hoàn tất và nhiệm vụ 3 vừa mở tại ranh giới hợp lệ; không vì có CPwell hoặc đứng ở đình sớm. Phim xong mới trả điều khiển rồi mới cho nguy hiểm tiếp tục theo điều kiện đã duyệt.
+- **Vai trò/nhịp:** Khoảng 12–15 giây. Khung thấp thấy mép sân và hiên, một dịch chuyển ngang ngắn gợi hai lối thông nhau, kết ở tờ giấy còn chưa đọc được dưới mái. Chuẩn bị người chơi đọc không gian trước nhịp căng đầu tiên, không cho đáp án đường chạy đầy đủ.
+- **Props/hành động:** Cột bê tông mốc, hiên gỗ, khoảng sân và tờ tìm trẻ. Không diễn lượt săn, đặt ma ở một hướng hoặc cho ai chạy ngang sân trong khi simulation dừng.
+- **Được phép/không tiết lộ:** Chỉ dùng những gì đã biết ở giếng; chưa đọc hộ họ Trần/họ Lê hoặc nhà ao từ giấy thứ hai. Không reveal vị trí ma hay cho xem toàn graph hai vòng từ trên cao.
+- **Chữ/âm dự kiến:** Gió và tiếng kết cấu hiên mang tính không khí, không giả cue săn đang hoạt động. Phụ đề khi có nội dung nghe được; chưa literal mới. Cảnh báo săn thật bằng hình/chữ 5 m/3 giây là sự kiện gameplay riêng sau khi đã lấy lại điều khiển.
+- **Pose vào/ra:** Giữ pose tại ranh giới mở nhiệm vụ, không đưa An lên hiên hoặc xoay camera FPS về hướng ma. Nếu có cảnh báo đang được bảo toàn ở biến thể sau này, thời gian còn lại giữ nguyên qua phim, không tự tiêu hoặc đặt lại.
+- **Skip/Retry/save/replay:** Theo mục 0; skip không kích săn tức thời, không hoàn tất tutorial thay hoặc nhận giấy. Retry/Continue không lặp phim và không bỏ các điều kiện cảnh báo.
+- **Acceptance/art/geometry:** Hai khoảng thoáng thực sự tồn tại từ góc hợp lệ; không xuyên cột hay cho chữ giấy đọc được. Kiểm snapshot đồng hồ và luật 4 điểm/frustum; sau điều khiển mới có cue săn thật, không lẫn audio phim với cảnh báo.
+
+## 4. CS4 — Đường thẳng đã sập
+
+- **Thời điểm:** Nhiệm vụ ngõ sau đình vừa mở sau giấy đình, hết săn đang hoạt động và ranh giới hợp lệ; tới ngõ trước đó không phát.
+- **Vai trò/nhịp:** Khoảng 10–12 giây. Từ mảng tường sập chặn lối tới khe sáng rất hẹp giữa hai sân rồi dừng trước một cánh cửa thường. Đặt bài toán đường vòng, không chỉ đường giải trọn tuyến tới nhà ao.
+- **Props/hành động:** Tường sập thật, chân cột mốc, cửa ván, dấu nước cao ở mức gợi ý đã được CAM-01 cho phép. Không tự mở cửa, gỡ chốt hoặc hoàn thành đường tắt.
+- **Được phép/không tiết lộ:** Đã có thông tin nhà họ Trần bên ao từ giấy đình, có thể định hướng không gian đó; chưa tên hai anh em, nguyên nhân lũ được kể đầy đủ hoặc cận giấy ao. Không quay xuyên nhà để làm vô nghĩa khám phá.
+- **Chữ/âm dự kiến:** Gió qua khe và tiếng vật liệu cũ, không thêm lời giải thao tác hay câu thoại tên mới. Không dùng tiếng bước chân giả như vị trí thật của ma.
+- **Pose vào/ra:** Giữ nguyên pose lúc mở nhiệm vụ dù người chơi đi từ tuyến tắt; không đặt trước cánh cửa trong shot hoặc hướng sẵn về đường đúng.
+- **Skip/Retry/save/replay:** Theo mục 0; không cấp checkpoint hiên nhà ao hoặc đánh dấu đã dùng Q/mở shortcut. Replay không biến thành bản đồ toàn tuyến.
+- **Acceptance/art/geometry:** Tường sập/cửa/khe trong shot trùng mesh/collider/occluder thật; góc không lộ actor hoặc route ngoài nhiệm vụ. Sau skip vẫn tự chọn tuyến hợp lệ, không bị buộc bấm Q theo phim.
+
+## 5. CS5 — Ngưỡng cửa căn nhà bên ao
+
+- **Thời điểm:** Nhiệm vụ nhà ao vừa mở sau khi tìm được đường tới hiên; không vì đứng trước nhà từ sớm.
+- **Vai trò/nhịp:** Khoảng 15–18 giây. Bắt đầu ở chân cột/đế đá có dấu cũ, tới ánh đèn dầu nơi gian ngoài rồi dừng ở đường mép cửa dẫn về bóng tối gian trong. Tạo cảm giác bước tới không gian riêng của gia đình, chưa thay việc tự mở hai gian và đọc giấy.
+- **Props/hành động:** Cột cao mốc nứt, đế đá loe, mái xà tối và bàn thờ/đèn dầu nhìn từ phần không gian hợp lệ. Không di chuyển cửa/bàn thờ hoặc đưa người chơi vào phòng. Không quay dưới phản để dựng cảnh trẻ chết.
+- **Được phép/không tiết lộ:** Đã biết nhà họ Trần bên ao; dấu nước tiếp tục gợi biến cố. Chưa đọc tên Văn Lộc/Văn Lâm, giấy thứ ba hoặc khẳng định diễn biến đêm nước lên trước khi người chơi đọc. Không đáp án đầy đủ ở vật thể nào.
+- **Chữ/âm dự kiến:** Âm nhà vắng và giọt nước nếu được duyệt trong cảnh; chưa câu chữ mới hoặc lời người lớn. Không biến tiếng nước thành yêu cầu phải nghe để tiến.
+- **Pose vào/ra:** Nguyên pose trên hiên lúc mở nhiệm vụ, giữ hướng ngắm/cúi/đèn pin thật; không tự quay vào gian trong, bật đèn hoặc thay pin.
+- **Skip/Retry/save/replay:** Theo mục 0; không ghi đã đọc giấy ao hoặc completed pond. Phim xong không thay chính sách lớp đọc an toàn của CAM-01; hai loại giữ input đều phải dừng nguy hiểm đúng.
+- **Acceptance/art/geometry:** Không xuyên tường/cửa đang đóng để nhìn bàn thờ/phản; góc dự phòng ngoài hiên nếu thế giới hiện tại không cho góc nội thất. Kiểm không rò tên từ texture và không có input dư tự tương tác cửa/giấy khi trả gameplay.
+
+## 6. CS6 — Nhìn lại căn nhà bị bỏ sót
+
+- **Thời điểm:** Nhiệm vụ bến ao vừa mở sau đủ ba giấy, hết săn đang hoạt động và ranh giới nhà → bến hợp lệ. Không phát ở bến khi tới sớm; đi tắt hợp lệ không bị buộc quay lại điểm dựng phim.
+- **Vai trò/nhịp:** Primary mới khoảng 12–18 giây, vẫn trong mục tiêu 10–20 giây chưa đo. BA cận cảnh cục bộ độc lập, nối bằng cut/crossfade: (A) chốt/cầu đang đúng trạng thái thực → (B) dấu nước/cửa gian ngoài nhà ao → (C) đèn dầu/lối sang miếu. Mỗi shot có một vùng nhìn cục bộ riêng; không pan/orbit/drone qua địa hình để nối chúng. Không kéo dài chỉ để giữ 18–20 giây của bản cũ.
+- **Primary A — cái chốt và trạng thái lối qua:** Cận chốt tại đầu cầu và một phần ván/khớp cầu trong cùng khu vực; chỉ nhận diện thao tác mở đường sẽ do người chơi làm sau. Không hạ cầu, kéo dây hoặc cập nhật trạng thái vật lý trong phim. Nếu cầu đã mở hoặc người chơi đã tìm được đường tắt hợp lệ, chỉ quay trạng thái thực hiện tại; không reset cầu, dựng lại trở ngại hoặc ép thao tác thừa để giống shot. Góc dự phòng riêng của A chỉ đổi sang cận phần ván/khớp ở cùng đầu cầu khi đã chứng minh có ánh sáng thật, không thay bằng cảnh toàn bến.
+- **Primary B — dấu tích căn nhà:** Cut/crossfade tới cận dấu nước trên cột sát cửa gian ngoài nhà ao; shot đứng yên hoặc dịch rất ngắn tại chỗ. Không nhìn xuyên cửa, vào gian trong, xuống phản hoặc cần thấy đình trong cùng khung. Góc dự phòng riêng của B là chi tiết ngưỡng/cánh cửa gian ngoài có dấu cũ trong cùng căn nhà, với ánh sáng thực đã được chứng minh; không hồi phục chữ hay đưa giấy tên vào khung. Liên hệ cảm xúc do dựng nối và nội dung dư âm, không khẳng định các địa điểm đang cùng một trục nhìn.
+- **Primary C — còn một lối để đi tìm:** Cut/crossfade tới cận đèn dầu và mép lối sang miếu ở khu hiện tại. Không cần nhìn thấy toàn miếu, không bay qua cầu/cổng, không đưa player sang bờ bên kia. Góc dự phòng riêng của C là chân đèn và mép lối trong cùng vùng sáng thật nếu góc rộng hơn không hợp lệ; không bổ sung nguồn sáng chỉ cho phim.
+- **Props/hành động:** Các props thuộc cảnh game khi được dựng/PRE hợp lệ; hiện chưa có chứng minh shot hoặc nguồn sáng của bến/đình. Chỉ camera trình bày đổi giữa ba vị trí qua cut/crossfade; player/ma/cầu/cửa/beam thật không di chuyển hoặc đổi trạng thái để diễn cảnh. Không dựng dòng lũ mới, đám người hoặc trẻ bị bỏ lại trên màn hình. Viewmodel FPS ẩn/restore đúng chính sách chung, không kéo theo tắt đèn hay beam thật.
+- **Được phép/không tiết lộ:** Giữ đúng sự thật cũ: người lớn lo đưa người ra đình, tưởng hai anh em đã đi cùng; Cò vẫn trốn và chờ. Không thêm thuyền sơ tán, thủ phạm, ác ý của anh, tên mới hoặc vật chứng thứ tư. Không montage ba giấy ghép sẵn đáp án để chọn hộ. Shot B không là bằng chứng rằng đứng tại bến thật có thể nhìn xuyên thấy gian trong hay đình.
+- **Chữ/âm dự kiến:** Dư âm vô danh ngắn có phụ đề đầy đủ, chỉ chuyển đạt sự thật trên; câu chữ/giọng thu cụ thể phải qua tranh biện và PRE riêng, chưa sản xuất literal ở spec này. Không giọng dẫn toàn tri thêm sự thật; nhịp dựng nối ba cận cảnh không tạo một sự kiện lịch sử mới.
+- **Pose vào/ra:** Nguyên pose thật lúc nhiệm vụ bến mở hoặc tại đường tắt hợp lệ; không xoay đầu An hoặc đổi vị trí sang đầu cầu/cửa trong shot. Ba vị trí camera trình bày không là tọa độ/spawn người chơi. Không còn yêu cầu có một điểm nhìn liên hệ nhà → đình/gian trong khuất, không drone pan, tween xuyên world hoặc khẳng định góc ấy đã đo.
+- **Skip/Retry/save/replay:** Theo mục 0. Dư âm có bản phụ đề/nội dung xem lại sau unlock kể cả bỏ qua. Không có điều kiện đã nghe/đã xem/xác nhận/camera để qua bờ miếu. Không bắt hạ cầu thừa hoặc trở lại bến vì đã đi tắt hợp lệ; Retry/Continue không tự kể lại. Skip ở bất kỳ shot/crossfade nào vẫn restore pose/focus/viewmodel chính xác trước resume.
+- **Acceptance/art/geometry:** Primary ba shot A/B/C và các phương án cục bộ cụ thể phải được `03/07` PRE/kiểm bằng ảnh thật trước build, bao gồm F-off/pin yếu/beam hướng khác và nguồn sáng hiện hữu của từng nơi; không tự coi chúng đã hợp lệ vì gần đồ vật. Không cần hoặc thay thế ngầm bằng một góc liên thông nhà → đình. Không có ánh sáng hợp lệ cho một shot/phương án thì chặn nghiệm thu track tương ứng, review lại, không auto-F hoặc đèn studio. `05` vẫn thử muted, skip frame đầu/giữa crossfade, reduced-motion, bỏ replay, đi tắt và không hạ cầu nếu đã có đường khác: tiến miếu đúng CAM-01, không clue/đáp án mới hoặc mutation cầu/cửa/ma.
+
+## 7. CS7 — Bài vị chưa có lời đáp
+
+- **Thời điểm:** Nhiệm vụ miếu vừa mở sau màn 6 bằng tuyến hợp lệ, trước giao diện chọn tên. Không phát vì thăm miếu sớm hoặc mỗi lần chọn sai/Retry.
+- **Vai trò/nhịp:** Khoảng 10–12 giây. Từ chân bàn/đèn dầu lên vùng tên đã mất nét trên bài vị rồi giữ một khoảng trống yên. Đây là ngưỡng phải tự quyết định, không là lời giải bằng montage.
+- **Props/hành động:** Miếu, bài vị mất nét, ánh đèn dầu hiện hữu; không phục hồi chữ, đổi nét theo tiến trình, dựng mặt trẻ hoặc đổi ma/đường săn cho shot.
+- **Được phép/không tiết lộ:** Có thể nhắc ở mức ý nghĩa rằng cần tìm đúng đứa đang trốn; không đọc tên đúng, hiển thị ba lựa chọn sớm, tô nổi một tên hoặc ghép journal thành đáp án thay người chơi. Không phát câu An gọi đúng hoặc lời đáp cuối.
+- **Chữ/âm dự kiến:** Không khí tối giản, khoảng ngừng có chủ ý; nếu có chữ chỉ nội dung được review riêng, không lời giải. Tiếng đếm không bị cutscene tự kết thúc như thể đã resolved.
+- **Pose vào/ra:** Nguyên pose bờ/sân miếu lúc mở nhiệm vụ; không đưa An vào reach bài vị hoặc quay đầu trực diện. Giao diện chọn tên chỉ mở do tương tác gameplay hợp lệ sau khi điều khiển trở lại.
+- **Skip/Retry/save/replay:** Theo mục 0; không gửi lựa chọn/đánh giá readiness/đáp án trong phim. Skip không trở thành phím chọn tên; lần sai không tự phát lại CS7. Replay sau resolved không khôi phục tiếng đếm hoặc lượt săn đã chấm dứt trong gameplay.
+- **Acceptance/art/geometry:** Bài vị thật vẫn mất nét, không có full name trong khung/phụ đề/âm thanh. Kiểm chốt cả ba tên sau phim vẫn cùng readiness và luật săn; phim không tự mở cổng hoặc tạo trạng thái đã giải.
+
+## 8. CS8 — Lối đã mở, người chơi vẫn phải bước qua
+
+- **Thời điểm:** Nhiệm vụ lối ra vừa mở SAU khi gọi đúng tên/resolved hợp lệ; cửa thoát đã được hậu quả gameplay mở. Người chơi có thể vẫn đứng ở miếu. Không kích khi chỉ thăm cổng, chọn sai hoặc Continue.
+- **Vai trò/nhịp:** Khoảng 10–12 giây. Từ một ngọn đèn dầu trên lối tới phần cổng thoát đã mở nhìn từ phía trong xóm; nhịp chậm và yên hơn. Chỉ xác nhận có đường đi, không dựng hành trình An đã ra ngoài hoặc chạy camera qua cổng làm ending sớm.
+- **Props/hành động:** Đường và cổng ở đúng trạng thái đã mở; không diễn mở cửa như một mutation của phim. Không đuổi ma, cho ma săn trả đũa hoặc dựng một bóng đe dọa mới ở đường lớn.
+- **Được phép/không tiết lộ:** Tiếng đếm đã chấm dứt vì kết quả đúng trước phim; có thể cho cảm nhận khoảng yên ấy. Không phát lời đáp cuối của trẻ, màn kết hoặc thông báo An đã thoát trước khi player thật qua trigger cổng.
+- **Chữ/âm dự kiến:** Gió/không gian yên, giảm lớp tiếng đếm theo trạng thái resolved có sẵn; chưa chữ mới. Lời đáp và dòng ending cũ chỉ dành cho sự kiện vượt cổng thật sau gameplay.
+- **Pose vào/ra:** Trả đúng pose lúc giải xong ở miếu hoặc vị trí thực đã mở nhiệm vụ 8; tuyệt đối không dịch chuyển An tới lối ra, quay đầu về cổng hoặc ghi camera shot thành spawn.
+- **Skip/Retry/save/replay:** Theo mục 0; giữ resolved và cửa mở, không tự ending. Retry/Continue không lặp tự động, không mất lời giải hoặc bật lại săn; replay không dùng camera phim để kích exit trigger.
+- **Acceptance/art/geometry:** Sau phim/skip vẫn phải tự đi qua cổng; camera shot, manual replay hoặc save/reload không tính là player vượt cổng. Không nhạc/cue/hình báo một lượt săn mới, không cổng tự đóng hoặc nhiệm vụ bổ sung.
+
+## 9. Nghiệm thu chung và phụ thuộc
+
+- QA phải thử đủ tám trigger khi mở nhiệm vụ thật, không phát ở early terrain. Skip ngay khung đầu/giữa/cuối, tắt tiếng, reduced-motion, người chơi nhìn ngược/cúi hoặc tới từ đường tắt đều không mất pose/input và không lỗi tiến trình.
+- So snapshot trước/sau từng phim và replay: player pose, clue/checkpoint/đáp án, ma, trạng thái bền vững của cửa/cầu và các đồng hồ gameplay giữ đúng trạng thái đã xác lập trước phim; chỉ cơ hội trình bày/replay hợp lệ có thể được ghi theo schema được duyệt sau. Không tự reset danger hoặc nhận một phần nhiệm vụ.
+- Kiểm save cũ, restore giữa phim, skip qua nhiều mốc, yêu cầu phim khi reader/pause đang giữ input: không auto-queue tám phim, không phát spoiler, không chồng modal hoặc sai focus.
+- Kiểm áp sát/capture, exposure/frustum, cảnh báo, pin/sạc và mọi clock gameplay trong thời gian input bị giữ. Không chạy ngầm, không cộng bù khi resume; input được trả trước nguy hiểm, skip không lọt thành E/F/di chuyển/chọn tên.
+- Kiểm cho CẢ tám CS việc viewmodel tay/vỏ đèn ẩn nhất quán chỉ ở camera trình bày và restore đúng trạng thái trước phim; world/ma/vật cản/nguồn sáng/beam thật không bị ẩn. Đây không thay QA clipping FPS trong gameplay.
+- Kiểm primary/fallback từng shot bằng ảnh thật ở F-off, pin yếu và beam khác hướng với nguồn sáng game hiện hữu; không dùng fallback generic để tuyên bố primary CS6 cũ đã hợp lệ.
+- Kiểm bằng cảnh realtime/pipeline game đang chạy, đúng art và geometry thực; không dùng mockup/video cũ/render chiếu sáng riêng làm bằng chứng. Agent tự xem ảnh/đoạn ghi, không gửi ảnh cho Claude. Điều kiện offline `file://`, dispose camera/listener/audio/assets tạm phải được review/kiểm thực tế, không do spec này chứng nhận.
+- Thứ tự phụ thuộc: `00` ghi review/ledger và chia task; `02` PRE hợp đồng unlock/pause/camera restore/skip/checkpoint/replay/migration trước consumers; `01` cùng `09`/Claude duyệt chữ/thoại riêng khi có; `03/07` PRE/kiểm từng track và shot dự phòng; `04` PRE UI phụ đề/skip/accessibility/replay; `06` PRE âm thanh offline/cue lifetime; `02` tích hợp main đúng lease; `05/07/08` QA/kiểm toán/Gate khi source ổn định. Không tự giao ghi shared API song song thiếu thứ tự.
+
+## 10. Điều chỉnh CAM-01 và phạm vi áp dụng
+
+- Bổ sung lớp trình bày tự động ở lần mở cả tám nhiệm vụ, không thay điều kiện hoàn tất, quyền khám phá sớm, thứ tự ba giấy hoặc kết thúc.
+- Mở rộng chính sách an toàn khi mất input sang toàn bộ cutscene và mọi clock gameplay; giữ chính sách đọc an toàn riêng của nhà ao. Camera phim tách pose/FOV/gameplay frustum; không dùng cinematic để thay tutorial nhìn ma.
+- CS2 không tính cơ hội tutorial; CS3 không dùng thời gian phim làm cảnh báo săn; CS5 không đọc hộ giấy thứ ba; CS7 không giải hộ tên; CS8 chỉ sau resolved và vẫn chờ player qua cổng thật mới ending.
+- Nhịp phát hiện bến của CAM-01 được đề xuất cung cấp lần đầu bằng CS6 khi nhiệm vụ bến mở, vẫn có kênh xem lại và không gate nghe/xem/camera. Không thêm sự thật hoặc câu chữ literal ở bước này; câu chữ/thoại sản xuất của nhịp bến cần review riêng. Primary CS6 v2 đổi phần trình bày góc liên hệ không gian sang montage ba cận cảnh độc lập, không còn đòi một điểm nhìn nhà → đình/gian trong khuất như hình ảnh đề xuất trước; delta này đã qua PRE v2 về thiết kế, không âm thầm sửa CAM-01 hoặc khẳng định world đã đáp ứng.
+- Thêm yêu cầu skip tức thì, không tự lặp Retry/Continue, replay phần đã mở, clear held inputs/restore focus và không auto-queue phim từ save cũ/tiến trình bỏ nhiều mốc. Dữ liệu hỗ trợ/save/seen flags/migration là phụ thuộc mới cần `02` PRE, không chốt field và không nhồi vào ba LandmarkId hiện có.
+- Không tự thêm 80–160 giây phim vào mục tiêu thời lượng để chứng minh campaign dài; 10–20 giây/cảnh và 40–60 phút chơi chỉ là mục tiêu chưa đo. Chưa video asset, storyboard chi tiết, thoại, source hoặc Gate nào được hoàn tất bằng spec này.
+
+## 11. Ma trận nghiệm thu trước triển khai và trước bàn giao
+
+### 11.1. Hai nguyên nhân fallback là điều kiện độc lập
+
+| Góc/hình học của primary | Ánh sáng thật của primary | Yêu cầu kết quả |
+| --- | --- | --- |
+| Hợp lệ | Đủ cho vai trò shot | Chỉ dùng primary nếu mọi giới hạn tiết lộ/visibility khác cũng được proof. |
+| Không hợp lệ | Đủ | Xét fallback riêng đã PRE/proof; không đợi có thêm lỗi thiếu sáng. |
+| Hợp lệ | Không đủ | Xét fallback riêng đã PRE/proof; không auto-F, đổi pin, quay beam hoặc thêm đèn studio. |
+| Không hợp lệ | Không đủ | Chỉ dùng fallback nếu chính fallback đủ góc/ánh sáng/giới hạn tiết lộ; không có phương án đạt thì track chưa đủ điều kiện nghiệm thu. |
+
+Không dùng một khung gần như đen, một câu mô tả hoặc generic fallback để gắn nhãn đã đạt. Fallback cũng là shot thật có điều kiện riêng, không được miễn proof hoặc làm cớ giữ primary CS6 v1 đã bị chặn.
+
+### 11.2. Gói proof cho mọi primary và fallback
+
+- `03/07` nêu định danh thiết kế của shot, vai trò, trạng thái cửa/cầu liên quan, vị trí và hướng torch thực, nguồn sáng game hiện hữu, biến thể pin/đèn và source hash của cảnh/probe. Các thông số dựng cụ thể thuộc PRE tiếp theo, không được tài liệu này tự điền.
+- Chụp ảnh probe realtime bằng đúng renderer/post-process/material/lighting của game ở primary và phương án dự phòng, không chỉ shot thuận lợi có đèn pin bật. F-off, pin yếu và beam khác hướng là các biến thể bắt buộc kiểm; ghi rõ điều kiện nào dùng primary, điều kiện nào dùng fallback hoặc bị chặn.
+- Viewmodel chỉ ẩn phần hình học tay/vỏ đèn theo chính sách trình bày. Các ảnh/probe phải bảo toàn world/ma/vật cản/nguồn sáng/beam thật, không dùng ẩn vật cản hoặc tăng sáng riêng để tạo góc đẹp. QA clipping FPS vẫn là bài kiểm khác, không được xóa P1 của gameplay vì cutscene đã ẩn viewmodel.
+- CS6 nộp proof riêng A, B, C và từng phương án cục bộ được chọn. Không nộp một ảnh toàn cảnh thay cả ba; không tuyên bố một góc liên thông nhà → đình đã được đo. Khả thi của từng shot mới được chốt sau khi cảnh/nguồn sáng liên quan thực sự tồn tại và có bằng chứng.
+- Agent mở và tự xem nội dung ảnh/đoạn ghi, đánh giá tỷ lệ, tiếp xúc, clipping, ánh sáng, chữ ngoài ý muốn, outline toàn cảnh/cel-shading/chiaroscuro/sepia. Không gửi ảnh cho Claude và không dùng grep shader hoặc tests xanh làm nghiệm thu hình ảnh.
+
+### 11.3. Gói kiểm chức năng và an toàn
+
+| Nhóm case | Tiêu chí bắt buộc |
+| --- | --- |
+| Tám intro | Mỗi nhiệm vụ mở hợp lệ trong lượt mới có đúng một cơ hội auto intro; early terrain không phát. CS1 không chạy ở menu; CS2 không cấp tutorial credit; CS7 không giải tên; CS8 không gây ending sớm. |
+| Quyền input | Reader/pause/modal đang giữ quyền không bị chồng phim hoặc tự đóng; replay chuyển quyền có kiểm soát. Không treo ở pending intro, không tự unpause một ngữ cảnh còn pause. |
+| Skip | Bỏ qua từ frame đầu, giữa shot và giữa cut/crossfade bằng bàn phím/nút UI; không chờ/giữ/xác nhận hai lần. Clear held inputs, tiêu thụ phím skip; không phát E/F/Q, di chuyển hoặc submit tên dồn khi ra phim. |
+| Pose/focus | Mở ở hướng bất kỳ, đứng/cúi, đường tắt hoặc replay vẫn trả đúng snapshot vị trí/yaw/pitch/FOV/tư thế và focus/input context. Không ghi camera trình bày thành player spawn/pose. |
+| Viewmodel | Ban đầu hiện hoặc ẩn đều restore đúng trước resume; hết/skip/replay/lỗi không để tay/vỏ đèn ở camera khác hoặc làm mất chúng ở gameplay. Không tắt/ẩn nguồn sáng/beam thật cùng vỏ đèn. |
+| Pause đồng hồ | Snapshot player/AI/ma/capture/exposure/frustum/warning/pin/sạc/gameplay/playtime và các survival timer đã có; giữ nguyên khi input bị giữ, không chạy ngầm/cộng bù/reset để được lợi. Trả điều khiển trước tiếp tục nguy hiểm. |
+| Ma/cửa/cầu | Không teleport/move ma hoặc đổi trạng thái bền vững cửa/cầu cho phim; xử lý Q-peek tạm theo hợp đồng đã PRE, mesh/collider/occluder đồng bộ. Camera phim không kích logic AI hoặc exit trigger. |
+| Save/Continue/Retry | Giữa phim, sau skip, save cũ thiếu dữ liệu trình bày hoặc qua nhiều mốc không auto-queue các phim đã lỡ, không lặp khi Continue/Retry, không mất nhiệm vụ hoặc phát spoiler. `02` phải chốt tương thích/migration trước consumers. |
+| Replay/thông tin | Chỉ phần đã mở, không tiến mission/clue/đáp án; nội dung bắt buộc xem lại được kể cả skip. CS6 không buộc nghe/chờ/xác nhận/camera, không yêu cầu trở lại bến/hạ cầu thừa khi đã đi tắt. |
+| Âm/chữ | Tắt tiếng vẫn hiểu thông tin được phép; phụ đề Việt, không đọc hộ giấy. Audio phim dừng đúng khi skip/ra; không cue săn giả, radar âm, lời đáp cuối hoặc dòng ending trước trigger thật. |
+| Accessibility | Reduced-motion dùng góc tĩnh/crossfade, không strobe/giật FOV; skip và focus-visible/điều hướng bàn phím có thể dùng ngay. Không buộc camera người chơi quay theo shot khi trở lại. |
+| Offline/lifecycle | Tất cả hoạt động dưới `file://`, không request mạng ngoài; camera/listener/audio/material/texture/track resource tạm được thu hồi đúng `dispose()`/`stop()`, không nhân đôi qua replay/start/stop. |
+
+Luật công bằng gameplay giữ nguyên: bốn điểm mẫu và frustum +12°, dừng tối đa 2 giây rồi lùi không quá 0.8 m/s; cảnh báo ít nhất 5 m/tối thiểu 3 giây; bắt chỉ ở tối đa 1.1 m khi khuất nhìn. Cửa 0°/18°/90° giữ ưu tiên E/Q; cutscene không thay các luật ấy hoặc biến 10–20 giây phim thành cảnh báo đã đủ. Hai màn đầu vẫn nonlethal, chỉ xem/skip CS2 không thay cơ hội tutorial gameplay của CAM-01.
+
+## 12. Thứ tự phụ thuộc, quyền ghi và bước chặn
+
+| Thứ tự | Chủ sở hữu | Phần phải được review/kiểm trước khi tiêu thụ |
+| --- | --- | --- |
+| 1 | `00` | Ghi bằng chứng/PRE/ledger và giao phần nhỏ theo lease ở source authority hiện hành; không lấy PASS tài liệu để cho phép mọi module ghi cùng lúc. |
+| 2 | `02`, `00` | PRE hợp đồng unlock/eligibility, input/pause ownership, pose/focus restore, skip, replay, checkpoint/seen/migration/save cũ và failure paths. Grep hết consumers; shared contract đi trước nơi tiêu thụ, cập nhật kiến trúc theo owner. |
+| 3 | `01`, `09` | Khi có nhu cầu copy/thoại mới, tranh biện/review đúng phạm vi và Claude trước sản xuất; giữ nguyên ba giấy/đáp án. Spec hiện tại chỉ cho ý nghĩa/giới hạn, không thay approval của literal mới. |
+| 4 | `03`, `07` | PRE từng primary/fallback/local camera intent, hình học và nguồn sáng; proof ảnh actual game theo mục 11 trước build track. Chưa proof thì không certify shot hoặc asset, không tự dời công trình cho camera. |
+| 5 | `02`, `04` | PRE renderer/camera/rig/viewmodel-only visibility/light/beam channels, UI phụ đề/skip/replay/accessibility/focus/input và restoration; không làm mất nguồn sáng thật hoặc dùng hide sửa gameplay clipping. |
+| 6 | `06` | PRE audio/cue/voice lifecycle, nội dung đã duyệt, phụ đề khi muted và offline; không để audio phim giả cảnh báo hoặc chạy tiếp sau skip. |
+| 7 | `02`, `04`, `03`, `06` | Sau hợp đồng/proof/asset approval tương ứng, tích hợp theo thứ tự `00` giao, mỗi tệp một writer. `main.ts` thuộc `02`; không nhập module ngoài ranh giới kiến trúc hoặc tự thực hiện schema mới từ tài liệu. |
+| 8 | `05`, `07`, `08`, `00` | Nguồn ổn định/freeze, kiểm chức năng, ảnh, geometry/fairness/lifecycle/offline; review độc lập đúng Gate, chặn P0/P1. Không lấy một intro đạt hoặc các test data làm bằng chứng tám phim/campaign đã xong. |
+
+Các phần độc lập chỉ chạy song song khi `00` xác định không chồng lease và API dùng chung đã ổn định. Bộ kiểm runtime tương ứng phải có lệnh/Exit thực, snapshot/hash và artifact phù hợp với phần source được nghiệm thu. Docs-only spec này không chạy thay các bài kiểm đó hoặc xác nhận nguồn của một writer khác.
+
+## 13. Lịch sử duyệt và ranh giới bàn giao
+
+- V1 giữ nguyên kết luận Claude BLOCKED global camera/viewmodel và primary CS6 phụ thuộc góc liên thông chưa có proof; không lấy các PASS riêng v1 làm phép triển khai.
+- V2 quyết định viewmodel-only hide/restore cho cả tám cảnh; mở rộng fallback cho thiếu sáng HOẶC góc không hợp lệ độc lập; đổi thật primary CS6 sang ba cận cảnh A/B/C. `09` vòng 2 READY và Claude PRE toàn v2 PASS đã được `00` ghi trước khi giao viết tài liệu này.
+- Chỉ spec thiết kế được hoàn tất trong lần bàn giao này. Chưa shot coordinates, API/field/schema, asset/voice literal, track/runtime, proof ảnh/nguồn sáng, số đo thời lượng hoặc chữ ký Gate nào được tạo bởi việc viết spec.
+- CAM-01, truyện nền và NAR-02B được giữ byte-exact. Tài liệu này nêu rõ phần staging CS6 thay đề xuất cũ; facts, mission completion, đường tắt, ba giấy và yêu cầu player thật qua cổng để ending không đổi.
+- Nếu cách triển khai định đổi camera intent, phạm vi thông tin, an toàn input/pause hoặc các điều kiện đã duyệt, dừng phần đổi để PRE lại trước khi làm. Không tự nới spec để hợp thức hóa thiếu sáng, clipping, góc không có thật hoặc kết quả tests.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/superpowers/specs/2026-11-30-ma-giau-lac-campaign.md SHA256 91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03
+# MA GIẤU — LẠC: chiến dịch tám màn liên thông
+
+- **Task:** `MGL-CAM-01`, triển khai tài liệu từ dàn ý `v2`; ngày 2026-11-30; tác giả Lead `01`.
+- **Trạng thái:** Đặc tả thiết kế sau Claude PRE, chưa phải chiến dịch đã có trong game; chưa ký Gate.
+- **Yêu cầu:** Nhiều nhiệm vụ mở tiếp những khu để khám phá, gây tò mò và tăng khó dần; màn đầu dễ tiếp cận.
+- **Phạm vi lần viết:** Cấu trúc chiến dịch, hành động, tiết lộ, điều kiện chuyển màn và tiêu chí thiết kế. Không sửa runtime, hợp đồng, save, dữ liệu NAR-02B hoặc spec truyện nền.
+
+## 1. Nguồn duyệt và thứ tự ưu tiên
+
+1. `AGENTS.md`, `docs/ARCHITECTURE.md` và `docs/QUALITY-GATES.md` hiện hành giữ các bất biến kỹ thuật, công bằng, nghệ thuật và quy trình.
+2. [Spec truyện nền](2026-11-30-ma-giau-lac-narrative.md), SHA256 `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`, giữ sự thật tác giả, ba vật chứng, câu chữ đã duyệt, đáp án và kết thúc cốt lõi.
+3. [Biên bản phản biện campaign](../../reviews/ma-giau-lac/narrative-debate-mgl-campaign-01.md): `01 ↔ 09` đúng hai vòng, `READY_FOR_CLAUDE` cho dàn ý `MGL-CAM-01 v2`.
+4. [Claude PRE dàn ý](../../coordination/narrative-campaign/mgl-cam-01/01-outline-v2-pre-review.md): CLI Exit `0`, PASS riêng `CAM-01.0` và từng phần `.1`–`.8`; [ledger](../../coordination/TASK-LEDGER.md) đã ghi trước khi giao viết. Dàn ý đầu vào SHA256 `ca8d3e9d974b1fe5e5299477a0469a18d42704e6d12b804e68afb5010532f098`.
+
+Spec này **thay cấu trúc tuyến ngắn và mục tiêu thời lượng 20–30 phút của bản cũ bằng chiến dịch tám màn, mục tiêu thăm dò 40–60 phút**. Thời lượng chưa được đo qua playtest; không cam kết và không dùng chờ đợi, kéo dài thoại hoặc đi lại vô nghĩa để đạt số phút.
+
+Đây không phải thay toàn bộ truyện cũ: Cò là Trần Văn Lâm, em Văn Lộc; người lớn đưa người ra đình giữa đêm nước dâng, tưởng hai anh em đã đi cùng; đứa em vẫn trốn và chờ. Ba giấy, ba lựa chọn tên, cách chọn sai/đúng và câu đáp sau cổng vẫn theo bản nền. Không thêm thủ phạm, vật chứng tên thứ tư, kho đồ, chìa khóa, vật hiến tế hoặc nghi thức mới. Không dựng cái chết hoặc xác trẻ trên màn hình.
+
+Phần thêm là ngõ sau đình, bến ao, cách mở đường và nhịp kể tại bến từ sự thật cũ. Dư âm bến chưa có văn bản/thoại sản xuất: phần câu chữ, cảnh và âm thanh ấy phải được tranh biện/review riêng trước khi làm. Không tự coi PRE dàn ý là PASS cho source, schema hoặc tài sản nghe nhìn.
+
+## 2. CAM-01.0 — Cấu trúc tiến trình chung
+
+### 2.1. Mở nhiệm vụ khác với đi vào địa hình
+
+Tám màn là tám đơn vị nhiệm vụ có hành động và điều kiện hoàn tất riêng, cùng thuộc một xóm liên thông; không phải tám lượt chọn menu hoặc tám lần đi lấy khóa. Nhiệm vụ chính mở tuần tự theo mục 3–10. Thực thể, cửa, lối đi và đường quay lại là không gian thật.
+
+Cửa/lối đã đi được có thể cho khám phá khu sau sớm. Vị trí đứng một mình không mở nhiệm vụ, cấp vật chứng hoặc nâng checkpoint. Người tới sớm vẫn biết nhiệm vụ hiện tại và có đường trở về; không được nhận toàn văn giấy tương lai, tiết lộ bến hoặc lựa chọn tên trước điều kiện tương ứng. Không làm giấy tự hết nhòe, đổi độ rõ chữ hay dựng rào vô hình theo tiến trình.
+
+Hoàn tất tương đương qua đường tắt hợp lệ phải được công nhận. Khi các điều kiện đã đủ ngay tại ranh giới, ghi nhận ngay, không bắt ra ngoài rồi đi vào lại. Không bắt bấm một chốt, giữ Q hoặc hạ cầu nếu mục tiêu đi đường đã đạt bằng tuyến hợp lệ khác. Thiết kế kỹ thuật của việc phân biệt nhiệm vụ đang mở với khu đang đứng thuộc `02`, cần PRE riêng trước khi nơi tiêu thụ triển khai.
+
+### 2.2. Ba vật chứng và ranh giới tiết lộ
+
+| Màn có nhiệm vụ đọc | ID giữ nguyên | Thông tin riêng |
+| --- | --- | --- |
+| 2 — Giếng | `clue-well-youngest` | Cò là em út, vẫn đợi người tìm. |
+| 3 — Sân đình | `clue-yard-household` | Cò thuộc nhà họ Trần bên ao; nhà họ Lê đã đủ người. |
+| 5 — Nhà bên ao | `clue-pond-brothers` | Văn Lộc là anh, Văn Lâm là em; lời dặn trong đêm nước lên. |
+
+Toàn văn giấy, journal và ba tên dùng nguyên bản nền mục 4–7 và `content/narrative.ts` của NAR-02B; tài liệu này không viết một biến thể mới. Không tự điền tên trên HUD hoặc chọn tên hộ người chơi khi đủ giấy. Họa đồ vẫn tùy chọn, chỉ dẫn tới giếng, không thành vật chứng ghép tên thứ tư hoặc điều kiện bắt buộc để qua cổng.
+
+### 2.3. Checkpoint, Retry và dữ liệu
+
+Các vị trí/mốc lưu dưới đây là **đề xuất thiết kế**, chưa phải ID, trường dữ liệu hoặc mã migration đã được chốt:
+
+| Nhịp | Ý nghĩa phần đã kiếm/đã hoàn tất cần giữ |
+| --- | --- |
+| 1 | Đã qua cổng bằng một đường hợp lệ; họa đồ chỉ giữ nếu thực sự đã xem. |
+| 2 | Giấy giếng đã nhận; cơ hội tutorial và ranh giới sang màn 3 phải được phân biệt với riêng `CPwell`. |
+| 3 | Giấy đình đã nhận, hết lượt săn đang hoạt động và đã mở nhiệm vụ ngõ sau đình. |
+| 4 | Đã tìm được đường tới hiên nhà ao; đường tắt chỉ giữ nếu thực sự đã mở. |
+| 5 | Đủ ba giấy, hết lượt săn đang hoạt động và đã mở nhiệm vụ bến ao. |
+| 6 | Đã sang bờ miếu bằng một tuyến hợp lệ; không yêu cầu nghe/xác nhận phát hiện bến. |
+| 7 | Đã gọi đúng tên, cổng thoát được mở; Continue/Retry không bắt giải tên lại. |
+| 8 | Đã vượt cổng thoát sau khi giải đúng; đây là trạng thái hoàn tất, không phải nhiệm vụ mới sau ending. |
+
+Không nhồi tám nhịp vào ba `LandmarkId` hoặc coi `CheckpointId` hiện tại đã hỗ trợ chiến dịch. `02` phải PRE riêng schema, tương thích save cũ, Retry, vị trí spawn và điều kiện khôi phục; hợp đồng gốc đi trước nơi tiêu thụ. Khóa `ma-giau-lac-save-v1` giữ nguyên; tài liệu này không tự đổi discriminator/version, nhận save ngoại lai hoặc quyết định thuật toán migration.
+
+Retry giữ đúng giấy và phần đã kiếm, không cấp chữ tương lai, không kéo theo săn chết chỉ vì có `CPwell`. Spawn/checkpoint phải có lối đi và rút hợp lệ; checkpoint không biến một căn phòng thành chỗ trú tuyệt đối. Trạng thái chưa hoàn tất phải tiếp tục được, không ghi nhầm nhịp tương lai khi chỉ đi lạc sang khu đó.
+
+### 2.4. Trục tăng khó và bất biến
+
+Hai màn đầu không gây chết. Màn 3 giới thiệu săn ở bố cục đơn giản; màn 4 tăng tìm đường/che khuất; màn 5 nối quan hệ tên trong nhà hai gian; màn 6 tăng lập tuyến và chuẩn bị đường rút; màn 7 đạt đỉnh suy luận; màn 8 giải tỏa. Không bắt mỗi màn nguy hiểm hơn màn trước bằng cách tăng tốc ma hoặc thêm săn sau khi đã gọi đúng tên.
+
+Giữ bốn điểm mẫu, đổi chỗ chỉ khi tất cả bị che và ngoài frustum +12°; bị nhìn thì dừng tối đa 2 giây rồi lùi bộ không quá 0.8 m/s theo đường hợp lệ. Cảnh báo từ ít nhất 5 m, tối thiểu 3 giây trước bắt, chỉ bắt ở tối đa 1.1 m khi khuất nhìn. Không tấn công lúc đang bị nhìn. Lời thoại, tutorial và hồi ức không được cho phép bỏ qua các điều kiện này.
+
+Cửa vẫn đóng 0°, hé 18° khi giữ Q, mở 90° bằng E; E hủy Q, Q bị bỏ qua khi mở. Mesh/collider/occluder đồng bộ, ma không tự mở cửa. Giữ lối đi thông thủy tối thiểu 0.90 m và các thông số người chơi/tầm với của kiến trúc. Cầu gập là phần geometry/va chạm mới cần PRE và kiểm toán riêng, không tự coi tương đương một cánh cửa đã được chứng nhận.
+
+Đường đi, chữ và cảnh báo phải hiểu được khi tắt tiếng. Không bắt đọc chữ texture nhỏ trong tối hoặc nghe một âm rất nhỏ. Giữ kiến trúc cột bê tông mốc nứt, đế đá loe, mái dốc xà lộ; toon/viền mực toàn cảnh, mảng sáng tối phẳng, đèn pin chủ đạo, sepia → đen. Runtime phải offline dưới `file://`, bảo toàn save và dispose; bản chữ không chứng minh các mục đó đã đạt.
+
+## 3. CAM-01.1 — Cổng tre: bước vào xóm
+
+- **Mục tiêu:** Hiểu cách điều khiển cơ bản và tự tìm lối qua cổng vào xóm.
+- **Thao tác/khám phá:** Nhịp đầu ở xe chỉ giới thiệu đi/nhìn; tới đoạn tối mới gợi bật đèn; khi đối diện họa đồ/cổng mới gợi E. Không dồn cả bốn hướng dẫn lên một khung đầu tiên. Người đã biết có thể đi nhanh; không kiểm tra đủ phím mới cho tiến.
+- **Tiết lộ và câu hỏi tiếp:** Họa đồ chỉ đường tới giếng; tiếng đếm gây tò mò về người còn trong xóm. Chưa tên thật, nước dâng, miếu hoặc đáp án.
+- **Kết thúc → mở tiếp:** Qua cổng thật bằng tuyến hợp lệ thì mở nhiệm vụ giếng. Không bắt đọc họa đồ hoặc bật F nếu đã tìm được lối.
+- **Tới sớm/đường tắt/Retry:** Nhận tuyến đi hợp lệ tương đương; còn quay lại xe. Chỉ lưu đã xem họa đồ nếu thật sự tương tác, không coi nó là một trong ba giấy.
+- **Độ khó và nghiệm thu:** Không săn gây chết; từng thời điểm chỉ một hướng dẫn phù hợp vị trí. QA phải thử người mới, người bỏ qua họa đồ và người đi nhanh: đều có thể vào màn 2, không nhảy tới giấy sau.
+
+## 4. CAM-01.2 — Giếng: người đang trốn
+
+- **Mục tiêu:** Tìm giấy giếng và có cơ hội hiểu phản ứng của thực thể khi bị nhìn.
+- **Thao tác/khám phá:** Soi dưới gờ giếng, đọc giấy thứ nhất. Không buộc góc camera hẹp để nhận vật chứng. Mảnh giấy và phụ đề đầu giếng giữ nguyên bản nền; tutorial không là lời giảng về tai nạn.
+- **Vị trí/cơ hội tutorial:** Khu cung cấp hướng dẫn nằm trên đoạn tiếp cận vòng ngoài giếng từ đầu ngõ, trước điểm đọc giấy. Lối từ vòng giếng sang sân đình phải còn một cơ hội cung cấp cùng hướng dẫn trước ranh giới màn 3 cho người đi nhanh hoặc tiếp cận từ hướng khác. Đây là vị trí thiết kế theo tuyến, chưa phải tọa độ/trigger source đã duyệt; `02/03/07` phải chốt và đo ở phần PRE dựng cảnh.
+- **Cách cung cấp:** Tại cơ hội trên, chữ hướng dẫn đã có trong `NARRATIVE_COPY.tutorial.lookInstruction` được cung cấp khi người chơi còn điều khiển được; có tình huống hình ảnh để nhận biết thực thể dừng/lùi khi quan sát. Bố trí actor/đường tiếp cận hợp lệ từ cảnh, không teleport vào trước camera hoặc bắt khóa camera. Không yêu cầu người chơi nhìn đúng, giữ đủ giây, nghe hết hoặc bấm xác nhận mới được đi tiếp.
+- **An toàn:** Toàn giai đoạn màn 2 nonlethal, kể cả đọc giấy trước, làm sai tutorial, đi nhanh hoặc đi sang địa hình sân đình quá sớm. `CPwell` lưu giấy không tự bật sát thương. Chỉ việc đứng ở sân đình cũng không đủ bật săn.
+- **Tiết lộ và câu hỏi tiếp:** Cò là em út và vẫn chờ người tìm; chưa họ/tên thật, nhà ao hoặc nguyên nhân nước lên. Câu hỏi tiếp là vì sao cuộc chơi còn kéo dài.
+- **Kết thúc → mở tiếp:** Đã nhận giấy giếng, đã được cung cấp cơ hội hướng dẫn bằng chữ/hình, rồi tới ranh giới sân đình thì hoàn tất màn 2 và mở nhiệm vụ màn 3. Không có điều kiện nghe/chờ/làm đúng. Nếu đã ở ranh giới khi các điều kiện vừa đủ, ghi nhận tại đó.
+- **Tới sớm/đường tắt/Retry:** Tới sớm vẫn nonlethal, không nhận giấy đình và còn quay giếng được. Retry với giấy đã kiếm nhưng tutorial/chuyển màn chưa xong phải giữ nguyên khả năng hoàn thành an toàn; không bỏ qua hướng dẫn chỉ vì đã có giấy.
+- **Độ khó và nghiệm thu:** Không gây chết ở mọi biến thể trên. QA phải thử đọc giấy trước tutorial, đi nhanh qua cơ hội đầu, vòng lại từ sân đình, tắt tiếng và Retry giữa tutorial; tất cả còn điều khiển/đường lui, không bị khóa chờ hoặc bật săn từ `CPwell` đơn lẻ.
+
+## 5. CAM-01.3 — Sân đình: một nhà còn thiếu người
+
+- **Mục tiêu:** Tìm tờ tìm trẻ dưới hiên và học cách đọc cảnh báo săn trong một bố cục dễ hiểu.
+- **Thao tác/khám phá:** Khu nhỏ có hai vòng đường nối lại. Lượt săn đầu chỉ dùng một hướng tiếp cận dễ đọc, có vùng quan sát và lối lùi thật; không đột ngột vây từ nhiều góc. Việc phải chờ một lượt săn diễn ra không phải điều kiện thu giấy hoặc hoàn tất màn; chỉ không chuyển checkpoint khi còn săn đang hoạt động.
+- **Điều kiện nguy hiểm:** Chỉ sau khi hoàn tất màn 2, được cung cấp cơ hội tutorial và bước vào nhiệm vụ màn 3 mới đủ điều kiện mở săn gây chết. Người chỉ có giấy giếng, chỉ có `CPwell` hoặc chỉ đứng trong địa hình đình sớm chưa đủ điều kiện.
+- **Cue lượt săn đầu:** Cảnh cho phép nhìn và nhận biết thực thể trên hướng tiếp cận, không dùng âm thanh làm kênh duy nhất. Bắt đầu cảnh báo phải đồng thời có chữ/hình trạng thái cảnh báo; dùng các câu đã duyệt qua `NARRATIVE_COPY.hunt.warningSubtitle` và `warningHint`, không tự thêm lời mới. Không biến phụ đề thành radar xuyên tường hoặc ép quay camera. Cue hình và actor thật phải được kiểm từ tầm mắt người chơi tại các vị trí hỗ trợ.
+- **Ngưỡng bắt buộc:** Cảnh báo bắt đầu khi thực thể cách ít nhất 5 m; bảo đảm ít nhất 3 giây cảnh báo trước khi có thể bắt. Chỉ bắt ở tối đa 1.1 m và đang khuất nhìn. Cue không được hiện muộn hơn thời điểm luật săn bắt đầu tính, hoặc chỉ phát tiếng mà thiếu chữ khi tắt tiếng.
+- **Tiết lộ và câu hỏi tiếp:** Giấy thứ hai cho nhà họ Trần bên ao, loại họ Lê bằng đúng câu chữ nền. Chưa đưa Văn Lâm/Văn Lộc hoặc lời giải tên lên HUD.
+- **Kết thúc → mở tiếp:** Giấy đình đã nhận, không còn lượt săn đang hoạt động và qua cửa/lối sau đình thật thì mở nhiệm vụ ngõ sau đình. Cửa mở bằng E bình thường, không mở phép thuật do đọc giấy.
+- **Tới sớm/đường tắt/Retry:** Qua cửa sớm được khám phá nhưng chưa nhảy tiến trình, giấy ao hoặc checkpoint. Có đường về đình/giếng; tuyến hợp lệ tới cùng ranh giới được ghi tương đương. Retry giữ giấy đã kiếm, không tự cho rằng cứ đóng cửa hoặc mất tiếng chân là đã thoát săn.
+- **Độ khó và nghiệm thu:** Đầu tiên học cảnh báo và một hướng tiếp cận; không tăng khó bằng giảm 5 m/3 giây. QA kiểm đo cue từ các vị trí hỗ trợ, tắt tiếng, quay nhìn thực thể, rút qua cả hai vòng và trở lại; không bắt bất ngờ hoặc xuyên cửa.
+
+## 6. CAM-01.4 — Ngõ sau đình: đọc những lối bị che khuất
+
+- **Mục tiêu:** Tìm tuyến tới hiên nhà ao qua hai sân/nhà bỏ hoang khi đường thẳng bị tường sập chặn thật.
+- **Thao tác/khám phá:** Đối chiếu họa đồ nếu đã xem, hướng bờ ao và các khoảng mở; dùng Q-peek khi cần để chọn lối ngắn bị che hoặc lối vòng dễ quan sát. Họa đồ vẫn không là yêu cầu bắt buộc. Không có lượt lấy khóa hoặc giấy tên mới.
+- **Tiết lộ và câu hỏi tiếp:** Dấu nước cao trên các cột gợi biến cố; chưa kể hết sự thật bằng chữ ở khu này. Nhà ao trở thành điểm đến có nghĩa sau thông tin nhà họ Trần.
+- **Kết thúc → mở tiếp:** Sau màn 3, tới hiên nhà ao bằng bất kỳ tuyến hợp lệ nào thì hoàn tất màn 4 và mở nhiệm vụ nhà ao. Đường tắt mở từ phía tới chỉ giúp quay đình thuận tiện, không phải checkbox bắt buộc.
+- **Tới sớm/đường tắt/Retry:** Tới hiên trước tiến trình được khám phá và quay lại nhưng không đọc giấy ao sớm. Người tìm ra tuyến hợp lệ không phải quay lại giữ Q, bấm chốt hoặc đi vòng lại. Checkpoint hiên là đề xuất, phải có đường rút đã được kiểm.
+- **Độ khó và nghiệm thu:** Tăng lựa chọn hướng và đọc che khuất, giữ nguyên ma/cửa. `07` kiểm tường sập, khoảng thông thủy, đường vòng/shortcut và collider; `05` thử nhiều tuyến, cả bỏ qua họa đồ, không kẹt và không nhận trước phần tên ở nhà ao.
+
+## 7. CAM-01.5 — Nhà bên ao: lời dặn người anh
+
+- **Mục tiêu:** Tới gian trong, đọc giấy hai anh em và tự nối đủ dữ kiện tên.
+- **Thao tác/khám phá:** Đi qua gian ngoài có bàn thờ rồi tới phản trong gian trong. Dùng cửa thật và góc nhìn để quan sát trước khi vào, có đường lui ở bố cục hai gian. Giấy thứ ba/lời dặn không đổi; không thêm họ tên trên cửa hoặc bàn thờ.
+- **An toàn đọc bắt buộc:** Chữ đầy đủ nằm ở lớp đọc chủ động/nhật ký. Nếu lớp đọc giữ input hoặc khóa điều khiển FPS, nguy hiểm gameplay liên quan phải được tạm dừng đồng bộ: ma không tiếp tục áp sát/bắt, thời gian cảnh báo không âm thầm trôi trong khi người chơi không thể phản ứng. Khi đóng lớp đọc, trả điều khiển trước khi tiếp tục nguy hiểm từ trạng thái đã dừng. Không dùng việc người chơi đang đọc làm lý do bỏ điều kiện nhìn/cự ly/cảnh báo; không tự thêm săn hoặc làm ma nhảy tới sau lưng.
+- **Giới hạn của an toàn đọc:** Đây là yêu cầu kết quả thiết kế, chưa chọn trường state, API hay cách pause. `02/04/06` phải PRE phần tích hợp riêng. Không coi vị trí đặt giấy hoặc toàn căn nhà là nơi trú tuyệt đối, và không dựa vào giả định vừa hết săn nên chắc chắn an toàn để bỏ kiểm tra UI khóa input.
+- **Tiết lộ và câu hỏi tiếp:** Đủ ba quan hệ để tự suy ra tên; UI không chọn hộ. Giấy/dấu nước xác nhận đêm nước lên. Câu hỏi tiếp là người lớn đã tưởng hai anh em đi đâu trong lúc Cò vẫn trốn và chờ, không mở một tuyến săn thủ phạm mới.
+- **Kết thúc → mở tiếp:** Đã nhận giấy ao, không còn lượt săn đang hoạt động và ra cửa hậu tới bến thì mở nhiệm vụ bến ao. Cửa hậu mở bằng E bình thường, không bị khóa vì chưa đọc giấy.
+- **Tới sớm/đường tắt/Retry:** Tới bến sớm không kích dư âm tiết lộ hoặc checkpoint tương lai, có đường quay nhà. Nếu đã ở ranh giới khi điều kiện đủ, ghi ngay. Retry giữ đúng ba giấy đã kiếm, không tự gọi tên hoặc cho rằng đã có dữ liệu nghĩa là đã hoàn tất miếu.
+- **Độ khó và nghiệm thu:** Tăng quan sát phòng và nối quan hệ, không tăng tốc ma. QA mở/đóng đọc khi gần nguy hiểm hoặc sát thời điểm cảnh báo; khi input bị giữ không có ma/thời gian nguy hiểm chạy ngầm, đóng đọc phục hồi điều khiển đúng. Tắt tiếng vẫn đọc đủ; không bị cấp hoặc mất giấy do mở lại, pause hoặc Retry.
+
+## 8. CAM-01.6 — Bến ao: căn nhà bị bỏ lại sau lưng
+
+- **Mục tiêu:** Đọc địa hình và mở tuyến sang miếu, đồng thời hiểu ý nghĩa của lần bỏ sót đứa trẻ.
+- **Thao tác/khám phá:** Miếu nhìn thấy ở bờ bên kia, tuyến thẳng hỏng. Quan sát bờ cao, phần cầu đứng và đường rút; hạ một nhịp cầu gỗ gập bằng chốt sẵn tại bến. Không tìm phụ tùng, nhặt khóa, QTE hoặc nhảy vực. Có hai hướng rút hợp lệ trước thao tác; cầu/lối lui không đóng sau lưng.
+- **Phát hiện riêng:** Góc nhìn ngược liên hệ nhà ao với hướng đình, cho thấy gian trong khuất phía sau. Một dư âm/hồi ức vô danh ngắn, có chữ khi tắt tiếng, chỉ xác nhận sự thật cũ: người lớn lo đưa người ra đình và tưởng hai anh em đã đi cùng. Không khẳng định thêm thuyền sơ tán, thủ phạm hoặc ý đồ ác của người anh. Việc hạ cầu tạo cơ hội nhìn lại căn nhà rồi mở đường sang miếu.
+- **Ý nghĩa cảm xúc:** Người chơi hiểu một lần bỏ sót giữa cảnh chạy nước; Cò vẫn chờ trong vai đứa trốn. Đến miếu gọi tên là tìm thấy đứa trẻ, không chỉ nhập mật mã sau ba giấy. Không viết lời thoại/chữ sản xuất mới tại đây, không thêm giấy tên, tên đầy đủ, clue ID hoặc một cuộc giải đáp khác sau miếu.
+- **Cung cấp trên tuyến, không gate tiếp nhận:** Phát hiện được cung cấp ở tuyến chơi màn 6, không giấu trong nhánh phụ cần dò trúng mới có truyện. Nội dung có thể xem lại. Người chơi không phải nghe hết, chờ, xác nhận đã đọc hoặc nhìn đúng góc/camera để hoàn tất màn. Không khóa camera nhằm chứng minh đã xem.
+- **Nếu đi tắt hợp lệ:** Vẫn mở nhiệm vụ miếu và ghi tiến trình tương đương khi đủ điều kiện; phần phát hiện có bản xem lại được cung cấp mà không bắt quay về điểm dựng cảnh, hạ cầu thừa hoặc chấp nhận một điều kiện nghe/xem mới. Tới bến sớm trước màn 5 không được kích phần tiết lộ này.
+- **Kết thúc → mở tiếp:** Sau màn 5, đi được tới bờ miếu bằng một tuyến hợp lệ thì hoàn tất màn 6 và mở nhiệm vụ miếu. Khả năng hoàn tất không phụ thuộc cờ đã nghe, đã xác nhận hoặc đã xoay camera xem hồi ức.
+- **Retry và độ khó:** Checkpoint đề xuất ở đầu bờ miếu giữ phần đường đã kiếm theo hợp đồng được review sau. Độ khó ở lập tuyến và chuẩn bị rút lui; không thêm thời hạn hạ cầu, ép chờ một lượt săn hoặc giảm ngưỡng cảnh báo.
+- **Nghiệm thu/phụ thuộc:** `03/07` phải kiểm khả thi hình học của góc nhà → đình/gian trong và cầu/đường ma, không dùng lời mô tả thay số đo/ảnh. `01/06` review riêng chữ/thoại/cue; `04` có cách xem lại không biến nó thành vật chứng tên. `05` thử tắt tiếng, không dừng bước, không nhìn lại, bỏ qua bản xem lại và đi tắt hợp lệ: đều sang miếu, không kẹt hoặc mất khả năng giải tên.
+
+## 9. CAM-01.7 — Miếu: gọi tên đứa đang trốn
+
+- **Mục tiêu:** Tự nối ba vật chứng và gọi tên, kết thúc cuộc trốn tìm.
+- **Thao tác/khám phá:** Đọc lại đúng giấy đã kiếm và chọn trong ba tên cũ. Không có đáp án thứ tư, vật phẩm mới hoặc chữ đáp án trên mesh bài vị. Toàn bộ chữ/lựa chọn đã duyệt theo bản nền và NAR-02B.
+- **Readiness và chọn sai:** Trước so tên, kiểm cùng một điều kiện sẵn sàng cho cả ba lựa chọn: hệ quả săn chuẩn có thể thực hiện hợp lệ. Chưa sẵn thì không tiêu thụ/lưu/đánh giá tên, không lộ đúng sai và còn đóng bảng/điều khiển/rút lui/thử lại. Sai chỉ được nhận khi có hệ quả hợp lệ; dùng săn chuẩn, không bắt tức thời hoặc đưa ma tới sát người.
+- **Mở lại lựa chọn:** Chỉ khi hệ thống xác nhận đã thoát lượt săn, hoặc sau Retry. Đóng cửa, mất tiếng chân hoặc nhìn thẳng một lần không tự là điều kiện thoát; không cho thử tiếp trên màn chết.
+- **Tiết lộ và kết thúc → mở tiếp:** Gọi đúng Trần Văn Lâm làm tiếng đếm dứt, mở cổng thoát thật và nhiệm vụ lối ra. Chưa ending, không dịch chuyển An. Giữ trạng thái đã giải đúng qua Continue/Retry, không bắt làm lại tên hoặc giao thêm nhiệm vụ trả vật phẩm.
+- **Tới sớm/đường tắt/Retry:** Khám phá địa hình miếu sớm không mở ba tên/chốt tên khi thiếu giấy/tiến trình. Có đường rút qua sân và cầu; phần chống kẹt/readiness, checkpoint resolved và các cấu hình cửa phải được `02/03/07/05` chứng minh ở PRE/kiểm thử riêng.
+- **Độ khó và nghiệm thu:** Đỉnh suy luận và đọc tình huống, giữ 5 m/3 giây/1.1 m cùng luật nhìn. QA thử mọi tên ở trạng thái chưa sẵn: cùng bị từ chối, không khóa vĩnh viễn; nhận tên sai thì săn hợp lệ và có thể thoát/Retry; đúng thì mở đường, không tự ending hoặc thu hồi kết quả đúng khi tải lại.
+
+## 10. CAM-01.8 — Lối ra: đi nốt con đường đã mở
+
+- **Mục tiêu:** Tự định hướng qua phần đường cuối và bước qua cổng thoát.
+- **Thao tác/khám phá:** Dùng mốc đã học để tới cổng đã mở; đây là đoạn chơi giải tỏa sau đỉnh miếu, không phải câu đố tên/khóa mới. Không ép tìm vật phẩm, trả lời thêm hoặc đi vòng để kéo dài.
+- **Tiết lộ:** Câu đáp cuối và màn kết giữ nguyên bản nền, chỉ sau khi thật sự qua cổng. Ma không săn trả đũa sau khi cuộc chơi đã kết thúc bằng tên đúng.
+- **Điều kiện hoàn tất:** Đã giải đúng và vượt trigger cổng thật thì mới ending. Chỉ bấm tên đúng hoặc chỉ đi vào địa hình cổng sớm không đủ.
+- **Đường lui/Retry:** Chưa qua cổng vẫn quay lại được; Continue/Retry dùng checkpoint đã giải ở màn 7, không mất tên đúng hoặc kích lại săn. Phần đã hoàn tất ở màn 8 không mở nhiệm vụ mới sau kết thúc.
+- **Độ khó và nghiệm thu:** Hạ căng thẳng, kiểm khả năng nhớ mốc thay vì thêm nguy hiểm. QA thử gọi đúng nhưng chưa đi, đi tới cổng trước khi giải, quay lại rồi Continue và cuối cùng vượt trigger: ending xảy ra đúng một lần ở điều kiện hợp lệ; không săn trả đũa, tự dịch chuyển hoặc khóa mới.
+
+## 11. Nghiệm thu thiết kế và bàn giao từng phần
+
+### 11.1. Ma trận bắt buộc trước khi coi chiến dịch runtime hoàn tất
+
+| Nhóm | Bằng chứng cần có ở phần triển khai tương ứng |
+| --- | --- |
+| Tiến trình | Tám mục tiêu có hành động/điều kiện riêng; chuyển màn khi đủ điều kiện ngay tại boundary; đứng ở khu sau không tự nhảy nhiệm vụ. |
+| Mở đầu | Hướng dẫn lần lượt; bỏ họa đồ/F vẫn tiến được; mọi biến thể màn 2 nonlethal; riêng `CPwell` không bật săn. |
+| Cảnh báo | Lượt săn đầu có cue hình/chữ khi tắt tiếng; số đo tối thiểu 5 m/3 giây, bắt chỉ tối đa 1.1 m khi khuất. |
+| Vật chứng | Ba ID và nguyên văn đã duyệt; sai thứ tự/đến sớm không nhận/lộ chữ/checkpoint; đọc lại/Retry không trùng hoặc cấp trước. |
+| Đọc và điều khiển | Lớp đọc khóa input thì nguy hiểm được dừng đồng bộ; đóng trả input trước tiếp tục; không chết do thời gian/ma chạy ngầm. |
+| Tìm đường | Đường chính/đường tắt thật, lối rút hợp lệ, không rào ảo; không buộc thao tác Q/chốt/cầu thừa khi đã có tuyến hợp lệ. |
+| Bến | Cung cấp phát hiện trên tuyến và xem lại; tắt tiếng/không chờ/không xác nhận/không nhìn đúng góc/đi tắt vẫn sang miếu; không thêm clue tên. |
+| Miếu/kết | Readiness đồng nhất, sai có săn/thoát/Retry hợp lệ; đúng giữ resolved và mở cổng; chỉ qua trigger sau resolved mới ending, không săn trả đũa. |
+| Save/Retry | PRE riêng schema/migration, bảo toàn phần đã kiếm và đúng trạng thái tutorial/resolved; không nhận save ngoại lai; kiểm save thật qua reload. |
+| Hình ảnh/âm thanh | Gameplay mới đúng art, collider/occluder/đường ma được kiểm; âm thanh offline và phụ đề đúng sự kiện; không gửi ảnh cho Claude. |
+
+Mục tiêu 40–60 phút phải đo bằng playtest sau khi có nhiệm vụ thật, gồm khả năng tiếp cận của người mới và mức tăng khó; trước đó chỉ là giả thuyết. Một lượt chơi hoặc test data không chứng minh cả chiến dịch/ảnh/audio đã đạt.
+
+### 11.2. Thứ tự phụ thuộc và người sở hữu
+
+| Thứ tự | Chủ sở hữu | Phần việc và điểm chặn |
+| --- | --- | --- |
+| 1 | `00` | Ghi bằng chứng PRE/ledger, chia phần nhỏ và giao lease; giữ source freeze khi QA/đóng gói. Không dùng spec này làm lệnh ghi mọi module. |
+| 2 | `02`, `00` | PRE riêng hợp đồng chiến dịch, phân biệt mission/địa hình, checkpoint/save/migration/Retry và eligibility săn; `00` cập nhật kiến trúc. Grep hết consumers trước đổi shared contract, hợp đồng trước nơi tiêu thụ. |
+| 3 | `01` | Sau API chốt mới đề xuất dữ liệu campaign. Bảo toàn ba giấy; nếu soạn chữ/thoại bến hoặc đổi truyện/manh mối thì đi đúng quy trình `01 ↔ 09` và Claude trước sản xuất, không tự bịa literal trong đợt này. |
+| 4 | `03`, `07` | PRE từng phần tuyến/cửa/đường tắt/cầu/anchor/tutorial/cue; dựng và đo hình học, đường ma, tầm nhìn và góc bến. Kiểm gameplay thật theo từng phần, không dùng grep thay ảnh hoặc số đo. |
+| 5 | `02`, `04`, `06` | Sau hợp đồng và từng dependency ổn định mới PRE/nối main, AI, nhiệm vụ, reader/journal, pause an toàn, phụ đề/cue và replay bến. Module giao tiếp qua contracts/main đúng kiến trúc; không hai writer cùng sửa một tệp. |
+| 6 | `05`, `06`, `07` | Source ổn định/freeze, chạy hành trình thật cả early/shortcut/muted/đọc/nhánh sai/chết/Retry/Continue; âm thanh offline, đường đi/ma và các cấu hình cửa. |
+| 7 | `08`, `00` | Review độc lập theo Gate hiện hành, chặn P0/P1; không coi PASS dàn ý, spec hoặc một phần visual là chữ ký cả chiến dịch/phát hành. |
+
+Các phần độc lập chỉ được chạy song song sau khi `00` xác định không chồng lease và hợp đồng dùng chung đã ổn định. Mỗi thay đổi consumer phải kiểm toàn project và kiểm cơ bản mà người chơi thấy khi mở game; không chỉ báo xanh test của module riêng.
+
+## 12. Ranh giới hoàn tất của tài liệu này
+
+- Đã đặc tả tám màn theo đúng outline v2 và các điểm Claude yêu cầu làm rõ: mission/địa hình, cơ hội tutorial, cue săn đầu, an toàn đọc nhà ao, bến không gate nghe/chờ/xác nhận/camera.
+- Chưa tạo contract/save/schema/migration, geometry/cầu/actor, UI/reader/copy mới, audio hoặc logic chiến dịch. Baseline truyện và NAR-02A/B không bị tài liệu này ghi đè.
+- Chưa có lệnh kiểm thử runtime, E2E campaign, số đo thời lượng, ảnh nghiệm thu mới hoặc ký Gate nào cho chiến dịch tám màn. Các bài kiểm trong mục 3–11 là yêu cầu tương lai, không phải kết quả đã chạy.
+- Mọi phần đổi ngoài outline được duyệt phải dừng phần đổi để PRE lại; mọi source/assets tiếp theo đều cần review đúng phạm vi và quyền ghi riêng trước triển khai.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/superpowers/specs/2026-11-30-ma-giau-lac-narrative.md SHA256 27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6
+# MA GIẤU — LẠC: nội dung truyện, vật chứng và lời hiển thị
+
+- **Task:** `MGL-NAR-01` · Ngày: 2026-11-30 · Chủ trì: Lead `01`.
+- **Trạng thái:** Bản thiết kế để review; chưa được đưa vào game, chưa ký duyệt Gate nào.
+- **Đầu vào:** Dàn ý riêng của task đã được Claude review `PASS`, ghi trong `docs/coordination/TASK-LEDGER.md` trước khi viết.
+- **Phạm vi:** Truyện, câu chữ và điều kiện tiết lộ; không thay runtime, hợp đồng, save, cảnh hay âm thanh.
+
+## 1. Ý tưởng và thứ tự tài liệu
+
+An bước qua cổng tre để tìm đường ra khỏi xóm. Trong những căn nhà tối, một đứa trẻ vẫn đếm cho cuộc trốn tìm không ai quay lại kết thúc. Muốn mở lối ra, An phải tìm đúng đứa đang trốn, ghép tên thật của nó từ ba vật chứng và gọi tên ấy tại miếu.
+
+Nỗi sợ đi từ cảm giác có người cùng đường đến nhận ra tiếng đếm đang chờ chính mình. Điểm kết là một lời đáp muộn, kiệm lời, không có bài giảng về sự tích.
+
+Đây là câu chuyện hư cấu của game. Tên người, xóm và luật hồn ma không đại diện cho một tín ngưỡng hay nghi thức phổ quát của người Việt.
+
+`AGENTS.md` hiện hành và `docs/ARCHITECTURE.md` có ưu tiên khi khác với bản thiết kế/kế hoạch 29/11. Bản bổ sung này dùng **nhà cột cao bê tông cũ mốc nứt trên đế đá loe, mái dốc xà lộ tối màu xiêu vẹo**, cổng tre mục, xe kéo gỗ gãy, giấy dó và đèn dầu.
+
+Lớp hình ảnh: 3D toon / graphic-novel kinh dị; viền mực đen toàn cảnh, sáng tối thành mảng, đèn pin chủ đạo, sepia ở vùng sáng rồi gần đen ngoài chùm đèn. Những mô tả này là yêu cầu cho triển khai sau, chưa phải bằng chứng hình ảnh đã đạt.
+
+Danh sách phải rà để loại khỏi chỉ dẫn dựng cảnh và chữ mới: nhà tranh, mái rơm làm kiến trúc chủ đạo, vách bùn trát rơm, xe máy/xe cơ giới, chrome bóng, nhựa, biển điện, đèn LED, PBR mềm. Việc liệt kê tại đây là checklist cấm, không phải đạo cụ yêu cầu.
+
+## 2. Sự thật dành riêng cho người thiết kế
+
+**Không đưa nguyên mục này vào HUD, nhật ký hoặc lời mở đầu.**
+
+Đứa trẻ là **Trần Văn Lâm**, tên ở nhà **Cò**, em út của Văn Lộc. Hai anh em chơi trốn tìm gần giếng. Cò chạy về căn nhà bên ao, trốn dưới phản gian trong trong lúc anh còn đếm ngoài sân.
+
+Đêm ấy nước dâng. Người lớn lo đưa người ra đình, tưởng hai anh em đã đi cùng nhau. Cò vẫn chờ anh tìm; khi nước vào nhà, không ai quay lại kịp. Người sống từng biết tên thật của nó và đã lập bài vị. Rồi xóm tản mác; nước và thời gian xóa mất nét tên trên gỗ, không còn ai ở lại gọi đứa đang trốn. Tên đã mất nét ở hiện tại, không phải người trong xóm chưa từng biết tên.
+
+Thực thể lặp cả hai vai: nó đếm như người anh rồi lại chờ như đứa em đang trốn, kéo người lạc đường vào vai người đi tìm. Nó vừa mong được gọi đúng tên, vừa không cho ai bỏ đi trước lúc tìm thấy mình. Chọn sai khiến nó cảm thấy mình lại bị quên; chọn đúng chấm dứt cuộc chơi, mở cổng ra đường lớn.
+
+Không dựng cái chết của trẻ trên màn hình. Dấu nước cũ, phản gỗ và những câu chữ đứt quãng gợi sự việc; không có cảnh bạo lực hay xác trẻ để thay cho kể chuyện.
+
+Ba vật chứng là ba lần kiểm tra/đọc ở dấu mốc, không thêm kho đồ, chìa khóa, vật phẩm hiến tế hoặc nhiệm vụ phụ. Họa đồ ở mở đầu chỉ chỉ đường, không phải vật chứng ghép tên thứ tư.
+
+## 3. Nhịp tuyến và cách đặt cảnh
+
+Mốc 20–30 phút là **mục tiêu thiết kế chưa đo bằng playtest**. Khoảng thời gian dưới đây dành cho tìm đường, quan sát và tránh ma, không phải yêu cầu khóa người chơi chờ hết giờ hoặc kéo dài câu thoại.
+
+| Khu / nhịp dự kiến | Hành động và hình ảnh chủ đạo | Điều được tiết lộ | Âm thanh/phụ đề dự kiến |
+| --- | --- | --- | --- |
+| `gate` · 2–3 phút | Đọc họa đồ trên xe kéo gỗ gãy; qua cổng tre theo dải vải | Có giếng làng; chưa biết tên hay tai nạn | Tiếng đếm nhỏ; phụ đề `[Tiếng trẻ đếm ở cuối ngõ]` |
+| `well` · 4–5 phút | Rọi dưới gờ giếng, đọc mảnh giấy, quan sát bóng trẻ trong lần hướng dẫn | Đứa đang chơi là Cò, con út; chưa biết họ/tên thật | Câu trẻ `Cò trốn kỹ lắm.` cùng phụ đề và mảnh giấy có chữ Cò |
+| `communal-yard` · 4–6 phút | Đọc tờ tìm trẻ ở mái hiên đình; có vòng tránh quanh sân | Cò thuộc nhà họ Trần, bên ao; có người từng tìm nó | Ván hiên kêu; nhịp săn có tín hiệu chữ và âm thanh |
+| `pond` / nhà · 5–8 phút | Qua hiên cột mốc; mở cửa, đọc giấy trên phản gian trong | Tên hai anh em và thứ bậc; dấu nước gợi chuyện đã xảy ra | Một giọt nước lặp lại, rồi ngừng khi đọc xong; không thay cảnh báo săn |
+| `shrine` · 3–5 phút | Xem ba vật chứng đã có, chọn tên ở bài vị | Ghép đủ danh tính, đối diện chuyện bị bỏ quên | Đúng: tiếng đếm dừng; sai: dùng cảnh báo săn chuẩn |
+| `exit` · 2–3 phút | Rời miếu theo đèn dầu, đi qua cổng đã mở | Cuộc chơi kết thúc khi An thật sự ra khỏi xóm | Gió và tiếng bước chân; câu đáp cuối chỉ hiện sau khi qua cổng |
+
+Tổng nhịp dự kiến là 20–30 phút. Lượt chọn sai, chết hoặc đọc lại có thể làm dài hơn; không cam kết thời lượng cho từng người chơi.
+
+Mỗi đoạn chỉ có một hướng tiến chính, được dẫn bằng đèn dầu thấp và dải vải bạc màu. Đường vòng dùng cho quan sát/rút lui phải nối trở lại tuyến; không giấu manh mối bắt buộc trong nhánh không có dấu hiệu.
+
+Nhà bên ao có hai phòng chơi được: gian ngoài với bàn thờ leo lét, gian trong có phản và giấy ghi hai anh em. Chữ trên giấy phải đọc được ở lớp đọc văn bản; không buộc giải nét mực nhỏ trên texture trong bóng tối.
+
+Vệt nước trên cột và chân phản là nền kể chuyện, không được tự tính thành clue mới. Không cần nhìn đúng một góc camera hoặc nghe một tiếng rất nhỏ để ghi nhận dấu mốc.
+
+Mọi tiếng, phụ đề, cảnh và tương tác mới trong bảng là **đề xuất chưa sản xuất**. Nội dung người chơi thấy được quy định tiếp ở mục 4–7.
+
+## 4. Ba vật chứng và suy luận tên
+
+Các ID dưới đây là **ID đề xuất thiết kế**, chưa thêm vào `contracts.ts` hay `RunState`. Lead `02` phải chốt tương thích trước khi Lead `01` tạo dữ liệu runtime.
+
+| Dấu mốc | ID đề xuất | Vật mang tin / điều kiện được đọc và nhận | Thông tin riêng |
+| --- | --- | --- | --- |
+| `well` | `clue-well-youngest` | Mảnh giấy gấp mắc dưới gờ giếng khô; đọc khi giếng là mốc kế tiếp | Cò là người em út trong cuộc chơi |
+| `communal-yard` | `clue-yard-household` | Tờ tìm trẻ dưới hiên đình; phải hoàn tất giếng | Cò thuộc họ Trần, nhà bên ao |
+| `pond` | `clue-pond-brothers` | Giấy ghi hai anh em trên phản gian trong; phải hoàn tất sân đình | Văn Lộc là anh, Văn Lâm là em |
+
+### 4.1. Chữ trên vật chứng
+
+Mỗi khối trích dẫn là toàn bộ chữ đọc được của đúng vật chứng, chỉ hiện ở lớp đọc chủ động hoặc nhật ký sau khi đủ điều kiện. Không đổ cả khối lên toast/HUD lúc người chơi di chuyển. Toast nhận giấy chỉ dùng câu `Đã ghi lại lời trên giấy.` Chỗ rách và vết ẩm không che chữ bắt buộc để suy luận.
+
+**Giếng — mảnh giấy của hai anh em:**
+
+> Cò là út, được trốn trước.
+> Anh đếm đủ rồi phải tìm em.
+
+Lúc đọc lần đầu, bóng trẻ ở xa nói `Cò trốn kỹ lắm.` Phụ đề phải hiện cả khi tắt tiếng; câu này xác nhận Cò là đứa đang chơi, không chứa thông tin ghép tên ngoài vật chứng giếng.
+
+**Sân đình — tờ tìm trẻ:**
+
+> Tìm thằng Cò, con nhà họ Trần, ở bên ao.
+> Nhà họ Lê đã đủ người. Nhà họ Trần còn thiếu một đứa.
+
+Tờ giấy nằm dưới mái hiên, chữ tìm trẻ còn rõ. Nhà họ Lê là chi tiết dễ lẫn với lựa chọn sai tại miếu, đồng thời có câu loại trừ ngay trên cùng tờ giấy.
+
+**Nhà bên ao — giấy ghi hai anh em:**
+
+> Văn Lộc, nhớ trông em Văn Lâm.
+> Nước lên thì dắt em đi cùng, đừng để em ở lại.
+
+Giấy không có họ; nguồn nhà họ Trần là vật chứng sân đình và việc lần đúng đường tới căn nhà bên ao. Không thêm bảng tên đầy đủ ngoài cửa hoặc chữ đáp án trên bàn thờ.
+
+### 4.2. Nhật ký sau khi nhận từng vật chứng
+
+| Đã nhận | Một mục nhật ký được thêm | Điều chưa được nói |
+| --- | --- | --- |
+| Chỉ giếng | `Cò là em út. Nó vẫn đợi người đi tìm.` | Họ Trần, Văn Lâm, nhà bên ao và chuyện nước dâng |
+| Giếng + sân đình | `Cò thuộc nhà họ Trần, ở bên ao. Tờ tìm trẻ vẫn còn đó.` | Tên thật, tên người anh và lời giải cuối |
+| Đủ ba | `Văn Lộc là anh, Văn Lâm là em. Cò là em út nhà họ Trần.` | Không tự chọn đáp án thay người chơi |
+
+Các mục cũ vẫn xem lại được; không thay chữ của vật chứng bằng tóm tắt chưa đủ nghĩa. Bảng này là quy tắc hiển thị cho triển khai sau, không xác nhận đã có màn nhật ký trong game.
+
+### 4.3. Ba lựa chọn và bảng loại trừ dành cho tác giả/QA
+
+Tên và ID đề xuất tại miếu: `name-tran-van-lam` → **Trần Văn Lâm**; `name-tran-van-loc` → **Trần Văn Lộc**; `name-le-van-lam` → **Lê Văn Lâm**.
+
+| Lựa chọn | Giếng: cần người em út | Sân đình: cần nhà họ Trần | Nhà ao: tên người em là Văn Lâm | Kết luận |
+| --- | --- | --- | --- | --- |
+| Trần Văn Lâm | Khớp khi nối với giấy hai anh em | Khớp | Khớp | Đáp án duy nhất |
+| Trần Văn Lộc | Không khớp: Văn Lộc là anh | Khớp | Không phải tên người em | Loại bằng liên kết giếng + nhà ao |
+| Lê Văn Lâm | Có thể cùng tên gọi | Sai họ; tờ tìm trẻ nói nhà họ Lê đã đủ | Chỉ trùng phần tên, không chứng minh đúng nhà | Loại bằng vật chứng sân đình |
+
+Chuỗi suy luận: **Cò = em út** → **Cò thuộc nhà họ Trần bên ao** → **người em trong nhà ấy = Văn Lâm** → **Trần Văn Lâm**.
+
+Không vật chứng riêng nào cho cả họ tên đứa trẻ. Giếng + sân đình chưa cho tên thật; giếng + nhà ao chưa cho họ; sân đình + nhà ao chưa xác định Cò là người anh hay em. Khi chưa đủ ba, hệ thống cũng chưa cho chốt tên.
+
+Hai tên sai có căn cứ trong chữ đã đọc: người anh cùng họ và người cùng phần tên nhưng khác nhà. Không đưa thêm truyền thuyết hoặc đáp án bí mật ngoài ba vật chứng để phân xử.
+
+## 5. Mục tiêu, phản hồi và ranh giới tiết lộ
+
+Các dòng trong cột **Chữ hiển thị** là câu chữ đề xuất nguyên văn. Mỗi mục tiêu HUD có một câu, dưới 22 từ; điều kiện bên trái chỉ dành cho người triển khai. Mỗi toast, lời thoại/phụ đề hoặc nhắc ngắn có tối đa 1–2 câu và không quá 140 ký tự; toàn văn vật chứng ở lớp đọc riêng theo mục 4.1.
+
+| Điều kiện | Chữ hiển thị trên HUD |
+| --- | --- |
+| Mới bắt đầu, chưa xem họa đồ | `Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.` |
+| Đã xem họa đồ | `Theo dải vải tới giếng đá cuối ngõ.` |
+| Đã tới giếng, chưa đọc giấy | `Soi dưới gờ giếng để tìm mảnh giấy.` |
+| Hoàn tất giếng | `Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.` |
+| Hoàn tất sân đình | `Tới căn nhà bên ao, tìm lời nhắn trong gian trong.` |
+| Hoàn tất bờ ao | `Theo dải vải tới miếu, gọi đúng tên đứa trẻ.` |
+| Chọn sai, đang bị săn | `Rời miếu, giữ khoảng cách và quan sát những lối nó có thể tới.` |
+| Đã thoát lượt săn do chọn sai | `Trở lại miếu, đọc lại ba vật chứng trước khi gọi tên.` |
+| Chọn đúng, chưa ra khỏi xóm | `Theo ngọn đèn dầu tới cổng, ra khỏi xóm.` |
+
+Họa đồ mở đầu chỉ có câu: `Qua cổng tre, men lối có vải buộc mà tới giếng đá.` Không liệt kê miếu, tên trẻ, nước dâng hoặc lời giải trên họa đồ/HUD đầu game.
+
+| Tình huống tương tác | Phản hồi ngắn |
+| --- | --- |
+| Đọc lại giấy đã nhận | `Đã ghi lại rồi. Có thể xem lại lời trên giấy.` |
+| Tới sân đình trước khi xong giếng | `Mình còn bỏ sót dấu ở giếng. Phải quay lại xem trước.` |
+| Tới nhà ao trước khi xong sân đình | `Chưa biết đây là nhà ai. Hãy tìm dấu ở sân đình trước.` |
+| Đã nhận đủ ba, quay lại vật chứng | `Ba mảnh đã đủ. Cần gọi tên ở miếu.` |
+
+Phản hồi sai thứ tự là lời tự nhắc của An, không được mở khối chữ vật chứng, cấp clue hoặc ghi checkpoint tương lai. Độ rõ/texture của giấy giữ nguyên qua checkpoint; không diễn tả giấy tự hết nhòe sau khi tới giếng. Không dùng cảnh báo sai thứ tự để tiết lộ tên.
+
+Mỗi dấu mốc được ghi đúng một lần khi tương tác hợp lệ hoàn tất. Checkpoint đi tuần tự `gate` → `well` → `communal-yard` → `pond`; Retry giữ manh mối đã kiếm tại checkpoint, không cấp trước chữ của khu sau.
+
+Khóa lưu vẫn là `ma-giau-lac-save-v1`. Danh sách clue/ID và cách ghi trạng thái sẽ do `02` kiểm tra với save parser hiện hành; tài liệu này không tự mở rộng định dạng lưu.
+
+## 6. Nhịp ma và câu hướng dẫn công bằng
+
+Giếng có một lần gặp hướng dẫn không gây chết, kể cả người chơi chưa hiểu. Câu hướng dẫn hiện lúc thực thể được giới thiệu:
+
+> Nhìn thẳng vào nó để chặn bước tiến. Nhìn lâu, nó sẽ tìm đường lùi.
+
+Đây là hướng dẫn thao tác, không phải lời của đứa trẻ. Không dạy quay lưng để ma tự biến mất, không hứa nhìn một lần là an toàn mãi.
+
+Sau checkpoint giếng mới cho săn gây chết. Sân đình có hai tuyến tiếp cận hợp lệ, nhà ao mở nhịp săn nhiều hướng; mức căng tăng bằng bố cục và khoảng nghỉ, không rút các ngưỡng công bằng.
+
+| Trạng thái / tín hiệu đề xuất | Chữ người chơi thấy |
+| --- | --- |
+| Cảnh báo săn bắt đầu | `[Tiếng chân dừng ngoài khoảng tối]` và `Nó đang tới. Tìm khoảng trống để lùi.` |
+| Bị nhìn liên tục, thực thể lùi | `[Tiếng chân lùi xa]` nếu có tiếng tương ứng; không báo giả khi nó chưa lùi |
+| Săn kết thúc do cơ chế xác nhận | `Tiếng chân đã xa. Có thể trở lại lối cũ.` |
+
+Âm thanh không là kênh duy nhất: chữ cảnh báo và hình ảnh thực thể giúp người tắt tiếng vẫn hiểu. Chỉ ghi hướng âm trong phụ đề nếu hệ thống thật sự xác định đúng hướng; không dùng phụ đề như radar xuyên tường.
+
+Luật giữ nguyên: bốn điểm mẫu đầu/thân/hai vai; đổi chỗ chỉ khi che kín toàn bộ và ngoài frustum +12°; nhìn thấy bất cứ điểm nào thì ngừng tiến. Bị nhìn, nó đứng tối đa 2 giây rồi lùi bộ tối đa 0.8 m/s theo đường hợp lệ; không có đường thì chờ, không tấn công lúc bị nhìn.
+
+Mỗi lượt săn báo từ khoảng cách ít nhất 5 m, không bắt trong tối thiểu 3 giây sau cảnh báo, chỉ bắt khi cách tối đa 1.1 m và khuất tầm nhìn. Không để lời thoại/cảnh dựng bỏ qua các điều kiện này.
+
+Cửa đóng 0°, hé 18° khi giữ Q, mở 90° bằng E; E hủy Q và mở thẳng 90°. Q bị bỏ qua khi cửa mở; muốn hé lại phải đóng, nhả rồi giữ Q. Mesh/collider/occluder cùng tư thế; người và ma không qua cửa đóng/hé, tia qua khe thật; ma không tự thao tác cửa.
+
+Không có câu khẳng định một căn phòng/cánh cửa là nơi trú tuyệt đối. Đóng cửa chỉ chặn cạnh đường đi đó; không tự kết thúc săn hoặc mở lại lựa chọn ở miếu.
+
+## 7. Miếu, chọn tên, chết và kết thúc
+
+Đây là nội dung dự kiến cho Mốc 3; **chưa được triển khai trước khi Gate 2 được ký lại**. Bài vị có vùng tên đã mất nét bởi nước/thời gian như sự thật tác giả ở mục 2; không còn chữ đủ để đọc ra đáp án, không thêm tương tác phục hồi chữ. Ba tên chỉ hiện trong giao diện chọn sau khi đủ vật chứng; không khắc sẵn đáp án đúng lên mesh.
+
+| Điều kiện | Chữ hiển thị / hành vi yêu cầu |
+| --- | --- |
+| Chưa đủ ba vật chứng | `Chưa đủ dấu để biết tên. Hãy lần tiếp những gì đã tìm thấy.` · Chưa có nút chốt tên |
+| Đủ vật chứng, không săn | `Đứa đang trốn tên là gì?` · Hiện ba tên đúng như mục 4.3 và lựa chọn `Để sau` |
+| Chưa sẵn sàng nhận lựa chọn, áp dụng cả ba tên | `Chưa thể gọi tên lúc này. Hãy lùi ra lối thoáng rồi trở lại.` · Không đánh giá, tiêu thụ hoặc lưu đáp án |
+| Chọn sai | `Không phải tên em.` · Đóng lựa chọn và yêu cầu một lượt săn có cảnh báo |
+| Tương tác miếu khi lượt săn chưa kết thúc | `Nó còn ở gần. Chưa thể gọi tên lần nữa.` · Không được gửi đáp án khác |
+| Chọn đúng | An: `Trần Văn Lâm. Tôi tìm thấy em rồi.` · Mở cổng thoát, chưa chuyển màn kết |
+| Đọc lại bài vị sau chọn đúng | `Tiếng đếm đã dứt. Cổng ra khỏi xóm đã mở.` |
+| Bị bắt | `Nó tới gần khi khuất khỏi tầm mắt.` · Hiện `Thử lại` và `Về màn đầu` |
+| Retry | `Trở lại dấu mốc vừa qua. Những gì đã tìm thấy vẫn còn.` |
+| Đi qua cổng sau chọn đúng | Trẻ: `Lần này... có người tìm em.` · Sau đó hiện kết thúc |
+| Màn kết | `MA GIẤU — LẠC` / `An đã ra khỏi xóm. Tiếng đếm không theo sang bên kia cổng.` |
+
+Trước khi đánh giá đúng/sai, hệ thống kiểm tra cùng một điều kiện sẵn sàng nhận lựa chọn cho cả ba tên: hậu quả săn chuẩn phải có thể thực hiện hợp lệ tại vị trí/cấu hình hiện tại. Kiểm tra này không dùng tên vừa bấm hoặc kết quả so đáp án, nên không làm phép thử miễn phí để tìm tên đúng. Cách cụ thể do `02` chốt tại phần gameplay được review riêng, không tự thêm luật AI hay timeout trong tài liệu truyện.
+
+Nếu chưa sẵn sàng, phản hồi giống nhau cho ba tên, không ghi đáp án, không phát câu đúng/sai, không bắt đầu khóa chờ săn. Người chơi vẫn có thể đóng lớp chọn, điều khiển, rút lui và trở lại thử; không thể mắc trạng thái khóa vĩnh viễn vì một lượt săn chưa bắt đầu.
+
+Chỉ sau khi qua kiểm tra sẵn sàng mới nhận lựa chọn. Sai tên tái dùng **cơ chế săn chuẩn tại mục 6**, không có nhánh bắt tức thời hoặc biến ma tới sát người; không rút cự ly/thời gian để ép cảnh diễn ra. `02/03` phải bảo đảm có hệ quả hợp lệ và đường rút lui cho các cấu hình tương tác được hỗ trợ; nếu chưa chứng minh được thì phần chọn tên chưa đủ điều kiện nghiệm thu.
+
+Nút chọn chỉ mở lại khi `02` xác nhận lượt săn đã kết thúc bằng trạng thái hệ thống. Mất tiếng chân, đóng cửa, nhìn thẳng một lần hoặc chỉ đứng ngoài miếu không tự là điều kiện thoát. Nếu chết thì đi qua Retry, không cho thử tên ngay trên màn chết.
+
+Chọn đúng kết thúc lượt tìm tên, không bắt người chơi trả lời thêm hoặc trả vật phẩm chưa từng được giới thiệu. Chỉ sau khi An qua vùng cổng thoát hợp lệ mới chuyển phase kết thúc; nút chọn đúng không tự dịch chuyển An.
+
+Hai câu thoại cuối dùng phụ đề dù không có giọng thu âm. Không dùng thời gian đọc phụ đề để khóa điều khiển nguy hiểm; trạng thái đúng/sai phải có phản hồi chữ khi âm thanh bị tắt.
+
+## 8. Bàn giao triển khai và tiêu chí nghiệm thu
+
+Thứ tự dưới đây là điểm đồng bộ, không phải giấy phép làm vượt Gate:
+
+1. `01` bàn giao bản chữ và bảng suy luận; `00` lưu kết quả review riêng của phần này. Mọi đổi phạm vi/cơ chế phải review lại trước làm.
+2. `02` sau khi được mở phần tương ứng chốt ID/kiểu dữ liệu, thứ tự tiến trình, save/Retry, lựa chọn và tín hiệu săn; liệt kê toàn bộ nơi dùng trong `src/ma-giau-lac/**` và `tests/**` trước thay hợp đồng.
+3. `01` mới chuyển bản chữ sang dữ liệu thuần `content/**` theo hợp đồng đã chốt; `03` sau đó đặt vật chứng/target/đường đi, không giấu chữ hoặc tạo va chạm mới ngoài kiểm định.
+4. `04` nối HUD, đọc giấy, nhật ký và lựa chọn theo trạng thái; `06` nối âm thanh/phụ đề tương ứng. Không giả định các chức năng này đã có sẵn.
+5. `07` kiểm không gian/đường ma, `05` chơi hành trình phím chuột thật và nhánh sai/chết/Retry; `08` review độc lập ở đúng Gate, không dùng bản spec này thay chữ ký.
+
+Riêng chống kẹt ở miếu: `02` đặc tả điều kiện sẵn sàng đồng nhất trước so đáp án và các trạng thái nhận/từ chối; `03` cung cấp điểm xuất phát, đường săn/rút lui và cấu hình cửa hỗ trợ; `07` kiểm tính hợp lệ hình học/graph. `05` phải thử các vị trí tương tác và cấu hình cửa được hỗ trợ: chưa sẵn sàng thì cả ba tên cùng bị từ chối, không lộ đúng/sai và còn điều khiển/rút lui/thử lại; đã nhận tên sai thì săn bắt đầu có cảnh báo chuẩn và mở lại lựa chọn sau khi thực sự thoát hoặc Retry. Đây là bằng chứng bắt buộc trước nghiệm thu runtime, không phải kết quả đã có.
+
+Checklist review nội dung:
+
+- [ ] Ba vật chứng duy nhất, thứ tự cố định, mỗi mảnh thêm một mối nối riêng; tên và ID thống nhất toàn văn.
+- [ ] Chứng minh Trần Văn Lâm đúng, Trần Văn Lộc/Lê Văn Lâm sai bằng bảng 4.3; không cần đoán ngoài văn bản.
+- [ ] Không có vật chứng riêng lẻ chứa đầy đủ họ tên; không nhắc tên thật, nước dâng hoặc nơi cuối trong lời mở đầu.
+- [ ] HUD mỗi câu dưới 22 từ; toast/nhắc/thoại ngắn tối đa 1–2 câu, ≤140 ký tự; giấy đầy đủ chỉ ở lớp đọc/nhật ký. Dấu tiếng Việt và cách gọi anh/em/Cò nhất quán.
+- [ ] Người tắt tiếng vẫn giải được và nhận cảnh báo; người đọc lại không bị cấp trùng hoặc lộ clue tương lai.
+- [ ] Kiến trúc/đạo cụ theo AGENTS mới; các chi tiết cấm tại mục 1 chỉ xuất hiện trong checklist loại trừ.
+- [ ] Tutorial không chết, hướng dẫn nhìn đúng cơ chế; sai tên không phá cảnh báo/cự ly/thời gian săn.
+- [ ] Miếu kiểm sẵn sàng giống nhau trước đánh giá cả ba tên, từ chối không tiết lộ đáp án/khóa vĩnh viễn; `02/03/05/07` chứng minh không kẹt khi nhận tên sai.
+- [ ] Đúng tên chỉ mở cổng; qua cổng mới ending; Retry giữ đúng phần đã kiếm.
+
+Trước báo cáo tích hợp runtime, phải chạy `npm run typecheck`, `npm test`, `node src/ma-giau-lac/ui/check-ui.mjs` và E2E phù hợp, kèm Exit thực. Ảnh gameplay phải được đối chiếu theo phong cách mới; grep/typecheck không chứng minh chất lượng hình ảnh.
+
+Đối với **bản tài liệu này**, typecheck/unit/UI checker chỉ xác nhận nền mã không hỏng. Chưa có E2E truyện, ảnh cảnh mới, âm thanh hoàn chỉnh hoặc số đo thời lượng. Gate 2 vẫn chờ hoàn thiện và tái kiểm theo ledger; không ghi Mốc 3 hay phát hành là hoàn tất.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/content/narrative.ts SHA256 086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962
+import type { ClueDefinition, NameChoiceDefinition, StoryClueId } from '../contracts';
+
+export const CLUES = {
+  'clue-well-youngest': {
+    id: 'clue-well-youngest',
+    landmark: 'well',
+    text: [
+      'Cò là út, được trốn trước.',
+      'Anh đếm đủ rồi phải tìm em.',
+    ],
+    journal: 'Cò là em út. Nó vẫn đợi người đi tìm.',
+  },
+  'clue-yard-household': {
+    id: 'clue-yard-household',
+    landmark: 'communal-yard',
+    text: [
+      'Tìm thằng Cò, con nhà họ Trần, ở bên ao.',
+      'Nhà họ Lê đã đủ người. Nhà họ Trần còn thiếu một đứa.',
+    ],
+    journal: 'Cò thuộc nhà họ Trần, ở bên ao. Tờ tìm trẻ vẫn còn đó.',
+  },
+  'clue-pond-brothers': {
+    id: 'clue-pond-brothers',
+    landmark: 'pond',
+    text: [
+      'Văn Lộc, nhớ trông em Văn Lâm.',
+      'Nước lên thì dắt em đi cùng, đừng để em ở lại.',
+    ],
+    journal: 'Văn Lộc là anh, Văn Lâm là em. Cò là em út nhà họ Trần.',
+  },
+} as const satisfies Readonly<Record<StoryClueId, ClueDefinition>>;
+
+export const NAME_CHOICES = [
+  { id: 'name-tran-van-lam', label: 'Trần Văn Lâm' },
+  { id: 'name-tran-van-loc', label: 'Trần Văn Lộc' },
+  { id: 'name-le-van-lam', label: 'Lê Văn Lâm' },
+] as const satisfies readonly NameChoiceDefinition[];
+
+export const NARRATIVE_COPY = {
+  map: {
+    text: 'Qua cổng tre, men lối có vải buộc mà tới giếng đá.',
+  },
+  hud: {
+    beforeMap: 'Xem tờ họa đồ trên chiếc xe kéo cạnh cổng.',
+    afterMap: 'Theo dải vải tới giếng đá cuối ngõ.',
+    atWell: 'Soi dưới gờ giếng để tìm mảnh giấy.',
+    afterWell: 'Theo đèn dầu tới sân đình, tìm tờ giấy dưới mái hiên.',
+    afterYard: 'Tới căn nhà bên ao, tìm lời nhắn trong gian trong.',
+    afterPond: 'Theo dải vải tới miếu, gọi đúng tên đứa trẻ.',
+    wrongNameHunt: 'Rời miếu, giữ khoảng cách và quan sát những lối nó có thể tới.',
+    afterWrongNameHunt: 'Trở lại miếu, đọc lại ba vật chứng trước khi gọi tên.',
+    afterCorrectName: 'Theo ngọn đèn dầu tới cổng, ra khỏi xóm.',
+  },
+  feedback: {
+    clueCollected: 'Đã ghi lại lời trên giấy.',
+    clueRepeated: 'Đã ghi lại rồi. Có thể xem lại lời trên giấy.',
+    yardTooEarly: 'Mình còn bỏ sót dấu ở giếng. Phải quay lại xem trước.',
+    pondTooEarly: 'Chưa biết đây là nhà ai. Hãy tìm dấu ở sân đình trước.',
+    allCluesCollected: 'Ba mảnh đã đủ. Cần gọi tên ở miếu.',
+  },
+  tutorial: {
+    childLine: 'Cò trốn kỹ lắm.',
+    lookInstruction: 'Nhìn thẳng vào nó để chặn bước tiến. Nhìn lâu, nó sẽ tìm đường lùi.',
+  },
+  hunt: {
+    warningSubtitle: '[Tiếng chân dừng ngoài khoảng tối]',
+    warningHint: 'Nó đang tới. Tìm khoảng trống để lùi.',
+    retreatSubtitle: '[Tiếng chân lùi xa]',
+    ended: 'Tiếng chân đã xa. Có thể trở lại lối cũ.',
+  },
+  shrine: {
+    missingClues: 'Chưa đủ dấu để biết tên. Hãy lần tiếp những gì đã tìm thấy.',
+    prompt: 'Đứa đang trốn tên là gì?',
+    deferAction: 'Để sau',
+    notReady: 'Chưa thể gọi tên lúc này. Hãy lùi ra lối thoáng rồi trở lại.',
+    wrongName: 'Không phải tên em.',
+    huntActive: 'Nó còn ở gần. Chưa thể gọi tên lần nữa.',
+    correctNameLine: 'Trần Văn Lâm. Tôi tìm thấy em rồi.',
+    resolved: 'Tiếng đếm đã dứt. Cổng ra khỏi xóm đã mở.',
+  },
+  ending: {
+    caught: 'Nó tới gần khi khuất khỏi tầm mắt.',
+    retryAction: 'Thử lại',
+    menuAction: 'Về màn đầu',
+    retry: 'Trở lại dấu mốc vừa qua. Những gì đã tìm thấy vẫn còn.',
+    exitLine: 'Lần này... có người tìm em.',
+    title: 'MA GIẤU — LẠC',
+    body: 'An đã ra khỏi xóm. Tiếng đếm không theo sang bên kia cổng.',
+  },
+} as const;

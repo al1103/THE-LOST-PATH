@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/final-summary.json",
+      "sha256": "f4f6910b070005b7d98e4369069d3ca817c4441b17a8f53b90b14e3ece8f06af",
+      "bytes": 944
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/git-status-after.txt",
+      "sha256": "95885f7f615601b6731e303e53012b3616e829c95f53059321a4a208b9e53108",
+      "bytes": 341
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/git-status-before.txt",
+      "sha256": "95885f7f615601b6731e303e53012b3616e829c95f53059321a4a208b9e53108",
+      "bytes": 341
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/git-status-final.txt",
+      "sha256": "95885f7f615601b6731e303e53012b3616e829c95f53059321a4a208b9e53108",
+      "bytes": 341
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/hashes-after.json",
+      "sha256": "b131ba0f22e3aa6766d9816a3496052e7fd98d00b817c71a0da1712b879ddf65",
+      "bytes": 22387
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/hashes-before.json",
+      "sha256": "b131ba0f22e3aa6766d9816a3496052e7fd98d00b817c71a0da1712b879ddf65",
+      "bytes": 22387
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/hashes-final.json",
+      "sha256": "b131ba0f22e3aa6766d9816a3496052e7fd98d00b817c71a0da1712b879ddf65",
+      "bytes": 22387
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/last-run.json",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "bytes": 45
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/reporter-output-inventory.json",
+      "sha256": "db072de47367065191611897fdcbd4b26f41717d8adc674c7821ed9469bbb9e2",
+      "bytes": 140
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/result.json",
+      "sha256": "829e0ad7ea67f6fc0afae91bb98909cc1e240791f2e9d60d919d0e19b61be714",
+      "bytes": 2597
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/run-start.json",
+      "sha256": "b5b58132704719932dde03f149d84c9d5ba15d79f2c61199fea0947f1d963ec3",
+      "bytes": 939
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/source-freeze-8-audio-pilot-manifest.json",
+      "sha256": "eb8f692cab414d603dae2d3a6496734a951166da1fcd2f91e1bcfa55253f0dbd",
+      "bytes": 15512
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/stderr.log",
+      "sha256": "88c3767a41c30380bdb8b93afd03d93b841c24a5f63a373b62212358226c2c94",
+      "bytes": 164
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/stdout.log",
+      "sha256": "97b66b9940b4ed5cfaad02bcb63a4fceb1acb6d5c866bd79f7bda62e9131dbfe",
+      "bytes": 1312
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa-artifacts/temp-config.ts.txt",
+      "sha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+      "bytes": 539
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-audio01-pilot-native-report.md",
+      "sha256": "c1c2483b7e7b06cecd4111de436d2be1a5aaa71f072cec5845531a7b6c6f5973",
+      "bytes": 8915
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-native-qa/.last-run.json",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "bytes": 45
+    }
+  ]
+}

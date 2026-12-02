@@ -1,0 +1,14 @@
+{
+  "stage": "05-diff-check",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "startUTC": "2026-12-01T09:20:11.859416+00:00",
+  "endUTC": "2026-12-01T09:20:11.873442+00:00",
+  "durationSeconds": 0.01403954200213775,
+  "exitCode": 0,
+  "stdout": "05-diff-check.stdout.log",
+  "stderr": "05-diff-check.stderr.log"
+}

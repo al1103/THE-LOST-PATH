@@ -1,0 +1,7 @@
+{
+  "scope": "check-ui.mjs only; no UI or rig behavior changes",
+  "reason": "Static readiness regex omitted TypeScript boolean return annotation; apply same optional annotation to presence and constant-stub checks",
+  "beforeSHA256": "847ec7bbdcc84935b9f5ad85d37d20a98707c7defbf866c1ffefec7f293b9217",
+  "afterSHA256": "558dc660c00d2e8bfc344cf56c50d84093783714340f5039b0786e3f1b2d9de5",
+  "replacementCount": 2
+}

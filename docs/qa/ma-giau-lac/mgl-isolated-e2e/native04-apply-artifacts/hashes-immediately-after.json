@@ -1,0 +1,191 @@
+{
+  "timeUTC": "2026-11-30T10:48:17.907856+00:00",
+  "files": {
+    "index.html": {
+      "sha256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+      "mtimeNS": 1796032411739111223
+    },
+    "package-lock.json": {
+      "sha256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+      "mtimeNS": 1796032411739459802
+    },
+    "package.json": {
+      "sha256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+      "mtimeNS": 1796032411740097754
+    },
+    "playwright.ma-giau-lac.config.ts": {
+      "sha256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+      "mtimeNS": 1796032411740513582
+    },
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "sha256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+      "mtimeNS": 1796032411741191950
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "sha256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+      "mtimeNS": 1796032411741719903
+    },
+    "src/ma-giau-lac/content/narrative.test.ts": {
+      "sha256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+      "mtimeNS": 1796032411742400479
+    },
+    "src/ma-giau-lac/content/narrative.ts": {
+      "sha256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+      "mtimeNS": 1796032411742877224
+    },
+    "src/ma-giau-lac/contracts.ts": {
+      "sha256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+      "mtimeNS": 1796032411743823922
+    },
+    "src/ma-giau-lac/core/player.test.ts": {
+      "sha256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+      "mtimeNS": 1796032411745532112
+    },
+    "src/ma-giau-lac/core/player.ts": {
+      "sha256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+      "mtimeNS": 1796032411746302645
+    },
+    "src/ma-giau-lac/core/progression.test.ts": {
+      "sha256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+      "mtimeNS": 1796032411746959888
+    },
+    "src/ma-giau-lac/core/progression.ts": {
+      "sha256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+      "mtimeNS": 1796032411747486341
+    },
+    "src/ma-giau-lac/core/state.test.ts": {
+      "sha256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+      "mtimeNS": 1796032411747784712
+    },
+    "src/ma-giau-lac/core/state.ts": {
+      "sha256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+      "mtimeNS": 1796032411748101709
+    },
+    "src/ma-giau-lac/flashlight/composition.test.ts": {
+      "sha256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+      "mtimeNS": 1796032411748423039
+    },
+    "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+      "sha256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+      "mtimeNS": 1796032411748619203
+    },
+    "src/ma-giau-lac/flashlight/geometry.ts": {
+      "sha256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+      "mtimeNS": 1796032411748738660
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+      "mtimeNS": 1796032411748856826
+    },
+    "src/ma-giau-lac/main.ts": {
+      "sha256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+      "mtimeNS": 1796032411748986533
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "sha256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+      "mtimeNS": 1796032411749103907
+    },
+    "src/ma-giau-lac/ui/index.ts": {
+      "sha256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+      "mtimeNS": 1796032411749205947
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "sha256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+      "mtimeNS": 1796032411749310029
+    },
+    "src/ma-giau-lac/world/doors.test.ts": {
+      "sha256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+      "mtimeNS": 1796033166369374541
+    },
+    "src/ma-giau-lac/world/doors.ts": {
+      "sha256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+      "mtimeNS": 1796033166369195793
+    },
+    "src/ma-giau-lac/world/index.ts": {
+      "sha256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "mtimeNS": 1796032411749693275
+    },
+    "src/ma-giau-lac/world/world.test.ts": {
+      "sha256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "mtimeNS": 1796032411749951814
+    },
+    "tests/e2e/ma-giau-lac/doors.spec.ts": {
+      "sha256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "mtimeNS": 1796035697896885092
+    },
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+      "sha256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+      "mtimeNS": 1796032411750133020
+    },
+    "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+      "sha256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+      "mtimeNS": 1796032411750219144
+    },
+    "tests/e2e/ma-giau-lac/test-support.ts": {
+      "sha256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+      "mtimeNS": 1796032411750489183
+    },
+    "tests/e2e/ma-giau-lac/ui.spec.ts": {
+      "sha256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "mtimeNS": 1796035697897151756
+    },
+    "tsconfig.ma-giau-lac.json": {
+      "sha256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+      "mtimeNS": 1796032411750702389
+    },
+    "vite.config.ts": {
+      "sha256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+      "mtimeNS": 1796032411750794847
+    },
+    "vitest.ma-giau-lac.config.ts": {
+      "sha256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+      "mtimeNS": 1796032411750863679
+    },
+    "src/ma-giau-lac/core/door-input.ts": {
+      "sha256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+      "mtimeNS": 1796032411751178634
+    },
+    "src/ma-giau-lac/core/door-input.test.ts": {
+      "sha256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+      "mtimeNS": 1796032411751294591
+    }
+  },
+  "runtimeInventory": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/content/narrative.test.ts",
+    "src/ma-giau-lac/content/narrative.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/door-input.test.ts",
+    "src/ma-giau-lac/core/door-input.ts",
+    "src/ma-giau-lac/core/player.test.ts",
+    "src/ma-giau-lac/core/player.ts",
+    "src/ma-giau-lac/core/progression.test.ts",
+    "src/ma-giau-lac/core/progression.ts",
+    "src/ma-giau-lac/core/state.test.ts",
+    "src/ma-giau-lac/core/state.ts",
+    "src/ma-giau-lac/flashlight/composition.test.ts",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "src/ma-giau-lac/flashlight/geometry.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/check-ui.mjs",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/ma-giau-lac/ui/style.css",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/doors.ts",
+    "src/ma-giau-lac/world/index.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "testInventory": [
+    "tests/e2e/ma-giau-lac/doors.spec.ts",
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts",
+    "tests/e2e/ma-giau-lac/native-door-aim.ts",
+    "tests/e2e/ma-giau-lac/rendering.spec.ts",
+    "tests/e2e/ma-giau-lac/test-support.ts",
+    "tests/e2e/ma-giau-lac/ui.spec.ts"
+  ],
+  "configSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+  "newHelperExists": true
+}

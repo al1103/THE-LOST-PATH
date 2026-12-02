@@ -46,6 +46,16 @@ src/ma-giau-lac/
 - `cloneRunState()` được xuất từ `core/state.ts` để progression dùng lại; state không import ngược progression. Retry giữ vật chứng, dấu mốc, checkpoint và thời gian đã kiếm, đồng thời đặt lại cửa, nguy hiểm tạm và lý do chết. Vị trí hồi sinh đúng checkpoint, reader/nhật ký, tương tác vật chứng, ma, miếu và kết thúc vẫn cần các phần tích hợp cùng kiểm thử riêng; tầng dữ liệu này không chứng minh hành trình đã hoạt động hoặc Gate đã đạt.
 - Các lựa chọn tên chỉ có ID và nhãn; dữ liệu cho UI không mang `isCorrect`. Văn bản thuần dữ liệu thuộc `content/**` do `01` sở hữu sau khi hợp đồng đã chốt. Không truyền toàn bộ nội dung chưa mở khóa vào snapshot hiển thị.
 
+### 2.2. Nền chiến dịch tám màn — MGL-CAM-03A v2
+
+- Phạm vi vừa được Claude PRE duyệt là **hợp đồng bổ sung và ba module thuần chưa được runtime sử dụng**: `campaign-progress`, `campaign-save`, `campaign-intros` cùng unit tests. Trạng thái triển khai/bằng chứng theo TASK-LEDGER; không coi mục này là campaign, cutscene hoặc Gate đã hoạt động. Giữ toàn bộ API legacy/NAR02A/B và `main.ts` hiện hành.
+- `CampaignProgress` là authority chiến dịch riêng: prefix tám mission, ba giấy, checkpoint riêng, tutorial/resolved, route facts, receipt intro đã bắt đầu và suppression autoplay. Không nhồi tám màn vào ba LandmarkId hoặc giữ hai checkpoint authority. Khóa/product/version save vẫn `ma-giau-lac-save-v1` / `ma-giau-lac` / `1`, thêm discriminator `schema: campaign-1` chỉ cho entry mới.
+- Raw guard mới kiểm own schema trước parser/adapter, reject mixed/reserved structures, không fallback schema lạ hoặc mang extra fields/references qua canonical output. Chỉ migrate legacy cổng/giếng; legacy nâng cao/ending bị chặn chuyển nhưng bảo toàn bytes. Parser/default Continue legacy hiện hành chưa được harden hoặc thay bởi các module mới.
+- Một bảng requirements dùng chung reducer/restore/save kiểm input, post-event và từng state đích. `resolvedExitState` (apply/restore cổng mở) khác `realPlayerExitTrigger` (body trigger). Thiếu capability làm rollback toàn call về clone input, không partial progress/save hoặc mất giấy đã owned.
+- Hai màn đầu nonlethal; receipt tutorial không đến từ CS2/giấy/CPwell. `shrine-resolved` chỉ tới n7/màn8, không tiêu exit trong cùng call; call reevaluate riêng sau commit/trả input mới xét body thật. Freshness/provenance giữa call là trách nhiệm trusted caller ở PRE integration, không được nhận là pure API đã chứng minh.
+- Provided intro là đã bắt đầu cung cấp, không đã xem hết; Continue/Retry suppress cơ hội cũ, không giả receipt hoặc queue phim lịch sử. Replay chỉ nội dung đã mở, không quest credit. Chưa camera/timeline/input hold/AI/audio/actual spawn trong phần nền này.
+- Dependency phải một chiều: contracts → progress; intros có thể dùng progress; save có thể dùng progress/intros và adapter legacy state, không import ngược tạo vòng. Giữ core không DOM/Three.js/world/UI/audio/storage side effects. Shared consumers chỉ cập nhật sau bàn giao API/PRE riêng, đúng thứ tự owner và chưa activation trước dependencies/Gate.
+
 ## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
 
 | Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |

@@ -1,0 +1,657 @@
+{
+  "method": "QA05 adaptation of Agent06 reducer. Pilot actual module42ca; both-rate public interact warm-up at0. Existing PCM only. Actual trace action times; stereo RMS; scaled bed output after volume switch. D=C-B is nonlinear incremental residual, not isolated stem. Active max-ear abs(D)>=.001 bounding preserves internal gaps. Strongest20ms selected by residual RMS, hop5ms, diagnostic only. No source import/execution, render, playback or source changes.",
+  "rows": [
+    {
+      "sampleRate": 44100,
+      "cue": "footstep",
+      "fixture": "controls-first-cue",
+      "volume": 1.0,
+      "position": null,
+      "stepVariant": 0,
+      "warmupAtZero": true,
+      "traceStage": "action:0.5",
+      "traceActionSeconds": 0.5021315192743764,
+      "sourceDurationSeconds": 0.14,
+      "beforeActionResidual": {
+        "peak": 0.0,
+        "peakDbFS": null,
+        "rms": 0.0,
+        "rmsDbFS": null,
+        "mean": 0.0,
+        "nonFinite": 0
+      },
+      "searchWindow": {
+        "startSeconds": 0.5021315192743764,
+        "endSeconds": 0.7221315192743764,
+        "composite": {
+          "peak": 0.1967398077249527,
+          "peakDbFS": -14.122155147710062,
+          "rms": 0.03215853408631544,
+          "rmsDbFS": -29.854075126789002,
+          "mean": 0.00017002363754943395,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.056523196399211884,
+          "peakDbFS": -24.95546573360757,
+          "rms": 0.013585855188934468,
+          "rmsDbFS": -37.3382603769489,
+          "mean": 0.0001682034542795098,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19301474920939654,
+          "peakDbFS": -14.288190062796941,
+          "rms": 0.02982637965765156,
+          "rmsDbFS": -30.507989166834285,
+          "mean": 1.82018326992416e-06,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 7.4841852501599,
+        "residualOverBedDb": 6.830271210114617
+      },
+      "activeMinus60dBFSProxy": {
+        "firstSeconds": 0.5133786848072562,
+        "lastSecondsExclusive": 0.6290022675736961,
+        "onsetDelayMs": 11.247165532879817,
+        "durationMs": 115.62358276643991,
+        "composite": {
+          "peak": 0.1967398077249527,
+          "peakDbFS": -14.122155147710062,
+          "rms": 0.042569913937512034,
+          "rmsDbFS": -27.417944556476726,
+          "mean": 0.00010628546203306165,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.040289632976055145,
+          "peakDbFS": -27.8961337771766,
+          "rms": 0.014019755307321346,
+          "rmsDbFS": -37.0651913245448,
+          "mean": 0.0001017680744234297,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19301474920939654,
+          "peakDbFS": -14.288190062796941,
+          "rms": 0.04114190519741485,
+          "rmsDbFS": -27.714312017742802,
+          "mean": 4.517387609631952e-06,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 9.647246768068072,
+        "residualOverBedDb": 9.350879306801996
+      },
+      "strongest20ms": {
+        "startSeconds": 0.5170975056689342,
+        "composite": {
+          "peak": 0.1967398077249527,
+          "peakDbFS": -14.122155147710062,
+          "rms": 0.08498423531867157,
+          "rmsDbFS": -21.41323257961746,
+          "mean": -0.004112434852276013,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.03788686543703079,
+          "peakDbFS": -28.430226490284554,
+          "rms": 0.015014321267637255,
+          "rmsDbFS": -36.46988591183395,
+          "mean": 5.548368494858957e-05,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19301474920939654,
+          "peakDbFS": -14.288190062796941,
+          "rms": 0.08635684083907097,
+          "rmsDbFS": -21.274065073688607,
+          "mean": -0.004167918537224602,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 15.056653332216488,
+        "residualOverBedDb": 15.195820838145341
+      },
+      "strongest20msBands": [
+        {
+          "Hz": [
+            50,
+            300
+          ],
+          "residualToBedEnergyDb": 21.069934256195065
+        },
+        {
+          "Hz": [
+            300,
+            1000
+          ],
+          "residualToBedEnergyDb": 5.865895014938206
+        },
+        {
+          "Hz": [
+            1000,
+            2000
+          ],
+          "residualToBedEnergyDb": 10.06639381673249
+        },
+        {
+          "Hz": [
+            2000,
+            4000
+          ],
+          "residualToBedEnergyDb": 5.74987948245274
+        },
+        {
+          "Hz": [
+            1000,
+            4000
+          ],
+          "residualToBedEnergyDb": 9.657348311572104
+        },
+        {
+          "Hz": [
+            4000,
+            8000
+          ],
+          "residualToBedEnergyDb": 6.798066802278717
+        }
+      ],
+      "binding": "Actual pilot harness5864ea: action:0.5 invokes public cue(footstep), action:1 invokes cue(torch-toggle). No source execution in reducer."
+    },
+    {
+      "sampleRate": 44100,
+      "cue": "torch-toggle",
+      "fixture": "controls-first-cue",
+      "volume": 1.0,
+      "position": null,
+      "stepVariant": null,
+      "warmupAtZero": true,
+      "traceStage": "action:1",
+      "traceActionSeconds": 1.0013605442176872,
+      "sourceDurationSeconds": 0.055,
+      "beforeActionResidual": {
+        "peak": 2.9802322387695312e-08,
+        "peakDbFS": -150.5149978319906,
+        "rms": 5.405965371801141e-09,
+        "rmsDbFS": -165.34253481049598,
+        "mean": 1.597621990749644e-10,
+        "nonFinite": 0
+      },
+      "searchWindow": {
+        "startSeconds": 1.0013605442176872,
+        "endSeconds": 1.1363605442176872,
+        "composite": {
+          "peak": 0.10341111570596695,
+          "peakDbFS": -19.708655524590053,
+          "rms": 0.02125823340035303,
+          "rmsDbFS": -33.44945658022098,
+          "mean": -0.00019144068722916062,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.08526493608951569,
+          "peakDbFS": -21.384590582643206,
+          "rms": 0.019035011753185744,
+          "rmsDbFS": -34.40893701387998,
+          "mean": -0.0001914416780266397,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13373997062444687,
+          "peakDbFS": -17.474775530549806,
+          "rms": 0.009328227896253944,
+          "rmsDbFS": -40.60401704570526,
+          "mean": 9.907974790704151e-10,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 0.9594804336589959,
+        "residualOverBedDb": -6.1950800318252845
+      },
+      "activeMinus60dBFSProxy": {
+        "firstSeconds": 1.0125396825396826,
+        "lastSecondsExclusive": 1.0464625850340137,
+        "onsetDelayMs": 11.179138321995465,
+        "durationMs": 33.92290249433107,
+        "composite": {
+          "peak": 0.10341111570596695,
+          "peakDbFS": -19.708655524590053,
+          "rms": 0.02445836264823918,
+          "rmsDbFS": -32.2314523986815,
+          "mean": -0.0007363765641462439,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.053075943142175674,
+          "peakDbFS": -25.50204559644576,
+          "rms": 0.015527209889584311,
+          "rmsDbFS": -36.178131527308764,
+          "mean": -0.0007567471114801163,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13373997062444687,
+          "peakDbFS": -17.474775530549806,
+          "rms": 0.01860895802710411,
+          "rmsDbFS": -34.60555887349194,
+          "mean": 2.037054733387232e-05,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 3.9466791286272667,
+        "residualOverBedDb": 1.5725726538168274
+      },
+      "strongest20ms": {
+        "startSeconds": 1.0113378684807257,
+        "composite": {
+          "peak": 0.10341111570596695,
+          "peakDbFS": -19.708655524590053,
+          "rms": 0.03119947853464075,
+          "rmsDbFS": -30.117053293618717,
+          "mean": -0.0018320102883612921,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.06740857660770416,
+          "peakDbFS": -23.4256968656046,
+          "rms": 0.01930710465000622,
+          "rmsDbFS": -34.28565698821848,
+          "mean": -0.0016639319064882673,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13373997062444687,
+          "peakDbFS": -17.474775530549806,
+          "rms": 0.024174894361263802,
+          "rmsDbFS": -32.33270830015915,
+          "mean": -0.0001680783818730247,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 4.16860369459976,
+        "residualOverBedDb": 1.9529486880593296
+      },
+      "strongest20msBands": [
+        {
+          "Hz": [
+            50,
+            300
+          ],
+          "residualToBedEnergyDb": -5.226842962117488
+        },
+        {
+          "Hz": [
+            300,
+            1000
+          ],
+          "residualToBedEnergyDb": 1.3462278388059776
+        },
+        {
+          "Hz": [
+            1000,
+            2000
+          ],
+          "residualToBedEnergyDb": 10.643496316541125
+        },
+        {
+          "Hz": [
+            2000,
+            4000
+          ],
+          "residualToBedEnergyDb": 9.510309773205956
+        },
+        {
+          "Hz": [
+            1000,
+            4000
+          ],
+          "residualToBedEnergyDb": 9.946494218274122
+        },
+        {
+          "Hz": [
+            4000,
+            8000
+          ],
+          "residualToBedEnergyDb": 29.121252859725924
+        }
+      ],
+      "binding": "Actual pilot harness5864ea: action:0.5 invokes public cue(footstep), action:1 invokes cue(torch-toggle). No source execution in reducer."
+    },
+    {
+      "sampleRate": 48000,
+      "cue": "footstep",
+      "fixture": "controls-first-cue",
+      "volume": 1.0,
+      "position": null,
+      "stepVariant": 0,
+      "warmupAtZero": true,
+      "traceStage": "action:0.5",
+      "traceActionSeconds": 0.5013333333333333,
+      "sourceDurationSeconds": 0.14,
+      "beforeActionResidual": {
+        "peak": 0.0,
+        "peakDbFS": null,
+        "rms": 0.0,
+        "rmsDbFS": null,
+        "mean": 0.0,
+        "nonFinite": 0
+      },
+      "searchWindow": {
+        "startSeconds": 0.5013333333333333,
+        "endSeconds": 0.7213333333333333,
+        "composite": {
+          "peak": 0.18262562155723572,
+          "peakDbFS": -14.768765859108496,
+          "rms": 0.03250824483118517,
+          "rmsDbFS": -29.760129561605307,
+          "mean": 0.00015820177628883715,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.05655258148908615,
+          "peakDbFS": -24.9509513157868,
+          "rms": 0.013606736300568393,
+          "rmsDbFS": -37.32492063572623,
+          "mean": 0.00016059756044131055,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19407391361892223,
+          "peakDbFS": -14.240656724764861,
+          "rms": 0.029950863735812374,
+          "rmsDbFS": -30.471812974482905,
+          "mean": -2.395784152473411e-06,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 7.564791074120922,
+        "residualOverBedDb": 6.853107661243325
+      },
+      "activeMinus60dBFSProxy": {
+        "firstSeconds": 0.51225,
+        "lastSecondsExclusive": 0.6278541666666666,
+        "onsetDelayMs": 10.916666666666666,
+        "durationMs": 115.60416666666666,
+        "composite": {
+          "peak": 0.18262562155723572,
+          "peakDbFS": -14.768765859108496,
+          "rms": 0.04306017031845687,
+          "rmsDbFS": -27.31848513436596,
+          "mean": 5.72762672586203e-05,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.04037722200155258,
+          "peakDbFS": -27.877271286301642,
+          "rms": 0.014008922063076034,
+          "rmsDbFS": -37.07190561700884,
+          "mean": 6.094451394842311e-05,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19407391361892223,
+          "peakDbFS": -14.240656724764861,
+          "rms": 0.04131708655738061,
+          "rmsDbFS": -27.67740620029057,
+          "mean": -3.668246689802806e-06,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 9.753420482642877,
+        "residualOverBedDb": 9.394499416718268
+      },
+      "strongest20ms": {
+        "startSeconds": 0.5163333333333333,
+        "composite": {
+          "peak": 0.18262562155723572,
+          "peakDbFS": -14.768765859108496,
+          "rms": 0.08578272550715407,
+          "rmsDbFS": -21.332003187606144,
+          "mean": -0.003661191390468351,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.037900008261203766,
+          "peakDbFS": -28.427213907343134,
+          "rms": 0.014980143859944832,
+          "rmsDbFS": -36.489680318471756,
+          "mean": 0.00011937117077043998,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.19407391361892223,
+          "peakDbFS": -14.240656724764861,
+          "rms": 0.0870169431342952,
+          "rmsDbFS": -21.207923546866006,
+          "mean": -0.003780562561238791,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 15.157677130865611,
+        "residualOverBedDb": 15.28175677160575
+      },
+      "strongest20msBands": [
+        {
+          "Hz": [
+            50,
+            300
+          ],
+          "residualToBedEnergyDb": 20.77237828253859
+        },
+        {
+          "Hz": [
+            300,
+            1000
+          ],
+          "residualToBedEnergyDb": 5.897296579964805
+        },
+        {
+          "Hz": [
+            1000,
+            2000
+          ],
+          "residualToBedEnergyDb": 10.046587859452856
+        },
+        {
+          "Hz": [
+            2000,
+            4000
+          ],
+          "residualToBedEnergyDb": 5.432697541164932
+        },
+        {
+          "Hz": [
+            1000,
+            4000
+          ],
+          "residualToBedEnergyDb": 9.597429898021627
+        },
+        {
+          "Hz": [
+            4000,
+            8000
+          ],
+          "residualToBedEnergyDb": 6.500901872900178
+        }
+      ],
+      "binding": "Actual pilot harness5864ea: action:0.5 invokes public cue(footstep), action:1 invokes cue(torch-toggle). No source execution in reducer."
+    },
+    {
+      "sampleRate": 48000,
+      "cue": "torch-toggle",
+      "fixture": "controls-first-cue",
+      "volume": 1.0,
+      "position": null,
+      "stepVariant": null,
+      "warmupAtZero": true,
+      "traceStage": "action:1",
+      "traceActionSeconds": 1,
+      "sourceDurationSeconds": 0.055,
+      "beforeActionResidual": {
+        "peak": 0.0,
+        "peakDbFS": null,
+        "rms": 0.0,
+        "rmsDbFS": null,
+        "mean": 0.0,
+        "nonFinite": 0
+      },
+      "searchWindow": {
+        "startSeconds": 1,
+        "endSeconds": 1.135,
+        "composite": {
+          "peak": 0.12058141082525253,
+          "peakDbFS": -18.374392782271567,
+          "rms": 0.02127288989391743,
+          "rmsDbFS": -33.44347015518632,
+          "mean": -3.363551544972313e-05,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.08522927761077881,
+          "peakDbFS": -21.388223850996,
+          "rms": 0.01917314164468551,
+          "rmsDbFS": -34.3461343859838,
+          "mean": -3.363649445746988e-05,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13646793738007545,
+          "peakDbFS": -17.299387449321422,
+          "rms": 0.00943272099025249,
+          "rmsDbFS": -40.50726022670482,
+          "mean": 9.790077467501468e-10,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 0.9026642307974839,
+        "residualOverBedDb": -6.16112584072102
+      },
+      "activeMinus60dBFSProxy": {
+        "firstSeconds": 1.0108333333333333,
+        "lastSecondsExclusive": 1.0447708333333334,
+        "onsetDelayMs": 10.833333333333334,
+        "durationMs": 33.9375,
+        "composite": {
+          "peak": 0.12058141082525253,
+          "peakDbFS": -18.374392782271567,
+          "rms": 0.025188437772046643,
+          "rmsDbFS": -31.97597534636088,
+          "mean": -0.0016565113032311805,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.06743789464235306,
+          "peakDbFS": -23.421919930027173,
+          "rms": 0.017207331623657517,
+          "rmsDbFS": -35.28572942781257,
+          "mean": -0.0016772705205048573,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13646793738007545,
+          "peakDbFS": -17.299387449321422,
+          "rms": 0.018812591557507464,
+          "rmsDbFS": -34.51102746847245,
+          "mean": 2.075921727367691e-05,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 3.3097540814516897,
+        "residualOverBedDb": 0.7747019593401205
+      },
+      "strongest20ms": {
+        "startSeconds": 1.01,
+        "composite": {
+          "peak": 0.12058141082525253,
+          "peakDbFS": -18.374392782271567,
+          "rms": 0.031105840851068774,
+          "rmsDbFS": -30.143161086848345,
+          "mean": -0.002605777343645362,
+          "nonFinite": 0
+        },
+        "bedScaled": {
+          "peak": 0.06743789464235306,
+          "peakDbFS": -23.421919930027173,
+          "rms": 0.01989653663262998,
+          "rmsDbFS": -34.024450283102695,
+          "mean": -0.0023859004529640515,
+          "nonFinite": 0
+        },
+        "incrementalResidual": {
+          "peak": 0.13646793738007545,
+          "peakDbFS": -17.299387449321422,
+          "rms": 0.02445647132047169,
+          "rmsDbFS": -32.23212409121045,
+          "mean": -0.0002198768906813105,
+          "nonFinite": 0
+        },
+        "compositeOverBedDb": 3.8812891962543503,
+        "residualOverBedDb": 1.7923261918922435
+      },
+      "strongest20msBands": [
+        {
+          "Hz": [
+            50,
+            300
+          ],
+          "residualToBedEnergyDb": -5.589370047739902
+        },
+        {
+          "Hz": [
+            300,
+            1000
+          ],
+          "residualToBedEnergyDb": 1.1460988640650556
+        },
+        {
+          "Hz": [
+            1000,
+            2000
+          ],
+          "residualToBedEnergyDb": 9.779574260690191
+        },
+        {
+          "Hz": [
+            2000,
+            4000
+          ],
+          "residualToBedEnergyDb": 7.619560380208448
+        },
+        {
+          "Hz": [
+            1000,
+            4000
+          ],
+          "residualToBedEnergyDb": 8.385244643537673
+        },
+        {
+          "Hz": [
+            4000,
+            8000
+          ],
+          "residualToBedEnergyDb": 28.663759857203512
+        }
+      ],
+      "binding": "Actual pilot harness5864ea: action:0.5 invokes public cue(footstep), action:1 invokes cue(torch-toggle). No source execution in reducer."
+    }
+  ],
+  "alignment": [
+    {
+      "sampleRate": 44100,
+      "warmupAtZero": true,
+      "preFirstCue": {
+        "peak": 0.0,
+        "peakDbFS": null,
+        "rms": 0.0,
+        "rmsDbFS": null,
+        "mean": 0.0,
+        "nonFinite": 0
+      },
+      "baselineVolumeEnvelope": "1 throughout analyzed first footstep/toggle; analyzed windows end before pause/mute/stress"
+    },
+    {
+      "sampleRate": 48000,
+      "warmupAtZero": true,
+      "preFirstCue": {
+        "peak": 2.514570951461792e-08,
+        "peakDbFS": -151.99072211520897,
+        "rms": 1.1525183739267627e-09,
+        "rmsDbFS": -178.76704284360105,
+        "mean": 6.7047131891372835e-12,
+        "nonFinite": 0
+      },
+      "baselineVolumeEnvelope": "1 throughout analyzed first footstep/toggle; analyzed windows end before pause/mute/stress"
+    }
+  ]
+}

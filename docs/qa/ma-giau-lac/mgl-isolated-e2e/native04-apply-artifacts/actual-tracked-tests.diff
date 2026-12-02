@@ -1,0 +1,85 @@
+diff --git a/tests/e2e/ma-giau-lac/doors.spec.ts b/tests/e2e/ma-giau-lac/doors.spec.ts
+index 834d0b7..907d0a7 100644
+--- a/tests/e2e/ma-giau-lac/doors.spec.ts
++++ b/tests/e2e/ma-giau-lac/doors.spec.ts
+@@ -1,8 +1,9 @@
+ import { expect, test, readEarnedSave } from './test-support';
++import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+ 
+ test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
+   await page.goto('/');
+-  await page.getByRole('button', { name: 'Bắt đầu' }).click();
++  const mouseOrigin = await startWithNativeMouseOrigin(page);
+   const canvas = page.locator('canvas');
+   await expect(canvas).toBeFocused();
+   await page.keyboard.down('w');
+@@ -18,13 +19,24 @@ test('opens and closes the village gate with E and teaches Q peek when the door
+   await page.waitForTimeout(220);
+   await page.keyboard.press('e');
+   const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+-  await expect(closePrompt).toBeVisible();
++  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+   expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+   await page.keyboard.up('q');
+-
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
+   await page.keyboard.press('e');
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
++
++  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
++  try {
++    await expect(closePrompt).toBeVisible();
++    await page.keyboard.press('e');
++    await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
++    expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
++  } finally {
++    await restoreAim();
++  }
+   await expect(openPrompt).toBeVisible();
+-  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+   await page.keyboard.press('e');
+   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+   await page.waitForTimeout(400);
+diff --git a/tests/e2e/ma-giau-lac/ui.spec.ts b/tests/e2e/ma-giau-lac/ui.spec.ts
+index 733f11b..f7128ee 100644
+--- a/tests/e2e/ma-giau-lac/ui.spec.ts
++++ b/tests/e2e/ma-giau-lac/ui.spec.ts
+@@ -1,5 +1,6 @@
+ import type { Locator, Page } from '@playwright/test';
+ import { expect, test, readEarnedSave, settleRendering } from './test-support';
++import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+ 
+ async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+   const original = await button.elementHandle();
+@@ -23,7 +24,7 @@ async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+ 
+ test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
+   await page.goto('/');
+-  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
++  const mouseOrigin = await startWithNativeMouseOrigin(page);
+   await expect(page.locator('canvas')).toBeFocused();
+   await page.keyboard.down('w');
+   await page.waitForTimeout(2200);
+@@ -35,8 +36,20 @@ test('keeps the real gate action button focused across frames and opens it with
+   await expectStableFocusThroughFrames(page, openButton);
+   await page.keyboard.press('Enter');
+ 
+-  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
++  await page.keyboard.press('e');
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
++
++  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
++  try {
++    await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
++  } finally {
++    await restoreAim();
++  }
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+ });
+ 
+ test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {

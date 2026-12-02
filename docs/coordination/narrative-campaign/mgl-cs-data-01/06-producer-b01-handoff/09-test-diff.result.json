@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--no-index",
+    "--",
+    "/dev/null",
+    "src/ma-giau-lac/content/cutscene-text.test.ts"
+  ],
+  "startUTC": "2026-12-01T09:49:01.545534+00:00",
+  "endUTC": "2026-12-01T09:49:01.551491+00:00",
+  "wallSeconds": 0.005967875011265278,
+  "exitCode": 1,
+  "meaning": "Expected no-index diff exit1: new file differs from /dev/null, not a failed validation"
+}

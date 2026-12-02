@@ -1,0 +1,28 @@
+{
+  "scriptExitCodeObserved": 0,
+  "cases": [
+    {
+      "mode": "held-Q-then-E",
+      "runtimeFaultCount": 0,
+      "requestCount": 24,
+      "externalRequestCount": 0,
+      "aimAcquiredAtStep": 22,
+      "RAFSampleCount": 72,
+      "minRAFDeltaMS": 16.6,
+      "maxRAFDeltaMS": 16.8,
+      "focusFramesAllTrue": null
+    },
+    {
+      "mode": "focused-button-Enter",
+      "runtimeFaultCount": 0,
+      "requestCount": 24,
+      "externalRequestCount": 0,
+      "aimAcquiredAtStep": 22,
+      "RAFSampleCount": 60,
+      "minRAFDeltaMS": 16.5,
+      "maxRAFDeltaMS": 16.8,
+      "focusFramesAllTrue": true
+    }
+  ],
+  "resultIsSupplementalNotReplacementPass": true
+}

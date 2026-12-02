@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "checks": 22578,
+  "groups": {
+    "B2-B3-transition-reference": {
+      "passed": 14256,
+      "failed": 0
+    },
+    "requirements-reference": {
+      "passed": 24,
+      "failed": 0
+    },
+    "B3-reducer-save-restore-agreement": {
+      "passed": 318,
+      "failed": 0
+    },
+    "save-restore-metamorphic": {
+      "passed": 24,
+      "failed": 0
+    },
+    "intro-negative-reference": {
+      "passed": 7776,
+      "failed": 0
+    },
+    "intro-suppression-reference": {
+      "passed": 48,
+      "failed": 0
+    },
+    "B1-own-nonenumerable-reserved": {
+      "passed": 90,
+      "failed": 0
+    },
+    "B1-direct-marker": {
+      "passed": 9,
+      "failed": 0
+    },
+    "B1-legacy-migration-reference": {
+      "passed": 20,
+      "failed": 0
+    },
+    "B1-inherited-raw-legacy": {
+      "passed": 2,
+      "failed": 0
+    },
+    "B1-inherited-campaign-restore": {
+      "passed": 4,
+      "failed": 0
+    },
+    "B1-standalone-validator-inherited": {
+      "passed": 4,
+      "failed": 0
+    },
+    "B1-standalone-validator-own-iterator": {
+      "passed": 1,
+      "failed": 0
+    },
+    "B1-standalone-validator-own-every": {
+      "passed": 1,
+      "failed": 0
+    },
+    "no-product-IO": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "getterCalls": 0,
+  "defectEvidence": [
+    {
+      "entry": "migrateOwnLegacySave",
+      "withGetter": false,
+      "ownIndices": [
+        false,
+        false
+      ],
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "migrateOwnLegacySave",
+      "withGetter": true,
+      "ownIndices": [
+        false,
+        false
+      ],
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "prepareCampaignRestore",
+      "field": "completedMissions",
+      "ownIndex": false,
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "field": "completedMissions",
+      "actual": null
+    },
+    {
+      "entry": "prepareCampaignRestore",
+      "field": "clues",
+      "ownIndex": false,
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "field": "clues",
+      "actual": null
+    },
+    {
+      "entry": "prepareCampaignRestore",
+      "field": "worldFacts",
+      "ownIndex": false,
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "field": "worldFacts",
+      "actual": null
+    },
+    {
+      "entry": "prepareCampaignRestore",
+      "field": "providedIntros",
+      "ownIndex": false,
+      "actual": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "field": "providedIntros",
+      "actual": null
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "case": "own iterator yields cs1 while stored index is cs8",
+      "actual": null,
+      "revalidate": null,
+      "rawRestore": {
+        "ok": false,
+        "reason": "invalid-save"
+      }
+    },
+    {
+      "entry": "validateCampaignProgress",
+      "case": "stored mission8 with own iterator/every spoof",
+      "actual": null
+    }
+  ],
+  "io": [],
+  "method": "Independent literal spec reference for transitions, requirements, intro modes, minimal capabilities and canonical save/restore. Actual functions only on actual side; no owner fixtures/helper/test suite reused."
+}

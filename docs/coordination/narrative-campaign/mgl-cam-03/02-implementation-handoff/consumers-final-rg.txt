@@ -1,0 +1,415 @@
+tests/e2e/ma-giau-lac/test-support.ts:78:    const value = localStorage.getItem('ma-giau-lac-save-v1');
+src/ma-giau-lac/content/narrative.test.ts:7:  'clue-well-youngest': {
+src/ma-giau-lac/content/narrative.test.ts:8:    id: 'clue-well-youngest',
+src/ma-giau-lac/content/narrative.test.ts:13:  'clue-yard-household': {
+src/ma-giau-lac/content/narrative.test.ts:14:    id: 'clue-yard-household',
+src/ma-giau-lac/content/narrative.test.ts:19:  'clue-pond-brothers': {
+src/ma-giau-lac/content/narrative.test.ts:20:    id: 'clue-pond-brothers',
+src/ma-giau-lac/content/narrative.test.ts:122:    const well = CLUES['clue-well-youngest'].text.join(' ');
+src/ma-giau-lac/content/narrative.test.ts:123:    const yard = CLUES['clue-yard-household'].text.join(' ');
+src/ma-giau-lac/content/narrative.test.ts:124:    const pond = CLUES['clue-pond-brothers'].text.join(' ');
+src/ma-giau-lac/content/narrative.test.ts:131:    for (const id of ['clue-well-youngest', 'clue-yard-household'] as const) {
+src/ma-giau-lac/content/narrative.test.ts:134:    expect(CLUES['clue-well-youngest'].journal).not.toMatch(/Trần|Lê|nước|bên ao/iu);
+src/ma-giau-lac/main.ts:6:import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+src/ma-giau-lac/main.ts:7:import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+src/ma-giau-lac/main.ts:36:function isDoorId(id: string): id is DoorId {
+src/ma-giau-lac/main.ts:199:  let state: RunState = createRunState();
+src/ma-giau-lac/main.ts:203:  let peekingDoorId: DoorId | null = null;
+src/ma-giau-lac/main.ts:238:  const begin = (nextState: RunState) => {
+src/ma-giau-lac/main.ts:271:      const fresh = createRunState();
+src/ma-giau-lac/content/narrative.ts:1:import type { ClueDefinition, NameChoiceDefinition, StoryClueId } from '../contracts';
+src/ma-giau-lac/content/narrative.ts:4:  'clue-well-youngest': {
+src/ma-giau-lac/content/narrative.ts:5:    id: 'clue-well-youngest',
+src/ma-giau-lac/content/narrative.ts:13:  'clue-yard-household': {
+src/ma-giau-lac/content/narrative.ts:14:    id: 'clue-yard-household',
+src/ma-giau-lac/content/narrative.ts:22:  'clue-pond-brothers': {
+src/ma-giau-lac/content/narrative.ts:23:    id: 'clue-pond-brothers',
+src/ma-giau-lac/content/narrative.ts:31:} as const satisfies Readonly<Record<StoryClueId, ClueDefinition>>;
+src/ma-giau-lac/core/campaign-intros.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_INTRO_IDS, CAMPAIGN_MISSION_ORDER,
+src/ma-giau-lac/core/campaign-intros.test.ts:4:  CAMPAIGN_WORLD_FACT_IDS, STORY_CLUE_IDS, type CampaignCapabilities,
+src/ma-giau-lac/core/campaign-intros.test.ts:5:  type CampaignIntroStartContext, type CampaignProgress,
+src/ma-giau-lac/core/campaign-intros.test.ts:10:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-intros.test.ts:11:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER], checkpoints: [...CAMPAIGN_CHECKPOINT_IDS],
+src/ma-giau-lac/core/campaign-intros.test.ts:12:  boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS], tutorialOpportunity: true,
+src/ma-giau-lac/core/campaign-intros.test.ts:15:const context = (mode: 'auto' | 'replay' = 'auto'): CampaignIntroStartContext => ({
+src/ma-giau-lac/core/campaign-intros.test.ts:18:function stage(n: number): CampaignProgress {
+src/ma-giau-lac/core/campaign-intros.test.ts:20:  return { ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c), tutorialProvided: n >= 2,
+src/ma-giau-lac/core/campaign-intros.test.ts:21:    resolved: n >= 7, checkpoint: (['gate-start', 'village-inner', 'well-paper', 'rear-lane', 'pond-porch', 'jetty', 'shrine-bank', 'shrine-resolved', 'shrine-resolved'] as const)[n] };
+src/ma-giau-lac/core/campaign-intros.test.ts:23:function frozen(p: CampaignProgress) {
+src/ma-giau-lac/core/campaign-intros.test.ts:27:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-intros.test.ts:35:    expect(getCampaignReplayIds(p)).toEqual(CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)));
+src/ma-giau-lac/core/campaign-intros.test.ts:36:    expect(getCampaignAutoplayCandidate(p, context())).toBe(n === 8 ? null : CAMPAIGN_INTRO_IDS[n]);
+src/ma-giau-lac/core/campaign-intros.test.ts:77:    const blocked = markCampaignIntroProvided(p, 'cs3', 'auto', context(), { ...caps(), checkpoints: [] });
+src/ma-giau-lac/world/index.ts:2:import type { DoorId, GameWorld, InteractionTarget, WorldContext } from '../contracts';
+src/ma-giau-lac/world/index.ts:44:  const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+src/ma-giau-lac/world/index.ts:45:  const doorTargets: Partial<Record<DoorId, InteractionTarget>> = {};
+src/ma-giau-lac/world/index.ts:510:  const addDoorTarget = (id: DoorId, label: string, object: THREE.Object3D, position: THREE.Vector3, reach: number) => {
+tests/e2e/ma-giau-lac/ui.spec.ts:55:test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
+tests/e2e/ma-giau-lac/ui.spec.ts:67:  expect(earned.state.checkpoint).toBe('gate');
+tests/e2e/ma-giau-lac/ui.spec.ts:85:  expect(retried.state.checkpoint).toBe(earned.state.checkpoint);
+tests/e2e/ma-giau-lac/ui.spec.ts:87:  expect(retried.state.completedLandmarks).toEqual(earned.state.completedLandmarks);
+tests/state.test.ts:13:describe('V2 isolated checkpoints and endings',()=>{
+tests/state.test.ts:28: it('timed escape fails and a new local checkpoint restores it',()=>{const m=new Mechanics('collapse');m.act('apocalypse-record','read',ctx);m.act('apocalypse-switch','activate',ctx);m.tick(80,ctx);expect(m.dead).toBe(true);expect(new Mechanics('collapse').dead).toBe(false);});
+src/ma-giau-lac/contracts.ts:4:export type LandmarkId = typeof LANDMARK_ORDER[number];
+src/ma-giau-lac/contracts.ts:6:export const STORY_CLUE_IDS = ['clue-well-youngest', 'clue-yard-household', 'clue-pond-brothers'] as const;
+src/ma-giau-lac/contracts.ts:7:export type StoryClueId = typeof STORY_CLUE_IDS[number];
+src/ma-giau-lac/contracts.ts:8:export type RunClueId = 'paper-map' | StoryClueId;
+src/ma-giau-lac/contracts.ts:10:export const LANDMARK_CLUES: Readonly<Record<LandmarkId, StoryClueId>> = {
+src/ma-giau-lac/contracts.ts:11:  well: 'clue-well-youngest',
+src/ma-giau-lac/contracts.ts:12:  'communal-yard': 'clue-yard-household',
+src/ma-giau-lac/contracts.ts:13:  pond: 'clue-pond-brothers',
+src/ma-giau-lac/contracts.ts:17:  id: StoryClueId;
+src/ma-giau-lac/contracts.ts:18:  landmark: LandmarkId;
+src/ma-giau-lac/contracts.ts:32:export type CheckpointId = typeof CHECKPOINT_ORDER[number];
+src/ma-giau-lac/contracts.ts:35:export type DoorId = 'village-gate' | 'house-front';
+src/ma-giau-lac/contracts.ts:47:export interface RunState {
+src/ma-giau-lac/contracts.ts:49:  completedLandmarks: LandmarkId[];
+src/ma-giau-lac/contracts.ts:51:  checkpoint: CheckpointId;
+src/ma-giau-lac/contracts.ts:52:  doors: Record<DoorId, DoorState>;
+src/ma-giau-lac/contracts.ts:58:export interface SaveData {
+src/ma-giau-lac/contracts.ts:61:  state: RunState;
+src/ma-giau-lac/contracts.ts:83:  state: Readonly<RunState>;
+src/ma-giau-lac/contracts.ts:85:  peekingDoorId?: DoorId | null;
+src/ma-giau-lac/contracts.ts:145:  state: Readonly<RunState>;
+src/ma-giau-lac/contracts.ts:180:export const CAMPAIGN_MISSION_ORDER = [
+src/ma-giau-lac/contracts.ts:184:export type CampaignMissionId = typeof CAMPAIGN_MISSION_ORDER[number];
+src/ma-giau-lac/contracts.ts:185:export const CAMPAIGN_INTRO_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+src/ma-giau-lac/contracts.ts:186:export type CampaignIntroId = typeof CAMPAIGN_INTRO_IDS[number];
+src/ma-giau-lac/contracts.ts:187:export const CAMPAIGN_CHECKPOINT_IDS = [
+src/ma-giau-lac/contracts.ts:191:export type CampaignCheckpointId = typeof CAMPAIGN_CHECKPOINT_IDS[number];
+src/ma-giau-lac/contracts.ts:192:export const CAMPAIGN_BOUNDARY_IDS = [
+src/ma-giau-lac/contracts.ts:196:export type CampaignBoundaryId = typeof CAMPAIGN_BOUNDARY_IDS[number];
+src/ma-giau-lac/contracts.ts:197:export const CAMPAIGN_WORLD_FACT_IDS = ['pond-shortcut-open', 'jetty-bridge-lowered'] as const;
+src/ma-giau-lac/contracts.ts:198:export type CampaignWorldFactId = typeof CAMPAIGN_WORLD_FACT_IDS[number];
+src/ma-giau-lac/contracts.ts:200:export interface CampaignProgress {
+src/ma-giau-lac/contracts.ts:201:  completedMissions: CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:203:  checkpoint: CampaignCheckpointId;
+src/ma-giau-lac/contracts.ts:206:  worldFacts: CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:207:  providedIntros: CampaignIntroId[];
+src/ma-giau-lac/contracts.ts:211:export interface CampaignCapabilities {
+src/ma-giau-lac/contracts.ts:214:  missions: readonly CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:215:  checkpoints: readonly CampaignCheckpointId[];
+src/ma-giau-lac/contracts.ts:216:  boundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:217:  worldFacts: readonly CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:224:export interface CampaignRequirements {
+src/ma-giau-lac/contracts.ts:225:  missions: readonly CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:226:  checkpoint: CampaignCheckpointId;
+src/ma-giau-lac/contracts.ts:227:  boundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:228:  worldFacts: readonly CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:235:export type CampaignEvent =
+src/ma-giau-lac/contracts.ts:237:  | { type: 'collect-paper'; id: StoryClueId }
+src/ma-giau-lac/contracts.ts:239:  | { type: 'route-fact-earned'; id: CampaignWorldFactId }
+src/ma-giau-lac/contracts.ts:243:export interface CampaignObservation {
+src/ma-giau-lac/contracts.ts:247:  playerBoundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:250:export interface CampaignTransitionResult {
+src/ma-giau-lac/contracts.ts:252:  progress: CampaignProgress;
+src/ma-giau-lac/contracts.ts:253:  newlyUnlocked: CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:254:  introCandidate: CampaignIntroId | null;
+src/ma-giau-lac/contracts.ts:255:  checkpointChanged: boolean;
+src/ma-giau-lac/contracts.ts:258:export interface CampaignIntroStartContext {
+src/ma-giau-lac/contracts.ts:265:export type CampaignIntroStartResult =
+src/ma-giau-lac/contracts.ts:266:  | { status: 'accepted'; receipt: 'added' | 'existing'; progress: CampaignProgress }
+src/ma-giau-lac/contracts.ts:267:  | { status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'; progress: CampaignProgress };
+src/ma-giau-lac/contracts.ts:269:export interface CampaignSaveData {
+src/ma-giau-lac/contracts.ts:273:  state: { progress: CampaignProgress; playTimeSeconds: number };
+src/ma-giau-lac/contracts.ts:276:export type CampaignSaveParseResult =
+src/ma-giau-lac/contracts.ts:277:  | { ok: true; source: 'campaign' | 'own-legacy-gate' | 'own-legacy-well'; save: CampaignSaveData }
+src/ma-giau-lac/contracts.ts:279:export type CampaignSaveBuildResult =
+src/ma-giau-lac/contracts.ts:280:  | { ok: true; save: CampaignSaveData }
+src/ma-giau-lac/contracts.ts:282:export type CampaignRestorePlan =
+src/ma-giau-lac/contracts.ts:283:  | { kind: 'checkpoint'; progress: CampaignProgress; checkpoint: CampaignCheckpointId; playTimeSeconds: number }
+src/ma-giau-lac/contracts.ts:284:  | { kind: 'completed'; progress: CampaignProgress; playTimeSeconds: number };
+src/ma-giau-lac/contracts.ts:285:export type CampaignRestoreResult =
+src/ma-giau-lac/contracts.ts:286:  | { ok: true; plan: CampaignRestorePlan }
+src/ma-giau-lac/core/state.test.ts:5:  createRunState,
+src/ma-giau-lac/core/state.test.ts:8:  parseRunSave,
+src/ma-giau-lac/core/state.test.ts:27:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:30:    expect(state.checkpoint).toBe('gate');
+src/ma-giau-lac/core/state.test.ts:31:    expect(state.completedLandmarks).toEqual([]);
+src/ma-giau-lac/core/state.test.ts:38:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:39:    state.completedLandmarks = ['well', 'communal-yard'];
+src/ma-giau-lac/core/state.test.ts:40:    state.checkpoint = 'communal-yard';
+src/ma-giau-lac/core/state.test.ts:41:    state.clues = ['clue-well-youngest', 'clue-yard-household'];
+src/ma-giau-lac/core/state.test.ts:48:    expect(parseRunSave(JSON.stringify(save))).toEqual(save);
+src/ma-giau-lac/core/state.test.ts:51:  it('rejects non-prefix landmark progress and checkpoints ahead of earned progress', () => {
+src/ma-giau-lac/core/state.test.ts:52:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:55:    expect(parseRunSave(JSON.stringify({
+src/ma-giau-lac/core/state.test.ts:57:      state: { ...save.state, completedLandmarks: ['communal-yard'], checkpoint: 'communal-yard' },
+src/ma-giau-lac/core/state.test.ts:59:    expect(parseRunSave(JSON.stringify({
+src/ma-giau-lac/core/state.test.ts:61:      state: { ...save.state, checkpoint: 'pond' },
+src/ma-giau-lac/core/state.test.ts:66:    expect(parseRunSave('{broken')).toBeNull();
+src/ma-giau-lac/core/state.test.ts:67:    expect(parseRunSave(JSON.stringify({ product: 'foreign-horror-game', version: 3, state: {} }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:71:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:79:  it.each(['dead', 'paused'] as const)('retries from %s at the earned checkpoint while retaining progress and resetting transient danger', phase => {
+src/ma-giau-lac/core/state.test.ts:80:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:83:    state.completedLandmarks = ['well'];
+src/ma-giau-lac/core/state.test.ts:84:    state.checkpoint = 'well';
+src/ma-giau-lac/core/state.test.ts:85:    state.clues = ['clue-well-youngest'];
+src/ma-giau-lac/core/state.test.ts:94:    expect(retry.checkpoint).toBe('well');
+src/ma-giau-lac/core/state.test.ts:95:    expect(retry.completedLandmarks).toEqual(['well']);
+src/ma-giau-lac/core/state.test.ts:96:    expect(retry.clues).toEqual(['clue-well-youngest']);
+src/ma-giau-lac/core/state.test.ts:108:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:110:    state.completedLandmarks = LANDMARK_ORDER.slice(0, length);
+src/ma-giau-lac/core/state.test.ts:111:    state.checkpoint = state.completedLandmarks[length - 1] ?? 'gate';
+src/ma-giau-lac/core/state.test.ts:112:    const earned = state.completedLandmarks.map(id => LANDMARK_CLUES[id]).reverse();
+src/ma-giau-lac/core/state.test.ts:119:      expect(parseRunSave(JSON.stringify(save))).toEqual(save);
+src/ma-giau-lac/core/state.test.ts:121:        const shrineSave = { ...save, state: { ...save.state, checkpoint: 'shrine' } };
+src/ma-giau-lac/core/state.test.ts:122:        expect(parseRunSave(JSON.stringify(shrineSave))).toEqual(shrineSave);
+src/ma-giau-lac/core/state.test.ts:130:    ['clue-well-youngest', 'clue-well-youngest'],
+src/ma-giau-lac/core/state.test.ts:133:    ['clue-yard-household'],
+src/ma-giau-lac/core/state.test.ts:134:    ['clue-well-youngest', 'clue-yard-household'],
+src/ma-giau-lac/core/state.test.ts:135:    ['clue-well-youngest', 'unknown'],
+src/ma-giau-lac/core/state.test.ts:137:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:138:    state.completedLandmarks = ['well'];
+src/ma-giau-lac/core/state.test.ts:139:    state.checkpoint = 'well';
+src/ma-giau-lac/core/state.test.ts:142:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, clues } }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:146:    { completedLandmarks: ['communal-yard'], checkpoint: 'communal-yard', clues: ['clue-yard-household'] },
+src/ma-giau-lac/core/state.test.ts:147:    { completedLandmarks: ['well', 'pond'], checkpoint: 'pond', clues: ['clue-well-youngest', 'clue-pond-brothers'] },
+src/ma-giau-lac/core/state.test.ts:148:    { completedLandmarks: ['communal-yard', 'well'], checkpoint: 'well', clues: ['clue-yard-household', 'clue-well-youngest'] },
+src/ma-giau-lac/core/state.test.ts:149:    { completedLandmarks: ['well'], checkpoint: 'shrine', clues: ['clue-well-youngest'] },
+src/ma-giau-lac/core/state.test.ts:150:    { completedLandmarks: [], checkpoint: 'gate', clues: ['clue-well-youngest'] },
+src/ma-giau-lac/core/state.test.ts:152:    const save = makeRunSave(createRunState());
+src/ma-giau-lac/core/state.test.ts:153:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, ...progress } }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:157:    const save = makeRunSave(createRunState());
+src/ma-giau-lac/core/state.test.ts:158:    expect(parseRunSave(JSON.stringify({ ...save, product: 'the-lost-path' }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:159:    expect(parseRunSave(JSON.stringify({ ...save, version: 2 }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:160:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, doors: { 'village-gate': { open: false } } } }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:161:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, ghost: { phase: 'unknown', anchorId: null } } }))).toBeNull();
+src/ma-giau-lac/core/state.test.ts:165:    const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:168:    save.state.completedLandmarks.push('well');
+src/ma-giau-lac/core/state.test.ts:172:    expect(state).toEqual(createRunState());
+src/ma-giau-lac/core/state.test.ts:177:      const state = createRunState();
+src/ma-giau-lac/core/state.test.ts:179:      state.completedLandmarks = LANDMARK_ORDER.slice(0, length);
+src/ma-giau-lac/core/state.test.ts:181:      state.checkpoint = state.completedLandmarks[length - 1] ?? 'gate';
+src/ma-giau-lac/core/state.test.ts:188:      Object.freeze(state.completedLandmarks);
+src/ma-giau-lac/core/state.test.ts:204:      expect(parseRunSave(JSON.stringify(makeRunSave(retry)))?.state).toEqual(retry);
+src/ma-giau-lac/core/state.test.ts:207:      expect(retry.completedLandmarks).not.toBe(state.completedLandmarks);
+src/ma-giau-lac/core/progression.test.ts:2:import { LANDMARK_ORDER, STORY_CLUE_IDS, type RunState, type StoryClueId } from '../contracts';
+src/ma-giau-lac/core/progression.test.ts:3:import { collectStoryClue } from './progression';
+src/ma-giau-lac/core/progression.test.ts:4:import { createRunState, makeRunSave, parseRunSave } from './state';
+src/ma-giau-lac/core/progression.test.ts:6:function freezeState(state: RunState): RunState {
+src/ma-giau-lac/core/progression.test.ts:7:  Object.freeze(state.completedLandmarks);
+src/ma-giau-lac/core/progression.test.ts:16:function expectIndependent(next: RunState, previous: RunState): void {
+src/ma-giau-lac/core/progression.test.ts:18:  expect(next.completedLandmarks).not.toBe(previous.completedLandmarks);
+src/ma-giau-lac/core/progression.test.ts:27:const permutations: StoryClueId[][] = [
+src/ma-giau-lac/core/progression.test.ts:34:    let state = createRunState();
+src/ma-giau-lac/core/progression.test.ts:41:      const result = collectStoryClue(state, id);
+src/ma-giau-lac/core/progression.test.ts:45:      expect(result.state.completedLandmarks).toEqual(LANDMARK_ORDER.slice(0, completed));
+src/ma-giau-lac/core/progression.test.ts:47:      expect(result.state.checkpoint).toBe(LANDMARK_ORDER[completed - 1] ?? 'gate');
+src/ma-giau-lac/core/progression.test.ts:51:      expect(parseRunSave(JSON.stringify(makeRunSave(result.state)))?.state).toEqual(result.state);
+src/ma-giau-lac/core/progression.test.ts:58:      const state = createRunState();
+src/ma-giau-lac/core/progression.test.ts:60:      state.completedLandmarks = ['well'];
+src/ma-giau-lac/core/progression.test.ts:62:      state.checkpoint = 'well';
+src/ma-giau-lac/core/progression.test.ts:64:      const result = collectStoryClue(state, id);
+src/ma-giau-lac/core/progression.test.ts:73:    let state = createRunState();
+src/ma-giau-lac/core/progression.test.ts:82:      const result = collectStoryClue(state, id);
+src/ma-giau-lac/core/progression.test.ts:87:        completedLandmarks: LANDMARK_ORDER.slice(0, index + 1),
+src/ma-giau-lac/core/progression.test.ts:89:        checkpoint: LANDMARK_ORDER[index],
+src/ma-giau-lac/core/progression.test.ts:93:      const repeat = collectStoryClue(result.state, id);
+src/ma-giau-lac/core/progression.test.ts:100:    expect(state.checkpoint).toBe('pond');
+src/ma-giau-lac/core/progression.test.ts:103:      const repeated = collectStoryClue(state, id);
+src/ma-giau-lac/core/progression.test.ts:108:    expect(Object.keys(state).sort()).toEqual(Object.keys(createRunState()).sort());
+src/ma-giau-lac/core/progression.test.ts:112:    const state = freezeState(createRunState());
+src/ma-giau-lac/core/progression.test.ts:113:    const result = collectStoryClue(state, well);
+src/ma-giau-lac/core/progression.test.ts:116:    result.state.completedLandmarks.push('well');
+src/ma-giau-lac/core/progression.test.ts:120:    expect(state).toEqual(createRunState());
+src/ma-giau-lac/core/door-input.test.ts:3:import type { DoorId, GamePhase, InteractionTarget } from '../contracts';
+src/ma-giau-lac/core/door-input.test.ts:6:import { createRunState } from './state';
+src/ma-giau-lac/core/door-input.test.ts:9:function fixture(id: DoorId = 'house-front') {
+src/ma-giau-lac/core/door-input.test.ts:20:  const state = createRunState();
+src/ma-giau-lac/core/door-input.test.ts:34:      expect(resolvePeekTarget({ ...f.intent, id: 'map-note' as DoorId }, f.context)).toBeUndefined();
+src/ma-giau-lac/core/door-input.test.ts:155:      const state = createRunState(); state.phase = 'playing';
+tests/e2e/ma-giau-lac/first-slice.spec.ts:25:      product: 'foreign-game', version: 1, checkpoint: { stage: 3 },
+tests/e2e/ma-giau-lac/first-slice.spec.ts:38:    await page.addInitScript(value => localStorage.setItem('ma-giau-lac-save-v1', value), invalid.value);
+tests/e2e/ma-giau-lac/first-slice.spec.ts:55:  expect(earned.state.checkpoint).toBe('gate');
+src/ma-giau-lac/core/progression.ts:1:import { LANDMARK_CLUES, LANDMARK_ORDER, type RunState, type StoryClueId } from '../contracts';
+src/ma-giau-lac/core/progression.ts:6:  state: RunState;
+src/ma-giau-lac/core/progression.ts:7:  clueId: StoryClueId;
+src/ma-giau-lac/core/progression.ts:10:export function collectStoryClue(state: RunState, id: StoryClueId): StoryClueResult {
+src/ma-giau-lac/core/progression.ts:14:  const landmark = LANDMARK_ORDER[state.completedLandmarks.length];
+src/ma-giau-lac/core/progression.ts:19:  next.completedLandmarks.push(landmark);
+src/ma-giau-lac/core/progression.ts:20:  next.checkpoint = landmark;
+src/ma-giau-lac/core/campaign-save.ts:2:  CAMPAIGN_MISSION_ORDER,
+src/ma-giau-lac/core/campaign-save.ts:3:  type CampaignCapabilities, type CampaignProgress, type CampaignRestoreResult,
+src/ma-giau-lac/core/campaign-save.ts:4:  type CampaignSaveBuildResult, type CampaignSaveData, type CampaignSaveParseResult,
+src/ma-giau-lac/core/campaign-save.ts:6:import { parseRunSave } from './state';
+src/ma-giau-lac/core/campaign-save.ts:14:const CAMPAIGN_PATH_KEYS: Record<string, readonly string[]> = {
+src/ma-giau-lac/core/campaign-save.ts:18:    'completedMissions', 'clues', 'checkpoint', 'tutorialProvided', 'resolved',
+src/ma-giau-lac/core/campaign-save.ts:23:  ...RESERVED_LEGACY, 'product', 'version', 'state', 'playTimeSeconds', 'clues', 'checkpoint',
+src/ma-giau-lac/core/campaign-save.ts:24:  'phase', 'completedLandmarks', 'doors', 'ghost', 'deathReason',
+src/ma-giau-lac/core/campaign-save.ts:48:    if (campaign ? STRUCTURAL.has(key) && !CAMPAIGN_PATH_KEYS[path]?.includes(key) : RESERVED_LEGACY.has(key)) return false;
+src/ma-giau-lac/core/campaign-save.ts:64:function campaignData(raw: unknown): CampaignSaveData | null {
+src/ma-giau-lac/core/campaign-save.ts:73:function migrateGuardedLegacy(raw: unknown): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:75:  try { legacy = parseRunSave(JSON.stringify(raw)); } catch { return { ok: false, reason: 'invalid-save' }; }
+src/ma-giau-lac/core/campaign-save.ts:78:  const n = state.completedLandmarks.length;
+src/ma-giau-lac/core/campaign-save.ts:83:    progress.completedMissions = [CAMPAIGN_MISSION_ORDER[0]];
+src/ma-giau-lac/core/campaign-save.ts:84:    progress.clues.push('clue-well-youngest');
+src/ma-giau-lac/core/campaign-save.ts:85:    progress.checkpoint = 'well-paper';
+src/ma-giau-lac/core/campaign-save.ts:94:export function migrateOwnLegacySave(raw: unknown): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:102:export function parseCampaignSave(text: string): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:114:  p: Readonly<CampaignProgress>, time: number, capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-save.ts:115:): CampaignSaveBuildResult {
+src/ma-giau-lac/core/campaign-save.ts:123:  save: CampaignSaveData, capabilities: Readonly<CampaignCapabilities>, reason: 'continue' | 'retry',
+src/ma-giau-lac/core/campaign-save.ts:124:): CampaignRestoreResult {
+src/ma-giau-lac/core/campaign-save.ts:135:      : { ok: true, plan: { kind: 'checkpoint', progress, checkpoint: progress.checkpoint, playTimeSeconds } };
+src/ma-giau-lac/core/campaign-save.ts:139:export function retryCampaignFromCheckpoint(save: CampaignSaveData, capabilities: Readonly<CampaignCapabilities>): CampaignRestoreResult {
+src/ma-giau-lac/core/door-input.ts:2:import type { DoorId, InteractionTarget, RunState } from '../contracts';
+src/ma-giau-lac/core/door-input.ts:5:  readonly id: DoorId;
+src/ma-giau-lac/core/door-input.ts:11:  readonly state: Readonly<RunState>;
+src/ma-giau-lac/core/campaign-progress.ts:2:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_INTRO_IDS,
+src/ma-giau-lac/core/campaign-progress.ts:3:  CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS, STORY_CLUE_IDS,
+src/ma-giau-lac/core/campaign-progress.ts:4:  type CampaignCapabilities, type CampaignCheckpointId, type CampaignEvent,
+src/ma-giau-lac/core/campaign-progress.ts:5:  type CampaignMissionId, type CampaignObservation, type CampaignProgress,
+src/ma-giau-lac/core/campaign-progress.ts:6:  type CampaignRequirements, type CampaignTransitionResult, type StoryClueId,
+src/ma-giau-lac/core/campaign-progress.ts:10:  'completedMissions', 'clues', 'checkpoint', 'tutorialProvided', 'resolved',
+src/ma-giau-lac/core/campaign-progress.ts:13:const CHECKPOINTS: CampaignCheckpointId[] = [
+src/ma-giau-lac/core/campaign-progress.ts:29:export function createCampaignProgress(): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.ts:31:    completedMissions: [], clues: [], checkpoint: 'gate-start', tutorialProvided: false,
+src/ma-giau-lac/core/campaign-progress.ts:36:export function cloneCampaignProgress(p: Readonly<CampaignProgress>): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.ts:38:    completedMissions: [...p.completedMissions], clues: [...p.clues], checkpoint: p.checkpoint,
+src/ma-giau-lac/core/campaign-progress.ts:44:export function validateCampaignProgress(value: unknown): CampaignProgress | null {
+src/ma-giau-lac/core/campaign-progress.ts:46:  if (!members(value.completedMissions, CAMPAIGN_MISSION_ORDER)
+src/ma-giau-lac/core/campaign-progress.ts:47:    || !value.completedMissions.every((id, index) => id === CAMPAIGN_MISSION_ORDER[index])) return null;
+src/ma-giau-lac/core/campaign-progress.ts:53:  const checkpoint = n === 1 && c === 1 ? 'well-paper' : CHECKPOINTS[n];
+src/ma-giau-lac/core/campaign-progress.ts:54:  if (value.checkpoint !== checkpoint || typeof value.tutorialProvided !== 'boolean'
+src/ma-giau-lac/core/campaign-progress.ts:57:  if (!members(value.worldFacts, CAMPAIGN_WORLD_FACT_IDS)
+src/ma-giau-lac/core/campaign-progress.ts:58:    || !members(value.providedIntros, CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)))
+src/ma-giau-lac/core/campaign-progress.ts:66:    completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n),
+src/ma-giau-lac/core/campaign-progress.ts:68:    checkpoint, tutorialProvided: value.tutorialProvided, resolved: value.resolved,
+src/ma-giau-lac/core/campaign-progress.ts:69:    worldFacts: CAMPAIGN_WORLD_FACT_IDS.filter(id => facts.includes(id)),
+src/ma-giau-lac/core/campaign-progress.ts:70:    providedIntros: CAMPAIGN_INTRO_IDS.filter(id => provided.includes(id)),
+src/ma-giau-lac/core/campaign-progress.ts:75:export function getUnlockedCampaignMissions(p: Readonly<CampaignProgress>): CampaignMissionId[] {
+src/ma-giau-lac/core/campaign-progress.ts:76:  return CAMPAIGN_MISSION_ORDER.slice(0, Math.min(8, p.completedMissions.length + 1));
+src/ma-giau-lac/core/campaign-progress.ts:79:export function getCurrentCampaignMission(p: Readonly<CampaignProgress>): CampaignMissionId | null {
+src/ma-giau-lac/core/campaign-progress.ts:80:  return CAMPAIGN_MISSION_ORDER[p.completedMissions.length] ?? null;
+src/ma-giau-lac/core/campaign-progress.ts:83:export function isCampaignLethalEligible(p: Readonly<CampaignProgress>): boolean {
+src/ma-giau-lac/core/campaign-progress.ts:88:export function getCampaignClueAccess(p: Readonly<CampaignProgress>, id: StoryClueId): 'owned' | 'eligible' | 'locked' {
+src/ma-giau-lac/core/campaign-progress.ts:97:export function getCampaignRequirements(p: Readonly<CampaignProgress>): CampaignRequirements | null {
+src/ma-giau-lac/core/campaign-progress.ts:102:    missions: getUnlockedCampaignMissions(valid), checkpoint: valid.checkpoint,
+src/ma-giau-lac/core/campaign-progress.ts:103:    boundaries: CAMPAIGN_BOUNDARY_IDS.slice(0, BOUNDARY_COUNTS[n]), worldFacts: [...valid.worldFacts],
+src/ma-giau-lac/core/campaign-progress.ts:109:export function checkCampaignCapabilities(p: Readonly<CampaignProgress>, capabilities: Readonly<CampaignCapabilities>): boolean {
+src/ma-giau-lac/core/campaign-progress.ts:113:    || !members(capabilities.missions, CAMPAIGN_MISSION_ORDER)
+src/ma-giau-lac/core/campaign-progress.ts:114:    || !members(capabilities.checkpoints, CAMPAIGN_CHECKPOINT_IDS)
+src/ma-giau-lac/core/campaign-progress.ts:115:    || !members(capabilities.boundaries, CAMPAIGN_BOUNDARY_IDS)
+src/ma-giau-lac/core/campaign-progress.ts:116:    || !members(capabilities.worldFacts, CAMPAIGN_WORLD_FACT_IDS)) return false;
+src/ma-giau-lac/core/campaign-progress.ts:122:    && capabilities.checkpoints.includes(requirements.checkpoint)
+src/ma-giau-lac/core/campaign-progress.ts:127:function result(p: Readonly<CampaignProgress>, status: CampaignTransitionResult['status']): CampaignTransitionResult {
+src/ma-giau-lac/core/campaign-progress.ts:128:  return { status, progress: cloneCampaignProgress(p), newlyUnlocked: [], introCandidate: null, checkpointChanged: false };
+src/ma-giau-lac/core/campaign-progress.ts:131:function nextBoundaryStep(p: Readonly<CampaignProgress>, event: CampaignEvent, observation: CampaignObservation, initialN: number): CampaignProgress | null {
+src/ma-giau-lac/core/campaign-progress.ts:133:  const at = (index: number) => observation.playerBoundaries.includes(CAMPAIGN_BOUNDARY_IDS[index]);
+src/ma-giau-lac/core/campaign-progress.ts:146:  next.completedMissions.push(CAMPAIGN_MISSION_ORDER[n]);
+src/ma-giau-lac/core/campaign-progress.ts:147:  next.checkpoint = CHECKPOINTS[n + 1];
+src/ma-giau-lac/core/campaign-progress.ts:152:  p: Readonly<CampaignProgress>, event: CampaignEvent, observation: Readonly<CampaignObservation>,
+src/ma-giau-lac/core/campaign-progress.ts:153:  capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-progress.ts:154:): CampaignTransitionResult {
+src/ma-giau-lac/core/campaign-progress.ts:157:    || !members(observation.playerBoundaries, CAMPAIGN_BOUNDARY_IDS)) return result(p, 'unavailable');
+src/ma-giau-lac/core/campaign-progress.ts:169:        if (event.id === STORY_CLUE_IDS[0]) draft.checkpoint = 'well-paper';
+src/ma-giau-lac/core/campaign-progress.ts:178:      if (!(CAMPAIGN_WORLD_FACT_IDS as readonly string[]).includes(event.id)) return result(p, 'locked');
+src/ma-giau-lac/core/campaign-progress.ts:184:      draft.completedMissions.push(CAMPAIGN_MISSION_ORDER[6]);
+src/ma-giau-lac/core/campaign-progress.ts:185:      draft.checkpoint = 'shrine-resolved';
+src/ma-giau-lac/core/campaign-progress.ts:204:  const introCandidate = newlyUnlocked.length ? CAMPAIGN_INTRO_IDS[oldUnlocked + newlyUnlocked.length - 1] : null;
+src/ma-giau-lac/core/campaign-progress.ts:208:  return { status: 'changed', progress: draft, newlyUnlocked, introCandidate, checkpointChanged: draft.checkpoint !== p.checkpoint };
+src/ma-giau-lac/core/campaign-intros.ts:2:  CAMPAIGN_INTRO_IDS,
+src/ma-giau-lac/core/campaign-intros.ts:3:  type CampaignCapabilities, type CampaignIntroId, type CampaignIntroStartContext,
+src/ma-giau-lac/core/campaign-intros.ts:4:  type CampaignIntroStartResult, type CampaignProgress,
+src/ma-giau-lac/core/campaign-intros.ts:11:export function getCampaignReplayIds(p: Readonly<CampaignProgress>): CampaignIntroId[] {
+src/ma-giau-lac/core/campaign-intros.ts:12:  return validateCampaignProgress(p) ? CAMPAIGN_INTRO_IDS.slice(0, getUnlockedCampaignMissions(p).length) : [];
+src/ma-giau-lac/core/campaign-intros.ts:16:  p: Readonly<CampaignProgress>, context: Readonly<CampaignIntroStartContext>,
+src/ma-giau-lac/core/campaign-intros.ts:17:): CampaignIntroId | null {
+src/ma-giau-lac/core/campaign-intros.ts:22:  const id = CAMPAIGN_INTRO_IDS[index];
+src/ma-giau-lac/core/campaign-intros.ts:27:  p: Readonly<CampaignProgress>, id: CampaignIntroId, mode: 'auto' | 'replay',
+src/ma-giau-lac/core/campaign-intros.ts:28:  context: Readonly<CampaignIntroStartContext>, capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-intros.ts:29:): CampaignIntroStartResult {
+src/ma-giau-lac/core/campaign-intros.ts:30:  const denied = (status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'): CampaignIntroStartResult => ({
+src/ma-giau-lac/core/campaign-intros.ts:41:    if (CAMPAIGN_INTRO_IDS[index] !== id || index + 1 <= p.autoplaySuppressedThrough) return denied('locked');
+src/ma-giau-lac/core/campaign-intros.ts:51:export function suppressCampaignAutoplayOnRestore(p: Readonly<CampaignProgress>): CampaignProgress {
+src/ma-giau-lac/core/state.ts:4:  type CheckpointId,
+src/ma-giau-lac/core/state.ts:5:  type DoorId,
+src/ma-giau-lac/core/state.ts:10:  type LandmarkId,
+src/ma-giau-lac/core/state.ts:11:  type RunState,
+src/ma-giau-lac/core/state.ts:12:  type SaveData,
+src/ma-giau-lac/core/state.ts:15:export const SAVE_KEY = 'ma-giau-lac-save-v1';
+src/ma-giau-lac/core/state.ts:18:const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
+src/ma-giau-lac/core/state.ts:22:function freshDoors(): Record<DoorId, DoorState> {
+src/ma-giau-lac/core/state.ts:29:export function createRunState(): RunState {
+src/ma-giau-lac/core/state.ts:32:    completedLandmarks: [],
+src/ma-giau-lac/core/state.ts:34:    checkpoint: 'gate',
+src/ma-giau-lac/core/state.ts:42:export function cloneRunState(state: RunState): RunState {
+src/ma-giau-lac/core/state.ts:45:    completedLandmarks: [...state.completedLandmarks],
+src/ma-giau-lac/core/state.ts:55:export function makeRunSave(state: RunState): SaveData {
+src/ma-giau-lac/core/state.ts:78:function expectedCheckpoint(completed: LandmarkId[]): CheckpointId | null {
+src/ma-giau-lac/core/state.ts:83:function isRunState(value: unknown): value is RunState {
+src/ma-giau-lac/core/state.ts:86:  if (!Array.isArray(value.completedLandmarks) || value.completedLandmarks.length > LANDMARK_ORDER.length) return false;
+src/ma-giau-lac/core/state.ts:87:  const completed = value.completedLandmarks;
+src/ma-giau-lac/core/state.ts:90:  const expectedClues = (completed as LandmarkId[]).map(id => LANDMARK_CLUES[id]);
+src/ma-giau-lac/core/state.ts:93:  if (typeof value.checkpoint !== 'string') return false;
+src/ma-giau-lac/core/state.ts:94:  const checkpoint = value.checkpoint as CheckpointId;
+src/ma-giau-lac/core/state.ts:95:  const expected = expectedCheckpoint(completed as LandmarkId[]);
+src/ma-giau-lac/core/state.ts:96:  if (checkpoint !== expected && !(checkpoint === 'shrine' && completed.length === LANDMARK_ORDER.length)) return false;
+src/ma-giau-lac/core/state.ts:104:export function parseRunSave(text: string): SaveData | null {
+src/ma-giau-lac/core/state.ts:114:export function loadRunSave(): SaveData | null {
+src/ma-giau-lac/core/state.ts:117:    return text === null || text === undefined ? null : parseRunSave(text);
+src/ma-giau-lac/core/state.ts:123:export function storeRunSave(state: RunState): boolean {
+src/ma-giau-lac/core/state.ts:132:export function retryFromCheckpoint(state: RunState): RunState {
+src/ma-giau-lac/core/campaign-progress.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS,
+src/ma-giau-lac/core/campaign-progress.test.ts:4:  STORY_CLUE_IDS, type CampaignCapabilities, type CampaignEvent, type CampaignObservation, type CampaignProgress,
+src/ma-giau-lac/core/campaign-progress.test.ts:12:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-progress.test.ts:13:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER],
+src/ma-giau-lac/core/campaign-progress.test.ts:14:  checkpoints: [...CAMPAIGN_CHECKPOINT_IDS], boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS],
+src/ma-giau-lac/core/campaign-progress.test.ts:17:function stage(n: number, c = [0, 0, 1, 2, 2, 3, 3, 3, 3][n]): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.test.ts:19:    ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c),
+src/ma-giau-lac/core/campaign-progress.test.ts:20:    checkpoint: (['gate-start', c ? 'well-paper' : 'village-inner', 'well-paper', 'rear-lane', 'pond-porch', 'jetty', 'shrine-bank', 'shrine-resolved', 'shrine-resolved'] as const)[n],
+src/ma-giau-lac/core/campaign-progress.test.ts:24:const observation = (ids: readonly typeof CAMPAIGN_BOUNDARY_IDS[number][] = [], hunt: CampaignObservation['hunt'] = 'inactive'): CampaignObservation => ({
+src/ma-giau-lac/core/campaign-progress.test.ts:27:function freeze(p: CampaignProgress): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.test.ts:31:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-progress.test.ts:41:    expect(p).toEqual({ completedMissions: [], clues: [], checkpoint: 'gate-start', tutorialProvided: false, resolved: false, worldFacts: [], providedIntros: [], autoplaySuppressedThrough: 0 });
+src/ma-giau-lac/core/campaign-progress.test.ts:57:      { ...p, completedMissions: ['mission-2-well'] }, { ...p, checkpoint: 'shrine-bank' },
+src/ma-giau-lac/core/campaign-progress.test.ts:66:    const missing: Partial<CampaignProgress> = { ...p }; delete missing.resolved;
+src/ma-giau-lac/core/campaign-progress.test.ts:71:      const p = stage(n); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS];
+src/ma-giau-lac/core/campaign-progress.test.ts:73:      expect(req.missions).toEqual(CAMPAIGN_MISSION_ORDER.slice(0, Math.min(8, n + 1)));
+src/ma-giau-lac/core/campaign-progress.test.ts:74:      expect(req.boundaries).toEqual(CAMPAIGN_BOUNDARY_IDS.slice(0, [1, 2, 3, 4, 5, 6, 6, 7, 7][n]));
+src/ma-giau-lac/core/campaign-progress.test.ts:75:      expect(req).toMatchObject({ checkpoint: p.checkpoint, tutorialOpportunity: n >= 1, shrineNameTransaction: n >= 6, resolvedExitState: n >= 7, realPlayerExitTrigger: n >= 7, worldFacts: CAMPAIGN_WORLD_FACT_IDS });
+src/ma-giau-lac/core/campaign-progress.test.ts:79:      expect(checkCampaignCapabilities(p, { ...caps(), checkpoints: [] })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:89:    const act = (event: CampaignEvent, ids: readonly typeof CAMPAIGN_BOUNDARY_IDS[number][] = [], hunt: CampaignObservation['hunt'] = 'inactive') => {
+src/ma-giau-lac/core/campaign-progress.test.ts:101:    expect(p.checkpoint).toBe('well-paper'); expect(p.clues).toHaveLength(2);
+src/ma-giau-lac/core/campaign-progress.test.ts:107:    expect(p.checkpoint).toBe('pond-porch');
+src/ma-giau-lac/core/campaign-progress.test.ts:120:    const denied = reduceCampaignProgress(p, { type: 'collect-paper', id: STORY_CLUE_IDS[0] }, observation(), { ...caps(), checkpoints: CAMPAIGN_CHECKPOINT_IDS.filter(x => x !== 'well-paper') });
+src/ma-giau-lac/core/campaign-progress.test.ts:121:    expect(denied).toMatchObject({ status: 'capability-blocked', progress: p, newlyUnlocked: [], introCandidate: null, checkpointChanged: false }); independent(denied.progress, p);
+src/ma-giau-lac/core/campaign-progress.test.ts:123:    const rollback = reduceCampaignProgress(q, { type: 'reevaluate-boundaries' }, observation(['rear-lane-entry', 'pond-porch-arrival']), { ...caps(), checkpoints: CAMPAIGN_CHECKPOINT_IDS.filter(x => x !== 'pond-porch') });
+src/ma-giau-lac/core/campaign-progress.test.ts:140:    const reversed = Object.fromEntries(Object.entries(createCampaignProgress()).reverse()) as unknown as CampaignProgress;
+tests/e2e/v2/journey.spec.ts:75:// Continuation cases consume only checkpoints exported by earlier actual-input cases.
+src/ma-giau-lac/core/campaign-save.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS,
+src/ma-giau-lac/core/campaign-save.test.ts:4:  STORY_CLUE_IDS, type CampaignCapabilities, type CampaignProgress, type CampaignSaveData,
+src/ma-giau-lac/core/campaign-save.test.ts:7:import { createRunState, makeRunSave, parseRunSave } from './state';
+src/ma-giau-lac/core/campaign-save.test.ts:10:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-save.test.ts:11:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER], checkpoints: [...CAMPAIGN_CHECKPOINT_IDS],
+src/ma-giau-lac/core/campaign-save.test.ts:12:  boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS], tutorialOpportunity: true,
+src/ma-giau-lac/core/campaign-save.test.ts:15:function stage(n: number): CampaignProgress {
+src/ma-giau-lac/core/campaign-save.test.ts:17:  return { ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c),
+src/ma-giau-lac/core/campaign-save.test.ts:18:    checkpoint: (['gate-start', 'village-inner', 'well-paper', 'rear-lane', 'pond-porch', 'jetty', 'shrine-bank', 'shrine-resolved', 'shrine-resolved'] as const)[n],
+src/ma-giau-lac/core/campaign-save.test.ts:21:function saved(p = createCampaignProgress()): CampaignSaveData {
+src/ma-giau-lac/core/campaign-save.test.ts:26:function frozen(p: CampaignProgress) {
+src/ma-giau-lac/core/campaign-save.test.ts:30:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-save.test.ts:39:    const p = stage(n); p.clues.push('paper-map'); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS]; p.providedIntros = ['cs1'];
+src/ma-giau-lac/core/campaign-save.test.ts:46:    expect(parseRunSave(JSON.stringify(save))).toBeNull();
+src/ma-giau-lac/core/campaign-save.test.ts:53:    const legacy = makeRunSave(createRunState());
+src/ma-giau-lac/core/campaign-save.test.ts:59:    expect(parseRunSave(JSON.stringify({ ...legacy, schema: 'campaign-999' }))).not.toBeNull();
+src/ma-giau-lac/core/campaign-save.test.ts:62:    for (const key of ['phase', 'completedLandmarks', 'doors', 'ghost', 'deathReason', 'clues', 'checkpoint']) {
+src/ma-giau-lac/core/campaign-save.test.ts:70:      const raw: any = makeRunSave(createRunState());
+src/ma-giau-lac/core/campaign-save.test.ts:88:    const legacy: any = makeRunSave(createRunState());
+src/ma-giau-lac/core/campaign-save.test.ts:103:      const raw = makeRunSave(createRunState());
+src/ma-giau-lac/core/campaign-save.test.ts:114:      const state = createRunState(); state.phase = phase; state.playTimeSeconds = 42;
+src/ma-giau-lac/core/campaign-save.test.ts:115:      state.completedLandmarks = ['well', 'communal-yard', 'pond'].slice(0, count) as typeof state.completedLandmarks;
+src/ma-giau-lac/core/campaign-save.test.ts:117:      state.checkpoint = state.completedLandmarks[count - 1] ?? 'gate'; state.ghost = { phase: 'caught', anchorId: 'old' };
+src/ma-giau-lac/core/campaign-save.test.ts:130:          expect(migrated.save.state.progress.checkpoint).toBe(count ? 'well-paper' : 'gate-start');
+src/ma-giau-lac/core/campaign-save.test.ts:139:    const raw: any = makeRunSave(createRunState()); raw.extra = raw;
+src/ma-giau-lac/core/campaign-save.test.ts:141:    expect(migrateOwnLegacySave(Object.create(makeRunSave(createRunState()))).ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:143:    const accessor = makeRunSave(createRunState()); Object.defineProperty(accessor, 'schema', { get: getter });
+src/ma-giau-lac/core/campaign-save.test.ts:151:    for (const patch of [{ resolved: true }, { clues: ['future'] }, { providedIntros: ['cs8'] }, { checkpoint: 'shrine-resolved' }]) {
+src/ma-giau-lac/core/campaign-save.test.ts:161:      const p = stage(n); p.clues.push('paper-map'); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS]; p.providedIntros = ['cs1'];
+src/ma-giau-lac/core/campaign-save.test.ts:169:          expect(restored.plan.kind).toBe(n === 8 ? 'completed' : 'checkpoint');
+src/ma-giau-lac/core/campaign-save.test.ts:187:    for (const missing of [{ ...caps(), checkpoints: [] }, { ...caps(), worldFacts: [] }, { ...caps(), boundaries: [] }]) {
+src/ma-giau-lac/core/campaign-save.test.ts:198:    expect(migrateOwnLegacySave(makeRunSave(createRunState())).ok).toBe(true);
+src/ma-giau-lac/core/campaign-save.test.ts:200:    expect(makeCampaignSave(stage(0), 0, { ...caps(), checkpoints: [] })).toEqual({ ok: false, reason: 'unsupported-world' });
+tests/e2e/v2/controls.spec.ts:54:test('a real new V2 checkpoint survives reload without touching V1 save or settings', async ({ page }) => {
+tests/e2e/v2/finales.spec.ts:13:for (const branch of ['erase', 'sacrifice', 'loop'] as EndingChoice[]) test(`earned final checkpoint → ${branch} 3D action → credits → postcredit`, async ({ page }, testInfo) => {

@@ -1,0 +1,36 @@
+ M docs/ARCHITECTURE.md
+ M docs/README.md
+ M docs/coordination/SOURCE-AUTHORITY-ISOLATED.json
+ M docs/coordination/STATUS.md
+ M docs/coordination/TASK-LEDGER.md
+ M src/ma-giau-lac/contracts.ts
+ M tests/e2e/ma-giau-lac/doors.spec.ts
+ M tests/e2e/ma-giau-lac/ui.spec.ts
+?? docs/coordination/audio/
+?? docs/coordination/narrative-campaign/mgl-cam-02/final-cutscene-spec-aea8127d.md
+?? docs/coordination/narrative-campaign/mgl-cam-03/
+?? docs/coordination/narrative-campaign/mgl-cs-text-01/
+?? docs/coordination/narrative-campaign/mgl-opening-01/
+?? docs/coordination/visual-review/mgl-vis-01/04e3-research/
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-isolated-handoff/
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-result.json
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-proposal-artifacts/
+?? docs/coordination/visual-review/mgl-vis-01/freeze-3-build-result.json
+?? docs/coordination/visual-review/mgl-vis-01/source-freeze-3-isolated-manifest.json
+?? docs/coordination/visual-review/mgl-vis-01/source-freeze-4-isolated-manifest.json
+?? docs/qa/ma-giau-lac/mgl-isolated-e2e/
+?? docs/reviews/ma-giau-lac/milestone-cam-03-data-review.md
+?? docs/reviews/ma-giau-lac/narrative-debate-mgl-cs-text-01.md
+?? docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md
+?? src/ma-giau-lac/core/campaign-intros.test.ts
+?? src/ma-giau-lac/core/campaign-intros.ts
+?? src/ma-giau-lac/core/campaign-progress.test.ts
+?? src/ma-giau-lac/core/campaign-progress.ts
+?? src/ma-giau-lac/core/campaign-save.test.ts
+?? src/ma-giau-lac/core/campaign-save.ts
+?? tests/e2e/ma-giau-lac/native-door-aim.ts

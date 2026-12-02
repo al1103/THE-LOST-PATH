@@ -1,0 +1,541 @@
+--- a/src/ma-giau-lac/ui/index.ts
++++ b/src/ma-giau-lac/ui/index.ts
+@@ -58,6 +58,7 @@
+       <div class="mgl-dialog-actions" role="group" aria-label="Tùy chọn tạm dừng">
+         <button class="mgl-button mgl-button-primary" type="button" data-ui-action="resume">Tiếp tục chơi</button>
+         <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="retry">Chơi lại từ điểm kiểm tra</button>
++        <button class="mgl-button mgl-button-secondary" type="button" data-ui-action="replay-opening" hidden>Xem lại đoạn mở đầu</button>
+         <button class="mgl-button mgl-button-quiet" type="button" data-ui-action="menu">Về màn hình chính</button>
+       </div>
+       <p class="mgl-button-hint">Nhấn Esc để tiếp tục.</p>
+@@ -82,6 +83,14 @@
+       <h2 id="mgl-ending-title">Con đường đã mở.</h2>
+       <p class="mgl-dialog-copy">Đêm giữ lại những điều An đã tìm thấy.</p>
+       <button class="mgl-button mgl-button-primary" type="button" data-ui-action="menu">Về màn hình chính</button>
++    </div>
++  </section>
++
++  <section class="mgl-presentation" data-panel="presentation" aria-label="Đoạn mở đầu" hidden>
++    <button class="mgl-button mgl-button-secondary mgl-presentation-skip" type="button" data-ui-action="skip-presentation" aria-label="Bỏ qua" aria-keyshortcuts="Escape">Bỏ qua</button>
++    <div class="mgl-presentation-cues">
++      <p data-value="presentation-subtitle" aria-label="Phụ đề" aria-live="polite" aria-atomic="true" hidden></p>
++      <p data-value="presentation-caption" aria-label="Âm thanh trong cảnh" aria-live="polite" aria-atomic="true" hidden></p>
+     </div>
+   </section>
+ 
+@@ -105,21 +114,85 @@
+   };
+   const continueButton = root.querySelector<HTMLButtonElement>('[data-ui-action="continue"]')!;
+   const actionContainer = value('prompt-actions');
++  const presentationPanel = panel('presentation');
++  const skipButton = root.querySelector<HTMLButtonElement>('[data-ui-action="skip-presentation"]')!;
++  const replayButton = root.querySelector<HTMLButtonElement>('[data-ui-action="replay-opening"]')!;
++  const subtitle = value('presentation-subtitle');
++  const caption = value('presentation-caption');
++  let disposed = false;
++  let clickHandlerBound = false;
++  let presentationActive = false;
++  let currentSessionId: string | null = null;
++  let entrySessionId: string | null = null;
++  let mountedSessionId: string | null = null;
++  let entryFocusSucceeded = false;
++  let replayAvailable = false;
++  let subtitleSignature: string | null = null;
++  let captionSignature: string | null = null;
+   let toastTimer: ReturnType<typeof setTimeout> | undefined;
+   let lastPhase: UISnapshot['state']['phase'] | undefined;
+   let lastPromptSignature: string | null = null;
+ 
++  function accessibleName(button: HTMLButtonElement): string {
++    const labelledBy = button.getAttribute('aria-labelledby')?.trim();
++    if (labelledBy) {
++      return labelledBy.split(/\s+/).map(id => button.ownerDocument.getElementById(id)?.textContent ?? '').join(' ').trim();
++    }
++    const label = button.getAttribute('aria-label')?.trim();
++    return label || button.textContent?.trim() || '';
++  }
++
++  function isPresentationReady(): boolean {
++    if (disposed || !clickHandlerBound || !presentationActive || !entryFocusSucceeded
++      || !currentSessionId || mountedSessionId !== currentSessionId
++      || !container.isConnected || !root.isConnected || !container.contains(root)
++      || !presentationPanel.isConnected || !root.contains(presentationPanel)
++      || !skipButton.isConnected || !presentationPanel.contains(skipButton)
++      || skipButton.disabled || skipButton.matches(':disabled') || skipButton.getAttribute('aria-disabled') === 'true'
++      || skipButton.type !== 'button' || skipButton.tabIndex < 0 || !accessibleName(skipButton)
++      || typeof callbacks.onSkipPresentation !== 'function') return false;
++    const view = root.ownerDocument.defaultView;
++    if (!view) return false;
++    for (let element: HTMLElement | null = skipButton; element; element = element.parentElement) {
++      if (element.hidden || element.hasAttribute('inert') || element.getAttribute('aria-hidden') === 'true') return false;
++      const style = view.getComputedStyle(element);
++      if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
++    }
++    const rect = skipButton.getBoundingClientRect();
++    return rect.width >= 44 && rect.height >= 44;
++  }
++
+   function handleClick(event: MouseEvent) {
++    if (disposed || !clickHandlerBound || !root.isConnected) return;
+     const target = event.target;
+     if (!(target instanceof Element)) return;
+     const button = target.closest<HTMLButtonElement>('button[data-ui-action]');
+-    if (!button || button.disabled) return;
++    if (!button || !root.contains(button) || button.disabled || button.hidden) return;
++    if (button === skipButton) {
++      event.preventDefault();
++      event.stopPropagation();
++      if (presentationActive && currentSessionId && mountedSessionId === currentSessionId
++        && typeof callbacks.onSkipPresentation === 'function') callbacks.onSkipPresentation();
++      return;
++    }
++    if (presentationActive) {
++      event.preventDefault();
++      event.stopPropagation();
++      return;
++    }
+     switch (button.dataset.uiAction) {
+       case 'start': callbacks.onStart(); break;
+       case 'continue': callbacks.onContinue(); break;
+       case 'resume': callbacks.onResume(); break;
+       case 'pause': callbacks.onPause(); break;
+       case 'retry': callbacks.onRetry(); break;
++      case 'replay-opening': {
++        if (replayAvailable && button === replayButton && typeof callbacks.onReplayOpening === 'function') {
++          button.focus({ preventScroll: true });
++          callbacks.onReplayOpening();
++        }
++        break;
++      }
+       case 'menu': callbacks.onMenu(); break;
+       case 'interact': {
+         const action = button.dataset.interactionAction as InteractionAction | undefined;
+@@ -130,17 +203,64 @@
+   }
+ 
+   root.addEventListener('click', handleClick);
++  clickHandlerBound = true;
+ 
+   return {
+     update(snapshot: UISnapshot) {
++      if (disposed) return;
+       const phase = snapshot.state.phase;
++      const presentation = snapshot.presentation;
++      const hadPresentation = presentationActive;
++      presentationActive = presentation !== undefined;
++      currentSessionId = typeof presentation?.sessionId === 'string' && presentation.sessionId.trim()
++        ? presentation.sessionId : null;
+       root.dataset.phase = phase;
+-      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = phase !== name;
+-
+-      if (phase !== lastPhase && phase !== 'playing') {
+-        panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
++      root.dataset.reducedMotion = String(snapshot.settings.reducedMotion);
++      for (const name of Object.keys(panels) as (keyof typeof panels)[]) panels[name].hidden = presentationActive || phase !== name;
++      presentationPanel.hidden = !presentationActive;
++      replayAvailable = !presentationActive && phase === 'paused' && snapshot.canReplayOpening === true
++        && typeof callbacks.onReplayOpening === 'function';
++      replayButton.hidden = !replayAvailable;
++
++      if (presentationActive) {
++        const toast = value('toast');
++        toast.hidden = true;
++        if (toastTimer) clearTimeout(toastTimer);
++        toastTimer = undefined;
++        if (entrySessionId !== currentSessionId) {
++          entrySessionId = currentSessionId;
++          mountedSessionId = null;
++          entryFocusSucceeded = false;
++          if (currentSessionId) {
++            skipButton.focus({ preventScroll: true });
++            entryFocusSucceeded = root.ownerDocument.activeElement === skipButton;
++            if (entryFocusSucceeded) mountedSessionId = currentSessionId;
++          }
++        }
++      } else {
++        entrySessionId = null;
++        mountedSessionId = null;
++        entryFocusSucceeded = false;
++        if (!hadPresentation && phase !== lastPhase && phase !== 'playing') {
++          panels[phase].querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
++        }
+       }
+       lastPhase = phase;
++
++      const nextSubtitle = presentation?.subtitle;
++      const nextSubtitleSignature = nextSubtitle ? JSON.stringify([nextSubtitle.cueId, nextSubtitle.text]) : null;
++      if (nextSubtitleSignature !== subtitleSignature) {
++        subtitleSignature = nextSubtitleSignature;
++        subtitle.textContent = nextSubtitle?.text ?? '';
++        subtitle.hidden = !nextSubtitle?.text;
++      }
++      const nextCaption = presentation?.caption;
++      const nextCaptionSignature = nextCaption ? JSON.stringify([nextCaption.cueId, nextCaption.text]) : null;
++      if (nextCaptionSignature !== captionSignature) {
++        captionSignature = nextCaptionSignature;
++        caption.textContent = nextCaption?.text ?? '';
++        caption.hidden = !nextCaption?.text;
++      }
+ 
+       continueButton.disabled = !snapshot.canContinue;
+       continueButton.setAttribute('aria-disabled', String(!snapshot.canContinue));
+@@ -174,7 +294,10 @@
+       message.hidden = !snapshot.message;
+     },
+ 
++    isPresentationReady,
++
+     toast(message: string) {
++      if (disposed || presentationActive) return;
+       const toast = value('toast');
+       toast.textContent = message;
+       toast.hidden = !message;
+@@ -183,8 +306,20 @@
+     },
+ 
+     dispose() {
++      if (disposed) return;
++      disposed = true;
++      clickHandlerBound = false;
+       root.removeEventListener('click', handleClick);
+       if (toastTimer) clearTimeout(toastTimer);
++      toastTimer = undefined;
++      presentationActive = false;
++      currentSessionId = null;
++      entrySessionId = null;
++      mountedSessionId = null;
++      entryFocusSucceeded = false;
++      replayAvailable = false;
++      subtitleSignature = null;
++      captionSignature = null;
+       root.remove();
+     },
+   };
+--- a/src/ma-giau-lac/ui/style.css
++++ b/src/ma-giau-lac/ui/style.css
+@@ -514,3 +514,51 @@
+   .mgl-button,
+   .mgl-interact-button { transition: none; }
+ }
++
++.mgl-presentation {
++  position: absolute;
++  inset: 0;
++  pointer-events: none;
++  background: transparent;
++}
++
++.mgl-presentation-skip {
++  position: absolute;
++  top: clamp(14px, 3vh, 24px);
++  right: clamp(14px, 3vw, 28px);
++  min-width: 44px;
++  min-height: 44px;
++  pointer-events: auto;
++}
++
++.mgl-presentation-cues {
++  position: absolute;
++  bottom: clamp(20px, 6vh, 60px);
++  left: 50%;
++  display: grid;
++  gap: 8px;
++  width: min(720px, calc(100vw - 28px));
++  transform: translateX(-50%);
++  text-align: center;
++}
++
++.mgl-presentation-cues p {
++  margin: 0;
++  padding: 10px 14px;
++  color: var(--mgl-ink);
++  border: 1px solid var(--mgl-line);
++  background: var(--mgl-panel);
++  font-size: clamp(.95rem, 2.2vw, 1.1rem);
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++}
++
++.mgl-ui[data-reduced-motion="true"] .mgl-presentation,
++.mgl-ui[data-reduced-motion="true"] .mgl-presentation-skip {
++  animation: none;
++  transition: none;
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .mgl-presentation { animation: none; }
++}
+--- a/src/ma-giau-lac/ui/check-ui.mjs
++++ b/src/ma-giau-lac/ui/check-ui.mjs
+@@ -13,11 +13,11 @@
+   assert.ok(condition, message);
+ }
+ 
+-for (const label of ['MA GIẤU — LẠC', 'Bắt đầu', 'Tiếp tục', 'Tạm dừng', 'Tiếp tục chơi', 'Chơi lại từ điểm kiểm tra', 'Về màn hình chính', 'MỤC TIÊU', 'WASD', 'Chuột', 'Shift', 'E', 'F', 'R', 'J', 'Esc']) {
++for (const label of ['MA GIẤU — LẠC', 'Bắt đầu', 'Tiếp tục', 'Tạm dừng', 'Tiếp tục chơi', 'Chơi lại từ điểm kiểm tra', 'Về màn hình chính', 'MỤC TIÊU', 'WASD', 'Chuột', 'Shift', 'E', 'F', 'R', 'J', 'Esc', 'Bỏ qua', 'Xem lại đoạn mở đầu']) {
+   check(ui.includes(label), `Missing visible Vietnamese UI label or control hint: ${label}`);
+ }
+ 
+-for (const callback of ['onStart', 'onContinue', 'onResume', 'onPause', 'onInteract', 'onRetry', 'onMenu']) {
++for (const callback of ['onStart', 'onContinue', 'onResume', 'onPause', 'onInteract', 'onRetry', 'onMenu', 'onSkipPresentation', 'onReplayOpening']) {
+   check(new RegExp(`callbacks\\.${callback}\\s*\\(`).test(ui), `UI action is not wired to callbacks.${callback}()`);
+ }
+ 
+@@ -25,11 +25,11 @@
+   check(ui.includes(`'${phase}'`), `Missing UI state handling for phase '${phase}'`);
+ }
+ 
+-for (const contractField of ['snapshot.canContinue', 'snapshot.title', 'snapshot.objective', 'snapshot.prompt', 'prompt?.label', 'prompt?.actions', 'snapshot.state.deathReason']) {
++for (const contractField of ['snapshot.canContinue', 'snapshot.title', 'snapshot.objective', 'snapshot.prompt', 'prompt?.label', 'prompt?.actions', 'snapshot.state.deathReason', 'snapshot.presentation', 'snapshot.canReplayOpening', 'snapshot.settings.reducedMotion']) {
+   check(ui.includes(contractField), `UI does not render contract field ${contractField}`);
+ }
+ 
+-for (const action of ['start', 'continue', 'resume', 'pause', 'retry', 'menu']) {
++for (const action of ['start', 'continue', 'resume', 'pause', 'retry', 'menu', 'skip-presentation', 'replay-opening']) {
+   check(ui.includes(`data-ui-action="${action}"`), `Missing semantic button for ${action}`);
+ }
+ check(ui.includes('data-interaction-action="') || ui.includes('dataset.interactionAction = action'), 'Prompt actions must be rendered as named interaction buttons');
+@@ -38,10 +38,24 @@
+   check(ui.includes(semantic), `Missing accessible UI semantics: ${semantic}`);
+ }
+ 
++const skipMarkup = ui.match(/<button\b[^>]*data-ui-action="skip-presentation"[^>]*>/)?.[0] ?? '';
++check(/type="button"/.test(skipMarkup) && /aria-label="Bỏ qua"/.test(skipMarkup), 'Skip needs the exact semantic hook and accessible name Bỏ qua');
++check(/function isPresentationReady\(\)\s*\{/.test(ui), 'UI must expose a real presentation readiness query');
++check(!/function isPresentationReady\(\)\s*\{\s*return\s+(?:true|false);?\s*\}/.test(ui), 'Presentation readiness must not be a constant stub');
++for (const readinessPart of ['clickHandlerBound', 'mountedSessionId', 'entryFocusSucceeded', 'root.isConnected', 'skipButton.isConnected', 'getComputedStyle', 'getBoundingClientRect']) {
++  check(ui.includes(readinessPart), `Missing presentation readiness bookkeeping or live check: ${readinessPart}`);
++}
++check(/let clickHandlerBound = false;/.test(ui), 'Delegated click installation must start unbound');
++check(/root\.addEventListener\('click', handleClick\);\s*clickHandlerBound = true;/.test(ui), 'Delegated click installation bookkeeping must follow installation');
++check(/clickHandlerBound = false;\s*root\.removeEventListener\('click', handleClick\);/.test(ui), 'Delegated click bookkeeping must clear before removal');
++check(/\.mgl-presentation\s*\{[^}]*background:\s*transparent;/.test(css), 'Presentation must leave the native 3D world visible');
++check(/\.mgl-presentation-skip\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/.test(css), 'Skip target must be at least 44 by 44 CSS pixels');
++check(css.includes('[data-reduced-motion="true"]'), 'Presentation must respect the stored reduced-motion setting');
++
+ check(/:focus-visible\s*\{/.test(css), 'Keyboard focus must have a visible focus-visible style');
+ check(/prefers-reduced-motion/.test(css), 'CSS must respect reduced-motion preference');
+ check(/@media\s*\(max-width:\s*\d+px\)/.test(css), 'UI needs a narrow viewport layout');
+ check(!/@import|https?:\/\//i.test(`${ui}\n${css}`), 'UI must not load remote styles, fonts or assets');
+ check(!/\p{Extended_Pictographic}/u.test(`${ui}\n${css}`), 'Use controlled vector/CSS shapes instead of emoji icons');
+ 
+-console.log('MA GIẤU — LẠC UI contract checks passed (labels, phase actions, snapshot fields, accessibility and offline styling).');
++console.log('MA GIẤU — LẠC UI static contract checks passed (labels, phase and presentation hooks, accessibility and offline styling; not runtime or visual acceptance).');
+--- a/src/ma-giau-lac/flashlight/index.ts
++++ b/src/ma-giau-lac/flashlight/index.ts
+@@ -265,6 +265,11 @@
+   beam.renderOrder = 2;
+   beam.visible = false;
+   beam.userData.outlineParameters = { visible: false };
++  const viewmodelMeshes: THREE.Mesh[] = [];
++  group.traverse(object => {
++    if (object instanceof THREE.Mesh && object !== beam) viewmodelMeshes.push(object);
++  });
++  let viewmodelVisibility: Map<THREE.Mesh, boolean> | null = null;
+ 
+   const origin = new THREE.Vector3();
+   const direction = new THREE.Vector3();
+@@ -423,10 +428,27 @@
+     return length;
+   }
+ 
++  function restoreViewmodelVisibility() {
++    if (!viewmodelVisibility) return;
++    for (const [object, visible] of viewmodelVisibility) object.visible = visible;
++    viewmodelVisibility = null;
++  }
++
+   const rig: FlashlightRig = {
+     group,
+     lens,
+     light,
++    setViewmodelHidden(hidden: boolean) {
++      if (disposed) return;
++      if (!hidden) {
++        restoreViewmodelVisibility();
++        return;
++      }
++      if (viewmodelVisibility) return;
++      viewmodelVisibility = new Map();
++      for (const object of viewmodelMeshes) viewmodelVisibility.set(object, object.visible);
++      for (const object of viewmodelMeshes) object.visible = false;
++    },
+     update(_dt: number, context: FlashlightContext) {
+       if (disposed) return;
+       group.visible = context.phase !== 'menu' && context.phase !== 'ending' && context.phase !== 'dead';
+@@ -473,6 +495,7 @@
+     },
+     dispose() {
+       if (disposed) return;
++      restoreViewmodelVisibility();
+       disposed = true;
+       light.visible = false;
+       light.intensity = 0;
+--- /dev/null
++++ b/src/ma-giau-lac/flashlight/presentation-visibility.test.ts
+@@ -0,0 +1,165 @@
++import { describe, expect, it, vi } from 'vitest';
++import * as THREE from 'three';
++import type { FlashlightContext } from '../contracts';
++import { createFlashlight } from './index';
++
++const context: FlashlightContext = {
++  torch: { on: true, charge: 1, cells: 0, replacedAt: 0, toggledAt: 0 },
++  phase: 'playing', time: 0, walking: false, sprinting: false, crouching: false,
++  reducedMotion: true, occluders: [],
++};
++
++function fixture(torch: FlashlightContext['torch'] = context.torch) {
++  const scene = new THREE.Scene();
++  const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.035, 90);
++  camera.position.y = 1.6;
++  const rig = createFlashlight(camera, scene);
++  rig.update(0, { ...context, torch });
++  const beam = rig.group.getObjectByName('torch-dust-beam') as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
++  const meshes: THREE.Mesh[] = [];
++  rig.group.traverse(object => {
++    if (object instanceof THREE.Mesh && object !== beam) meshes.push(object);
++  });
++  const setHidden = (hidden: boolean) => {
++    if (!rig.setViewmodelHidden) throw new Error('Missing real viewmodel visibility API');
++    rig.setViewmodelHidden(hidden);
++  };
++  const node = (object: THREE.Object3D) => ({
++    id: object.uuid,
++    parent: object.parent?.uuid ?? null,
++    visible: object.visible,
++    position: object.position.toArray(),
++    quaternion: object.quaternion.toArray(),
++    scale: object.scale.toArray(),
++  });
++  const channels = () => ({
++    group: node(rig.group), lens: node(rig.lens), light: node(rig.light),
++    target: node(rig.light.target), beam: node(beam),
++    intensity: rig.light.intensity,
++    length: beam.material.uniforms.uLength.value,
++    power: beam.material.uniforms.uPower.value,
++    time: beam.material.uniforms.uTime.value,
++    lensPose: rig.getLensPose(),
++  });
++  return { rig, meshes, beam, setHidden, channels };
++}
++
++function visibility(meshes: THREE.Mesh[]) {
++  return meshes.map(object => [object.uuid, object.visible]);
++}
++
++describe('presentation-only viewmodel visibility', () => {
++  it('masks all nested surface meshes while preserving real light and beam channels', () => {
++    const f = fixture();
++    try {
++      const names = new Set(f.meshes.map(object => object.name));
++      for (const name of ['right-palm-forearm', 'right-thumb-skin', 'right-thumb-pad', 'right-thumb-nail', 'torch-switch-grip-0', 'torch-glass-lens']) {
++        expect(names.has(name), name).toBe(true);
++      }
++      expect(f.meshes).not.toContain(f.beam);
++      const before = f.channels();
++      f.setHidden(true);
++      expect(f.meshes.every(object => !object.visible)).toBe(true);
++      expect(f.channels()).toEqual(before);
++      f.setHidden(false);
++      expect(f.meshes.every(object => object.visible)).toBe(true);
++      expect(f.channels()).toEqual(before);
++    } finally { f.rig.dispose(); }
++  });
++
++  it('restores each mixed visibility flag after repeated acquire and release calls', () => {
++    const f = fixture();
++    try {
++      f.meshes.forEach((object, index) => { object.visible = index % 3 !== 0; });
++      const before = visibility(f.meshes);
++      f.setHidden(false);
++      expect(visibility(f.meshes)).toEqual(before);
++      f.setHidden(true);
++      f.setHidden(true);
++      expect(f.meshes.every(object => !object.visible)).toBe(true);
++      f.setHidden(false);
++      f.setHidden(false);
++      expect(visibility(f.meshes)).toEqual(before);
++    } finally { f.rig.dispose(); }
++  });
++
++  it('reacquires the new visibility snapshot after a cancelled presentation', () => {
++    const f = fixture();
++    try {
++      f.meshes[0].visible = false;
++      const first = visibility(f.meshes);
++      f.setHidden(true);
++      f.setHidden(false);
++      expect(visibility(f.meshes)).toEqual(first);
++      f.meshes.forEach((object, index) => { object.visible = index % 2 === 0; });
++      const second = visibility(f.meshes);
++      f.setHidden(true);
++      f.setHidden(false);
++      expect(visibility(f.meshes)).toEqual(second);
++    } finally { f.rig.dispose(); }
++  });
++
++  for (const [label, on, charge] of [['off', false, 1], ['empty', true, 0], ['low charge', true, 0.04], ['full charge', true, 1]] as const) {
++    it(`preserves ${label} light and dust state without an update or torch mutation`, () => {
++      const torch = { ...context.torch, on, charge };
++      const f = fixture(torch);
++      try {
++        const before = f.channels();
++        const torchBefore = { ...torch };
++        f.setHidden(true);
++        f.setHidden(true);
++        expect(f.channels()).toEqual(before);
++        f.setHidden(false);
++        expect(f.channels()).toEqual(before);
++        expect(torch).toEqual(torchBefore);
++      } finally { f.rig.dispose(); }
++    });
++  }
++
++  it('preserves hidden group and non-mesh flags rather than forcing them visible on release', () => {
++    const f = fixture();
++    try {
++      f.rig.group.visible = false;
++      f.rig.lens.visible = false;
++      f.rig.light.target.visible = false;
++      const before = f.channels();
++      f.setHidden(true);
++      f.setHidden(false);
++      expect(f.channels()).toEqual(before);
++    } finally { f.rig.dispose(); }
++  });
++
++  it('restores a hidden snapshot before disposing resources once and ignores late calls', () => {
++    const f = fixture();
++    const lightDispose = vi.spyOn(f.rig.light, 'dispose');
++    try {
++      f.meshes.forEach((object, index) => { object.visible = index % 4 !== 0; });
++      const before = visibility(f.meshes);
++      const resources = new Set<THREE.BufferGeometry | THREE.Material | THREE.Texture>();
++      f.rig.group.traverse(object => {
++        if (!(object instanceof THREE.Mesh)) return;
++        resources.add(object.geometry);
++        for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
++          resources.add(material);
++          for (const value of Object.values(material)) if (value instanceof THREE.Texture) resources.add(value);
++        }
++      });
++      const disposals = new Map<THREE.BufferGeometry | THREE.Material | THREE.Texture, number>();
++      for (const resource of resources) resource.addEventListener('dispose', () => disposals.set(resource, (disposals.get(resource) ?? 0) + 1));
++      f.setHidden(true);
++      f.rig.dispose();
++      f.rig.dispose();
++      f.setHidden(true);
++      f.setHidden(false);
++      expect(visibility(f.meshes)).toEqual(before);
++      expect(f.rig.group.parent).toBeNull();
++      expect(f.rig.light.visible).toBe(false);
++      expect(f.rig.light.intensity).toBe(0);
++      expect(lightDispose).toHaveBeenCalledTimes(1);
++      for (const resource of resources) expect(disposals.get(resource), resource.uuid).toBe(1);
++    } finally {
++      f.rig.dispose();
++      lightDispose.mockRestore();
++    }
++  });
++});

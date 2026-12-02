@@ -1,0 +1,124 @@
+{
+  "inputs": [
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-bed-ch0.f32le",
+      "bytes": 10584000,
+      "sha256": "3c967cd56ecfd7d7e51d79da31a3ab4f23349c544070e11829bec3ff03e95ac7"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-bed-ch1.f32le",
+      "bytes": 10584000,
+      "sha256": "3c967cd56ecfd7d7e51d79da31a3ab4f23349c544070e11829bec3ff03e95ac7"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-near-cues-ch0.f32le",
+      "bytes": 4057200,
+      "sha256": "3c91765d50094f3b9307659301a85d7012b91ad1c97ae5ed4683cec4a426b573"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-near-cues-ch1.f32le",
+      "bytes": 4057200,
+      "sha256": "3c91765d50094f3b9307659301a85d7012b91ad1c97ae5ed4683cec4a426b573"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-render.mjs",
+      "bytes": 8573,
+      "sha256": "5864ea668da3ba3255d16d5b8d6639d68c8c29cf58056c03a4affdd857888e8b"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/trace.log",
+      "bytes": 31703,
+      "sha256": "22d5fac2efc64c067dfcd235ddaf68ae15b3f0e47d7e949f228b2faea731a4eb"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/run-result.json",
+      "bytes": 271,
+      "sha256": "01819287c7e9c4250d9c11f3df044d9b13df17188926bc64be125f9271dbe518"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/results.json",
+      "bytes": 6411,
+      "sha256": "9e3141e111f31af0e4c1907d46ea76c83a158815a2e64884189712be1d49230d"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/scope.json",
+      "bytes": 458,
+      "sha256": "d761bb9506ed6d67961952d55f7a2d1bd390217152c04a55b2dfe8c0463fcdd3"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-bed-ch0.f32le",
+      "bytes": 11520000,
+      "sha256": "60a69499434614f8840019ee916f17c8b1716511a199d48eefd4e4f140650ef0"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-bed-ch1.f32le",
+      "bytes": 11520000,
+      "sha256": "60a69499434614f8840019ee916f17c8b1716511a199d48eefd4e4f140650ef0"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-near-cues-ch0.f32le",
+      "bytes": 4416000,
+      "sha256": "15866b23afe4fff1b6a6d568122d7ff4b3b7d57d953762c28b391a3b977f5762"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-near-cues-ch1.f32le",
+      "bytes": 4416000,
+      "sha256": "15866b23afe4fff1b6a6d568122d7ff4b3b7d57d953762c28b391a3b977f5762"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-controls-stress-ch0.f32le",
+      "bytes": 1411200,
+      "sha256": "aa668d99504547168c4adf1072a79e8fc2570499e85df592720cd1faea0aa1e8"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/44100-controls-stress-ch1.f32le",
+      "bytes": 1411200,
+      "sha256": "00a44fd9d4a3339447d55fa5d93cbdd1e3d781df1db533c35bf79c3b43e4d279"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-controls-stress-ch0.f32le",
+      "bytes": 1536000,
+      "sha256": "61241bf61afcec37745e3f8e7762b49019f774c85c497ba040e8979a7d14a9bd"
+    },
+    {
+      "path": "/tmp/mgl-audio01-pilot-pcm/48000-controls-stress-ch1.f32le",
+      "bytes": 1536000,
+      "sha256": "1c583b90cbc0267458d87a6816e4a81f5785912b3fe977bcffac5f2c40a22df5"
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm/results.json",
+      "bytes": 885,
+      "sha256": "0fa499660397120df5561123c8642012325e5ab2241724f7e3fd72a23ab3f5bc"
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-attempt2/results.json",
+      "bytes": 3747,
+      "sha256": "9d19c1ce1bf584100783264fd1037722eed45c3909d305096daef85e3f054e59"
+    },
+    {
+      "path": "/tmp/mgl-audio01-near-contrast/near-contrast-results.json",
+      "bytes": 189341,
+      "sha256": "bd25ec536a2d6cd416713faa102fe3e414d5488abef4c6f7461f497632890b8b"
+    },
+    {
+      "path": "/tmp/mgl-audio01-contrast/existing-pcm-contrast.json",
+      "bytes": 36209,
+      "sha256": "349b663684909e78be27587f0b442b3c36108f5818c7b1953c1dd53ab193fd4b"
+    },
+    {
+      "path": "/tmp/mgl-audio01-near-contrast-analysis.md",
+      "bytes": 12015,
+      "sha256": "46d34223ca110f1530c4ca6aedca143775477958b5910395b0cdda670da5d0f7"
+    },
+    {
+      "path": "/tmp/mgl-audio01-contrast-analysis.md",
+      "bytes": 13626,
+      "sha256": "736f42ac8a2e50d83978799ad5b772e184db7c2991797359c089fa057d3d436b"
+    },
+    {
+      "path": "/tmp/mgl-audio01-near-contrast/reduce-existing-near.py",
+      "bytes": 6827,
+      "sha256": "e0b032fe11cb731145cd57314627d32060a325fae44c59500c5e5af583257c43"
+    }
+  ]
+}

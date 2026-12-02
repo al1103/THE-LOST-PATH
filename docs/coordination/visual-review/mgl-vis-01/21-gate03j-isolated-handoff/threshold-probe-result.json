@@ -1,0 +1,202 @@
+{
+  "kind": "numeric production-source 03J probe in isolated worktree; no overrides/browser/E2E",
+  "epsilonRad": 0.000001,
+  "epsilonDegrees": 0.00005729577951308232,
+  "max90To0TheoreticalTailSeconds": 1.0190780902324093,
+  "geometry": [
+    {
+      "name": "village-gate-left",
+      "sign": 1,
+      "maxActualVertexRadialMeters": 1.4204312296379769,
+      "vertices": 434,
+      "maxEndpointSnapDisplacementMeters": 0.0000014204312296379175
+    },
+    {
+      "name": "village-gate-right",
+      "sign": -1,
+      "maxActualVertexRadialMeters": 1.4204312296379769,
+      "vertices": 434,
+      "maxEndpointSnapDisplacementMeters": 0.0000014204312296379175
+    },
+    {
+      "name": "house-front",
+      "sign": -1,
+      "maxActualVertexRadialMeters": 0.9808159963114859,
+      "vertices": 434,
+      "maxEndpointSnapDisplacementMeters": 9.80815996311445e-7
+    }
+  ],
+  "completion": [
+    {
+      "fps": 2,
+      "frames": 3,
+      "elapsedSeconds": 1.5,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "fps": 4,
+      "frames": 5,
+      "elapsedSeconds": 1.25,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "fps": 10,
+      "frames": 11,
+      "elapsedSeconds": 1.0999999999999999,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "fps": 30,
+      "frames": 31,
+      "elapsedSeconds": 1.0333333333333332,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "fps": 60,
+      "frames": 62,
+      "elapsedSeconds": 1.0333333333333345,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "fps": 144,
+      "frames": 147,
+      "elapsedSeconds": 1.0208333333333308,
+      "angles": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "irregular": [
+    {
+      "pattern": [
+        0.0001,
+        0.006944444444444444,
+        0.016666666666666666,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "id": "village-gate",
+      "updates": 70,
+      "completed": true
+    },
+    {
+      "pattern": [
+        0.0001,
+        0.006944444444444444,
+        0.016666666666666666,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "id": "house-front",
+      "updates": 70,
+      "completed": true
+    },
+    {
+      "pattern": [
+        2.5
+      ],
+      "id": "village-gate",
+      "updates": 5,
+      "completed": true
+    },
+    {
+      "pattern": [
+        2.5
+      ],
+      "id": "house-front",
+      "updates": 5,
+      "completed": true
+    },
+    {
+      "pattern": [
+        0.05,
+        0.05,
+        0.01,
+        0.03
+      ],
+      "id": "village-gate",
+      "updates": 210,
+      "completed": true
+    },
+    {
+      "pattern": [
+        0.05,
+        0.05,
+        0.01,
+        0.03
+      ],
+      "id": "house-front",
+      "updates": 210,
+      "completed": true
+    }
+  ],
+  "actualDoorFrozenPoses": [
+    {
+      "seed": "signed-zero",
+      "doors": [
+        "door-village-gate-left",
+        "door-village-gate-right",
+        "door-house-front"
+      ],
+      "updates": 36,
+      "allBitsPreserved": true
+    },
+    {
+      "seed": "near-closed",
+      "doors": [
+        "door-village-gate-left",
+        "door-village-gate-right",
+        "door-house-front"
+      ],
+      "updates": 36,
+      "allBitsPreserved": true
+    },
+    {
+      "seed": "near-peek",
+      "doors": [
+        "door-village-gate-left",
+        "door-village-gate-right",
+        "door-house-front"
+      ],
+      "updates": 36,
+      "allBitsPreserved": true
+    },
+    {
+      "seed": "near-open",
+      "doors": [
+        "door-village-gate-left",
+        "door-village-gate-right",
+        "door-house-front"
+      ],
+      "updates": 36,
+      "allBitsPreserved": true
+    }
+  ],
+  "exitCode": 0
+}

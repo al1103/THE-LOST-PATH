@@ -1,0 +1,6 @@
+{
+  "reason": "Root explicitly permitted reusing prior independent acceptance matrix to close B1 and detect B2/B3/intro/save preservation regressions on fresh source; expectation logic unchanged, only artifact/module root redirected. No owner unit suite or old 23040 probe reused.",
+  "oldScriptSHA256": "70c1209838c41993d6f0a5c496834bd57c3f0a3a8004d5d758ab28c96085171a",
+  "newScriptSHA256": "df0e8f63e85cbd954cd39077cf717b3a7ae1f7888264c4805c16a0c1a2734671",
+  "artifactRootReplacements": 1
+}

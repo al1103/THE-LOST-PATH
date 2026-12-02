@@ -181,396 +181,124 @@
 - `00` chọn cách ly công việc tại `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH` (managed worktree từ HEAD). Đã khôi phục được byte-exact đủ37tệp từ manifestfreeze2, bổ sung03I/02I hoàn tất và torch04C đã rollback. Đây là phục hồi bản nguồn để tiếp tục, không cấp visual/GatePASS; lỗi residualendpoint/torch vẫn mở.
 - Kể từ đây mọi runtime/build/test sửa mới của đội phiên này chỉ ở worktree cách ly với cùng lease tương đối; thư mục chính không nhận runtime writes. Tài liệu cốt truyện/cutscene do01 tiếp tục riêng theo lease và sẽ đồng bộ bản được duyệt. Root sẽ chỉ đối chiếu/ghép vào thư mục chính sau khi giải quyết quyền ghi, không âm thầm thay nguồn của phiên khác. No commit/push.
 
-### MGL-CAM-02 v2 recovered — Claude PRE PASS (2026-11-30)
 
-- Outline v2 gốc đã được biên bản 09 ghi nhận nhưng không còn tệp trên workspace. 00 đọc lại outline v1 và đúng ba delta v2 trong biên bản: visibility viewmodel tay/vỏ đèn pin, proof primary/fallback gồm thiếu sáng thật, và CS6 tách ba cận A/B/C. Bản phục hồi được lưu tại docs/coordination/narrative-campaign/mgl-cam-02/outline-v2-recovered.md, SHA256 d47ffbb819b004f15d0ec4e9c1a88191bece8a16db1142550b7879c80ba3141f.
-- Đã gửi đúng bản phục hồi qua claude -p --tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format stream-json --verbose; lần chạy bằng route đăng nhập CLI Exit 0, Claude kết luận PASS cho CAM02.0 và CS1–CS8. Bằng chứng: docs/coordination/narrative-campaign/mgl-cam-02/02-cutscene-outline-v2-recovered-pre-prompt.txt, 02-cutscene-outline-v2-recovered-pre-response.jsonl, 02-cutscene-outline-v2-recovered-pre-review.md, 02-cutscene-outline-v2-recovered-pre-result.json.
-- Phạm vi PASS chỉ cho phép 01 viết spec thiết kế chi tiết trung thành outline; không cấp phép code/scene/audio/copy literal, không thay Gate/QA/visual/runtime. Runtime vẫn STOPWRITE trong thư mục chính do xung đột writer ngoài phiên.
-- Quyết định: giao duy nhất Lead 01 viết docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md theo outline hash trên; sau đó PRE riêng cho contracts/runtime (02), geometry/shot proof (03/07), UI/replay (04), audio offline (06) trước tích hợp. Không sửa CAM-01/spec truyện nền.
+- **Nguồn cách ly đã kiểm lại:** 37/37 tệp phục hồi đúng hash; full typecheck/154unit/UI/build/diff Exit `0`, sourceStabletrue trong `isolated-baseline-checks/result.json`. Đây chỉ áp dụng worktree `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`, không đại diện nguồn thư mục chính đang đổi. Server riêng port5174/cache riêng, server5173thưmụcchính được giữ nguyên. Không commit/push.
+- **MGL-GATE-03J Claude PRE21 PASS**, CLI Exit `0`, exactproposal `7bf5a4ab09b1279dd64e070d2bafc58efc1d32bcc7a23b6cf10f70831009a4cd`, patch `95d72c9cf201096fbd409d019bb8412713d458c84bba1f98572ea1b0ec935ebd`. Giao03 CHỈ doors.ts+doors.test.ts ở worktree cách ly; không ghi bất kỳ runtimefilethưmụcchính hoặc worldindex/test. Freshhashcủaindexphụthuộcb48d40…078d8 bắtbuộcgiữ trước/sau. Snapresidual≤1e-6rad chỉsafeDt>0; giữzero/invaliddtbitpose, damp14ngoàingưỡng, collider/occluders. Fullprojectchecks/rawactualsourceprobe sauapply; STOPđợiSOURCEFREEZE/QA. P1torchkhôngđượcxóa bởiPREnày.
 
-### MGL-CAM-02 detailed spec handoff (2026-12-01)
 
-- Lead 01 đã viết docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md đúng outline đã Claude PASS, 149 dòng/23,752 bytes, SHA256 3f776c3abf96598e17564dc7de4ad1c90ed8b7dd3a05c41499cbf1a5014944c. Nội dung chỉ là design spec: lifecycle, trigger, pause/clock, pose/input, skip/replay/save, viewmodel visibility, proof primary/fallback, CS1–CS8 và handoff PRE/QA/Gate.
-- Lead 01 chạy git diff --check Exit 0; không sửa runtime/contracts/UI/audio/spec nền. Chưa có code/scene/asset/thoại literal hoặc chữ ký Gate.
-- Bước kế tiếp: PRE riêng cho 02 về contracts/lifecycle/input/camera restore và Q-peek handoff; tiếp theo 03/07 proof geometry/shot, 04 UI/replay, 06 audio offline. Runtime write vẫn bị khóa trong thư mục chính do xung đột writer ngoài phiên.
+- **MGL-CAM-02 v1 không đạt toàn bộ**: Claude chặn globalcamera/viewmodel, yêu cầu fallback ánh sáng thật mọi shot, và primaryCS6 phụ thuộc gócliênthông chưa cóproof. Đã giữ nguyên PREv1BLOCKED, không triển khai spec từ các PASS riêng.
+- **MGL-CAM-02 v2 Claude PRE PASS toàn bộ**, CLI Exit `0`, outline SHA `ed65a641cee10d11f67c1da91dd01f895675f7a523be8048ccc9c4b8dbe0ac91`, 09vòng2READY và reportSHA `025cf2c038940391670006f845332aff62bef7477190a5a8e6a9e4e853621f1e`. Claude PASS riêng global/CS1–CS8/deltaCAM01; evidence `narrative-campaign/mgl-cam-02/02-cutscene-outline-v2-pre-*` ở worktree cách ly. Đã chốt viewmodel-only hide/restore, giữ world/ma/lights/beam; fallback khi thiếu sáng HOẶC góc không hợp lệ cho mọi shot; CS6primary ba cậncảnh A/B/C cut/crossfade thay gócliênthôngnhà→đình.
+- Giao01 chỉ viết `docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md` tại WORKTREE CÁCH LY, không ghi spec/source thưmụcchính hoặc sửa baselineCAM01/truyện/NAR02B. Specmới phải nêu rõ phần stagingCS6 thay đềxuất góc cũ củaCAM01§8, không đổi facts/mission. Đây chỉ spec thiết kế; literal/shotcoordinates/geometry/renderer/UI/audio/schema/runtime phải PRE tươngứng trước làm. Không có videoasset hoặc shotready/GatePASS từ dàn ý này.
 
-### MGL-CAM-02 — Claude PRE technical reruns (2026-12-01)
 
-- Xác minh lại Claude Code qua phiên đăng nhập tài khoản; không có và không cung cấp API key, biến API key kế thừa chỉ được gỡ khỏi tiến trình con để chọn phiên đăng nhập. Lần chạy PRE mới hoàn tất bằng account login, structured result báo `is_error=false`, `terminal_reason=completed`. Lifecycle proposal SHA256 `a9a19917aa5e70733b5e5bd0b2c215e5d25cf2b02eabf26a6b237b77de45199f`; Claude kết luận **BLOCKED** vì auto-play không chặn lúc ghost hunt/warning/exposure đang hoạt động. Đóng băng danger clock khi đó có thể tạo pause khai thác hoặc resume vào state không công bằng. Non-blocking: chốt hành vi khi persist cờ seen thất bại; rà mọi gameplay time tuyệt đối; nêu owner cho mission trigger. Bằng chứng lần này: `docs/coordination/narrative-campaign/mgl-cam-02/03-lifecycle-pre-response-retry-2.jsonl`, review và result cùng tên retry-2; review SHA256 `7ce830bf9ebe0c77e1918d3091022cdb0d55ca8bc665ab43dac106fff6f5621d`.
-- CS6 geometry proof proposal SHA256 `c493c6f838c944b43226736b46a4fa7b0aa7d8eba1bd9581e5fa01f363125fdf`; Claude Code phiên đăng nhập tài khoản Exit `0` (không cung cấp API key), kết luận **BLOCKED** cho A/B/C do source hiện tại thiếu cầu/chốt bến, dấu nước trên nhà và miếu/mép lối; không chấp nhận vật thể khác vai trò làm thay. Bổ sung điều kiện mở lại: 01/09 xác nhận ngữ nghĩa staging; mọi hợp đồng DoorId/checkpoint theo thứ tự điều phối 00; 07 định nghĩa “fallback cùng vai trò” trước phép đo; hash contracts và thời điểm hai lượt source hash trong hồ sơ. Bằng chứng: `03-cs6-geometry-pre-response-retry.jsonl`, `03-cs6-geometry-pre-review-retry.md`, `03-cs6-geometry-pre-result-retry.json` dưới `docs/coordination/narrative-campaign/mgl-cam-02/`.
-- Không có Claude PASS cho phần kỹ thuật; không giao sửa runtime. Hai phần hiện đều dừng ở PRE/BLOCKED nội dung. Source runtime không có diff tại checkout hiện tại, nhưng chính sách STOPWRITE trong main vẫn giữ. Worktree cách ly đã ghi trong mục trước không tồn tại trên Windows host (`git worktree list` chỉ hiện checkout hiện tại); không tạo hoặc ghi source ở đây. Source hashes CAM02 đã đọc ổn định; CS6 không có geometry để đo shot hoặc tự ký visual PASS.
-- Tiếp theo: 02/00 bổ sung safe-window và pending auto-cutscene không làm mất event, retry Claude PRE đúng proposal sửa; khi PASS mới tạo/kiểm worktree cô lập và giao đúng lease. CS6 chỉ mở lại sau khi geometry thật và ranh giới narrative/contracts được bàn giao, rồi đo primary/fallback trên source ổn định.
+- **03J implementation STOPWRITE**, worktree cách ly: doorsSHA `24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a`, test `433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf`. Full174/174 tests/typecheck/UI/diff Exit `0`; attempt1hai timeoutworldspawn/texturedoresourcecontentionđượcgiữ, rerunchạyriêng khôngnớitimeout hoặcconfig. Production-source probe76checks/9scenariosvàthreshold3cửaExit0, noaliascandidate, freshQvề0/rayhit2 đúng. Guard37tệpchỉdoors2fileđổi; bàn giao đã sao lưu `21-gate03j-isolated-handoff/`.
+- **SOURCE FREEZE3 mở chỉ ở worktree cách ly** cho first-slice03I+02I+03J (không campaign/cutscene hoặc finaltorch). Manifest `source-freeze-3-isolated-manifest.json`:37file+runtimeinventory+QAconfigSHA. Mọi owner dừng source;01chỉdocs,04nghiêncứu/tmpđãdừng khôngsource. Server riêng5174/source mới; không dùng5173thưmụcchính. Root buildtrướcnativeQAđểtránhCPUcontention;05chỉđượcread/run/report, chưa sửa tests/assertions/durations. P1torch/Gate2vẫn mở.
 
 
-### MGL-CAM-02 — tiếp tục từ HEAD mới a77d7ff (2026-12-01)
+- **CAM02 spec bổ sung hoàn tất, STOPWRITE01:** final SHA `aea8127dfaad5bebebb29d8d0834685576ce9d2b6e7d51e35e79766de3df7cff`, 231 dòng; đủ tám CS, lifecycle/safe hold/skip/replay và CS6 primary A/B/C cục bộ. 09 kiểm bản trước sửa lỗi lặp từ “spec này này”, không thấy delta nội dung; 01 chỉ sửa lỗi chữ đó để ra final, không coi 09 đã ký exact final hash. Root kiểm final NFC/đọc CS6/ranh giới và lưu snapshot `narrative-campaign/mgl-cam-02/final-cutscene-spec-aea8127d.md`, thêm chỉ mục README. CAM01/truyện/NAR02B giữ nguyên. Đây chỉ thiết kế, chưa video/shot/audio/runtime hoặc visual/Gate PASS.
+- **QA isolated attempt3:** đúng freeze3 có 8 PASS/2 FAIL, Exit1, 37 hash/mtime và inventory25/config giữ nguyên. Hai fail đòi Close ở khe trống sau mở; native diagnostic chứng minh actual leaf aim/close đúng, không cần sticky target/UI redesign. Báo cáo05 `docs/qa/ma-giau-lac/mgl-isolated-e2e/attempt-3-report.md`. Không đổi nhãn thành PASS. Proposal test-only MGL-QA-NATIVE-04 SHA `501a7b024a0fb8bd9661db03a49cb5c9f8cdebbcf02e6615a9a934b5aa3bbd66`, exact patch `fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23` đang PRE; freeze3 chưa lift. Candidate diagnostic2paths Exit0 không phải suitePASS.
 
-- Phát hiện hồ sơ cũ chưa theo kịp HEAD `a77d7ff890cbc0dfa8f72829aefbe1a75a3e5ee1`: source đã có AI, scene tám khu, presenter CS1–CS8 và UI replay. Không triển khai lại theo mô tả thiếu source của proposal cũ. Main checkout sạch lúc đọc nhưng có nhiều tiến trình khác; tiếp tục giữ STOPWRITE runtime tại main, không kill/revert/ghi đè.
-- Đã dùng native tool tạo worktree cách ly `C:/Users/phamt/.codex/worktrees/b306/game` từ đúng HEAD trên. Worktree này là nơi làm tiếp duy nhất của đội phiên hiện tại. Root/00 giữ tài liệu và harness; 02 giữ main/core; 07 read-only spatial. Không commit/push/merge tự động.
-- Baseline main: `npm run typecheck`, `npm test` **256/256**, UI checker, `git diff --check` Exit0. Worktree `npm ci --ignore-scripts --no-audit --no-fund` Exit0. Chưa dùng kết quả cũ để ký Gate.
-- Xác minh kết nối Claude hiện tại: `05-connectivity-current-response.json` trả CONNECTED, Exit0, is_error=false, terminal_reason=completed qua phiên đăng nhập CLI, không cung cấp API key.
-- Đề xuất mới `05-current-lifecycle-fix-proposal.md` SHA256 `084e8d0b9401cafcd8c5983b4edb97033f50bb82ede94adfaa4d4e0159bce0c8`: claim seen trước input/frame đầu; storage failure latch; replay paused/restore; pending FIFO và authoritative danger-safe. Đang gửi PRE riêng trên full source hiện tại, chưa cấp runtime write trước PASS. PRE v2 cũ PASS chỉ design, không cấp code.
-- Kiểm toán07 read-only xác nhận CS6 đã có cầu/chốt, flood-line và miếu thật; blocker cũ thiếu cả geometry đã lỗi thời. Tuy nhiên shot A nhìn gốc nhóm nên grip/pawl ngoài frustum ở hai endpoint theo phép chiếu tĩnh; fallback player→lever→floodLine không cùng vai trò, chưa có proof occlusion/ánh sáng. Chưa visual PASS; world writer chưa mở.
 
-- PRE05 hoàn tất Claude CLI Exit0/is_error=false, kết luận BLOCKED: global danger-safe gate làm starvation/dồn CS3–5 và xung đột spec CS3 bảo toàn warning. Chưa ghi runtime. Wrapper Exit1 chỉ do print Unicode cp1252 SAU khi đã lưu đủ phản hồi/kết quả; root đọc lại UTF8, không gọi lại stage đã xong.
-- Root tách PRE06 `06-persistence-session-proposal.md`: chỉ claim seen/pending storage và replay paused/restoration; BỎ global gate và thay đổi AI/scheduling, giữ baseline CS3 warning.04 chỉ hide underlying panels/focus bằng activeCutscene hiện có. Chưa source write trước PASS06. Các xung đột policy/fairness/campaign vẫn mở.
-- QA05 baseline first-slice current worktree: 1 PASS, Exit0, 49 runtime files hash trước/sau giống nhau; hồ sơ `docs/qa/ma-giau-lac/cam02-lifecycle/baseline-*`. Worktree full typecheck/256tests Exit0.
+- **MGL-QA-NATIVE-04 Claude PRE22 OVERALL PASS**, CLI Exit0, đúng proposal `501a7b024a0fb8bd9661db03a49cb5c9f8cdebbcf02e6615a9a934b5aa3bbd66` + patch `fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23`; text-only source/proposal review, evidence `22-qa-native04-pre-*`. Coverage cũ giữ, thêm E khe no-op, actual leaf aim và reverse native input; không runtime/config/timeout changes. Rủi ro scan sát biên15/15 được giữ và phải fail closed. Reviewer có cụm “10 lượt rerun”; kế hoạch đã duyệt là **một lượt suite gồm 10 bài**, không lặp suite10lần và không tự rerun thất bại.
+- **00 kết thúc FREEZE3 để limited thaw test-only QA04** sau native attempt3 và diagnostic đã hoàn tất, 37/37hash còn khớp. Chỉ QA05 được apply đúng hai spec và thêm native-door-aim.ts tại worktree cách ly; mọi runtime/config/owner khác tiếp tục STOPWRITE. Giao fresh-read/hash/ABSENT guard trước apply, afterhash, fulltypecheck/npm test/UI/strictcandidate/diff và STOP trước E2E. Sau bàn giao00 mới lập FREEZE4 gồm38files rồi giao một lượt10E2E. Chưa đổi attempt3 8/2 hoặc Gate/P1.
 
 
-### MGL-CAM-02-PERSISTENCE-SESSION — PRE06 PASS và giao triển khai
+- **QA04 apply hoàn tất và STOPWRITE05**: đúng2spec+1helper byte-exactPRE22; typecheck/174unit/UI/strict3testfiles/diff đều Exit0lầnđầu,35unrelatedfilesSHA+mtime/runtimeinventory25/config nguyên. Báo cáo05 SHA `aff5ec7df7c00278ce8373c0d4d90f3b98e932b236c383fd9c307ed0b20a7450`. Root xác minh38hash và helper, artifactdependencies reference không copy node_modules vào hồ sơ.
+- **SOURCE FREEZE4 ACTIVE ở worktree cách ly**, manifest `source-freeze-4-isolated-manifest.json` SHA `364fc5ef1e243fd74cf5fc3dfda75bb0f1fe280afa60e085e28c5c7814d0b8c0`,38filesSHA+mtime/inventory25/configSHA. Mọi writer giữ STOP, chỉ QA05 chạy **một suite10bài** nativeChrome ở5174. Cùng config/timeouts/durations/browser/viewport/worker; chỉ CLI `--output=/tmp/mgl-isolated-qa-attempt4` để tách artifact khỏi attempt3, không sửa config. Runtimebundle không đổi từfreeze3buildExit0; đây không campaign/cutscene/torch/Gate acceptance. Không CPUprobe khác trongQA.
 
-- Claude PRE06 CLI Exit0/is_error=false/terminal_reason=completed, **PASS** đúng proposal SHA256 `bfa05f3b6d13064f44c13e3861317c3404308d89973b46658ee305ebb06c5b00`, prompt SHA256 `702d2c47612d2f720e73abb41b2fdb1da1b35555763a64d095372975dfd55f84`. Hồ sơ `06-persistence-session-pre-*`. Source13tệp vẫn khớp manifest05 trước giao.
-- Làm rõ góp ý KHÔNG đổi phạm vi đã PASS: rearm cho phép drain head đã queued ở frame playing kế tiếp, KHÔNG cần re-enter zone/candidate mới. Không tự retry chỉ vì storage phục hồi; hành động lưu tường minh sau bootstrap mới rearm. Queue chờ là giảm chức năng có kiểm soát khi storage lỗi, không thêm timer/RAF retry. Retry clone CURRENT state. QA thêm storage phục hồi + pause/resume và old earned save không cấp claim mới, không seed progress.
-- Giao02 duy nhất `main.ts`, `core/cutscenes.ts`, `core/cutscenes.test.ts`;04 duy nhất `ui/index.ts`;05 duy nhất test mới `tests/e2e/ma-giau-lac/cutscene-lifecycle.spec.ts` sau hai source owner STOPWRITE. Dùng core.returnPhase mới chỉ trong02;04 dùng snapshot.activeCutscene có sẵn nên không phụ thuộc type/contracts mới. Root giữ config/docs, không runtime write. Tất cả chỉ worktree b306; main STOPWRITE, không commit/push/merge.
--02 TDD RED/GREEN, full checks rồi STOPWRITE;04 read-before-write/hash và UI checker;05 full isolated E2E/capture/hash sau freeze;root verify/full checks/xem ảnh và independent diff review. Không gateAI mới, không đổi trigger order;CS3–5 storage healthy giữ nguyên timing. Campaign/fairness/CS6 blockers vẫn mở; PRE06 không phải Gate/visualPASS.
 
-- **SOURCE FREEZE PRE06**:02/04 đã STOPWRITE runtime;05 test mới đã viết xong cf8e72ec...8030b và --list Exit0/6tests. Runtime+test+configs được manifest `08-freeze-before-manifest.json`; không source/test/config write trong browser QA. Chỉ mở fix hẹp sau kết quả fail/review, rồi freeze và reverify mới.02 handoff `07-owner02-*`: RED17failed31passed→GREEN48/48, full276/UI/typecheck/build/diff Exit0;04 UI/typecheck/diff Exit0. Chưa E2E/visual/Gate.
+- **FREEZE4 native QA hoàn tất thực tế: 10/10 PASS,0fail/skip, PlaywrightExit0, đúng một lượt khôngretry**, 10:52:26.816605–10:53:24.360048UTC (56.7srunner). Q→Ecenter,actualleafaim/native-return/close/reopen/Qignored/passage và cùng-nodefocus12RAF trướcEnter qua runner/fixturethật. ReportSHA `841e84fca4efbf5f6bfc286b9f6f9b8f6c6e4c7b53077e1a60c73c32168daff1`, artifactmanifest `8cc5561df4d4cdae06d419be4088bae21c726c76ba67d8d6c060f61f30f9dcfe`. Root đọc report/đốichiếu38SHA+mtime+size/config độc lập; attempt3immutable8/2. QA05STOPRUN/STOPWRITE; freeze4giữ cho đến00thawriêng. Đây first-sliceQA, không campaign/cutscene/AI/Windows/offlinefile/Gate/torchVISPASS. CPU độc quyền QA đã kết thúc; các nghiên cứu/tmp read-only có thể được00giao riêng mà khôngthawsource.
 
 
-### PRE06 QA freeze1 — không hạ kiểm thử để che lỗi
+- **CAM03A v2 đang Claude PRE, chưa code/thaw:** proposal SHA `57cb5fe755321d4d61004ce839b7331900860a51b3afe456d009ebaa1a470dce`, Root đã đọc toàn văn và chốt B1rawguard/B2resolvedhardstop/callerfreshness/B3requirements+atomicrollback, conservativegate/wellmigration và advancedpreserve-block. Technicalv2closure đang kiểm độc lập; PRE không thay closure hoặc Gate. Phạm vi chỉ contractsadditive+3puremodules/tests unused; main/UI/world/audio/storage/legacyparser khôngđổi. Snapshot/prompt/input ở `narrative-campaign/mgl-cam-03/01-contract-v2-pre-*`. SOURCE FREEZE4 vẫn active, không dispatchwrite trướcPASS+ledger+thaw.
 
-- Freeze64file trước/sau khớp. Lifecycle3PASS/3FAIL Exit1: ba ca vướng mouse Skip vì initial pointerlock canvas intercept; đây là user-visible bug, root giữ mouse helper thay vì đổi Space để xanh. Regression6PASS/2FAIL Exit1: cổng không còn close prompt sau mở, chưa kết luận baseline hay patch. Logs/report `docs/qa/ma-giau-lac/cam02-lifecycle/`.
-- Independent reviewer không thấy P0/P1 mới normalflow; P2 sync presenterfailure không trả focus Resume khi UI chưa thấy active snapshot. Root mở PRE07 hẹp cho pointer ownership/focus, hồ sơ `09-pointer-focus-*`; chưa source write trước PASS. Reviewer model override không khởi chạy được nên đã dùng reviewer fallback thực tế, không gắn review vào lần lỗi provider.
 
+- **MGL-CAM-03A v2 Claude PRE OVERALL PASS**, CLI Exit0, proposalSHA `57cb5fe755321d4d61004ce839b7331900860a51b3afe456d009ebaa1a470dce`; evidence `narrative-campaign/mgl-cam-03/01-contract-v2-pre-*`. Technicalv2closureREADY SHA `b5de0cea0efc59d7171d79c080d3f5ad57e2aae52718bc6f08f7d2575c819848` đượcRootđọc/archived trướcdispatch. Reviewer đếm8reservednames nhưnglistthực9; dùngđúnglist9trongproposal, khôngthêmkeytheolỗiđếm. Khôngcóblocker hoặcđiềukiệnreviewthêmtrướcunusedpurefoundation; khôngcấpactivation/Gate.
+- **00 kết thúc FREEZE4 sau QA10/10/guard38**, limited thaw **chỉ02** contractsadditive+3campaignpuremodules+3tests (7files). Legacysharedshapes/API/main/state/progression/content/UI/world/audio/flashlight/config/QA tests vẫnSTOPWRITE. Root cậpnhậtARCHITECTURE§2.2 cùngsemanticsv2 trướcconsumer. Giao02fresh-readguard/allconsumersearch, contracts trước rồipurecore/tests, no circularimport/mainactivation/localStorage, toànprojectchecks+actualreadback/guard vàSTOP. 04E3search/validationCPU đãSTOP; không testcontention. Gate2/torchP1vẫnopen.
 
-### PRE07 PASS — pointer ownership/focus fix window
 
-- Claude CLI Exit0/is_error=false/terminal_reason=completed, PASS đúng proposal `18f6a39c66da03189af1bcade50fe247c1b9dc3b6897249017c8324aa3345e90`, prompt `516f33474660a1f917dcdda558d49f8e0958b400c8748774db6790f7605a2911`; source manifest09 vẫn khớp. Không phải Gate.
-- Kết thúc freeze1 để mở lease hẹp:QA05 thêm `cutscene-ui.spec.ts` componentfixture cancellation/focus và casepointer/callback guard trong lifecycle test (giữ mouse skip); chạy component RED trên currentUI. SauRED00 giao02 chỉmain releaseInput/lockguard/listenercleanup;04 chỉUI pendingReplayFocus-beforecallback và restore sau panels. Các owner đọc lại tệp ngay trước write vàhashguard.
-- Góp ý nonblocking được chốt: flagcheck đặt SAU block cập nhật cutscene panel; test cùngphasecancellation và normalreplay. QA đặt testclickcanvas→pointerlock/mouselook sau phim trong `cutscene-lifecycle.spec.ts`; keyboardSkip do existingfirstslice/regressions giữ. Các testunitcomponent không là bằng chứng gameplay/earnedsave; sáu gameplaycases vẫn earnedstate và actualinput.
-- Baseline comparison attempt1 harnessfail vì hai bản Playwright do testDir MAIN/node_modules khác; root sửa config testDir về worktree, đã chứng minh doors/ui/test-support byte-identical MAIN, Vite vẫnserve MAINreadonly5198. Giữ logattempt1; QAđangattempt2 với sourcehashguard. Không sửa MAIN.
+- **04E3 research STOP, chưa candidatePASS/SAFE**: đúngone8DOFbatch11200eval/2.885sCPU3.036swallExit0, independent5endpoint498.677msExit0.4/5newselfcross86–110pairs bịloại; endpoint5dưới40%(39.967468%) nhưngwristbridgeedge22.24%–209.35%rest, surfacecheckchưachứngminhselfsolidcontainment/torso/visual nênPARTIALONLYkhôngproduction. Counter307actualsolidREJECT104inside+236triangle/fullhullSAT, khôngdùng187rayincomplete. Sourceindex08d0/geometryf0ca giữ;khôngworld/perf/runtime/searchretry. Rawfiles+handoffSHA `768cd94c98016098aac6cc3f0e6e8c36f664d814e658f28b6c0d67a89263ee7f` archived `visual-review/mgl-vis-01/04e3-research/`. P1torchgiữnguyên; khôngnớimargin/40%/camera/modelscale.
 
-- PRE07 QA RED thực chạy: component1FAIL đúng Resume focus sau synchronous cleanup,2PASS playing/menu, Exit1;53inputs/UIhash giữ nguyên. Hồ sơ `docs/qa/ma-giau-lac/cam02-lifecycle/10-qa-red-*`. Root mở sourcefix02(main only)/04(UIonly) theoPASS07, mỗiownerread-before-write/hashguard;QA7lifecyclecases đã viết, không sửa assertionmouse để chebug. SauownerSTOPWRITE mớifreeze2/chạy.
-- Baselineattempt2 thựcchạy2/2FAIL đúngdoors:22/ui:39 trênMAINsạch a77d7ff,63main+5harnesshashgiữnguyên; hai close-promptfails tồn tại trướcdelta06. KhônggắnnhãnGatePASS, không tựsửa cửa trongpatchcutscene.
 
+- **MGL-CS-TEXT-01 v2 READY_FOR_CLAUDE đúng2vòng**, proposalSHA `84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102`,09reportSHA `548bdce3de0ed6a289d87882ccf08afd567e3038ff4c9826ffab5f9433c14db5`. GiữCHALLENGEv1C1history; CS4duynhấtđổisang“Tườngsậprồi.” mô tảtrạngtháicũ, khôngbuộcngườibiếtlốiphảitìmlại. Rootđọcfullv1+delta/closurev2, snapshot/critic/prompt ở `narrative-campaign/mgl-cs-text-01/`. Claude PRE đangxétCHỈliteral/subtitle/nguồnnói/tiếtlộ8board; khôngproductiondataAPI/assets/VOtiming/runtime.02vẫnlàduynhấtproductionwriter CAM03A;01chưacócontentwriteauthoritytrướcPREconsumerAPIactual.
 
-### 2026-12-01 — CAM02 PRE07 triển khai xong, SOURCE FREEZE 2
 
-- Lead02 và Lead04 đã STOPWRITE sau triển khai đúng PRE07 PASS; main SHA256 `6b19dd29e0ca0c0d4ee7fc1452c0aafe6fe32f989f3332ab675716ef89921e1f`, UI `4256c316c2b89ce510d899171758b85619f91c14cef46c3882a54719d6f27774`.
-- Lead02 xác nhận typecheck, 276 unit tests/15 files, UI checker, build44 modules và diffcheck đều Exit0; bằng chứng `narrative-campaign/mgl-cam-02/10-owner02-*`. Lead04 xác nhận typecheck/UIchecker/diffcheck Exit0.
-- Khóa nguồn/runtime/tests/config để QA chạy 7 lifecycle + 3 component và hồi quy hiện hữu; manifest `11-freeze2-before-manifest.json`. Root kiểm tra độc lập và reviewer chỉ đọc. Không sửa nguồn trong cửa sổ này.
-- Hai lỗi hồi quy Close prompt đã tái hiện 2/2 trên MAIN sạch a77d7ff, nguồn/harness không đổi; tiếp tục phân biệt baseline với lỗi mới. Chưa kết luận Gate/toàn game đạt.
+- **MGL-CS-TEXT-01 v2 Claude OVERALL PASS**, CLIExit0, exactliteraloutlineSHA `84ffb5856c0eb8b5a70bc5c7c9c91a4f0d4f4d4264f06f737fc2d5a8c5f23102` sau09READYđúng2vòng. Evidence `narrative-campaign/mgl-cs-text-01/01-literal-v2-pre-*`. SáulượtVOtext/nhãnsubtrên8board(chủđích4boardkhôngVO), CS4Tườngsậprồi giữstatecũ; CS6anonymousmemory/tưởngkhôngfactđãtớiđình; CS7khônggiảiname; CS8khôngending. RootđọcactualresultExit0, khôngcònđiềukiệnnộidungcầnreviewlại. PASSchỉliteral/labels/spoilerlogic, KHÔNGproductiondataAPI/typedconsumer/assetvoice/render/timestamp/UIruntime.01đượcchuẩnbịproposaldataAPI/tmp, chưađượcghi sourcechotrước02handoff+PREriêng. Khôngchụp/gửimớichoClaudehoặcclaim8cutscenesđãcótronggame.
 
 
-### 2026-12-01 — CAM02 PRE06/PRE07 chốt freeze2
+- **CAM03A v2 implementation STOPWRITE/STOPRUN02**,7files exactlease; legacy178linescontractsbyte-prefix giữ,37oldunrelatedhash+mtime+size nguyên,namespaceinventory25→31đúng6newpaths. Actualtypecheck/212unit(13files,38new)/UI/diff/source-derivedoracle23040states144acceptedroundtrips+17schema+9behavior đềuExit0cuối; logsđầuvàtargeted-rednonenumerableguardđượcgiữ. RootđọcfullhandoffSHA `df0714b846655c1edc4c481c85a0bcafa07a6baf8033b79ebce12bb98566cdbe`, aftermanifestSHA `894735d9624cb78228e2951f483dfe9644c4f54d88cfdd882748ca81ad9aa35c` vàtựđốichiếu44SHA+mtime+size/prefix. Archived `narrative-campaign/mgl-cam-03/02-implementation-handoff/`; khôngcopydependencytree.
+- **SOURCE FREEZE5 ACTIVE**,44files/inventory31, manifestSHA `67dfbc4b12dffa1232623a838d5edca0e67fc8c26947f3b5b608adece9ddb207` tại `narrative-campaign/mgl-cam-03/source-freeze-5-data-manifest.json`. MọiwriterSTOP;Rootbuildsau02STOP,08chuẩnbịdatareviewđộclập/chưachạyprobe.01producerproposalcầnactualAPIcuốivàPREriêng;chưaproductionconsumerwrite. HistoricQA4 10/10giữriêngkhônggánchocurrent44;unusedfoundationchưaactivate/AI/camera/world/Gate/torchPASS.
 
-- QA05 STOPWRITE: 7/7 lifecycle +3/3 component Exit0; existing regressions6pass/2baselinefail Exit1. CLI regressions thực chạy9pass/2fail do regex ui.spec.ts còn match3component, không tăng số ca độc lập. Hai lỗi gates close-prompt khớp MAIN sạch. Report `docs/qa/ma-giau-lac/cam02-lifecycle/11-freeze2-report.md`.
-- Root độc lập typecheck/276unit/UIchecker/build44/diffcheck đều Exit0, sourceChanges[]; manifest67file trước/sau giữ nguyên. Reviewer fallback không thấy P0/P1 mới PRE07, nêu coverage late-grant chưa exercise trực tiếp.
-- Root vàQA mở3PNG gameplay mới, overlay/Resume focus đúng. Lưu hashảnh/source, review tại `11-root-independent-and-visual-review.md`. Menu paused lowcontrast và DEVtoast là hạn chế thấy trênảnh; không đổiCSS/cheảnh/claimvisualPASS.
-- Main checkout vẫn sạch, STOPWRITE; chưa commit/merge/release. STATUS cập nhật phân biệt lịch sử với source HEAD hiện tại. Chưa qua Gate; tiếp theo đọc lại CS6 và PRE đúng phần geometry/framing/fallback trên HEAD mới trước mọi write.
 
+- **2026-12-01: DATA08 final BLOCKED P1 DATA-B1-01**: 22.578 checks/12fails inherited array authority và standalone iterator/method spoof; reportSHA `2c8208da103e0f6fd56785f8701c6e66804659749882063e6a4d5ff0a318e2e1`. Giữ Freeze5/source44, chưa activation. User giao âm thanh + opening khi Bắt đầu rồi tự tiếp game; 01/06 chỉ proposal /tmp, 09 phản biện opening; chưa media/runtime PASS.
+- **MGL-CAM03B-ARRAY-01 đang Claude PRE**, proposalSHA `eadc5f5b844b7501456f7bda01c41ca728727e1d0aa1def7ef2c266df4e29054`, exactpatchSHA `c85c4ee5501bef788f0d5eb6a850bd7f81e0c1632d13bafc4038072926a2e03c`; candidate chỉ progress/save+2tests. Root đọc proposal/runtime delta và gửi fullpatch+audit+actualsources trong `04-array-fix-pre-*`. Không thaw/dispatch trước actualPASS.
 
-### 2026-12-01 — CAM02-CS6-PROOF-01 — PRE12 PASS
 
-- Claude CLI account route Exit0/is_errorfalse/completed, PASS đúng proposal `12-cs6-static-audit-proposal.md` SHA256 `2ab32a9eb6b0d335503700c9efc9cc54e4570309214c4499cb0fcf9fd6988ce3`, prompt `785258690050ddeb05b084ba65a2373db65d6410e2925e7e37083ab8259b4ed3`; 6 input source/spec hash không đổi. Hồ sơ12-cs6-static-pre-*.
-- PASS chỉ mở READ-ONLY audit07 hiện trạng A/B/C, không cấp runtime/camera/geometry write. Root tự giao tiếp sau PASS, không hỏi xác nhận.
-- Chốt góp ý nonblocking trong phạm vi cũ:07 chỉ ghi đúng `docs/reviews/ma-giau-lac/spatial-audit-cam02-cs6-current.md`, không scratch/temp/cache trong worktree hoặc file khác; dùng stdin/in-memory. Hash guard toàn bộ `src/ma-giau-lac/**` và tests/config theo manifest67 trước/sau, so cả danh sách tệp mới/mất.
-- Số đo cũ chỉ là giả thuyết phải kiểm lại;07 tự rg toàn bộsrc/tests về resolveAnchor/fallback/consumers trước kết luận. Báo cáo tách provenance, facts, measurements, unknowns, raw commands/output/exit/hashes; không chốt số camera/fallback mới. Không preview/ảnhcũ/grep thay visual, không gửi ảnhClaude.
-- Giao07 audit và báo cáo đúnglease; runtime02/03/04/06 giữSTOPWRITE, QA05 đãSTOPWRITE. Đầu ra là cơ sở proposal implementation PRE tiếp; không đồng nghĩa shot/GatePASS.
+- **MGL-AUDIO-01 A v1 đang Claude PRE**, proposalSHA `f752002385d2ff815b9296934cdcc2c909afc625fa310338e1486e206bd415a9`; chỉ audio/index.ts+audio.test.ts, API6cues giữ. Root xác minh actual code nhánh khôngposition thiếuconnect và PRNGsigned/DC. Scope soundscape/cue/gain/lifecycle nội bộ, engine legacy no-op đúng thế giới xe kéo; B intro/listener/VO ngoài PRE. Evidence `audio/mgl-audio-01/01-part-a-pre-*`; chưa thaw/sourcewrite/audition/PASS.
 
 
-### 2026-12-01 — CAM02 xác minh snapshot menu sau fade
+- **MGL-OPENING-01 v1 09 READY_FOR_CLAUDE vòng1**, outlineSHA `7ea2ac3a3939ca32f430cb435b7dedd62b3db43afcaee5371f2b93072aaf475f`, criticSHA `e2c5492053593a3ee38822b1a19c435b3300d6b690e8fe5a9ce7988ca66d662b`. Root gửi Claude đúng3nhịp/literal/delta thayCS1, chưa runtime/assets/đo20–30s. Shot03/UI04 đang proposal/tmp, freeze5 chưathaw. Evidence `narrative-campaign/mgl-opening-01/01-outline-v1-pre-*`.
 
-- Lý do check mới: ảnh03 được chụp ngay sau pause/focus, CSS mgl-arrive210ms; chưa đủ chứng minh lowcontrast steady-state. Không lặp fullsuite, không sửaCSS/test/config.
-- QA05 followup14 Exit0, fresh actualgame/earnedreplay, khôngF9/seedstate; computed screen0→.659106→1, animationfinished210ms, Resume focus giữ. Root mở2PNG immediate/afteranimation: ảnhsau panelđậm chữ/nút rõ, khôngDEVtoast. Không kết luận lỗiCSS từ03 nữa; giữảnh03 vàreport11, append đínhchính tại11-root-independent-and-visual-review.md/STATUS.
--67sourcehash giữ nguyên, runtime/WebGL/networkfaults0. Kết quả không tự ký toànUI/Gate.
 
+- **MGL-OPENING-01 v1 Claude OVERALL PASS**, CLIExit0, đúngoutlineSHA `7ea2ac3a3939ca32f430cb435b7dedd62b3db43afcaee5371f2b93072aaf475f` sau09READYvòng1. Evidence `narrative-campaign/mgl-opening-01/01-outline-v1-pre-*`. PASS nội dung3nhịp/hai câu mới/câu cuối exact/delta thayCS1; không camera/runtime/voice/dataAPI. Nhắc06 nếu đo lệch thì sửa nhịp, không ép giọng; câu B là chưa biết hỏi ai chứ không khẳngđịnh xóm khôngngười. Rootchịutráchnhiệmđiềuphối01literal/06nhịpsauđothật.
+- **MGL-AUDIO-01 A v1 Claude OVERALL PASS**, CLIExit0, đúngproposalSHA `f752002385d2ff815b9296934cdcc2c909afc625fa310338e1486e206bd415a9`; implementation phải thêm explicitundefinedposition test, bodycue bỏpositioncenter và chốt deterministicvoicecap trướccode. 06 đangchốt note/tmp, chưathaw. PASS chỉ2audiofiles, B/VO/intro/spatial/render/offlineWindows/Gates chưađượcduyệt.
 
-### 2026-12-01 — PRE12 kiểm toán hoàn tất — 60 mẫu
 
--07 STOPWRITE sau ghi/readback `docs/reviews/ma-giau-lac/spatial-audit-cam02-cs6-current.md`, SHA256 `841875eb91d3b3e8f6480de8fb765ecbe2167c99f3441c2b0bf77e6ca2faf4aa`.49source/67freeze2 trước–sau và kiểmcuối13:05:46.865Z không thêm/mất/đổi; chỉreport nhậnwrite.
--60samples A/B/C×5điểm×2aspect×normal/reduced; presenter khớpplan0mismatch. A grip/pawl ngoài cảBox3frustum20/20hàng. B camera point trongsolid xà/mái10/20hàng, khôngchỉAABB overlap. C pathaim trongrouteRect nhưngcònvisibility/roleunknown. Per-shotfallback chưađượcchứngminh; cầu/cửanhàao thiếustateupdate tươngứng. NEEDS_FIX, khôngvisual/GatePASS.
--Phát hiện tiềnđề hìnhảnh: flashlight.update đangẩn toàngroup kèmspotlight/beam khi presenting; probe hàm on/full/weak xácnhậnintensity0. Trái quyđịnh chỉẩn hìnhhọcFPS. Root mởproposalriêng CAM02-LIGHT-01/15-cutscene-light-proposal.md gửiClaudePRE, chưagiao sourcewrite. Sửađúngđèntrướccamera, khôngdùngthiếusángsailệchđểđánhgiáCS6.
+- **MGL-CAM03B-ARRAY-01 Claude OVERALL PASS**, CLIExit0, đúngproposal `eadc5f5b844b7501456f7bda01c41ca728727e1d0aa1def7ef2c266df4e29054`/patch `c85c4ee5501bef788f0d5eb6a850bd7f81e0c1632d13bafc4038072926a2e03c`. Root đọc actualresult; chú ý narrowingRecordunknown/callerown-data khi compile+fulltests, không épcastđểchebug.
+- **00 kết thúc FREEZE5 để LIMITED_THAW_CAM03B_ARRAY_FIX, chỉ02 đúng4files progress/save+2tests**,44SHA baseline khớp trướcdispatch. Thực hiện test-only red trước runtimegreen cùngpatch; đọc lỗithật, fulltypecheck/tests/UI/diff và allconsumer inventory; giữ40unrelatedSHA/mtime và STOPWRITE/STOPRUN. Không audio/sourceconsumer/mainactivation song song. 08 recheckhashmới bắtbuộc đểđóngDATA-B1-01; torchP1/Gatevẫnopen.
+- **00 chốt audio voice-cap clarification** SHA `acbcb4ea66de26ae71985267ad7de57da0ac7c855c6ef9f95035dc769f8d0c95`:16oneshotgroups=14lowpriority+1map+1toggle; deterministicdrop/evict vàstopdisconnecttrướccấp mới theo06note. Khóamục2explicitpositiontests/gainmatrix/PCMproof nhưClaudeA yêu cầu. Chưathaw06; làmA sau02STOP+DATArecheck đểbảo vệbằngchứng.
 
 
-### 2026-12-01 — CAM02-LIGHT-01 — PRE15 PASS
+- **CAM03B owner STOPWRITE/STOPRUN**: RED đủ12/12reprogốc, GREEN28/28/Exit0; full13files/240tests/typecheck/UI/diffExit0. Runtime2files exactPREpatch; testhostilearraymatcher sửa booleanidentity đểVitestkhôngchạmconstructorgetter, giữnoalias/counter0; failedgreenlog đượcgiữ. HandoffSHA `6f7ff9680ce275179737783b57a6d6115a862a7c789f47a68f005ee4b62b363e`, finalmanifestSHA `ca9d36e9efa09fe28dae28fe5f539124b4264c466803c278d938cd9663dcd7c9`. Rootđọcfullhandoffvàđốichiếu44metadata/inventory31,40unrelatedgiữ. Archived `05-array-fix-handoff/`.
+- **SOURCE FREEZE6 ACTIVE** cho08DATArecheckhashmới, manifestSHA `4089a5fc16e7345977f0b577eb5ba14dae743b164ca59e0385b77b8e0e2098fe`;44files/31namespace. MọiproductionwriterSTOP;06chỉimplementationcandidate/tmp theoA đãPASS, khôngCPUtest/prodwrite. ChưatựđóngDATA/Gate, chưa mediaactivation.
 
-- Claude CLI Exit0/is_errorfalse/completed, PASS đúng proposal `15-cutscene-light-proposal.md` SHA256 `5a0a127bc97b176800a96a1de7d55924e75863bbde5172f43fc2e95d5a9e19a2`, prompt `31cb60a553974ab0cef2ba6daa63797fbdc8b99b13b651a93ea5af1a1a4ce63a`, sourceChanges[].
-- Đã xử lý nonblocking trong scope: tái dùng owned Set materials trừbeamMaterial; lensglass là geometry thuộc vỏFPS nên ẩn, không ẩn lensObject3D/light/beam. Bắt buộc assert đồngthời geometrymaterialsfalse +light/beamtrue vàancestorvisible ở on/nonoccluded. Không coi elementvisible đơn lẻ đủproof.
-- Kết thúc freeze2 sau07STOPWRITE để mở hẹp05 viết `cutscene-light.spec.ts`, browserRED trênnguồnchưasửa, STOPWRITE. SauRED04 mới TDD/fix `flashlight/index.ts` + `flashlight.test.ts`, không main/contracts/world/UI. Root/00 records/harness, không runtimewrite.
-- Owner04 fullchecks rồiSTOPWRITE;05/rootfreeze3/actualcaptures+read-onlyprofileprobes+10regressionslifecycle/component, không ảnhClaude. Cườngđộ/beam/aim từplayer thật, khôngánh studio hoặc mutateTorchstate. Các blockerCS6A/B/C/state/fallback giữ nguyên.
 
+- **08 PASS DATA CAM03B, DATA-B1-01 CLOSED** trênFreeze6:22.578/22.578 và104/104edgesExit0/zerohooks. ReportSHA `0462d9b646ce8215fa98e8e7c18507a875bd84d89e1752d33b3c0c95d4391651`, artifactsmanifest `6a6c8b59d1c3efcc100bfeda49089220db6d6de6ec3fac30a8f69247f508a0b9`. Rootđọcfullreport/verify44metadata, archived26artifacts `06-independent-recheck/`. OldBLOCKEDreportgiữ. KhôngGate/activation/torchPASS.
+- **00 kết thúc Freeze6, LIMITED_THAW_AUDIO_01_A chỉ06 đúng2audiofiles** sau08STOP. Baseline44khớp;42unrelatedphảigiữmetadata.06đangcandidate/tmpđượcchuyểnsangsourceapply+checksđúngA/clarificationđãPASS;khôngB/API/VO. RootPCMmoduleQA sau06STOP vàfreezehashmới; chưaghiâmnghetựnhiên/peakPASS.02chỉproposalruntime,01producerPREđangchờbindingfinalkhôngsourcewrite.
 
-### 2026-12-01 — LIGHT01 QA RED thật và mở write04
 
-- QA05 directPlaywrightCLI chạy1test/1FAIL Exit1 (4.9s) đúngbug: actualF-on trước replay intensity420, beampower1, length4.968999999850989; trongreplay light/effectivefalse,intensity0,beamfalse/power0/length0. Owned geometrymaterials còntrue. Các kiểmrestore/pose/save khôngfailkhác.
--67sourcefreeze2hash giữ nguyên; newtest SHA256 `2d66e1b769adfc09d5f3200d96bf64a4ce25e2ecfd4255936a70efff3d6e4b8a` cốđịnh. 16-light-red-attempt2 log/result và6stageprobes/3ảnh đượcgiữ. Attempt1 launch255trước runner khônggọilàproductRED.
--QA05 STOPWRITEtests; mở duy nhất04flashlight/index.ts+flashlight.test.ts theoPASS15.04unitRED→fixGREEN/fullchecks rồiSTOPWRITE. Khôngmain/contracts/world/UI. Root/05chưaGREEN trướcfreeze3; prefixartifactmới đểkhôngghiđèRED.
+- **MGL-CS-DATA-01 v4 đãbindfinalDATA08CLOSED**, proposalSHA `00c0d2b968e3f9f938f69ddc57ab90cd234ec973de2cae438fcc51a738a50b7a`; Rootverifyactualcontracts/progress/intros vàtarget2filesABSENT. ClaudePREđangxét riêngA02append3types+B01producer8boards/8cue/4silent; khôngruntime/camera/assets.06duynhấtprodwriterAaudio,02runtimeproposal+07preflightread-only. Evidence `narrative-campaign/mgl-cs-data-01/01-v4-pre-*`; chưa data/typeswrite trướcPASS+thaw.
 
 
-### 2026-12-01 — LIGHT01 unitRED04
+- **AudioA06 STOPWRITE/RUN**, exact2filescandidatematch8cbe4048/f420cee2; target55/55+full290/290(13files)/typecheck/UI/diffExit0lượtđầu. RootfullhandoffreadSHA `df1509fd5cdf86e2064f28d2b7b7357b8a63399d2406d7117c9a4a5468a94bf6`, verify44metadata/inventory31;42unrelatedgiữ. Archived `audio/mgl-audio-01/02-implementation/`.
+- **SOURCE FREEZE7 ACTIVE**, manifestSHA `d6866c6902d96b5d438c2f4d160113e0dcc76087c4680ebde501bd52a559f472`, allsourcewriterSTOP. RootchuẩnbịrealPCMtestactualmodulequaNativeOfflineAudioContextadapterchỉlifecycle, graph/gains/cueskhôngđổi; 44.1/48kHz60sbed+8scontrols/stress,4xresampledpeakestimate/silence,rawPCM/WAV. Khôngảnh/audition/actualgame/fileWindows/Gateclaim. Harness/tmpđãtạochưachạylượttrước; bâygiờsyntaxcheck+runchínhthứcđúngAapprovedmeasurement, giữrawfailures.
 
--04 báo actual targeted `flashlight.test.ts` 38tests:15newFAIL/23oldPASS Exit1, runtime vẫn hash568c95d79251af5317e607b9445aaee90d8aa8c49f64fbc3e1746b31f853d9a0. Toàn15fail đúngvisibility/materialmissing. Unit testhash `dd8876315f05dc833aef88d76791c8b3767cb882ab5da477163f7e93792178dd`.
--Runđầu cóclippingfixture float32 tolerance10quáchặt;04chỉnh riêng precision8 (sai số1.49e-10m) rồi chạylạiRED, khôngđổiassertvisibilityhoặcproductionclipping. Logstdouttoolcủa04; browserRED đãlưutệp riêng16.04tiếpsửa hai tệp đúngPASS15, chưaGLOBALGREEN/freeze3.
 
+- **CS-DATA01v4 PRE KHÔNG có kết luận**: actualCLIExit1/is_error=true lúc2026-12-01T07:12:26Z báo `You've hit your 5-hour limit · resets 3:40pm (Asia/Saigon)`. Dựkiếnreset15:40ngày01/12/2026VI. ĐâybằngchứnghạnmứctàikhoảnClaude, khôngphảigiớihạnserializationtoolcall. Khôngchuyểnlỗi thànhPASS/khôngtựduyệttypes/producer/main; dừngcácphần mới chưaPRE, hoànthiệnAaudiođãPASS. Evidence `mgl-cs-data-01/01-v4-pre-result.json`.
+- **AudioA realPCM có4recipes trênsource8cbe/f420**:44100bed60s(completeattempt1),44100controls8s+48000bed60s+controls8s(attempt2Exit0/7.35s). Actualmodule/nativeOfflineAudioContext,graphunchanged;44metadataguardgiữ. Worstsamplepeak−6.894dBFS, bedsteadyRMS−31.489/−31.470dBFS;pause/mute/volume0windowsbằng0;0nonfinite/pageerror. 4×windowedsinc32tapindependentreductionExit0, peakestimateworst−6.894;khôngmeterITUcertified/khôngaudition/tựnhiên/spatial/file://GatePASS.
+- **PCM harnessfirstattempt giữlịchsửExit130**, completed44100bedvalid,controlsawaitstalled;RootchỉinterruptownedNode, khôngsourcechange. Proxyadapterattempt2giữnativeOfflinestatechưabịoverride+trace/deadline45s, chỉchạyremainingrecipes,khônglặpbàiđãxong. Metadata/scripts/resultsarchived `audio/mgl-audio-01/03-native-pcm/`, rawPCM/WAVgiữ/tmp/indexhash.06đangreadonlycontrastanalysis:compositewindowphiênbảnđầukhôngđủđểkếtluậnisolatedcueaudibility;khôngtunepos5mngoaingữcảnh.
+- **Opening ready-proposals archived**,02runtimev1SHA `06cd3a29b80bdc2ef4c363a8cd3a879e86325fa0435be5be0e4bd06d27b674f1`,07preflightmethodREADY nhưng6poses/lightOPEN reportSHA `07a1f721a6489a1bd6c385f535944fe75c1dc2484740344caf142996323984e1`,05QAplanSHA `b1c335224c6fa78ed37be26a52954980df8820526e777042e8b9fe01e68de04e`. Rootđọcruntimeall265lines; explicitbegin-doorpreparecần02contract→03implementationgiữdt0, mainAPIunusedchưaghithật. Khôngchụp/gửiảnhmới.
 
-### 2026-12-01 — LIGHT01 Owner04 STOPWRITE, SOURCE FREEZE3
+- **CS-DATA v4 retry after reset** CLI Exit0/is_error=false but no technical PASS/BLOCKED: Claude questioned workflow framing and offered a direct design review. This is NOT approval. Evidence `mgl-cs-data-01/02-v4-pre-retry-*`. Root now sends the same technical sections1–7 plus actual source, omitting administrative provenance; scope/literals unchanged. All source remains Freeze7.
 
--04 runtime hash566d807776f4ec02264799353289d9d0e2e9d0b14fe317097b40afc98cb3a6fd; unithashdd8876315f05dc833aef88d76791c8b3767cb882ab5da477163f7e93792178dd. Targeted38/38GREEN; full291tests/15files/typecheck/UI/build/diffcheck Exit0. Chỉ2flashlightfiles, khôngsourcekhác.
--Root đọc actualruntime diff và pin unit/newtesthash, tạo17-freeze3-before-manifest.json bao gồm tsconfigJSON cùngsource/tests/config/package/index. Toànđội source/tests/configSTOPWRITE;QA05chạy browserGREENlight (prefixmới), 7lifecycle+3component trênsamefreeze; rootfullchecks/reviewerreadonly song song.
--Khôngghiđè16RED/11freeze2artifacts. Audit12 giữ provenance nguồntrướclightsfix; geometry/cameranguyênnhưnginventorytorchđãthayđổi, không lấyprobeđèncũkếtluậnnguồnmới. CameraCS6/state/fallback/Gate vẫn mở.
+- **CS-DATA v4 technical PRE PASS thực tế**, CLI Exit0/is_error=false; riêngA02 PASS, B01 PASS có5 điểm làm rõ không đổi thiết kế. Root đọc toàn phản hồi, ghi `mgl-cs-data-01/04-implementation-clarifications.md` trước implementation. Data/types chưa ghi; đợi kết thúc AudioA tuning freeze riêng. Previous quota/no-verdict attempts được giữ nguyên.
+- **B02-CORE v2 OVERALL BLOCKED**, CLI Exit0: thiếu exhaustive issue/no-op mapping và lastNowMs initialization; Root giao02 addendumv3 read-only để sửa đúng acceptance, không tự duyệt/code. Evidence `mgl-opening-runtime-01/01-core-v2-pre-*`.
+- **AudioA near native measurement đã hoàn tất hai rate**; near48 first attempt deadline được giữ, remaining48 prewarm Exit0/3.42s. Root đọc06 near contrast reportSHA46d34223ca110f1530c4ca6aedca143775477958b5910395b0cdda670da5d0f7: có masking risk ngayreach, C−B không isolatedstem, chưađóng4–10dB/audition. Build hiện tại Exit0;44metadata/inventory31 stable.
+- **00 kết thúc Freeze7 để LIMITED_THAW_AUDIO_01_A_PILOT**, chỉ06 đúng2audiofiles. Routine bounded tuning đượcA-PRE mục3 cho phép: bedbus.63, footstep.19, toggle.29, interact.25,map.24; giữDSP/waveforms/API/listener/cap/safety/pause/dispose. Không đổi tiêu chí hoặc nhận natural/contrastPASS từgain; fullchecks rồiSTOP, freezehashmới vàrealPCM mới.42unrelatedmetadata phải giữ;02/04 read-onlyđãđượcbáo authorizeddelta.
 
+- **AudioA pilot owner STOP, Freeze8 ACTIVE**: exact5 numeric gains only, indexSHA42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9; test unchanged.55/55+290/290/typecheck/UI/diff actualExit0 firsttry. Root read handoff/exactpatch, verified43 untouchedmetadata/inventory31. New44manifestSHA eb8f692cab414d603dae2d3a6496734a951166da1fcd2f91e1bcfa55253f0dbd; allproductionSTOP for newhashPCM thennativeQA. OldFreeze7 measurements remain baseline, not reassigned to newgain.
 
-### 2026-12-01 — Chốt CAM02 freeze3
+- **Opening child VO literal/direction PRE PASS**, CLIExit0/is_error=false, actualoverallPASS for exactoutlineSHA2718917d09dd83455181791b9a6e0633b1eae7cf570bede77e9fc7946da56208 after09READYround1. Root đọc actual response; approval content only, not actual asset/voicequality/duration/API/renderer. Evidence `mgl-opening-child-voice-01/01-literal-v1-pre-*`.06 đangB0candidate-methodproposal read-only trước generationPRE.
+- **B02 v3 sent PRE** after Root đọc đầy đủ issueprecedence/lastNow/clockclarificationSHAd89072e8231213ce0207daad51934a866dd43aefad0c0278869050da63ff63fb; no source writes or selfapproval.
 
--Root độc lập typecheck/291unit15files/UI/build44/diffcheck Exit0; sourceChanges[]. QA17LIGHT1/1 và lifecycle7+component3=10/10 Exit0, exact8existing6pass/2baselinefail Exit1.2failđúngdoors22/ui39, không extras/doublecount.70files trước–sau khôngthêm/mất/đổi, mainHEADa77d sạch.
--Reviewerfallbackread-onlyLIGHT01 khôngphát hiệnP0/P1mới; giữcoveragegap browserpausedCS1/Skip, weak/phasecấm/disposeunit, lategrantchưaexercise. Root/QA mở3ảnhGREEN on/off/restore vàraw6probes:420/beam1/len4.969 giữ,10materials→0→10,pose/save ổn. KhônggửiảnhClaude/Gateclaim.
--18-final-source-manifest.json +18-handoff.md +STATUS ghi đúng provenance vàphầnchưađạtCS6/state/fallback/campaign/Gate. Chưa commit/merge/release, sourceSTOPWRITE trongworktree, mainkhôngghi. Không triển khai camera/geometry mới dưới PASS chỉ dànhLIGHT01.
-
-
-### 2026-12-01 — CAM02-CS6-PREP-02 — PRE19 PASS
-
-- Claude CLI account route Exit0/is_errorfalse/completed, PASS đúng proposal SHA256 `cb9dd9cdf6ff1e5a60eb765e4410fbfd7b17e974c71913fb2b68fa9e20940156`, prompt `bf1e9c92e21357b2caf50032752e1ba12bd2194c25ef216cfa37913ab06744d2`; sourceChanges[]. Hồ sơ19-pre-*.
-- PASS chỉ cho đo ứng viên RAM07 và test/harness earnedroute05, chưa camera/runtime write. Kết thúc freeze3 để mở đúng một test mới05; mọi runtime/main source tiếp tụcSTOPWRITE trongworktree, maincheckout khôngghi.
-- Chốt ba góp ý nonblocking trước dispatch: (1) ứng viên A aim=center(union Box3 grip,pawl,fold-bridge-leaf); cả8corners của cả3Box3 phải NDCxyz trongfrustum vàabs(x/y)≤.9 tại cảaspect; projected bridge extent≥120px rộng và160px cao, grip/pawl mỗi trục≥4px. Đây là screen-filter kỹ thuật, KHÔNG thay nhận biết/hìnhảnh/Gate. B aim theo union dấu nước+outerdoorframe/opening thật, cùngbiênNDC. Pixels theo viewport16:9=1280×720 và16:10=1280×800.
-- (2)00 là trọng tài harness-input vs product failure nếu mơ hồ;05 báo facts/log trước retry, không tự sửa runtime. Tốiđa2runs theo proposal, khôngrerunstagecũ.
-- (3)Chọn phương án fixedview(from=to) cho A/B trong phase19, không dùng endpointdịch nên không còn suy đoán đường nối. Camera envelope sphere.07 vànearplane khôngsolid; target/occluder/forbiddenpaper-innerroom rays được ghi rõ. Chưacamera production numbers.
--07 chỉ ghi spatial-audit-cam02-cs6-candidates.md;05 chỉ cs6-route.spec.ts +QA19artifacts. Hai nhóm chạy song song với49runtime/70reference giữ nguyên, testmới05 làcontrolledadd đãcho phép. Sau số đo vàactualtrace mới có proposalimplementation/PREriêng giao03. Không hỏi permission chung sauPASS.
-
-
-### PRE19 — Khôi phục phiên QA05 hết lượt
-
-- Nativeagent cam02_qa05 báo session_turn_limit_exceeded105turns, không phải lỗi game/test. Root đọc lại cs6-route.spec.ts và kiểm70reference trước khi chuyển người ghi; không blind retry.70paths vẫn khớp18manifest.
-- Chuyển cùngrole05 sang phiên native mới với context ngắn; phiêncũ đãfailed, không cóhai writer. Giữ lease05 vàscopePRE19, khôngsource/mainwrite hoặc gọi lại stageClaudereview đãPASS.
-
-
-### PRE19 — Đã có actual earned CS6, chốt chuẩn bị
-
--07STOPWRITE:675fixedviews/3A+2Bshortlist; A2 qualified kỹthuật, Bwestjambocclusionchưaclear. Báocáo candidates SHA5e90b228ac6395b2f4c54fdb1a23beabd57d4198e224b78df9b96d75b9d1eb17, không runtimewrite. Root đang yêu cầu làmrõjamb/địnhdanhchi tiếtgiấy trênảnh, không rerungrid.
--05STOPWRITE:2runs Exit1. Actualrun2 tớiCS6 thật, earnedmap/well/yard/pond, checkpointpond/ghosthidden/seen1–6, camera/composerthật, đủ3captures, runtimefaults[]. Testc0292c9f…831d72d.70reference/49sourcegiữ. KhôngformalPASS.
--Ruling00:run1 assert ởngoàizoneCS5 làharnesswaypoint; run2DOMvisible/readprofile ởendframe làobserverTOCTOU theo snapshotmovie=false/renderplayer, khôngproducttriggerfail. Giữtraces/Exit1, khôngrun3 dướiPRE19. Quyền observerfix/runmới phải nằmPRE21 mới.
--Root mởxem3PNGA/B/C, ghi20-root-baseline-image-review.md. A/B framingFAIL, Cđènrõ nhưnglốibịcộtche. GiấynghiBchưađịnhdanh, khôngrevealclaim. KhôngảnhClaude/visual/GatePASS.
--Proposal21 chỉcameraA2/B1fixedview bằngunionBox3thật+testobserverđãgửiClaudePRE; đangchờkếtluận,03chưanhậnwrite. Khôngcommit/merge/release, mainSTOPWRITE.
-
-
-### PRE21 v1 BLOCKED — bổ sung v2 trước write
-
--ClaudeCLI Exit0/is_errorfalse nhưngBLOCKED đúng5chỗacceptance/harness: tolerance, boundaryepsilon, marginB, literalpose05 vàinventoryobjects. Không cấp03/05write, khôngtựduyệt. Root đãkhóa v2 bằng cácsố vàinventoryPRE19thật, đanggửilại đúngphần; runtime70paths vẫnkhớp18. Giữv1prompt/response/result, khôngrerunv1.
-
-
-### PRE21 v2 PASS — mở đúng camera03 và observer05
-
--ClaudeCLI Exit0/is_errorfalse/end_turn, PASS rõ đúngv2 SHA52605609d1e41e76c194f566ad42f304c6d63537f6ddfdeae5a387dfc9de609b; prompt8caeb53e4e099d3339bff84b58e9a33cee0cff829b0f0acb22a756919ecb0dd8; sourceChanges[].5điểmv1BLOCKED đãkhóa, khôngtựduyệt.
--00ghiPASS trướcdispatch, giao03chỉworld/cutscenes.ts+cutscenes.test.ts vớiTDDinventory→RED→minimalGREEN; A2/B1fixedview unionBox3thật, giữC/15s/globalresolver.05chỉcs6-route.spec.ts+QA21artifact, sửaatomicobserver/literalpose1e-4m/prefix/freeze71, KHÔNGchạybrowsertrướcrootfreeze. Không2writerchungfile.
--03fullprojectchecks/hash/diff rồiSTOPWRITE;05testreadySTOPWRITE. Rootfreeze71 mới1actualearnedroute8min, root/05xemảnh,07parity/read-onlyreview. KhôngrunlạiPRE19haystageđãxong. Bpartialjambocclusionvẫnfactchưađạt, khôngcamera/sourcePASSthayvisual/Gate; C/state/fallback/replaycullingkhôngnằmphầnnày.
--07làm rõjambtây: cục bộoverlap9.21mm, tâmngoàiwall26.04mm;130Bxiêngóc bịchekhôngcólỗibấtbiếnmọigóc. Hai19actualposerayhitjambtrướctường; cluepaperprojectright728–797px/bịtườngchặn, khôngđủgọimảngméptráilàclue. Đangđịnhdanhhẹp6rays, khôngrerungrid/sourcewrite.
-
-
-### PRE21v2 —03GREEN/05ready, SOURCE FREEZE4
-
--03STOPWRITE14:45:16.6034389Z. Inventoryactualworld3A/5Bunique/nonempty; REDclean48tests=8framingFAIL/40PASS đúngcameraold. TargetedGREEN48/48; fullfresh318tests15files/typecheck/UIchecker/build44/diffcheckExit0 (ownerstdout bàn giao). C/globalresolver/presenter/othershots giữbyteequivalent. Runtime4a175ee568f550c96dbd40cb0ce673d395e2144b7e5c2b017aa543adb3bfd10d; test4a4b7a16d14941e8c533850868c3ca6fd449b209036ccee5844ed0bcf0d7dcce. Rootđọcactualpatch, khôngruntestcũlặp.
--05observerREADY/STOPWRITE f185a902c7bf6ccb8140c54218e567a1d6a9ce570fe5561cbbbcb94d1ac15fb5, nativeTSsyntaxExit0; routebyteequivalent,31artifacts19giữ. Independentobserverreview khôngP0/P1/P2, hashtrước/saukhớp.
--Rootguard70reference chỉ2allowedworldfilesđổi; sourcepath49 khôngthêm/mất. Tạo22-freeze4-before-manifest.json71files/49sourcegồmSELFtest. Mọi source/tests/configSTOPWRITE, root/07/reviewerreadonly. Mở05đúng1actualearnedroute21 trênfreeze;07chỉparity/spherecheckmớithật, khôngrerungrid675/audit12. Chưavisual/GatePASS.
-
-
-### Freeze4 — actualrun21 dừng, mở PRE23observer hẹp
-
--07STOPWRITE:36/36implementedparitymatch, maxposition4.321e-10m/forward1.070e-10/spread0;1492BoxGeometry+313colliders/sphere.07+nearplanecornersclear,71/49hashgiữ. Khôngrerungrid/visualclaim. Reviewerstatic camera/observer0findings;03existinghistoryexcerptsđãnhận/lưu21-owner03-history-excerpts.md, khôngruntestlại.
--05oneactualrun21Exit1ở229.091s trướcCS6 sauearnedpond/seen1–5: DOMphasepaused sauResumeclick, failureprobe7586đãplaying/moviefalse/lockedfalse; runtimefaults[],71hash/selfgiữ. KhôngảnhCS6mới, khôngPASS.05dừngcap1, khôngsource/testwrite.
--Ruling00:snapshotUIderivedphaseđọcquásớm; onResume thaystateđồngbộ nhưngDOMsnapshotcậpnhậtnextframe. Khôngproductfix. Proposal23đợiDOMphaseplayingassertbounded2s trướccontrol, giữstrictasserts vàmọigameplaystate. GửiClaudePREriêng trước05sửa/runchứkhôngtựvượtcapscope21.
-
-
-### PRE23 PASS — boundedResumeobserver05
-
--ClaudeCLIExit0/is_errorfalse/end_turn PASS đúng23proposal SHA60bad64681d596fe12fb1aa55d59c9bb2e30237a06a5c674223756b71fa753e9/promptc2e3c41d17aac5d23f95b5d7b6443bfaba184be677904c15a6212f291f9c4544, sourceChanges[]. RootghiPASS trướcgiao05, khôngxinuserconfirm.
--Chốtgópýnonblocking selector: đúngnơighi UI root.dataset.phase:181;05assertlocator[data-phase] cóđúng1node ngaytrướcboundedphasepoll (toHaveCount1,timeout2000) đểkhôngfirstmatchfalse. Giữ .first()trongexactphasepoll vìprofilecũngquerySelectorfirst; khôngthayselector/runtime. Existingoutercatchđãrecordfullprofile/save/trace+screenshot khiassertfail, khôngcầncatchmớihoặcbỏassert. NếuResumeđụngactivecutscene/menu/deadthìtimeoutFAILđúng, khôngfixproducttrongtest.
--05chỉnewwait/countassert+23prefix+reference24; source/runtime49giữSTOPWRITE. Sau05ready/rootfreeze5mới1actualrun23; khôngrunlại318tests/07parity/checksđãxong. Rootđãmở21-route-failure.png, gameplayHUD/FPSđãtrảkhôngpausepanel, khớpsnapshotliveplaying; khônglấyảnhđóthayCS6proof.
-
-
-### PRE23 observerREADY — SOURCE FREEZE5
-
--05STOPWRITE SELFSHA180b82bc0f75d1ce53fa45f0a027433b226f415da86f74c36fb4f31f2c315d64. Rootsoexactexpectedpatch:23prefix/reference24 +đúng2assertcount1/playingtimeout2000 sauResumeclick; khôngroute/control/captuređổi. SyntaxcheckExit0;49artifacts19/21hashgiữ theo05.
--Root71pathsguardsofreeze4chỉSELFtestđổi;49source/paths/configkhôngđổi. Tạo24-freeze5-before-manifest.json71paths/49source, mọiownerSTOPWRITE. Đượcmở05đúng1actualrun23,khôngrerun318unit/07parity/type/buildhaystageđãxong. Khôngngụyrun21Exit1thànhPASS; giữđủartifacts.
-
-
-### Freeze5 actualPASS — vẫn NEEDS_VISUAL_FIX, ưu tiênreachđènbến
-
--05oneactualrun23Exit0/1passed242001ms, earnedCS6thật, ABCcapture/nativeframes, endpose/save/playercamera/assertsOK/runtimefaults[].71hash/self180b82…315d64giữ;49artifacts19/21giữ. Rootmở3ảnhđọcCLIexit/route-result, ghi26-root-gameplay-image-review.md.
--A/BframingcảithiệnnhưngAgrip/pawltốisátđenP1readability; Btrụ/jambpartialocclusiongiữ; Ccộtchelối. Khôngđượclấy318unit/36parity/browserPASSthayvisual.
--PRE25Cprep v1ClaudeBLOCKED4definitions(worldY/extentpoints/stepY/fullforbiddenlist); chưaassign07/chưađo225/khôngsourceCwrite. Rootđãreadnativeinventorynames40backroom+33tabletExit0đểchuẩnbịv2, khônggrid/repeat. Rulingưu tiênAqualitylooptrướcC;giữ25pendingkhôngtựduyệt.
--Rootđọc06lampsource: currentrange3.8m khôngtớileafcenter~4.263m; main torchgiữaim/stateđúngđầuplayer, khôngquay/force. GửiPRE27chỉtuneexistinglandinglanternrange6/base9thườngtrực, giữmọiquanhệ/state/renderer,actualAon/Aoffproof. Chưa03write/05edittrướcPASS27.
-
-
-### PRE27 PASS — cân đúng existinglandinglantern, qualityAon/off
-
--ClaudeCLIExit0/is_errorfalse/end_turn PASS đúngproposalSHAd3786261b551a4eca19ae0785dd5541e065a652389a2111edfd9480cb094258b/prompt2135e625826272b56e8950cd3e2db4067f58a8acfacb56eff484b1cdbfb17553/sourceChanges[]. GhiPASS trướcgiao03/05, khônghỏiuserconfirm.
--03chỉ06-ben-ao.ts distance3.8→6.0/base3→9 vàworld.test.ts TDDactualreach/flicker/invariants. Khôngcamera/main/flashlight/ambient/post/material/state/geometry/collider.05chỉcs6-route.spec.ts+QA27prefix/reference28/read-onlylamp+torchprofile/actualAoffearnedreplay. Sourcefreeze5kếtthúcchỉchocácwritepathnày; browserđợicả2STOPWRITE+rootfreeze6.
--Chốt2risknonblockingClaude chobướcảnh: pointlightcastShadowfalsegiữnênkiểmwall/floorlightleak; kiểmkhôngcóvật/landmarkngoàichủđíchbừngsángtrongrange6, khôngtựtăngtiếp/đánhvisualPASSnếuthấtbại. Khônglấytỉsốintensity420vs9làmproofartdominance.
--RootđãxácnhậnreplayUIhiệnhữu button[data-ui-action=replay-cutscene][data-cutscene-id=cs6], aria-labelXemlạiđoạnphim theoexistinglifecyclecases; khôngphảiđổiUI/harnesscallbacks.05dùngactualbuttonearned, toggleFthậtkhiđãresumecanvascontrol; existingoutercatchfulltraceđượcgiữ. Cprep25pendingđịnhnghĩa, chưa07grid; ưu tiênđóngAreadabilitytrước.
-
-
-### PRE27 —03RED/GREENfullchecks/05READY, SOURCE FREEZE6
-
--03STOPWRITE15:19:01Z, đúng2args trong06ab96906b…5d218/world.test477e6bdc…09809new4cases. RED2fail/2pass24skipreach/flicker trênold8d0e6bb…, GREEN4pass24skip; full322/15files/type/UI/build44/diffExit0. Existingtoolhistoryexcerpts rootđãlưu27-owner03-history-excerpts.md, khôngruntestlạichođủlog.
--05STOPWRITE SELFd0a12c51a0e27c246d44526e8f83e81bbbbea7d4ac596cef7e18991d535c9bce. Rootđọcexactdiff: giữstrictcontrol/route/Resume2s/firstatomicloop vàoldendasserts, thêmread-onlylightprofile/actualFoffearnedpausedreplay/Skip/restoreinput;68artifactscũgiữ. TSsyntaxExit0.
--Rootguard71ref/49sourcepathkhôngthêm/mất,chỉ2authorizedworldfiles+SELFđổi. Khôiphục2argumentsourceRAMrahash8d0e6bb…f334dđúngtrướcwrite, khôngunrelatedsourcechange. Tạo28-freeze6-before-manifest.json71/49. Mọi source/tests/configSTOPWRITE, bật05đúng1actualrun27,khôngrepeat322/48/36/checks. Reviewerread-onlyđangsođúngdelta. Chưavisual/GatePASS.
-
-
-### Freeze6 — tiếp quản đúng job27 sau QA105turnlimit
-
--Reviewerđộc lập PRE27world+observer0P0/P1/P2;2arg/testblockkhôiphụctrongRAMrađúngfreezesource,source49/refs71stable. Lịch sử03đượcnhãnrõtoolhistoryowner, khônggiảreviewertựruntests.
--Phiêncs6_route_qa05FAILEDsession_turn_limit_exceeded105giữaactualrun27, khôngphảiproductfailure. Rootđọcartifacts/Win32ownednode, chưaexitfile nhưngtraceđangtiến, khôngblindrerun/khôngthaytest. Chuyểnrole05read-onlymonitor/report sangphiênfreshcs6_lantern_qa05_recovery; oldmodelagentđãfailed, nativeautomationjobvẫnđượcgiữ.
--RecoveryxácnhậnPlaywrightPID25220alive, started15:22:37Z/trace15:25:54Z, tuyệtđốikhônglaunchrun2. Chỉreport27-handoff/image-reviewsaujobclosed; mọi source/test/configtiếpSTOPWRITE.68artifactscũgiữnguyên,cap1run27đãtiêuthụ.
-
-
-### Run27 hoàn tất — flow PASS, pawl vẫn P1
-
-- Job27 hiện hữu Exit0/1passed/255842ms/runtimeFaults[], root+QA mở4ảnh,71ref/49source và68artifact cũ giữ. Không launchrun2.
-- NEEDS_VISUAL_FIX: pawl chìm nền; Bpartial/Cpost vẫn mở. Mọi source/tests/config STOPWRITE. PRE29 chuẩn bị đo hẹp nguyên nhân trước sửa tiếp; chưa giao07.
-
-
-### PRE29 v1 BLOCKED — làm rõ định danh
-
-- Claude29 Exit0/BLOCKED/sourceChanges[] vì viết tắt viewport, bridgeleaf/lamp chưa nêu full ID và geometry literals cần phân biệt actual. Chưa giao07. PRE29b ghi rõ1280x720/1280x800, full object names, actual vertices/matrix và số tham khảo; hash drift mới chặn, không sửa source.
-
-
-### PRE29b PASS qua29c — giao07 chẩn đoán hẹp
-
--29bCLI không có kết luận (chỉ in chuỗi tool giả), UNKNOWN, không triển khai.29c cùng proposal SHA a31669b270a290f068d56e56ce646190a59f4491fb3b4c1bef97fbe56ffd4968 với reviewer system text-only trả PASS/Exit0/is_errorfalse/end_turn/sourceChanges[]. Prompt1fb63c74f15333ef95030b4eaf312d387a8c615c2e729d0f09944cfbe25b6972.
--Nonblocking: duplicate wording không ảnh hưởng; nếu unique/nonempty thất bại thì báo invalid và dừng, khôngfallback. GhiPASS trước dispatch07. Chỉ2target/2viewport/1pose/10ray và report đúnglease; khôngsourcewrite/newbrowser/grid/testrepeat, guard71/49. Mọi source/tests/config giữSTOPWRITE.
-
-
-### PRE25b v2 PASS — đo C trước write window mới
-
-- Claude25b PASS/Exit0/is_errorfalse/end_turn/sourceChanges[], proposal65688e80f5ae8916cf0b2b637259781b703f0056422661f33d0f5fb3189ad937/prompt52f8e50ea93fed70cbc7b22092cf53aed046533832905cddb12ff0dcd90d7500. Bốn định nghĩa WorldY/extent9surface/continuity.12/full73forbidden đã khóa; guard freeze6.
-- Ghi PASS trước giao07 task C mới, chỉ report riêng/225max hoặc NONE/không sourcewrite. Phải hoàn tất đo và guard STOPWRITE trước 03 mở write window A. Root soạn PRE30 A độc lập; không rerun các grid đã xong.
-
-
-### PRE29 chẩn đoán xong; PRE30 v1 BLOCKED chưa dispatch
-
--07 pawl diagnostic Exit0, report5db25a2176f702723071ae3ba5914686c4e4b31579c36e313f36163cc36ec977/script ef0440ddf11f5d6cc776a3acddb9e530d7c1c3c4d717a4571449637f305dfa4e. Thickness11.0048/12.2276px,10self/0foreign/0miss; mặt thuận lamp, reach đủ; vật liệu tối+post/ink làinference, khôngGPUproof.07 STOPWRITE.
--Claude30 BLOCKED/Exit0/sourceChanges[], chưa03/05dispatch. Yêu cầu bổ sungconsumer/disposefacts và xác nhận07CSTOPWRITE; reviewer cũng đòi hashfreeze7 tương lai. Root giải quyết bằng protocolđúng: guardfreeze6 cho controlled03/05write2worldpaths+SELF; sau03/05STOPWRITE mới tạo/readbackhashfreeze7 before browser, không thể đặt hashcủa bytes chưaviết vào PRE. Không fakehash.
--Root đãrg toànsrc/tests: submeshnames chỉ06definition,cutscenes.ts unionBox3,cutscenes.test.ts framing/world.test reach. SharedrustedIron trongworld/index.ts/levels khôngđổi. Đọchelpermatte: MeshToonMaterial→materials.add→return; dispose loops materials vàclear. Existingtest traverse mọiMesh thuSetmaterial→spies, khônghardcode. Sẽ kèm snippets trong30b trước resubmit. C07 vẫn đo readonly, toànnguồnfreeze6 giữ71hash.
-
-
-### PRE30b PASS — G0 trước dispatch writer
-
--Claude30b PASS/Exit0/is_errorfalse/end_turn/sourceChanges[]; proposal0d2ea44013f3ef5697db1fc11914cae37101ee76396c44a211b5cde5c767b2bf/prompt1963efcaa6c908bfe6cc8814b7bfedf7f69f2fe23669a3df5c337e41f106046c. Đã bổ sung primaryconsumer/helper/disposalfacts và G0–G4: không fakehashfreeze7 tươnglai; baselinefreeze6→controlled3paths→bothSTOPWRITE→actualfreeze7hash→1browser.
--07C đã nhắn225/NONE/Exit0/guard71/49 sạch16:21:54Z; đangghi report, root vẫnđợi reportSHA+STOPWRITE đúngG0 trướcgiao03/05. Không coiPASS làquyềnbỏprecondition.
-
-
-### PRE30b G0/G1 đóng — mở controlledwrite03/05
-
--07C FINALSTOPWRITE đãnhận; rootđọc report77cde8bd328062574a5ca3d47857368fcf6f499016605efefbca288740853840.225/NONE/Exit0/dispose/71ref49guardclean; stdouttruncated và3forbiddenrejectthiếuchi tiếtnêurõ, khôngrerun/Cimplementation.
--G0reportSHA/STOPWRITE xácminh; G1rootfresh71hashmatch vàactual49sourcepathset lúc 2026-12-01T16:28:39.251449+00:00. Baseline3files copyexclusive30-before-* đểexactdiff. Mộtguardđầu dùngnhầm*.tscount47 thayall49 nênassertdừngtrướcwrite; đãreadbackconfirmedzerochange/noartifacts, chuyểnactualallfilepathsetmatchingmanifest, khôngphảisourcedrift.
--PRE30bPASSđãghi trướcdispatch. Bâygiờ03chỉ06/worldtest,05chỉSELFprefix30/reference31+QA30artifacts, writerkhácfile. Mọipathkhác STOPWRITE, browserkhóachờbothowners/G3rootactualfreeze7. KhôngảnhClaude/khôngCsourcewrite.
-
-
-### PRE32 PASS — chỉ phương pháp54C mới, chờfreeze7
-
--Claude32 PASS/Exit0/is_errorfalse/end_turn; proposal2b3e6831cd0b0e0f50c6042b391aed036e44d160cf94acb4b96c4cf5eea43b6e/prompt937b9cbbc8bfe6fcdbcefac90a4b7015a6f2792529f3147e3a3d1f96645b8c06. Exact54 vùngĐông mới disjoint225, giữmọithreshold/forbidden/geometry. Khôngdispatch07 trước31actualSHA/71guardcleanvàallSTOPWRITE.
--Nonblocking đãkhóa: đếmlạicolliders/BoxGeometry/inventory73/7groundname trướcchạy trênfreeze7 mới, khôngassumesốgiữ. Outputcompact≤6000chars/RAMdetailđểtránhtruncation. Chỉreportmới,cũkhôngđổi;NONEvẫnhợplệ. Typo câuđếm trongproposalđãminhđịnhđúng54 bằngtích, khôngtạo53pose; khôngthaybảnđãduyệt.
-
-
-### PRE30b G3 SOURCE FREEZE7 — actualbaseline/GO条件
-
--03 FINALSTOPWRITE16:33:47.565Z, lastwrite16:31:47Z. RED1fail/28skip→GREEN1pass/28skip; fullfresh323tests/15files/36.67s, type/UI/build44/diffExit0. Existingdisposaltestincluded. Rawhistoryhandoff đangtrả, rootkhôngreruntest đểlấylạilog.05SELFSTOPWRITE/exact5lines reversebytesPASS/nativeSyntaxExit0/89oldartifactsunchanged.
--Rootđọcexactdelta,3allowedpathschangeonly,pathset71source49khôngthêm/mất,68otherhashunchanged.062103b2514a8dbf0f864b5d2cdc0786f751b9ebb5fafd4a791e9fbbac56b5d985; test4f81a8553f62af3e4885014015280f7f549c0e4f016afa0240b457e848f89318; SELFf5a30f3b4228d9d5823ed0c87965180063de3a53802227a75d2ee2dd69de2c42.
--G3exclusive31-freeze7-before-manifest.json actual71hash/49source, readback+rehashmatching lúc 2026-12-01T16:34:33.892790+00:00, SHA4f292af01df54483030f07848acf5071098b3edbb11f5b258586bef01162576a. Mọi source/tests/config STOPWRITE. G4đượcgiao05 đúng1actualrun30 Chrome5197/oneworker/retries0/480000ms.07PRE32đượcgiao đúng54disjointposesreadonlysongsong trênchính31hash, khôngsourcewrite. Reviewerread-onlyworld/prefixdiff, khôngtestrepeat. Chưavisual/GatePASS.
-
-
-### Run30 flowPASS nhưngA vẫnP1; PRE32NONE dừngsearch
-
--30Exit0/1passed253425ms/runtimeFaults[], root+QA mởđủ4ảnh: gripđọcđược, pawlvẫnthanhmảnhkhôngđọccơcấu; QA27-A-01OPEN/NEEDS_VISUAL_FIX.71/49guardclean,89oldartifacts giữ,05FINALSTOPWRITE.323unit/codepeer0findings chỉscopecode.
--PRE32 đúng54/NONE/allframingfail, filterssaukhôngchạy/khôngpass; reportb09e324db2eb705d2c47658732593179119d7c6fddf8049946d744872c8071cc,07FINALSTOPWRITE,khôngsearchtiếp.
--Root33chuẩnbịnewPRE bảnlẫyphẳng mộtcall/giữvậtliệu/đèn/camera, chưawriterdispatch; đổi hướng cóchủđích soGPUdiagnosticnextprevioustext, cầnClaudeapprovalmới. NếuflatvẫnfailthìGPUprobechứkhôngtựthửsize/colorlanman.
-
-
-### PRE33 PASS — mở controlledwrite bảnlẫyphẳng
-
--Claude33 PASS/Exit0/is_errorfalse/end_turn/sourceChanges[]; proposal522de0ac599995bcf3a2a678d7995217578b1ad90d9ad56e3d2328c54f5d5705/prompt3570ddac3f6f26c41f90a82e49a7ac76884181007521789eeb3e9daf9f3a36dc. Nonblocking16px/.065 là mộttrialbounded, khôngrootcauseGPUclaim; nếufailkhôngthửsize/colorthêm màPREread-onlyGPUprobe.
--Rootfresh71hash/49sourcepathsetmatch31, mọiowner03/05/07/reviewerSTOPWRITE vàrun30xong. Copies33-before-*exclusive. GhiPASS trướcgiao03mới:1pawlcallcylinder→box[.04,.26,.065]+2unitcase;05chỉprefix33/reference34+QA33artifacts. MọipathkhácSTOPWRITE, chưabrowsertrướcrootfreeze8actual.
-
-
-### PRE33 G3 SOURCE FREEZE8 — GO một lượt QA33
-
--03 FINALSTOPWRITE16:53:36.809Z: đúng một call cylinder→box[.04,.26,.065],77 dòng test/2case. RED old cylinder fail geometry và thickness11.004828/12.227587px; GREEN thickness18.583203/20.648004px. LeverBox/collider/A2eye/look giữ; collar overlap dọc.002397773m≤.005; post/grip/bridgeleaf không newoverlap. Coarse arm AABB không phải bằng chứng triangleintersection.
--Owner03 đã chạy fresh typecheck/UI/build44/diff Exit0; npmtest325/15files/41.59s Exit0, có existing disposaltest. Đây là toolhistory của03, root không chạy lặp.05 SELF STOPWRITE8afda9264d6a5f1b11cb902b9007b348b896ea76496ef84fdcd430cecaaf1931, đúng5prefix/reference lines/native syntaxExit0/118oldartifacts giữ.
--Root exact byte delta xác nhận1runtimecall+77testlines+5SELF lines; chỉ3authorizedpaths đổi,71refs/49sourcepathset đủ,68hashkhác giữ. Tạo exclusive/readback/rehash 34-freeze8-before-manifest.json lúc 2026-12-01T17:16:59.764860+00:00, actualSHA b0321c35588251341e88e68701462f48eb8729940f0c7fd969fc23c17da52572. Mọi source/tests/config STOPWRITE. GO05 đúng1actual33 Chrome5197/1worker/retries0/480000ms, khôngchạy lại325/48/36/oldgrids.
--Pawl P1 vẫn OPEN chờ root+QA mở gameplay ABC/Aoff. Nếu vẫnfail thì PREGPUreadonly riêng; không thêmsize/colortrial. C225+54 NONE, searchSTOP; B/state/fallback/replay/Gate vẫn mở.
-
-
-### PRE33 independentcode0findings; QA33đangchạy; PRE35đangreview
-
--Reviewerread-only exactdelta33:0P0/P1/P2,71refs49sourceguardstable17:17:43→17:19:05Z; khôngunit/browser/gridrepeat. Rootarchive33-independent-code-review.md, khôngCPUproofthayảnh.
--QA33 đãlaunchđúng1run17:17:46.401Z (02/12 00:17:46Saigon),PID10552/wrapper9332/session86657,1test/1worker. Nguồn/tests/configfreeze8 giữ. Chưakếtluậnkhiảnhchưaxem.
--PRE35 là mộtorigin[-10.8,1.7,-18.5]/easpatch/angularmidpoint mới, khônggrid54/225. Proposal5f9ebcbcd1806c601094c23153f32ffe3a10f83788661d7f5a43fe382e288661,prompt590789c2c20debc72fca414219f8a0d2d751a8be69b5720b491fd8a39b3babb0 đangClaudeCLIreview, chưa07dispatch/đo/implementation.
-
-
-### PRE35 PASS — đúng một angularpose C, readonly trênfreeze8
-
--Claude35 PASS/Exit0/is_errorfalse/end_turn/sourceChanges[], proposal5f9ebcbcd1806c601094c23153f32ffe3a10f83788661d7f5a43fe382e288661,prompt590789c2c20debc72fca414219f8a0d2d751a8be69b5720b491fd8a39b3babb0. Rootfreshguard2026-12-01T17:22:43.718972+00:00:71refs49sourcepathset/hash khớp34freeze8b0321c35588251341e88e68701462f48eb8729940f0c7fd969fc23c17da52572. GhiPASS trướcdispatch07.
--Đúngorigin[-10.8,1.7,-18.5],eastpatchduynhất; theta/phi boundsmidpoint, khôngAABBaim/grid/iteration/thresholdchange. Mọi category đo trênmộtpose nếuactualsurfacevalid, notrunkhôngpass. Táiđếminventoryflatpawn, full73forbidden giữ. Chỉreportlease07/angular.md, khôngsourcewrite/browser/testrepeat. QA33songsong chỉảnh/log.
--Nonblocking: giữraw nearboundary, phânbiệt9cageraysvà9pathrays, ghi false-negativeclosedeligible vàoutputfullvidence. NhậnxétClaude chỉxét d.z<0 củapath khôngápcho8cagecorners; reportdùng17actualpoints vàrawangularbounds, khôngdùngmô tả reviewerthaymeasurement. Unwrap/formula/strictoperators giữđúngproposal, khôngtựepsilon/seamiteration. NONEhợplệ; nếuvẫnNONEdừngnhánh, khôngspamgrid. ChưaCimplementation/visual/Gate.
-
-
-### Run33 — scopedAvisualPASS, tiếpC readonlyPRE35
-
--Đúng1nativejob33Exit0/1passed5.2m/309147ms/runtimeFaults[]. Rootmởđủ4PNGgốc ABC/Aoff, QA05mởđộc lập vàđồngthuận: pawlđọcđượcthànhbảnlẫyphẳngriêng, gripvẫnrõ/onoff; khôngglow/oversize/newvisibleintersection. QA27-A-01CLOSED scopedA2grip/pawlreadability. Ratchetcontacttối, khôngclaimphysics/statecầuđúng. Bpartial/Cpost/lối/states/fallback/replay/Gatevẫnmở.
--Root35-root-run33-image-review.md ghiảnh/hash/limitations; source71refs49freshstable,QA118oldartifacts giữ theo05. QAfinalreportđangghi,khôngrun2. PRE33Ađạt,nênkhôngnhánhGPUprobechỉdànhnếuAfail.
--PRE35PASSđãghi trướcdispatch07đúng1angularposeC mới. Nguồn/tests/configfreeze8vẫngiữ,khôngCimplementationtrướckếtquảvàPREriêng.
-
-
-### QA33 final STOPWRITE và hồ sơ đã đọc
-
--Root đọc33-handoff.md/image-review.md/handoff-result.json: đúng1runExit0/1passed309147ms/runtimeFaults[],Aoff3nativeframes52.5ms/torch0,SpaceSkip→paused/Wkhôngdịch,explicitResume/W.690m. Nativeactualcamera ABC vàearned-save assertionspass. Không localhostthayWindowsfile://proof.
--05FINALSTOPWRITE/33artifactmanifest actualSHAbc1f3dc8b65418f1803428a70834e30346fb28075bf189ce218aa95b7190b208,26fileskhôngtínhchínhmanifest; roothashxácnhận. Guards71/49/SELF và118oldartifactpathset/hash giữ. RootvàQAđồngthuậnđóngQA27-A-01choscopedA2F-on/offreadability; ratchetphysics/state/B/C/fallback/replay/Gatevẫnmở.
-
-
-### PRE35 NONE — dừng nhánh angular, không C implementation
-
--07 FINAL STOPWRITE; root đọc phần kết luận/số đo/limitations trong report spatial-audit-cam02-cs6-c-angular.md, actual SHA e13137dc428375d15f1f6663cd473b13c80702c79a50b018d51cbdae30b7a8cb (157120bytes). Reproducer SHA13c30f5cbc064b550cac3610ac4a6c9788965eeed91e5ad6319b73c60d700fa0. Một measurement Exit0/disposedtrue/71refs49sourceguard17:26:11→17:26:12Z không drift.
--Đúng một origin đã qua framing/pixels/collision/near-plane/cage9. Path chỉ8/9: sample5[-14.6,.054999999701976776,-19.6] gặp level06-reed-clump-11-plume-3 d2.473131359363968 trước endpoint d4.284393189353715. Không hạ9/9. Forbidden12sample-events trên5mesh:10firstlampglass transparentUnknown và2haloBBoxcornerclear, khôngselfevents; không coi12 là12pixel hay tự loạiornaments/dòxuyên đểcứuNONE.
--Đã giữ đủ120465rawJSONchars/25finitechunks trongreport, khôngtruncate/rerun. C branchSTOP, khôngthêmorigin/aim/patch/FOV, khôngCwriter. Chưa chứngminh bấtkhảthi mọiC; phươngphánlayout/requirementkhác cầnPREriêng.
--Root đang gửiPRE37 riêng cho read-only audit cầu/cửa state→mesh/collider/occluder vàCS6trigger, chưaauditdispatch hoặc runtimewrite. Không dùngsửanarrationđểchebug, khôngđổischema/doorIDs trongaudit.
-
-
-### PRE37 BLOCKED — chưa giao audit;37b làm rõ định danh
-
--Claude37 Exit0/BLOCKED/sourceChanges[] vì cách trình bày tên/hash và71/49 dính chữ, thiếu output path/severity refs. Root xác minh hash thực64hex, không source drift;37b tách manifestpath/hash codeblock, định nghĩa49source+10e2e+12root=71 và đính71literalpaths, exactoutput37-state-audit-result.md, severity Mục1/Gate2, PRE35report summary. Chưa02dispatch; đang review v2, không tự duyệt.
-
-
-### PRE37b PASS — giao02 kiểm toán state chỉ đọc
-
--Claude37b PASS/Exit0/is_errorfalse/end_turn/sourceChanges[]. Proposal SHA95e1ac7361efec95065febe8af090e5419259528693fecb2b50ce4d2cabaab98; promptSHAe26d3a8a6bf429a7846c72547c1c974caba976672c498317ad5836dd6518ca5d. V2 làm rõ manifestpath/hash64hex,71literalpaths/49src+10e2e+12root,exactoutput37-state-audit-result.md vàseverityrefs.
--Rootfreshguard2026-12-01T17:35:28.821612+00:00:71refs49sourcepathsets/hash khớpfreeze8,actual47TS+2nonTS;26QA33artifacthash giữ.03/05/07FINALSTOPWRITE. GhiPASStrướcgiao02read-only; khôngcode/test/app/browser/grid/schemachange,02chỉtrảtext,00exclusiveghi báo cáo kếtquả. Ràcallchainbridge/ponddoors/CS6trigger/load/retry/replay,NOTPROVENnếuthiếustaticevidence. Mọi implementation đợiPREriêng vàthứtựlease.
-
-
-### PRE37b audit xong — xác nhận functional gaps, chưa sourcewrite
-
--02 FINALSTOPWRITE; guards17:38:31.8904156Z→17:45:46.8516820Z71refs49source/47TS+2other/10e2e12root khôngdrift. Commandsreadonly/finalguardExit0,khôngtest/build/game/browser/geometry. Rootexclusivearchive/readback37-state-audit-result.md SHA45d5381d02925dddbf02fd710084ec8426f3f65e3d9a8419184b29fa8cefd83d; đây root tổnghợphandoff,khôngrawstdoutgiả.
--LeverE chỉcueâmthanh/cầufixed;hai pondIDs cóstate/graphnhưng thiếuDoorRuntime/target/update;CS6narrationđãmởkhôngstateaware. Graphmain→inner nominalcắtpartitionngoàikhe,porchnodesaufrontplane. KhôngP0runtimeproof; không mởtraversalchỉbằngthêmdoorwiring.
--Speccấm cinematic tựhạcầu vàCS6khôngđòiđãhạcầutrướcphim;khôngtựsuybridgeauthoritytừseen/completedpond/checkpoint/thaytrigger. Rear-door thứ3/receipt/checkpointrestorelàdependenciesriêng. Rootchưagiaoimplementation;mọnguồn/tests/configfreeze8giữ.
-
-
-### Chuẩn bị phần tiếp theo — outline01/09 và PRE38 đang review
-
--Theo ngoại lệ debate cốttruyện trướcClaude củaAGENTS,00giao01 chỉdànýsemantic CS6state-aware (chưaprose/specchi tiết),09đọcbối cảnh/chờROUND1, tốiđa2vòng→READY_FOR_CLAUDE. Khôngcode/specwrite;narrationkhôngthaymissingmechanic/khôngépbridgeopen vàoCS6trigger.
--Độclập,PRE38 chỉ3framegeometryinputs+5edge15rays+8floorqueries,khôngcameraC/newdoor/graphwrite, đangClaudeCLIreview. Chưa07dispatch.
-
-
-### PRE38 PASS — trước giao07 preflight cửa/graph
-
--Claude38 PASS/Exit0/is_errorfalse/end_turn/sourceChanges[]. Proposal SHA00d6b8052c13b4aac035e767b941e3536777f15b61197fe96eb136c5c4fad954,prompt29273120bc923db109aef723c33f4f58b7de85138190d6986978dfb503342bb0. Nonblockingđãlàmrõ38-execution-clarifications.md:3bộkhungkhôngrenderframes,jambside,constantslàassumptions,finitechunkprotocol/checklist21mesh/15graphpoint-rays/8floordownqueries. Khôngthaymath/scope/threshold.
--Rootfreshguard2026-12-01T18:03:05.399834+00:0071paths49source/hashmatchfreeze8. GhiPASStrướcgiao07; chỉnativeRAMinputs+reportmới spatial-audit-cam02-pond-door-preflight.md,khôngnewdoor/graph/cameraCwrite/actor/AI.
--09ROUND1/2READY_FOR_CLAUDEchooutline39v1SHAac033b0c2a0fd3fde6594256e02bf87ca75e30ae281afff849ea406a3d0b2a1c;khôngblocker,kèmtemporalqueue/replaycasemusttest. RootchưaClaude39,chưaprosechi tiết/code.
-
-
-### PRE39 outline PASS — trước giao01 viết candidate prose
-
--01 outline39v1 được09ROUND1/2READY_FOR_CLAUDE, khôngblocker;39-round1-critic09.md lưu temporaltests. Claude39 PASS/Exit0/is_errorfalse/end_turn/sourceChanges[] chođúngoutlineSHAac033b0c2a0fd3fde6594256e02bf87ca75e30ae281afff849ea406a3d0b2a1c,prompt300fbc48fcf65aae11866498549281b783fdf0395ecb9e06b2a161c5bdf846bc.
--Rootfresh71hashmatchfreeze8. GhiPASStrướctựgiao01 exclusivecandidateproposal docs/superpowers/specs/2026-12-02-cs6-state-aware-cues-proposal.md,khôngcanonicalruntime/content/speckhác. GiữA-L/A-R/Bneutral/Cspoilerguards,3×5s,CPS+tokensđếmthô,chépnguyêntemporaltests09. Candidateprosephảiqua09+ClaudePREtext riêng trướccontentwrite;outlinePASSkhôngthaytext/code/Gate.
-
-
-### PRE40 PASS vàG0 — mở controlledwrite4paths02
-
--Claude40 PASS/Exit0/is_errorfalse/end_turn/sourceChanges[], proposalSHA12bacc1624b2a277cad7851afa4accdd96c54db22546a95a100aaaa352bc6bbd,prompt5794da1e1f327f73a41be6c17e4a5e8f4a802ae752590fcf9f7ebe55560389fd. Nonblockcảnhbáođộdàihashđãkiểmthực:manifestvà71hashđềulà64hex,4baselineproposalđượcsinhactualSHA/readbackmatching; khôngtáihiệnthiếu/thừahex.
--G02026-12-01T18:16:42.999284+00:00:07PRE38FINALSTOPWRITE/report37516395accb370ea0614c2d460f36b5c9e2bd7e1b286509afcda8fed013d787;01candidateFINALSTOPWRITE/hash9db3a0e1945d751d4976585aa1a09887a6b4bb85ec715d76b5e1aaa0df393bc3;09ROUND2READY/FInal,chưaproductionClaude. Mọijobreadguardfreeze8đãxong;rootfreshactual71paths49source/hashmatch,4snapshots40-before-*exclusive/readback.
--00ghiPASS/G0trướcgiao02freshworkerđộcquyềncontracts.ts/corestate.ts/state.test.ts/ghost.test.ts. ChỉappendrearID+bridgeReleasedcanonical/legacystrictnormalization/tests; khôngmain/world/graph/UI/content/E2E. Owner02cũSTOPWRITE,khôngwritersongfile. PhầnkhácSTOPWRITE,browserchưacho phép. Fullchecksnewowneractualsauwrite;325baselinekhônggọifreshcho40.
--09ROUND2/2READY_FOR_CLAUDEđúngprosecandidate9db3…bc3,khôngyêucầusửacâuchữ,khôngtăngdebatevòng3;41textPREriêngsẽguardartifactsvàcontrolled4sourcepaths,chưacho01runtimewrite.
-
-
-### PRE40 sourceSTOPWRITE —358fresh/actualpostcontractsnapshot
-
--Owner02FINALSTOPWRITE18:22:42.678859Z,RED28assertfail/37pass65→GREEN82/82;fullfresh358/15files36.23s/type/UI/build44/diffExit0. Rawhistorynotes40-owner02-handoff.md;khôngroottestrepeat.
--Rootđọcđủexact195+/3−,4hashđúngowner,67others/snapshots/pathsets71/49giữ;CRLFpreservedkhôngbịnormalize. Exclusive40-state-contract-after-manifest.jsonactual71hash/readback/rehashlúc2026-12-01T18:28:18.528585+00:00,SHA195fe326a2971a5fc19d7ff134b9c2354f43c6c524d4abf20cbaf9d45fc3a4c2. ĐâypostcontractSTOPWRITEkhôngGOQA;SELFvẫnref34nênkhôngbrowsertrênsnapshotmới.
--Contract/saveDONEtrongscopecode,chưaE/geometry/ponddoors/graph/CS6/Gate. Chờpeerreadonly0findingsbeforepartkế.41puretextClaudePASSđúng9db3…bc3,stableartifacts/unexpectedSourceChanges[],chưaruntime01contentwrite.
+- **B02-CORE v3 OVERALL PASS** thực tế CLIExit0/is_error=false, sau Root đọc actual review; source/tests chưa được tạo. Evidence `mgl-opening-runtime-01/02-core-v3-pre-*`. Implementation phải test tách tick>=5000 versus ready>5000 tại5000/5000.001, preparing age30000/30000.001 ưu tiên budget, requestacceptedage5000→sametimetickexpired. Scope2newpurefiles unused, khôngactivation/media/Gate.
+- **UI v2 A optionaltypes PASS, B UI/mask BLOCKED** thực tếCLIExit0: cầnexactSkiphook, installationflag củadelegatedclicklistener (khôngDOMintrospection), focus-entrylatchversuslivecheck. Root giữsourceSTOP, sẽ04clarify/PRElạiB; A chỉ cóthểappendđúng6optionaltypes đãPASS sauQAfreeze. Evidence `mgl-opening-ui-01/01-v2-pre-*`.
+- **Freeze8 PCM six recipes Exit0**/12.224s on42ca:44.1/48bed60s+controls8s+near23s, samepublicprewarm nonbed ở0 hai rates; noDSPreplacement. Bedsteady−35.502/−35.483dBFS, worstsamplepeak−6.181dBFS, silencewindows0,0pageerrors/nonfinite;44metadata giữ. Reconstructed FIR check/contrast/audition/live/fileGate vẫn mở.05 được giaoexactONElegacy10regressionnewhash, khôngsửaassertions/timeouts/config/source/ảnh.
+
+- **05 native regression new AudioPilot42ca PASS10/10**, actualExit0/0fail/skip/onerun26.073s; reportSHAc1c2483b7e7b06cecd4111de436d2be1a5aaa71f072cec5845531a7b6c6f5973. Root đọc đầy đủ report/rawsummary, verify44metadata, archivedevidence.05STOP đượcnhận; khôngopening/audioquality/fileWindows/Gate/VISPASS.
+- **00 kết thúc Freeze8 cho LIMITED_THAW_OPENING_TYPES_A02**, chỉ02contracts.ts:3texttypes đúngCS-DATAv4A-PASS +6optionalUImembers đúngUIv2A-PASS, haiapprovalriêngđãRootđọc/ledger. KhôngGameWorld/GameAudio/core/main/UIactivation.43unrelatedmetadata giữ, inventory31; fullprojecttypecheck/tests/UI/diff rồiSTOP để01producerconsumehashmới.03/06read-only đượcbáo authorizedcontractsdelta.
+
+- **A02 types owner STOP**:3types/8IDs+6optionalUImembers exactonlycontracts diff, newSHA8e00d8ee5fa4f313c44b100f7d2b9a0bf6e58b089b9c108455905f476750670b; typecheck+290/290/UI/diff actual0. Rootreadfullhandoff/source, verify43unrelatedmetadata/inventory31, archive05-types-a02-handoff. Baseline 16ce64855fa9ee4411d2ed8450e5727485278139e1b05645ac1fc08f8bec8288. NoGameWorld/GameAudio/main.
+- **UI v3 B OVERALL PASS**, CLIExit0/is_errorfalse, threeclarificationsresolved; actualresponse `mgl-opening-ui-01/03-v3-pre-*`, Rootđọcall.04implementationchưabắtđầu, chờproducerphase/typesfinalguard vàlease.
+- **LIMITED_THAW_CUTSCENE_TEXT_B01**, sole01twoNEWcontentfiles afterA02handoff. ExactV4+B01PREPASS+04-implementation-clarifications unchanged.44existingfilesmetadata remainbaseline,expectedinventory31→33; no currentmain/UI/world/audio/save/campaignactivation. 06/05readonlyđượcbáoauthorizednewpaths/contractdelta. Fulltypecheck/tests/UI/diff thenSTOP.
+
+- **B01 producer owner STOP**,119focusedPASS; initialtestTS2367Exit1 retained, Object.isassertionfix→finaltypecheck0/full409/409(14files)/UI/diff0. Root đọc fullhandoff+allproductionproducer65lines, verify44baseline unchanged+2newexacthash/inventory33; archive06-producer-b01-handoff. BaselineUI d829cdf21549d68b60d3b193085fb30fdda83e9b568442f57bd911e9e4a97d3c. Chưaactivation/futurecatalogexport/Gate.
+- **LIMITED_THAW_OPENING_UI_B04**, exact5UI/maskfiles sau01STOP/02typehandoff; UIv2A+v3BactualPASS đãRootread/ledger, Rootv3clarificationsbắtbuộc.04candidateđượcchuyểnsangapplysauGO,42/46 existing unrelated metadata stable; four existing files may change and one test is new; inventory33→34. No main/geometry/contact/audio/world changes.
+- **Voice B0 OVERALL PASS** actualCLIExit0/is_errorfalse candidate-only. Root đọc fullproposal/review và primarySDKhelpers; ghi02-implementation-clarifications trướcGO đểchốt modulemonkeypatch/optionaldenoiserdenylog/flatstaging. Đâypermissionbootstrap+synthesis4scratchcandidates theoexactpins/bounds, khôngproductionVO/natural/child/finalPASS. Networkdeny, checksum,unknownlookupaudit,4calls/noretry/2threads/timebound giữ.
+
+- **B04 UI/mask owner STOP**:9mask/418full(15files)/typecheck/UI/diff0. Firstcheckerregexfailure preserved, two regexfixes only .mjs thenchecker0; TypeScriptsources unchangedaftergreen. Root đọc fullhandoff/productionpatch+targetedmask/checker, verify42unrelatedmetadata;47files/inventory34. Archived04-implementation.
+- **SOURCE FREEZE9 ACTIVE for realDOM componentQA** manifestSHA a8085606b8b8171dfc73766dec3dd2277d7d0c42a6654564de7b27c6965dadd7; allproductionSTOP,02onlycorecandidate/tmp,06onlyvoiceB0scratch.05methodPREactualOVERALLPASSCLI0 withR13entrylatchpositivecase; Rootđọcreview, wrote02-r13-implementation-clarification beforeharnessGO. No main/native/media/visualGateclaims.
+- **D03 v2 OVERALLPASS** actualCLIExit0/is_errorfalse afterconcretefactoryconsumer+Box3primaryevidence. Rootđọcall; requirefiniteNONEMPTYbbox/readiness andverifyVitestspyperleafdisposecases duringimplementation. A02oneGameWorldmethodunchangedPASS butnotyetwritten; sourceworldSTOPuntil02typehandoffafterDOMQA.
+
+- **AudioPilot evidence archived07-pilot-pcm**: sixnewhashrecipes+FIRExit0/1.716s+QA05contrast40near/4controlreadfull. Worstpeakestimate−6.18dBFS;32samevariantpairimprove,8variantconfounded,footstep≈+9.35/+9.39,togglecontrol≈+1.57/+.77,interactreachdefaultstill−8.38/−6.88 proxy. No newgain/contrastPASS/audition/spatial/file/Gate. LargeWAV/f32remain/tmp and indexedhash.
+- **D03 implementation notes resolved before source**: finite/nonemptypositivepanelbbox readiness; actualtestspy mustwork/elselocalVitestwrapper withinownedtestfile, no debugAPI/corelease. Notes04-implementation-clarifications.md. No worldwriteyet.

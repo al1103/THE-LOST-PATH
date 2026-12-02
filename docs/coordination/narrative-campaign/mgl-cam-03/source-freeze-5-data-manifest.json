@@ -1,0 +1,280 @@
+{
+  "freeze": 5,
+  "status": "ACTIVE_CAM03A_DATA_SOURCE_FREEZE",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "createdUTC": "2026-11-30T11:29:56.642331+00:00",
+  "purpose": "CAM03A unused pure foundation independent DATA review and build; not native campaign/cutscene/torch acceptance",
+  "files": {
+    "index.html": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+    "package-lock.json": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+    "package.json": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+    "playwright.ma-giau-lac.config.ts": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+    "src/ma-giau-lac/audio/audio.test.ts": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+    "src/ma-giau-lac/audio/index.ts": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+    "src/ma-giau-lac/content/narrative.test.ts": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+    "src/ma-giau-lac/content/narrative.ts": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+    "src/ma-giau-lac/core/player.test.ts": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+    "src/ma-giau-lac/core/progression.test.ts": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+    "src/ma-giau-lac/core/progression.ts": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+    "src/ma-giau-lac/core/state.test.ts": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+    "src/ma-giau-lac/core/state.ts": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+    "src/ma-giau-lac/flashlight/composition.test.ts": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/main.ts": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+    "src/ma-giau-lac/ui/check-ui.mjs": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+    "src/ma-giau-lac/ui/index.ts": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+    "src/ma-giau-lac/ui/style.css": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+    "src/ma-giau-lac/world/doors.test.ts": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+    "src/ma-giau-lac/world/doors.ts": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+    "src/ma-giau-lac/world/index.ts": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+    "src/ma-giau-lac/world/world.test.ts": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+    "tests/e2e/ma-giau-lac/doors.spec.ts": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+    "tests/e2e/ma-giau-lac/rendering.spec.ts": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+    "tests/e2e/ma-giau-lac/test-support.ts": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+    "tests/e2e/ma-giau-lac/ui.spec.ts": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+    "tsconfig.ma-giau-lac.json": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+    "vite.config.ts": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+    "vitest.ma-giau-lac.config.ts": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+    "src/ma-giau-lac/core/door-input.ts": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+    "src/ma-giau-lac/core/door-input.test.ts": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+    "src/ma-giau-lac/contracts.ts": "fc543ed9ddb333fe1b3ff6ee55959ee470808b9b83305a0d5bcc72f937ce6e1f",
+    "src/ma-giau-lac/core/campaign-progress.ts": "4373be8e753f13134384d1a836f2ca3b47840ff4de4f1e32bb9321de275e4178",
+    "src/ma-giau-lac/core/campaign-progress.test.ts": "881e082235ef0d1c18d2b74854d8fed88f376a66fc16705ad5e99fb23cb7d3a1",
+    "src/ma-giau-lac/core/campaign-intros.ts": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+    "src/ma-giau-lac/core/campaign-intros.test.ts": "d3e6a8bea773030233fb3646e84d97f3b104cfe49b37cdf313e0fe48d70d25bd",
+    "src/ma-giau-lac/core/campaign-save.ts": "18fed1091342934f4c0c32335646fc6346a03bed93ff3dea5a429550e4441b33",
+    "src/ma-giau-lac/core/campaign-save.test.ts": "997c9f5bbfbe5b427733c79737da1e8e00943f8fcaa3c99838078705485f1395"
+  },
+  "fileMetadata": {
+    "index.html": {
+      "mtimeNS": 1796032411739111223,
+      "size": 932
+    },
+    "package-lock.json": {
+      "mtimeNS": 1796032411739459802,
+      "size": 178502
+    },
+    "package.json": {
+      "mtimeNS": 1796032411740097754,
+      "size": 2090
+    },
+    "playwright.ma-giau-lac.config.ts": {
+      "mtimeNS": 1796032411740513582,
+      "size": 470
+    },
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "mtimeNS": 1796032411741191950,
+      "size": 7555
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "mtimeNS": 1796032411741719903,
+      "size": 11832
+    },
+    "src/ma-giau-lac/content/narrative.test.ts": {
+      "mtimeNS": 1796032411742400479,
+      "size": 8896
+    },
+    "src/ma-giau-lac/content/narrative.ts": {
+      "mtimeNS": 1796032411742877224,
+      "size": 4113
+    },
+    "src/ma-giau-lac/core/player.test.ts": {
+      "mtimeNS": 1796032411745532112,
+      "size": 2711
+    },
+    "src/ma-giau-lac/core/player.ts": {
+      "mtimeNS": 1796032411746302645,
+      "size": 8531
+    },
+    "src/ma-giau-lac/core/progression.test.ts": {
+      "mtimeNS": 1796032411746959888,
+      "size": 5101
+    },
+    "src/ma-giau-lac/core/progression.ts": {
+      "mtimeNS": 1796032411747486341,
+      "size": 945
+    },
+    "src/ma-giau-lac/core/state.test.ts": {
+      "mtimeNS": 1796032411747784712,
+      "size": 8966
+    },
+    "src/ma-giau-lac/core/state.ts": {
+      "mtimeNS": 1796032411748101709,
+      "size": 4943
+    },
+    "src/ma-giau-lac/flashlight/composition.test.ts": {
+      "mtimeNS": 1796032411748423039,
+      "size": 3935
+    },
+    "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+      "mtimeNS": 1796032411748619203,
+      "size": 8993
+    },
+    "src/ma-giau-lac/flashlight/geometry.ts": {
+      "mtimeNS": 1796032411748738660,
+      "size": 8623
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "mtimeNS": 1796032411748856826,
+      "size": 18601
+    },
+    "src/ma-giau-lac/main.ts": {
+      "mtimeNS": 1796032411748986533,
+      "size": 19573
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "mtimeNS": 1796032411749103907,
+      "size": 2796
+    },
+    "src/ma-giau-lac/ui/index.ts": {
+      "mtimeNS": 1796032411749205947,
+      "size": 10119
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "mtimeNS": 1796032411749310029,
+      "size": 10024
+    },
+    "src/ma-giau-lac/world/doors.test.ts": {
+      "mtimeNS": 1796033166369374541,
+      "size": 8523
+    },
+    "src/ma-giau-lac/world/doors.ts": {
+      "mtimeNS": 1796033166369195793,
+      "size": 4951
+    },
+    "src/ma-giau-lac/world/index.ts": {
+      "mtimeNS": 1796032411749693275,
+      "size": 58725
+    },
+    "src/ma-giau-lac/world/world.test.ts": {
+      "mtimeNS": 1796032411749951814,
+      "size": 48065
+    },
+    "tests/e2e/ma-giau-lac/doors.spec.ts": {
+      "mtimeNS": 1796035697896885092,
+      "size": 2581
+    },
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+      "mtimeNS": 1796032411750133020,
+      "size": 3230
+    },
+    "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+      "mtimeNS": 1796032411750219144,
+      "size": 2596
+    },
+    "tests/e2e/ma-giau-lac/test-support.ts": {
+      "mtimeNS": 1796032411750489183,
+      "size": 3643
+    },
+    "tests/e2e/ma-giau-lac/ui.spec.ts": {
+      "mtimeNS": 1796035697897151756,
+      "size": 4334
+    },
+    "tsconfig.ma-giau-lac.json": {
+      "mtimeNS": 1796032411750702389,
+      "size": 142
+    },
+    "vite.config.ts": {
+      "mtimeNS": 1796032411750794847,
+      "size": 182
+    },
+    "vitest.ma-giau-lac.config.ts": {
+      "mtimeNS": 1796032411750863679,
+      "size": 192
+    },
+    "src/ma-giau-lac/core/door-input.ts": {
+      "mtimeNS": 1796032411751178634,
+      "size": 2237
+    },
+    "src/ma-giau-lac/core/door-input.test.ts": {
+      "mtimeNS": 1796032411751294591,
+      "size": 9782
+    },
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": {
+      "mtimeNS": 1796035697897450002,
+      "size": 2414
+    },
+    "src/ma-giau-lac/contracts.ts": {
+      "mtimeNS": 1796037133343550075,
+      "size": 8588
+    },
+    "src/ma-giau-lac/core/campaign-progress.ts": {
+      "mtimeNS": 1796037425787629089,
+      "size": 10964
+    },
+    "src/ma-giau-lac/core/campaign-progress.test.ts": {
+      "mtimeNS": 1796037425804880426,
+      "size": 10839
+    },
+    "src/ma-giau-lac/core/campaign-intros.ts": {
+      "mtimeNS": 1796037265348024643,
+      "size": 2924
+    },
+    "src/ma-giau-lac/core/campaign-intros.test.ts": {
+      "mtimeNS": 1796037464661861075,
+      "size": 6330
+    },
+    "src/ma-giau-lac/core/campaign-save.ts": {
+      "mtimeNS": 1796037807356486358,
+      "size": 7497
+    },
+    "src/ma-giau-lac/core/campaign-save.test.ts": {
+      "mtimeNS": 1796037773410730143,
+      "size": 13269
+    }
+  },
+  "runtimeInventory": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/content/narrative.test.ts",
+    "src/ma-giau-lac/content/narrative.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts",
+    "src/ma-giau-lac/core/door-input.test.ts",
+    "src/ma-giau-lac/core/door-input.ts",
+    "src/ma-giau-lac/core/player.test.ts",
+    "src/ma-giau-lac/core/player.ts",
+    "src/ma-giau-lac/core/progression.test.ts",
+    "src/ma-giau-lac/core/progression.ts",
+    "src/ma-giau-lac/core/state.test.ts",
+    "src/ma-giau-lac/core/state.ts",
+    "src/ma-giau-lac/flashlight/composition.test.ts",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "src/ma-giau-lac/flashlight/geometry.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/check-ui.mjs",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/ma-giau-lac/ui/style.css",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/doors.ts",
+    "src/ma-giau-lac/world/index.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "qaConfig": "/tmp/mgl-isolated-qa.config.ts",
+  "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "knownOpenP1": [
+    "torch contact/visual still open; no Gate2 PASS"
+  ],
+  "ownerChecks": {
+    "typecheckExit": 0,
+    "unitExit": 0,
+    "testFiles": 13,
+    "tests": 212,
+    "UIExit": 0,
+    "diffExit": 0,
+    "independentOwnerProbeExit": 0,
+    "independentOwnerCombinations": 23040
+  },
+  "handoffSHA256": "df0714b846655c1edc4c481c85a0bcafa07a6baf8033b79ebce12bb98566cdbe"
+}

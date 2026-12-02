@@ -1,0 +1,158 @@
+{
+  "status": "PARTIAL_ONLY; NOT_CANDIDATE_PASS; NOT_SAFE",
+  "rawEndpoint": {
+    "seed": "geometry-down--75-20-(-0.25, -0.97)",
+    "evaluation": 7990,
+    "score": 0.39967467738202195,
+    "area": 0.39967467738202195,
+    "counts": [
+      16,
+      209,
+      171,
+      126,
+      100
+    ],
+    "fingerBboxPixels": [
+      79783.7767746409,
+      67040.01025417692,
+      38572.99261518836,
+      16362.477695991107
+    ],
+    "headMax": 0.9398820090028014,
+    "minHeadDepth": 0.10456169836104294,
+    "bodyMinimumWall": 0.0020129458543026724,
+    "bodyMinimumFloor": 0.18849478828324379,
+    "lensMinimumSolid": 0.06951132960114809,
+    "forearmEndDeltaYBodyWorld": -0.42239128909004164,
+    "forearmCenterlineMinXBodyWorld": 0.06289695383221541,
+    "movedForearmMinCameraDepth": 0.10764634979294621,
+    "alphaDeg": -63.23957194599296,
+    "betaDeg": 5.949899166584386,
+    "rotationMatrix": [
+      [
+        -0.38623737125268714,
+        -0.8438065444548426,
+        0.37257376260680447
+      ],
+      [
+        -0.2446360753737253,
+        -0.29574457643291313,
+        -0.9234112497345143
+      ],
+      [
+        0.8893671253613745,
+        -0.4478009167539681,
+        -0.09219791364640995
+      ]
+    ],
+    "translation": [
+      0.14574579038001234,
+      -0.11249896256858075,
+      -0.17763748233708418
+    ],
+    "x": [
+      0.40462203141669184,
+      1.3853687126917265,
+      -0.45618998707235114,
+      0.03586888974450807,
+      -0.023057846982137267,
+      -0.07083344633914956,
+      0.2052581909863325,
+      -0.2452205197803018
+    ],
+    "violations": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "physical": true,
+    "projection": true,
+    "anatomyGuards": true,
+    "scope": "PhaseA only; body/world axes equal camera axes at pitch0/yaw0. Not torso/triangle-selfintersection proof."
+  },
+  "independentRecord": {
+    "candidateIndex": 4,
+    "rawEvaluation": 7990,
+    "coverage": 0.3996746773820219,
+    "counts": [
+      16,
+      209,
+      171,
+      126,
+      100
+    ],
+    "fingerBboxPixels": [
+      79783.77677464084,
+      67040.01025417694,
+      38572.99261518839,
+      16362.477695991092
+    ],
+    "headMax": 0.9398820090028013,
+    "headFail": 0,
+    "bodyMargin": 0.0020129458543026724,
+    "fullHullMargin": 0.0020129458543026724,
+    "lensMargin": 0.06951132960114809,
+    "hullVertexCount": 170,
+    "metricsPass": true,
+    "joint": {
+      "closedEdgeIncidences": true,
+      "bridgeEdgeRatioMin": 0.22243010692630455,
+      "bridgeEdgeRatioMax": 2.093466134367059,
+      "bridgeTriangleAreaMin": 1.2343629015477476e-05,
+      "boneLengthDelta": 0,
+      "self": {
+        "broadPairs": 275,
+        "tested": 275,
+        "newCross": 0,
+        "existingChanged": 0,
+        "examples": [],
+        "passed": true,
+        "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+      }
+    },
+    "verdict": "PARTIAL_GEOMETRY_ONLY; TORSO_AND_VISUAL_UNPROVEN",
+    "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+  },
+  "postprocessedLensCenter": {
+    "cameraLocal": [
+      0.07644707053514671,
+      0.059255529882038915,
+      -0.16048867039885192
+    ],
+    "ndcXY": [
+      0.4413763392568412,
+      0.547390264704191
+    ],
+    "depth": 0.16048867039885192,
+    "fullHeadLimitPass": true
+  },
+  "unresolved": [
+    "joint bridge edge compression/stretch and natural skin shape",
+    "self solid containment not proven by surface-only triangle intersection test",
+    "torso/shoulder geometry absent",
+    "no gameplay visual proof",
+    "no runtime/performance/world/door/pitch coverage"
+  ],
+  "sourceManifest": {
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "src/ma-giau-lac/contracts.ts": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+  }
+}

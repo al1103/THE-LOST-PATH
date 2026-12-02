@@ -1,0 +1,15 @@
+{
+  "startUTC": "2026-12-01T09:45:48.057091+00:00",
+  "endUTC": "2026-12-01T09:45:48.070335+00:00",
+  "changedPaths": [
+    "src/ma-giau-lac/content/cutscene-text.ts",
+    "src/ma-giau-lac/content/cutscene-text.test.ts"
+  ],
+  "newHashes": {
+    "src/ma-giau-lac/content/cutscene-text.ts": "20ff9ee6547c02dda430121d71c00e4bbf88216fa390724e4c5d1557fd7740e5",
+    "src/ma-giau-lac/content/cutscene-text.test.ts": "727fa23682c8b0d32050988f036a960a88698c3b5ff2567478dbc9397fc2c5c5"
+  },
+  "existing44MetadataUnchanged": true,
+  "runtimeInventoryCount": 33,
+  "typesHash": "8e00d8ee5fa4f313c44b100f7d2b9a0bf6e58b089b9c108455905f476750670b"
+}

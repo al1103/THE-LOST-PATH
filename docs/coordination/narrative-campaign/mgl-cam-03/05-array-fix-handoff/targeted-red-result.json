@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "-t",
+    "DATA-B1-01"
+  ],
+  "exitCode": 1,
+  "startUTC": "2026-12-01T06:48:36.350134+00:00",
+  "endUTC": "2026-12-01T06:48:37.236768+00:00",
+  "sourceRuntimeStillBaseline": true
+}

@@ -1,0 +1,7 @@
+{
+  "proposalSHA256": "00c0d2b968e3f9f938f69ddc57ab90cd234ec973de2cae438fcc51a738a50b7a",
+  "promptSHA256": "7f3f2d48d66652dd219a2145af2fe7b9f54b23e6b3373072c5aa5d0e25641285",
+  "scopeUnchanged": true,
+  "previousAttempt": "02-v4-pre-retry-result.json",
+  "previousConclusion": "No technical verdict; requested straightforward review"
+}

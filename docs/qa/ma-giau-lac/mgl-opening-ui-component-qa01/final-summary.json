@@ -1,0 +1,18 @@
+{
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/report.md",
+  "reportSHA256": "e3def13bd9fb7167a1f65ea860ba1b1d10198eb25f539a2af59daf9b2db72d93",
+  "harnessSHA256": "ccafa66f7b4b1ffe1aeb0549c3a48eb01aea715a7890d9f64bec52e15bf725a3",
+  "actualNodeExitCode": 1,
+  "runCount": 1,
+  "reruns": 0,
+  "passed": 0,
+  "failed": 1,
+  "notRun": 57,
+  "firstFailure": "R01",
+  "failureKind": "Vite HMR WebSocket Chrome ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS; no UI assertion failure observed before fault check",
+  "source47MetadataBeforeAfterFinalMatched": true,
+  "runtimeInventory34Matched": true,
+  "browserClosed": true,
+  "noSourceTestConfigChanges": true,
+  "status": "BLOCKED / STOPRUN / STOPWRITE; no component true-path/main/native/Gate/VIS PASS"
+}

@@ -1,0 +1,7 @@
+{
+  "command": [
+    "node",
+    "/tmp/mgl-cam03b-data08-recheck/hook-edge-recheck.mjs"
+  ],
+  "exitCode": 0
+}

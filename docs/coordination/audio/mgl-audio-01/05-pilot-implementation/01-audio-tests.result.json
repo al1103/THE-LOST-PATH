@@ -1,0 +1,16 @@
+{
+  "stage": "01-audio-tests",
+  "command": [
+    "npm",
+    "run",
+    "test:ma-giau-lac",
+    "--",
+    "src/ma-giau-lac/audio/audio.test.ts"
+  ],
+  "startUTC": "2026-12-01T09:20:06.098161+00:00",
+  "endUTC": "2026-12-01T09:20:06.828669+00:00",
+  "durationSeconds": 0.7302475000033155,
+  "exitCode": 0,
+  "stdout": "01-audio-tests.stdout.log",
+  "stderr": "01-audio-tests.stderr.log"
+}

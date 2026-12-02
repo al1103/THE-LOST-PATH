@@ -1,0 +1,34 @@
+{
+  "status": "STOPWRITE_STOPRUN_READY_FOR_08_RECHECK",
+  "unrelatedCompared": 40,
+  "unrelatedHashMtimeSizeChanged": [],
+  "runtimeInventoryBefore": 31,
+  "runtimeInventoryAfter": 31,
+  "runtimeInventoryExact": true,
+  "legacyContractsPrefixExact": true,
+  "runtimeExactlyApprovedCandidate": {
+    "src/ma-giau-lac/core/campaign-progress.ts": true,
+    "src/ma-giau-lac/core/campaign-save.ts": true
+  },
+  "testsExactlyApprovedPlusRoutineHarnessDelta": {
+    "src/ma-giau-lac/core/campaign-progress.test.ts": true,
+    "src/ma-giau-lac/core/campaign-save.test.ts": true
+  },
+  "actualFinalPatchSHA256": "7f3a92434f0674725d03ae5f6f3969a974d92b097bf20b5de77ad8af504ee73e",
+  "consumerFiles": [
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts"
+  ],
+  "consumerHits": 249,
+  "hashes": {
+    "src/ma-giau-lac/core/campaign-progress.test.ts": "bba52d685c7f5e215e25875f6561abdc2024b7061dd336605da2bc3970c21766",
+    "src/ma-giau-lac/core/campaign-progress.ts": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+    "src/ma-giau-lac/core/campaign-save.test.ts": "ca272c427881c899ac51d6825ab6ecf51119f3d71f046992d2aa5453dc7261c1",
+    "src/ma-giau-lac/core/campaign-save.ts": "e5397d2f22690a8b96be30061ec903c82bd82325ff1f52e49d3abe61b06c3d7b"
+  }
+}

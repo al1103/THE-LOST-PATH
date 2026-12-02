@@ -1,0 +1,13 @@
+{
+  "stage": "03-all-unit-tests",
+  "command": [
+    "npm",
+    "test"
+  ],
+  "startUTC": "2026-12-01T09:20:07.146107+00:00",
+  "endUTC": "2026-12-01T09:20:11.804056+00:00",
+  "durationSeconds": 4.658040540991351,
+  "exitCode": 0,
+  "stdout": "03-all-unit-tests.stdout.log",
+  "stderr": "03-all-unit-tests.stderr.log"
+}

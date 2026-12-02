@@ -1,0 +1,72 @@
+[
+  {
+    "name": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 0,
+    "seconds": 3.061,
+    "tail": "\n> ma-giau-lac@0.1.0 typecheck\n> tsc --noEmit -p tsconfig.ma-giau-lac.json\n\n"
+  },
+  {
+    "name": "unit",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 1,
+    "seconds": 50.59,
+    "tail": "\n> ma-giau-lac@0.1.0 test\n> vitest run --config vitest.ma-giau-lac.config.ts\n\n\n RUN  v5.1.2 /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH\n\n \u276f src/ma-giau-lac/world/world.test.ts (24 tests | 2 failed) 40215ms\n   \u276f MA GI\u1ea4U 1900s thatched-village world (24)\n     \u00d7 spawns behind a clear, walkable bamboo-gate opening facing the mud lane 5145ms\n     \u00d7 creates deterministic opaque periodic concrete maps without repeated halves and disposes each shared map once 11547ms\n\n Test Files  1 failed | 9 passed (10)\n      Tests  2 failed | 172 passed (174)\n   Start at  17:06:45\n   Duration  46.68s (tests 72%, transform 17%, import 10%, worker 1%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  src/ma-giau-lac/world/world.test.ts > MA GI\u1ea4U 1900s thatched-village world > spawns behind a clear, walkable bamboo-gate opening facing the mud lane\nTestTimeoutError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f src/ma-giau-lac/world/world.test.ts:7:3\n      5|\n      6| describe('MA GI\u1ea4U 1900s thatched-village world', () => {\n      7|   it('spawns behind a clear, walkable bamboo-gate opening facing the m\u2026\n       |   ^\n      8|     const world = createWorld();\n      9|     try {\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  src/ma-giau-lac/world/world.test.ts > MA GI\u1ea4U 1900s thatched-village world > creates deterministic opaque periodic concrete maps without repeated halves and disposes each shared map once\nTestTimeoutError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f src/ma-giau-lac/world/world.test.ts:790:3\n    788|   });\n    789|\n    790|   it('creates deterministic opaque periodic concrete maps without repe\u2026\n       |   ^\n    791|     const first = createWorld();\n    792|     const second = createWorld();\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n\n"
+  },
+  {
+    "name": "ui",
+    "command": [
+      "node",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 0,
+    "seconds": 0.164,
+    "tail": "MA GI\u1ea4U \u2014 L\u1ea0C UI contract checks passed (labels, phase actions, snapshot fields, accessibility and offline styling).\n"
+  },
+  {
+    "name": "diff",
+    "command": [
+      "git",
+      "-C",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+      "diff",
+      "--check"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 0,
+    "seconds": 0.052,
+    "tail": ""
+  },
+  {
+    "name": "runtime-production",
+    "command": [
+      "node",
+      "/tmp/mgl-gate03j-isolated/runtime-production-probe.mjs"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 0,
+    "seconds": 22.177,
+    "tail": "efore next world update\",\n    \"menu cannot revive via Q repeat\",\n    \"actual W2.2 reaches Z.44\",\n    \"closed center prompt after 03I\",\n    \"Q gap retains same prompt\",\n    \"center ray through real Q gap stays empty\",\n    \"retry clears transient Q before next world update\",\n    \"retry cannot revive via Q repeat\",\n    \"actual W2.2 reaches Z.44\",\n    \"closed center prompt after 03I\",\n    \"Q gap retains same prompt\",\n    \"center ray through real Q gap stays empty\",\n    \"continue clears transient Q before next world update\",\n    \"continue cannot revive via Q repeat\",\n    \"actual W2.2 reaches Z.44\",\n    \"closed center prompt after 03I\",\n    \"Q gap retains same prompt\",\n    \"center ray through real Q gap stays empty\",\n    \"start clears transient Q before next world update\",\n    \"start cannot revive via Q repeat\",\n    \"actual W2.2 reaches Z.44\",\n    \"closed center prompt after 03I\",\n    \"Q gap retains same prompt\",\n    \"center ray through real Q gap stays empty\",\n    \"stop removes key handlers and animation callback\"\n  ],\n  \"scenarios\": [\n    {\n      \"name\": \"real main Q\u2192E and re-arm sequence\",\n      \"writes\": 3,\n      \"interactCues\": 2\n    },\n    {\n      \"name\": \"fresh dispatch and post-movement cancellation\"\n    },\n    {\n      \"name\": \"reset pause\"\n    },\n    {\n      \"name\": \"reset blur\"\n    },\n    {\n      \"name\": \"reset menu\"\n    },\n    {\n      \"name\": \"reset retry\"\n    },\n    {\n      \"name\": \"reset continue\"\n    },\n    {\n      \"name\": \"reset start\"\n    },\n    {\n      \"name\": \"reset stop\"\n    }\n  ],\n  \"rearmDebug\": {\n    \"angle\": 0,\n    \"pose\": {\n      \"position\": [\n        0,\n        1.6,\n        0.4400000000000053\n      ],\n      \"yaw\": 0,\n      \"pitch\": 0,\n      \"crouching\": false\n    },\n    \"hits\": [\n      {\n        \"name\": \"village-gate-left-door-leaf\",\n        \"distance\": 1.754999999850994\n      },\n      {\n        \"name\": \"village-gate-right-door-leaf\",\n        \"distance\": 1.754999999850994\n      }\n    ],\n    \"actions\": [\n      \"open\"\n    ],\n    \"open\": false\n  },\n  \"exitCode\": 0\n}\n(node:32531) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  },
+  {
+    "name": "threshold-production",
+    "command": [
+      "node",
+      "/tmp/mgl-gate03j-isolated/threshold-production-probe.mjs"
+    ],
+    "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "exitCode": 0,
+    "seconds": 9.464,
+    "tail": "\": 144,\n      \"frames\": 147,\n      \"elapsedSeconds\": 1.0208333333333308,\n      \"angles\": [\n        0,\n        0,\n        0\n      ]\n    }\n  ],\n  \"irregular\": [\n    {\n      \"pattern\": [\n        0.0001,\n        0.006944444444444444,\n        0.016666666666666666,\n        0.05,\n        0.1,\n        0.25,\n        0.5\n      ],\n      \"id\": \"village-gate\",\n      \"updates\": 70,\n      \"completed\": true\n    },\n    {\n      \"pattern\": [\n        0.0001,\n        0.006944444444444444,\n        0.016666666666666666,\n        0.05,\n        0.1,\n        0.25,\n        0.5\n      ],\n      \"id\": \"house-front\",\n      \"updates\": 70,\n      \"completed\": true\n    },\n    {\n      \"pattern\": [\n        2.5\n      ],\n      \"id\": \"village-gate\",\n      \"updates\": 5,\n      \"completed\": true\n    },\n    {\n      \"pattern\": [\n        2.5\n      ],\n      \"id\": \"house-front\",\n      \"updates\": 5,\n      \"completed\": true\n    },\n    {\n      \"pattern\": [\n        0.05,\n        0.05,\n        0.01,\n        0.03\n      ],\n      \"id\": \"village-gate\",\n      \"updates\": 210,\n      \"completed\": true\n    },\n    {\n      \"pattern\": [\n        0.05,\n        0.05,\n        0.01,\n        0.03\n      ],\n      \"id\": \"house-front\",\n      \"updates\": 210,\n      \"completed\": true\n    }\n  ],\n  \"actualDoorFrozenPoses\": [\n    {\n      \"seed\": \"signed-zero\",\n      \"doors\": [\n        \"door-village-gate-left\",\n        \"door-village-gate-right\",\n        \"door-house-front\"\n      ],\n      \"updates\": 36,\n      \"allBitsPreserved\": true\n    },\n    {\n      \"seed\": \"near-closed\",\n      \"doors\": [\n        \"door-village-gate-left\",\n        \"door-village-gate-right\",\n        \"door-house-front\"\n      ],\n      \"updates\": 36,\n      \"allBitsPreserved\": true\n    },\n    {\n      \"seed\": \"near-peek\",\n      \"doors\": [\n        \"door-village-gate-left\",\n        \"door-village-gate-right\",\n        \"door-house-front\"\n      ],\n      \"updates\": 36,\n      \"allBitsPreserved\": true\n    },\n    {\n      \"seed\": \"near-open\",\n      \"doors\": [\n        \"door-village-gate-left\",\n        \"door-village-gate-right\",\n        \"door-house-front\"\n      ],\n      \"updates\": 36,\n      \"allBitsPreserved\": true\n    }\n  ],\n  \"exitCode\": 0\n}\nWebSocket server error: Port 24678 is already in use\n"
+  }
+]

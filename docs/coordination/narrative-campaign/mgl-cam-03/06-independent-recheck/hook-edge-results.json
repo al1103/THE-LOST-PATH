@@ -1,0 +1,704 @@
+{
+  "status": "PASS",
+  "checks": 104,
+  "groups": {
+    "original12": {
+      "passed": 12,
+      "failed": 0
+    },
+    "inherited-getters": {
+      "passed": 8,
+      "failed": 0
+    },
+    "required-own-data": {
+      "passed": 8,
+      "failed": 0
+    },
+    "numeric-own-data": {
+      "passed": 4,
+      "failed": 0
+    },
+    "named-hooks-stripped": {
+      "passed": 4,
+      "failed": 0
+    },
+    "dense-frozen-nonenumerable": {
+      "passed": 12,
+      "failed": 0
+    },
+    "legacy-nonenumerable": {
+      "passed": 1,
+      "failed": 0
+    },
+    "nonplain-arrays": {
+      "passed": 8,
+      "failed": 0
+    },
+    "raw-array-accessor": {
+      "passed": 5,
+      "failed": 0
+    },
+    "raw-unknown-extras": {
+      "passed": 5,
+      "failed": 0
+    },
+    "raw-nonenum-reserved-array": {
+      "passed": 9,
+      "failed": 0
+    },
+    "schema-text-no-fallback": {
+      "passed": 8,
+      "failed": 0
+    },
+    "capabilities-no-hook-authority": {
+      "passed": 4,
+      "failed": 0
+    },
+    "capabilities-own-data": {
+      "passed": 10,
+      "failed": 0
+    },
+    "observation-detached": {
+      "passed": 1,
+      "failed": 0
+    },
+    "observation-own-data": {
+      "passed": 4,
+      "failed": 0
+    },
+    "no-product-IO": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "hookCalls": 0,
+  "io": [],
+  "evidence": [
+    {
+      "group": "original12",
+      "label": "legacy inherited getter=false",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "legacy inherited getter=true",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "restore completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "validator completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "restore clues",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "validator clues",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "restore worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "validator worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "restore providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "validator providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "future receipt own iterator",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "original12",
+      "label": "fake prefix own iterator/every",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "completedMissions/validator",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "completedMissions/restore",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "clues/validator",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "clues/restore",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "worldFacts/validator",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "worldFacts/restore",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "providedIntros/validator",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "inherited-getters",
+      "label": "providedIntros/restore",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "clues",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "checkpoint",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "tutorialProvided",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "resolved",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "required-own-data",
+      "label": "autoplaySuppressedThrough",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "numeric-own-data",
+      "label": "completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "numeric-own-data",
+      "label": "clues",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "numeric-own-data",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "numeric-own-data",
+      "label": "providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "named-hooks-stripped",
+      "label": "completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "named-hooks-stripped",
+      "label": "clues",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "named-hooks-stripped",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "named-hooks-stripped",
+      "label": "providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n0/c0",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n1/c0",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n1/c1",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n2/c1",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n2/c2",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n3/c2",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n4/c2",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n4/c3",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n5/c3",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n6/c3",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n7/c3",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "dense-frozen-nonenumerable",
+      "label": "n8/c3",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "legacy-nonenumerable",
+      "label": "valid own dense frozen indices",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "completedMissions/null",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "completedMissions/derived",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "clues/null",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "clues/derived",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "worldFacts/null",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "worldFacts/derived",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "providedIntros/null",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "nonplain-arrays",
+      "label": "providedIntros/derived",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-array-accessor",
+      "label": "every",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-array-accessor",
+      "label": "includes",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-array-accessor",
+      "label": "filter",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-array-accessor",
+      "label": "constructor",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-array-accessor",
+      "label": "toJSON",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-unknown-extras",
+      "label": "n0",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-unknown-extras",
+      "label": "n1",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-unknown-extras",
+      "label": "n6",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-unknown-extras",
+      "label": "n7",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-unknown-extras",
+      "label": "n8",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "schema",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "progress",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "campaign",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "completedMissions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "tutorialProvided",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "resolved",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "providedIntros",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "raw-nonenum-reserved-array",
+      "label": "autoplaySuppressedThrough",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "\"campaign-1\"",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "\"campaign-999\"",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "null",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "false",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "\"\"",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "0",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "{}",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "schema-text-no-fallback",
+      "label": "[]",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-no-hook-authority",
+      "label": "missions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-no-hook-authority",
+      "label": "checkpoints",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-no-hook-authority",
+      "label": "boundaries",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-no-hook-authority",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "schema",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "revision",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "missions",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "checkpoints",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "boundaries",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "worldFacts",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "tutorialOpportunity",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "shrineNameTransaction",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "resolvedExitState",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "capabilities-own-data",
+      "label": "realPlayerExitTrigger",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "observation-detached",
+      "label": "fake includes cannot create boundary",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "observation-own-data",
+      "label": "phase",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "observation-own-data",
+      "label": "gameplayInputAvailable",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "observation-own-data",
+      "label": "hunt",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "observation-own-data",
+      "label": "playerBoundaries",
+      "hookCalls": 0,
+      "ok": true
+    },
+    {
+      "group": "no-product-IO",
+      "label": "all instrumented calls",
+      "hookCalls": 0,
+      "ok": true
+    }
+  ],
+  "scope": "Own-data descriptor handling; original12 counters, sparse/custom-prototype/getter/iterator/method edges, dense/frozen/nonenumerable noalias+idempotence, raw reserved/schema, detached capabilities/observation. No Proxy side-effect or physical provenance guarantee."
+}

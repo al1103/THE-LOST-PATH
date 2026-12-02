@@ -1,0 +1,292 @@
+[
+  {
+    "id": "R01",
+    "description": "false before presentation and after menu/paused without presentation",
+    "status": "failed"
+  },
+  {
+    "id": "R02",
+    "description": "synchronous real DOM mount true, exact hook/name/type/44px/focus",
+    "status": "not-run"
+  },
+  {
+    "id": "R03-empty",
+    "description": "invalid session cannot use mounted latch",
+    "status": "not-run"
+  },
+  {
+    "id": "R03-whitespace",
+    "description": "invalid session cannot use mounted latch",
+    "status": "not-run"
+  },
+  {
+    "id": "R04",
+    "description": "missing skip callback false with no native click callback",
+    "status": "not-run"
+  },
+  {
+    "id": "R05-container-detached",
+    "description": "independent live false path container-remove",
+    "status": "not-run"
+  },
+  {
+    "id": "R05-root-detached",
+    "description": "independent live false path root-remove",
+    "status": "not-run"
+  },
+  {
+    "id": "R05-skip-detached",
+    "description": "independent live false path skip-remove",
+    "status": "not-run"
+  },
+  {
+    "id": "R05-wrong-container",
+    "description": "independent live false path root-move",
+    "status": "not-run"
+  },
+  {
+    "id": "R05-skip-outside-panel",
+    "description": "independent live false path skip-move",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-container-hidden",
+    "description": "independent live false path container-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-root-hidden",
+    "description": "independent live false path root-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-panel-hidden",
+    "description": "independent live false path panel-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-skip-hidden",
+    "description": "independent live false path skip-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-display-none",
+    "description": "independent live false path display-none",
+    "status": "not-run"
+  },
+  {
+    "id": "R06-visibility-hidden",
+    "description": "independent live false path visibility-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R07-container-inert",
+    "description": "independent live false path inert",
+    "status": "not-run"
+  },
+  {
+    "id": "R07-ancestor-aria-hidden",
+    "description": "independent live false path aria-hidden",
+    "status": "not-run"
+  },
+  {
+    "id": "R08-disabled",
+    "description": "independent live false path disabled",
+    "status": "not-run"
+  },
+  {
+    "id": "R08-tabindex",
+    "description": "independent live false path tabindex",
+    "status": "not-run"
+  },
+  {
+    "id": "R08-empty-name",
+    "description": "independent live false path empty-name",
+    "status": "not-run"
+  },
+  {
+    "id": "R08-aria-disabled",
+    "description": "independent live false path aria-disabled",
+    "status": "not-run"
+  },
+  {
+    "id": "R09-43x44",
+    "description": "real CSS pixel threshold boundary",
+    "status": "not-run"
+  },
+  {
+    "id": "R09-44x43",
+    "description": "real CSS pixel threshold boundary",
+    "status": "not-run"
+  },
+  {
+    "id": "R09-44x44",
+    "description": "real CSS pixel threshold boundary",
+    "status": "not-run"
+  },
+  {
+    "id": "R10",
+    "description": "real focus redirect fails entry latch; new session recovers",
+    "status": "not-run"
+  },
+  {
+    "id": "R11-unset",
+    "description": "unset clears presentation and latch",
+    "status": "not-run"
+  },
+  {
+    "id": "R12",
+    "description": "readiness query read-only on valid DOM",
+    "status": "not-run"
+  },
+  {
+    "id": "R13",
+    "description": "entry latch remains true after deliberate fixture focus; new session reacquires",
+    "status": "not-run"
+  },
+  {
+    "id": "S01",
+    "description": "stable same Skip node and focus through twelve real frames/cues/sessions",
+    "status": "not-run"
+  },
+  {
+    "id": "A01",
+    "description": "ARIA same cue zero mutations; one changed-payload commit; safe text",
+    "status": "not-run"
+  },
+  {
+    "id": "O01",
+    "description": "presentation owns overlay; toast/panels hidden; transparent component",
+    "status": "not-run"
+  },
+  {
+    "id": "L01-1280x800",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "status": "not-run"
+  },
+  {
+    "id": "L01-640x480",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "status": "not-run"
+  },
+  {
+    "id": "L01-360x640",
+    "description": "real target44/focus-visible/wrap bounds, UI-only viewport",
+    "status": "not-run"
+  },
+  {
+    "id": "M01-setting",
+    "description": "reduced-motion computed style, component only",
+    "status": "not-run"
+  },
+  {
+    "id": "M01-os",
+    "description": "reduced-motion computed style, component only",
+    "status": "not-run"
+  },
+  {
+    "id": "M02-muted",
+    "description": "required text remains under snapshot muted/volume0",
+    "status": "not-run"
+  },
+  {
+    "id": "M02-zero",
+    "description": "required text remains under snapshot muted/volume0",
+    "status": "not-run"
+  },
+  {
+    "id": "P01-matrix-false",
+    "description": "all phase/flag/presentation predicate cells",
+    "status": "not-run"
+  },
+  {
+    "id": "P01-matrix-true",
+    "description": "all phase/flag/presentation predicate cells",
+    "status": "not-run"
+  },
+  {
+    "id": "P02-tab-false",
+    "description": "paused Tab order preserves Retry before optional Replay",
+    "status": "not-run"
+  },
+  {
+    "id": "P02-tab-true",
+    "description": "paused Tab order preserves Retry before optional Replay",
+    "status": "not-run"
+  },
+  {
+    "id": "P03-replay-pointer",
+    "description": "replay semantic activation exactly once and focused origin",
+    "status": "not-run"
+  },
+  {
+    "id": "P03-replay-Enter",
+    "description": "replay semantic activation exactly once and focused origin",
+    "status": "not-run"
+  },
+  {
+    "id": "P03-replay-Space",
+    "description": "replay semantic activation exactly once and focused origin",
+    "status": "not-run"
+  },
+  {
+    "id": "F01-exit-playing",
+    "description": "UI removal does not select return focus; consumer hook can focus",
+    "status": "not-run"
+  },
+  {
+    "id": "F01-exit-paused",
+    "description": "UI removal does not select return focus; consumer hook can focus",
+    "status": "not-run"
+  },
+  {
+    "id": "C01-pointer-skip",
+    "description": "native Skip click exactly once, no underlay/gameplay callback",
+    "status": "not-run"
+  },
+  {
+    "id": "K01-reference-Escape",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "status": "not-run"
+  },
+  {
+    "id": "K01-reference-Enter",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "status": "not-run"
+  },
+  {
+    "id": "K01-reference-Space",
+    "description": "REFERENCE capture fresh key once, no browser synthesized click",
+    "status": "not-run"
+  },
+  {
+    "id": "K02-reference-return-Enter",
+    "description": "REFERENCE keyup cannot activate fixture-focused Resume",
+    "status": "not-run"
+  },
+  {
+    "id": "K02-reference-return-Space",
+    "description": "REFERENCE keyup cannot activate fixture-focused Resume",
+    "status": "not-run"
+  },
+  {
+    "id": "K03-reference-held-Enter",
+    "description": "REFERENCE initiating held key is quarantined until up/new press",
+    "status": "not-run"
+  },
+  {
+    "id": "K03-reference-held-Space",
+    "description": "REFERENCE initiating held key is quarantined until up/new press",
+    "status": "not-run"
+  },
+  {
+    "id": "D01-presentation-dispose",
+    "description": "dispose idempotent; late public methods/click cannot resurrect callbacks",
+    "status": "not-run"
+  },
+  {
+    "id": "D02-toast-dispose",
+    "description": "dispose cancels pending toast timer and late updates in same document",
+    "status": "not-run"
+  }
+]

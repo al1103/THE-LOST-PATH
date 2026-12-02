@@ -1,0 +1,6 @@
+{
+  "file": "src/ma-giau-lac/core/campaign-progress.test.ts",
+  "beforeSHA256": "18b875614ccaaa7f7040195909d40b8159747a7e94ef69cd66e19de1a14685be",
+  "afterSHA256": "bba52d685c7f5e215e25875f6561abdc2024b7061dd336605da2bc3970c21766",
+  "reason": "Vitest reference matcher inspected constructor getter on hostile input; compare primitive boolean identities instead, plus final zero-hook assertion. No production/expected-semantic changes."
+}

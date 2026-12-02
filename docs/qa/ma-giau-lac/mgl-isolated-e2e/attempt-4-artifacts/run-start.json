@@ -1,0 +1,15 @@
+{
+  "agent": "05",
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "command": "MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config /tmp/mgl-isolated-qa.config.ts --workers=1 --output=/tmp/mgl-isolated-qa-attempt4",
+  "startUTC": "2026-11-30T10:52:26.816605+00:00",
+  "suiteRunCount": 1,
+  "reruns": 0,
+  "sourceFreeze": 4,
+  "baseURL": "http://127.0.0.1:5174",
+  "outputOverrideOnly": "/tmp/mgl-isolated-qa-attempt4",
+  "screenshots": "off",
+  "trace": "off",
+  "video": "off",
+  "preGuardPass": true
+}

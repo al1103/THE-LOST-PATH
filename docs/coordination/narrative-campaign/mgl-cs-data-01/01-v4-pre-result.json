@@ -1,0 +1,13 @@
+{
+  "exitCode": 1,
+  "startUTC": "2026-12-01T07:12:20.775524+00:00",
+  "endUTC": "2026-12-01T07:12:26.093816+00:00",
+  "results": [
+    {
+      "subtype": "success",
+      "is_error": true,
+      "result": "You've hit your 5-hour limit · resets 3:40pm (Asia/Saigon)",
+      "duration_ms": 649
+    }
+  ]
+}

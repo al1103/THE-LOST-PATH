@@ -1,0 +1,7 @@
+{
+  "command": [
+    "node",
+    "/tmp/mgl-cam03b-data08-recheck/independent-data08.mjs"
+  ],
+  "exitCode": 0
+}

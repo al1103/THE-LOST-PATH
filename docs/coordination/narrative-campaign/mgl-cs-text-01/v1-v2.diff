@@ -1,0 +1,55 @@
+--- 
+
++++ 
+
+@@ -1,5 +1,6 @@
+
+-# MGL-CS-TEXT-01 v1 — Cueboard lời/subtitle cho tám cutscene
++# MGL-CS-TEXT-01 v2 — Cueboard lời/subtitle cho tám cutscene
+ 
+ - Ngày 2026-11-30; tác giả `01`; trạng thái: literal ĐỀ XUẤT để Root chuyển `09` phản biện tối đa hai vòng, rồi Claude PRE riêng trước khi viết content. Chưa duyệt cho sản xuất hoặc tích hợp.
++- V2 chỉ xử lý C1 của vòng 1: CS4 đổi lời yêu cầu tìm lối thành nhận xét bức tường sập; giữ v1 SHA256 `65524fcf91f26116c314b8a840d861ccb8b37238944f07ef0b1971577f9c4ab3` nguyên vẹn. Chờ `09` vòng 2 xác nhận, chưa tự gắn READY hoặc gọi Claude.
+ - Chỉ proposal trong `/tmp`; không sửa repo/spec/runtime, không thu voice, dựng audio/video asset, gọi Claude/browser/reviewer hoặc chạy test trong cửa sổ freeze4 QA.
+ - Nguồn đối chiếu: cutscene spec `aea8127dfaad5bebebb29d8d0834685576ce9d2b6e7d51e35e79766de3df7cff`; CAM-01 `91d6ac9c2ff3805f0f158e764bf940e1d65ba93279061c9a4e9f998b8c3a6c03`; truyện nền `27c6934850631cb7f0e5d93583b54d293ce656deb97565e75cd2c2eaee82a8a6`; NAR-02B nguyên văn giữ nguyên.
+@@ -53,15 +54,15 @@
+
+ - **Replay/skip:** Không cấp giấy đình, tutorial credit hoặc thời gian cảnh báo. Không thay đổi trạng thái săn khi xem lại.
+ 
+-## 4. CS4 — Ngõ sau đình: một ý định, không một lời giải
++## 4. CS4 — Ngõ sau đình: một dấu đổ nát
+ 
+-- **Trigger:** CS4 khi nhiệm vụ ngõ sau đình mở hợp lệ. Câu đặt sau nhịp cho thấy trở ngại/đường thẳng không qua được; không kích bởi proximity một cửa bất kỳ.
+-- **Được phép/không tiết lộ:** An tìm cách đi tiếp trong khu đã mở. Không chỉ chính xác sân/cửa/chốt nào đúng, không bật arrow/marker hoặc mở đường vì lời nói. Chưa Văn Lâm/Văn Lộc hay toàn bộ chuyện nước lên.
++- **Trigger:** CS4 khi nhiệm vụ ngõ sau đình mở hợp lệ. Câu đặt sau nhịp trình bày bức tường sập có thật theo CAM-01, không kích bởi proximity một cửa bất kỳ và không phụ thuộc An còn phải tìm đường hay đã biết tuyến vòng.
++- **Được phép/không tiết lộ:** An chỉ nhận xét trạng thái bức tường sập; không nhận là chưa biết lối, không kết luận mọi lối đều bị chặn hoặc đòi tìm một đường thứ hai. Không chỉ chính xác sân/cửa/chốt nào đúng, không bật arrow/marker hoặc mở đường vì lời nói. Chưa Văn Lâm/Văn Lộc hay toàn bộ chuyện nước lên.
+ 
+ | ID đề xuất | Ai đang nói | VO literal đề xuất | Subtitle-copy đề xuất | Thời đọc mục tiêu ước chừng |
+ | --- | --- | --- | --- | --- |
+-| `cs-text-04-a` | Nội tâm An, tự nhắc ngắn | `Phải có lối khác.` | `[An nghĩ] Phải có lối khác.` | Khoảng 1,5–2,5 giây; chưa đo. |
++| `cs-text-04-a` | Nội tâm An, khẽ nhận xét | `Tường sập rồi.` | `[An nghĩ] Tường sập rồi.` | Khoảng 1,5–2,5 giây; chưa đo. |
+ 
+-- **Ý đồ ngắt:** Dứt câu, để phần khám phá tự trả lời; không nối thêm “qua cửa kia” hoặc một hướng không gian. Không bắt Q/chốt để chứng minh đã nghe lời.
+-- **Replay/skip:** Không gắn completion/shortcut với việc phát câu. Người đã tìm đường tắt hợp lệ vẫn được ghi nhận tương đương, không bị buộc quay lại nghe.
++- **Ý đồ ngắt:** Một nhận xét ngắn về dấu đổ nát, không biến thành câu giao việc. Không nối thêm “qua cửa kia”, yêu cầu tìm đường khác hoặc một hướng không gian. Không khẳng định tường vừa mới sập hay thêm sự kiện sập tường trong phim.
++- **Replay/skip:** Câu vẫn đúng khi chưa biết tuyến, đã đi vòng, mở shortcut hoặc đạt hiên nhà; không gắn completion/shortcut với việc phát câu, không reset/đóng lối hoặc bắt quay lại nghe, giữ Q, mở chốt hay làm lại tuyến đã đạt. Phim/replay giữ trạng thái thế giới thật; Tìm được tuyến đi không làm bức tường sập biến mất.
+ 
+ ## 5. CS5 — Nhà bên ao: để ngôi nhà tự lên tiếng
+@@ -126,4 +127,17 @@
+
+ - Tất cả thời gian đọc là giả thuyết biên tập; không hẹn timings đo hoặc voice/video đã có. Bỏ qua/mute/replay không chặn quest, không auto-queue từ save cũ và không cấp nội dung màn tương lai.
+ 
++## Phản hồi C1 trong v2 — bốn trường hợp nội dung
++
++Delta duy nhất về literal: `Phải có lối khác.` → `Tường sập rồi.`; subtitle giữ cùng nghĩa với tiền tố `[An nghĩ]`. Câu mới mô tả bức tường sập đã có trong baseline, không mô tả mức biết đường của An. Không thêm điều kiện/field/API hoặc sửa cơ chế để làm câu đúng. Sáu lượt lời và bốn board im lặng vẫn như số lượng v1.
++
++| Trường hợp đã được CAM-01 hỗ trợ | Cách C1 được xử lý bằng nội dung, không đổi cơ chế |
++| --- | --- |
++| Chưa biết lối vòng | Bức tường sập là trạng thái thật; câu không tiết lộ lối/cửa/chốt đúng hoặc lời giải tuyến. |
++| Early exploration, đã thấy/tìm tuyến trước unlock | Tường vẫn sập; câu không bắt An quên tuyến đã thấy hoặc nói còn phải tìm một lối chưa biết. Không thêm phản ứng “lần đầu”. |
++| Đã mở shortcut hoặc đã đạt đích hợp lệ | Có đường đi không phủ định bức tường sập; câu không đòi một đường thứ hai, đóng/reset shortcut, quay lại hoặc làm thao tác thừa. |
++| Replay sau hoàn tất | Chỉ nhắc dấu đổ nát vốn còn trong thế giới, không giao lại nhiệm vụ tìm đường hoặc kéo lùi tiến trình. Không sửa thế giới để khớp một câu cũ. |
++
++Đây là phản hồi thiết kế với C1 để `09` chốt vòng 2, không phải kết quả kiểm runtime/ảnh. Tất cả literal CS1, CS6-a/b/c, CS8 và nguyên bốn board im lặng CS2/CS3/CS5/CS7 giữ byte-exact; nhịp, facts, skip/replay/mute và ranh giới tiết lộ khác không đổi.
++
+ ## Bàn giao hiện tại
+ 

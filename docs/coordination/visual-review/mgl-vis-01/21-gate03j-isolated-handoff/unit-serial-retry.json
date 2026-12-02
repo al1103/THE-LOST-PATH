@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "test"
+  ],
+  "workdir": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "exitCode": 0,
+  "seconds": 13.911,
+  "configurationUnchanged": true,
+  "timeoutOverride": false,
+  "output": "\n> ma-giau-lac@0.1.0 test\n> vitest run --config vitest.ma-giau-lac.config.ts\n\n\n RUN  v5.1.2 /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH\n\n\n Test Files  10 passed (10)\n      Tests  174 passed (174)\n   Start at  17:08:29\n   Duration  11.55s (tests 84%, import 10%, transform 5%, worker 1%)\n\n"
+}

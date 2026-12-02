@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "startUTC": "2026-12-01T09:47:03.373702+00:00",
+    "endUTC": "2026-12-01T09:47:03.671535+00:00",
+    "wallSeconds": 0.2980302089708857,
+    "exitCode": 0
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "startUTC": "2026-12-01T09:47:03.671956+00:00",
+    "endUTC": "2026-12-01T09:47:08.428744+00:00",
+    "wallSeconds": 4.75721795897698,
+    "exitCode": 0
+  },
+  {
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "startUTC": "2026-12-01T09:47:08.429365+00:00",
+    "endUTC": "2026-12-01T09:47:08.485417+00:00",
+    "wallSeconds": 0.05632062494987622,
+    "exitCode": 0
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "startUTC": "2026-12-01T09:47:08.485795+00:00",
+    "endUTC": "2026-12-01T09:47:08.498756+00:00",
+    "wallSeconds": 0.013201416004449129,
+    "exitCode": 0
+  }
+]

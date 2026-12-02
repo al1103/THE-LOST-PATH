@@ -1,0 +1,28 @@
+{
+  "status": "PARTIAL_RESEARCH; BLOCKED_NO_CANDIDATE_PASS",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceFinal": {
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "src/ma-giau-lac/contracts.ts": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+  },
+  "sourceStable": true,
+  "evaluations": 11200,
+  "cpuSeconds": 2.885418,
+  "searchWallSeconds": 3.036150333995465,
+  "independentCandidates": 5,
+  "independentWallMs": 498.677042,
+  "candidatePassCount": 0,
+  "artifacts": {
+    "/tmp/mgl04e3-handoff.md": "768cd94c98016098aac6cc3f0e6e8c36f664d814e658f28b6c0d67a89263ee7f",
+    "/tmp/mgl04e3-independent-result.json": "ca7ca7373b9a1c6fbe4641acf474643aa0173e5d7e39db9f3452be78e18a6a9d",
+    "/tmp/mgl04e3-independent.log": "08ca86f06f2a81ed5d87b5b316ddfdec1895ed71388ecf58bf22f53d7c0fab49",
+    "/tmp/mgl04e3-independent.mjs": "ab92ea1d3e0819bf13b51ce38077603d2c738c39fabf5ed5ad01e06f45be45dd",
+    "/tmp/mgl04e3-outline.md": "8a77696893246f0461b265eb5c5460c143b86c4af35e479c97e75cee1165a600",
+    "/tmp/mgl04e3-partial-endpoint.json": "205c2234437477de6a4528d7026b9ca747896218e4d300d58c909799346b8c4b",
+    "/tmp/mgl04e3-search-result.json": "df1ae0d3fe021d6f790626e240f5f70b8240912c1306a3cc90eb2602c43666dc",
+    "/tmp/mgl04e3-search.log": "193218c0a7d734e26cff1d952d99e090fd5ba1714ef8f1b73cad2c8f8675e2ec",
+    "/tmp/mgl04e3-search.py": "6bd699fa34482e36e8ec9838eec6dac45b52479ce229bb7bac11c0ec7e9ee23d"
+  }
+}

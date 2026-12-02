@@ -1,0 +1,249 @@
+src/ma-giau-lac/core/campaign-intros.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_INTRO_IDS, CAMPAIGN_MISSION_ORDER,
+src/ma-giau-lac/core/campaign-intros.test.ts:4:  CAMPAIGN_WORLD_FACT_IDS, STORY_CLUE_IDS, type CampaignCapabilities,
+src/ma-giau-lac/core/campaign-intros.test.ts:5:  type CampaignIntroStartContext, type CampaignProgress,
+src/ma-giau-lac/core/campaign-intros.test.ts:7:import { cloneCampaignProgress, createCampaignProgress } from './campaign-progress';
+src/ma-giau-lac/core/campaign-intros.test.ts:8:import { getCampaignAutoplayCandidate, getCampaignReplayIds, markCampaignIntroProvided, suppressCampaignAutoplayOnRestore } from './campaign-intros';
+src/ma-giau-lac/core/campaign-intros.test.ts:10:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-intros.test.ts:11:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER], checkpoints: [...CAMPAIGN_CHECKPOINT_IDS],
+src/ma-giau-lac/core/campaign-intros.test.ts:12:  boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS], tutorialOpportunity: true,
+src/ma-giau-lac/core/campaign-intros.test.ts:15:const context = (mode: 'auto' | 'replay' = 'auto'): CampaignIntroStartContext => ({
+src/ma-giau-lac/core/campaign-intros.test.ts:18:function stage(n: number): CampaignProgress {
+src/ma-giau-lac/core/campaign-intros.test.ts:20:  return { ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c), tutorialProvided: n >= 2,
+src/ma-giau-lac/core/campaign-intros.test.ts:23:function frozen(p: CampaignProgress) {
+src/ma-giau-lac/core/campaign-intros.test.ts:27:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-intros.test.ts:35:    expect(getCampaignReplayIds(p)).toEqual(CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)));
+src/ma-giau-lac/core/campaign-intros.test.ts:36:    expect(getCampaignAutoplayCandidate(p, context())).toBe(n === 8 ? null : CAMPAIGN_INTRO_IDS[n]);
+src/ma-giau-lac/contracts.ts:180:export const CAMPAIGN_MISSION_ORDER = [
+src/ma-giau-lac/contracts.ts:184:export type CampaignMissionId = typeof CAMPAIGN_MISSION_ORDER[number];
+src/ma-giau-lac/contracts.ts:185:export const CAMPAIGN_INTRO_IDS = ['cs1', 'cs2', 'cs3', 'cs4', 'cs5', 'cs6', 'cs7', 'cs8'] as const;
+src/ma-giau-lac/contracts.ts:186:export type CampaignIntroId = typeof CAMPAIGN_INTRO_IDS[number];
+src/ma-giau-lac/contracts.ts:187:export const CAMPAIGN_CHECKPOINT_IDS = [
+src/ma-giau-lac/contracts.ts:191:export type CampaignCheckpointId = typeof CAMPAIGN_CHECKPOINT_IDS[number];
+src/ma-giau-lac/contracts.ts:192:export const CAMPAIGN_BOUNDARY_IDS = [
+src/ma-giau-lac/contracts.ts:196:export type CampaignBoundaryId = typeof CAMPAIGN_BOUNDARY_IDS[number];
+src/ma-giau-lac/contracts.ts:197:export const CAMPAIGN_WORLD_FACT_IDS = ['pond-shortcut-open', 'jetty-bridge-lowered'] as const;
+src/ma-giau-lac/contracts.ts:198:export type CampaignWorldFactId = typeof CAMPAIGN_WORLD_FACT_IDS[number];
+src/ma-giau-lac/contracts.ts:200:export interface CampaignProgress {
+src/ma-giau-lac/contracts.ts:201:  completedMissions: CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:203:  checkpoint: CampaignCheckpointId;
+src/ma-giau-lac/contracts.ts:206:  worldFacts: CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:207:  providedIntros: CampaignIntroId[];
+src/ma-giau-lac/contracts.ts:211:export interface CampaignCapabilities {
+src/ma-giau-lac/contracts.ts:214:  missions: readonly CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:215:  checkpoints: readonly CampaignCheckpointId[];
+src/ma-giau-lac/contracts.ts:216:  boundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:217:  worldFacts: readonly CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:224:export interface CampaignRequirements {
+src/ma-giau-lac/contracts.ts:225:  missions: readonly CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:226:  checkpoint: CampaignCheckpointId;
+src/ma-giau-lac/contracts.ts:227:  boundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:228:  worldFacts: readonly CampaignWorldFactId[];
+src/ma-giau-lac/contracts.ts:235:export type CampaignEvent =
+src/ma-giau-lac/contracts.ts:239:  | { type: 'route-fact-earned'; id: CampaignWorldFactId }
+src/ma-giau-lac/contracts.ts:243:export interface CampaignObservation {
+src/ma-giau-lac/contracts.ts:247:  playerBoundaries: readonly CampaignBoundaryId[];
+src/ma-giau-lac/contracts.ts:250:export interface CampaignTransitionResult {
+src/ma-giau-lac/contracts.ts:252:  progress: CampaignProgress;
+src/ma-giau-lac/contracts.ts:253:  newlyUnlocked: CampaignMissionId[];
+src/ma-giau-lac/contracts.ts:254:  introCandidate: CampaignIntroId | null;
+src/ma-giau-lac/contracts.ts:258:export interface CampaignIntroStartContext {
+src/ma-giau-lac/contracts.ts:265:export type CampaignIntroStartResult =
+src/ma-giau-lac/contracts.ts:266:  | { status: 'accepted'; receipt: 'added' | 'existing'; progress: CampaignProgress }
+src/ma-giau-lac/contracts.ts:267:  | { status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'; progress: CampaignProgress };
+src/ma-giau-lac/contracts.ts:269:export interface CampaignSaveData {
+src/ma-giau-lac/contracts.ts:273:  state: { progress: CampaignProgress; playTimeSeconds: number };
+src/ma-giau-lac/contracts.ts:276:export type CampaignSaveParseResult =
+src/ma-giau-lac/contracts.ts:277:  | { ok: true; source: 'campaign' | 'own-legacy-gate' | 'own-legacy-well'; save: CampaignSaveData }
+src/ma-giau-lac/contracts.ts:279:export type CampaignSaveBuildResult =
+src/ma-giau-lac/contracts.ts:280:  | { ok: true; save: CampaignSaveData }
+src/ma-giau-lac/contracts.ts:282:export type CampaignRestorePlan =
+src/ma-giau-lac/contracts.ts:283:  | { kind: 'checkpoint'; progress: CampaignProgress; checkpoint: CampaignCheckpointId; playTimeSeconds: number }
+src/ma-giau-lac/contracts.ts:284:  | { kind: 'completed'; progress: CampaignProgress; playTimeSeconds: number };
+src/ma-giau-lac/contracts.ts:285:export type CampaignRestoreResult =
+src/ma-giau-lac/contracts.ts:286:  | { ok: true; plan: CampaignRestorePlan }
+src/ma-giau-lac/core/campaign-intros.ts:2:  CAMPAIGN_INTRO_IDS,
+src/ma-giau-lac/core/campaign-intros.ts:3:  type CampaignCapabilities, type CampaignIntroId, type CampaignIntroStartContext,
+src/ma-giau-lac/core/campaign-intros.ts:4:  type CampaignIntroStartResult, type CampaignProgress,
+src/ma-giau-lac/core/campaign-intros.ts:7:  checkCampaignCapabilities, cloneCampaignProgress, getUnlockedCampaignMissions,
+src/ma-giau-lac/core/campaign-intros.ts:8:  validateCampaignProgress,
+src/ma-giau-lac/core/campaign-intros.ts:9:} from './campaign-progress';
+src/ma-giau-lac/core/campaign-intros.ts:11:export function getCampaignReplayIds(p: Readonly<CampaignProgress>): CampaignIntroId[] {
+src/ma-giau-lac/core/campaign-intros.ts:12:  return validateCampaignProgress(p) ? CAMPAIGN_INTRO_IDS.slice(0, getUnlockedCampaignMissions(p).length) : [];
+src/ma-giau-lac/core/campaign-intros.ts:16:  p: Readonly<CampaignProgress>, context: Readonly<CampaignIntroStartContext>,
+src/ma-giau-lac/core/campaign-intros.ts:17:): CampaignIntroId | null {
+src/ma-giau-lac/core/campaign-intros.ts:18:  if (!validateCampaignProgress(p) || context.phase !== 'playing'
+src/ma-giau-lac/core/campaign-intros.ts:22:  const id = CAMPAIGN_INTRO_IDS[index];
+src/ma-giau-lac/core/campaign-intros.ts:27:  p: Readonly<CampaignProgress>, id: CampaignIntroId, mode: 'auto' | 'replay',
+src/ma-giau-lac/core/campaign-intros.ts:28:  context: Readonly<CampaignIntroStartContext>, capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-intros.ts:29:): CampaignIntroStartResult {
+src/ma-giau-lac/core/campaign-intros.ts:30:  const denied = (status: 'repeat' | 'locked' | 'unavailable' | 'capability-blocked'): CampaignIntroStartResult => ({
+src/ma-giau-lac/core/campaign-intros.ts:37:  if (!checkCampaignCapabilities(p, capabilities)) return denied('capability-blocked');
+src/ma-giau-lac/core/campaign-intros.ts:41:    if (CAMPAIGN_INTRO_IDS[index] !== id || index + 1 <= p.autoplaySuppressedThrough) return denied('locked');
+src/ma-giau-lac/core/campaign-intros.ts:47:  if (!checkCampaignCapabilities(next, capabilities)) return denied('capability-blocked');
+src/ma-giau-lac/core/campaign-intros.ts:51:export function suppressCampaignAutoplayOnRestore(p: Readonly<CampaignProgress>): CampaignProgress {
+src/ma-giau-lac/core/campaign-save.ts:2:  CAMPAIGN_MISSION_ORDER,
+src/ma-giau-lac/core/campaign-save.ts:3:  type CampaignCapabilities, type CampaignProgress, type CampaignRestoreResult,
+src/ma-giau-lac/core/campaign-save.ts:4:  type CampaignSaveBuildResult, type CampaignSaveData, type CampaignSaveParseResult,
+src/ma-giau-lac/core/campaign-save.ts:7:import { checkCampaignCapabilities, createCampaignProgress, validateCampaignProgress } from './campaign-progress';
+src/ma-giau-lac/core/campaign-save.ts:8:import { suppressCampaignAutoplayOnRestore } from './campaign-intros';
+src/ma-giau-lac/core/campaign-save.ts:14:const CAMPAIGN_PATH_KEYS: Record<string, readonly string[]> = {
+src/ma-giau-lac/core/campaign-save.ts:57:    if (campaign ? STRUCTURAL.has(key) && !CAMPAIGN_PATH_KEYS[path]?.includes(key) : RESERVED_LEGACY.has(key)) return false;
+src/ma-giau-lac/core/campaign-save.ts:73:function campaignData(raw: unknown): CampaignSaveData | null {
+src/ma-giau-lac/core/campaign-save.ts:76:  const progress = validateCampaignProgress(raw.state.progress);
+src/ma-giau-lac/core/campaign-save.ts:82:function migrateGuardedLegacy(raw: unknown): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:92:    progress.completedMissions = [CAMPAIGN_MISSION_ORDER[0]];
+src/ma-giau-lac/core/campaign-save.ts:103:export function migrateOwnLegacySave(raw: unknown): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:111:export function parseCampaignSave(text: string): CampaignSaveParseResult {
+src/ma-giau-lac/core/campaign-save.ts:123:  p: Readonly<CampaignProgress>, time: number, capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-save.ts:124:): CampaignSaveBuildResult {
+src/ma-giau-lac/core/campaign-save.ts:125:  const progress = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-save.ts:127:  if (!checkCampaignCapabilities(progress, capabilities)) return { ok: false, reason: 'unsupported-world' };
+src/ma-giau-lac/core/campaign-save.ts:131:export function prepareCampaignRestore(
+src/ma-giau-lac/core/campaign-save.ts:132:  save: CampaignSaveData, capabilities: Readonly<CampaignCapabilities>, reason: 'continue' | 'retry',
+src/ma-giau-lac/core/campaign-save.ts:133:): CampaignRestoreResult {
+src/ma-giau-lac/core/campaign-save.ts:138:    if (!checkCampaignCapabilities(valid.state.progress, capabilities)) return { ok: false, reason: 'unsupported-world' };
+src/ma-giau-lac/core/campaign-save.ts:140:    if (!checkCampaignCapabilities(progress, capabilities)) return { ok: false, reason: 'unsupported-world' };
+src/ma-giau-lac/core/campaign-save.ts:148:export function retryCampaignFromCheckpoint(save: CampaignSaveData, capabilities: Readonly<CampaignCapabilities>): CampaignRestoreResult {
+src/ma-giau-lac/core/campaign-save.ts:149:  return prepareCampaignRestore(save, capabilities, 'retry');
+src/ma-giau-lac/core/campaign-progress.ts:2:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_INTRO_IDS,
+src/ma-giau-lac/core/campaign-progress.ts:3:  CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS, STORY_CLUE_IDS,
+src/ma-giau-lac/core/campaign-progress.ts:4:  type CampaignCapabilities, type CampaignCheckpointId, type CampaignEvent,
+src/ma-giau-lac/core/campaign-progress.ts:5:  type CampaignMissionId, type CampaignObservation, type CampaignProgress,
+src/ma-giau-lac/core/campaign-progress.ts:6:  type CampaignRequirements, type CampaignTransitionResult, type StoryClueId,
+src/ma-giau-lac/core/campaign-progress.ts:13:const CHECKPOINTS: CampaignCheckpointId[] = [
+src/ma-giau-lac/core/campaign-progress.ts:55:export function createCampaignProgress(): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.ts:62:export function cloneCampaignProgress(p: Readonly<CampaignProgress>): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.ts:70:export function validateCampaignProgress(value: unknown): CampaignProgress | null {
+src/ma-giau-lac/core/campaign-progress.ts:73:  const completed = memberValues(fields.completedMissions, CAMPAIGN_MISSION_ORDER);
+src/ma-giau-lac/core/campaign-progress.ts:74:  if (!completed || !completed.every((id, index) => id === CAMPAIGN_MISSION_ORDER[index])) return null;
+src/ma-giau-lac/core/campaign-progress.ts:85:  const facts = memberValues(fields.worldFacts, CAMPAIGN_WORLD_FACT_IDS);
+src/ma-giau-lac/core/campaign-progress.ts:86:  const provided = memberValues(fields.providedIntros, CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)));
+src/ma-giau-lac/core/campaign-progress.ts:91:    completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n),
+src/ma-giau-lac/core/campaign-progress.ts:94:    worldFacts: CAMPAIGN_WORLD_FACT_IDS.filter(id => facts.includes(id)),
+src/ma-giau-lac/core/campaign-progress.ts:95:    providedIntros: CAMPAIGN_INTRO_IDS.filter(id => provided.includes(id)),
+src/ma-giau-lac/core/campaign-progress.ts:100:export function getUnlockedCampaignMissions(p: Readonly<CampaignProgress>): CampaignMissionId[] {
+src/ma-giau-lac/core/campaign-progress.ts:101:  return CAMPAIGN_MISSION_ORDER.slice(0, Math.min(8, p.completedMissions.length + 1));
+src/ma-giau-lac/core/campaign-progress.ts:104:export function getCurrentCampaignMission(p: Readonly<CampaignProgress>): CampaignMissionId | null {
+src/ma-giau-lac/core/campaign-progress.ts:105:  return CAMPAIGN_MISSION_ORDER[p.completedMissions.length] ?? null;
+src/ma-giau-lac/core/campaign-progress.ts:108:export function isCampaignLethalEligible(p: Readonly<CampaignProgress>): boolean {
+src/ma-giau-lac/core/campaign-progress.ts:113:export function getCampaignClueAccess(p: Readonly<CampaignProgress>, id: StoryClueId): 'owned' | 'eligible' | 'locked' {
+src/ma-giau-lac/core/campaign-progress.ts:122:export function getCampaignRequirements(p: Readonly<CampaignProgress>): CampaignRequirements | null {
+src/ma-giau-lac/core/campaign-progress.ts:123:  const valid = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-progress.ts:128:    boundaries: CAMPAIGN_BOUNDARY_IDS.slice(0, BOUNDARY_COUNTS[n]), worldFacts: [...valid.worldFacts],
+src/ma-giau-lac/core/campaign-progress.ts:134:export function checkCampaignCapabilities(p: Readonly<CampaignProgress>, capabilities: Readonly<CampaignCapabilities>): boolean {
+src/ma-giau-lac/core/campaign-progress.ts:142:  const missions = memberValues(fields.missions, CAMPAIGN_MISSION_ORDER);
+src/ma-giau-lac/core/campaign-progress.ts:143:  const checkpoints = memberValues(fields.checkpoints, CAMPAIGN_CHECKPOINT_IDS);
+src/ma-giau-lac/core/campaign-progress.ts:144:  const boundaries = memberValues(fields.boundaries, CAMPAIGN_BOUNDARY_IDS);
+src/ma-giau-lac/core/campaign-progress.ts:145:  const facts = memberValues(fields.worldFacts, CAMPAIGN_WORLD_FACT_IDS);
+src/ma-giau-lac/core/campaign-progress.ts:156:function result(p: Readonly<CampaignProgress>, status: CampaignTransitionResult['status']): CampaignTransitionResult {
+src/ma-giau-lac/core/campaign-progress.ts:160:function nextBoundaryStep(p: Readonly<CampaignProgress>, event: CampaignEvent, observation: CampaignObservation, initialN: number): CampaignProgress | null {
+src/ma-giau-lac/core/campaign-progress.ts:162:  const at = (index: number) => observation.playerBoundaries.includes(CAMPAIGN_BOUNDARY_IDS[index]);
+src/ma-giau-lac/core/campaign-progress.ts:175:  next.completedMissions.push(CAMPAIGN_MISSION_ORDER[n]);
+src/ma-giau-lac/core/campaign-progress.ts:180:export function reduceCampaignProgress(
+src/ma-giau-lac/core/campaign-progress.ts:181:  p: Readonly<CampaignProgress>, event: CampaignEvent, observation: Readonly<CampaignObservation>,
+src/ma-giau-lac/core/campaign-progress.ts:182:  capabilities: Readonly<CampaignCapabilities>,
+src/ma-giau-lac/core/campaign-progress.ts:183:): CampaignTransitionResult {
+src/ma-giau-lac/core/campaign-progress.ts:185:  const boundaries = observed ? memberValues(observed.playerBoundaries, CAMPAIGN_BOUNDARY_IDS) : null;
+src/ma-giau-lac/core/campaign-progress.ts:188:  const currentObservation: CampaignObservation = {
+src/ma-giau-lac/core/campaign-progress.ts:191:  if (!checkCampaignCapabilities(p, capabilities)) return result(p, 'capability-blocked');
+src/ma-giau-lac/core/campaign-progress.ts:211:      if (!(CAMPAIGN_WORLD_FACT_IDS as readonly string[]).includes(event.id)) return result(p, 'locked');
+src/ma-giau-lac/core/campaign-progress.ts:217:      draft.completedMissions.push(CAMPAIGN_MISSION_ORDER[6]);
+src/ma-giau-lac/core/campaign-progress.ts:226:  if (!checkCampaignCapabilities(draft, capabilities)) return result(p, 'capability-blocked');
+src/ma-giau-lac/core/campaign-progress.ts:231:      if (!checkCampaignCapabilities(next, capabilities)) return result(p, 'capability-blocked');
+src/ma-giau-lac/core/campaign-progress.ts:237:  const introCandidate = newlyUnlocked.length ? CAMPAIGN_INTRO_IDS[oldUnlocked + newlyUnlocked.length - 1] : null;
+src/ma-giau-lac/core/campaign-progress.ts:239:  if (!checkCampaignCapabilities(draft, capabilities)) return result(p, 'capability-blocked');
+src/ma-giau-lac/core/campaign-save.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS,
+src/ma-giau-lac/core/campaign-save.test.ts:4:  STORY_CLUE_IDS, type CampaignCapabilities, type CampaignProgress, type CampaignSaveData,
+src/ma-giau-lac/core/campaign-save.test.ts:6:import { cloneCampaignProgress, createCampaignProgress } from './campaign-progress';
+src/ma-giau-lac/core/campaign-save.test.ts:8:import { makeCampaignSave, migrateOwnLegacySave, parseCampaignSave, prepareCampaignRestore, retryCampaignFromCheckpoint } from './campaign-save';
+src/ma-giau-lac/core/campaign-save.test.ts:10:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-save.test.ts:11:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER], checkpoints: [...CAMPAIGN_CHECKPOINT_IDS],
+src/ma-giau-lac/core/campaign-save.test.ts:12:  boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS], tutorialOpportunity: true,
+src/ma-giau-lac/core/campaign-save.test.ts:15:function stage(n: number): CampaignProgress {
+src/ma-giau-lac/core/campaign-save.test.ts:17:  return { ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c),
+src/ma-giau-lac/core/campaign-save.test.ts:21:function saved(p = createCampaignProgress()): CampaignSaveData {
+src/ma-giau-lac/core/campaign-save.test.ts:26:function frozen(p: CampaignProgress) {
+src/ma-giau-lac/core/campaign-save.test.ts:30:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-save.test.ts:39:    const p = stage(n); p.clues.push('paper-map'); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS]; p.providedIntros = ['cs1'];
+src/ma-giau-lac/core/campaign-save.test.ts:56:      expect(migrateOwnLegacySave(raw).ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:74:      expect(migrateOwnLegacySave(raw).ok, `${key}/${location}`).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:92:    const migrated = migrateOwnLegacySave(legacy);
+src/ma-giau-lac/core/campaign-save.test.ts:106:      expect(migrateOwnLegacySave(raw).ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:110:    expect(prepareCampaignRestore(mixed, caps(), 'continue').ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:119:      const migrated = migrateOwnLegacySave(raw);
+src/ma-giau-lac/core/campaign-save.test.ts:140:    expect(migrateOwnLegacySave(raw).ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:141:    expect(migrateOwnLegacySave(Object.create(makeRunSave(createRunState()))).ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:144:    expect(migrateOwnLegacySave(accessor).ok).toBe(false); expect(getter).not.toHaveBeenCalled();
+src/ma-giau-lac/core/campaign-save.test.ts:147:      expect(prepareCampaignRestore(invalid, caps(), 'continue').ok).toBe(false);
+src/ma-giau-lac/core/campaign-save.test.ts:161:      const p = stage(n); p.clues.push('paper-map'); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS]; p.providedIntros = ['cs1'];
+src/ma-giau-lac/core/campaign-save.test.ts:164:        const restored = prepareCampaignRestore(save, caps(), reason);
+src/ma-giau-lac/core/campaign-save.test.ts:173:          if (rebuilt.ok) expect(prepareCampaignRestore(rebuilt.save, caps(), reason)).toEqual(restored);
+src/ma-giau-lac/core/campaign-save.test.ts:176:      expect(save).toEqual(before); expect(retryCampaignFromCheckpoint(save, caps())).toEqual(prepareCampaignRestore(save, caps(), 'retry'));
+src/ma-giau-lac/core/campaign-save.test.ts:184:      expect(prepareCampaignRestore(save, unsupported, 'continue')).toEqual({ ok: false, reason: 'unsupported-world' });
+src/ma-giau-lac/core/campaign-save.test.ts:189:      expect(prepareCampaignRestore(save, missing, 'retry')).toEqual({ ok: false, reason: 'unsupported-world' });
+src/ma-giau-lac/core/campaign-save.test.ts:198:    expect(migrateOwnLegacySave(makeRunSave(createRunState())).ok).toBe(true);
+src/ma-giau-lac/core/campaign-save.test.ts:199:    expect(prepareCampaignRestore(save, caps(), 'continue').ok).toBe(true);
+src/ma-giau-lac/core/campaign-save.test.ts:212:  function progressFor(field: typeof fields[number]): CampaignProgress {
+src/ma-giau-lac/core/campaign-save.test.ts:229:    expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(reads).toBe(0);
+src/ma-giau-lac/core/campaign-save.test.ts:234:    expect(prepareCampaignRestore(raw, caps(), 'continue')).toEqual({ ok: false, reason: 'invalid-save' });
+src/ma-giau-lac/core/campaign-save.test.ts:239:    expect(prepareCampaignRestore(raw, caps(), 'retry')).toEqual({ ok: false, reason: 'invalid-save' }); expect(reads).toBe(0);
+src/ma-giau-lac/core/campaign-save.test.ts:245:    expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(calls).toBe(0);
+src/ma-giau-lac/core/campaign-save.test.ts:252:      expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(calls).toBe(0);
+src/ma-giau-lac/core/campaign-save.test.ts:261:    const restored = prepareCampaignRestore(raw, caps(), 'continue'); expect(restored.ok).toBe(true);
+src/ma-giau-lac/core/campaign-save.test.ts:266:      if (rebuilt.ok) expect(prepareCampaignRestore(rebuilt.save, caps(), 'continue')).toEqual(restored);
+src/ma-giau-lac/core/campaign-progress.test.ts:3:  CAMPAIGN_BOUNDARY_IDS, CAMPAIGN_CHECKPOINT_IDS, CAMPAIGN_MISSION_ORDER, CAMPAIGN_WORLD_FACT_IDS,
+src/ma-giau-lac/core/campaign-progress.test.ts:4:  STORY_CLUE_IDS, type CampaignCapabilities, type CampaignEvent, type CampaignObservation, type CampaignProgress,
+src/ma-giau-lac/core/campaign-progress.test.ts:7:  checkCampaignCapabilities, cloneCampaignProgress, createCampaignProgress, getCampaignClueAccess,
+src/ma-giau-lac/core/campaign-progress.test.ts:9:  isCampaignLethalEligible, reduceCampaignProgress, validateCampaignProgress,
+src/ma-giau-lac/core/campaign-progress.test.ts:10:} from './campaign-progress';
+src/ma-giau-lac/core/campaign-progress.test.ts:12:const caps = (): CampaignCapabilities => ({
+src/ma-giau-lac/core/campaign-progress.test.ts:13:  schema: 'campaign-1', revision: 'fixture-only', missions: [...CAMPAIGN_MISSION_ORDER],
+src/ma-giau-lac/core/campaign-progress.test.ts:14:  checkpoints: [...CAMPAIGN_CHECKPOINT_IDS], boundaries: [...CAMPAIGN_BOUNDARY_IDS], worldFacts: [...CAMPAIGN_WORLD_FACT_IDS],
+src/ma-giau-lac/core/campaign-progress.test.ts:17:function stage(n: number, c = [0, 0, 1, 2, 2, 3, 3, 3, 3][n]): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.test.ts:19:    ...createCampaignProgress(), completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n), clues: STORY_CLUE_IDS.slice(0, c),
+src/ma-giau-lac/core/campaign-progress.test.ts:24:const observation = (ids: readonly typeof CAMPAIGN_BOUNDARY_IDS[number][] = [], hunt: CampaignObservation['hunt'] = 'inactive'): CampaignObservation => ({
+src/ma-giau-lac/core/campaign-progress.test.ts:27:function freeze(p: CampaignProgress): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.test.ts:31:function independent(a: CampaignProgress, b: CampaignProgress) {
+src/ma-giau-lac/core/campaign-progress.test.ts:49:      const valid = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-progress.test.ts:51:      if (valid) { independent(valid, p); expect(validateCampaignProgress(valid)).toEqual(valid); }
+src/ma-giau-lac/core/campaign-progress.test.ts:65:    ]) expect(validateCampaignProgress(invalid)).toBeNull();
+src/ma-giau-lac/core/campaign-progress.test.ts:66:    const missing: Partial<CampaignProgress> = { ...p }; delete missing.resolved;
+src/ma-giau-lac/core/campaign-progress.test.ts:67:    expect(validateCampaignProgress(missing)).toBeNull();
+src/ma-giau-lac/core/campaign-progress.test.ts:71:      const p = stage(n); p.worldFacts = [...CAMPAIGN_WORLD_FACT_IDS];
+src/ma-giau-lac/core/campaign-progress.test.ts:73:      expect(req.missions).toEqual(CAMPAIGN_MISSION_ORDER.slice(0, Math.min(8, n + 1)));
+src/ma-giau-lac/core/campaign-progress.test.ts:74:      expect(req.boundaries).toEqual(CAMPAIGN_BOUNDARY_IDS.slice(0, [1, 2, 3, 4, 5, 6, 6, 7, 7][n]));
+src/ma-giau-lac/core/campaign-progress.test.ts:75:      expect(req).toMatchObject({ checkpoint: p.checkpoint, tutorialOpportunity: n >= 1, shrineNameTransaction: n >= 6, resolvedExitState: n >= 7, realPlayerExitTrigger: n >= 7, worldFacts: CAMPAIGN_WORLD_FACT_IDS });
+src/ma-giau-lac/core/campaign-progress.test.ts:76:      expect(checkCampaignCapabilities(p, caps())).toBe(true);
+src/ma-giau-lac/core/campaign-progress.test.ts:77:      for (const id of req.missions) expect(checkCampaignCapabilities(p, { ...caps(), missions: req.missions.filter(x => x !== id) })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:78:      for (const id of req.boundaries) expect(checkCampaignCapabilities(p, { ...caps(), boundaries: req.boundaries.filter(x => x !== id) })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:79:      expect(checkCampaignCapabilities(p, { ...caps(), checkpoints: [] })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:80:      expect(checkCampaignCapabilities(p, { ...caps(), worldFacts: [] })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:82:        expect(checkCampaignCapabilities(p, { ...caps(), [key]: false })).toBe(!req[key]);
+src/ma-giau-lac/core/campaign-progress.test.ts:85:    expect(checkCampaignCapabilities(stage(0), { ...caps(), missions: Array(1) })).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:89:    const act = (event: CampaignEvent, ids: readonly typeof CAMPAIGN_BOUNDARY_IDS[number][] = [], hunt: CampaignObservation['hunt'] = 'inactive') => {
+src/ma-giau-lac/core/campaign-progress.test.ts:91:      const next = reduceCampaignProgress(before, event, observation(ids, hunt), caps());
+src/ma-giau-lac/core/campaign-progress.test.ts:92:      independent(next.progress, before); expect(validateCampaignProgress(next.progress)).not.toBeNull(); p = next.progress; return next;
+src/ma-giau-lac/core/campaign-progress.test.ts:120:    const denied = reduceCampaignProgress(p, { type: 'collect-paper', id: STORY_CLUE_IDS[0] }, observation(), { ...caps(), checkpoints: CAMPAIGN_CHECKPOINT_IDS.filter(x => x !== 'well-paper') });
+src/ma-giau-lac/core/campaign-progress.test.ts:123:    const rollback = reduceCampaignProgress(q, { type: 'reevaluate-boundaries' }, observation(['rear-lane-entry', 'pond-porch-arrival']), { ...caps(), checkpoints: CAMPAIGN_CHECKPOINT_IDS.filter(x => x !== 'pond-porch') });
+src/ma-giau-lac/core/campaign-progress.test.ts:127:      const resolved = reduceCampaignProgress(stage(6), { type: 'shrine-resolved' }, observation(['exit-player-trigger']), { ...caps(), [key]: false });
+src/ma-giau-lac/core/campaign-progress.test.ts:136:      const next = reduceCampaignProgress(freeze(cloneCampaignProgress(p)), { type: 'collect-paper', id: STORY_CLUE_IDS[0] }, { ...observation(), phase }, caps());
+src/ma-giau-lac/core/campaign-progress.test.ts:139:    expect(reduceCampaignProgress(p, { type: 'tutorial-provided', opportunity: 'well-approach' }, { ...observation(), gameplayInputAvailable: false }, caps()).progress).toEqual(p);
+src/ma-giau-lac/core/campaign-progress.test.ts:140:    const reversed = Object.fromEntries(Object.entries(createCampaignProgress()).reverse()) as unknown as CampaignProgress;
+src/ma-giau-lac/core/campaign-progress.test.ts:141:    expect(reduceCampaignProgress(reversed, { type: 'reevaluate-boundaries' }, observation(), caps()).status).toBe('repeat');
+src/ma-giau-lac/core/campaign-progress.test.ts:148:  function progressFor(field: typeof fields[number]): CampaignProgress {
+src/ma-giau-lac/core/campaign-progress.test.ts:168:    expect(validateCampaignProgress(p)).toBeNull();
+src/ma-giau-lac/core/campaign-progress.test.ts:173:    expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
+src/ma-giau-lac/core/campaign-progress.test.ts:178:    expect(validateCampaignProgress(p)).toBeNull(); expect(calls).toBe(0);
+src/ma-giau-lac/core/campaign-progress.test.ts:184:    expect(validateCampaignProgress(p)).toBeNull(); expect(calls).toBe(0);
+src/ma-giau-lac/core/campaign-progress.test.ts:190:      expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
+src/ma-giau-lac/core/campaign-progress.test.ts:195:      expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
+src/ma-giau-lac/core/campaign-progress.test.ts:197:    expect(validateCampaignProgress(Object.create(stage(2)))).toBeNull();
+src/ma-giau-lac/core/campaign-progress.test.ts:201:    const expected = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-progress.test.ts:209:    const valid = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-progress.test.ts:215:      expect(validateCampaignProgress(valid)).toEqual(valid);
+src/ma-giau-lac/core/campaign-progress.test.ts:230:    const valid = validateCampaignProgress(p);
+src/ma-giau-lac/core/campaign-progress.test.ts:232:    if (valid) { independent(valid, p); expect(validateCampaignProgress(valid)).toEqual(valid); }
+src/ma-giau-lac/core/campaign-progress.test.ts:237:    expect(checkCampaignCapabilities(p, capability)).toBe(false);
+src/ma-giau-lac/core/campaign-progress.test.ts:240:    const result = reduceCampaignProgress(p, { type: 'reevaluate-boundaries' }, observed, caps());
+src/ma-giau-lac/core/campaign-progress.test.ts:246:      expect(validateCampaignProgress(p)).toBeNull();
+src/ma-giau-lac/core/campaign-progress.test.ts:250:    expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);

@@ -1,0 +1,14 @@
+{
+  "stage": "02-typecheck",
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "startUTC": "2026-12-01T07:09:56.522267+00:00",
+  "endUTC": "2026-12-01T07:09:57.021098+00:00",
+  "durationSeconds": 0.49851233401568606,
+  "exitCode": 0,
+  "stdout": "02-typecheck.stdout.log",
+  "stderr": "02-typecheck.stderr.log"
+}

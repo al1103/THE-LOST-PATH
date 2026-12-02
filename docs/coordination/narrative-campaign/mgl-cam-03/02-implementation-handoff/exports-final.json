@@ -1,0 +1,27 @@
+{
+  "src/ma-giau-lac/core/campaign-progress.ts": [
+    "createCampaignProgress",
+    "cloneCampaignProgress",
+    "validateCampaignProgress",
+    "getUnlockedCampaignMissions",
+    "getCurrentCampaignMission",
+    "isCampaignLethalEligible",
+    "getCampaignClueAccess",
+    "getCampaignRequirements",
+    "checkCampaignCapabilities",
+    "reduceCampaignProgress"
+  ],
+  "src/ma-giau-lac/core/campaign-intros.ts": [
+    "getCampaignReplayIds",
+    "getCampaignAutoplayCandidate",
+    "markCampaignIntroProvided",
+    "suppressCampaignAutoplayOnRestore"
+  ],
+  "src/ma-giau-lac/core/campaign-save.ts": [
+    "migrateOwnLegacySave",
+    "parseCampaignSave",
+    "makeCampaignSave",
+    "prepareCampaignRestore",
+    "retryCampaignFromCheckpoint"
+  ]
+}

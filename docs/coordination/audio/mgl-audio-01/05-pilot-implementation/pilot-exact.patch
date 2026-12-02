@@ -1,0 +1,26 @@
+--- a/src/ma-giau-lac/audio/index.ts
++++ b/src/ma-giau-lac/audio/index.ts
+@@ -26,10 +26,10 @@
+ const HEADROOM = .75;
+ const REGULAR_VOICES = 14;
+ const CUES: Record<CueId, { seconds: number; level: number; cutoff: number; seed: number }> = {
+-  footstep: { seconds: .14, level: .24, cutoff: 1450, seed: 0x53a71 },
+-  interact: { seconds: .12, level: .2, cutoff: 1800, seed: 0x2b473 },
+-  'torch-toggle': { seconds: .055, level: .23, cutoff: 3400, seed: 0x74813 },
+-  'map-found': { seconds: .38, level: .19, cutoff: 2200, seed: 0x8a317 },
++  footstep: { seconds: .14, level: .19, cutoff: 1450, seed: 0x53a71 },
++  interact: { seconds: .12, level: .25, cutoff: 1800, seed: 0x2b473 },
++  'torch-toggle': { seconds: .055, level: .29, cutoff: 3400, seed: 0x74813 },
++  'map-found': { seconds: .38, level: .24, cutoff: 2200, seed: 0x8a317 },
+ };
+ 
+ function randomFrom(seed: number): () => number {
+@@ -245,7 +245,7 @@
+       const dc = own(context.createBiquadFilter()), compressor = own(context.createDynamicsCompressor());
+       const safety = own(context.createWaveShaper()), headroom = own(context.createGain());
+       const pause = own(context.createGain()), output = own(context.createGain());
+-      ambientBus.gain.value = 1; cueBus.gain.value = 1;
++      ambientBus.gain.value = .63; cueBus.gain.value = 1;
+       dc.type = 'highpass'; dc.frequency.value = 35; dc.Q.value = .7;
+       compressor.threshold.value = -20; compressor.knee.value = 12; compressor.ratio.value = 4;
+       compressor.attack.value = .005; compressor.release.value = .18;

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "\\b(CutsceneTextCueId|CutsceneTextCue|CutsceneTextBoard|UISnapshot|UICallbacks|GameUI|FlashlightRig|presentation|canReplayOpening|onSkipPresentation|onReplayOpening|isPresentationReady|setViewmodelHidden)\\b",
+    "src",
+    "tests"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "exitCode": 0,
+  "wallSeconds": 0.025351833028253168,
+  "matchLines": 30,
+  "consumerPaths": [
+    "src/contracts.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/main.ts",
+    "src/ui/INTEGRATION-V2.md",
+    "src/ui/INTEGRATION.md",
+    "src/ui/V2-PLAN.md",
+    "src/ui/check-ui-v2.mjs",
+    "src/ui/index.ts"
+  ]
+}

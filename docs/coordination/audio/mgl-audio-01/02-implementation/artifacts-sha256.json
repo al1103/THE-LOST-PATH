@@ -1,0 +1,161 @@
+{
+  "createdUTC": "2026-12-01T07:12:10.111844+00:00",
+  "root": "/tmp/mgl-audio01-implementation",
+  "files": [
+    {
+      "path": "01-audio-tests.result.json",
+      "bytes": 388,
+      "sha256": "f54fac6ec2a7b58106e319af86ad02896aa86dce21d3bd46133f7820c5795072"
+    },
+    {
+      "path": "01-audio-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-audio-tests.stdout.log",
+      "bytes": 337,
+      "sha256": "2248c21bb5eecb6242a3a181557746d44e41508b4e8d61342f55aabba12850d6"
+    },
+    {
+      "path": "02-typecheck.result.json",
+      "bytes": 323,
+      "sha256": "019e26d71b1ec26c74ac967e5d7e84e2db1c72cd934965f625a56afb70f9479e"
+    },
+    {
+      "path": "02-typecheck.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02-typecheck.stdout.log",
+      "bytes": 76,
+      "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632"
+    },
+    {
+      "path": "03-all-unit-tests.result.json",
+      "bytes": 320,
+      "sha256": "4bec45b5afd18dd8b56d9295691143738ee751b805840bf6571c14cedae2bcae"
+    },
+    {
+      "path": "03-all-unit-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03-all-unit-tests.stdout.log",
+      "bytes": 292,
+      "sha256": "7a7c2d6d26964570cfa243f30f0bc7b3e9fef21db3748eb2a78e234364f8c037"
+    },
+    {
+      "path": "04-ui-check.result.json",
+      "bytes": 332,
+      "sha256": "8f1dfbc26bb859e09a53b0bc3fc76f12889a40dd8d54d3fd3b490ce21376aec0"
+    },
+    {
+      "path": "04-ui-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "04-ui-check.stdout.log",
+      "bytes": 123,
+      "sha256": "d29b5f71e571ae9068f0fa1c40d77f70c25ef614eef747bd7b1a037c6761639c"
+    },
+    {
+      "path": "05-diff-check.result.json",
+      "bytes": 326,
+      "sha256": "e375557b84d66725656cad80020a69cde74244d602827f047f18ed28bd8a39bc"
+    },
+    {
+      "path": "05-diff-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "05-diff-check.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 6699,
+      "sha256": "df1509fd5cdf86e2064f28d2b7b7357b8a63399d2406d7117c9a4a5468a94bf6"
+    },
+    {
+      "path": "after/src/ma-giau-lac/audio/audio.test.ts",
+      "bytes": 32353,
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6"
+    },
+    {
+      "path": "after/src/ma-giau-lac/audio/index.ts",
+      "bytes": 17217,
+      "sha256": "8cbe40489bc2723dec56831dd166f7c2a152ce1e0c5f57cb69c411f4a0502a3b"
+    },
+    {
+      "path": "after-guard.json",
+      "bytes": 10179,
+      "sha256": "ea1f4b89ab22fafd23f2bb5dc9ed51ebc7e463957a53cb16430468cad52fbd6b"
+    },
+    {
+      "path": "apply-result.json",
+      "bytes": 628,
+      "sha256": "a4bf1eab04ce26436f138d594b1078aa06b057d7e8b988cd2e3fae9ad728b371"
+    },
+    {
+      "path": "audio-actual-patch.result.json",
+      "bytes": 192,
+      "sha256": "643c734dc6d216aa7c524f49733e85335f8c97a09b69d5b436e60eae3c3661ed"
+    },
+    {
+      "path": "audio-actual-patch.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audio-actual.patch",
+      "bytes": 68953,
+      "sha256": "1619d51eba44c03a2eab846fa304637c88837beebe31dcd6f5ee75f8229bfe09"
+    },
+    {
+      "path": "audio-consumers-rg.result.json",
+      "bytes": 183,
+      "sha256": "0442ece0785928c242abcfe8bbb00a2f9a12f5101665148715cf57302aeb976a"
+    },
+    {
+      "path": "audio-consumers-rg.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audio-consumers-rg.txt",
+      "bytes": 2997,
+      "sha256": "f65f489a929af0df91246bd6be9c750b9e20736cf8c0f5aedcab78e7c2e5b6ad"
+    },
+    {
+      "path": "before/src/ma-giau-lac/audio/audio.test.ts",
+      "bytes": 7555,
+      "sha256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf"
+    },
+    {
+      "path": "before/src/ma-giau-lac/audio/index.ts",
+      "bytes": 11832,
+      "sha256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21"
+    },
+    {
+      "path": "before-guard.json",
+      "bytes": 10039,
+      "sha256": "ec1f0e906b57c1f54a1329155bb3ecb9cc48786dede4a4227acf1a397755035b"
+    },
+    {
+      "path": "final-source-guard.json",
+      "bytes": 10153,
+      "sha256": "5b15aaa7a197bece4f81ae5fe1a58dd44d71f457948e559fb1d20efa21b9d1a4"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2888,
+      "sha256": "560ae306d4c7891f61cc0a5f38a7536082fb663cae8e51a432a3d543200849be"
+    }
+  ]
+}

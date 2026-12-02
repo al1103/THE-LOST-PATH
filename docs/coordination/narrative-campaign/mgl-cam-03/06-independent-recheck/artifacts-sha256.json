@@ -1,0 +1,106 @@
+{
+  "after-guard.json": {
+    "sha256": "d9600d5ded6a54d1e30db8eafa98fb4526d83a58aaa4d7b53a84ffa03da1e676",
+    "size": 10043
+  },
+  "before-guard.json": {
+    "sha256": "5d01b93192e5c6240fb7bd533fdd4bef86b8c08e9cb4a9574df685eaa83ad6ce",
+    "size": 10401
+  },
+  "compile-result.json": {
+    "sha256": "4762c0111616a0672dbb4dfac064cb31a64d631cf2c162c657b7733d1045db74",
+    "size": 1882
+  },
+  "consumers-readonly-rg.txt": {
+    "sha256": "371c80d3be19e8bd0d1fcd5af25a4bae6f4cb1639633d3bfa9f566864c5c16dd",
+    "size": 17461
+  },
+  "derive-fresh.cjs": {
+    "sha256": "b2cda1bbb55bab3dde15539b4c484dfb5379dcd14af9da0d0a056f413d4ee845",
+    "size": 1604
+  },
+  "derive-fresh.stderr.log": {
+    "sha256": "fb29d43cbd73d6854cc6c0a638dfdd8a6abc13d6603c1da98cd214c3e133c5a5",
+    "size": 183
+  },
+  "derive-fresh.stdout.log": {
+    "sha256": "4762c0111616a0672dbb4dfac064cb31a64d631cf2c162c657b7733d1045db74",
+    "size": 1882
+  },
+  "derive-run.json": {
+    "sha256": "2642091c59f6df4adee53394ccb0e18e33eed5b7af877ca00cd975c3af407d71",
+    "size": 106
+  },
+  "final-source-guard.json": {
+    "sha256": "3730691e4c86eb4b7236fb6c0e7e2eb28df465e9e9a21c3ea8bac93080f9328c",
+    "size": 10216
+  },
+  "harness-reuse.json": {
+    "sha256": "e854638e42600832a38b2f8a2cd9f4cea6f89d3d8060123f3a5502930cd0f9eb",
+    "size": 495
+  },
+  "hook-edge-recheck.mjs": {
+    "sha256": "b4bdf18edbf7f333e54dfc5db09b0b3594fc5a129e606e549fe387d0b733ca9e",
+    "size": 12120
+  },
+  "hook-edge-results.json": {
+    "sha256": "819aa7df9423a2d0ddfbe01433b8b31b409b0cae67adc8e49cbbbfd3634abb33",
+    "size": 14398
+  },
+  "hook-edge-run.json": {
+    "sha256": "9185abc0fb442815ea42e858ce9af794683c804d847bb31d180e64d3e7b5a8fe",
+    "size": 111
+  },
+  "hook-edge.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "hook-edge.stdout.log": {
+    "sha256": "31b31032895596d93b0b85fbd7aea97c5bd32aff772cab4053a3f6b946c504ca",
+    "size": 1357
+  },
+  "independent-data08.mjs": {
+    "sha256": "df0e8f63e85cbd954cd39077cf717b3a7ae1f7888264c4805c16a0c1a2734671",
+    "size": 18154
+  },
+  "independent-data08.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "independent-data08.stdout.log": {
+    "sha256": "8cda8c5298f62665bb0324ca5cd0d242896f66aa0f9616fd0003d0f71f49a8b9",
+    "size": 1334
+  },
+  "independent-results.json": {
+    "sha256": "d803f3eb4949718b6cb7ef42de0d19fc17997fdc8adb5e2c31b603590b0da9d5",
+    "size": 3602
+  },
+  "independent-run.json": {
+    "sha256": "21372a2189308c40877fa0c27218b907a3a52ba121aa16085afce3a28ecbb96f",
+    "size": 112
+  },
+  "native-modules/contracts.mjs": {
+    "sha256": "91c002e83cac10b3017648d39405cd742031dff88e465c7f89fd9a26f76deefe",
+    "size": 8588
+  },
+  "native-modules/core/campaign-intros.mjs": {
+    "sha256": "6034d758e60ee8bf7ebd38efce54e7e5d8d900a540da5e5bbaf8e6dae65912ae",
+    "size": 2932
+  },
+  "native-modules/core/campaign-progress.mjs": {
+    "sha256": "3003d5868e90450c78049cc5e285bcb3c7ccab81188dfa4685a61743f285b931",
+    "size": 12587
+  },
+  "native-modules/core/campaign-save.mjs": {
+    "sha256": "bf5a063a4bd94db21fe4736e9c9c47e63ae839274dc4e750e8a36caff05551fc",
+    "size": 8053
+  },
+  "native-modules/core/state.mjs": {
+    "sha256": "cde0bcdd070bc239176718ff435b6ccd5c8526cf19c66f878f64b0b70e6b4a64",
+    "size": 4947
+  },
+  "static-source-audit.json": {
+    "sha256": "a4dcc867f2a1e1e9da4d3b2ba7600ee1fd9a94c4636354b9bf1af3b5c3e48155",
+    "size": 2547
+  }
+}

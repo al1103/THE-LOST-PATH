@@ -1,0 +1,20 @@
+{
+  "task": "MGL-QA-NATIVE-04",
+  "notApplied": true,
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "filesBefore": {
+    "tests/e2e/ma-giau-lac/doors.spec.ts": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+    "tests/e2e/ma-giau-lac/ui.spec.ts": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": null,
+    "tests/e2e/ma-giau-lac/test-support.ts": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96"
+  },
+  "candidateHashes": {
+    "tests/e2e/ma-giau-lac/doors.spec.ts": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+    "tests/e2e/ma-giau-lac/ui.spec.ts": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115"
+  },
+  "patchPath": "/tmp/mgl-qa-native04.patch",
+  "patchSHA256": "fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23",
+  "freezeManifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+  "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9"
+}

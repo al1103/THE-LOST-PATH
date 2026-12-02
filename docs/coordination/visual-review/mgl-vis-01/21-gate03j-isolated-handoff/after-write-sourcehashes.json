@@ -1,0 +1,10 @@
+{
+  "src/ma-giau-lac/world/doors.ts": {
+    "sha256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+    "mtime_ns": 1796033166369195793
+  },
+  "src/ma-giau-lac/world/doors.test.ts": {
+    "sha256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+    "mtime_ns": 1796033166369374541
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "/tmp/mgl-qa-native04/diagnostic.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-11-30T10:32:12.189671+00:00",
+  "runCount": 1,
+  "exitCode": 0,
+  "endUTC": "2026-11-30T10:32:29.072626+00:00",
+  "wallSeconds": 16.884872875001747
+}

@@ -1,0 +1,7 @@
+{
+  "command": [
+    "node",
+    "/tmp/mgl-cam03b-data08-recheck/derive-fresh.cjs"
+  ],
+  "exitCode": 0
+}

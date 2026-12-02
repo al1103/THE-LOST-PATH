@@ -1,0 +1,7 @@
+{
+  "UTC": "2026-12-01T09:46:46.229539+00:00",
+  "file": "src/ma-giau-lac/content/cutscene-text.test.ts",
+  "beforeSHA256": "727fa23682c8b0d32050988f036a960a88698c3b5ff2567478dbc9397fc2c5c5",
+  "afterSHA256": "9b1fad63fa1713ef21f4d788cb6b44317b1372baa8990e637e8731ed25bc33c2",
+  "reason": "TS2367 in cross-type reference-identity assertion; Object.is preserves identity comparison, no production or test-acceptance change"
+}

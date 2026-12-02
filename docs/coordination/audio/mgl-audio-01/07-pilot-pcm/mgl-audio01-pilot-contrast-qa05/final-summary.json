@@ -1,0 +1,22 @@
+{
+  "analysis": "/tmp/mgl-audio01-pilot-contrast-qa05/analysis.md",
+  "analysisSHA256": "4d8f07608249ddf103ebd0502665cf7eaf615fe8f713e9c51020662ec1b611d6",
+  "scriptSHA256": "629303369e0dd3618a27d29cff47ab234194e184fcbe6e0e824228d0d7987134",
+  "nearJSONSHA256": "9a2889034e6cdfa706fade70393219404806d1e95090cbbd8374925b174a26a7",
+  "controlsJSONSHA256": "a8e4e1da35f2cc34a469655e92ab3bc634538bfec8909ffa7ec64a7654d5e172",
+  "comparisonJSONSHA256": "ad9451cb3b508277cbadb7af5e8393ba55fc8db4e77ec624f22c481cec6c3e28",
+  "analysisExitCode": 0,
+  "nearRows": 40,
+  "controlRows": 4,
+  "matchedVariantPairs": 32,
+  "changedVariantPairs": 8,
+  "allMatchedVariantProxyDeltasPositive": true,
+  "sourceMetadataMatched43": true,
+  "actualInventoryCount": 33,
+  "authorizedAdditionsObserved": [
+    "src/ma-giau-lac/content/cutscene-text.test.ts",
+    "src/ma-giau-lac/content/cutscene-text.ts"
+  ],
+  "inputsUnchanged": true,
+  "status": "STOP; pilot numerical improvement, contrast4-10 not closed; no audition/isolated stem/new gain recommendation"
+}

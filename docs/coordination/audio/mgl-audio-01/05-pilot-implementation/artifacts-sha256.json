@@ -1,0 +1,136 @@
+{
+  "createdUTC": "2026-12-01T09:21:23.869750+00:00",
+  "root": "/tmp/mgl-audio01-pilot-implementation",
+  "files": [
+    {
+      "path": "01-audio-tests.result.json",
+      "bytes": 388,
+      "sha256": "7ee84ea9896c17a6e5991fca2ec4b429de678270c89f6198ed22d27842b5c4e5"
+    },
+    {
+      "path": "01-audio-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-audio-tests.stdout.log",
+      "bytes": 337,
+      "sha256": "55ecb5915d132314a3c8a747ad87cd23d0d7f1fd6644a43f9056ab30dcfa8cb1"
+    },
+    {
+      "path": "02-typecheck.result.json",
+      "bytes": 322,
+      "sha256": "e33b9ba32b18d56f70c002d074f20a66524a72153738514d5c332467fa71400d"
+    },
+    {
+      "path": "02-typecheck.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02-typecheck.stdout.log",
+      "bytes": 76,
+      "sha256": "ebb3aff426ea9a19745d20d115d5746b2832b31e92dbe7fe087c980473665632"
+    },
+    {
+      "path": "03-all-unit-tests.result.json",
+      "bytes": 320,
+      "sha256": "e9794ee75ce20dfe49aa249f2435b4313886b172675eb777e30ba7d516cbc591"
+    },
+    {
+      "path": "03-all-unit-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03-all-unit-tests.stdout.log",
+      "bytes": 292,
+      "sha256": "f1c79bc16642882ae8db40965ae1f77614b863152b9a9d6f1e6af19a8adfd451"
+    },
+    {
+      "path": "04-ui-check.result.json",
+      "bytes": 333,
+      "sha256": "f445ce61024df2c6085eafb50748187b46fd6d41a955bbc2a1df63f898e5b85c"
+    },
+    {
+      "path": "04-ui-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "04-ui-check.stdout.log",
+      "bytes": 123,
+      "sha256": "d29b5f71e571ae9068f0fa1c40d77f70c25ef614eef747bd7b1a037c6761639c"
+    },
+    {
+      "path": "05-diff-check.result.json",
+      "bytes": 325,
+      "sha256": "5bfdbe57f422f0e75b62403c9c650798af3bdf430bcfc22731ec074c95518300"
+    },
+    {
+      "path": "05-diff-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "05-diff-check.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 5110,
+      "sha256": "0eeda055718f673ceec3fb2f3ee96668f8c1c107b2c276bb21d677b14373b53f"
+    },
+    {
+      "path": "after/src/ma-giau-lac/audio/audio.test.ts",
+      "bytes": 32353,
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6"
+    },
+    {
+      "path": "after/src/ma-giau-lac/audio/index.ts",
+      "bytes": 17220,
+      "sha256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9"
+    },
+    {
+      "path": "after-guard.json",
+      "bytes": 10269,
+      "sha256": "a199c9e3c25194884f5407120031402b070b4defc2e385888a9e40a70681652f"
+    },
+    {
+      "path": "apply-result.json",
+      "bytes": 1031,
+      "sha256": "e236eae7d50651a7589191ec9ac186f47bdc0c08ae47d9fd62b38d400299b873"
+    },
+    {
+      "path": "before/src/ma-giau-lac/audio/audio.test.ts",
+      "bytes": 32353,
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6"
+    },
+    {
+      "path": "before/src/ma-giau-lac/audio/index.ts",
+      "bytes": 17217,
+      "sha256": "8cbe40489bc2723dec56831dd166f7c2a152ce1e0c5f57cb69c411f4a0502a3b"
+    },
+    {
+      "path": "before-guard.json",
+      "bytes": 10140,
+      "sha256": "6170936a441b726802583ecd77e78666a976ca8ba34646d6bd419b717a5aca76"
+    },
+    {
+      "path": "pilot-exact.patch",
+      "bytes": 1553,
+      "sha256": "5089796034843a4811685a56ea792ca56aec4a3aad44406c56d208fe96932eb0"
+    },
+    {
+      "path": "production-diff-readback.patch",
+      "bytes": 1553,
+      "sha256": "5089796034843a4811685a56ea792ca56aec4a3aad44406c56d208fe96932eb0"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3048,
+      "sha256": "1c164b3e998f2636633860d9ffb872473fd0f371939972b7f8496c1c85c9ff03"
+    }
+  ]
+}

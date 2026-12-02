@@ -1,0 +1,27 @@
+{
+  "createdUTC": "2026-11-30T10:22:39.916548+00:00",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "files": {
+    "attempt-3-artifacts/combined.log": "eb92839466ed84a2164c2663d207df8e48717240f27b4309d52bffad7ddb2651",
+    "attempt-3-artifacts/exit-code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "attempt-3-artifacts/git-status-after.txt": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+    "attempt-3-artifacts/git-status-before.txt": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+    "attempt-3-artifacts/git-status-final.txt": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+    "attempt-3-artifacts/hashes-after.json": "91ebc07446f85daff3b06ab890845ffc2cad4837e940515ae915232ff2526c78",
+    "attempt-3-artifacts/hashes-before.json": "387f5c54691c1c0b0baa005a57f33d2019741e856976b6e5899e18b391ae6408",
+    "attempt-3-artifacts/hashes-final.json": "8c1b058bc7667e905948be0ce538026afef58d4990b55fc3f2e2b6cdc46cf8e0",
+    "attempt-3-artifacts/native-closeprompt-diagnostic.json": "6bc86ba5de2fe69ab52a873f20b3289d44a16e63935cc891238a92e13696ec9b",
+    "attempt-3-artifacts/native-diagnostic-summary.json": "80e3a3dfdaa21c0450285ab185e3b6eba824ee16a5a5ea1a8b21257dc729bc02",
+    "attempt-3-artifacts/reporter-results/.last-run.json": "ef8c23809e6ae4de07e40b6a114e167ea7b166f68a962c77b1c036518bd60b96",
+    "attempt-3-artifacts/reporter-results/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md": "2ada82f4487925d4b253bd5b8632159f2bd471ed5677ddb677358befd634b2cd",
+    "attempt-3-artifacts/reporter-results/ui-keeps-the-real-gate-act-35b54-mes-and-opens-it-with-Enter/error-context.md": "4e301bb226434e0e3eeffe52c33d2ce22b15e147ebb8aa7fd37df02ff4010236",
+    "attempt-3-artifacts/result.json": "61f76377114d325a653e54bfcd0408dbf91e3a04b5bb541bee023d75b14849b2",
+    "attempt-3-artifacts/run-start.json": "8bda9935b5abc2e84b8fe681c7d37eb6893c627708c03518b28ba46bf6248985",
+    "attempt-3-artifacts/source-freeze-3-isolated-manifest.json": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+    "attempt-3-artifacts/stderr.log": "183cbcdfef5803c113c1c30848100721a6d99c8ebf5f6aa17a68a203212856da",
+    "attempt-3-artifacts/stdout.log": "b878fd42aebc11ddaf7eaf8375ef46a232f13f0baa9fc12460ea568807f02011",
+    "attempt-3-artifacts/temp-config.ts.txt": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "attempt-3-report.md": "007b4d15ccaeff7b139c2cdacfb43be4cf576a3cf73430868626af0ce050f8b6"
+  },
+  "selfExcluded": true
+}

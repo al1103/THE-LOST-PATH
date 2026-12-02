@@ -1,0 +1,24 @@
+{
+  "createdUTC": "2026-11-30T10:55:07.091291+00:00",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "files": {
+    "attempt-4-artifacts/git-status-before.txt": "a2965378d70caccf00e47c37f104fb990366a213348b4efa98605b04909b4e42",
+    "attempt-4-artifacts/stderr.log": "f7f4de7dd86fb19ae372b7c891112341f445b50031dbb9ccc349d3c6c1ccc11a",
+    "attempt-4-artifacts/result.json": "51d3313cdd2cba87aa3c0495fbcd5b0f97ff3f16c0bcf1d3c5fee17d7f08c628",
+    "attempt-4-artifacts/hashes-after.json": "b187e3ef377127f85d1e8e276e6372e6f8481c6ea8082cc3d6f2d688a2eebdb9",
+    "attempt-4-artifacts/git-status-final.txt": "a2965378d70caccf00e47c37f104fb990366a213348b4efa98605b04909b4e42",
+    "attempt-4-artifacts/git-status-after.txt": "a2965378d70caccf00e47c37f104fb990366a213348b4efa98605b04909b4e42",
+    "attempt-4-artifacts/stdout.log": "3fe0ed9ffa7f697ef2cfa8f8eecbf04b6a355fe9093aa13de8197479213c9e17",
+    "attempt-4-artifacts/hashes-before.json": "bfaa5c430da94ccfc7a271e03c6293250fef6b85a9f6446b479b27171baa1f1d",
+    "attempt-4-artifacts/source-freeze-4-isolated-manifest.json": "364fc5ef1e243fd74cf5fc3dfda75bb0f1fe280afa60e085e28c5c7814d0b8c0",
+    "attempt-4-artifacts/run-start.json": "ab83a5cc5eb0f581172a75920f832d31ee78ada19d8cc81c4288af36e3a945bd",
+    "attempt-4-artifacts/combined.log": "1c58ac05858c2af4a258a1095c7b12ba22cc7cfef460f8b6d87e278b8cbde8d3",
+    "attempt-4-artifacts/reporter-inventory.json": "57fc31f2de2e8c537121d5269da1dd7313c61274b21798a94febbe4061374393",
+    "attempt-4-artifacts/temp-config.ts.txt": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "attempt-4-artifacts/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "attempt-4-artifacts/hashes-final.json": "857b5db81b83b166748f9427b18ae35e56f5d34a4cf8ad6fad7a52d131881ca4",
+    "attempt-4-artifacts/reporter-results/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "attempt-4-report.md": "841e84fca4efbf5f6bfc286b9f6f9b8f6c6e4c7b53077e1a60c73c32168daff1"
+  },
+  "selfExcluded": true
+}

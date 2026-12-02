@@ -1,0 +1,16 @@
+{
+  "createdUTC": "2026-11-30T10:49:37.332370+00:00",
+  "packageLockSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+  "dependencies": [
+    {
+      "path": "node_modules",
+      "originalSymlinkTarget": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules",
+      "archivePolicy": "dependency copy omitted; use package-lock and existing installed modules"
+    },
+    {
+      "path": "candidate/node_modules",
+      "originalSymlinkTarget": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules",
+      "archivePolicy": "dependency copy omitted; use package-lock and existing installed modules"
+    }
+  ]
+}

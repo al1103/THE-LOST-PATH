@@ -1,0 +1,46 @@
+{
+  "mgl04e3-handoff.md": {
+    "sha256": "768cd94c98016098aac6cc3f0e6e8c36f664d814e658f28b6c0d67a89263ee7f",
+    "size": 7786
+  },
+  "mgl04e3-independent-result.json": {
+    "sha256": "ca7ca7373b9a1c6fbe4641acf474643aa0173e5d7e39db9f3452be78e18a6a9d",
+    "size": 33526
+  },
+  "mgl04e3-independent.log": {
+    "sha256": "08ca86f06f2a81ed5d87b5b316ddfdec1895ed71388ecf58bf22f53d7c0fab49",
+    "size": 33527
+  },
+  "mgl04e3-independent.mjs": {
+    "sha256": "ab92ea1d3e0819bf13b51ce38077603d2c738c39fabf5ed5ad01e06f45be45dd",
+    "size": 12574
+  },
+  "mgl04e3-manifest.json": {
+    "sha256": "7219e0a701a49fb2a644fe76472c5245733b8d676648c399326c57e13b8ae576",
+    "size": 1749
+  },
+  "mgl04e3-outline-manifest.json": {
+    "sha256": "5f3053c9a89b74577835a8a7f523dce62bae2bad150cca2c48c4003e6a534a89",
+    "size": 683
+  },
+  "mgl04e3-outline.md": {
+    "sha256": "8a77696893246f0461b265eb5c5460c143b86c4af35e479c97e75cee1165a600",
+    "size": 14517
+  },
+  "mgl04e3-partial-endpoint.json": {
+    "sha256": "205c2234437477de6a4528d7026b9ca747896218e4d300d58c909799346b8c4b",
+    "size": 4373
+  },
+  "mgl04e3-search-result.json": {
+    "sha256": "df1ae0d3fe021d6f790626e240f5f70b8240912c1306a3cc90eb2602c43666dc",
+    "size": 21977
+  },
+  "mgl04e3-search.log": {
+    "sha256": "193218c0a7d734e26cff1d952d99e090fd5ba1714ef8f1b73cad2c8f8675e2ec",
+    "size": 4153
+  },
+  "mgl04e3-search.py": {
+    "sha256": "6bd699fa34482e36e8ec9838eec6dac45b52479ce229bb7bac11c0ec7e9ee23d",
+    "size": 11171
+  }
+}

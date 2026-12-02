@@ -1,0 +1,44 @@
+[
+  {
+    "name": "typecheck-final",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "npm-test-final",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "independent-probe-final",
+    "command": [
+      "node",
+      "/tmp/mgl-campaign-contract-implementation/independent-probe.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "ui-check-final",
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "diff-check-final",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0
+  }
+]

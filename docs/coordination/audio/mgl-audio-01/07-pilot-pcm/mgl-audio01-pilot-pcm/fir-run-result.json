@@ -1,0 +1,9 @@
+{
+  "exitCode": 0,
+  "startUTC": "2026-12-01T09:38:29.187407+00:00",
+  "endUTC": "2026-12-01T09:38:30.903626+00:00",
+  "wallSeconds": 1.716144833015278,
+  "harnessSHA256": "783ae4ae0ee91063e86e46c68777bfa5d1d02365ffac2cf9ee9214509dc4a78f",
+  "audioSourceStable": true,
+  "scope": "Independent32tap4x reconstructed peak estimate of six new AudioPilot recipes; not certified meter/audition/contrast acceptance"
+}

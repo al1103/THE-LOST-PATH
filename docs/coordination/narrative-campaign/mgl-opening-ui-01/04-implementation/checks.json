@@ -1,0 +1,84 @@
+[
+  {
+    "name": "01-focused-mask",
+    "command": [
+      "npm",
+      "test",
+      "--",
+      "src/ma-giau-lac/flashlight/presentation-visibility.test.ts"
+    ],
+    "exitCode": 0,
+    "startUTC": "2026-12-01T09:53:46.693217+00:00",
+    "endUTC": "2026-12-01T09:53:47.232354+00:00",
+    "wallSeconds": 0.5391,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/01-focused-mask.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/01-focused-mask.stderr.log"
+  },
+  {
+    "name": "02-typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "startUTC": "2026-12-01T09:53:47.232571+00:00",
+    "endUTC": "2026-12-01T09:53:47.559563+00:00",
+    "wallSeconds": 0.327,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/02-typecheck.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/02-typecheck.stderr.log"
+  },
+  {
+    "name": "03-full-tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "startUTC": "2026-12-01T09:53:47.559736+00:00",
+    "endUTC": "2026-12-01T09:53:52.328427+00:00",
+    "wallSeconds": 4.7687,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/03-full-tests.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/03-full-tests.stderr.log"
+  },
+  {
+    "name": "04-ui-checker",
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "exitCode": 1,
+    "startUTC": "2026-12-01T09:53:52.328613+00:00",
+    "endUTC": "2026-12-01T09:53:52.381599+00:00",
+    "wallSeconds": 0.053,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/04-ui-checker.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/04-ui-checker.stderr.log"
+  },
+  {
+    "name": "05-ui-checker-recheck",
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "exitCode": 0,
+    "startUTC": "2026-12-01T09:55:25.668889+00:00",
+    "endUTC": "2026-12-01T09:55:25.725630+00:00",
+    "wallSeconds": 0.0566,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/05-ui-checker-recheck.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/05-ui-checker-recheck.stderr.log"
+  },
+  {
+    "name": "06-diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "startUTC": "2026-12-01T09:55:25.725771+00:00",
+    "endUTC": "2026-12-01T09:55:25.740281+00:00",
+    "wallSeconds": 0.0145,
+    "stdout": "/tmp/mgl-opening-ui01-implementation/logs/06-diff-check.stdout.log",
+    "stderr": "/tmp/mgl-opening-ui01-implementation/logs/06-diff-check.stderr.log"
+  }
+]

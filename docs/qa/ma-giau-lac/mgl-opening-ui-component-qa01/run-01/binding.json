@@ -1,0 +1,55 @@
+{
+  "binding": [
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-01/source-freeze-9-ui-dom-manifest.json",
+      "sha256": "a8085606b8b8171dfc73766dec3dd2277d7d0c42a6654564de7b27c6965dadd7"
+    },
+    {
+      "path": "/tmp/mgl-isolated-qa.config.ts",
+      "sha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa01/01-method-v1-pre-review.md",
+      "sha256": "11ca147ef18fb88c6740157ac7424a41b8898125979e5d7e59a7b401bc3ef224"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa01/01-method-v1-pre-result.json",
+      "sha256": "fa60229ae2d175dd6d97881821abc6025d039cb594e86e069ef5a77ac0eadd62"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-ui-component-qa01/02-r13-implementation-clarification.md",
+      "sha256": "6bb7a095755eba9584ee40fe1d1e811671e9350c6637125450e42348fe6eb054"
+    },
+    {
+      "path": "/tmp/mgl-opening-ui-component-qa01-proposal.md",
+      "sha256": "711e16a3a54c305eeb2b3c18782fef93b4bd8d6617302a158c66788c04c95993"
+    },
+    {
+      "path": "/tmp/mgl-opening-ui-component-qa01.mjs",
+      "sha256": "ccafa66f7b4b1ffe1aeb0549c3a48eb01aea715a7890d9f64bec52e15bf725a3"
+    }
+  ],
+  "config": {
+    "baseURL": "http://127.0.0.1:5174",
+    "harnessURL": "http://127.0.0.1:5174/__mgl_ui_component_qa01__.html",
+    "launch": {
+      "channel": "chrome",
+      "headless": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "caseTimeoutMS": 10000,
+    "retries": 0,
+    "workers": 1,
+    "screenshot": false,
+    "trace": false,
+    "video": false,
+    "referenceAdapterIsProductionMain": false
+  },
+  "startedUTC": "2026-12-01T10:11:58.944Z",
+  "startedMonotonicNS": "460206414138958",
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "command": "node /tmp/mgl-opening-ui-component-qa01.mjs"
+}

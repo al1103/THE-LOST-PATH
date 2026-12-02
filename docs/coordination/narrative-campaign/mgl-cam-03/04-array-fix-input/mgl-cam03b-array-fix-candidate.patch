@@ -1,0 +1,371 @@
+--- a/src/ma-giau-lac/core/campaign-progress.ts
++++ b/src/ma-giau-lac/core/campaign-progress.ts
+@@ -21,9 +21,35 @@
+   return typeof value === 'object' && value !== null && !Array.isArray(value);
+ }
+ 
+-function members<T extends string>(value: unknown, allowed: readonly T[]): value is T[] {
+-  return Array.isArray(value) && new Set(value).size === value.length
+-    && Array.from(value).every(id => typeof id === 'string' && allowed.includes(id as T));
++function ownDataFields(value: unknown, keys: readonly string[]): Record<string, unknown> | null {
++  try {
++    if (!record(value)) return null;
++    const fields: Record<string, unknown> = {};
++    for (const key of keys) {
++      const descriptor = Object.getOwnPropertyDescriptor(value, key);
++      if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
++      fields[key] = descriptor.value;
++    }
++    return fields;
++  } catch { return null; }
++}
++
++function memberValues<T extends string>(value: unknown, allowed: readonly T[]): T[] | null {
++  try {
++    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
++    const length = Object.getOwnPropertyDescriptor(value, 'length');
++    if (!length || !Object.hasOwn(length, 'value') || !Number.isInteger(length.value)
++      || length.value < 0 || length.value > allowed.length) return null;
++    const values: T[] = [];
++    for (let index = 0; index < length.value; index += 1) {
++      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
++      if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
++      const id: unknown = descriptor.value;
++      if (typeof id !== 'string' || !allowed.includes(id as T) || values.includes(id as T)) return null;
++      values.push(id as T);
++    }
++    return values;
++  } catch { return null; }
+ }
+ 
+ export function createCampaignProgress(): CampaignProgress {
+@@ -42,33 +68,32 @@
+ }
+ 
+ export function validateCampaignProgress(value: unknown): CampaignProgress | null {
+-  if (!record(value) || !PROGRESS_KEYS.every(key => Object.hasOwn(value, key))) return null;
+-  if (!members(value.completedMissions, CAMPAIGN_MISSION_ORDER)
+-    || !value.completedMissions.every((id, index) => id === CAMPAIGN_MISSION_ORDER[index])) return null;
+-  const n = value.completedMissions.length;
+-  if (!members(value.clues, ['paper-map', ...STORY_CLUE_IDS])) return null;
+-  const c = value.clues.filter(id => id !== 'paper-map').length;
++  const fields = ownDataFields(value, PROGRESS_KEYS);
++  if (!fields) return null;
++  const completed = memberValues(fields.completedMissions, CAMPAIGN_MISSION_ORDER);
++  if (!completed || !completed.every((id, index) => id === CAMPAIGN_MISSION_ORDER[index])) return null;
++  const n = completed.length;
++  const clues = memberValues(fields.clues, ['paper-map', ...STORY_CLUE_IDS]);
++  if (!clues) return null;
++  const c = clues.filter(id => id !== 'paper-map').length;
+   if (c < CLUE_RANGES[n][0] || c > CLUE_RANGES[n][1]
+-    || !STORY_CLUE_IDS.slice(0, c).every(id => value.clues instanceof Array && value.clues.includes(id))) return null;
++    || !STORY_CLUE_IDS.slice(0, c).every(id => clues.includes(id))) return null;
+   const checkpoint = n === 1 && c === 1 ? 'well-paper' : CHECKPOINTS[n];
+-  if (value.checkpoint !== checkpoint || typeof value.tutorialProvided !== 'boolean'
+-    || (n === 0 && value.tutorialProvided) || (n >= 2 && !value.tutorialProvided)
+-    || value.resolved !== (n >= 7)) return null;
+-  if (!members(value.worldFacts, CAMPAIGN_WORLD_FACT_IDS)
+-    || !members(value.providedIntros, CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)))
+-    || typeof value.autoplaySuppressedThrough !== 'number'
+-    || !Number.isInteger(value.autoplaySuppressedThrough) || value.autoplaySuppressedThrough < 0
+-    || value.autoplaySuppressedThrough > Math.min(8, n + 1)) return null;
+-  const clues = value.clues;
+-  const facts = value.worldFacts;
+-  const provided = value.providedIntros;
++  if (fields.checkpoint !== checkpoint || typeof fields.tutorialProvided !== 'boolean'
++    || (n === 0 && fields.tutorialProvided) || (n >= 2 && !fields.tutorialProvided)
++    || fields.resolved !== (n >= 7)) return null;
++  const facts = memberValues(fields.worldFacts, CAMPAIGN_WORLD_FACT_IDS);
++  const provided = memberValues(fields.providedIntros, CAMPAIGN_INTRO_IDS.slice(0, Math.min(8, n + 1)));
++  if (!facts || !provided || typeof fields.autoplaySuppressedThrough !== 'number'
++    || !Number.isInteger(fields.autoplaySuppressedThrough) || fields.autoplaySuppressedThrough < 0
++    || fields.autoplaySuppressedThrough > Math.min(8, n + 1)) return null;
+   return {
+     completedMissions: CAMPAIGN_MISSION_ORDER.slice(0, n),
+     clues: [...(clues.includes('paper-map') ? ['paper-map' as const] : []), ...STORY_CLUE_IDS.slice(0, c)],
+-    checkpoint, tutorialProvided: value.tutorialProvided, resolved: value.resolved,
++    checkpoint, tutorialProvided: fields.tutorialProvided, resolved: fields.resolved,
+     worldFacts: CAMPAIGN_WORLD_FACT_IDS.filter(id => facts.includes(id)),
+     providedIntros: CAMPAIGN_INTRO_IDS.filter(id => provided.includes(id)),
+-    autoplaySuppressedThrough: value.autoplaySuppressedThrough,
++    autoplaySuppressedThrough: fields.autoplaySuppressedThrough,
+   };
+ }
+ 
+@@ -108,20 +133,24 @@
+ 
+ export function checkCampaignCapabilities(p: Readonly<CampaignProgress>, capabilities: Readonly<CampaignCapabilities>): boolean {
+   const requirements = getCampaignRequirements(p);
+-  if (!requirements || !record(capabilities) || capabilities.schema !== 'campaign-1'
+-    || typeof capabilities.revision !== 'string' || capabilities.revision.trim().length === 0
+-    || !members(capabilities.missions, CAMPAIGN_MISSION_ORDER)
+-    || !members(capabilities.checkpoints, CAMPAIGN_CHECKPOINT_IDS)
+-    || !members(capabilities.boundaries, CAMPAIGN_BOUNDARY_IDS)
+-    || !members(capabilities.worldFacts, CAMPAIGN_WORLD_FACT_IDS)) return false;
++  const fields = ownDataFields(capabilities, [
++    'schema', 'revision', 'missions', 'checkpoints', 'boundaries', 'worldFacts',
++    'tutorialOpportunity', 'shrineNameTransaction', 'resolvedExitState', 'realPlayerExitTrigger',
++  ]);
++  if (!requirements || !fields || fields.schema !== 'campaign-1'
++    || typeof fields.revision !== 'string' || fields.revision.trim().length === 0) return false;
++  const missions = memberValues(fields.missions, CAMPAIGN_MISSION_ORDER);
++  const checkpoints = memberValues(fields.checkpoints, CAMPAIGN_CHECKPOINT_IDS);
++  const boundaries = memberValues(fields.boundaries, CAMPAIGN_BOUNDARY_IDS);
++  const facts = memberValues(fields.worldFacts, CAMPAIGN_WORLD_FACT_IDS);
++  if (!missions || !checkpoints || !boundaries || !facts) return false;
+   for (const key of ['tutorialOpportunity', 'shrineNameTransaction', 'resolvedExitState', 'realPlayerExitTrigger'] as const) {
+-    if (!Object.hasOwn(capabilities, key) || typeof capabilities[key] !== 'boolean'
+-      || (requirements[key] && !capabilities[key])) return false;
++    if (typeof fields[key] !== 'boolean' || (requirements[key] && !fields[key])) return false;
+   }
+-  return requirements.missions.every(id => capabilities.missions.includes(id))
+-    && capabilities.checkpoints.includes(requirements.checkpoint)
+-    && requirements.boundaries.every(id => capabilities.boundaries.includes(id))
+-    && requirements.worldFacts.every(id => capabilities.worldFacts.includes(id));
++  return requirements.missions.every(id => missions.includes(id))
++    && checkpoints.includes(requirements.checkpoint)
++    && requirements.boundaries.every(id => boundaries.includes(id))
++    && requirements.worldFacts.every(id => facts.includes(id));
+ }
+ 
+ function result(p: Readonly<CampaignProgress>, status: CampaignTransitionResult['status']): CampaignTransitionResult {
+@@ -152,9 +181,13 @@
+   p: Readonly<CampaignProgress>, event: CampaignEvent, observation: Readonly<CampaignObservation>,
+   capabilities: Readonly<CampaignCapabilities>,
+ ): CampaignTransitionResult {
+-  if (observation.phase !== 'playing' || observation.gameplayInputAvailable !== true
+-    || !['inactive', 'active', 'unknown'].includes(observation.hunt)
+-    || !members(observation.playerBoundaries, CAMPAIGN_BOUNDARY_IDS)) return result(p, 'unavailable');
++  const observed = ownDataFields(observation, ['phase', 'gameplayInputAvailable', 'hunt', 'playerBoundaries']);
++  const boundaries = observed ? memberValues(observed.playerBoundaries, CAMPAIGN_BOUNDARY_IDS) : null;
++  if (!observed || !boundaries || observed.phase !== 'playing' || observed.gameplayInputAvailable !== true
++    || (observed.hunt !== 'inactive' && observed.hunt !== 'active' && observed.hunt !== 'unknown')) return result(p, 'unavailable');
++  const currentObservation: CampaignObservation = {
++    phase: 'playing', gameplayInputAvailable: true, hunt: observed.hunt, playerBoundaries: boundaries,
++  };
+   if (!checkCampaignCapabilities(p, capabilities)) return result(p, 'capability-blocked');
+   let draft = cloneCampaignProgress(p);
+   const n = p.completedMissions.length;
+@@ -193,7 +226,7 @@
+   if (!checkCampaignCapabilities(draft, capabilities)) return result(p, 'capability-blocked');
+   if (event.type !== 'shrine-resolved') {
+     for (let step = 0; step < 8; step += 1) {
+-      const next = nextBoundaryStep(draft, event, observation, n);
++      const next = nextBoundaryStep(draft, event, currentObservation, n);
+       if (!next) break;
+       if (!checkCampaignCapabilities(next, capabilities)) return result(p, 'capability-blocked');
+       draft = next;
+--- a/src/ma-giau-lac/core/campaign-save.ts
++++ b/src/ma-giau-lac/core/campaign-save.ts
+@@ -33,9 +33,18 @@
+   if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
+   if (typeof value === 'number') return Number.isFinite(value);
+   if ((!record(value) && !Array.isArray(value)) || ancestors.has(value)) return false;
++  if (Array.isArray(value)) {
++    if (Object.getPrototypeOf(value) !== Array.prototype) return false;
++    const length = Object.getOwnPropertyDescriptor(value, 'length');
++    if (!length || !Object.hasOwn(length, 'value') || !Number.isInteger(length.value) || length.value < 0) return false;
++    for (let index = 0; index < length.value; index += 1) {
++      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
++      if (!descriptor || !Object.hasOwn(descriptor, 'value')) return false;
++    }
++  }
+   ancestors.add(value);
+   const descriptors = Object.getOwnPropertyDescriptors(value);
+-  if (Object.getOwnPropertySymbols(value).length || Object.values(descriptors).some(d => !('value' in d))) return false;
++  if (Object.getOwnPropertySymbols(value).length || Object.values(descriptors).some(d => !Object.hasOwn(d, 'value'))) return false;
+   const valid = Object.entries(descriptors).every(([key, descriptor]) =>
+     (Array.isArray(value) && key === 'length') || jsonTree(descriptor.value, ancestors));
+   ancestors.delete(value);
+@@ -54,7 +63,7 @@
+   if (!record(raw)) return 'invalid-save';
+   const descriptor = Object.getOwnPropertyDescriptor(raw, 'schema');
+   const marked = Object.hasOwn(raw, 'schema');
+-  if (marked && (!descriptor || !('value' in descriptor) || legacyOnly || descriptor.value !== 'campaign-1')) return 'unsupported-schema';
++  if (marked && (!descriptor || !Object.hasOwn(descriptor, 'value') || legacyOnly || descriptor.value !== 'campaign-1')) return 'unsupported-schema';
+   if (!jsonTree(raw) || !['product', 'version', 'state'].every(key => Object.hasOwn(raw, key))
+     || raw.product !== 'ma-giau-lac' || raw.version !== 1
+     || !structuralKeysValid(raw, marked)) return 'invalid-save';
+--- a/src/ma-giau-lac/core/campaign-progress.test.ts
++++ b/src/ma-giau-lac/core/campaign-progress.test.ts
+@@ -142,3 +142,108 @@
+     const copy = cloneCampaignProgress(freeze(p)); copy.clues.push('paper-map'); expect(p.clues).not.toContain('paper-map');
+   });
+ });
++
++describe('DATA-B1-01 standalone own-array regression', () => {
++  const fields = ['completedMissions', 'clues', 'worldFacts', 'providedIntros'] as const;
++  function progressFor(field: typeof fields[number]): CampaignProgress {
++    if (field === 'completedMissions') return stage(1);
++    if (field === 'clues') return stage(1, 1);
++    const p = stage(0);
++    if (field === 'worldFacts') p.worldFacts = ['pond-shortcut-open'];
++    if (field === 'providedIntros') p.providedIntros = ['cs1'];
++    return p;
++  }
++  function inheritedArray(value: string, getter: boolean, read: () => void): string[] {
++    const array = Array(1);
++    const prototype = Object.create(Array.prototype);
++    Object.defineProperty(prototype, '0', getter ? { get() { read(); return value; } } : { value });
++    Object.setPrototypeOf(array, prototype);
++    return array;
++  }
++  it.each(fields)('DATA-B1-01 rejects inherited standalone %s', field => {
++    const p = progressFor(field);
++    const value = p[field][0];
++    (p as any)[field] = inheritedArray(value, false, () => {});
++    expect(Object.hasOwn(p[field], '0')).toBe(false);
++    expect(validateCampaignProgress(p)).toBeNull();
++  });
++  it.each(fields)('rejects inherited index getter in %s without calling it', field => {
++    const p = progressFor(field); let reads = 0;
++    (p as any)[field] = inheritedArray(p[field][0], true, () => { reads++; });
++    expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
++  });
++  it('DATA-B1-01 rejects future receipt despite an own iterator yielding an unlocked receipt', () => {
++    const p = stage(0); p.providedIntros = ['cs8']; let calls = 0;
++    Object.defineProperty(p.providedIntros, Symbol.iterator, { value: function* () { calls++; yield 'cs1'; } });
++    expect(validateCampaignProgress(p)).toBeNull(); expect(calls).toBe(0);
++  });
++  it('DATA-B1-01 rejects fake prefix despite own iterator and every hooks', () => {
++    const p = stage(1); p.completedMissions = ['mission-8-exit']; let calls = 0;
++    Object.defineProperty(p.completedMissions, Symbol.iterator, { value: function* () { calls++; yield 'mission-1-gate'; } });
++    Object.defineProperty(p.completedMissions, 'every', { value: () => { calls++; return true; } });
++    expect(validateCampaignProgress(p)).toBeNull(); expect(calls).toBe(0);
++  });
++  it('reads required progress fields and numeric indices only from own data descriptors', () => {
++    for (const key of Object.keys(stage(2))) {
++      const p: any = stage(2); const value = p[key]; let reads = 0;
++      Object.defineProperty(p, key, { get() { reads++; return value; } });
++      expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
++    }
++    for (const field of fields) {
++      const p = progressFor(field); const value = p[field][0]; let reads = 0;
++      Object.defineProperty(p[field], '0', { get() { reads++; return value; } });
++      expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
++    }
++    expect(validateCampaignProgress(Object.create(stage(2)))).toBeNull();
++  });
++  it('strips input methods and named getter extras without invoking them or changing canonical values', () => {
++    const p = stage(2); p.worldFacts = ['pond-shortcut-open']; let calls = 0;
++    const expected = validateCampaignProgress(p);
++    for (const array of [p.completedMissions, p.clues, p.worldFacts, p.providedIntros]) {
++      Object.defineProperty(array, Symbol.iterator, { value: function* () { calls++; yield 'foreign'; } });
++      for (const name of ['every', 'filter', 'includes', 'constructor', 'toJSON']) {
++        Object.defineProperty(array, name, { get() { calls++; throw new Error('input hook must not run'); } });
++      }
++      Object.defineProperty(array, 'extra', { value: { benign: [1, 2] }, enumerable: false });
++    }
++    const valid = validateCampaignProgress(p);
++    expect(valid).toEqual(expected); expect(calls).toBe(0);
++    expect(valid).not.toBeNull();
++    if (valid) {
++      independent(valid, p); expect(validateCampaignProgress(valid)).toEqual(valid);
++      for (const array of [valid.completedMissions, valid.clues, valid.worldFacts, valid.providedIntros]) {
++        expect(Object.getOwnPropertySymbols(array)).toEqual([]);
++        expect(Object.hasOwn(array, 'every')).toBe(false); expect(Object.hasOwn(array, 'extra')).toBe(false);
++      }
++    }
++  });
++  it('keeps frozen and nonenumerable own data indices valid without aliases', () => {
++    const p = stage(2); const expected = cloneCampaignProgress(p);
++    for (const array of [p.completedMissions, p.clues, p.worldFacts, p.providedIntros]) {
++      for (let index = 0; index < array.length; index++) Object.defineProperty(array, String(index), { value: array[index], enumerable: false, writable: false });
++      Object.freeze(array);
++    }
++    Object.freeze(p);
++    const valid = validateCampaignProgress(p);
++    expect(valid).toEqual(expected);
++    if (valid) { independent(valid, p); expect(validateCampaignProgress(valid)).toEqual(valid); }
++  });
++  it('uses detached member copies for capability and boundary decisions too', () => {
++    const p = stage(0); const capability = caps(); capability.missions = []; let calls = 0;
++    Object.defineProperty(capability.missions, 'includes', { value: () => { calls++; return true; } });
++    expect(checkCampaignCapabilities(p, capability)).toBe(false);
++    const observed = observation();
++    Object.defineProperty(observed.playerBoundaries, 'includes', { value: () => { calls++; return true; } });
++    const result = reduceCampaignProgress(p, { type: 'reevaluate-boundaries' }, observed, caps());
++    expect(result.status).toBe('repeat'); expect(result.progress).toEqual(p); expect(calls).toBe(0);
++  });
++  it('rejects nonplain arrays and oversized sparse enum arrays before reading indices', () => {
++    for (const prototype of [null, Object.create(Array.prototype)]) {
++      const p = stage(0); Object.setPrototypeOf(p.providedIntros, prototype);
++      expect(validateCampaignProgress(p)).toBeNull();
++    }
++    const p = stage(0); p.providedIntros = Array(9); let reads = 0;
++    Object.defineProperty(p.providedIntros, '0', { get() { reads++; return 'cs1'; } });
++    expect(validateCampaignProgress(p)).toBeNull(); expect(reads).toBe(0);
++  });
++});
+--- a/src/ma-giau-lac/core/campaign-save.test.ts
++++ b/src/ma-giau-lac/core/campaign-save.test.ts
+@@ -201,3 +201,69 @@
+     expect(getItem).not.toHaveBeenCalled(); expect(setItem).not.toHaveBeenCalled();
+   });
+ });
++
++describe('DATA-B1-01 raw array boundary regression', () => {
++  const fields = ['completedMissions', 'clues', 'worldFacts', 'providedIntros'] as const;
++  function inheritedArray(value: string, getter: boolean, read: () => void): string[] {
++    const array = Array(1); const prototype = Object.create(Array.prototype);
++    Object.defineProperty(prototype, '0', getter ? { get() { read(); return value; } } : { value });
++    Object.setPrototypeOf(array, prototype); return array;
++  }
++  function progressFor(field: typeof fields[number]): CampaignProgress {
++    if (field === 'completedMissions') return stage(1);
++    if (field === 'clues') {
++      const p = stage(1); p.clues = [STORY_CLUE_IDS[0]]; p.checkpoint = 'well-paper'; return p;
++    }
++    const p = stage(0);
++    if (field === 'worldFacts') p.worldFacts = ['pond-shortcut-open'];
++    if (field === 'providedIntros') p.providedIntros = ['cs1'];
++    return p;
++  }
++  it.each([false, true])('DATA-B1-01 blocks raw inherited legacy indices getter=%s before stringify', getter => {
++    const state = createRunState(); state.phase = 'playing'; state.checkpoint = 'well'; let reads = 0;
++    state.completedLandmarks = inheritedArray('well', getter, () => { reads++; }) as typeof state.completedLandmarks;
++    state.clues = inheritedArray(STORY_CLUE_IDS[0], getter, () => { reads++; }) as typeof state.clues;
++    const raw = { product: 'ma-giau-lac', version: 1, state };
++    expect(Object.hasOwn(state.completedLandmarks, '0')).toBe(false);
++    expect(Object.hasOwn(state.clues, '0')).toBe(false);
++    expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(reads).toBe(0);
++  });
++  it.each(fields)('DATA-B1-01 blocks direct restore inherited %s', field => {
++    const raw = saved(progressFor(field)); const value = raw.state.progress[field][0];
++    (raw.state.progress as any)[field] = inheritedArray(value, false, () => {});
++    expect(prepareCampaignRestore(raw, caps(), 'continue')).toEqual({ ok: false, reason: 'invalid-save' });
++  });
++  it.each(fields)('blocks direct restore inherited getter in %s without calling it', field => {
++    const raw = saved(progressFor(field)); const value = raw.state.progress[field][0]; let reads = 0;
++    (raw.state.progress as any)[field] = inheritedArray(value, true, () => { reads++; });
++    expect(prepareCampaignRestore(raw, caps(), 'retry')).toEqual({ ok: false, reason: 'invalid-save' }); expect(reads).toBe(0);
++  });
++  it('blocks dense custom-prototype arrays before inherited toJSON can run', () => {
++    const raw = makeRunSave(createRunState()); const prototype = Object.create(Array.prototype); let calls = 0;
++    Object.defineProperty(prototype, 'toJSON', { get() { calls++; return () => { calls++; return []; }; } });
++    Object.setPrototypeOf(raw.state.clues, prototype);
++    expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(calls).toBe(0);
++  });
++  it('rejects own index and array-extra accessors without evaluating getters', () => {
++    for (const key of ['0', 'every', 'includes', 'filter', 'constructor', 'toJSON']) {
++      const raw = makeRunSave(createRunState()); const array = ['paper-map']; let calls = 0;
++      Object.defineProperty(array, key, { get() { calls++; return 'paper-map'; } });
++      raw.state.clues = array as typeof raw.state.clues;
++      expect(migrateOwnLegacySave(raw)).toEqual({ ok: false, reason: 'invalid-save' }); expect(calls).toBe(0);
++    }
++  });
++  it('keeps dense frozen own-data arrays and benign extras, stripping extras from the canonical output', () => {
++    const raw = saved(stage(2));
++    for (const array of [raw.state.progress.completedMissions, raw.state.progress.clues, raw.state.progress.worldFacts, raw.state.progress.providedIntros]) {
++      for (let index = 0; index < array.length; index++) Object.defineProperty(array, String(index), { value: array[index], enumerable: false, writable: false });
++      Object.defineProperty(array, 'extra', { value: { benign: [1, 2] }, enumerable: false }); Object.freeze(array);
++    }
++    const restored = prepareCampaignRestore(raw, caps(), 'continue'); expect(restored.ok).toBe(true);
++    if (restored.ok) {
++      independent(restored.plan.progress, raw.state.progress);
++      for (const array of [restored.plan.progress.completedMissions, restored.plan.progress.clues, restored.plan.progress.worldFacts, restored.plan.progress.providedIntros]) expect(Object.hasOwn(array, 'extra')).toBe(false);
++      const rebuilt = makeCampaignSave(restored.plan.progress, restored.plan.playTimeSeconds, caps()); expect(rebuilt.ok).toBe(true);
++      if (rebuilt.ok) expect(prepareCampaignRestore(rebuilt.save, caps(), 'continue')).toEqual(restored);
++    }
++  });
++});

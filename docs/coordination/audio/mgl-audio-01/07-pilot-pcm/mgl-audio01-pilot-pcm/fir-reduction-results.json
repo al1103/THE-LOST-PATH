@@ -1,0 +1,56 @@
+[
+  {
+    "sampleRate": 44100,
+    "recipe": "bed",
+    "samplePeak": 0.11441854387521744,
+    "samplePeakDbFS": -18.83007166994608,
+    "lanczos32Tap4xPeak": 0.1147741705578266,
+    "lanczos32Tap4xPeakDbFS": -18.803116741608786,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 44100,
+    "recipe": "controls-stress",
+    "samplePeak": 0.49087631702423096,
+    "samplePeakDbFS": -6.1805584101029805,
+    "lanczos32Tap4xPeak": 0.49087631702423096,
+    "lanczos32Tap4xPeakDbFS": -6.1805584101029805,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 44100,
+    "recipe": "near-cues",
+    "samplePeak": 0.20105449855327606,
+    "samplePeakDbFS": -13.933724104043348,
+    "lanczos32Tap4xPeak": 0.20133228400385295,
+    "lanczos32Tap4xPeakDbFS": -13.921731592088884,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "bed",
+    "samplePeak": 0.11509999632835388,
+    "samplePeakDbFS": -18.778493804480735,
+    "lanczos32Tap4xPeak": 0.11517963699415464,
+    "lanczos32Tap4xPeakDbFS": -18.772485890958848,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "controls-stress",
+    "samplePeak": 0.49083656072616577,
+    "samplePeakDbFS": -6.181261912777596,
+    "lanczos32Tap4xPeak": 0.49083656072616577,
+    "lanczos32Tap4xPeakDbFS": -6.181261912777596,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "near-cues",
+    "samplePeak": 0.2173174023628235,
+    "samplePeakDbFS": -13.25810989627399,
+    "lanczos32Tap4xPeak": 0.2185381529423639,
+    "lanczos32Tap4xPeakDbFS": -13.209454636949404,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  }
+]

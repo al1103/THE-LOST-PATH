@@ -1,0 +1,72 @@
+
+Running 10 tests using 1 worker
+
+
+[1/10] tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted
+  1) tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ }) with timeout 10000ms
+      - waiting for getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+
+
+      19 |   await page.keyboard.press('e');
+      20 |   const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+    > 21 |   await expect(closePrompt).toBeVisible();
+         |                             ^
+      22 |   expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+      23 |   await page.keyboard.up('q');
+      24 |
+        at /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts:21:29
+
+    Error Context: ../../../../../../tmp/mgl-isolated-qa-attempt3/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md
+
+
+
+[2/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors
+[3/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:22:1 › does not offer a foreign legacy save as Continue
+[4/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects malformed JSON as Continue
+[5/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects a foreign product under the current save key as Continue
+[6/10] tests/e2e/ma-giau-lac/first-slice.spec.ts:44:1 › continues a gate state earned through real gameplay after reload
+[7/10] tests/e2e/ma-giau-lac/rendering.spec.ts:3:1 › renders the lit scene through successive viewport changes without framebuffer failures
+[8/10] tests/e2e/ma-giau-lac/rendering.spec.ts:28:1 › F changes the actual lit scene and keyboard and mouse input remain usable
+[9/10] tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter
+  2) tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ }) with timeout 10000ms
+      - waiting for getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })
+
+
+      36 |   await page.keyboard.press('Enter');
+      37 |
+    > 38 |   await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+         |                                                                                       ^
+      39 |   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+      40 | });
+      41 |
+        at /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts:38:87
+
+    Error Context: ../../../../../../tmp/mgl-isolated-qa-attempt3/ui-keeps-the-real-gate-act-35b54-mes-and-opens-it-with-Enter/error-context.md
+
+
+
+[10/10] tests/e2e/ma-giau-lac/ui.spec.ts:42:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint
+  2 failed
+    tests/e2e/ma-giau-lac/doors.spec.ts:3:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+    tests/e2e/ma-giau-lac/ui.spec.ts:24:1 › keeps the real gate action button focused across frames and opens it with Enter 
+  8 passed (2.4m)

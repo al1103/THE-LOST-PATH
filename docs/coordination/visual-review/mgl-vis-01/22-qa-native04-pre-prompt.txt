@@ -1,0 +1,3534 @@
+Bạn là Claude độc lập, chỉ REVIEW ĐỌC-ONLY. Không tools, không sửa tệp. Review PRE đúng MGL-QA-NATIVE-04 proposal SHA501a7b024a0fb8bd9661db03a49cb5c9f8cdebbcf02e6615a9a934b5aa3bbd66 và exact patch SHAfc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23. Chỉ test helper và hai bài E2E, không runtime/config/timeout. Nêu blocker/false positive/coverage loss cụ thể và kết luận rõ OVERALL PASS hoặc BLOCKED cho đúng phiên bản. Không dùng diagnostic thay suite, không đòi fake target hoặc focus mới sau action. Giữ W2200 Q220 E ở hướng tâm, Enter same real node12RAF trướcEnter, close/reopen/Qignored/passage assertions, native pointer-lock aim+bounded reversedeltas. Chưa apply, source freeze3; chỉ apply sau PASS+ledger+thaw. 10E2E rerun và torchP1/Gate độc lập. Không review ảnh, không đề nghị gửi ảnh cho Claude. Trong đề xuất khả năng restore thất bại thì test FAIL chứ không tuyên bố recovered. Xét nó có fail closed đúng và coverage có phản ánh người chơi thật. Nếu chỉ giới hạn driver fixed Chrome viewport đã nêu và không che regression, không yêu cầu crossbrowser mới ngoài phạm vi.
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/AGENTS.md SHA256 e36d28089c3300deaf19ff0c55a7d8cac6649420fd38542a4b7cc448255a9b25
+# Hệ thống Đa Agent Chặt chẽ: 1 Điều phối + 5 Lead Nòng cốt + 3 Chuyên gia Kiểm định
+
+## 1. Mục tiêu Sản phẩm Hiện tại
+
+Sản phẩm duy nhất đang phát triển là **MA GIẤU — LẠC** (`0.1.0`, App ID `vn.magiau.lac`): game kinh dị 3D góc nhìn thứ nhất lấy bối cảnh xóm quê Việt Nam cổ xưa bỏ hoang, **ma mị, rùng rợn** (nhà cột cao bê tông cũ mốc nứt nẻ đặt trên đế đá loe, mái dốc xà lộ tối màu xiêu vẹo, cổng tre mục, xe kéo gỗ gãy, đèn dầu/nến bàn thờ leo lét) — **ĐÃ loại bỏ hoàn toàn** định hướng "nhà tranh vách đất bùn trát rơm nghèo khổ" trước đây (chính thức đổi hướng theo yêu cầu người dùng 2026-11-30: "bỏ nhà tranh vách đất đi và đập hết đi làm lại từ đầu sao cho ma mị"), render theo phong cách **3D toon / graphic-novel kinh dị** (viền mực đen toàn cảnh, cel-shading phẳng, đèn pin là nguồn sáng chính, sepia→đen), chơi ngoại tuyến 100% trên Windows x64.
+
+- **Tài liệu gốc bắt buộc đọc:**
+  1. [docs/README.md](docs/README.md) — Chỉ mục toàn bộ tài liệu dự án
+  2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Kiến trúc phân lớp & hằng số vật lý/công bằng bất biến
+  3. [docs/QUALITY-GATES.md](docs/QUALITY-GATES.md) — 4 Cổng Mốc kiểm duyệt (`Gate 1` → `Gate 4`) & tiêu chí chặn `P0`/`P1`
+  4. [docs/superpowers/specs/2026-11-29-ma-giau-lac-design.md](docs/superpowers/specs/2026-11-29-ma-giau-lac-design.md) & [docs/superpowers/plans/2026-11-29-ma-giau-lac.md](docs/superpowers/plans/2026-11-29-ma-giau-lac.md)
+- **Không gian mã nguồn & công cụ:** Toàn bộ mã runtime đặt độc lập tại `src/ma-giau-lac/`, kiểm tra bằng `tsconfig.ma-giau-lac.json`, `vitest.ma-giau-lac.config.ts`, `playwright.ma-giau-lac.config.ts`. Đầu ra phát hành đặt tại `release/ma-giau-lac/0.1.0/`.
+
+## 2. Cơ cấu Đội ngũ & Phạm vi Độc quyền (`Single-Writer Leases`)
+
+Giữ nguyên UUID của `00 Coordinator` và 5 Lead nòng cốt (`01`–`05`), đồng thời bổ sung 3 Agent chuyên gia (`06`–`08`) để khóa chặt âm thanh ngoại tuyến, kiểm toán hình học/công bằng và kiểm duyệt độc lập từng mốc:
+
+| Mã | Vai trò | Hồ sơ quy chuẩn | Phạm vi được phép ghi (Không chồng chéo) |
+| --- | --- | --- | --- |
+| `00` | Chief Coordinator & Release Governor | `docs/agents/00-coordinator.md` | `AGENTS.md`, `TEAM.md`, `ORCHESTRATION.md`, `agents.json`, `docs/*.md`, `docs/coordination/**`, `docs/agents/**` |
+| `01` | Narrative, Folklore & Level Lead | `docs/agents/01-game-designer.md` | `src/ma-giau-lac/content/**`, `docs/superpowers/**` |
+| `02` | Gameplay Systems, State & Ghost AI Lead | `docs/agents/02-gameplay-developer.md` | `src/ma-giau-lac/contracts.ts`, `src/ma-giau-lac/main.ts`, `src/ma-giau-lac/core/**` |
+| `03` | 3D Environment & Physical Doors Lead | `docs/agents/03-3d-artist.md` | `src/ma-giau-lac/world/**` |
+| `04` | 3D Viewmodel & Accessible UI Lead | `docs/agents/04-ui-developer.md` | `src/ma-giau-lac/flashlight/**`, `src/ma-giau-lac/ui/**` |
+| `05` | QA, Playthrough & Release Verifier | `docs/agents/05-qa-tester.md` | `tests/e2e/ma-giau-lac/**`, `docs/qa/ma-giau-lac/**` |
+| `06` | Soundscape & Offline Audio Specialist | `docs/agents/06-audio-specialist.md` | `src/ma-giau-lac/audio/**`, `public/ma-giau-lac/audio/**` |
+| `07` | Spatial Geometry & Fairness Auditor *(Read-only)* | `docs/agents/07-spatial-fairness-auditor.md` | Chỉ ghi báo cáo kiểm toán `docs/reviews/ma-giau-lac/spatial-audit-*.md` |
+| `08` | Independent Milestone Gate Reviewer *(Read-only)* | `docs/agents/08-gate-reviewer.md` | Chỉ ghi biên bản cổng mốc `docs/reviews/ma-giau-lac/milestone-*-review.md` |
+| `09` | Narrative Critic & Devil's Advocate *(Read-only)* | `docs/agents/09-narrative-critic.md` | Chỉ ghi biên bản phản biện cốt truyện `docs/reviews/ma-giau-lac/narrative-debate-*.md` |
+| `Root` | Platform, Packaging & Build Owner | `TEAM.md` | `package.json`, `package-lock.json`, `index.html`, `vite.config.ts`, `*.config.ts`, `tsconfig*.json`, `electron/**`, `scripts/**`, `build/**`, `dist/**`, `release/ma-giau-lac/**`, `.claude/agents/**` |
+
+Các định nghĩa subagent tương ứng cũng có sẵn trong `.claude/agents/mgl-*.md` để gọi trực tiếp khi kiểm tra hoặc triển khai theo từng mảng.
+
+## 3. Quy tắc Kỹ thuật & Phối hợp Bắt buộc
+
+1. **Một người ghi mỗi tệp (`One Writer Per File`):** Đối chiếu `docs/coordination/LEASES.json` trước mọi thao tác ghi. Không tự ý sửa vùng của Agent khác khi chưa được `00` chuyển lease tường minh.
+   - **Bắt buộc chống ghi đè đồng thời ngoài tầm kiểm soát (bài học sự cố 2026-11-30):** nhiều phiên Claude Code có thể cùng mở trên cùng một thư mục dự án song song mà hệ thống lease tĩnh này KHÔNG tự phát hiện được. Trước khi bắt đầu sửa một tệp đã lease, agent phải `Read` lại tệp đó NGAY TRƯỚC khi ghi (không dùng bản đã đọc từ đầu phiên nếu phiên kéo dài nhiều phút). Sau khi hoàn tất một tác vụ ghi kéo dài (> ~2 phút hoặc > 5 lượt sửa), agent PHẢI kiểm tra lại `git diff`/thời gian sửa đổi của tệp đó xem có bị ai khác ghi đè trong lúc mình đang làm hay không, trước khi báo cáo hoàn tất.
+   - Nếu phát hiện tệp đã đổi nội dung theo hướng mình không kiểm soát (vật liệu/kiến trúc/giá trị số khác lạ không phải do mình vừa sửa): **TUYỆT ĐỐI không tự ý ghi đè hay âm thầm revert** — dừng lại, báo cáo rõ nội dung xung đột cho điều phối/người dùng quyết định trước khi tiếp tục (xem cách Agent 03 xử lý đúng sự cố ghi đè `world/index.ts` ngày 2026-11-30 làm mẫu).
+   - **Nguyên tắc chung (áp dụng cho MỌI thay đổi xuyên lease, không riêng ví dụ nào):** khi một thay đổi động tới bất kỳ kiểu/hàm/hằng số dùng chung (ví dụ `DoorId`, `InteractionTarget`, tên object 3D mà agent khác tra cứu theo chuỗi, key trong `SaveData`...), agent phải tự `grep` toàn bộ `src/ma-giau-lac/**` (và `tests/**`) để liệt kê HẾT nơi tiêu thụ trước khi coi là xong — không chỉ tự tin vì tệp mình sở hữu đã xanh. Người điều phối (`00`) CHỈ ĐỊNH THỨ TỰ tường minh cho từng Agent liên quan (ai sửa hợp đồng gốc trước, ai cập nhật nơi tiêu thụ sau) thay vì chạy song song không kiểm soát, để tránh trạng thái biên dịch lỗi kéo dài hoặc hai bên tự đoán sai ý nhau. (Ví dụ đã xảy ra: sửa `DoorId` trong `contracts.ts` kéo theo `world/**`.)
+   - **Tự kiểm tra trước khi báo cáo hoàn tất (Self-Verification — áp dụng cho MỌI loại việc, không chỉ xung đột ghi tệp):** không được coi một việc là "xong" chỉ vì `typecheck`/`test` của riêng phạm vi mình xanh. Trước khi gửi báo cáo hoàn tất, agent phải tự đặt câu hỏi "lỗi cơ bản nào người dùng sẽ thấy ngay khi mở game lên mà mình chưa tự kiểm?" và chủ động kiểm tra, cụ thể:
+     - Thay đổi hình học/bố cục 3D: tự rà soát toạ độ các object mới/vừa dời có `Box3`/AABB chồng lấn bất hợp lý với object khác không (ví dụ cột chồng lên ghế) — đừng để người dùng tự chụp ảnh rồi phát hiện ra.
+     - Thay đổi hợp đồng dùng chung: chạy `npm run typecheck`/`npm test` ở **toàn bộ project**, không chỉ tệp mình sửa, trước khi báo cáo Exit 0.
+     - Thay đổi liên quan hiển thị/game thật: nếu có thể, tự chạy thử (chụp ảnh gameplay thật qua `scripts/capture-worlds.mjs` hoặc tương đương) thay vì chỉ suy luận từ số liệu, để bắt lỗi "cơ bản" sớm nhất có thể thay vì để lộ ra ở vòng phản hồi sau với người dùng.
+2. **Tuân thủ cứng các bất biến trong `docs/ARCHITECTURE.md`:**
+   - Khóa lưu duy nhất `ma-giau-lac-save-v1`; không bao giờ nhận save ngoại lai.
+   - Cửa 3D xoay bản lề thật `0°` / `18°` (`Q`-peek `~0.25 m`) / `90°` (`E` hủy `Q` mở thẳng `90°`; `Q` bị bỏ qua khi cửa đang mở), đồng bộ tuyệt đối giữa mesh, `Box3` collider và `occluders`.
+   - Thực thể trốn tìm chỉ đổi chỗ khi cả 4 điểm mẫu bị che kín và nằm ngoài frustum + `12°`; bị nhìn thì dừng tối đa `2 s` rồi lùi bộ `≤ 0.8 m/s`; cảnh báo săn `≥ 5 m` và tối thiểu `3 s` trước khi bắt ở `≤ 1.1 m` khi khuất tầm nhìn.
+   - Giải phóng sạch 100% `BufferGeometry`, `Material`, `Texture`, `AudioContext` và `EventListener` trong `dispose()` / `stop()`.
+   - Offline tuyệt đối dưới `file://`, không gọi mạng ngoài ở runtime, không viết comment thừa trong code.
+   - **Phong cách hình ảnh: 3D toon / graphic-novel kinh dị — mô hình 3D thật nhưng render giống trang truyện tranh/webtoon vẽ tay: viền mực đen dày bao quanh MỌI vật thể, cel-shading phẳng từng mảng (không gradient mượt), tương phản sáng/tối cực mạnh (chiaroscuro), đèn pin là nguồn sáng chính, bảng màu nâu/sepia ở vùng sáng → gần đen tuyền ở vùng tối. Nghiệm thu bằng ẢNH CHỤP gameplay thực tế, không phải grep. Xem Mục 4 (đã cập nhật 2026-11-30, thay thế định hướng PBR-mềm trước đây).**
+3. **Bàn giao bằng bằng chứng thật (`docs/coordination/HANDOFF-TEMPLATE.md`):**
+   - Mọi báo cáo hoàn tất phải kèm lệnh đã chạy thực tế (`npm run typecheck`, `npm test`, `check-ui.mjs`, `test:e2e`) với Exit `0`.
+   - Không qua mốc mới nếu `07` (cho Gate 2–3), `05` (QA) và `08` (Gate Reviewer độc lập) chưa xác nhận sạch lỗi `P0`/`P1` theo `docs/QUALITY-GATES.md`.
+   - Trong cửa sổ `SOURCE FREEZE` (E2E hành trình hoặc đóng gói Windows), mọi nhóm ngừng sửa mã nguồn để bảo toàn hiệu lực bằng chứng kiểm thử.
+
+### Claude review trước khi làm từng phần của spec
+
+- Trước khi giao việc hoặc bắt đầu một phần, agent phụ trách phải gửi **đúng phần sắp làm** cho một phiên Claude độc lập: tên mục hoặc Task ID, yêu cầu, cách làm dự kiến, ràng buộc và tiêu chí nghiệm thu. Nếu đang soạn spec mới, gửi dàn ý của phần đó trước khi viết chi tiết. Riêng phần **cốt truyện chính / manh mối / câu đố bài vị** (không áp dụng cho text HUD nhỏ), `01` (Tác giả) và `09` (Phản biện cốt truyện) tranh biện **tối đa 2 vòng** đến khi `09` chấm `READY_FOR_CLAUDE` (sau vòng 2 nếu chỉ còn khác biệt gu văn phong thì `00` hoặc người dùng chốt) rồi mới gửi Claude duyệt. Review toàn bộ spec hoặc review phần trước không thay cho bước này.
+- Gửi nội dung trên qua stdin cho `claude -p --tools "" --strict-mcp-config --disable-slash-commands` để Claude chỉ nhận xét, không sửa tệp. Yêu cầu Claude chỉ ra điểm mơ hồ, rủi ro, tiêu chí còn thiếu và kết luận `PASS` hoặc `BLOCKED` cho đúng phần đó.
+- Chỉ triển khai khi Claude trả `PASS` cho bản hiện tại. Nếu `BLOCKED`, sửa đề xuất và gửi lại; nếu không gọi được Claude hoặc không có kết luận rõ, dừng phần đó và báo người dùng, không tự duyệt. Nếu đổi phạm vi, cách làm hoặc tiêu chí đã duyệt, phải gửi lại trước khi tiếp tục.
+- `00` ghi mục đã review, kết luận thực tế và góp ý đã xử lý vào `docs/coordination/TASK-LEDGER.md` trước khi giao triển khai. Bước này không thay thế QA và review cuối mốc.
+
+### Tự động triển khai sau khi Claude duyệt
+
+- **Claude trả `PASS` cho đúng phần và phiên bản hiện tại thì agent phải tự động làm tiếp, không hỏi lại người dùng có muốn triển khai hay tiếp tục không.** `00` ghi kết quả review, giao đúng chủ sở hữu lease; agent triển khai, chạy kiểm tra, sửa lỗi và bàn giao bằng bằng chứng thật. Không dừng công việc chỉ để báo đã có `PASS` hoặc chờ thêm một câu xác nhận.
+- Sau khi hoàn tất một phần, tự tiếp tục phần kế tiếp trong phạm vi công việc người dùng đã giao. Nếu còn phụ thuộc hoặc Gate chưa đạt, chủ động hoàn thành phần còn thiếu và thực hiện review/QA cần thiết theo đúng thứ tự; không coi Claude `PASS` là thay thế chữ ký Gate, kiểm thử hoặc quyền ghi tệp.
+- Các lựa chọn triển khai thông thường và vòng sửa → review lại → kiểm tra được thực hiện tự động. Chỉ hỏi người dùng khi có vướng mắc thực sự cần quyết định của họ theo các quy tắc hiện hành, chẳng hạn xung đột ghi đè chưa được phân xử hoặc thông tin bắt buộc không thể tự xác minh; phải nêu rõ điểm đang chặn, không hỏi xác nhận chung chung.
+
+### Vòng chất lượng hình ảnh bắt buộc cho từng phần
+
+- **Chỉ đạo người dùng ngày 2026-11-30: “chụp ảnh bạn tự review không cần Claude review ảnh”.** Agent chụp gameplay thật và tự xem, đánh giá, sửa rồi chụp lại; **không gửi ảnh cho Claude**. Claude tiếp tục review độc lập đề xuất/mã theo quy trình trước triển khai. Quy tắc này thay yêu cầu Claude review ảnh trước đây và được giữ đến khi người dùng đổi chỉ đạo; không hỏi lại giữa các bước.
+- Với mỗi phần cảnh/model, `00` giao phạm vi nhỏ, rõ ràng cho đúng chủ sở hữu: ví dụ cổng tre/xe kéo, nhà/cột/mái, nội thất/bàn thờ, môi trường/ánh sáng hoặc tay/đèn pin. Thực hiện liên tục từng phần theo phụ thuộc.
+- Sau mỗi phần và mỗi lần sửa ảnh hưởng hiển thị, chụp **gameplay MA GIẤU — LẠC đang chạy thật** bằng pipeline render, hậu kỳ, camera và đèn pin của game. Chụp tổng thể ở tầm mắt người chơi và cận/góc khác đủ để thấy phần vừa làm; không dùng ảnh game cũ, mockup hoặc render riêng với ánh sáng khác để thay bằng chứng. Chụp bộ nghiệm thu khi nguồn ổn định, reload bản mới và kiểm hash trước/sau.
+- Agent phải **mở và xem nội dung ảnh**, đánh giá hình khối/tỷ lệ, mốc nứt/sờn cũ, tiếp xúc/chồng lấn nhìn thấy, bố cục/lối đi, không khí ma mị và phong cách **viền mực toàn cảnh, cel-shading phẳng, chiaroscuro, đèn pin chủ đạo, sepia→đen**. Ghi rõ ảnh/góc, lỗi/mức độ và tiêu chí sửa; không dùng grep shader hoặc tests xanh để kết luận hình ảnh đạt.
+- Nếu chưa đạt, tự chuyển lỗi về đúng người viết, sửa → kiểm tra liên quan → chụp lại → tự review ảnh mới, lặp đến khi đạt tiêu chí của phần. Sau đó tự làm phần tiếp theo đã được giao. Không sửa ảnh để che lỗi, hạ tiêu chí hoặc coi một phần đạt là toàn cảnh/toàn game đã đạt.
+- Lưu ảnh, phiên bản/hash nguồn và ảnh, ghi chú tự review cùng kết quả kiểm tra vào hồ sơ QA/điều phối theo lease; lưu prompt/phản hồi Claude cho phần đề xuất/mã riêng và không gắn nhãn Claude visual PASS. Nếu nguồn đổi, xác minh lại trước khi dùng kết luận.
+- Review ảnh của agent bổ sung cho QA/kiểm toán/Gate, không tự thay chữ ký nghiệm thu mốc theo `docs/QUALITY-GATES.md`.
+
+## 4. Phong cách Hình ảnh Bắt buộc (3D Toon / Graphic-Novel Kinh dị — Cập nhật 2026-11-30)
+
+> **Bất biến nghệ thuật, ngang hàng các bất biến ở Mục 3. Thay thế hoàn toàn định hướng "PBR mềm + viền chỉ nhân vật" cũ, theo yêu cầu đổi hướng chính thức của người dùng ngày 2026-11-30.** Mô hình 3D vẫn dựng thật (hình học, ánh sáng thật trong scene three.js), nhưng lớp hiển thị cuối (render/post-process) phải cho cảm giác như một trang truyện tranh/webtoon kinh dị vẽ tay: **viền mực đen dày bao quanh MỌI vật thể** (môi trường lẫn nhân vật/đồ vật, không còn giới hạn chỉ nhân vật/vật chính), **cel-shading phẳng từng mảng** (không gradient mượt kiểu PBR liên tục), **tương phản sáng/tối cực mạnh (chiaroscuro)**, **đèn pin là nguồn sáng chính** dẫn dắt tầm nhìn, **bảng màu nâu/sepia ở vùng sáng → gần đen tuyền ở vùng tối**. Chỉ đổi lớp hiển thị; không đụng gameplay, cơ chế cửa 3D (góc bản lề/collider/occluder), cơ chế đèn pin (pin/sạc), save `ma-giau-lac-save-v1`, hay quy tắc dispose.
+
+1. **Viền mực (ink outline) TOÀN CẢNH:** mọi vật thể trong cảnh đều có viền đen dày, rõ nét — không còn giới hạn chỉ nhân vật/vật thể tương tác như quy định cũ. Có thể mở rộng từ pass edge-detection (normal + depth) đã có trong `main.ts`, nhưng phải tăng độ dày/độ tương phản viền và áp cho toàn bộ hình học trong cảnh.
+2. **Cel-shading phẳng từng mảng:** lượng tử hoá độ sáng vật liệu thành các bậc sáng-tối rời rạc (ví dụ 2–4 bậc rõ rệt) thay vì gradient mượt liên tục. Có thể giữ hình học/bóng đổ thật của three.js nhưng thêm bước lượng tử hoá trong shader post-process hoặc đổi sang vật liệu có gradient map rời rạc (`MeshToonMaterial` + `gradientMap`, hoặc `onBeforeCompile` lượng tử hoá ánh sáng).
+3. **Chiaroscuro cực mạnh, đèn pin là nguồn sáng chính:** giảm mạnh/triệt tiêu ánh sáng nền (hemisphere/trăng), để đèn pin là nguồn sáng chủ đạo dẫn dắt tầm nhìn; vùng ngoài chùm đèn pin tối gần như đen tuyền.
+4. **Bảng màu:** vùng được chiếu sáng ngả nâu/sepia ấm; vùng tối chuyển gần như đen tuyền (thay cho tông bạc màu/nâu-vàng nến dịu của quy định cũ).
+5. **`renderer.toneMapping`:** không bắt buộc giữ `ACESFilmicToneMapping`/`AgXToneMapping` như quy định cũ — được phép dùng `NoToneMapping` hoặc tone mapping khác nếu phù hợp với hiệu ứng cel-shading/chiaroscuro, miễn giữ `outputColorSpace = THREE.SRGBColorSpace`.
+6. **Không khí kinh dị:** `THREE.Fog`/`FogExp2` tối, **vignette + grain** (post nhẹ, bundle offline), bụi lơ lửng — giữ nguyên tinh thần nhưng có thể tăng cường độ cho khớp chiaroscuro mạnh hơn.
+7. **Nghiệm thu = SO ẢNH, KHÔNG grep:** chụp màn hình gameplay thực tế (`node scripts/capture-worlds.mjs` hoặc ảnh từ `npm run verify:win`) rồi đối chiếu với mô tả phong cách ở trên (viền mực toàn cảnh, cel-shading phẳng, chiaroscuro mạnh, đèn pin là nguồn sáng chính, palette nâu/sepia→đen). `docs/art-reference/` (khung mẫu PBR mềm cũ) không còn là chuẩn đối chiếu bắt buộc duy nhất cho tới khi có khung mẫu mới; Agent `08` + QA `05` + người dùng xác nhận trực tiếp qua ảnh chụp gameplay mới qua. Vì là đích THỊ GIÁC, tiêu chí này KHÔNG thay bằng grep từ khóa được.
+
+## 5. Ngôn ngữ
+
+- Trao đổi với người dùng và viết tài liệu điều phối bằng **tiếng Việt**.
+- Toàn bộ nội dung hiển thị trong game là **tiếng Việt tự nhiên**, đúng bối cảnh nông thôn Việt Nam xưa.
+
+## Personal video defaults
+
+For any video creation or editing task, read and apply the saved user preferences in `C:/Users/phamt/.codex/skills/video-audio-preferences/SKILL.md` when narration or audio treatment is relevant. Prioritize expressive, natural narration with meaningful emphasis, pauses and varied pacing; time the picture to the voice. Preserve explicit language, tone, narration, music and silence choices. Current user instructions take precedence.
+
+The user produces videos for international viewers. Use English as the working default for narration, on-screen text and subtitles unless the current task names another market or language. Continue communicating with the user in Vietnamese. No country or accent is fixed; adapt to a specified audience.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/ARCHITECTURE.md SHA256 995801495924246834c15265287edf3d11ed04c88c66bcc54957d47343475441
+# Kiến trúc Kỹ thuật & Bất biến Hệ thống — MA GIẤU — LẠC
+
+Tài liệu này khóa chặt ranh giới kiến trúc và các hằng số vật lý/gameplay mà mọi Agent (`01`–`08`) phải tuân thủ tuyệt đối.
+
+## 1. Sơ đồ phân lớp (`src/ma-giau-lac/`)
+
+```text
+src/ma-giau-lac/
+├── contracts.ts          # Nguồn chân lý kiểu dữ liệu duy nhất (State, World, Door, Ghost, UI, Audio, Flashlight)
+├── main.ts               # Bộ điều phối vòng lặp frame, input cấp cao, kết nối World + Player + Flashlight + Ghost + Audio + UI
+├── content/              # (01) Dữ liệu tuyến làng, manh mối, bài vị miếu, văn bản tiếng Việt thuần dữ liệu
+├── core/                 # (02) Logic thuần & điều khiển
+│   ├── state.ts          # RunState, Save/Load ('ma-giau-lac-save-v1'), Retry từ checkpoint
+│   ├── player.ts         # FPS camera, di chuyển cắt lát chống xuyên tường, khóa chuột & fallback kéo chuột
+│   ├── progression.ts    # Kiểm soát thứ tự 3 dấu mốc (well -> communal-yard -> pond) & mở khóa miếu
+│   ├── ghost.ts          # Máy trạng thái thực thể trốn tìm thuần hàm (deterministic, không phụ thuộc DOM)
+│   └── ending.ts         # Kiểm tra ghép tên bài vị có điều kiện manh mối & xử lý chọn sai
+├── world/                # (03) Cảnh 3D Three.js xóm quê bỏ hoang, nhà cột cao bê tông cũ mốc, mái dốc xà lộ, cửa bản lề & actor ma
+│   ├── index.ts          # createWorld(): scene, spawn, targets, colliders[], occluders[], update(), dispose()
+│   ├── geometry.ts       # Hàm dựng hình học nhà cột cao bê tông cũ mốc, mái dốc xà lộ & đạo cụ làng quê
+│   ├── doors.ts          # createDoor(): bản lề thật 0° / 18° / 90°, cập nhật Box3 collider & occluders trực tiếp
+│   └── ghost-actor.ts    # Hình khối 3D của thực thể, điểm lấy mẫu tầm nhìn (đầu, thân, hai vai)
+├── flashlight/           # (04) Tay áo nâu sồng + đèn đồng/thiếc rỉ cổ xưa gắn camera
+│   ├── geometry.ts       # Loft bàn tay/ngón tay/cổ tay liền khối, vỏ đồng thau oxy hóa ám bồ hóng
+│   └── index.ts          # createFlashlight(): thu tay khi sát tường/cửa, cắt tia bụi theo vật cản đặc
+├── ui/                   # (04) Giao diện DOM tiếng Việt (menu, HUD mục tiêu, lời nhắc tương tác, tạm dừng, kết thúc)
+│   ├── index.ts
+│   ├── style.css
+│   └── check-ui.mjs      # Trình kiểm tra hợp đồng UI tự động
+└── audio/                # (06 / Root) Âm thanh WebAudio & tệp cục bộ không gian hóa, an toàn offline
+    └── index.ts
+```
+
+## 2. Quy tắc phụ thuộc một chiều (Zero Circular / Zero Foreign Imports)
+
+- `contracts.ts` chỉ import `type * as THREE from 'three'`.
+- `core/state.ts`, `core/ghost.ts`, `core/progression.ts`, `core/ending.ts` **thuần dữ liệu/toán học**, không import `world/`, `ui/`, `flashlight/`, `audio/` hay DOM để test tất định dưới môi trường Node.
+- `world/`, `flashlight/`, `ui/`, `audio/` chỉ giao tiếp với nhau thông qua `main.ts` và kiểu dữ liệu trong `contracts.ts`.
+- **Cấm tuyệt đối** import bất kỳ tệp nào nằm ngoài `src/ma-giau-lac/` (trừ thư viện `three`).
+
+### 2.1. Hợp đồng truyện và tiến trình vật chứng — MGL-NAR-02A
+
+- `contracts.ts` định nghĩa `StoryClueId`, `RunClueId`, `LANDMARK_CLUES`, `ClueDefinition`, `NameChoiceId` và `NameChoiceDefinition`. Ba vật chứng lần lượt là `clue-well-youngest` tại `well`, `clue-yard-household` tại `communal-yard`, `clue-pond-brothers` tại `pond`. `paper-map` là họa đồ tùy chọn, không phải vật chứng thứ tư và không khóa việc đọc giấy giếng.
+- `core/progression.ts` xuất `collectStoryClue(state, id)`. Hàm sao chép độc lập state, không sửa đầu vào; kiểm tra phase trước, rồi đã nhận, rồi dấu mốc kế tiếp. Kết quả là `unavailable`, `repeat`, `collected` hoặc `out-of-order`. Chỉ `collected` thêm đúng một vật chứng, một dấu mốc và cập nhật checkpoint tương ứng; dấu mốc cuối là `pond`, không tự chuyển sang `shrine`. Hàm không chứa văn bản hiển thị, DOM, Three.js, âm thanh hoặc tác dụng phụ.
+- Save giữ nguyên khóa `ma-giau-lac-save-v1`, product và version `1`. `completedLandmarks` phải là tiền tố đúng thứ tự; tập story clue phải khớp chính xác các dấu mốc ấy, không thiếu, thừa, lạ hoặc trùng. Thứ tự trong mảng `clues` không quyết định tiến trình; `paper-map` có thể có hoặc không và ở bất kỳ vị trí nào. Save gate do bản runtime trước tạo vẫn hợp lệ; không chuyển ID ngoại lai thành vật chứng.
+- `cloneRunState()` được xuất từ `core/state.ts` để progression dùng lại; state không import ngược progression. Retry giữ vật chứng, dấu mốc, checkpoint và thời gian đã kiếm, đồng thời đặt lại cửa, nguy hiểm tạm và lý do chết. Vị trí hồi sinh đúng checkpoint, reader/nhật ký, tương tác vật chứng, ma, miếu và kết thúc vẫn cần các phần tích hợp cùng kiểm thử riêng; tầng dữ liệu này không chứng minh hành trình đã hoạt động hoặc Gate đã đạt.
+- Các lựa chọn tên chỉ có ID và nhãn; dữ liệu cho UI không mang `isCorrect`. Văn bản thuần dữ liệu thuộc `content/**` do `01` sở hữu sau khi hợp đồng đã chốt. Không truyền toàn bộ nội dung chưa mở khóa vào snapshot hiển thị.
+
+## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
+
+| Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |
+| --- | --- | --- |
+| Bán kính cơ thể người chơi | `0.23 m`; chiều cao mắt đứng `1.6 m`, cúi `0.95 m` | `02`, `03`, `07` |
+| Bề rộng lối đi tối thiểu | Hành lang/ngõ/khung cửa mở phải có khoảng thông thủy `≥ 0.90 m` | `03`, `07` |
+| Tầm với tương tác (`reach`) | Mặc định `2.2 m` (raycast tâm màn hình tối đa `2.5 m`) | `02`, `03` |
+| Tư thế cửa bản lề (`doors.ts`) | Đóng `0°`; giữ `Q` khi cửa đóng hé `18°` (khe thật `~0.25 m`), nhả `Q` về `0°`; nhấn `E` bật `0° <-> 90°` | `03`, `02`, `05` |
+| Ưu tiên phím cửa `E` vs `Q` | Nhấn `E` khi đang giữ `Q` sẽ hủy hé và mở thẳng `90°` (không cộng dồn góc). Khi cửa đang mở `90°`, `Q` bị bỏ qua cho tới khi cửa đóng lại và nhả rồi giữ `Q` mới | `02`, `03`, `05` |
+| Va chạm & che khuất cửa | Đóng (`0°`) và hé (`18°`) đều chặn cơ thể người & ma, nhưng tia nhìn/đèn pin đi xuyên đúng khe hở hình học; mở `90°` xoay `Box3` rời khỏi lối đi | `03`, `07`, `05` |
+| Điều kiện ma đổi vị trí | Chỉ khi **tất cả 4 điểm mẫu** (đầu, ngực, vai trái, vai phải) bị che bởi `occluders` đặc **VÀ** điểm đích nằm ngoài camera frustum + vùng đệm `12°` | `02`, `07`, `05` |
+| Phản ứng khi ma bị nhìn | Bất kỳ 1 trong 4 điểm lộ ra (kể cả qua khe cửa `18°`) -> ma dừng ngay, đứng yên tối đa `2.0 s`, sau đó nếu vẫn bị nhìn liên tục thì lùi bộ `≤ 0.8 m/s` theo cạnh hợp lệ về điểm ẩn gần nhất; **cấm tấn công khi đang bị nhìn** | `02`, `05` |
+| Ngưỡng cảnh báo & bắt giữ | Phát tín hiệu cảnh báo săn ở khoảng cách `≥ 5.0 m`; cấm bắt người chơi trong ít nhất `3.0 s` kể từ lúc phát cảnh báo; chỉ bắt khi khoảng cách `≤ 1.1 m` và **đang khuất tầm nhìn**. Lần gặp đầu ở giếng (`well`) là hướng dẫn không gây chết | `02`, `06`, `05` |
+| Lưu & Khôi phục (`SaveData`) | Khóa duy nhất `ma-giau-lac-save-v1`, `product: 'ma-giau-lac'`, `version: 1`. Mọi khóa lạ bị bỏ qua. `peekingDoorId` là trạng thái phím tạm thời, không bao giờ ghi vào save | `02`, `05`, `08` |
+
+## 4. Quản lý bộ nhớ, bảo mật & Offline Windows (`file://`)
+
+1. **Giải phóng tài nguyên đầy đủ (`dispose()`):** Mọi `BufferGeometry`, `Material`, `Texture`, `SpotLight`, `AudioContext` và `addEventListener` (`window`, `document`, `canvas`) phải được thu hồi triệt để trong `dispose()` / `stop()`.
+2. **Offline 100%:** Không gọi `http://` hay `https://` ở runtime (kể cả Google Fonts, CDN icon, telemetry). Mọi đường dẫn tài nguyên tĩnh phải tương đối theo `import.meta.env.BASE_URL` hoặc `document.baseURI` để chạy dưới `file://` trong `app.asar`.
+3. **Bối cảnh & Thẩm mỹ 3D Toon / Graphic-Novel & Nhà cột cao Bê tông cũ mốc:**
+   - Kiến trúc chủ đạo là **nhà cột cao bê tông cũ mốc**: tường bê tông/vôi xám kem loang lổ các vết mốc đen ẩm, cột vuông cao đặt trên đế đá loe đáy, mái dốc tam giác tối màu với xà kèo lộ bên dưới (không dựng mái lá rơm rạ xơ xác), cửa ván gỗ xỉn màu chốt sắt rỉ.
+   - Đạo cụ đúng đời sống làng quê xưa: cổng phên tre, xe kéo tay bằng gỗ gãy bánh, quang gánh thúng rách, họa đồ giấy dó mực nho, phản/chõng tre, chum sành, bàn thờ với nến/đèn dầu leo lét.
+   - **Cấm tuyệt đối** xe máy, ô tô, nhựa, chrome sáng bóng hoặc thiết bị điện tử hiện đại.
+   - Mọi vật liệu 3D dùng **`MeshToonMaterial` + `gradientMap` 3 bậc (`NearestFilter`)**, kết hợp texture loang mốc/sờn cũ và hậu kỳ **viền mực đen toàn cảnh (Sobel normal+depth) + bảng màu sepia→đen (`NoToneMapping`)**.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/QUALITY-GATES.md SHA256 509a3f7b0e39e0af76a7b7a4b7dcd59c426758f98f19b6b1956ac828d37c3949
+# Cổng Chất lượng & Quy trình Nghiệm thu — MA GIẤU — LẠC
+
+Mọi tính năng của **MA GIẤU — LẠC** phải đi qua quy trình kiểm soát 4 lớp trước khi được đánh dấu `Done` trong `docs/coordination/TASK-LEDGER.md`.
+
+## 1. Phân loại mức độ lỗi (Severity)
+
+- **P0 — Chặn tuyệt đối (Blocker):**
+  - Lỗi biên dịch TypeScript, crash runtime (`pageerror`), màn hình đen hoặc kẹt điều khiển sau khi bấm `Bắt đầu`.
+  - Vi phạm bất biến công bằng của ma (teleport trong tầm nhìn, bắt người không có cảnh báo `≥ 5 m` / `≥ 3 s`, xuyên tường/cửa đóng).
+  - Cửa 3D lệch giữa hình học hiển thị, `Box3` va chạm và `occluders` chắn tia sáng.
+  - Phát sinh bất kỳ request mạng ngoài nào khi chạy offline hoặc đọc nhầm save ngoại lai.
+  - Hai Agent cùng sửa đè một tệp ngoài phạm vi `LEASES.json`.
+- **P1 — Nghiêm trọng (Major — phải sửa trước khi qua cổng mốc):**
+  - Đèn pin xuyên qua cánh cửa đóng hoặc bàn tay biến mất khi đứng sát tường (`0.325 m`).
+  - Lối đi hẹp làm kẹt nhân vật, vật thể bay lơ lửng không có chân đỡ, chất liệu model phẳng sạch giả tạo thiếu độ sờn cũ, hoặc chi tiết sai niên đại nghèo khổ những năm 1900 (ví dụ xe cơ giới, kim loại mạ bóng, mái ngói mới).
+  - Rò rỉ bộ nhớ GPU (`BufferGeometry`/`Material`/`Texture` không `dispose`) hoặc nhân đôi event listener khi `stop()` -> `startGame()`.
+  - Văn bản tiếng Việt thiếu tự nhiên, lỗi hiển thị tiếng Việt, thiếu điều hướng bàn phím/`:focus-visible`/`prefers-reduced-motion`.
+- **P2 — Cải thiện (Minor — ghi nhận rõ và xử lý trong đợt polish):**
+  - Tinh chỉnh nhịp sương mù, sắc độ vật liệu phụ hoặc bố cục khoảng trắng HUD ở độ phân giải nhỏ.
+
+## 2. Bốn Cổng Mốc Phát triển (Milestone Gates)
+
+| Cổng | Phạm vi nghiệm thu | Lệnh kiểm tra bắt buộc (Exit 0) | Agent ký duyệt |
+| --- | --- | --- | --- |
+| **Gate 1 — Lát cắt mở đầu** | Menu tiếng Việt, cảnh cổng tre + xe máy hỏng + bản đồ giấy, FPS di chuyển/nhìn phải–trái chuẩn, đèn pin 3D bật/tắt, cô lập save | `npm run typecheck` · `node src/ma-giau-lac/ui/check-ui.mjs` · `npm test` · `npm run test:e2e` | `05` (QA) + `08` (Gate Reviewer) |
+| **Gate 2 — Tuyến làng, Cửa 3D & AI Ma** | 3 dấu mốc đúng thứ tự (`well` -> `communal-yard` -> `pond`), nhà 2 phòng với cửa `0°`/`18°`/`90°`, luật ma 4 điểm nhìn + frustum `12°` + cảnh báo `5 m`/`3 s`/`1.1 m`, Retry từ checkpoint | Toàn bộ test `doors`, `world`, `ghost`, `progression` + kiểm toán hình học của `07` + E2E qua cửa & chạm trán ma | `07` (Spatial Auditor) + `05` + `08` |
+| **Gate 3 — Miếu nhỏ, Âm thanh & Kết thúc** | Ghép manh mối tên trẻ, chọn tên tại bài vị miếu, chọn sai kích hoạt lượt săn có cảnh báo, chọn đúng mở cổng thoát, âm thanh làng quê offline đầy đủ + phụ đề | Toàn bộ unit test (`ending`, `audio`) + kiểm định âm lượng/offline của `06` + E2E hoàn tất game & nhánh chết -> Retry | `06` (Audio) + `05` + `08` |
+| **Gate 4 — Đóng gói & Phát hành Windows** | Build Vite + Electron NSIS x64 tại `release/ma-giau-lac/0.1.0/`, chạy thực thi đóng gói ở chế độ forced-offline `file://`, mã băm SHA256 khớp manifest | `npm run build` · `npm run pack:win` · `npm run verify:win` · `npm run dist:win` | `05` + `08` + `00` (Chief) |
+
+## 3. Quy trình bắt buộc tại mỗi Cổng
+
+1. **Tự kiểm của Lead (`01`–`06`):** Chạy toàn bộ test thuộc phạm vi mình phụ trách, nộp báo cáo theo mẫu `docs/coordination/HANDOFF-TEMPLATE.md`.
+2. **Kiểm toán chéo (`07` cho không gian/công bằng, `06` cho âm thanh):** Kiểm tra trên scene và số đo thực tế, không duyệt qua lời mô tả suông.
+3. **Kiểm thử thực chiến (`05`):** Chạy test tự động và điều khiển thật trên trình duyệt/Electron.
+4. **Đánh giá độc lập chỉ đọc (`08`):** Đối chiếu diff, tài liệu đặc tả, rò rỉ tài nguyên và log kiểm thử; xuất biên bản vào `docs/reviews/ma-giau-lac/milestone-<N>-review.md` với kết luận `PASS` hoặc `BLOCKED`. Không mở mốc kế tiếp khi còn lỗi `P0` hoặc `P1`.
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-isolated-e2e/attempt-3-report.md SHA256 007b4d15ccaeff7b139c2cdacfb43be4cf576a3cf73430868626af0ce050f8b6
+# Bàn giao QA05 — E2E attempt 3 trên SOURCE FREEZE 3 cách ly
+
+- **Agent:** 05 — QA, Playthrough & Release Verification, UUID `01a225c9-2f81-7ff0-b57b-561c4dff8a9a`.
+- **Trạng thái kiểm thử:** **BLOCKED — 8 PASS / 2 FAIL, Playwright Exit `1`**. Hai FAIL giữ nguyên, không chuyển thành PASS nhờ chẩn đoán bổ sung.
+- **Worktree duy nhất:** `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`.
+- **Authority:** `docs/coordination/SOURCE-AUTHORITY-ISOLATED.json`, trạng thái đọc khi bắt đầu `SOURCE_FREEZE_3_ISOLATED_RUNTIME`.
+- **Phạm vi nguồn:** first slice `03I + 02I + 03J`; torch vẫn baseline `08d0c174…bc3dbce` có P1 đã biết. Chiến dịch tám màn/cutscene chỉ là spec, không nằm trong nghiệm thu runtime này.
+- **Chưa ký:** visual, Gate 1–4, hành trình toàn game hoặc hết P0/P1. SOURCE FREEZE chỉ do Root kết thúc.
+
+## 1. Tệp ghi và ràng buộc lease
+
+Đã đọc AGENTS, LEASES, hồ sơ QA05, QUALITY-GATES, kiến trúc, source authority, freeze manifest, ledger và toàn bộ năm tệp E2E/support liên quan trước chạy. Chỉ tạo báo cáo này cùng `attempt-3-artifacts/**` trong lease QA05. Không sửa source, test, cấu hình, assertion, duration hoặc timeout; không sửa hoặc xóa các báo cáo attempt 1/2. Không khởi động lại/kill server, không commit/push, không ghi runtime thư mục chính.
+
+Server riêng đã có sẵn `http://127.0.0.1:5174`; dùng Chrome cài sẵn (`channel: 'chrome'`), viewport `1280×800`, một worker. Screenshot/trace/video **OFF** theo cấu hình; `MGL_SKIP_SCREENSHOTS=1` chặn ảnh thủ công trong test. Không chụp/gửi ảnh cho Claude. Root tự thực hiện vòng visual riêng.
+
+## 2. Lệnh thực chạy và thời gian
+
+Chạy **đúng một lần**, từ worktree trên:
+
+```sh
+MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config /tmp/mgl-isolated-qa.config.ts --workers=1
+```
+
+- Bắt đầu `2026-11-30T10:16:09.609066+00:00` (17:16:09 giờ Việt Nam).
+- Kết thúc `2026-11-30T10:18:34.846205+00:00` (17:18:34 giờ Việt Nam).
+- Thời gian wrapper đo bằng monotonic clock: **145.2400502919918 s**; Playwright tóm tắt **2.4m**.
+- **Playwright Exit `1`**. Wrapper lưu bằng chứng hoàn tất Exit `0` không làm thay đổi mã thoát Playwright đã ghi trong `result.json` và `exit-code.txt`.
+- Không retry/rerun 10 bài để lấy kết quả khác. Không chạy lại typecheck/unit/build trong lượt QA này; bằng chứng 174 unit/typecheck/UI/build do Root/owner bàn giao là độc lập, không gán là lệnh QA05 vừa chạy.
+
+## 3. Kết quả 10 bài nguyên bản
+
+| Tệp / bài | Kết quả | Mốc thực kiểm |
+| --- | --- | --- |
+| `doors.spec.ts:3` — mở/đóng bằng E, dạy Q-peek | **FAIL** | Đã tới `Mở cửa`, hướng dẫn Q hiện, Q-down → chờ 220 ms → E; dừng tại **dòng 21** đòi `Đóng cửa` hiện ở tâm nhìn không đổi. |
+| `first-slice.spec.ts:3` — vào menu/cảnh tiếng Việt | PASS | Menu, scene, focus canvas và thao tác cơ bản qua fixture. |
+| `first-slice.spec.ts:22` — foreign legacy save | PASS | Continue bị disabled; giữ nguyên invalid-save fixture được phép. |
+| `first-slice.spec.ts:37` — malformed JSON | PASS | Continue bị disabled; giữ nguyên invalid-save fixture. |
+| `first-slice.spec.ts:37` — foreign product ở current key | PASS | Continue bị disabled; giữ nguyên invalid-save fixture. |
+| `first-slice.spec.ts:44` — Continue sau reload bằng gate save thật | PASS | W 2200 ms, E mở, đọc earned save, reload, Continue enabled và mở đúng gate state. Không seed save kiếm được. |
+| `rendering.spec.ts:3` — đổi viewport liên tiếp | PASS | `1280×800`, `960×640`, `1920×1080`; lit WebGL sample và kích thước canvas đạt assertion. |
+| `rendering.spec.ts:28` — F và input thật | PASS | Bật/tắt F làm đổi mẫu sáng thật; mouse/D và canvas focus qua assertion. |
+| `ui.spec.ts:24` — focus nút qua 12 RAF, Enter mở | **FAIL** | Nút Mở cửa đã giữ kết nối/focus qua **12 RAF** và Enter được gửi; dừng tại **dòng 38** đòi `Đóng cửa` ở tâm nhìn không đổi. |
+| `ui.spec.ts:42` — paused Retry bằng Tab/Enter | PASS | Earned gate checkpoint, pause, Tab/Enter, giữ focus 12 RAF, hồi playing/canvas và reset cửa cùng clues/landmarks/checkpoint đã kiếm. |
+
+Cả hai lỗi là `expect(locator).toBeVisible()` timeout **10000 ms**, locator `getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })`, `element(s) not found`. Error-context của cả hai cho thấy HUD mục tiêu/control còn hoạt động, chỉ còn nút `Tạm dừng`, không có action prompt. Không có lỗi fixture Runtime/WebGL/offline-network nào xuất hiện trong log của lượt 10 bài. `stderr.log` chỉ có cảnh báo Node `NO_COLOR` bị `FORCE_COLOR` bỏ qua; đây không phải console lỗi của game.
+
+**Giới hạn lỗi đầu tiên:** các assertion phía sau `doors.spec.ts:21` chưa chạy trong bài gốc: đọc save dòng 22, nhả Q, E đóng/mở lại, Q khi cửa mở và đi W 1700 ms qua cổng. Không nhận các bước đó là PASS của attempt 3. Ở bài UI, save assertion sau dòng 38 cũng chưa được thực thi trong bài gốc.
+
+## 4. Đối chiếu native chỉ đọc sau lỗi — không thay kết quả suite
+
+Để phân biệt việc mở thất bại với việc ray không còn trúng cánh đã xoay, chạy một chẩn đoán hẹp bằng Playwright/Chrome, Node Exit `0`, từ `2026-11-30T10:20:18.519Z` đến `2026-11-30T10:20:39.434Z` (thời gian chính xác lưu JSON). Hai browser context mới, chỉ click `Bắt đầu`, W 2200 ms và hai đường input `Q→E` hoặc focus nút thật/`Enter`. Mọi đọc trang chỉ dùng DOM, `document.activeElement`, `localStorage.getItem` của save game vừa tự ghi, WebGL context/drawing buffer và `requestAnimationFrame`. Không gọi app internals, không teleport, không ghi save/settings, không điều khiển mesh/state bằng evaluate.
+
+Kết quả của **cả hai** đường input:
+
+1. Sau W, DOM có `Mở cửa`, earned-save `village-gate.open=false`.
+2. Sau Q→E hoặc Enter, giữ nguyên hướng nhìn, earned-save thành **`open=true`** và prompt **hidden**. Đường Enter có 12 mẫu focus/connected đều `true` trước activation.
+3. Bấm E tại tâm khe trống vẫn **`open=true`**, không tạo target sticky/proxy.
+4. Xoay chuột thật sang trái tìm cánh vật lý, DOM xuất hiện **`Đóng cửa`**. Cả hai lần thu được ở bước 22 của chuỗi mouse move 20 px/bước; đây là quan sát diagnostic, không phải cam kết tọa độ/yaw cố định cho mọi máy.
+5. Bấm E khi đang nhắm cánh, earned-save thành **`open=false`** và DOM lại hiện **`Mở cửa`**.
+
+Chẩn đoán lưu `runtimeFaults=[]` ở cả hai context; không external request, WebGL2 `1280×800`, `contextLost=false` ở mọi sample. Các sample lấy 12 RAF liên tiếp, nhịp đo khoảng 16.7 ms; số lượng và min/max chính xác trong `native-diagnostic-summary.json`. Không thấy chứng cứ RAF bị đóng băng, WebGL/runtime/network lỗi hoặc activation không mở cổng trong hai chẩn đoán này.
+
+Nguồn sản phẩm được đọc chỉ để đối chiếu: `main.ts` tìm target bằng ray tâm vào object thật với reach; E/open xóa peek intent; `world/index.ts` gắn village target vào hai cánh thật, không có hitbox dính trong khe; `doors.ts` xoay bản lề và cập nhật collider/occluder cùng hình học. Quan sát native phù hợp việc ray tâm đi qua khe khi cánh mở. **Không đo trực tiếp góc mesh hoặc AABB bằng app internals trong chẩn đoán này**, không dùng DOM/save để tuyên bố đã nghiệm thu toàn bộ hình học, ánh sáng hay góc 18°/90° bằng mắt.
+
+### Đề xuất chỉ đọc cho Root / PRE tiếp theo
+
+Hai bài gốc đang đòi action close tại vị trí ray không còn trúng cánh sau khi mở. Có thể đề xuất PRE sửa đúng native aim của test: giữ assertion earned-save mở thật ngay sau activation; xác nhận prompt ẩn ở khe, E tại khe không đóng; dùng mouse thật nhắm cánh còn trong reach rồi assert `Đóng cửa`, E đóng và earned-save `false`; đưa hướng nhìn về tuyến chính trước các assert mở lại/Q-ignored/passage hiện có. Bài UI vẫn phải giữ nguyên 12 RAF connected/focused trên nút thật trước Enter; bài doors vẫn giữ Q→E và toàn bộ assertion đóng/mở/qua cổng, không thay bằng save-only.
+
+**Chưa sửa bất kỳ test/helper nào, chưa gửi PRE hoặc chạy test mới.** Cách aim cụ thể cần review độ ổn định và proof trên nguồn đóng băng; không sửa gameplay thành sticky-target hoặc thêm proxy để làm hai bài này xanh. Hai FAIL hiện tại vẫn là BLOCKED của suite. Mọi coverage Q-ignored/passage hoặc góc/collider chưa chạy tới phải được kiểm thật trong lượt QA được Root giao sau review.
+
+## 5. Hash guard và bằng chứng
+
+Manifest: `docs/coordination/visual-review/mgl-vis-01/source-freeze-3-isolated-manifest.json`.
+
+- Manifest SHA256: `fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0`.
+- **37/37 tệp** khớp SHA trước/sau suite và sau native diagnostic; không thiếu tệp, không đổi hash.
+- Runtime inventory dưới `src/ma-giau-lac/**`: **25/25** mục đúng tập manifest, không thêm/bớt.
+- `/tmp/mgl-isolated-qa.config.ts` SHA256: `9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9`, giữ nguyên.
+- `sourceSHAStable`, `manifestStable`, `qaConfigStable` đều `true`. Final guard kiểm cả SHA và mtime so với trước suite; chi tiết `hashes-final.json`.
+- Toàn bộ `/tmp/mgl-isolated-qa-attempt3` đã sao chép vào QA `reporter-results/`, gồm `.last-run.json` và hai `error-context.md`. Không có screenshot/trace/video.
+
+Bằng chứng nằm trong `docs/qa/ma-giau-lac/mgl-isolated-e2e/attempt-3-artifacts/`:
+
+| Artifact | Nội dung |
+| --- | --- |
+| `stdout.log`, `stderr.log`, `combined.log` | Đầu ra raw của đúng một lượt 10 E2E. |
+| `run-start.json`, `result.json`, `exit-code.txt` | Lệnh, cwd, UTC, duration, Playwright Exit 1 và kết quả guard. |
+| `hashes-before.json`, `hashes-after.json`, `hashes-final.json` | SHA từng tệp, mtime, config và inventory; đọc trước/sau. |
+| `source-freeze-3-isolated-manifest.json`, `temp-config.ts.txt` | Bản sao manifest/config đúng lượt chạy. |
+| `git-status-before.txt`, `git-status-after.txt` | Trạng thái worktree để đối chiếu phạm vi thay đổi. |
+| `reporter-results/**` | Bản sao đầy đủ output tạm, giữ error-context của hai FAIL. |
+| `native-closeprompt-diagnostic.json` | Save/DOM/RAF/WebGL/network facts và chuỗi mouse native bổ sung. |
+| `native-diagnostic-summary.json` | Tóm tắt nhịp RAF, số request, faults và giới hạn kết quả bổ sung. |
+| `artifact-hashes.json` | Hash toàn bộ artifact và báo cáo, không tự hash chính nó. |
+
+## 6. Giới hạn và bàn giao tiếp
+
+- **Người nhận:** Root / 00. Dừng chạy và dừng ghi sau bàn giao; không tự lift freeze hoặc sửa test/source.
+- Dùng kết quả này duy nhất cho worktree cách ly/cổng 5174 và source hash đã nêu. Kết quả 6 PASS / 4 FAIL freeze 2 tại thư mục chính không đại diện cho nguồn này; cũng không dùng attempt 3 đại diện cho thư mục chính đang có writer ngoài phiên.
+- P1 đèn pin vẫn mở. Chưa visual review, kiểm toán hình học 07, chữ ký 08, AI/ghost, đủ hành trình, campaign/cutscene runtime hoặc Windows `file://` forced-offline. Không tuyên bố hết P0/P1 hay Gate đạt.
+- Root quyết định phần PRE/test aim tiếp theo và thời điểm lift SOURCE FREEZE. Diagnostic cung cấp khả năng phân loại hai assertion; không cấp quyền thay đổi nguồn hoặc nới chuẩn.
+
+
+FILE /tmp/mgl-qa-native04-proposal.md SHA256 501a7b024a0fb8bd9661db03a49cb5c9f8cdebbcf02e6615a9a934b5aa3bbd66
+# MGL-QA-NATIVE-04 — PRE proposal: native aim vào cánh thật và trả hướng bằng input đảo ngược
+
+**Trạng thái:** READY_FOR_CLAUDE_PRE — **CHƯA APPLY**, chưa được phép triển khai, không thay kết quả attempt 3 **8 PASS / 2 FAIL**. SOURCE FREEZE 3 vẫn hoạt động; chỉ tạo ứng viên và bằng chứng dưới `/tmp`.
+
+**Owner dự kiến:** QA05 (`01a225c9-2f81-7ff0-b57b-561c4dff8a9a`), đúng lease `tests/e2e/ma-giau-lac/**`. Mọi đường dẫn repo dưới đây tương đối với **duy nhất** `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`; không ghi source/test/config thư mục chính.
+
+## 1. Đúng phần cần review và nguyên nhân
+
+Chỉ sửa hai bài trượt tại `doors.spec.ts:21` và `ui.spec.ts:38`, đồng thời thêm một helper test dùng input native. Hai bài cũ đòi `Đóng cửa` ở tâm nhìn không đổi sau mở. Attempt 3 và native diagnostic chứng minh Q→E/Enter đã mở và lưu `open=true`, nhưng ray tâm lúc đó đi qua khe; chỉ aim cánh thật mới có action close. Không sửa runtime/UI để giữ target trong khoảng trống, không sticky-target/proxy, không đổi quyền focus sau Enter.
+
+Root đã đối chiếu: bài UI không có assertion node/focus sau Enter; giữ nguyên kiểm 12 RAF trên cùng node thật **trước** Enter. Proposal này không tạo yêu cầu product UI mới.
+
+**Tài liệu patch exact:** `/tmp/mgl-qa-native04.patch`, SHA256 **`fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23`**. Ba full candidate file nằm dưới `/tmp/mgl-qa-native04/candidate/`. Claude phải review đúng proposal + patch + full helper này; bản preliminary không phải ứng viên trình duyệt.
+
+## 2. Complete file list, source-before và candidate hash
+
+| Tệp repo sẽ ghi nếu được duyệt | SHA256 trước | SHA256 ứng viên |
+| --- | --- | --- |
+| `tests/e2e/ma-giau-lac/doors.spec.ts` | `a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28` | `129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97` |
+| `tests/e2e/ma-giau-lac/ui.spec.ts` | `a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895` | `5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a` |
+| `tests/e2e/ma-giau-lac/native-door-aim.ts` | `ABSENT (new file)` | `c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115` |
+
+Không tệp nào khác trong repo thuộc patch. `test-support.ts` giữ nguyên SHA `1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96`; paused Retry và nguyên hàm `expectStableFocusThroughFrames` trong UI test giữ **byte-exact**. First-slice/rendering tests, runtime, CSS/UI sản phẩm, source contracts, package/config không đổi.
+
+Nguồn trước là SOURCE FREEZE 3 manifest SHA `fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0`: đủ **37 tệp**, runtime inventory **25 tệp**, QA config `/tmp/mgl-isolated-qa.config.ts` SHA `9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9`. Toàn bộ 37 hash trước/sau diagnostic ở `diagnostic-result.json`; `hashes-final.json` xác nhận lại cuối tác vụ. Helper mới phải còn ABSENT trước apply; không đè helper sẵn có nếu phát hiện drift.
+
+## 3. Exact behavior đề xuất
+
+### 3.1. Gốc chuột thật, không pre-aim
+
+`startWithNativeMouseOrigin(page)` đọc public DOM bounding box của nút **Bắt đầu**, kiểm visible/enabled, chọn tâm CSS pixel đã làm tròn, rồi `page.mouse.click(origin.x, origin.y)` thật tại đó. Vị trí này là gốc cuối của thiết bị chuột Playwright. Không dùng `mouse.move` sau click và trước Q/Enter; không đổi camera/player/angle bằng API; không đổi vị trí spawn. Việc click diễn ra trên menu trước khi camera game nhận điều khiển.
+
+Hai bài giữ nguyên **W 2200 ms**. Bài doors giữ nguyên **Q-down → 220 ms → E tại đúng hướng tâm ban đầu**; không aim bản lề trước Q để tránh regression của seam/held-Q. Bài UI giữ nguyên focus nút Mở cửa, settleRendering và 12 RAF cùng node connected/focused rồi Enter, chưa aim trước Enter.
+
+### 3.2. Sau activation phải chứng minh đã mở thật và khe không có target
+
+- Poll earned save `village-gate.open === true` ngay sau E/Enter, giữ direct assertion open của bài doors.
+- Bài doors nhả Q ở vị trí tương ứng sau saved-open như cũ.
+- Assert DOM prompt hidden tại hướng tâm; assert active DOM element không phải form control để E tiếp theo thực sự đi qua game key handler (BODY hoặc CANVAS đều hợp lệ, không đòi product đổi focus).
+- Gửi **E thật tại khe trống**, đọc earned save vẫn `true`. Không gọi action nội bộ hay click target đã ẩn.
+
+### 3.3. Aim driver deterministic, bounded, không hardcode số bước quan sát
+
+`aimAtOpenGateLeaf(page, origin)`:
+
+1. Yêu cầu closePrompt đang hidden trước scan, viewport cố định có origin cách biên ít nhất 8 px.
+2. Yêu cầu public DOM `document.pointerLockElement` chính là canvas thật trước/sau mỗi bước. Nếu thiếu/mất pointer lock: **FAIL**, không request lock bằng evaluate, không đổi sang app API/force click.
+3. Gửi native `page.mouse.move(origin.x - step * 20, origin.y)` từng bước, hoàn toàn trong viewport. Sau mỗi bước chờ **hai RAF thật** để game tiêu thụ delta, tránh dồn input/clamp; không thêm fixed wait hoặc sửa bất kỳ timeout/duration cũ.
+4. Stop chỉ khi **button riêng của Cổng phên tre đầu xóm: Đóng cửa** thực sự visible. `maxSteps = min(32, floor((origin.x - 8) / 20))`, không phụ thuộc số 15 hay 22 đã quan sát; không tìm mãi hoặc tăng reach.
+5. Ghi các tọa độ đã gửi trong mảng Node-side `visited`; trả closure restore. Restore đi ngược **từng tọa độ** trong visited về đúng origin, hai RAF giữa mỗi bước, không nhảy một delta lớn, không set yaw hay đọc góc player.
+6. Nếu scan không tìm được action trong giới hạn: thử unwind chuỗi đã hoàn tất rồi throw; không bỏ qua assertion. Nếu pointer lock/RAF hỏng đến mức không unwind được thì test FAIL/timeout, không tuyên bố đã phục hồi.
+
+Scope helper là Chrome desktop/headless trong cấu hình hiện tại đã chứng minh pointer lock thật. Đây không phải driver fallback tổng quát khi trình duyệt từ chối pointer lock; trường hợp đó fail đóng, không che hành vi bằng cách giả input.
+
+### 3.4. Giữ tất cả assertion cũ và phần tiếp theo
+
+**Doors:** sau aim, giữ nguyên assertion closePrompt visible → E thật → poll/direct earned-save false. `finally` restore input chuột theo đường đảo. Sau restore **await Open prompt trên tuyến chính**, rồi E mở lại, poll save true, giữ nguyên **400 ms**, Q-down/W-down **1700 ms**, keyup W/Q, prompt hidden và save open true như cũ. Không bỏ Q-ignored-open/passage/close/reopen hoặc thay thành save-only. Các assertion được dời vị trí cho đúng điều kiện ray, không bị xóa.
+
+**UI:** trước Enter giữ nguyên full helper focus12RAF, elementHandle là cùng node; Enter phải poll earned-open true. Chỉ sau đó kiểm khe/E và aim cánh thật để thực hiện **nguyên assertion closePrompt visible**, không thay assertion này bằng save-only. `finally` restore cùng chuỗi input; thêm kiểm tâm khe hidden/save vẫn true. Không đóng cổng trong bài UI vì bài gốc kết thúc ở trạng thái mở; nhánh doors kiểm close/reopen đầy đủ.
+
+## 4. False-positive guards và những điều không được làm
+
+- Save mở phải do Bắt đầu/W/Q/E hoặc Enter kiếm thật; chỉ `localStorage.getItem`, không seed/viết save/settings. Ba invalid-save fixtures ở bài khác nguyên trạng.
+- Không pre-aim; code/diagnostic ghi nhận **0 mouse.move sau click menu và trước activation**. Helper click là input menu thực, không teleport.
+- E tại khe bị kiểm khi receiver không phải form control và prompt hidden; saved-open trước/sau; không giả target sticky.
+- Close action phải thuộc đúng named gate và visible qua native aim, sau đó E close ở bài doors phải thật sự thay earned save false; restore và await openPrompt phải qua trước reopen/passage.
+- Mỗi delta aim/restore nhỏ 20 px, có hai RAF giữa bước; bounded search; không một cú dịch lớn vượt clamp rồi tự cho rằng yaw đã trả đúng. Diagnostic ghi toàn bộ native input; delta tổng bằng 0 và cursor endpoint đúng origin.
+- Không `force`, không `dispatchEvent` giả, không `page.evaluate` đọc/đặt player/camera/angles/meshes/state hoặc gọi hàm app, không proxy object, không sửa hàm game/RAF/clock. Evaluate chỉ đọc public DOM/save và đợi RAF.
+- Giữ fixture pageerror/console/WebGL/requestfailed/external-network gốc; không whitelist mới, không nới test timeout **45000**, expect timeout **10000**, approach **2200**, Q wait **220**, reopen wait **400**, passage **1700** hoặc assertion nào.
+- Prompt/save/input không thay thế ảnh visual, góc mesh/AABB/collider measurement hoặc Gate. Diagnostic cuối giữ đúng mức bằng chứng của old passage assertions; không đọc pose và không giả đã đo tọa độ qua cổng.
+
+## 5. Một diagnostic bổ sung đã thực chạy — không phải suite PASS
+
+Lệnh từ worktree cách ly:
+
+```sh
+node /tmp/mgl-qa-native04/diagnostic.mjs
+```
+
+- **Một lần duy nhất**, hai native path đã định trước; không rerun 10 bài gốc, không chạy/apply candidate spec bằng Playwright runner trước PRE.
+- Node import trực tiếp **exact candidate TypeScript helper** hiện hash trong §2 qua khả năng native TS của Node 26. Script diagnostic nằm ngoài repo, không chỉnh app.
+- Bắt đầu `2026-11-30T10:32:12.189671+00:00`; kết thúc `2026-11-30T10:32:29.072626+00:00`; **16.884873 s**, **Exit 0**.
+
+| Đường native | Origin public DOM | Input aim/return thực tế | Tổng delta | Kết quả giới hạn |
+| --- | --- | --- | --- | --- |
+| `doors-held-Q-center-E-close-return-reopen-Q-passage` | `{'x': 320, 'y': 421}` | 15 trái + 15 phải | `{'x': 0, 'y': 0}` | PASS diagnostic |
+| `UI-same-node-12RAF-Enter-aim-return` | `{'x': 320, 'y': 421}` | 15 trái + 15 phải | `{'x': 0, 'y': 0}` | PASS diagnostic |
+
+- Doors: W2200 → Q220→E **không pre-aim** → earned true/khe hidden/E khe không đóng → aim cánh/closePrompt → E/saved false → native reverse về origin/Open prompt → reopen → wait400/Q/W1700/final old assertions đều thực chạy qua.
+- UI: W2200 → nguyên 12 mẫu cùng node connected/focused đều true → Enter/saved true → khe/E → aim cánh/closePrompt → reverse về origin/khe hidden/save true, đều qua. BODY sau Enter được chấp nhận như hành vi hiện có, không đòi sửa UI.
+- Mỗi path 15 bước ra + 15 bước về ở lượt này; helper không hardcode 15/22. Native delta x/y tổng 0, cursor endpoint bằng origin. WebGL2 1280×800 không contextLost, `runtimeFaults=[]`, không external request.
+- Guard **37/37 SHA + mtime**, runtime inventory25 và configSHA giữ nguyên; helper mới trong repo vẫn ABSENT. Freeze3 chưa lift.
+- Đây là diagnostic thực nghiệm cho **proposal**, không phải kết quả suite sau implementation. **Attempt3 vẫn 8 PASS / 2 FAIL**, Gate/visual/P1 torch chưa đổi.
+
+Artifacts: `/tmp/mgl-qa-native04/diagnostic.mjs`, `diagnostic-stdout.log`, `diagnostic-stderr.log`, `diagnostic-run.json`, `diagnostic-result.json`, `hashes-final.json`.
+
+## 6. Kiểm tra tĩnh và rủi ro còn lại
+
+- `git apply --check /tmp/mgl-qa-native04.patch` **Exit 0**, đọc-only không apply vào repo.
+- Typecheck strict ba candidate file **Exit 0** với TypeScript CLI, `--ignoreConfig --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --lib DOM,ES2022 --skipLibCheck` và ba đường dẫn `/tmp` cụ thể; full command/log ở `final-checks.json`.
+- Lần chuẩn bị typecheck đầu trả **Exit1 / TS5112** vì TypeScript hiện tại yêu cầu `--ignoreConfig` khi truyền tệp trong thư mục có tsconfig; log đầu giữ nguyên. Một phép thử transpile chuẩn bị không dùng được enum API của package đang cài; không có candidate/runtime write từ phép thử đó. Đã dùng native TypeScript import đúng helper, diagnostic Exit0, và final strict check Exit0. Không gọi các lỗi chuẩn bị này là lỗi game hoặc âm thầm xóa log typecheck đầu.
+- Một diagnostic không chứng minh độ ổn định trên mọi tốc độ máy/browser. Cần bộ 10 E2E mới sau PRE/apply/freeze4 đúng thứ tự. Pointer-lock/layout drift hoặc không tìm được leaf trong scan phải làm test fail thay vì fallback/nới bước.
+- Restore chứng minh chuỗi input đảo và behavior tâm prompt, không đọc/đặt góc app để ép nghiệm thu. Không tăng bề rộng/độ với ray, không thay source 03I/02I/03J.
+
+## 7. Tiêu chí nghiệm thu và thứ tự sau PRE
+
+1. **Root gửi Claude độc lập** đúng phần MGL-QA-NATIVE-04 với proposal hash, exact patch hash, ba candidate source và native diagnostic. Yêu cầu PASS/BLOCKED rõ cho bounded native aim, không pre-aim, restore và coverage không bị cắt.
+2. Chỉ sau **Claude PASS đúng phiên bản**, Root ghi ledger và **lift freeze3**, rồi giao duy nhất QA05 apply đúng ba file; không writer/source/config khác song song.
+3. Ngay trước mỗi ghi, fresh-read/check hai before hash và helper ABSENT; `git apply --check`; nếu drift dừng báo, không overwrite. Apply byte-exact candidate; kiểm ba after hash, dependency test-support hash và mọi runtime/source/config không đổi; git diff rà chỉ ba file.
+4. Chạy actual **full-project** `npm run typecheck`, `npm test`, UI checker `node src/ma-giau-lac/ui/check-ui.mjs`, strict test-file typecheck và `git diff --check` → Exit0; lưu log/mã thoát, không gán static checks hiện tại thay các lệnh sau write. Root điều phối để không CPU contention hoặc ghi ngoài lease.
+5. Root đóng **SOURCE FREEZE4** manifest mới gồm helper mới/test hashes + toàn bộ runtime inventory/configSHA, server5174 reload nguồn đúng. QA05 chạy **một lượt 10 E2E native** trên installed Chrome nguyên timeouts/durations, hash guard trước/sau; lưu result/error contexts. Không sửa test/source trong freeze, không tự rerun để đổi kết quả.
+6. Chỉ report PASS nếu cả10 bài và fixture/guard thực sự qua; nếu fail giữ assert step thực và giao Root phân loại. **Không ký visual/Gate/hếtP1** từ patch test này; torchP1 vẫn mở. Root tự visual review theo chỉ đạo hiện hành.
+
+## 8. Handoff
+
+Nhận bàn giao: Root/00 để Claude PRE, ghi ledger, liftfreeze3/apply/freeze4. QA05 dừng ở proposal/patch/bằng chứng `/tmp`; chưa apply, chưa ghi repo thêm, chưa commit/push/restart server. Manifest SHA toàn bộ artifact và proposal ở `/tmp/mgl-qa-native04/artifact-hashes.json` (tự loại chính file manifest để tránh vòng hash).
+
+
+FILE /tmp/mgl-qa-native04.patch SHA256 fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23
+diff --git a/tests/e2e/ma-giau-lac/doors.spec.ts b/tests/e2e/ma-giau-lac/doors.spec.ts
+--- a/tests/e2e/ma-giau-lac/doors.spec.ts
++++ b/tests/e2e/ma-giau-lac/doors.spec.ts
+@@ -1,8 +1,9 @@
+ import { expect, test, readEarnedSave } from './test-support';
++import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+ 
+ test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
+   await page.goto('/');
+-  await page.getByRole('button', { name: 'Bắt đầu' }).click();
++  const mouseOrigin = await startWithNativeMouseOrigin(page);
+   const canvas = page.locator('canvas');
+   await expect(canvas).toBeFocused();
+   await page.keyboard.down('w');
+@@ -18,13 +19,24 @@
+   await page.waitForTimeout(220);
+   await page.keyboard.press('e');
+   const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+-  await expect(closePrompt).toBeVisible();
++  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+   expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+   await page.keyboard.up('q');
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
++  await page.keyboard.press('e');
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+ 
+-  await page.keyboard.press('e');
++  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
++  try {
++    await expect(closePrompt).toBeVisible();
++    await page.keyboard.press('e');
++    await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
++    expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
++  } finally {
++    await restoreAim();
++  }
+   await expect(openPrompt).toBeVisible();
+-  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+   await page.keyboard.press('e');
+   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+   await page.waitForTimeout(400);
+diff --git a/tests/e2e/ma-giau-lac/ui.spec.ts b/tests/e2e/ma-giau-lac/ui.spec.ts
+--- a/tests/e2e/ma-giau-lac/ui.spec.ts
++++ b/tests/e2e/ma-giau-lac/ui.spec.ts
+@@ -1,5 +1,6 @@
+ import type { Locator, Page } from '@playwright/test';
+ import { expect, test, readEarnedSave, settleRendering } from './test-support';
++import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+ 
+ async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+   const original = await button.elementHandle();
+@@ -23,7 +24,7 @@
+ 
+ test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
+   await page.goto('/');
+-  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
++  const mouseOrigin = await startWithNativeMouseOrigin(page);
+   await expect(page.locator('canvas')).toBeFocused();
+   await page.keyboard.down('w');
+   await page.waitForTimeout(2200);
+@@ -35,8 +36,20 @@
+   await expectStableFocusThroughFrames(page, openButton);
+   await page.keyboard.press('Enter');
+ 
+-  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+   await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
++  await page.keyboard.press('e');
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
++
++  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
++  try {
++    await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
++  } finally {
++    await restoreAim();
++  }
++  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
++  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+ });
+ 
+ test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
+diff --git a/tests/e2e/ma-giau-lac/native-door-aim.ts b/tests/e2e/ma-giau-lac/native-door-aim.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/e2e/ma-giau-lac/native-door-aim.ts
+@@ -0,0 +1,55 @@
++import { expect, type Page } from '@playwright/test';
++
++type MousePoint = { x: number; y: number };
++
++export async function startWithNativeMouseOrigin(page: Page): Promise<MousePoint> {
++  const start = page.getByRole('button', { name: 'Bắt đầu', exact: true });
++  await expect(start).toBeVisible();
++  await expect(start).toBeEnabled();
++  const bounds = await start.boundingBox();
++  if (!bounds) throw new Error('Start button has no public DOM bounding box');
++  const origin = {
++    x: Math.round(bounds.x + bounds.width / 2),
++    y: Math.round(bounds.y + bounds.height / 2),
++  };
++  await page.mouse.click(origin.x, origin.y);
++  return origin;
++}
++
++export async function aimAtOpenGateLeaf(page: Page, origin: MousePoint): Promise<() => Promise<void>> {
++  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
++  await expect(closePrompt).toBeHidden();
++  const viewport = page.viewportSize();
++  if (!viewport || origin.x < 8 || origin.x >= viewport.width - 8
++    || origin.y < 8 || origin.y >= viewport.height - 8) {
++    throw new Error('Native mouse origin must be inside the fixed gameplay viewport');
++  }
++  const visited: MousePoint[] = [origin];
++  const move = async (point: MousePoint) => {
++    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
++      'Native aiming requires the real gameplay canvas pointer lock').toBe(true);
++    await page.mouse.move(point.x, point.y);
++    await page.evaluate(() => new Promise<void>(resolve => {
++      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
++    }));
++    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
++      'Pointer lock must remain active through native aiming').toBe(true);
++  };
++  const restore = async () => {
++    for (let index = visited.length - 2; index >= 0; index--) await move(visited[index]);
++    visited.length = 1;
++  };
++  try {
++    const maxSteps = Math.min(32, Math.floor((origin.x - 8) / 20));
++    for (let step = 1; step <= maxSteps; step++) {
++      const point = { x: origin.x - step * 20, y: origin.y };
++      await move(point);
++      visited.push(point);
++      if (await closePrompt.isVisible()) return restore;
++    }
++    throw new Error(`No real gate leaf action found within ${maxSteps} native mouse steps`);
++  } catch (error) {
++    await restore();
++    throw error;
++  }
++}
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts SHA256 a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28
+import { expect, test, readEarnedSave } from './test-support';
+
+test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu' }).click();
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/04-door-approach.png' });
+
+  const openPrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openPrompt).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText('Giữ Q để hé cửa, nhấn E để mở.')).toBeVisible();
+
+  await page.keyboard.down('q');
+  await page.waitForTimeout(220);
+  await page.keyboard.press('e');
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect(closePrompt).toBeVisible();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+  await page.keyboard.up('q');
+
+  await page.keyboard.press('e');
+  await expect(openPrompt).toBeVisible();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  await page.waitForTimeout(400);
+  await page.keyboard.down('q');
+  await page.keyboard.down('w');
+  await page.waitForTimeout(1700);
+  await page.keyboard.up('w');
+  await page.keyboard.up('q');
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts SHA256 a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895
+import type { Locator, Page } from '@playwright/test';
+import { expect, test, readEarnedSave, settleRendering } from './test-support';
+
+async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+  const original = await button.elementHandle();
+  if (!original) throw new Error('Expected a real focused UI button');
+  try {
+    await settleRendering(page);
+    const frames = await original.evaluate(async node => {
+      const samples: { connected: boolean; focused: boolean }[] = [];
+      for (let frame = 0; frame < 12; frame++) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        samples.push({ connected: node.isConnected, focused: document.activeElement === node });
+      }
+      return samples;
+    });
+    expect(frames).toEqual(Array.from({ length: 12 }, () => ({ connected: true, focused: true })));
+    await expect(button).toBeFocused();
+  } finally {
+    await original.dispose();
+  }
+}
+
+test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+
+  const openButton = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openButton).toBeVisible();
+  await openButton.focus();
+  await expectStableFocusThroughFrames(page, openButton);
+  await page.keyboard.press('Enter');
+
+  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+});
+
+test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ })).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  const earned = await readEarnedSave(page);
+  expect(earned.product).toBe('ma-giau-lac');
+  expect(earned.state.checkpoint).toBe('gate');
+
+  await page.keyboard.press('Escape');
+  const paused = page.locator('[data-panel="paused"]');
+  await expect(paused).toBeVisible();
+  await expect(paused.getByRole('button', { name: 'Tiếp tục chơi', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const retryButton = paused.getByRole('button', { name: 'Chơi lại từ điểm kiểm tra', exact: true });
+  await expect(retryButton).toBeFocused();
+  await expectStableFocusThroughFrames(page, retryButton);
+  await page.keyboard.press('Enter');
+
+  await expect(paused).toBeHidden();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+  const retried = await readEarnedSave(page);
+  expect(retried.state.phase).toBe('playing');
+  expect(retried.state.checkpoint).toBe(earned.state.checkpoint);
+  expect(retried.state.clues).toEqual(earned.state.clues);
+  expect(retried.state.completedLandmarks).toEqual(earned.state.completedLandmarks);
+});
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/test-support.ts SHA256 1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96
+import { expect, test as base, type Page } from '@playwright/test';
+
+const graphicsFailure = /GL_INVALID|INVALID_FRAMEBUFFER|framebuffer.*(?:incomplete|not complete|same size)|context (?:lost|creation failed)|WebGL: too many errors|cloneUniforms|Textures of render targets cannot be cloned/i;
+const graphicsWarning = /WebGL|GL Driver Message|THREE\./i;
+const harmlessGraphicsWarnings = [
+  /GL Driver Message.*GPU stall due to ReadPixels/i,
+  /Automatic fallback to software WebGL has been deprecated/i,
+];
+
+export const test = base.extend<{ runtimeFaults: string[] }>({
+  runtimeFaults: [async ({ page, baseURL }, use) => {
+    const faults: string[] = [];
+    const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
+    page.on('pageerror', error => faults.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      const text = message.text();
+      if (message.type() === 'error' || graphicsFailure.test(text)) {
+        faults.push(`console.${message.type()}: ${text}`);
+      } else if (message.type() === 'warning' && graphicsWarning.test(text)
+        && !harmlessGraphicsWarnings.some(pattern => pattern.test(text))) {
+        faults.push(`graphics warning: ${text}`);
+      }
+    });
+    page.on('requestfailed', request => faults.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== allowedOrigin) {
+        faults.push(`external request: ${url.href}`);
+      }
+    });
+    await use(faults);
+    expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+  }, { auto: true }],
+});
+
+export { expect };
+
+export async function settleRendering(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await page.waitForTimeout(200);
+}
+
+export async function sampleLitScene(page: Page) {
+  return page.locator('canvas').evaluate(async element => {
+    if (!(element instanceof HTMLCanvasElement)) throw new Error('Gameplay canvas missing');
+    const gl = element.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 context unavailable');
+    return new Promise<{ contextLost: boolean; width: number; height: number; mean: number; peak: number; brightSamples: number; sampleCount: number }>(resolve => {
+      requestAnimationFrame(() => {
+        const width = gl.drawingBufferWidth;
+        const height = gl.drawingBufferHeight;
+        let total = 0;
+        let peak = 0;
+        let brightSamples = 0;
+        let sampleCount = 0;
+        const pixel = new Uint8Array(4);
+        for (const y of [0.35, 0.43, 0.51, 0.59]) {
+          for (const x of [0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64]) {
+            gl.readPixels(Math.floor(width * x), Math.floor(height * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            const luma = pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722;
+            total += luma;
+            peak = Math.max(peak, luma);
+            brightSamples += Number(luma >= 64);
+            sampleCount++;
+          }
+        }
+        resolve({ contextLost: gl.isContextLost(), width, height, mean: total / sampleCount, peak, brightSamples, sampleCount });
+      });
+    });
+  });
+}
+
+export async function readEarnedSave(page: Page) {
+  return page.evaluate(() => {
+    const value = localStorage.getItem('ma-giau-lac-save-v1');
+    return value ? JSON.parse(value) : null;
+  });
+}
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts SHA256 10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { createAudio } from './audio';
+import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+import { retryFromCheckpoint, createRunState, loadRunSave, storeRunSave } from './core/state';
+import { advancePlayer, PlayerController } from './core/player';
+import { resolvePeekTarget, type PeekIntent } from './core/door-input';
+import { createFlashlight } from './flashlight';
+import { createUI } from './ui';
+import { createWorld } from './world';
+
+const SETTINGS_KEY = 'ma-giau-lac-settings-v1';
+const START_OBJECTIVE = 'Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm.';
+const LANE_OBJECTIVE = 'Lần theo những ngọn đèn dầu tới giếng làng. Đừng rời lối mòn có dải vải buộc.';
+
+function isControl(target: EventTarget | null): boolean {
+  return typeof HTMLElement !== 'undefined' && target instanceof HTMLElement
+    && !!target.closest('button,input,select,textarea');
+}
+
+function findTarget(camera: THREE.Camera, targets: InteractionTarget[]): InteractionTarget | undefined {
+  camera.updateMatrixWorld(true);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  raycaster.far = 2.5;
+  const visible = targets.filter(target => target.object.visible);
+  for (const hit of raycaster.intersectObjects(visible.map(target => target.object), true)) {
+    const target = visible.find(candidate => candidate.object === hit.object || candidate.object.getObjectById(hit.object.id) === hit.object);
+    if (target && hit.distance <= (target.reach ?? 2.2)) return target;
+  }
+  return undefined;
+}
+
+function isDoorId(id: string): id is DoorId {
+  return id === 'village-gate' || id === 'house-front';
+}
+
+export function startGame(container: HTMLElement = document.getElementById('app') ?? document.body): { stop(): void } {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mgl-canvas';
+  canvas.tabIndex = 0;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', display: 'block' });
+  const overlay = document.createElement('div');
+  overlay.className = 'mgl-overlay';
+  container.append(canvas, overlay);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
+
+  const world = createWorld();
+  const player = new PlayerController();
+  player.reset(world.spawn);
+  world.scene.add(player.camera);
+  const flashlight = createFlashlight(player.camera, world.scene);
+
+  const drawingSize = new THREE.Vector2();
+  renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+  renderer.getDrawingBufferSize(drawingSize);
+  const initialW = Math.max(1, drawingSize.x);
+  const initialH = Math.max(1, drawingSize.y);
+
+  const beautyDepth = new THREE.DepthTexture(initialW, initialH, THREE.UnsignedIntType);
+  beautyDepth.minFilter = THREE.NearestFilter;
+  beautyDepth.magFilter = THREE.NearestFilter;
+  const beautyTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: beautyDepth,
+  });
+  const normalTarget = new THREE.WebGLRenderTarget(initialW, initialH, {
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+  });
+  const normalMaterial = new THREE.MeshNormalMaterial();
+
+  const composer = new EffectComposer(renderer, beautyTarget);
+  const beautyDepths = [composer.renderTarget1.depthTexture!, composer.renderTarget2.depthTexture!];
+  composer.setPixelRatio(1);
+  composer.setSize(initialW, initialH);
+  composer.addPass(new RenderPass(world.scene, player.camera));
+
+  const inkSepiaPass = new ShaderPass(new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      tNormal: { value: normalTarget.texture },
+      tDepth: { value: composer.readBuffer.depthTexture },
+      uTexelSize: { value: new THREE.Vector2(1 / initialW, 1 / initialH) },
+      uCameraNear: { value: player.camera.near },
+      uCameraFar: { value: player.camera.far },
+      uOutlineThickness: { value: 2.6 },
+      uNormalThreshold: { value: 0.3 },
+      uDepthThreshold: { value: 0.012 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D tNormal;
+      uniform sampler2D tDepth;
+      uniform vec2 uTexelSize;
+      uniform float uCameraNear;
+      uniform float uCameraFar;
+      uniform float uOutlineThickness;
+      uniform float uNormalThreshold;
+      uniform float uDepthThreshold;
+      varying vec2 vUv;
+
+      float readLinearDepth(vec2 uv) {
+        float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
+        return (2.0 * uCameraNear * uCameraFar) / (uCameraFar + uCameraNear - z * (uCameraFar - uCameraNear));
+      }
+
+      void main() {
+        vec4 beauty = texture2D(tDiffuse, vUv);
+        vec2 stepUv = uTexelSize * uOutlineThickness;
+
+        vec3 nC = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
+        vec3 nL = texture2D(tNormal, vUv - vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
+        vec3 nR = texture2D(tNormal, vUv + vec2(stepUv.x, 0.0)).xyz * 2.0 - 1.0;
+        vec3 nD = texture2D(tNormal, vUv - vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
+        vec3 nU = texture2D(tNormal, vUv + vec2(0.0, stepUv.y)).xyz * 2.0 - 1.0;
+        float normalDiff = max(
+          max(length(nR - nL), length(nU - nD)) * 0.5,
+          max(max(length(nC - nL), length(nC - nR)), max(length(nC - nD), length(nC - nU)))
+        );
+
+        float dC = readLinearDepth(vUv);
+        float dL = readLinearDepth(vUv - vec2(stepUv.x, 0.0));
+        float dR = readLinearDepth(vUv + vec2(stepUv.x, 0.0));
+        float dD = readLinearDepth(vUv - vec2(0.0, stepUv.y));
+        float dU = readLinearDepth(vUv + vec2(0.0, stepUv.y));
+        float depthDiff = max(
+          max(abs(dC - dL), abs(dC - dR)),
+          max(abs(dC - dD), abs(dC - dU))
+        ) / max(dC, 0.35);
+
+        float edge = step(uNormalThreshold, normalDiff) + step(uDepthThreshold, depthDiff);
+        edge = clamp(edge, 0.0, 1.0);
+
+        vec3 col = max(beauty.rgb, vec3(0.0));
+        col = col / (vec3(1.0) + col * 0.75);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 desat = mix(col, vec3(luma), 0.30);
+        vec3 sepiaTone = desat * vec3(1.08, 0.96, 0.80);
+        vec3 graded = mix(desat * 0.92, sepiaTone, smoothstep(0.03, 0.55, luma));
+
+        vec2 centered = vUv - 0.5;
+        float vignette = smoothstep(0.95, 0.25, dot(centered, centered) * 1.25);
+        graded *= mix(0.65, 1.0, vignette);
+
+        float gradedLuma = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+        float celLuma = 0.0012;
+        celLuma = mix(celLuma, 0.032, step(0.009, gradedLuma));
+        celLuma = mix(celLuma, 0.16, step(0.075, gradedLuma));
+        celLuma = mix(celLuma, 0.48, step(0.27, gradedLuma));
+        vec3 celChroma = mix(
+          vec3(1.17, 0.98, 0.73),
+          clamp(graded / max(gradedLuma, 0.00001), vec3(0.45), vec3(1.65)),
+          0.30
+        );
+        celChroma /= dot(celChroma, vec3(0.2126, 0.7152, 0.0722));
+        graded = celChroma * celLuma;
+
+        vec3 srgb = pow(clamp(graded, 0.0, 1.0), vec3(1.0 / 2.2));
+        gl_FragColor = vec4(mix(srgb, vec3(0.0), edge), 1.0);
+      }
+    `,
+  }));
+  composer.addPass(inkSepiaPass);
+  const audio: GameAudio = createAudio();
+  const torch = { on: false, charge: 1, cells: 0, toggledAt: 0, replacedAt: 0 };
+  const settings: GameSettings & { subtitles: boolean } = {
+    volume: .55, muted: false, sensitivity: 1, reducedMotion: false, subtitles: true,
+  };
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
+    if (stored && typeof stored === 'object') {
+      const values = stored as Partial<GameSettings>;
+      if (Number.isFinite(values.volume)) settings.volume = THREE.MathUtils.clamp(values.volume!, 0, 1);
+      if (Number.isFinite(values.sensitivity)) settings.sensitivity = THREE.MathUtils.clamp(values.sensitivity!, .2, 3);
+      if (typeof values.muted === 'boolean') settings.muted = values.muted;
+      if (typeof values.reducedMotion === 'boolean') settings.reducedMotion = values.reducedMotion;
+    }
+  } catch { /* Corrupt settings must not prevent starting a new run. */ }
+
+  let state: RunState = createRunState();
+  let canContinue = !!loadRunSave();
+  let running = true, frameId = 0, previous = performance.now(), time = 0, stepTime = 0;
+  let promptTarget: InteractionTarget | undefined;
+  let peekingDoorId: DoorId | null = null;
+  let peekIntent: PeekIntent | null = null;
+  let qHeld = false;
+  let ui!: GameUI;
+
+  const isPlaying = () => state.phase === 'playing';
+  const clearPeek = () => {
+    peekIntent = null;
+    peekingDoorId = null;
+  };
+  const releaseInput = () => {
+    player.clear();
+    qHeld = false;
+    clearPeek();
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  };
+  const activePeekTarget = () => {
+    const target = resolvePeekTarget(peekIntent, {
+      state,
+      qHeld,
+      eye: player.camera.getWorldPosition(new THREE.Vector3()),
+      targets: world.targets,
+      occluders: world.occluders,
+      scene: world.scene,
+    });
+    if (!target) clearPeek();
+    else peekingDoorId = peekIntent!.id;
+    return target;
+  };
+  const currentTarget = () => activePeekTarget() ?? findTarget(player.camera,
+    world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+  const save = () => {
+    canContinue = storeRunSave(state) || !!loadRunSave();
+    if (!canContinue) ui.toast('Chưa lưu được lượt chơi trên thiết bị này.');
+  };
+  const begin = (nextState: RunState) => {
+    qHeld = false;
+    clearPeek();
+    state = nextState;
+    state.phase = 'playing';
+    canvas.focus({ preventScroll: true });
+    player.reset(world.spawn);
+    torch.on = false;
+    torch.charge = 1;
+    torch.toggledAt = 0;
+    time = 0;
+    stepTime = 0;
+    const audioStarted = audio.start();
+    if (audioStarted && typeof (audioStarted as Promise<void>).then === 'function') {
+      void (audioStarted as Promise<void>).then(() => {
+        audio.setPaused(false);
+        audio.cue('engine-stall', world.spawn.position);
+      });
+    } else {
+      audio.setPaused(false);
+      audio.cue('engine-stall', world.spawn.position);
+    }
+    world.update(0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    save();
+    try {
+      const result = canvas.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
+  };
+
+  const callbacks = {
+    onStart() {
+      const fresh = createRunState();
+      fresh.phase = 'playing';
+      begin(fresh);
+    },
+    onContinue() {
+      const saved = loadRunSave();
+      if (!saved) { ui.toast('Chưa có điểm kiểm tra hợp lệ để tiếp tục.'); return; }
+      begin(structuredClone(saved.state));
+    },
+    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+    onInteract(action?: InteractionAction) {
+      if (!isPlaying()) return;
+      promptTarget = currentTarget();
+      if (!promptTarget || !action || !promptTarget.actions.includes(action)) return;
+      if (isDoorId(promptTarget.id) && (action === 'open' || action === 'close')) {
+        state.doors[promptTarget.id].open = action === 'open';
+        clearPeek();
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+        save();
+      } else if (promptTarget.id === 'map-note' && action === 'inspect' && !state.clues.includes('paper-map')) {
+        state.clues.push('paper-map');
+        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+        ui.toast('Tờ họa đồ giấy dó nhắc đến giếng đá cổ ở cuối xóm tranh.');
+        save();
+      } else {
+        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+      }
+    },
+    onRetry() {
+      if (state.phase === 'dead' || state.phase === 'paused') begin(retryFromCheckpoint(state));
+    },
+    onMenu() {
+      if (state.phase !== 'menu') save();
+      state.phase = 'menu';
+      promptTarget = undefined;
+      releaseInput();
+      audio.setPaused(true);
+    },
+  };
+
+  ui = createUI(overlay, callbacks);
+  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.repeat) return;
+    if (event.code === 'Escape') {
+      event.preventDefault();
+      if (state.phase === 'paused') callbacks.onResume();
+      else if (isPlaying()) callbacks.onPause();
+      return;
+    }
+    if (!isPlaying() || isControl(event.target)) return;
+    if (event.code === 'KeyE') {
+      event.preventDefault();
+      promptTarget = currentTarget();
+      if (promptTarget?.actions[0]) callbacks.onInteract(promptTarget.actions[0]);
+    } else if (event.code === 'KeyQ') {
+      event.preventDefault();
+      qHeld = true;
+      promptTarget = findTarget(player.camera,
+        world.targets.filter(target => target.id !== 'map-note' || !state.clues.includes('paper-map')));
+      if (promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open) {
+        peekIntent = { id: promptTarget.id, target: promptTarget, object: promptTarget.object };
+        activePeekTarget();
+      }
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      torch.on = !torch.on;
+      torch.toggledAt = time;
+      audio.cue('torch-toggle');
+    } else if (event.code === 'KeyJ') {
+      event.preventDefault();
+      ui.toast(state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE);
+    }
+  }
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.code === 'KeyQ') { qHeld = false; clearPeek(); }
+  };
+
+  const blur = () => { if (isPlaying()) callbacks.onPause(); else releaseInput(); };
+  const resize = () => {
+    renderer.setSize(globalThis.innerWidth, globalThis.innerHeight, false);
+    renderer.getDrawingBufferSize(drawingSize);
+    const w = Math.max(1, drawingSize.x);
+    const h = Math.max(1, drawingSize.y);
+    composer.setSize(w, h);
+    for (const depth of beautyDepths) {
+      if (depth.image.width !== w || depth.image.height !== h) {
+        depth.image.width = w;
+        depth.image.height = h;
+        depth.needsUpdate = true;
+      }
+    }
+    normalTarget.setSize(w, h);
+    inkSepiaPass.uniforms.uTexelSize.value.set(1 / w, 1 / h);
+    player.camera.aspect = globalThis.innerWidth / Math.max(1, globalThis.innerHeight);
+    player.camera.updateProjectionMatrix();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', blur);
+  window.addEventListener('resize', resize);
+  canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+  resize();
+  audio.setVolume(settings.volume, settings.muted);
+
+  function snapshot(): UISnapshot {
+    return {
+      state,
+      settings,
+      canContinue,
+      title: 'MA GIẤU — LẠC',
+      objective: state.clues.includes('paper-map') ? LANE_OBJECTIVE : START_OBJECTIVE,
+      prompt: promptTarget ? { target: promptTarget.id, label: promptTarget.label, actions: promptTarget.actions } : undefined,
+      message: promptTarget && isDoorId(promptTarget.id) && !state.doors[promptTarget.id].open
+        ? 'Giữ Q để hé cửa, nhấn E để mở.'
+        : undefined,
+    };
+  }
+
+  function frame(now: number) {
+    if (!running) return;
+    const elapsed = Math.max(0, (now - previous) / 1000);
+    previous = now;
+    const dt = Math.min(.05, elapsed);
+    if (isPlaying()) time += dt;
+
+    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+    world.scene.updateMatrixWorld(true);
+    if (isPlaying()) {
+      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+      if (player.moving) {
+        stepTime += dt;
+        if (stepTime >= (player.sprinting ? .34 : .55)) {
+          stepTime = 0;
+          audio.cue('footstep', player.pose().position);
+        }
+      } else stepTime = 0;
+    } else player.clear();
+
+    flashlight.update(isPlaying() ? dt : 0, {
+      torch,
+      phase: state.phase === 'dead' ? 'ending' : state.phase,
+      time,
+      walking: player.moving,
+      sprinting: player.sprinting,
+      crouching: player.crouching,
+      reducedMotion: settings.reducedMotion,
+      occluders: world.occluders,
+    });
+    world.scene.updateMatrixWorld(true);
+
+    if (isPlaying()) {
+      promptTarget = currentTarget();
+    } else {
+      qHeld = false;
+      clearPeek();
+      promptTarget = undefined;
+    }
+    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+    ui.update(snapshot());
+    const previousOverride = world.scene.overrideMaterial;
+    const hiddenForOutline: THREE.Object3D[] = [];
+    world.scene.traverse(obj => {
+      if (obj.visible && obj.userData?.outlineParameters?.visible === false) {
+        obj.visible = false;
+        hiddenForOutline.push(obj);
+      }
+    });
+    world.scene.overrideMaterial = normalMaterial;
+    renderer.setRenderTarget(normalTarget);
+    renderer.clear();
+    renderer.render(world.scene, player.camera);
+    world.scene.overrideMaterial = previousOverride;
+    for (const obj of hiddenForOutline) obj.visible = true;
+    renderer.setRenderTarget(null);
+    inkSepiaPass.uniforms.tNormal.value = normalTarget.texture;
+    inkSepiaPass.uniforms.tDepth.value = composer.readBuffer.depthTexture;
+    composer.render();
+    frameId = requestAnimationFrame(frame);
+  }
+
+  frameId = requestAnimationFrame(frame);
+  return {
+    stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frameId);
+      detachPlayer();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('resize', resize);
+      releaseInput();
+      flashlight.dispose();
+      world.dispose();
+      audio.dispose();
+      ui.dispose();
+      inkSepiaPass.dispose();
+      composer.dispose();
+      for (const depth of beautyDepths) depth.dispose();
+      normalTarget.dispose();
+      normalMaterial.dispose();
+      renderer.dispose();
+      canvas.remove();
+      overlay.remove();
+    },
+  };
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const game = startGame();
+  if (import.meta.hot) import.meta.hot.dispose(() => game.stop());
+}
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.ts SHA256 534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987
+import * as THREE from 'three';
+import type { DoorId, InteractionTarget, RunState } from '../contracts';
+
+export interface PeekIntent {
+  readonly id: DoorId;
+  readonly target: InteractionTarget;
+  readonly object: THREE.Object3D;
+}
+
+export interface PeekContext {
+  readonly state: Readonly<RunState>;
+  readonly qHeld: boolean;
+  readonly eye: THREE.Vector3;
+  readonly targets: readonly InteractionTarget[];
+  readonly occluders: readonly THREE.Object3D[];
+  readonly scene: THREE.Object3D;
+}
+
+function visibleWithin(object: THREE.Object3D, root: THREE.Object3D): boolean {
+  for (let current: THREE.Object3D | null = object; current; current = current.parent) {
+    if (!current.visible) return false;
+    if (current === root) return true;
+  }
+  return false;
+}
+
+export function resolvePeekTarget(intent: PeekIntent | null, context: PeekContext): InteractionTarget | undefined {
+  if (!intent || !context.qHeld || context.state.phase !== 'playing') return undefined;
+  if (intent.id !== 'village-gate' && intent.id !== 'house-front') return undefined;
+  const target = intent.target;
+  if (context.state.doors[intent.id].open || !context.targets.includes(target)) return undefined;
+  if (target.id !== intent.id || target.object !== intent.object || !target.actions.includes('open')) return undefined;
+  if (!visibleWithin(intent.object, context.scene)) return undefined;
+  if (![context.eye.x, context.eye.y, context.eye.z].every(Number.isFinite)) return undefined;
+  const reach = Math.min(2.5, target.reach ?? 2.2);
+  if (!Number.isFinite(reach) || reach <= 0) return undefined;
+  const bounds = new THREE.Box3();
+  let nearest = Infinity;
+  for (const object of context.occluders) {
+    if (!(object instanceof THREE.Mesh) || !visibleWithin(object, intent.object)) continue;
+    const mesh = object;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (!materials.some(material => material.visible)) continue;
+    bounds.setFromObject(mesh, true);
+    if (bounds.isEmpty() || ![...bounds.min.toArray(), ...bounds.max.toArray()].every(Number.isFinite)) continue;
+    nearest = Math.min(nearest, bounds.distanceToPoint(context.eye));
+  }
+  return nearest <= reach ? target : undefined;
+}
+
+
+FILE /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.ts SHA256 24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a
+import * as THREE from 'three';
+
+const DOOR_ENDPOINT_EPSILON = 1e-6;
+
+export interface DoorSpec {
+  parent: THREE.Object3D;
+  id: string;
+  position: [number, number, number];
+  width: number;
+  height: number;
+  thickness: number;
+  swingDirection: 1 | -1;
+  hinge: 'left' | 'right';
+  material: THREE.Material;
+  handleMaterial: THREE.Material;
+  colliders: THREE.Box3[];
+  occluders: THREE.Object3D[];
+}
+
+export interface DoorRuntime {
+  group: THREE.Group;
+  leaf: THREE.Mesh;
+  collider: THREE.Box3;
+  rightLeaf?: THREE.Mesh;
+  rightCollider?: THREE.Box3;
+  update(open: boolean, peeking: boolean, dt: number): void;
+  dispose(): void;
+}
+
+/** Build a hinged, collidable timber leaf. Door materials are borrowed; geometry is owned. */
+export function createDoor(spec: DoorSpec): DoorRuntime {
+  if (!(spec.width > 0 && spec.height > 0 && spec.thickness > 0)) {
+    throw new RangeError('Door dimensions must be positive.');
+  }
+
+  const group = new THREE.Group();
+  group.name = `door-${spec.id}`;
+  // `position` is the center of the doorway; offset the pivot to the selected jamb.
+  group.position.set(
+    spec.position[0] + (spec.hinge === 'left' ? -spec.width / 2 : spec.width / 2),
+    spec.position[1],
+    spec.position[2],
+  );
+  const leafGroup = new THREE.Group();
+  leafGroup.name = `door-${spec.id}-leaf-pivot`;
+  group.add(leafGroup);
+  const geometries = new Set<THREE.BufferGeometry>();
+  let disposed = false;
+
+  const own = <T extends THREE.BufferGeometry>(geometry: T): T => {
+    geometries.add(geometry);
+    return geometry;
+  };
+  const centerX = spec.hinge === 'left' ? spec.width / 2 : -spec.width / 2;
+  const panel = new THREE.Mesh(
+    own(new THREE.BoxGeometry(spec.width, spec.height, spec.thickness)),
+    spec.material,
+  );
+  panel.name = spec.id === 'house-front' ? 'house-front-door-leaf' : `${spec.id}-door-leaf`;
+  panel.position.set(centerX, spec.height / 2, 0);
+  panel.castShadow = true;
+  panel.receiveShadow = true;
+  leafGroup.add(panel);
+
+  // Narrow raised boards make the panel read as a hand-built plank door in the lantern light.
+  const boardWidth = spec.width / 5 - 0.012;
+  const boardGeometry = own(new THREE.BoxGeometry(boardWidth, spec.height - 0.04, 0.016));
+  for (let index = 0; index < 5; index++) {
+    const board = new THREE.Mesh(boardGeometry, spec.material);
+    board.name = `door-${spec.id}-plank-${index}`;
+    board.position.set(
+      centerX + (index - 2) * (spec.width / 5),
+      spec.height / 2,
+      spec.thickness / 2 + 0.009,
+    );
+    board.castShadow = true;
+    board.receiveShadow = true;
+    leafGroup.add(board);
+  }
+
+  const handleX = centerX + (spec.hinge === 'left' ? -spec.width / 2 + 0.14 : spec.width / 2 - 0.14);
+  const handleBase = new THREE.Mesh(own(new THREE.CylinderGeometry(0.045, 0.045, 0.025, 10)), spec.handleMaterial);
+  handleBase.name = `door-${spec.id}-handle-base`;
+  handleBase.rotation.x = Math.PI / 2;
+  handleBase.position.set(handleX, 1.02, spec.thickness / 2 + 0.025);
+  handleBase.castShadow = true;
+  leafGroup.add(handleBase);
+  const handle = new THREE.Mesh(own(new THREE.SphereGeometry(0.045, 10, 7)), spec.handleMaterial);
+  handle.name = `door-${spec.id}-handle`;
+  handle.position.set(handleX, 1.02, spec.thickness / 2 + 0.06);
+  handle.castShadow = true;
+  leafGroup.add(handle);
+
+  const hingeGeometry = own(new THREE.CylinderGeometry(0.025, 0.025, Math.min(spec.height, 0.14), 7));
+  for (const y of [0.12, spec.height / 2, spec.height - 0.12]) {
+    const hinge = new THREE.Mesh(hingeGeometry, spec.handleMaterial);
+    hinge.name = `door-${spec.id}-hinge`;
+    hinge.position.set(0, y, 0);
+    hinge.castShadow = true;
+    leafGroup.add(hinge);
+  }
+
+  spec.parent.add(group);
+  const collider = new THREE.Box3();
+  const refreshCollider = () => {
+    group.updateWorldMatrix(true, true);
+    collider.setFromObject(panel);
+  };
+  refreshCollider();
+  spec.colliders.push(collider);
+  spec.occluders.push(panel);
+
+  return {
+    group,
+    leaf: panel,
+    collider,
+    update(open, peeking, dt) {
+      if (disposed) return;
+      const safeDt = Number.isFinite(dt) ? Math.max(0, dt) : 0;
+      const degrees = open ? 90 : peeking ? 18 : 0;
+      const target = THREE.MathUtils.degToRad(degrees * spec.swingDirection);
+      if (safeDt > 0) {
+        const angle = THREE.MathUtils.damp(group.rotation.y, target, 14, safeDt);
+        group.rotation.y = Math.abs(angle - target) <= DOOR_ENDPOINT_EPSILON ? target : angle;
+      }
+      refreshCollider();
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      group.removeFromParent();
+      const colliderIndex = spec.colliders.indexOf(collider);
+      if (colliderIndex >= 0) spec.colliders.splice(colliderIndex, 1);
+      const occluderIndex = spec.occluders.indexOf(panel);
+      if (occluderIndex >= 0) spec.occluders.splice(occluderIndex, 1);
+      for (const geometry of geometries) geometry.dispose();
+      geometries.clear();
+    },
+  };
+}
+
+
+FILE /tmp/mgl-qa-native04/diagnostic-result.json SHA256 82043467c550edbec599eb2f92311bb2279c98d31fdfd7efa289afd569ffb589
+{
+  "task": "MGL-QA-NATIVE-04",
+  "description": "ONE supplemental native focus-return diagnostic, two planned paths; NOT a 10-test rerun, NOT applied or PRE-approved tests",
+  "startUTC": "2026-11-30T10:32:12.856Z",
+  "guardBefore": {
+    "timeUTC": "2026-11-30T10:32:12.855Z",
+    "files": {
+      "index.html": {
+        "expectedSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "actualSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "mtimeMS": 1796032411739.1113
+      },
+      "package-lock.json": {
+        "expectedSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "actualSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "mtimeMS": 1796032411739.4597
+      },
+      "package.json": {
+        "expectedSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "actualSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "mtimeMS": 1796032411740.0977
+      },
+      "playwright.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "actualSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "mtimeMS": 1796032411740.5137
+      },
+      "src/ma-giau-lac/audio/audio.test.ts": {
+        "expectedSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "actualSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "mtimeMS": 1796032411741.192
+      },
+      "src/ma-giau-lac/audio/index.ts": {
+        "expectedSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "actualSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "mtimeMS": 1796032411741.72
+      },
+      "src/ma-giau-lac/content/narrative.test.ts": {
+        "expectedSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "actualSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "mtimeMS": 1796032411742.4004
+      },
+      "src/ma-giau-lac/content/narrative.ts": {
+        "expectedSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "actualSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "mtimeMS": 1796032411742.8772
+      },
+      "src/ma-giau-lac/contracts.ts": {
+        "expectedSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "actualSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "mtimeMS": 1796032411743.824
+      },
+      "src/ma-giau-lac/core/player.test.ts": {
+        "expectedSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "actualSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "mtimeMS": 1796032411745.5322
+      },
+      "src/ma-giau-lac/core/player.ts": {
+        "expectedSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "actualSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "mtimeMS": 1796032411746.3027
+      },
+      "src/ma-giau-lac/core/progression.test.ts": {
+        "expectedSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "actualSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "mtimeMS": 1796032411746.96
+      },
+      "src/ma-giau-lac/core/progression.ts": {
+        "expectedSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "actualSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "mtimeMS": 1796032411747.4863
+      },
+      "src/ma-giau-lac/core/state.test.ts": {
+        "expectedSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "actualSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "mtimeMS": 1796032411747.7847
+      },
+      "src/ma-giau-lac/core/state.ts": {
+        "expectedSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "actualSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "mtimeMS": 1796032411748.1018
+      },
+      "src/ma-giau-lac/flashlight/composition.test.ts": {
+        "expectedSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "actualSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "mtimeMS": 1796032411748.423
+      },
+      "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+        "expectedSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "actualSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "mtimeMS": 1796032411748.6191
+      },
+      "src/ma-giau-lac/flashlight/geometry.ts": {
+        "expectedSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "actualSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "mtimeMS": 1796032411748.7388
+      },
+      "src/ma-giau-lac/flashlight/index.ts": {
+        "expectedSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "actualSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "mtimeMS": 1796032411748.857
+      },
+      "src/ma-giau-lac/main.ts": {
+        "expectedSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "actualSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "mtimeMS": 1796032411748.9866
+      },
+      "src/ma-giau-lac/ui/check-ui.mjs": {
+        "expectedSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "actualSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "mtimeMS": 1796032411749.104
+      },
+      "src/ma-giau-lac/ui/index.ts": {
+        "expectedSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "actualSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "mtimeMS": 1796032411749.206
+      },
+      "src/ma-giau-lac/ui/style.css": {
+        "expectedSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "actualSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "mtimeMS": 1796032411749.31
+      },
+      "src/ma-giau-lac/world/doors.test.ts": {
+        "expectedSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "actualSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "mtimeMS": 1796033166369.3745
+      },
+      "src/ma-giau-lac/world/doors.ts": {
+        "expectedSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "actualSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "mtimeMS": 1796033166369.1958
+      },
+      "src/ma-giau-lac/world/index.ts": {
+        "expectedSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "actualSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "mtimeMS": 1796032411749.6934
+      },
+      "src/ma-giau-lac/world/world.test.ts": {
+        "expectedSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "actualSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "mtimeMS": 1796032411749.952
+      },
+      "tests/e2e/ma-giau-lac/doors.spec.ts": {
+        "expectedSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "actualSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "mtimeMS": 1796032411750.052
+      },
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+        "expectedSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "actualSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "mtimeMS": 1796032411750.133
+      },
+      "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+        "expectedSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "actualSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "mtimeMS": 1796032411750.2192
+      },
+      "tests/e2e/ma-giau-lac/test-support.ts": {
+        "expectedSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "actualSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "mtimeMS": 1796032411750.4893
+      },
+      "tests/e2e/ma-giau-lac/ui.spec.ts": {
+        "expectedSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "actualSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "mtimeMS": 1796032411750.6099
+      },
+      "tsconfig.ma-giau-lac.json": {
+        "expectedSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "actualSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "mtimeMS": 1796032411750.7024
+      },
+      "vite.config.ts": {
+        "expectedSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "actualSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "mtimeMS": 1796032411750.795
+      },
+      "vitest.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "actualSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "mtimeMS": 1796032411750.8638
+      },
+      "src/ma-giau-lac/core/door-input.ts": {
+        "expectedSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "actualSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "mtimeMS": 1796032411751.1787
+      },
+      "src/ma-giau-lac/core/door-input.test.ts": {
+        "expectedSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "actualSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "mtimeMS": 1796032411751.2947
+      }
+    },
+    "fileCount": 37,
+    "mismatches": [],
+    "inventory": [
+      "src/ma-giau-lac/audio/audio.test.ts",
+      "src/ma-giau-lac/audio/index.ts",
+      "src/ma-giau-lac/content/narrative.test.ts",
+      "src/ma-giau-lac/content/narrative.ts",
+      "src/ma-giau-lac/contracts.ts",
+      "src/ma-giau-lac/core/door-input.test.ts",
+      "src/ma-giau-lac/core/door-input.ts",
+      "src/ma-giau-lac/core/player.test.ts",
+      "src/ma-giau-lac/core/player.ts",
+      "src/ma-giau-lac/core/progression.test.ts",
+      "src/ma-giau-lac/core/progression.ts",
+      "src/ma-giau-lac/core/state.test.ts",
+      "src/ma-giau-lac/core/state.ts",
+      "src/ma-giau-lac/flashlight/composition.test.ts",
+      "src/ma-giau-lac/flashlight/flashlight.test.ts",
+      "src/ma-giau-lac/flashlight/geometry.ts",
+      "src/ma-giau-lac/flashlight/index.ts",
+      "src/ma-giau-lac/main.ts",
+      "src/ma-giau-lac/ui/check-ui.mjs",
+      "src/ma-giau-lac/ui/index.ts",
+      "src/ma-giau-lac/ui/style.css",
+      "src/ma-giau-lac/world/doors.test.ts",
+      "src/ma-giau-lac/world/doors.ts",
+      "src/ma-giau-lac/world/index.ts",
+      "src/ma-giau-lac/world/world.test.ts"
+    ],
+    "inventoryMatches": true,
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "qaConfigMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  },
+  "candidateMetadata": {
+    "task": "MGL-QA-NATIVE-04",
+    "notApplied": true,
+    "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "filesBefore": {
+      "tests/e2e/ma-giau-lac/doors.spec.ts": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+      "tests/e2e/ma-giau-lac/ui.spec.ts": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+      "tests/e2e/ma-giau-lac/native-door-aim.ts": null,
+      "tests/e2e/ma-giau-lac/test-support.ts": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96"
+    },
+    "candidateHashes": {
+      "tests/e2e/ma-giau-lac/doors.spec.ts": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "tests/e2e/ma-giau-lac/ui.spec.ts": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "tests/e2e/ma-giau-lac/native-door-aim.ts": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115"
+    },
+    "patchPath": "/tmp/mgl-qa-native04.patch",
+    "patchSHA256": "fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23",
+    "freezeManifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9"
+  },
+  "cases": [
+    {
+      "mode": "doors-held-Q-center-E-close-return-reopen-Q-passage",
+      "stages": [
+        {
+          "label": "W2200-center-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "open-true-empty-center-E-did-not-close-no-preaim",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "real-leaf-close-action-acquired",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "E-on-leaf-earned-closed",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "returned-center-closed-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "old-reopen-Qignored-W1700-passage-final-assertions",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "nativeMoves": [
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 320,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 20,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 20,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 320,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        }
+      ],
+      "runtimeFaults": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "graphicsWarnings": [],
+      "mouseOrigin": {
+        "x": 320,
+        "y": 421
+      },
+      "aimStepCount": 15,
+      "nativeDeltaSum": {
+        "x": 0,
+        "y": 0
+      },
+      "passed": true,
+      "requestCount": 24
+    },
+    {
+      "mode": "UI-same-node-12RAF-Enter-aim-return",
+      "stages": [
+        {
+          "label": "W2200-center-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "open-true-empty-center-E-did-not-close-no-preaim",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "real-leaf-close-action-acquired",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "UI-restored-center-gap-open-true",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "nativeMoves": [
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 320,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 20,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 20,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 320,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        }
+      ],
+      "runtimeFaults": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "graphicsWarnings": [],
+      "mouseOrigin": {
+        "x": 320,
+        "y": 421
+      },
+      "focusFrames": [
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        }
+      ],
+      "aimStepCount": 15,
+      "nativeDeltaSum": {
+        "x": 0,
+        "y": 0
+      },
+      "passed": true,
+      "requestCount": 24
+    }
+  ],
+  "endUTC": "2026-11-30T10:32:29.036Z",
+  "guardAfter": {
+    "timeUTC": "2026-11-30T10:32:29.053Z",
+    "files": {
+      "index.html": {
+        "expectedSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "actualSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "mtimeMS": 1796032411739.1113
+      },
+      "package-lock.json": {
+        "expectedSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "actualSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "mtimeMS": 1796032411739.4597
+      },
+      "package.json": {
+        "expectedSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "actualSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "mtimeMS": 1796032411740.0977
+      },
+      "playwright.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "actualSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "mtimeMS": 1796032411740.5137
+      },
+      "src/ma-giau-lac/audio/audio.test.ts": {
+        "expectedSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "actualSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "mtimeMS": 1796032411741.192
+      },
+      "src/ma-giau-lac/audio/index.ts": {
+        "expectedSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "actualSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "mtimeMS": 1796032411741.72
+      },
+      "src/ma-giau-lac/content/narrative.test.ts": {
+        "expectedSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "actualSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "mtimeMS": 1796032411742.4004
+      },
+      "src/ma-giau-lac/content/narrative.ts": {
+        "expectedSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "actualSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "mtimeMS": 1796032411742.8772
+      },
+      "src/ma-giau-lac/contracts.ts": {
+        "expectedSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "actualSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "mtimeMS": 1796032411743.824
+      },
+      "src/ma-giau-lac/core/player.test.ts": {
+        "expectedSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "actualSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "mtimeMS": 1796032411745.5322
+      },
+      "src/ma-giau-lac/core/player.ts": {
+        "expectedSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "actualSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "mtimeMS": 1796032411746.3027
+      },
+      "src/ma-giau-lac/core/progression.test.ts": {
+        "expectedSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "actualSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "mtimeMS": 1796032411746.96
+      },
+      "src/ma-giau-lac/core/progression.ts": {
+        "expectedSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "actualSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "mtimeMS": 1796032411747.4863
+      },
+      "src/ma-giau-lac/core/state.test.ts": {
+        "expectedSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "actualSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "mtimeMS": 1796032411747.7847
+      },
+      "src/ma-giau-lac/core/state.ts": {
+        "expectedSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "actualSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "mtimeMS": 1796032411748.1018
+      },
+      "src/ma-giau-lac/flashlight/composition.test.ts": {
+        "expectedSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "actualSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "mtimeMS": 1796032411748.423
+      },
+      "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+        "expectedSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "actualSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "mtimeMS": 1796032411748.6191
+      },
+      "src/ma-giau-lac/flashlight/geometry.ts": {
+        "expectedSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "actualSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "mtimeMS": 1796032411748.7388
+      },
+      "src/ma-giau-lac/flashlight/index.ts": {
+        "expectedSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "actualSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "mtimeMS": 1796032411748.857
+      },
+      "src/ma-giau-lac/main.ts": {
+        "expectedSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "actualSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "mtimeMS": 1796032411748.9866
+      },
+      "src/ma-giau-lac/ui/check-ui.mjs": {
+        "expectedSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "actualSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "mtimeMS": 1796032411749.104
+      },
+      "src/ma-giau-lac/ui/index.ts": {
+        "expectedSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "actualSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "mtimeMS": 1796032411749.206
+      },
+      "src/ma-giau-lac/ui/style.css": {
+        "expectedSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "actualSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "mtimeMS": 1796032411749.31
+      },
+      "src/ma-giau-lac/world/doors.test.ts": {
+        "expectedSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "actualSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "mtimeMS": 1796033166369.3745
+      },
+      "src/ma-giau-lac/world/doors.ts": {
+        "expectedSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "actualSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "mtimeMS": 1796033166369.1958
+      },
+      "src/ma-giau-lac/world/index.ts": {
+        "expectedSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "actualSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "mtimeMS": 1796032411749.6934
+      },
+      "src/ma-giau-lac/world/world.test.ts": {
+        "expectedSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "actualSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "mtimeMS": 1796032411749.952
+      },
+      "tests/e2e/ma-giau-lac/doors.spec.ts": {
+        "expectedSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "actualSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "mtimeMS": 1796032411750.052
+      },
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+        "expectedSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "actualSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "mtimeMS": 1796032411750.133
+      },
+      "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+        "expectedSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "actualSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "mtimeMS": 1796032411750.2192
+      },
+      "tests/e2e/ma-giau-lac/test-support.ts": {
+        "expectedSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "actualSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "mtimeMS": 1796032411750.4893
+      },
+      "tests/e2e/ma-giau-lac/ui.spec.ts": {
+        "expectedSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "actualSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "mtimeMS": 1796032411750.6099
+      },
+      "tsconfig.ma-giau-lac.json": {
+        "expectedSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "actualSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "mtimeMS": 1796032411750.7024
+      },
+      "vite.config.ts": {
+        "expectedSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "actualSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "mtimeMS": 1796032411750.795
+      },
+      "vitest.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "actualSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "mtimeMS": 1796032411750.8638
+      },
+      "src/ma-giau-lac/core/door-input.ts": {
+        "expectedSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "actualSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "mtimeMS": 1796032411751.1787
+      },
+      "src/ma-giau-lac/core/door-input.test.ts": {
+        "expectedSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "actualSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "mtimeMS": 1796032411751.2947
+      }
+    },
+    "fileCount": 37,
+    "mismatches": [],
+    "inventory": [
+      "src/ma-giau-lac/audio/audio.test.ts",
+      "src/ma-giau-lac/audio/index.ts",
+      "src/ma-giau-lac/content/narrative.test.ts",
+      "src/ma-giau-lac/content/narrative.ts",
+      "src/ma-giau-lac/contracts.ts",
+      "src/ma-giau-lac/core/door-input.test.ts",
+      "src/ma-giau-lac/core/door-input.ts",
+      "src/ma-giau-lac/core/player.test.ts",
+      "src/ma-giau-lac/core/player.ts",
+      "src/ma-giau-lac/core/progression.test.ts",
+      "src/ma-giau-lac/core/progression.ts",
+      "src/ma-giau-lac/core/state.test.ts",
+      "src/ma-giau-lac/core/state.ts",
+      "src/ma-giau-lac/flashlight/composition.test.ts",
+      "src/ma-giau-lac/flashlight/flashlight.test.ts",
+      "src/ma-giau-lac/flashlight/geometry.ts",
+      "src/ma-giau-lac/flashlight/index.ts",
+      "src/ma-giau-lac/main.ts",
+      "src/ma-giau-lac/ui/check-ui.mjs",
+      "src/ma-giau-lac/ui/index.ts",
+      "src/ma-giau-lac/ui/style.css",
+      "src/ma-giau-lac/world/doors.test.ts",
+      "src/ma-giau-lac/world/doors.ts",
+      "src/ma-giau-lac/world/index.ts",
+      "src/ma-giau-lac/world/world.test.ts"
+    ],
+    "inventoryMatches": true,
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "qaConfigMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  },
+  "sourceStable": true,
+  "exitCode": 0
+}
+
+
+FILE /tmp/mgl-isolated-qa.config.ts SHA256 9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9
+import { defineConfig } from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules/@playwright/test/index.mjs';
+export default defineConfig({ testDir: "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac", outputDir: '/tmp/mgl-isolated-qa-attempt3', timeout:45000, expect:{timeout:10000}, fullyParallel:false,workers:1,reporter:[['line']],use:{baseURL:'http://127.0.0.1:5174',browserName:'chromium',channel:'chrome',headless:true,viewport:{width:1280,height:800},screenshot:'off',trace:'off',video:'off'} });
+
+
+FILE /tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/native-door-aim.ts SHA256 c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115
+import { expect, type Page } from '@playwright/test';
+
+type MousePoint = { x: number; y: number };
+
+export async function startWithNativeMouseOrigin(page: Page): Promise<MousePoint> {
+  const start = page.getByRole('button', { name: 'Bắt đầu', exact: true });
+  await expect(start).toBeVisible();
+  await expect(start).toBeEnabled();
+  const bounds = await start.boundingBox();
+  if (!bounds) throw new Error('Start button has no public DOM bounding box');
+  const origin = {
+    x: Math.round(bounds.x + bounds.width / 2),
+    y: Math.round(bounds.y + bounds.height / 2),
+  };
+  await page.mouse.click(origin.x, origin.y);
+  return origin;
+}
+
+export async function aimAtOpenGateLeaf(page: Page, origin: MousePoint): Promise<() => Promise<void>> {
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect(closePrompt).toBeHidden();
+  const viewport = page.viewportSize();
+  if (!viewport || origin.x < 8 || origin.x >= viewport.width - 8
+    || origin.y < 8 || origin.y >= viewport.height - 8) {
+    throw new Error('Native mouse origin must be inside the fixed gameplay viewport');
+  }
+  const visited: MousePoint[] = [origin];
+  const move = async (point: MousePoint) => {
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Native aiming requires the real gameplay canvas pointer lock').toBe(true);
+    await page.mouse.move(point.x, point.y);
+    await page.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+    expect(await page.evaluate(() => document.pointerLockElement === document.querySelector('canvas')),
+      'Pointer lock must remain active through native aiming').toBe(true);
+  };
+  const restore = async () => {
+    for (let index = visited.length - 2; index >= 0; index--) await move(visited[index]);
+    visited.length = 1;
+  };
+  try {
+    const maxSteps = Math.min(32, Math.floor((origin.x - 8) / 20));
+    for (let step = 1; step <= maxSteps; step++) {
+      const point = { x: origin.x - step * 20, y: origin.y };
+      await move(point);
+      visited.push(point);
+      if (await closePrompt.isVisible()) return restore;
+    }
+    throw new Error(`No real gate leaf action found within ${maxSteps} native mouse steps`);
+  } catch (error) {
+    await restore();
+    throw error;
+  }
+}
+
+
+FILE /tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/doors.spec.ts SHA256 129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97
+import { expect, test, readEarnedSave } from './test-support';
+import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+
+test('opens and closes the village gate with E and teaches Q peek when the door is targeted', async ({ page }) => {
+  await page.goto('/');
+  const mouseOrigin = await startWithNativeMouseOrigin(page);
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  if (process.env.MGL_SKIP_SCREENSHOTS !== '1') await page.screenshot({ path: 'docs/qa/ma-giau-lac/04-door-approach.png' });
+
+  const openPrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openPrompt).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText('Giữ Q để hé cửa, nhấn E để mở.')).toBeVisible();
+
+  await page.keyboard.down('q');
+  await page.waitForTimeout(220);
+  await page.keyboard.press('e');
+  const closePrompt = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ });
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+  await page.keyboard.up('q');
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
+  await page.keyboard.press('e');
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+
+  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
+  try {
+    await expect(closePrompt).toBeVisible();
+    await page.keyboard.press('e');
+    await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+    expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+  } finally {
+    await restoreAim();
+  }
+  await expect(openPrompt).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  await page.waitForTimeout(400);
+  await page.keyboard.down('q');
+  await page.keyboard.down('w');
+  await page.waitForTimeout(1700);
+  await page.keyboard.up('w');
+  await page.keyboard.up('q');
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+
+FILE /tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/ui.spec.ts SHA256 5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a
+import type { Locator, Page } from '@playwright/test';
+import { expect, test, readEarnedSave, settleRendering } from './test-support';
+import { aimAtOpenGateLeaf, startWithNativeMouseOrigin } from './native-door-aim';
+
+async function expectStableFocusThroughFrames(page: Page, button: Locator) {
+  const original = await button.elementHandle();
+  if (!original) throw new Error('Expected a real focused UI button');
+  try {
+    await settleRendering(page);
+    const frames = await original.evaluate(async node => {
+      const samples: { connected: boolean; focused: boolean }[] = [];
+      for (let frame = 0; frame < 12; frame++) {
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        samples.push({ connected: node.isConnected, focused: document.activeElement === node });
+      }
+      return samples;
+    });
+    expect(frames).toEqual(Array.from({ length: 12 }, () => ({ connected: true, focused: true })));
+    await expect(button).toBeFocused();
+  } finally {
+    await original.dispose();
+  }
+}
+
+test('keeps the real gate action button focused across frames and opens it with Enter', async ({ page }) => {
+  await page.goto('/');
+  const mouseOrigin = await startWithNativeMouseOrigin(page);
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+
+  const openButton = page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ });
+  await expect(openButton).toBeVisible();
+  await openButton.focus();
+  await expectStableFocusThroughFrames(page, openButton);
+  await page.keyboard.press('Enter');
+
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect(await page.evaluate(() => !document.activeElement?.closest('button,input,select,textarea'))).toBe(true);
+  await page.keyboard.press('e');
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+
+  const restoreAim = await aimAtOpenGateLeaf(page, mouseOrigin);
+  try {
+    await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Đóng cửa/ })).toBeVisible();
+  } finally {
+    await restoreAim();
+  }
+  await expect(page.locator('[data-value="prompt"]')).toBeHidden();
+  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+});
+
+test('activates paused Retry with Tab and Enter and restores the earned gate checkpoint', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.keyboard.down('w');
+  await page.waitForTimeout(2200);
+  await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: /Cổng phên tre đầu xóm: Mở cửa/ })).toBeVisible();
+  await page.keyboard.press('e');
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+  const earned = await readEarnedSave(page);
+  expect(earned.product).toBe('ma-giau-lac');
+  expect(earned.state.checkpoint).toBe('gate');
+
+  await page.keyboard.press('Escape');
+  const paused = page.locator('[data-panel="paused"]');
+  await expect(paused).toBeVisible();
+  await expect(paused.getByRole('button', { name: 'Tiếp tục chơi', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const retryButton = paused.getByRole('button', { name: 'Chơi lại từ điểm kiểm tra', exact: true });
+  await expect(retryButton).toBeFocused();
+  await expectStableFocusThroughFrames(page, retryButton);
+  await page.keyboard.press('Enter');
+
+  await expect(paused).toBeHidden();
+  await expect(page.locator('[data-panel="playing"]')).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+  const retried = await readEarnedSave(page);
+  expect(retried.state.phase).toBe('playing');
+  expect(retried.state.checkpoint).toBe(earned.state.checkpoint);
+  expect(retried.state.clues).toEqual(earned.state.clues);
+  expect(retried.state.completedLandmarks).toEqual(earned.state.completedLandmarks);
+});
+
+
+FILE /tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/test-support.ts SHA256 1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96
+import { expect, test as base, type Page } from '@playwright/test';
+
+const graphicsFailure = /GL_INVALID|INVALID_FRAMEBUFFER|framebuffer.*(?:incomplete|not complete|same size)|context (?:lost|creation failed)|WebGL: too many errors|cloneUniforms|Textures of render targets cannot be cloned/i;
+const graphicsWarning = /WebGL|GL Driver Message|THREE\./i;
+const harmlessGraphicsWarnings = [
+  /GL Driver Message.*GPU stall due to ReadPixels/i,
+  /Automatic fallback to software WebGL has been deprecated/i,
+];
+
+export const test = base.extend<{ runtimeFaults: string[] }>({
+  runtimeFaults: [async ({ page, baseURL }, use) => {
+    const faults: string[] = [];
+    const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
+    page.on('pageerror', error => faults.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      const text = message.text();
+      if (message.type() === 'error' || graphicsFailure.test(text)) {
+        faults.push(`console.${message.type()}: ${text}`);
+      } else if (message.type() === 'warning' && graphicsWarning.test(text)
+        && !harmlessGraphicsWarnings.some(pattern => pattern.test(text))) {
+        faults.push(`graphics warning: ${text}`);
+      }
+    });
+    page.on('requestfailed', request => faults.push(`requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    page.on('request', request => {
+      const url = new URL(request.url());
+      if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== allowedOrigin) {
+        faults.push(`external request: ${url.href}`);
+      }
+    });
+    await use(faults);
+    expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+  }, { auto: true }],
+});
+
+export { expect };
+
+export async function settleRendering(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await page.waitForTimeout(200);
+}
+
+export async function sampleLitScene(page: Page) {
+  return page.locator('canvas').evaluate(async element => {
+    if (!(element instanceof HTMLCanvasElement)) throw new Error('Gameplay canvas missing');
+    const gl = element.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 context unavailable');
+    return new Promise<{ contextLost: boolean; width: number; height: number; mean: number; peak: number; brightSamples: number; sampleCount: number }>(resolve => {
+      requestAnimationFrame(() => {
+        const width = gl.drawingBufferWidth;
+        const height = gl.drawingBufferHeight;
+        let total = 0;
+        let peak = 0;
+        let brightSamples = 0;
+        let sampleCount = 0;
+        const pixel = new Uint8Array(4);
+        for (const y of [0.35, 0.43, 0.51, 0.59]) {
+          for (const x of [0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64]) {
+            gl.readPixels(Math.floor(width * x), Math.floor(height * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            const luma = pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722;
+            total += luma;
+            peak = Math.max(peak, luma);
+            brightSamples += Number(luma >= 64);
+            sampleCount++;
+          }
+        }
+        resolve({ contextLost: gl.isContextLost(), width, height, mean: total / sampleCount, peak, brightSamples, sampleCount });
+      });
+    });
+  });
+}
+
+export async function readEarnedSave(page: Page) {
+  return page.evaluate(() => {
+    const value = localStorage.getItem('ma-giau-lac-save-v1');
+    return value ? JSON.parse(value) : null;
+  });
+}

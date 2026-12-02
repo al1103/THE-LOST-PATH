@@ -1,0 +1,160 @@
+[
+  {
+    "sampleRate": 44100,
+    "recipe": "controls-stress",
+    "duration": 8,
+    "entire": {
+      "peak": 0.4512631297111511,
+      "peakDbFS": -6.911402978040502,
+      "rms": 0.02684847812564513,
+      "rmsDbFS": -31.421606534757018,
+      "mean": 0.0000178265921556597,
+      "count": 705600,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.4512631297111511,
+      "peakDbFS": -6.911402978040502,
+      "rms": 0.027144637371495525,
+      "rmsDbFS": -31.326319115244623,
+      "mean": 0.000011236864904668822,
+      "count": 683550,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.4512631297111511,
+      "peakDbFS": -6.911402978040502,
+      "rms": 0.02679075325391982,
+      "rmsDbFS": -31.440301510275596,
+      "mean": 0.000017795449900707423,
+      "count": 2822400,
+      "nonFinite": 0
+    },
+    "silence": {
+      "paused": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      },
+      "muted": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      },
+      "zeroVolume": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "bed",
+    "duration": 60,
+    "entire": {
+      "peak": 0.18201938271522522,
+      "peakDbFS": -14.797647255896653,
+      "rms": 0.026661297666147023,
+      "rmsDbFS": -31.482374326101343,
+      "mean": -2.2763971069496446e-7,
+      "count": 5760000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.18201938271522522,
+      "peakDbFS": -14.797647255896653,
+      "rms": 0.026699033998967586,
+      "rmsDbFS": -31.470089032264536,
+      "mean": -8.526647196774385e-7,
+      "count": 5736000,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.18201938271522522,
+      "peakDbFS": -14.797647255896653,
+      "rms": 0.02660984321019717,
+      "rmsDbFS": -31.499153687586876,
+      "mean": -2.267760952192394e-7,
+      "count": 23040000,
+      "nonFinite": 0
+    },
+    "silence": null,
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "controls-stress",
+    "duration": 8,
+    "entire": {
+      "peak": 0.4521676301956177,
+      "peakDbFS": -6.894010623563956,
+      "rms": 0.02697415911467015,
+      "rmsDbFS": -31.381041700315905,
+      "mean": -9.282740132200614e-7,
+      "count": 768000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.4521676301956177,
+      "peakDbFS": -6.894010623563956,
+      "rms": 0.027270330964400697,
+      "rmsDbFS": -31.28619182485592,
+      "mean": -0.000005769616318037369,
+      "count": 744000,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.4521676301956177,
+      "peakDbFS": -6.894010623563956,
+      "rms": 0.026924390714712865,
+      "rmsDbFS": -31.39708231564665,
+      "mean": -9.361124396539689e-7,
+      "count": 3072000,
+      "nonFinite": 0
+    },
+    "silence": {
+      "paused": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33598,
+        "nonFinite": 0
+      },
+      "muted": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33598,
+        "nonFinite": 0
+      },
+      "zeroVolume": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33600,
+        "nonFinite": 0
+      }
+    },
+    "pageErrors": []
+  }
+]

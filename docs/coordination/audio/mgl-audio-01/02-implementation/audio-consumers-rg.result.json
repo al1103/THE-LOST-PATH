@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "AudioCueId|GameAudio|createAudio|audio\\.(cue|start|setPaused|setVolume|dispose)",
+    "src/ma-giau-lac",
+    "tests"
+  ],
+  "exitCode": 0
+}

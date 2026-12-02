@@ -1,0 +1,103 @@
+{
+  "status": "PILOT_APPLIED_SELF_CHECKS_EXIT0_PENDING_NEW_PCM_AUDITION",
+  "files": {
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6",
+      "mtime_ns": 1796108951629175106,
+      "size": 32353
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "sha256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+      "mtime_ns": 1796116770171025798,
+      "size": 17220
+    }
+  },
+  "checks": [
+    {
+      "stage": "01-audio-tests",
+      "command": [
+        "npm",
+        "run",
+        "test:ma-giau-lac",
+        "--",
+        "src/ma-giau-lac/audio/audio.test.ts"
+      ],
+      "startUTC": "2026-12-01T09:20:06.098161+00:00",
+      "endUTC": "2026-12-01T09:20:06.828669+00:00",
+      "durationSeconds": 0.7302475000033155,
+      "exitCode": 0,
+      "stdout": "01-audio-tests.stdout.log",
+      "stderr": "01-audio-tests.stderr.log"
+    },
+    {
+      "stage": "02-typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "startUTC": "2026-12-01T09:20:06.828929+00:00",
+      "endUTC": "2026-12-01T09:20:07.145701+00:00",
+      "durationSeconds": 0.3168285840074532,
+      "exitCode": 0,
+      "stdout": "02-typecheck.stdout.log",
+      "stderr": "02-typecheck.stderr.log"
+    },
+    {
+      "stage": "03-all-unit-tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "startUTC": "2026-12-01T09:20:07.146107+00:00",
+      "endUTC": "2026-12-01T09:20:11.804056+00:00",
+      "durationSeconds": 4.658040540991351,
+      "exitCode": 0,
+      "stdout": "03-all-unit-tests.stdout.log",
+      "stderr": "03-all-unit-tests.stderr.log"
+    },
+    {
+      "stage": "04-ui-check",
+      "command": [
+        "node",
+        "src/ma-giau-lac/ui/check-ui.mjs"
+      ],
+      "startUTC": "2026-12-01T09:20:11.804303+00:00",
+      "endUTC": "2026-12-01T09:20:11.859153+00:00",
+      "durationSeconds": 0.054868459003046155,
+      "exitCode": 0,
+      "stdout": "04-ui-check.stdout.log",
+      "stderr": "04-ui-check.stderr.log"
+    },
+    {
+      "stage": "05-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "startUTC": "2026-12-01T09:20:11.859416+00:00",
+      "endUTC": "2026-12-01T09:20:11.873442+00:00",
+      "durationSeconds": 0.01403954200213775,
+      "exitCode": 0,
+      "stdout": "05-diff-check.stdout.log",
+      "stderr": "05-diff-check.stderr.log"
+    }
+  ],
+  "audioTests": 55,
+  "allTests": 290,
+  "testFiles": 13,
+  "exactNumericGainChanges": 5,
+  "sourceFilesChanged": 1,
+  "testFileChanged": false,
+  "unrelatedMetadataUnchanged": 42,
+  "untouchedIncludingAudioTest": 43,
+  "runtimeInventoryUnchanged": 31,
+  "apiChanged": false,
+  "consumerScan": "No shared API/ID/consumer changes; contracts/main and every non-audio file byte+metadata unchanged; no new consumer scan needed for numeric-only pilot.",
+  "newPCM": "NOT_RUN_BY_06",
+  "audition": "NOT_DONE",
+  "contrast4to10": "NOT_CLOSED",
+  "gainFinal": false,
+  "gatePass": false
+}

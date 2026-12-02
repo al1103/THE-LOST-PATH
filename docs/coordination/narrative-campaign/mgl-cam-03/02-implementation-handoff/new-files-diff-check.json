@@ -1,0 +1,32 @@
+[
+  {
+    "path": "src/ma-giau-lac/core/campaign-progress.ts",
+    "exitCode": 1,
+    "output": ""
+  },
+  {
+    "path": "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "exitCode": 1,
+    "output": ""
+  },
+  {
+    "path": "src/ma-giau-lac/core/campaign-intros.ts",
+    "exitCode": 1,
+    "output": ""
+  },
+  {
+    "path": "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "exitCode": 1,
+    "output": ""
+  },
+  {
+    "path": "src/ma-giau-lac/core/campaign-save.ts",
+    "exitCode": 1,
+    "output": ""
+  },
+  {
+    "path": "src/ma-giau-lac/core/campaign-save.test.ts",
+    "exitCode": 1,
+    "output": ""
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "status": "STOPWRITE_STOPRUN_READY_FOR_ROOT_REVIEW",
+  "guardPassed": true,
+  "unrelatedHashMtimeSizeChanged": [],
+  "legacyContractsPrefixExact": true,
+  "inventory": [
+    25,
+    31
+  ],
+  "files": {
+    "src/ma-giau-lac/contracts.ts": "fc543ed9ddb333fe1b3ff6ee55959ee470808b9b83305a0d5bcc72f937ce6e1f",
+    "src/ma-giau-lac/core/campaign-progress.ts": "4373be8e753f13134384d1a836f2ca3b47840ff4de4f1e32bb9321de275e4178",
+    "src/ma-giau-lac/core/campaign-progress.test.ts": "881e082235ef0d1c18d2b74854d8fed88f376a66fc16705ad5e99fb23cb7d3a1",
+    "src/ma-giau-lac/core/campaign-intros.ts": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+    "src/ma-giau-lac/core/campaign-intros.test.ts": "d3e6a8bea773030233fb3646e84d97f3b104cfe49b37cdf313e0fe48d70d25bd",
+    "src/ma-giau-lac/core/campaign-save.ts": "18fed1091342934f4c0c32335646fc6346a03bed93ff3dea5a429550e4441b33",
+    "src/ma-giau-lac/core/campaign-save.test.ts": "997c9f5bbfbe5b427733c79737da1e8e00943f8fcaa3c99838078705485f1395"
+  },
+  "consumerHits": 415,
+  "exports": {
+    "src/ma-giau-lac/core/campaign-progress.ts": [
+      "createCampaignProgress",
+      "cloneCampaignProgress",
+      "validateCampaignProgress",
+      "getUnlockedCampaignMissions",
+      "getCurrentCampaignMission",
+      "isCampaignLethalEligible",
+      "getCampaignClueAccess",
+      "getCampaignRequirements",
+      "checkCampaignCapabilities",
+      "reduceCampaignProgress"
+    ],
+    "src/ma-giau-lac/core/campaign-intros.ts": [
+      "getCampaignReplayIds",
+      "getCampaignAutoplayCandidate",
+      "markCampaignIntroProvided",
+      "suppressCampaignAutoplayOnRestore"
+    ],
+    "src/ma-giau-lac/core/campaign-save.ts": [
+      "migrateOwnLegacySave",
+      "parseCampaignSave",
+      "makeCampaignSave",
+      "prepareCampaignRestore",
+      "retryCampaignFromCheckpoint"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "command": "node /tmp/mgl-opening-ui-component-qa01.mjs",
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-01T10:11:58.748432+00:00",
+  "endUTC": "2026-12-01T10:12:00.054824+00:00",
+  "wallSeconds": 1.303756459,
+  "actualNodeExitCode": 1,
+  "runCount": 1,
+  "reruns": 0,
+  "scriptSHA256": "ccafa66f7b4b1ffe1aeb0549c3a48eb01aea715a7890d9f64bec52e15bf725a3",
+  "source47AfterMatched": true,
+  "inventory34AfterMatched": true
+}

@@ -1,0 +1,77 @@
+{
+  "freeze5To6ChangedPaths": [
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts"
+  ],
+  "outsideOwnedUnchanged": 40,
+  "namespaceInventoryCount": 31,
+  "sourceAfterSnapshotsExact": {
+    "src/ma-giau-lac/core/campaign-progress.test.ts": true,
+    "src/ma-giau-lac/core/campaign-progress.ts": true,
+    "src/ma-giau-lac/core/campaign-save.test.ts": true,
+    "src/ma-giau-lac/core/campaign-save.ts": true
+  },
+  "runtimeExports": {
+    "src/ma-giau-lac/core/campaign-progress.ts": {
+      "before": [
+        "createCampaignProgress",
+        "cloneCampaignProgress",
+        "validateCampaignProgress",
+        "getUnlockedCampaignMissions",
+        "getCurrentCampaignMission",
+        "isCampaignLethalEligible",
+        "getCampaignClueAccess",
+        "getCampaignRequirements",
+        "checkCampaignCapabilities",
+        "reduceCampaignProgress"
+      ],
+      "after": [
+        "createCampaignProgress",
+        "cloneCampaignProgress",
+        "validateCampaignProgress",
+        "getUnlockedCampaignMissions",
+        "getCurrentCampaignMission",
+        "isCampaignLethalEligible",
+        "getCampaignClueAccess",
+        "getCampaignRequirements",
+        "checkCampaignCapabilities",
+        "reduceCampaignProgress"
+      ],
+      "unchanged": true
+    },
+    "src/ma-giau-lac/core/campaign-save.ts": {
+      "before": [
+        "migrateOwnLegacySave",
+        "parseCampaignSave",
+        "makeCampaignSave",
+        "prepareCampaignRestore",
+        "retryCampaignFromCheckpoint"
+      ],
+      "after": [
+        "migrateOwnLegacySave",
+        "parseCampaignSave",
+        "makeCampaignSave",
+        "prepareCampaignRestore",
+        "retryCampaignFromCheckpoint"
+      ],
+      "unchanged": true
+    }
+  },
+  "contractsLegacyPrefixBytes": 4253,
+  "contractsLegacyPrefixExact": true,
+  "consumerRgExit": 0,
+  "consumerPaths": [
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts"
+  ],
+  "mainCampaignMatches": [],
+  "actualPatchSHA256": "7f3a92434f0674725d03ae5f6f3969a974d92b097bf20b5de77ad8af504ee73e",
+  "ownerHandoffSHA256": "6f7ff9680ce275179737783b57a6d6115a862a7c789f47a68f005ee4b62b363e"
+}

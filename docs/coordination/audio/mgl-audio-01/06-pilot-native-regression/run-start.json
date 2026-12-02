@@ -1,0 +1,26 @@
+{
+  "command": "MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config /tmp/mgl-isolated-qa.config.ts --workers=1 --output=/tmp/mgl-audio01-pilot-native-qa",
+  "args": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config",
+    "/tmp/mgl-isolated-qa.config.ts",
+    "--workers=1",
+    "--output=/tmp/mgl-audio01-pilot-native-qa"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-01T09:30:43.502705+00:00",
+  "startMonotonicNS": 457730967661708,
+  "environmentOverride": {
+    "MGL_SKIP_SCREENSHOTS": "1"
+  },
+  "configPath": "/tmp/mgl-isolated-qa.config.ts",
+  "configSha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "manifestSha256": "eb8f692cab414d603dae2d3a6496734a951166da1fcd2f91e1bcfa55253f0dbd",
+  "runCount": 1,
+  "reruns": 0,
+  "retries": 0,
+  "sourceExpectedFiles": 44,
+  "runtimeExpectedInventory": 31
+}

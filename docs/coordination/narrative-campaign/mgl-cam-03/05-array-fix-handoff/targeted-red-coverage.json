@@ -1,0 +1,21 @@
+{
+  "redExitCode": 1,
+  "expandedFailLines": 25,
+  "original12Coverage": {
+    "DATA-B1-01 rejects inherited standalone completedMissions": true,
+    "DATA-B1-01 rejects inherited standalone clues": true,
+    "DATA-B1-01 rejects inherited standalone worldFacts": true,
+    "DATA-B1-01 rejects inherited standalone providedIntros": true,
+    "DATA-B1-01 rejects future receipt despite an own iterator yielding an unlocked receipt": true,
+    "DATA-B1-01 rejects fake prefix despite own iterator and every hooks": true,
+    "DATA-B1-01 blocks raw inherited legacy indices getter=false before stringify": true,
+    "DATA-B1-01 blocks raw inherited legacy indices getter=true before stringify": true,
+    "DATA-B1-01 blocks direct restore inherited completedMissions": true,
+    "DATA-B1-01 blocks direct restore inherited clues": true,
+    "DATA-B1-01 blocks direct restore inherited worldFacts": true,
+    "DATA-B1-01 blocks direct restore inherited providedIntros": true
+  },
+  "all12Observed": true,
+  "sourceTypeErrorEdgeObserved": true,
+  "runtimeImportOrTransformFailure": false
+}

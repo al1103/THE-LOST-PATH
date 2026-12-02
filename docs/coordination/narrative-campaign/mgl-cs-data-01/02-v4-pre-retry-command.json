@@ -1,0 +1,15 @@
+{
+  "args": [
+    "claude",
+    "-p",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "promptSHA256": "7b7315b089d253f9c5ea4e70599f276dedde2e65743f5f437c098de2580d9f98"
+}

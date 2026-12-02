@@ -1,0 +1,61 @@
+--- a/src/ma-giau-lac/contracts.ts
++++ b/src/ma-giau-lac/contracts.ts
+@@ -116,6 +116,7 @@
+   update(dt: number, context: FlashlightContext): void;
+   getLensPose(): LensPose;
+   dispose(): void;
++  setViewmodelHidden?(hidden: boolean): void;
+ }
+ 
+ export interface GameWorld {
+@@ -149,6 +150,8 @@
+   objective: string;
+   prompt?: InteractionPrompt;
+   message?: string;
++  presentation?: Readonly<{ sessionId: string; subtitle?: Readonly<{ cueId: string; text: string }>; caption?: Readonly<{ cueId: string; text: string }> }>;
++  canReplayOpening?: boolean;
+ }
+ 
+ export interface UICallbacks {
+@@ -159,12 +162,15 @@
+   onInteract(action?: InteractionAction): void;
+   onRetry(): void;
+   onMenu(): void;
++  onSkipPresentation?(): void;
++  onReplayOpening?(): void;
+ }
+ 
+ export interface GameUI {
+   update(snapshot: UISnapshot): void;
+   toast(message: string): void;
+   dispose(): void;
++  isPresentationReady?(): boolean;
+ }
+ 
+ export type AudioCueId = 'engine-stall' | 'night-ambience' | 'footstep' | 'interact' | 'torch-toggle' | 'map-found';
+@@ -285,3 +291,25 @@
+ export type CampaignRestoreResult =
+   | { ok: true; plan: CampaignRestorePlan }
+   | { ok: false; reason: 'invalid-save' | 'unsupported-world' };
++
++export type CutsceneTextCueId =
++  | 'cs-text-01-opening-a'
++  | 'cs-text-01-opening-b'
++  | 'cs-text-01-a'
++  | 'cs-text-04-a'
++  | 'cs-text-06-a'
++  | 'cs-text-06-b'
++  | 'cs-text-06-c'
++  | 'cs-text-08-a';
++
++export interface CutsceneTextCue {
++  readonly id: CutsceneTextCueId;
++  readonly speaker: 'an-thought' | 'adult-memory';
++  readonly voiceText: string;
++  readonly subtitleText: string;
++}
++
++export interface CutsceneTextBoard {
++  readonly introId: CampaignIntroId;
++  readonly cues: readonly CutsceneTextCue[];
++}

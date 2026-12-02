@@ -1,0 +1,22 @@
+{
+  "appliedUTC": "2026-12-01T07:09:11.629441+00:00",
+  "files": [
+    {
+      "path": "src/ma-giau-lac/audio/index.ts",
+      "sha256": "8cbe40489bc2723dec56831dd166f7c2a152ce1e0c5f57cb69c411f4a0502a3b",
+      "bytes": 17217,
+      "mtime_ns": 1796108951628135659,
+      "candidateExact": true
+    },
+    {
+      "path": "src/ma-giau-lac/audio/audio.test.ts",
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6",
+      "bytes": 32353,
+      "mtime_ns": 1796108951629175106,
+      "candidateExact": true
+    }
+  ],
+  "freeze6BeforeVerified": 44,
+  "unrelatedBefore": 42,
+  "inventoryBefore": 31
+}

@@ -1,0 +1,138 @@
+{
+  "createdUTC": "2026-12-01T09:46:25.350237+00:00",
+  "audioSourceSHA256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+  "nearCases": 40,
+  "controlCases": 4,
+  "nearMatchedVariantPairs": 32,
+  "nearChangedVariantPairs": 8,
+  "allMatchedVariantActiveProxyDeltasPositive": true,
+  "matchedVariantDeltaRangeDb": [
+    2.5201238150349283,
+    10.639001832647487
+  ],
+  "bedComparisons": [
+    {
+      "sampleRate": 44100,
+      "oldSteadyRmsDbFS": -31.48858149129406,
+      "newSteadyRmsDbFS": -35.50163742227173,
+      "deltaDb": -4.013055930977668
+    },
+    {
+      "sampleRate": 48000,
+      "oldSteadyRmsDbFS": -31.470089032264536,
+      "newSteadyRmsDbFS": -35.483132978957045,
+      "deltaDb": -4.013043946692509
+    }
+  ],
+  "controlComparisons": [
+    {
+      "sampleRate": 44100,
+      "cue": "footstep",
+      "oldActiveDoverB": 6.944064881978157,
+      "newActiveDoverB": 9.350879306801996,
+      "deltaActiveDoverB": 2.406814424823839,
+      "oldStrongest20msDoverB": 12.927527603449384,
+      "newStrongest20msDoverB": 15.195820838145341,
+      "oldDurationMs": 121.54195011337869,
+      "newDurationMs": 115.62358276643991,
+      "caveat": "New controls recipe has real interact warm-up at0; same footstep variant0/toggle variant0, pre-action residual measured. Whole-output residual includes compressor."
+    },
+    {
+      "sampleRate": 44100,
+      "cue": "torch-toggle",
+      "oldActiveDoverB": -4.236701624626832,
+      "newActiveDoverB": 1.5725726538168274,
+      "deltaActiveDoverB": 5.8092742784436595,
+      "oldStrongest20msDoverB": -4.073643890791519,
+      "newStrongest20msDoverB": 1.9529486880593296,
+      "oldDurationMs": 31.06575963718821,
+      "newDurationMs": 33.92290249433107,
+      "caveat": "New controls recipe has real interact warm-up at0; same footstep variant0/toggle variant0, pre-action residual measured. Whole-output residual includes compressor."
+    },
+    {
+      "sampleRate": 48000,
+      "cue": "footstep",
+      "oldActiveDoverB": 7.104732257076375,
+      "newActiveDoverB": 9.394499416718268,
+      "deltaActiveDoverB": 2.289767159641894,
+      "oldStrongest20msDoverB": 13.128037850139364,
+      "newStrongest20msDoverB": 15.28175677160575,
+      "oldDurationMs": 121.52083333333333,
+      "newDurationMs": 115.60416666666666,
+      "caveat": "New controls recipe has real interact warm-up at0; same footstep variant0/toggle variant0, pre-action residual measured. Whole-output residual includes compressor."
+    },
+    {
+      "sampleRate": 48000,
+      "cue": "torch-toggle",
+      "oldActiveDoverB": -5.087502799922628,
+      "newActiveDoverB": 0.7747019593401205,
+      "deltaActiveDoverB": 5.862204759262749,
+      "oldStrongest20msDoverB": -4.234265537033121,
+      "newStrongest20msDoverB": 1.7923261918922435,
+      "oldDurationMs": 31.0625,
+      "newDurationMs": 33.9375,
+      "caveat": "New controls recipe has real interact warm-up at0; same footstep variant0/toggle variant0, pre-action residual measured. Whole-output residual includes compressor."
+    }
+  ],
+  "groups": [
+    {
+      "volume": 1,
+      "cue": "interact",
+      "count": 8,
+      "activeProxyDoverBRangeDb": [
+        -2.5560925202738503,
+        2.5937594486822064
+      ]
+    },
+    {
+      "volume": 1,
+      "cue": "map-found",
+      "count": 8,
+      "activeProxyDoverBRangeDb": [
+        1.786827195759571,
+        9.74778915954284
+      ]
+    },
+    {
+      "volume": 1,
+      "cue": "torch-toggle",
+      "count": 4,
+      "activeProxyDoverBRangeDb": [
+        1.7598927934584196,
+        6.9429514541741995
+      ]
+    },
+    {
+      "volume": 0.55,
+      "cue": "interact",
+      "count": 8,
+      "activeProxyDoverBRangeDb": [
+        -8.376505950700071,
+        8.154569559630353
+      ]
+    },
+    {
+      "volume": 0.55,
+      "cue": "map-found",
+      "count": 8,
+      "activeProxyDoverBRangeDb": [
+        3.158882258138668,
+        5.361287224481202
+      ]
+    },
+    {
+      "volume": 0.55,
+      "cue": "torch-toggle",
+      "count": 4,
+      "activeProxyDoverBRangeDb": [
+        7.185240705213644,
+        7.761355380864465
+      ]
+    }
+  ],
+  "sourceExecuted": false,
+  "newPCMRender": false,
+  "audition": false,
+  "contrast4to10PassClaim": false,
+  "newGainRecommendation": false
+}

@@ -1,0 +1,433 @@
+{
+  "timeUTC": "2026-11-30T10:52:26.749941+00:00",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "manifestSHA256": "364fc5ef1e243fd74cf5fc3dfda75bb0f1fe280afa60e085e28c5c7814d0b8c0",
+  "fileCount": 38,
+  "files": {
+    "index.html": {
+      "expectedSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+      "actualSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+      "expectedMtimeNS": 1796032411739111223,
+      "actualMtimeNS": 1796032411739111223,
+      "expectedSize": 932,
+      "actualSize": 932
+    },
+    "package-lock.json": {
+      "expectedSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+      "actualSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+      "expectedMtimeNS": 1796032411739459802,
+      "actualMtimeNS": 1796032411739459802,
+      "expectedSize": 178502,
+      "actualSize": 178502
+    },
+    "package.json": {
+      "expectedSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+      "actualSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+      "expectedMtimeNS": 1796032411740097754,
+      "actualMtimeNS": 1796032411740097754,
+      "expectedSize": 2090,
+      "actualSize": 2090
+    },
+    "playwright.ma-giau-lac.config.ts": {
+      "expectedSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+      "actualSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+      "expectedMtimeNS": 1796032411740513582,
+      "actualMtimeNS": 1796032411740513582,
+      "expectedSize": 470,
+      "actualSize": 470
+    },
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "expectedSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+      "actualSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+      "expectedMtimeNS": 1796032411741191950,
+      "actualMtimeNS": 1796032411741191950,
+      "expectedSize": 7555,
+      "actualSize": 7555
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "expectedSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+      "actualSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+      "expectedMtimeNS": 1796032411741719903,
+      "actualMtimeNS": 1796032411741719903,
+      "expectedSize": 11832,
+      "actualSize": 11832
+    },
+    "src/ma-giau-lac/content/narrative.test.ts": {
+      "expectedSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+      "actualSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+      "expectedMtimeNS": 1796032411742400479,
+      "actualMtimeNS": 1796032411742400479,
+      "expectedSize": 8896,
+      "actualSize": 8896
+    },
+    "src/ma-giau-lac/content/narrative.ts": {
+      "expectedSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+      "actualSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+      "expectedMtimeNS": 1796032411742877224,
+      "actualMtimeNS": 1796032411742877224,
+      "expectedSize": 4113,
+      "actualSize": 4113
+    },
+    "src/ma-giau-lac/contracts.ts": {
+      "expectedSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+      "actualSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+      "expectedMtimeNS": 1796032411743823922,
+      "actualMtimeNS": 1796032411743823922,
+      "expectedSize": 4253,
+      "actualSize": 4253
+    },
+    "src/ma-giau-lac/core/player.test.ts": {
+      "expectedSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+      "actualSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+      "expectedMtimeNS": 1796032411745532112,
+      "actualMtimeNS": 1796032411745532112,
+      "expectedSize": 2711,
+      "actualSize": 2711
+    },
+    "src/ma-giau-lac/core/player.ts": {
+      "expectedSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+      "actualSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+      "expectedMtimeNS": 1796032411746302645,
+      "actualMtimeNS": 1796032411746302645,
+      "expectedSize": 8531,
+      "actualSize": 8531
+    },
+    "src/ma-giau-lac/core/progression.test.ts": {
+      "expectedSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+      "actualSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+      "expectedMtimeNS": 1796032411746959888,
+      "actualMtimeNS": 1796032411746959888,
+      "expectedSize": 5101,
+      "actualSize": 5101
+    },
+    "src/ma-giau-lac/core/progression.ts": {
+      "expectedSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+      "actualSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+      "expectedMtimeNS": 1796032411747486341,
+      "actualMtimeNS": 1796032411747486341,
+      "expectedSize": 945,
+      "actualSize": 945
+    },
+    "src/ma-giau-lac/core/state.test.ts": {
+      "expectedSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+      "actualSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+      "expectedMtimeNS": 1796032411747784712,
+      "actualMtimeNS": 1796032411747784712,
+      "expectedSize": 8966,
+      "actualSize": 8966
+    },
+    "src/ma-giau-lac/core/state.ts": {
+      "expectedSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+      "actualSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+      "expectedMtimeNS": 1796032411748101709,
+      "actualMtimeNS": 1796032411748101709,
+      "expectedSize": 4943,
+      "actualSize": 4943
+    },
+    "src/ma-giau-lac/flashlight/composition.test.ts": {
+      "expectedSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+      "actualSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+      "expectedMtimeNS": 1796032411748423039,
+      "actualMtimeNS": 1796032411748423039,
+      "expectedSize": 3935,
+      "actualSize": 3935
+    },
+    "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+      "expectedSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+      "actualSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+      "expectedMtimeNS": 1796032411748619203,
+      "actualMtimeNS": 1796032411748619203,
+      "expectedSize": 8993,
+      "actualSize": 8993
+    },
+    "src/ma-giau-lac/flashlight/geometry.ts": {
+      "expectedSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+      "actualSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+      "expectedMtimeNS": 1796032411748738660,
+      "actualMtimeNS": 1796032411748738660,
+      "expectedSize": 8623,
+      "actualSize": 8623
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "expectedSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+      "actualSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+      "expectedMtimeNS": 1796032411748856826,
+      "actualMtimeNS": 1796032411748856826,
+      "expectedSize": 18601,
+      "actualSize": 18601
+    },
+    "src/ma-giau-lac/main.ts": {
+      "expectedSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+      "actualSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+      "expectedMtimeNS": 1796032411748986533,
+      "actualMtimeNS": 1796032411748986533,
+      "expectedSize": 19573,
+      "actualSize": 19573
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "expectedSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+      "actualSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+      "expectedMtimeNS": 1796032411749103907,
+      "actualMtimeNS": 1796032411749103907,
+      "expectedSize": 2796,
+      "actualSize": 2796
+    },
+    "src/ma-giau-lac/ui/index.ts": {
+      "expectedSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+      "actualSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+      "expectedMtimeNS": 1796032411749205947,
+      "actualMtimeNS": 1796032411749205947,
+      "expectedSize": 10119,
+      "actualSize": 10119
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "expectedSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+      "actualSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+      "expectedMtimeNS": 1796032411749310029,
+      "actualMtimeNS": 1796032411749310029,
+      "expectedSize": 10024,
+      "actualSize": 10024
+    },
+    "src/ma-giau-lac/world/doors.test.ts": {
+      "expectedSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+      "actualSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+      "expectedMtimeNS": 1796033166369374541,
+      "actualMtimeNS": 1796033166369374541,
+      "expectedSize": 8523,
+      "actualSize": 8523
+    },
+    "src/ma-giau-lac/world/doors.ts": {
+      "expectedSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+      "actualSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+      "expectedMtimeNS": 1796033166369195793,
+      "actualMtimeNS": 1796033166369195793,
+      "expectedSize": 4951,
+      "actualSize": 4951
+    },
+    "src/ma-giau-lac/world/index.ts": {
+      "expectedSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "actualSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "expectedMtimeNS": 1796032411749693275,
+      "actualMtimeNS": 1796032411749693275,
+      "expectedSize": 58725,
+      "actualSize": 58725
+    },
+    "src/ma-giau-lac/world/world.test.ts": {
+      "expectedSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "actualSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "expectedMtimeNS": 1796032411749951814,
+      "actualMtimeNS": 1796032411749951814,
+      "expectedSize": 48065,
+      "actualSize": 48065
+    },
+    "tests/e2e/ma-giau-lac/doors.spec.ts": {
+      "expectedSHA256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "actualSHA256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "expectedMtimeNS": 1796035697896885092,
+      "actualMtimeNS": 1796035697896885092,
+      "expectedSize": 2581,
+      "actualSize": 2581
+    },
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+      "expectedSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+      "actualSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+      "expectedMtimeNS": 1796032411750133020,
+      "actualMtimeNS": 1796032411750133020,
+      "expectedSize": 3230,
+      "actualSize": 3230
+    },
+    "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+      "expectedSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+      "actualSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+      "expectedMtimeNS": 1796032411750219144,
+      "actualMtimeNS": 1796032411750219144,
+      "expectedSize": 2596,
+      "actualSize": 2596
+    },
+    "tests/e2e/ma-giau-lac/test-support.ts": {
+      "expectedSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+      "actualSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+      "expectedMtimeNS": 1796032411750489183,
+      "actualMtimeNS": 1796032411750489183,
+      "expectedSize": 3643,
+      "actualSize": 3643
+    },
+    "tests/e2e/ma-giau-lac/ui.spec.ts": {
+      "expectedSHA256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "actualSHA256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "expectedMtimeNS": 1796035697897151756,
+      "actualMtimeNS": 1796035697897151756,
+      "expectedSize": 4334,
+      "actualSize": 4334
+    },
+    "tsconfig.ma-giau-lac.json": {
+      "expectedSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+      "actualSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+      "expectedMtimeNS": 1796032411750702389,
+      "actualMtimeNS": 1796032411750702389,
+      "expectedSize": 142,
+      "actualSize": 142
+    },
+    "vite.config.ts": {
+      "expectedSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+      "actualSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+      "expectedMtimeNS": 1796032411750794847,
+      "actualMtimeNS": 1796032411750794847,
+      "expectedSize": 182,
+      "actualSize": 182
+    },
+    "vitest.ma-giau-lac.config.ts": {
+      "expectedSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+      "actualSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+      "expectedMtimeNS": 1796032411750863679,
+      "actualMtimeNS": 1796032411750863679,
+      "expectedSize": 192,
+      "actualSize": 192
+    },
+    "src/ma-giau-lac/core/door-input.ts": {
+      "expectedSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+      "actualSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+      "expectedMtimeNS": 1796032411751178634,
+      "actualMtimeNS": 1796032411751178634,
+      "expectedSize": 2237,
+      "actualSize": 2237
+    },
+    "src/ma-giau-lac/core/door-input.test.ts": {
+      "expectedSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+      "actualSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+      "expectedMtimeNS": 1796032411751294591,
+      "actualMtimeNS": 1796032411751294591,
+      "expectedSize": 9782,
+      "actualSize": 9782
+    },
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": {
+      "expectedSHA256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+      "actualSHA256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+      "expectedMtimeNS": 1796035697897450002,
+      "actualMtimeNS": 1796035697897450002,
+      "expectedSize": 2414,
+      "actualSize": 2414
+    }
+  },
+  "hashMismatches": [],
+  "mtimeMismatches": [],
+  "sizeMismatches": [],
+  "runtimeInventory": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/content/narrative.test.ts",
+    "src/ma-giau-lac/content/narrative.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/door-input.test.ts",
+    "src/ma-giau-lac/core/door-input.ts",
+    "src/ma-giau-lac/core/player.test.ts",
+    "src/ma-giau-lac/core/player.ts",
+    "src/ma-giau-lac/core/progression.test.ts",
+    "src/ma-giau-lac/core/progression.ts",
+    "src/ma-giau-lac/core/state.test.ts",
+    "src/ma-giau-lac/core/state.ts",
+    "src/ma-giau-lac/flashlight/composition.test.ts",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "src/ma-giau-lac/flashlight/geometry.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/check-ui.mjs",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/ma-giau-lac/ui/style.css",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/doors.ts",
+    "src/ma-giau-lac/world/index.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "runtimeInventoryCount": 25,
+  "runtimeInventoryMatches": true,
+  "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "qaConfigMatches": true,
+  "attempt3Files": {
+    "attempt-3-report.md": {
+      "sha256": "007b4d15ccaeff7b139c2cdacfb43be4cf576a3cf73430868626af0ce050f8b6",
+      "mtimeNS": 1796034159881504044
+    },
+    "attempt-3-artifacts/git-status-before.txt": {
+      "sha256": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+      "mtimeNS": 1796033769608533365
+    },
+    "attempt-3-artifacts/artifact-hashes.json": {
+      "sha256": "87764d2511aed5a7f5f7d0c6842e999e1a09b256c94688cc2b12e72a6757ee37",
+      "mtimeNS": 1796034159917229966
+    },
+    "attempt-3-artifacts/stderr.log": {
+      "sha256": "183cbcdfef5803c113c1c30848100721a6d99c8ebf5f6aa17a68a203212856da",
+      "mtimeNS": 1796033906555245415
+    },
+    "attempt-3-artifacts/result.json": {
+      "sha256": "61f76377114d325a653e54bfcd0408dbf91e3a04b5bb541bee023d75b14849b2",
+      "mtimeNS": 1796033914877617085
+    },
+    "attempt-3-artifacts/native-diagnostic-summary.json": {
+      "sha256": "80e3a3dfdaa21c0450285ab185e3b6eba824ee16a5a5ea1a8b21257dc729bc02",
+      "mtimeNS": 1796034159881314900
+    },
+    "attempt-3-artifacts/hashes-after.json": {
+      "sha256": "91ebc07446f85daff3b06ab890845ffc2cad4837e940515ae915232ff2526c78",
+      "mtimeNS": 1796033914876542094
+    },
+    "attempt-3-artifacts/git-status-final.txt": {
+      "sha256": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+      "mtimeNS": 1796034159909221238
+    },
+    "attempt-3-artifacts/git-status-after.txt": {
+      "sha256": "26d39a739faed1adcfb289edc2e473d34ca92a9b6cb0f6fcf14e5aaba84fec24",
+      "mtimeNS": 1796033914918179540
+    },
+    "attempt-3-artifacts/stdout.log": {
+      "sha256": "b878fd42aebc11ddaf7eaf8375ef46a232f13f0baa9fc12460ea568807f02011",
+      "mtimeNS": 1796033914822330293
+    },
+    "attempt-3-artifacts/source-freeze-3-isolated-manifest.json": {
+      "sha256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+      "mtimeNS": 1796033519247850537
+    },
+    "attempt-3-artifacts/hashes-before.json": {
+      "sha256": "387f5c54691c1c0b0baa005a57f33d2019741e856976b6e5899e18b391ae6408",
+      "mtimeNS": 1796033769558226782
+    },
+    "attempt-3-artifacts/run-start.json": {
+      "sha256": "8bda9935b5abc2e84b8fe681c7d37eb6893c627708c03518b28ba46bf6248985",
+      "mtimeNS": 1796033769609805646
+    },
+    "attempt-3-artifacts/combined.log": {
+      "sha256": "eb92839466ed84a2164c2663d207df8e48717240f27b4309d52bffad7ddb2651",
+      "mtimeNS": 1796033914822993162
+    },
+    "attempt-3-artifacts/temp-config.ts.txt": {
+      "sha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+      "mtimeNS": 1796032813304861342
+    },
+    "attempt-3-artifacts/native-closeprompt-diagnostic.json": {
+      "sha256": "6bc86ba5de2fe69ab52a873f20b3289d44a16e63935cc891238a92e13696ec9b",
+      "mtimeNS": 1796034039446280339
+    },
+    "attempt-3-artifacts/exit-code.txt": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mtimeNS": 1796033914877798709
+    },
+    "attempt-3-artifacts/hashes-final.json": {
+      "sha256": "8c1b058bc7667e905948be0ce538026afef58d4990b55fc3f2e2b6cdc46cf8e0",
+      "mtimeNS": 1796034159881145515
+    },
+    "attempt-3-artifacts/reporter-results/.last-run.json": {
+      "sha256": "ef8c23809e6ae4de07e40b6a114e167ea7b166f68a962c77b1c036518bd60b96",
+      "mtimeNS": 1796033914820742264
+    },
+    "attempt-3-artifacts/reporter-results/ui-keeps-the-real-gate-act-35b54-mes-and-opens-it-with-Enter/error-context.md": {
+      "sha256": "4e301bb226434e0e3eeffe52c33d2ce22b15e147ebb8aa7fd37df02ff4010236",
+      "mtimeNS": 1796033905083417576
+    },
+    "attempt-3-artifacts/reporter-results/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md": {
+      "sha256": "2ada82f4487925d4b253bd5b8632159f2bd471ed5677ddb677358befd634b2cd",
+      "mtimeNS": 1796033796048076125
+    }
+  },
+  "allFrozenMatch": true
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "sampleRate": 44100,
+    "recipe": "bed",
+    "duration": 60,
+    "entire": {
+      "peak": 0.11441854387521744,
+      "peakDbFS": -18.83007166994608,
+      "rms": 0.016760980948415993,
+      "rmsDbFS": -35.514011351325735,
+      "mean": -2.301601816761425e-7,
+      "count": 5292000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.11441854387521744,
+      "peakDbFS": -18.83007166994608,
+      "rms": 0.016784875678665483,
+      "rmsDbFS": -35.50163742227173,
+      "mean": -8.16595886279823e-7,
+      "count": 5269950,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.11441854387521744,
+      "peakDbFS": -18.83007166994608,
+      "rms": 0.01672319098798859,
+      "rmsDbFS": -35.53361700654005,
+      "mean": -2.3147773651165308e-7,
+      "count": 21168000,
+      "nonFinite": 0
+    },
+    "silence": null,
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 44100,
+    "recipe": "controls-stress",
+    "duration": 8,
+    "entire": {
+      "peak": 0.49087631702423096,
+      "peakDbFS": -6.1805584101029805,
+      "rms": 0.019546231075190875,
+      "rmsDbFS": -34.178739426277026,
+      "mean": 0.0000013418252945832445,
+      "count": 705600,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.49087631702423096,
+      "peakDbFS": -6.1805584101029805,
+      "rms": 0.019774048438660215,
+      "rmsDbFS": -34.07808812654983,
+      "mean": -0.0000013661171028025984,
+      "count": 683550,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.49087631702423096,
+      "peakDbFS": -6.1805584101029805,
+      "rms": 0.0195047072362817,
+      "rmsDbFS": -34.19721128040609,
+      "mean": 0.0000013222055855096824,
+      "count": 2822400,
+      "nonFinite": 0
+    },
+    "silence": {
+      "paused": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      },
+      "muted": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      },
+      "zeroVolume": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 30870,
+        "nonFinite": 0
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 44100,
+    "recipe": "near-cues",
+    "duration": 23,
+    "entire": {
+      "peak": 0.20105449855327606,
+      "peakDbFS": -13.933724104043348,
+      "rms": 0.015724454184039963,
+      "rmsDbFS": -36.06848841078404,
+      "mean": -0.0000033351447844550937,
+      "count": 2028600,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.20105449855327606,
+      "peakDbFS": -13.933724104043348,
+      "rms": 0.015774306633537283,
+      "rmsDbFS": -36.040994425317315,
+      "mean": -0.000004309025931685855,
+      "count": 2006550,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.20105449855327606,
+      "peakDbFS": -13.933724104043348,
+      "rms": 0.015685056558854743,
+      "rmsDbFS": -36.09027821875828,
+      "mean": -0.000003338694958594444,
+      "count": 8114400,
+      "nonFinite": 0
+    },
+    "silence": null,
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "bed",
+    "duration": 60,
+    "entire": {
+      "peak": 0.11509999632835388,
+      "peakDbFS": -18.778493804480735,
+      "rms": 0.016796897676966068,
+      "rmsDbFS": -35.49541846808948,
+      "mean": -1.450917545635536e-7,
+      "count": 5760000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.11509999632835388,
+      "peakDbFS": -18.778493804480735,
+      "rms": 0.016820672341362804,
+      "rmsDbFS": -35.483132978957045,
+      "mean": -5.388646580211547e-7,
+      "count": 5736000,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.11509999632835388,
+      "peakDbFS": -18.778493804480735,
+      "rms": 0.01676448072497193,
+      "rmsDbFS": -35.51219788350063,
+      "mean": -1.4454762718375567e-7,
+      "count": 23040000,
+      "nonFinite": 0
+    },
+    "silence": null,
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "controls-stress",
+    "duration": 8,
+    "entire": {
+      "peak": 0.49083656072616577,
+      "peakDbFS": -6.181261912777596,
+      "rms": 0.01964244773181859,
+      "rmsDbFS": -34.13608787661843,
+      "mean": 0.000003676878101719137,
+      "count": 768000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.49083656072616577,
+      "peakDbFS": -6.181261912777596,
+      "rms": 0.01986989501945507,
+      "rmsDbFS": -34.036088548686244,
+      "mean": -1.9721775955796295e-7,
+      "count": 744000,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.49083656072616577,
+      "peakDbFS": -6.181261912777596,
+      "rms": 0.019606434944785284,
+      "rmsDbFS": -34.15202734598323,
+      "mean": 0.000003671939764137971,
+      "count": 3072000,
+      "nonFinite": 0
+    },
+    "silence": {
+      "paused": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33598,
+        "nonFinite": 0
+      },
+      "muted": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33598,
+        "nonFinite": 0
+      },
+      "zeroVolume": {
+        "peak": 0,
+        "peakDbFS": null,
+        "rms": 0,
+        "rmsDbFS": null,
+        "mean": 0,
+        "count": 33600,
+        "nonFinite": 0
+      }
+    },
+    "pageErrors": []
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "near-cues",
+    "duration": 23,
+    "entire": {
+      "peak": 0.2173174023628235,
+      "peakDbFS": -13.25810989627399,
+      "rms": 0.015894568819551383,
+      "rmsDbFS": -35.97502497855064,
+      "mean": -1.916018301644044e-7,
+      "count": 2208000,
+      "nonFinite": 0
+    },
+    "steady": {
+      "peak": 0.2173174023628235,
+      "peakDbFS": -13.25810989627399,
+      "rms": 0.015944663181886226,
+      "rmsDbFS": -35.947693008876016,
+      "mean": -0.0000014526807831018112,
+      "count": 2184000,
+      "nonFinite": 0
+    },
+    "oversampled4x": {
+      "peak": 0.2173174023628235,
+      "peakDbFS": -13.25810989627399,
+      "rms": 0.015859964526817774,
+      "rmsDbFS": -35.99395576763756,
+      "mean": -1.9959151619361661e-7,
+      "count": 8832000,
+      "nonFinite": 0
+    },
+    "silence": null,
+    "pageErrors": []
+  }
+]

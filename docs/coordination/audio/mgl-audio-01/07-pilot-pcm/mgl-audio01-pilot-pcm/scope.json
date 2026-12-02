@@ -1,0 +1,9 @@
+{
+  "sourceFreeze": 8,
+  "sourceSHA256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+  "harnessSHA256": "5864ea668da3ba3255d16d5b8d6639d68c8c29cf58056c03a4affdd857888e8b",
+  "newSourceRequiresNewMeasurements": true,
+  "publicWarmup": "Non-bed recipes invoke real interact at0 BEFORE rendering on both rates; changes touchVariant sequence consistently; no first-dynamic-HRTF proof",
+  "noDSPSubstitution": true,
+  "noAudition": true
+}

@@ -1,0 +1,207 @@
+[
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/stderr.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/source-before.json",
+    "sha256": "d6866c6902d96b5d438c2f4d160113e0dcc76087c4680ebde501bd52a559f472",
+    "bytes": 16233,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/source-before.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/syntax-check.json",
+    "sha256": "82ba84932a5e33382a24576f4e975d46304907c3ea97780daa0f791e4124209c",
+    "bytes": 51,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/syntax-check.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/results.json",
+    "sha256": "0fa499660397120df5561123c8642012325e5ab2241724f7e3fd72a23ab3f5bc",
+    "bytes": 885,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/results.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/interrupted-harness-diagnosis.json",
+    "sha256": "c10f9a98ec49016adcf2d6c78f2bcc68d06d46616b3f9bade5849a5476267dd9",
+    "bytes": 547,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/interrupted-harness-diagnosis.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/stdout.log",
+    "sha256": "c8787feebf7add8106ed173f8da57ad6727bb9ea5ddfda5333da12bd402825b4",
+    "bytes": 646,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/stdout.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/44100-bed-ch0.f32le",
+    "sha256": "b5c7dc16b652b11b0023e35fd1e9441115d39056eb4e7be264256cb2d84381dc",
+    "bytes": 10584000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/44100-bed-ch1.f32le",
+    "sha256": "b5c7dc16b652b11b0023e35fd1e9441115d39056eb4e7be264256cb2d84381dc",
+    "bytes": 10584000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/harness-before.mjs",
+    "sha256": "3a2d9cb80d3ccc86bf7e1535877d6515f3746848e4a87debf4991f53b107788a",
+    "bytes": 6712,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/harness-before.mjs"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/run-result.json",
+    "sha256": "dbaa500903008088681dd045c2a75f2dfa89433bbae3b498f9a292a59c71b240",
+    "bytes": 243,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm/run-result.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm/44100-bed.wav",
+    "sha256": "21596ad982c0d04d3e8608604dc04fbe06f8b3aaa9c9cbf4144b646fdc2d34ac",
+    "bytes": 10584044,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-bed.wav",
+    "sha256": "81de3da7287f6b1fbcdd9fb728be4272c60d15fd7f3f1d3a3d911edca8ced3de",
+    "bytes": 11520044,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-controls-stress-ch0.f32le",
+    "sha256": "de2a67724710ba31c52cb2dd190380c5205514b7179e7ca3829c65d2ea107d7b",
+    "bytes": 1536000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-bed-ch0.f32le",
+    "sha256": "387e585646d9ee8d52a6a28b439086239a4bf31a0ac6fb2949f372f1cac9f9c8",
+    "bytes": 11520000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/stderr.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/44100-controls-stress.wav",
+    "sha256": "ceddfda7d9158a75a4ea840fac692fd4f5c4d1c9a0dc661075f6ac165a58d60c",
+    "bytes": 1411244,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/trace.log",
+    "sha256": "1f593c1317eadc0dbcb6bf93707204173da54c593a9667ce26546262fc3499a9",
+    "bytes": 10609,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/trace.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/fir-run-result.json",
+    "sha256": "49fce49a07001532f227d90aeba04812ac6cc3ba93057dc8c2032d955d5b153c",
+    "bytes": 107,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/fir-run-result.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-controls-stress-ch1.f32le",
+    "sha256": "440f0f9cc6f0c904f34a7445e48583ab558e1c3a819c8a9970ec54a57056e976",
+    "bytes": 1536000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/results.json",
+    "sha256": "9d19c1ce1bf584100783264fd1037722eed45c3909d305096daef85e3f054e59",
+    "bytes": 3747,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/results.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-bed-ch1.f32le",
+    "sha256": "387e585646d9ee8d52a6a28b439086239a4bf31a0ac6fb2949f372f1cac9f9c8",
+    "bytes": 11520000,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/fir-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/fir-stderr.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/fir-reduction-results.json",
+    "sha256": "ae8bd0281c1ac31a1307172c0fc2b592d86599c0c30bf096eac469cec04d5ef3",
+    "bytes": 4481,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/fir-reduction-results.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/stdout.log",
+    "sha256": "6c7784232eec95d902df73ecb3e5097cecaaca5323eb9731b56a902e33984bdd",
+    "bytes": 2514,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/stdout.log"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/44100-controls-stress-ch0.f32le",
+    "sha256": "bf4b99e109f6ec8c676faecfa253f62a6fdd05bea1c6151567371e50ecd6d55b",
+    "bytes": 1411200,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/diagnosis-and-scope.json",
+    "sha256": "8e4c3dee056f62880680fb01c81e6e35534f234a1ed8f61988a4df79c88f10a0",
+    "bytes": 316,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/diagnosis-and-scope.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/44100-controls-stress-ch1.f32le",
+    "sha256": "37fc1813b79ee56b7dcd6b321598231fb52b644b81f7b6f4b831d1231124c08a",
+    "bytes": 1411200,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/48000-controls-stress.wav",
+    "sha256": "87170d6e749a2459f73c79d0a629fd28c291fe86db9f812ef97ec26f8c1f261a",
+    "bytes": 1536044,
+    "archivedMetadataOnly": true
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/harness-before.mjs",
+    "sha256": "f950ef50616691e67d023b0f656cc72f1c52e96d3a1d4165fb1c486f2130d749",
+    "bytes": 7605,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/harness-before.mjs"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/run-result.json",
+    "sha256": "382a5053d8e43d094fdbabb7eb7e5d4ec4ca7a43605826bfcd8eb7c73c22ef97",
+    "bytes": 241,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/run-result.json"
+  },
+  {
+    "path": "/tmp/mgl-audio01-real-pcm-attempt2/fir-stdout.log",
+    "sha256": "9bdf6869c6c948159b8f5b71620e86bf791222860b55967346080dff8f59a6b8",
+    "bytes": 3593,
+    "archivedMetadataOnly": false,
+    "archived": "docs/coordination/audio/mgl-audio-01/03-native-pcm/mgl-audio01-real-pcm-attempt2/fir-stdout.log"
+  }
+]

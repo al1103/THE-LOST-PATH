@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--no-ext-diff",
+    "--",
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts"
+  ],
+  "exitCode": 0,
+  "bytes": 68953
+}

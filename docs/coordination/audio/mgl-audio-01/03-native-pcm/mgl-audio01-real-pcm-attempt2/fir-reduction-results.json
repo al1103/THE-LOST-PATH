@@ -1,0 +1,114 @@
+[
+  {
+    "sampleRate": 44100,
+    "recipe": "bed",
+    "samplePeak": 0.18098831176757812,
+    "samplePeakDbFS": -14.846989419605148,
+    "lanczos32Tap4xPeak": 0.18155100148862308,
+    "lanczos32Tap4xPeakDbFS": -14.82002702097242,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 44100,
+    "recipe": "controls-stress",
+    "samplePeak": 0.4512631297111511,
+    "samplePeakDbFS": -6.911402978040502,
+    "lanczos32Tap4xPeak": 0.4512631297111511,
+    "lanczos32Tap4xPeakDbFS": -6.911402978040502,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition",
+    "cueCompositeVsBed": [
+      {
+        "cue": "footstep",
+        "approximateWindowStart": 0.5,
+        "windowSeconds": 0.17,
+        "compositeRmsDbFS": -26.736250390173367,
+        "bedRmsDbFS": -33.06322252833173,
+        "compositeOverBedDb": 6.326972138158363,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "torch-toggle",
+        "approximateWindowStart": 1,
+        "windowSeconds": 0.08499999999999999,
+        "compositeRmsDbFS": -29.483055606515954,
+        "bedRmsDbFS": -29.85345625714856,
+        "compositeOverBedDb": 0.37040065063260896,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "interact-positioned",
+        "approximateWindowStart": 1.5,
+        "windowSeconds": 0.15,
+        "compositeRmsDbFS": -32.364842429904755,
+        "bedRmsDbFS": -32.47945951581526,
+        "compositeOverBedDb": 0.11461708591050208,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "map-positioned",
+        "approximateWindowStart": 2,
+        "windowSeconds": 0.41000000000000003,
+        "compositeRmsDbFS": -29.85342611181272,
+        "bedRmsDbFS": -30.203411745933764,
+        "compositeOverBedDb": 0.34998563412104533,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      }
+    ]
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "bed",
+    "samplePeak": 0.18201938271522522,
+    "samplePeakDbFS": -14.797647255896653,
+    "lanczos32Tap4xPeak": 0.1821452568938484,
+    "lanczos32Tap4xPeakDbFS": -14.791642668144704,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition"
+  },
+  {
+    "sampleRate": 48000,
+    "recipe": "controls-stress",
+    "samplePeak": 0.4521676301956177,
+    "samplePeakDbFS": -6.894010623563956,
+    "lanczos32Tap4xPeak": 0.4521676301956177,
+    "lanczos32Tap4xPeakDbFS": -6.894010623563956,
+    "note": "Independent 32-tap normalized windowed-sinc 4x reconstructed-peak estimate; not certified ITU meter or audition",
+    "cueCompositeVsBed": [
+      {
+        "cue": "footstep",
+        "approximateWindowStart": 0.5,
+        "windowSeconds": 0.17,
+        "compositeRmsDbFS": -26.53716112618969,
+        "bedRmsDbFS": -33.05047764931995,
+        "compositeOverBedDb": 6.513316523130259,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "torch-toggle",
+        "approximateWindowStart": 1,
+        "windowSeconds": 0.08499999999999999,
+        "compositeRmsDbFS": -29.513499356889312,
+        "bedRmsDbFS": -29.839120190446017,
+        "compositeOverBedDb": 0.32562083355670784,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "interact-positioned",
+        "approximateWindowStart": 1.5,
+        "windowSeconds": 0.15,
+        "compositeRmsDbFS": -32.34946347783332,
+        "bedRmsDbFS": -32.471737467176716,
+        "compositeOverBedDb": 0.12227398934339151,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      },
+      {
+        "cue": "map-positioned",
+        "approximateWindowStart": 2,
+        "windowSeconds": 0.41000000000000003,
+        "compositeRmsDbFS": -29.858365296153238,
+        "bedRmsDbFS": -30.169308580629867,
+        "compositeOverBedDb": 0.31094328447662983,
+        "limit": "Composite vs identical-seed bed window, not isolated cue or spatial-listener proof"
+      }
+    ]
+  }
+]

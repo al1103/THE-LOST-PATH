@@ -1,0 +1,13 @@
+
+> ma-giau-lac@0.1.0 test
+> vitest run --config vitest.ma-giau-lac.config.ts
+
+
+ RUN  v5.1.2 /Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH
+
+
+ Test Files  10 passed (10)
+      Tests  174 passed (174)
+   Start at  17:48:23
+   Duration  16.28s (tests 85%, import 10%, transform 5%, worker 1%)
+

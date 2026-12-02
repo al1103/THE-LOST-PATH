@@ -1,0 +1,20 @@
+{
+  "unrelated38Changed": [],
+  "legacyContractsPrefixExact": true,
+  "newRuntimeFiles": [
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts"
+  ],
+  "expectedNewFiles": [
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts"
+  ]
+}

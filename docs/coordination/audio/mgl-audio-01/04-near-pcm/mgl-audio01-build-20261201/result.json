@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "startUTC": "2026-12-01T09:10:38.408118+00:00",
+  "endUTC": "2026-12-01T09:10:39.116335+00:00",
+  "wallSeconds": 0.7081831249524839,
+  "sourceHashDrift": [],
+  "scope": "Build current AudioA8cbe only, not opening activation/Windows/file acceptance"
+}

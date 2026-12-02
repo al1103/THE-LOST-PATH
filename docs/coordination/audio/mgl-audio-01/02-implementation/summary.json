@@ -1,0 +1,100 @@
+{
+  "status": "APPLIED_SELF_CHECKS_EXIT0_PENDING_REAL_AUDIO_QA",
+  "files": {
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6",
+      "mtime_ns": 1796108951629175106,
+      "size": 32353
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "sha256": "8cbe40489bc2723dec56831dd166f7c2a152ce1e0c5f57cb69c411f4a0502a3b",
+      "mtime_ns": 1796108951628135659,
+      "size": 17217
+    }
+  },
+  "checks": [
+    {
+      "stage": "01-audio-tests",
+      "command": [
+        "npm",
+        "run",
+        "test:ma-giau-lac",
+        "--",
+        "src/ma-giau-lac/audio/audio.test.ts"
+      ],
+      "startUTC": "2026-12-01T07:09:33.320940+00:00",
+      "endUTC": "2026-12-01T07:09:34.269101+00:00",
+      "durationSeconds": 0.9478339999914169,
+      "exitCode": 0,
+      "stdout": "01-audio-tests.stdout.log",
+      "stderr": "01-audio-tests.stderr.log"
+    },
+    {
+      "stage": "02-typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "startUTC": "2026-12-01T07:09:56.522267+00:00",
+      "endUTC": "2026-12-01T07:09:57.021098+00:00",
+      "durationSeconds": 0.49851233401568606,
+      "exitCode": 0,
+      "stdout": "02-typecheck.stdout.log",
+      "stderr": "02-typecheck.stderr.log"
+    },
+    {
+      "stage": "03-all-unit-tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "startUTC": "2026-12-01T07:09:57.021327+00:00",
+      "endUTC": "2026-12-01T07:10:02.612627+00:00",
+      "durationSeconds": 5.591390790999867,
+      "exitCode": 0,
+      "stdout": "03-all-unit-tests.stdout.log",
+      "stderr": "03-all-unit-tests.stderr.log"
+    },
+    {
+      "stage": "04-ui-check",
+      "command": [
+        "node",
+        "src/ma-giau-lac/ui/check-ui.mjs"
+      ],
+      "startUTC": "2026-12-01T07:10:02.612898+00:00",
+      "endUTC": "2026-12-01T07:10:02.685039+00:00",
+      "durationSeconds": 0.07214170799124986,
+      "exitCode": 0,
+      "stdout": "04-ui-check.stdout.log",
+      "stderr": "04-ui-check.stderr.log"
+    },
+    {
+      "stage": "05-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "startUTC": "2026-12-01T07:10:02.685244+00:00",
+      "endUTC": "2026-12-01T07:10:02.702645+00:00",
+      "durationSeconds": 0.017413749999832362,
+      "exitCode": 0,
+      "stdout": "05-diff-check.stdout.log",
+      "stderr": "05-diff-check.stderr.log"
+    }
+  ],
+  "audioTests": 55,
+  "allTests": 290,
+  "allTestFiles": 13,
+  "unrelatedMetadataUnchanged": 42,
+  "runtimeInventoryUnchanged": 31,
+  "qaConfigUnchanged": true,
+  "changesAfterInitialCandidate": false,
+  "realPeakRMS": "NOT_MEASURED",
+  "audition": "NOT_DONE",
+  "actualGameOffline": "NOT_RUN_BY_06",
+  "browserRender": "NOT_RUN_BY_06",
+  "gatePass": false,
+  "nextOwner": "Root real WebAudio render after STOP and new freeze"
+}

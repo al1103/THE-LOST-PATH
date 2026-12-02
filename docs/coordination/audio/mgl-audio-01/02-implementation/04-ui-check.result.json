@@ -1,0 +1,13 @@
+{
+  "stage": "04-ui-check",
+  "command": [
+    "node",
+    "src/ma-giau-lac/ui/check-ui.mjs"
+  ],
+  "startUTC": "2026-12-01T07:10:02.612898+00:00",
+  "endUTC": "2026-12-01T07:10:02.685039+00:00",
+  "durationSeconds": 0.07214170799124986,
+  "exitCode": 0,
+  "stdout": "04-ui-check.stdout.log",
+  "stderr": "04-ui-check.stderr.log"
+}

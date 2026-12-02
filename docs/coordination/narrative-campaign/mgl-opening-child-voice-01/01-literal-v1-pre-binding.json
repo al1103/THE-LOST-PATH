@@ -1,0 +1,6 @@
+{
+  "outlineSHA256": "2718917d09dd83455181791b9a6e0633b1eae7cf570bede77e9fc7946da56208",
+  "criticSHA256": "0aacaa354b69c90c75168df78d032fa017c7bbea5253904873cfb75508eb491b",
+  "promptSHA256": "04df7b3deee79f9866cb9ad97b53ce9e92f51ee1601f4b5c2d5b3cffa406d031",
+  "scope": "Literal and performance directions only, no asset/API/voice implementation"
+}

@@ -1,0 +1,10 @@
+ M docs/ARCHITECTURE.md
+ M docs/README.md
+ M docs/coordination/SOURCE-AUTHORITY-ISOLATED.json
+ M docs/coordination/STATUS.md
+ M docs/coordination/TASK-LEDGER.md
+ M src/ma-giau-lac/audio/audio.test.ts
+ M src/ma-giau-lac/audio/index.ts
+ M src/ma-giau-lac/contracts.ts
+ M tests/e2e/ma-giau-lac/doors.spec.ts
+ M tests/e2e/ma-giau-lac/ui.spec.ts

@@ -1,0 +1,77 @@
+{
+  "command": "MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config /tmp/mgl-isolated-qa.config.ts --workers=1 --output=/tmp/mgl-audio01-pilot-native-qa",
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-01T09:30:43.502705+00:00",
+  "endUTC": "2026-12-01T09:31:09.575798+00:00",
+  "startMonotonicNS": 457730967661708,
+  "endMonotonicNS": 457757040754375,
+  "wallSeconds": 26.073092667,
+  "actualPlaywrightExitCode": 0,
+  "countsFromStdout": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "interrupted": 0,
+    "timed out": 0
+  },
+  "caseRows": [
+    [
+      "1",
+      "10",
+      "tests/e2e/ma-giau-lac/doors.spec.ts:4:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted"
+    ],
+    [
+      "2",
+      "10",
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts:3:1 › starts the Vietnamese MA GIẤU roadside scene from the menu without runtime errors"
+    ],
+    [
+      "3",
+      "10",
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts:22:1 › does not offer a foreign legacy save as Continue"
+    ],
+    [
+      "4",
+      "10",
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects malformed JSON as Continue"
+    ],
+    [
+      "5",
+      "10",
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts:37:3 › rejects a foreign product under the current save key as Continue"
+    ],
+    [
+      "6",
+      "10",
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts:44:1 › continues a gate state earned through real gameplay after reload"
+    ],
+    [
+      "7",
+      "10",
+      "tests/e2e/ma-giau-lac/rendering.spec.ts:3:1 › renders the lit scene through successive viewport changes without framebuffer failures"
+    ],
+    [
+      "8",
+      "10",
+      "tests/e2e/ma-giau-lac/rendering.spec.ts:28:1 › F changes the actual lit scene and keyboard and mouse input remain usable"
+    ],
+    [
+      "9",
+      "10",
+      "tests/e2e/ma-giau-lac/ui.spec.ts:25:1 › keeps the real gate action button focused across frames and opens it with Enter"
+    ],
+    [
+      "10",
+      "10",
+      "tests/e2e/ma-giau-lac/ui.spec.ts:55:1 › activates paused Retry with Tab and Enter and restores the earned gate checkpoint"
+    ]
+  ],
+  "configSha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "manifestSha256": "eb8f692cab414d603dae2d3a6496734a951166da1fcd2f91e1bcfa55253f0dbd",
+  "sourceGuardBefore": true,
+  "sourceGuardAfter": true,
+  "outputDir": "/tmp/mgl-audio01-pilot-native-qa",
+  "runCount": 1,
+  "reruns": 0,
+  "testsWereUnchanged": true
+}

@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts"
+  ],
+  "diagnostics": [],
+  "exitCode": 0
+}

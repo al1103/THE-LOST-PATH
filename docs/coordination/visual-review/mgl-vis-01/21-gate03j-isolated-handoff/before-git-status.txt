@@ -1,0 +1,16 @@
+ M docs/coordination/TASK-LEDGER.md
+?? docs/coordination/SOURCE-AUTHORITY-ISOLATED.json
+?? docs/coordination/conflicts/
+?? docs/coordination/isolated-baseline-checks/
+?? docs/coordination/narrative-campaign/mgl-cam-02/
+?? docs/coordination/visual-review/mgl-vis-01/04e2-research/
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-handoff/
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-result.json
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-pre-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/gate02i-handoff/
+?? docs/reviews/ma-giau-lac/narrative-debate-mgl-cam-02.md
+?? node_modules

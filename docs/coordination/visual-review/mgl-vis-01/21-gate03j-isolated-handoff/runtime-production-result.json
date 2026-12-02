@@ -1,0 +1,141 @@
+{
+  "kind": "production files from isolated worktree; no snapshot/candidate module overrides; in-memory main/input/frame, no browser/E2E",
+  "runtimeRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "checks": [
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q event does not run world.update or rotate mesh",
+    "Q is transient and never saved",
+    "real main keeps prompt through physical Q gap",
+    "E while Q held opens correct door",
+    "E event does not snap or add world.update",
+    "E saves once",
+    "E emits one interact cue",
+    "next frame interpolates toward 90",
+    "next frame after E no longer requests Q",
+    "held Q cannot drag open door back to 18",
+    "no sticky open-door prompt in empty center passage",
+    "E in open empty passage does not toggle a ghost target",
+    "Q repeat cannot acquire open door",
+    "physical open leaf can be aimed within reach",
+    "normal exact ray closes physical open leaf",
+    "closing while Q held does not reacquire",
+    "fresh Q acquisition also waits until next frame",
+    "fresh release then Q press can peek again",
+    "Q release cancels intent before the next world frame",
+    "world sees released Q on next frame",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "out-of-reach E revalidates before dispatch with no frame",
+    "returning within reach cannot revive canceled intent",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "movement cancel uses this frame pose after the existing world update",
+    "moving out of reach cancels in frame",
+    "movement cancel affects next world update",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "pause does not snap door in event",
+    "pause clears transient Q before next world update",
+    "pause cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "blur does not snap door in event",
+    "blur clears transient Q before next world update",
+    "blur cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "menu clears transient Q before next world update",
+    "menu cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "retry clears transient Q before next world update",
+    "retry cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "continue clears transient Q before next world update",
+    "continue cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "start clears transient Q before next world update",
+    "start cannot revive via Q repeat",
+    "actual W2.2 reaches Z.44",
+    "closed center prompt after 03I",
+    "Q gap retains same prompt",
+    "center ray through real Q gap stays empty",
+    "stop removes key handlers and animation callback"
+  ],
+  "scenarios": [
+    {
+      "name": "real main Q→E and re-arm sequence",
+      "writes": 3,
+      "interactCues": 2
+    },
+    {
+      "name": "fresh dispatch and post-movement cancellation"
+    },
+    {
+      "name": "reset pause"
+    },
+    {
+      "name": "reset blur"
+    },
+    {
+      "name": "reset menu"
+    },
+    {
+      "name": "reset retry"
+    },
+    {
+      "name": "reset continue"
+    },
+    {
+      "name": "reset start"
+    },
+    {
+      "name": "reset stop"
+    }
+  ],
+  "rearmDebug": {
+    "angle": 0,
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0.4400000000000053
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "crouching": false
+    },
+    "hits": [
+      {
+        "name": "village-gate-left-door-leaf",
+        "distance": 1.754999999850994
+      },
+      {
+        "name": "village-gate-right-door-leaf",
+        "distance": 1.754999999850994
+      }
+    ],
+    "actions": [
+      "open"
+    ],
+    "open": false
+  },
+  "exitCode": 0
+}

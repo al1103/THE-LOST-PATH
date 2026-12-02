@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "-t",
+    "DATA-B1-01"
+  ],
+  "exitCode": 1,
+  "startUTC": "2026-12-01T06:49:23.934333+00:00",
+  "endUTC": "2026-12-01T06:49:24.728585+00:00",
+  "sourceExactlyApprovedCandidate": true
+}

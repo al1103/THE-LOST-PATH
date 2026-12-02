@@ -1,0 +1,80 @@
+[
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/guard-after-js.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/guard-after-js.json",
+    "sha256": "3c3cf44b2bb02a35448dfb6eac64a41fee83279272c53db737873579bafbfc06",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/plan.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/plan.json",
+    "sha256": "57d2e7add88d5dd853acbdfc7cfeb1af659f5715bba03a98e597c38dcd37bad6",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/binding.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/binding.json",
+    "sha256": "4975b26be671ef5635f3c48e9780a96139cd85304ad01f0b023bd13efb33b45c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/result.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/result.json",
+    "sha256": "11d3c9deea1a47358c085d6256e60939c88c17da1e311e8c27dfe9a4fd5af08a",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/cases.jsonl",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/cases.jsonl",
+    "sha256": "d392e30efb37083295cf50ef40bff49bf84af617f9f5410411366418921daf1a",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/cases.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/cases.json",
+    "sha256": "ccf59602512e9f566b1b7a0f4835a73c4fee0a556a3921aaa203b836e4b452b2",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-run/guard-before-js.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/run-01/guard-before-js.json",
+    "sha256": "3c3cf44b2bb02a35448dfb6eac64a41fee83279272c53db737873579bafbfc06",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/stderr.log",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/before-guard.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/before-guard.json",
+    "sha256": "f7bcff60a49dea662653589c580c4acc61333b8df808d8aad28b5234db651983",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/result.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/result.json",
+    "sha256": "37dfa5ca414500ee42a8f1dd9381713e4195f25e6bf9abe5dad8d3917a396747",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/after-guard.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/after-guard.json",
+    "sha256": "f7bcff60a49dea662653589c580c4acc61333b8df808d8aad28b5234db651983",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/stdout.log",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/stdout.log",
+    "sha256": "b2743b81dcb006f8c346a86789531ddb140b8cc0ce519394467e359aa5c9bc51",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-opening-ui-component-qa01-wrapper/run-start.json",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-ui-component-qa01/wrapper-01/run-start.json",
+    "sha256": "2fae001cb1a369b12b758985b3ef7355bd3f5835031470e94979c18034840fda",
+    "matched": true
+  }
+]

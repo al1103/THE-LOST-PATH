@@ -1,0 +1,33 @@
+{
+  "startUTC": "2026-12-01T09:19:30.170873+00:00",
+  "endUTC": "2026-12-01T09:19:30.180829+00:00",
+  "changedPath": "src/ma-giau-lac/audio/index.ts",
+  "sha256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+  "mtime_ns": 1796116770171025798,
+  "bytes": 17220,
+  "exactGainReplacements": 5,
+  "changes": [
+    {
+      "old": "footstep: { seconds: .14, level: .24,",
+      "new": "footstep: { seconds: .14, level: .19,"
+    },
+    {
+      "old": "interact: { seconds: .12, level: .2,",
+      "new": "interact: { seconds: .12, level: .25,"
+    },
+    {
+      "old": "'torch-toggle': { seconds: .055, level: .23,",
+      "new": "'torch-toggle': { seconds: .055, level: .29,"
+    },
+    {
+      "old": "'map-found': { seconds: .38, level: .19,",
+      "new": "'map-found': { seconds: .38, level: .24,"
+    },
+    {
+      "old": "ambientBus.gain.value = 1; cueBus.gain.value = 1;",
+      "new": "ambientBus.gain.value = .63; cueBus.gain.value = 1;"
+    }
+  ],
+  "testFileUnchanged": true,
+  "apiChanged": false
+}

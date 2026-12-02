@@ -1,0 +1,10 @@
+{
+  "UTC": "2026-12-01T07:22:03.274649+00:00",
+  "action": "Interrupted only owned stalled native PCM harness",
+  "pids": [
+    67616
+  ],
+  "completedEvidence": "44100-bed source-stable native PCM retained; no need to rerun completed recipe",
+  "suspectedHarnessIssue": "controls-stress suspend/resume orchestration stalled; no production-audio defect concluded",
+  "next": "Read interrupted result, replace lifecycle adapter with proxy preserving native OfflineAudioContext.state; add trace and bounded deadline before remaining recipes only"
+}

@@ -1,0 +1,6 @@
+{
+  "v1ProposalSHA256": "0cf56954df04b476256f716c2693acaf9196e9b4d4db8d340778568a27b476bd",
+  "v2ClarificationSHA256": "69877fcaff55253ddf2233de88c8ba4eb3653a6e6f9e6abf4764f707debb5c9a",
+  "promptSHA256": "a47b5ef47058c9019798b860af8ab3cd7d673a40d0215f6711ee7f3536f5d933",
+  "scope": "D03 same four files; required factory methods; no core write"
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--ignoreConfig",
+    "--noEmit",
+    "--strict",
+    "--target",
+    "ES2022",
+    "--module",
+    "ESNext",
+    "--moduleResolution",
+    "Bundler",
+    "--lib",
+    "DOM,ES2022",
+    "--skipLibCheck",
+    "/tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/doors.spec.ts",
+    "/tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/ui.spec.ts",
+    "/tmp/mgl-qa-native04/candidate/tests/e2e/ma-giau-lac/native-door-aim.ts"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "exitCode": 0,
+  "seconds": 0.32084716600365937
+}

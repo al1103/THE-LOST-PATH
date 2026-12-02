@@ -1,0 +1,1768 @@
+{
+  "task": "MGL-QA-NATIVE-04",
+  "description": "ONE supplemental native focus-return diagnostic, two planned paths; NOT a 10-test rerun, NOT applied or PRE-approved tests",
+  "startUTC": "2026-11-30T10:32:12.856Z",
+  "guardBefore": {
+    "timeUTC": "2026-11-30T10:32:12.855Z",
+    "files": {
+      "index.html": {
+        "expectedSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "actualSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "mtimeMS": 1796032411739.1113
+      },
+      "package-lock.json": {
+        "expectedSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "actualSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "mtimeMS": 1796032411739.4597
+      },
+      "package.json": {
+        "expectedSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "actualSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "mtimeMS": 1796032411740.0977
+      },
+      "playwright.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "actualSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "mtimeMS": 1796032411740.5137
+      },
+      "src/ma-giau-lac/audio/audio.test.ts": {
+        "expectedSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "actualSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "mtimeMS": 1796032411741.192
+      },
+      "src/ma-giau-lac/audio/index.ts": {
+        "expectedSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "actualSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "mtimeMS": 1796032411741.72
+      },
+      "src/ma-giau-lac/content/narrative.test.ts": {
+        "expectedSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "actualSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "mtimeMS": 1796032411742.4004
+      },
+      "src/ma-giau-lac/content/narrative.ts": {
+        "expectedSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "actualSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "mtimeMS": 1796032411742.8772
+      },
+      "src/ma-giau-lac/contracts.ts": {
+        "expectedSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "actualSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "mtimeMS": 1796032411743.824
+      },
+      "src/ma-giau-lac/core/player.test.ts": {
+        "expectedSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "actualSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "mtimeMS": 1796032411745.5322
+      },
+      "src/ma-giau-lac/core/player.ts": {
+        "expectedSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "actualSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "mtimeMS": 1796032411746.3027
+      },
+      "src/ma-giau-lac/core/progression.test.ts": {
+        "expectedSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "actualSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "mtimeMS": 1796032411746.96
+      },
+      "src/ma-giau-lac/core/progression.ts": {
+        "expectedSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "actualSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "mtimeMS": 1796032411747.4863
+      },
+      "src/ma-giau-lac/core/state.test.ts": {
+        "expectedSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "actualSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "mtimeMS": 1796032411747.7847
+      },
+      "src/ma-giau-lac/core/state.ts": {
+        "expectedSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "actualSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "mtimeMS": 1796032411748.1018
+      },
+      "src/ma-giau-lac/flashlight/composition.test.ts": {
+        "expectedSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "actualSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "mtimeMS": 1796032411748.423
+      },
+      "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+        "expectedSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "actualSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "mtimeMS": 1796032411748.6191
+      },
+      "src/ma-giau-lac/flashlight/geometry.ts": {
+        "expectedSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "actualSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "mtimeMS": 1796032411748.7388
+      },
+      "src/ma-giau-lac/flashlight/index.ts": {
+        "expectedSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "actualSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "mtimeMS": 1796032411748.857
+      },
+      "src/ma-giau-lac/main.ts": {
+        "expectedSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "actualSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "mtimeMS": 1796032411748.9866
+      },
+      "src/ma-giau-lac/ui/check-ui.mjs": {
+        "expectedSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "actualSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "mtimeMS": 1796032411749.104
+      },
+      "src/ma-giau-lac/ui/index.ts": {
+        "expectedSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "actualSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "mtimeMS": 1796032411749.206
+      },
+      "src/ma-giau-lac/ui/style.css": {
+        "expectedSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "actualSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "mtimeMS": 1796032411749.31
+      },
+      "src/ma-giau-lac/world/doors.test.ts": {
+        "expectedSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "actualSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "mtimeMS": 1796033166369.3745
+      },
+      "src/ma-giau-lac/world/doors.ts": {
+        "expectedSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "actualSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "mtimeMS": 1796033166369.1958
+      },
+      "src/ma-giau-lac/world/index.ts": {
+        "expectedSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "actualSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "mtimeMS": 1796032411749.6934
+      },
+      "src/ma-giau-lac/world/world.test.ts": {
+        "expectedSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "actualSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "mtimeMS": 1796032411749.952
+      },
+      "tests/e2e/ma-giau-lac/doors.spec.ts": {
+        "expectedSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "actualSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "mtimeMS": 1796032411750.052
+      },
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+        "expectedSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "actualSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "mtimeMS": 1796032411750.133
+      },
+      "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+        "expectedSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "actualSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "mtimeMS": 1796032411750.2192
+      },
+      "tests/e2e/ma-giau-lac/test-support.ts": {
+        "expectedSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "actualSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "mtimeMS": 1796032411750.4893
+      },
+      "tests/e2e/ma-giau-lac/ui.spec.ts": {
+        "expectedSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "actualSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "mtimeMS": 1796032411750.6099
+      },
+      "tsconfig.ma-giau-lac.json": {
+        "expectedSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "actualSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "mtimeMS": 1796032411750.7024
+      },
+      "vite.config.ts": {
+        "expectedSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "actualSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "mtimeMS": 1796032411750.795
+      },
+      "vitest.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "actualSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "mtimeMS": 1796032411750.8638
+      },
+      "src/ma-giau-lac/core/door-input.ts": {
+        "expectedSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "actualSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "mtimeMS": 1796032411751.1787
+      },
+      "src/ma-giau-lac/core/door-input.test.ts": {
+        "expectedSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "actualSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "mtimeMS": 1796032411751.2947
+      }
+    },
+    "fileCount": 37,
+    "mismatches": [],
+    "inventory": [
+      "src/ma-giau-lac/audio/audio.test.ts",
+      "src/ma-giau-lac/audio/index.ts",
+      "src/ma-giau-lac/content/narrative.test.ts",
+      "src/ma-giau-lac/content/narrative.ts",
+      "src/ma-giau-lac/contracts.ts",
+      "src/ma-giau-lac/core/door-input.test.ts",
+      "src/ma-giau-lac/core/door-input.ts",
+      "src/ma-giau-lac/core/player.test.ts",
+      "src/ma-giau-lac/core/player.ts",
+      "src/ma-giau-lac/core/progression.test.ts",
+      "src/ma-giau-lac/core/progression.ts",
+      "src/ma-giau-lac/core/state.test.ts",
+      "src/ma-giau-lac/core/state.ts",
+      "src/ma-giau-lac/flashlight/composition.test.ts",
+      "src/ma-giau-lac/flashlight/flashlight.test.ts",
+      "src/ma-giau-lac/flashlight/geometry.ts",
+      "src/ma-giau-lac/flashlight/index.ts",
+      "src/ma-giau-lac/main.ts",
+      "src/ma-giau-lac/ui/check-ui.mjs",
+      "src/ma-giau-lac/ui/index.ts",
+      "src/ma-giau-lac/ui/style.css",
+      "src/ma-giau-lac/world/doors.test.ts",
+      "src/ma-giau-lac/world/doors.ts",
+      "src/ma-giau-lac/world/index.ts",
+      "src/ma-giau-lac/world/world.test.ts"
+    ],
+    "inventoryMatches": true,
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "qaConfigMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  },
+  "candidateMetadata": {
+    "task": "MGL-QA-NATIVE-04",
+    "notApplied": true,
+    "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "filesBefore": {
+      "tests/e2e/ma-giau-lac/doors.spec.ts": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+      "tests/e2e/ma-giau-lac/ui.spec.ts": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+      "tests/e2e/ma-giau-lac/native-door-aim.ts": null,
+      "tests/e2e/ma-giau-lac/test-support.ts": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96"
+    },
+    "candidateHashes": {
+      "tests/e2e/ma-giau-lac/doors.spec.ts": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "tests/e2e/ma-giau-lac/ui.spec.ts": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "tests/e2e/ma-giau-lac/native-door-aim.ts": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115"
+    },
+    "patchPath": "/tmp/mgl-qa-native04.patch",
+    "patchSHA256": "fc9553b88c8a6e239bcf3086ea2dce9ab8d85a7b0c016c3430c42fd37dad3e23",
+    "freezeManifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0",
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9"
+  },
+  "cases": [
+    {
+      "mode": "doors-held-Q-center-E-close-return-reopen-Q-passage",
+      "stages": [
+        {
+          "label": "W2200-center-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "open-true-empty-center-E-did-not-close-no-preaim",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "real-leaf-close-action-acquired",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "E-on-leaf-earned-closed",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "returned-center-closed-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "old-reopen-Qignored-W1700-passage-final-assertions",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "nativeMoves": [
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 320,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 20,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 20,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 320,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        }
+      ],
+      "runtimeFaults": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "graphicsWarnings": [],
+      "mouseOrigin": {
+        "x": 320,
+        "y": 421
+      },
+      "aimStepCount": 15,
+      "nativeDeltaSum": {
+        "x": 0,
+        "y": 0
+      },
+      "passed": true,
+      "requestCount": 24
+    },
+    {
+      "mode": "UI-same-node-12RAF-Enter-aim-return",
+      "stages": [
+        {
+          "label": "W2200-center-open-prompt",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "open-true-empty-center-E-did-not-close-no-preaim",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "real-leaf-close-action-acquired",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": false,
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "UI-restored-center-gap-open-true",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptHidden": true,
+          "promptText": "\n      \n      \n    ",
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "nativeMoves": [
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 320,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "aim-left",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 20,
+            "y": 421
+          },
+          "deltaX": -20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 20,
+            "y": 421
+          },
+          "to": {
+            "x": 40,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 40,
+            "y": 421
+          },
+          "to": {
+            "x": 60,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 60,
+            "y": 421
+          },
+          "to": {
+            "x": 80,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 80,
+            "y": 421
+          },
+          "to": {
+            "x": 100,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 100,
+            "y": 421
+          },
+          "to": {
+            "x": 120,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 120,
+            "y": 421
+          },
+          "to": {
+            "x": 140,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 140,
+            "y": 421
+          },
+          "to": {
+            "x": 160,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 160,
+            "y": 421
+          },
+          "to": {
+            "x": 180,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 180,
+            "y": 421
+          },
+          "to": {
+            "x": 200,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 200,
+            "y": 421
+          },
+          "to": {
+            "x": 220,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 220,
+            "y": 421
+          },
+          "to": {
+            "x": 240,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 240,
+            "y": 421
+          },
+          "to": {
+            "x": 260,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 260,
+            "y": 421
+          },
+          "to": {
+            "x": 280,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 280,
+            "y": 421
+          },
+          "to": {
+            "x": 300,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        },
+        {
+          "phase": "restore-native-reverse",
+          "from": {
+            "x": 300,
+            "y": 421
+          },
+          "to": {
+            "x": 320,
+            "y": 421
+          },
+          "deltaX": 20,
+          "deltaY": 0
+        }
+      ],
+      "runtimeFaults": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "graphicsWarnings": [],
+      "mouseOrigin": {
+        "x": 320,
+        "y": 421
+      },
+      "focusFrames": [
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        }
+      ],
+      "aimStepCount": 15,
+      "nativeDeltaSum": {
+        "x": 0,
+        "y": 0
+      },
+      "passed": true,
+      "requestCount": 24
+    }
+  ],
+  "endUTC": "2026-11-30T10:32:29.036Z",
+  "guardAfter": {
+    "timeUTC": "2026-11-30T10:32:29.053Z",
+    "files": {
+      "index.html": {
+        "expectedSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "actualSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+        "mtimeMS": 1796032411739.1113
+      },
+      "package-lock.json": {
+        "expectedSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "actualSHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+        "mtimeMS": 1796032411739.4597
+      },
+      "package.json": {
+        "expectedSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "actualSHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+        "mtimeMS": 1796032411740.0977
+      },
+      "playwright.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "actualSHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+        "mtimeMS": 1796032411740.5137
+      },
+      "src/ma-giau-lac/audio/audio.test.ts": {
+        "expectedSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "actualSHA256": "46e752b6060bf4bea17c7bddd57bfffc9bec58318070de98cecff2e9896ee9bf",
+        "mtimeMS": 1796032411741.192
+      },
+      "src/ma-giau-lac/audio/index.ts": {
+        "expectedSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "actualSHA256": "0c0cb9b374dd693728980b56da95f539237aae02c130855146c202abc2c2fd21",
+        "mtimeMS": 1796032411741.72
+      },
+      "src/ma-giau-lac/content/narrative.test.ts": {
+        "expectedSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "actualSHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+        "mtimeMS": 1796032411742.4004
+      },
+      "src/ma-giau-lac/content/narrative.ts": {
+        "expectedSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "actualSHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+        "mtimeMS": 1796032411742.8772
+      },
+      "src/ma-giau-lac/contracts.ts": {
+        "expectedSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "actualSHA256": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+        "mtimeMS": 1796032411743.824
+      },
+      "src/ma-giau-lac/core/player.test.ts": {
+        "expectedSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "actualSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+        "mtimeMS": 1796032411745.5322
+      },
+      "src/ma-giau-lac/core/player.ts": {
+        "expectedSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "actualSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+        "mtimeMS": 1796032411746.3027
+      },
+      "src/ma-giau-lac/core/progression.test.ts": {
+        "expectedSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "actualSHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+        "mtimeMS": 1796032411746.96
+      },
+      "src/ma-giau-lac/core/progression.ts": {
+        "expectedSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "actualSHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+        "mtimeMS": 1796032411747.4863
+      },
+      "src/ma-giau-lac/core/state.test.ts": {
+        "expectedSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "actualSHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+        "mtimeMS": 1796032411747.7847
+      },
+      "src/ma-giau-lac/core/state.ts": {
+        "expectedSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "actualSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+        "mtimeMS": 1796032411748.1018
+      },
+      "src/ma-giau-lac/flashlight/composition.test.ts": {
+        "expectedSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "actualSHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+        "mtimeMS": 1796032411748.423
+      },
+      "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+        "expectedSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "actualSHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+        "mtimeMS": 1796032411748.6191
+      },
+      "src/ma-giau-lac/flashlight/geometry.ts": {
+        "expectedSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "actualSHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+        "mtimeMS": 1796032411748.7388
+      },
+      "src/ma-giau-lac/flashlight/index.ts": {
+        "expectedSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "actualSHA256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+        "mtimeMS": 1796032411748.857
+      },
+      "src/ma-giau-lac/main.ts": {
+        "expectedSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "actualSHA256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+        "mtimeMS": 1796032411748.9866
+      },
+      "src/ma-giau-lac/ui/check-ui.mjs": {
+        "expectedSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "actualSHA256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+        "mtimeMS": 1796032411749.104
+      },
+      "src/ma-giau-lac/ui/index.ts": {
+        "expectedSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "actualSHA256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+        "mtimeMS": 1796032411749.206
+      },
+      "src/ma-giau-lac/ui/style.css": {
+        "expectedSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "actualSHA256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+        "mtimeMS": 1796032411749.31
+      },
+      "src/ma-giau-lac/world/doors.test.ts": {
+        "expectedSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "actualSHA256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+        "mtimeMS": 1796033166369.3745
+      },
+      "src/ma-giau-lac/world/doors.ts": {
+        "expectedSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "actualSHA256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+        "mtimeMS": 1796033166369.1958
+      },
+      "src/ma-giau-lac/world/index.ts": {
+        "expectedSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "actualSHA256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+        "mtimeMS": 1796032411749.6934
+      },
+      "src/ma-giau-lac/world/world.test.ts": {
+        "expectedSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "actualSHA256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+        "mtimeMS": 1796032411749.952
+      },
+      "tests/e2e/ma-giau-lac/doors.spec.ts": {
+        "expectedSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "actualSHA256": "a4266c1598c821e7c5d0047fe64184be2993cbc636c665b7d29bfda9da5dee28",
+        "mtimeMS": 1796032411750.052
+      },
+      "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+        "expectedSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "actualSHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+        "mtimeMS": 1796032411750.133
+      },
+      "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+        "expectedSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "actualSHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+        "mtimeMS": 1796032411750.2192
+      },
+      "tests/e2e/ma-giau-lac/test-support.ts": {
+        "expectedSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "actualSHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+        "mtimeMS": 1796032411750.4893
+      },
+      "tests/e2e/ma-giau-lac/ui.spec.ts": {
+        "expectedSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "actualSHA256": "a709d2847d9a62ac4e4add6c39c026f64adce5134fa2be2ab14db86a23cd0895",
+        "mtimeMS": 1796032411750.6099
+      },
+      "tsconfig.ma-giau-lac.json": {
+        "expectedSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "actualSHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+        "mtimeMS": 1796032411750.7024
+      },
+      "vite.config.ts": {
+        "expectedSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "actualSHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+        "mtimeMS": 1796032411750.795
+      },
+      "vitest.ma-giau-lac.config.ts": {
+        "expectedSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "actualSHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+        "mtimeMS": 1796032411750.8638
+      },
+      "src/ma-giau-lac/core/door-input.ts": {
+        "expectedSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "actualSHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+        "mtimeMS": 1796032411751.1787
+      },
+      "src/ma-giau-lac/core/door-input.test.ts": {
+        "expectedSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "actualSHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+        "mtimeMS": 1796032411751.2947
+      }
+    },
+    "fileCount": 37,
+    "mismatches": [],
+    "inventory": [
+      "src/ma-giau-lac/audio/audio.test.ts",
+      "src/ma-giau-lac/audio/index.ts",
+      "src/ma-giau-lac/content/narrative.test.ts",
+      "src/ma-giau-lac/content/narrative.ts",
+      "src/ma-giau-lac/contracts.ts",
+      "src/ma-giau-lac/core/door-input.test.ts",
+      "src/ma-giau-lac/core/door-input.ts",
+      "src/ma-giau-lac/core/player.test.ts",
+      "src/ma-giau-lac/core/player.ts",
+      "src/ma-giau-lac/core/progression.test.ts",
+      "src/ma-giau-lac/core/progression.ts",
+      "src/ma-giau-lac/core/state.test.ts",
+      "src/ma-giau-lac/core/state.ts",
+      "src/ma-giau-lac/flashlight/composition.test.ts",
+      "src/ma-giau-lac/flashlight/flashlight.test.ts",
+      "src/ma-giau-lac/flashlight/geometry.ts",
+      "src/ma-giau-lac/flashlight/index.ts",
+      "src/ma-giau-lac/main.ts",
+      "src/ma-giau-lac/ui/check-ui.mjs",
+      "src/ma-giau-lac/ui/index.ts",
+      "src/ma-giau-lac/ui/style.css",
+      "src/ma-giau-lac/world/doors.test.ts",
+      "src/ma-giau-lac/world/doors.ts",
+      "src/ma-giau-lac/world/index.ts",
+      "src/ma-giau-lac/world/world.test.ts"
+    ],
+    "inventoryMatches": true,
+    "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "qaConfigMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  },
+  "sourceStable": true,
+  "exitCode": 0
+}

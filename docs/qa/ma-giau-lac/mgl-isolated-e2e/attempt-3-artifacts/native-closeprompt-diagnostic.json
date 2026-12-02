@@ -1,0 +1,991 @@
+{
+  "purpose": "Read-only native clarification of the two failed closePrompt assertions; NOT an E2E rerun or replacement PASS",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "baseURL": "http://127.0.0.1:5174",
+  "startUTC": "2026-11-30T10:20:18.519Z",
+  "guardBefore": {
+    "timeUTC": "2026-11-30T10:20:18.509Z",
+    "fileCount": 37,
+    "mismatches": [],
+    "inventoryMatches": true,
+    "configMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  },
+  "cases": [
+    {
+      "mode": "held-Q-then-E",
+      "runtimeFaults": [],
+      "graphicsWarnings": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "samples": [
+        {
+          "label": "native-W2200-closed-target",
+          "timeISO": "2026-11-30T10:20:24.698Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EMở cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            4030.2,
+            4046.8,
+            4063.5,
+            4080.2,
+            4096.8,
+            4113.5,
+            4130.1,
+            4146.8,
+            4163.6,
+            4180.2,
+            4196.9,
+            4213.5
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "held-Q-before-E",
+          "timeISO": "2026-11-30T10:20:25.215Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EMở cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            4546.8,
+            4563.5,
+            4580.2,
+            4596.8,
+            4613.5,
+            4630.1,
+            4646.8,
+            4663.4,
+            4680.2,
+            4696.9,
+            4713.5,
+            4730.2
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "after-native-open-unchanged-center",
+          "timeISO": "2026-11-30T10:20:26.431Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      \n      \n    ",
+          "promptHidden": true,
+          "buttons": [
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            5763.5,
+            5780.1,
+            5796.8,
+            5813.4,
+            5830.1,
+            5846.8,
+            5863.4,
+            5880.1,
+            5896.7,
+            5913.4,
+            5930.1,
+            5946.8
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "E-at-empty-center",
+          "timeISO": "2026-11-30T10:20:26.882Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      \n      \n    ",
+          "promptHidden": true,
+          "buttons": [
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            6213.4,
+            6230.1,
+            6246.8,
+            6263.5,
+            6280.1,
+            6296.8,
+            6313.4,
+            6330.1,
+            6346.7,
+            6363.4,
+            6380.1,
+            6396.7
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "native-aim-physical-leaf",
+          "timeISO": "2026-11-30T10:20:28.714Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EĐóng cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            8046.7,
+            8063.4,
+            8080,
+            8096.6,
+            8113.3,
+            8130,
+            8146.7,
+            8163.3,
+            8180,
+            8196.7,
+            8213.3,
+            8230
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "native-E-close-aimed-leaf",
+          "timeISO": "2026-11-30T10:20:29.913Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EMở cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            9246.7,
+            9263.3,
+            9279.9,
+            9296.6,
+            9313.3,
+            9330,
+            9346.7,
+            9363.3,
+            9379.9,
+            9396.6,
+            9413.3,
+            9429.9
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "mouseAim": [
+        {
+          "step": 1,
+          "nativeMouseX": 620,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 2,
+          "nativeMouseX": 600,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 3,
+          "nativeMouseX": 580,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 4,
+          "nativeMouseX": 560,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 5,
+          "nativeMouseX": 540,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 6,
+          "nativeMouseX": 520,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 7,
+          "nativeMouseX": 500,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 8,
+          "nativeMouseX": 480,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 9,
+          "nativeMouseX": 460,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 10,
+          "nativeMouseX": 440,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 11,
+          "nativeMouseX": 420,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 12,
+          "nativeMouseX": 400,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 13,
+          "nativeMouseX": 380,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 14,
+          "nativeMouseX": 360,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 15,
+          "nativeMouseX": 340,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 16,
+          "nativeMouseX": 320,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 17,
+          "nativeMouseX": 300,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 18,
+          "nativeMouseX": 280,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 19,
+          "nativeMouseX": 260,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 20,
+          "nativeMouseX": 240,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 21,
+          "nativeMouseX": 220,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 22,
+          "nativeMouseX": 200,
+          "closeButtonCount": 1
+        }
+      ],
+      "aimAcquiredAtStep": 22,
+      "actualLeafTargetAcquired": true,
+      "requestCount": 24,
+      "externalRequestCount": 0
+    },
+    {
+      "mode": "focused-button-Enter",
+      "runtimeFaults": [],
+      "graphicsWarnings": [],
+      "requests": [
+        "http://127.0.0.1:5174/",
+        "http://127.0.0.1:5174/@vite/client",
+        "http://127.0.0.1:5174/src/ma-giau-lac/main.ts",
+        "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=a1946645",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?v=7f13691b",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?v=dcb0ed01",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=1c14ac6e",
+        "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=4908a3db",
+        "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=4908a3db",
+        "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css",
+        "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=a3ea4b41",
+        "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts",
+        "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg",
+        "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      ],
+      "samples": [
+        {
+          "label": "native-W2200-closed-target",
+          "timeISO": "2026-11-30T10:20:33.925Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EMở cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            2961.8,
+            2978.5,
+            2995.1,
+            3011.8,
+            3028.4,
+            3045.1,
+            3061.8,
+            3078.5,
+            3095.1,
+            3111.8,
+            3128.4,
+            3145.1
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "after-native-open-unchanged-center",
+          "timeISO": "2026-11-30T10:20:35.342Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      \n      \n    ",
+          "promptHidden": true,
+          "buttons": [
+            "Tạm dừng"
+          ],
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "rafTimes": [
+            4378.5,
+            4395,
+            4411.8,
+            4428.4,
+            4445.1,
+            4461.7,
+            4478.4,
+            4495.1,
+            4511.7,
+            4528.5,
+            4545.1,
+            4561.8
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "E-at-empty-center",
+          "timeISO": "2026-11-30T10:20:35.792Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      \n      \n    ",
+          "promptHidden": true,
+          "buttons": [
+            "Tạm dừng"
+          ],
+          "activeElement": "BODY",
+          "pointerLocked": true,
+          "rafTimes": [
+            4828.4,
+            4845.1,
+            4861.8,
+            4878.4,
+            4895,
+            4911.7,
+            4928.4,
+            4945,
+            4961.8,
+            4978.4,
+            4995.1,
+            5011.7
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "native-aim-physical-leaf",
+          "timeISO": "2026-11-30T10:20:37.941Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": true
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EĐóng cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EĐóng cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            6978.4,
+            6995,
+            7011.6,
+            7028.3,
+            7045,
+            7061.7,
+            7078.3,
+            7094.9,
+            7111.6,
+            7128.3,
+            7145,
+            7161.7
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "label": "native-E-close-aimed-leaf",
+          "timeISO": "2026-11-30T10:20:39.141Z",
+          "save": {
+            "product": "ma-giau-lac",
+            "version": 1,
+            "state": {
+              "phase": "playing",
+              "completedLandmarks": [],
+              "clues": [],
+              "checkpoint": "gate",
+              "doors": {
+                "village-gate": {
+                  "open": false
+                },
+                "house-front": {
+                  "open": false
+                }
+              },
+              "ghost": {
+                "phase": "hidden",
+                "anchorId": null
+              },
+              "playTimeSeconds": 0,
+              "deathReason": null
+            }
+          },
+          "promptText": "\n      Cổng phên tre đầu xóm\n      EMở cửa\n    ",
+          "promptHidden": false,
+          "buttons": [
+            "EMở cửa",
+            "Tạm dừng"
+          ],
+          "activeElement": "CANVAS",
+          "pointerLocked": true,
+          "rafTimes": [
+            8178.3,
+            8194.9,
+            8211.6,
+            8228.3,
+            8244.9,
+            8261.6,
+            8278.3,
+            8295,
+            8311.6,
+            8328.3,
+            8344.9,
+            8361.6
+          ],
+          "webgl": {
+            "available": true,
+            "contextLost": false,
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "mouseAim": [
+        {
+          "step": 1,
+          "nativeMouseX": 620,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 2,
+          "nativeMouseX": 600,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 3,
+          "nativeMouseX": 580,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 4,
+          "nativeMouseX": 560,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 5,
+          "nativeMouseX": 540,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 6,
+          "nativeMouseX": 520,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 7,
+          "nativeMouseX": 500,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 8,
+          "nativeMouseX": 480,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 9,
+          "nativeMouseX": 460,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 10,
+          "nativeMouseX": 440,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 11,
+          "nativeMouseX": 420,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 12,
+          "nativeMouseX": 400,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 13,
+          "nativeMouseX": 380,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 14,
+          "nativeMouseX": 360,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 15,
+          "nativeMouseX": 340,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 16,
+          "nativeMouseX": 320,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 17,
+          "nativeMouseX": 300,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 18,
+          "nativeMouseX": 280,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 19,
+          "nativeMouseX": 260,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 20,
+          "nativeMouseX": 240,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 21,
+          "nativeMouseX": 220,
+          "closeButtonCount": 0
+        },
+        {
+          "step": 22,
+          "nativeMouseX": 200,
+          "closeButtonCount": 1
+        }
+      ],
+      "focusFrames": [
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        },
+        {
+          "connected": true,
+          "focused": true
+        }
+      ],
+      "aimAcquiredAtStep": 22,
+      "actualLeafTargetAcquired": true,
+      "requestCount": 24,
+      "externalRequestCount": 0
+    }
+  ],
+  "screenshots": false,
+  "trace": false,
+  "video": false,
+  "noAppInternals": true,
+  "noSaveWrites": true,
+  "noTeleport": true,
+  "endUTC": "2026-11-30T10:20:39.434Z",
+  "guardAfter": {
+    "timeUTC": "2026-11-30T10:20:39.434Z",
+    "fileCount": 37,
+    "mismatches": [],
+    "inventoryMatches": true,
+    "configMatches": true,
+    "manifestSHA256": "fda346afe5ba2bf0681985f556c55710f8db1a17e65bf2685bb06d363ecf63f0"
+  }
+}

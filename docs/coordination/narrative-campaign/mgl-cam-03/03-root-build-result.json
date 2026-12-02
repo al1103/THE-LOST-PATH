@@ -1,0 +1,17 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-11-30T11:29:56.647834+00:00",
+  "endUTC": "2026-11-30T11:29:59.203356+00:00",
+  "wallSeconds": 2.555707916035317,
+  "buildExit": 0,
+  "sourceStable": true,
+  "changedFrozenFiles": [],
+  "manifestSHA256": "67dfbc4b12dffa1232623a838d5edca0e67fc8c26947f3b5b608adece9ddb207",
+  "fileCount": 44,
+  "runtimeInventoryCount": 31
+}

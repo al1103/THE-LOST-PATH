@@ -1,0 +1,262 @@
+[
+  {
+    "id": "R01",
+    "description": "false before presentation and after menu/paused without presentation",
+    "status": "failed",
+    "startUTC": "2026-12-01T10:11:59.494Z",
+    "endUTC": "2026-12-01T10:11:59.971Z",
+    "wallSeconds": 0.477019583,
+    "values": [
+      {
+        "initial": {
+          "ready": false,
+          "methodExists": true,
+          "active": "BODY",
+          "skip": {
+            "connected": true,
+            "owned": true,
+            "hidden": false,
+            "disabled": false,
+            "tabIndex": 0,
+            "type": "button",
+            "name": "Bỏ qua",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "visible": false
+          },
+          "presentationHidden": true,
+          "counts": {
+            "start": 0,
+            "continue": 0,
+            "resume": 0,
+            "pause": 0,
+            "retry": 0,
+            "menu": 0,
+            "interact": 0,
+            "skip": 0,
+            "replay": 0,
+            "sink": 0,
+            "underlay": 0
+          },
+          "events": [],
+          "focusEvents": [],
+          "clicks": [],
+          "captureEvents": [],
+          "rootConnected": true
+        },
+        "menu": {
+          "values": [
+            false,
+            false
+          ],
+          "mutations": 0,
+          "focusEvents": 0,
+          "sameFocus": true,
+          "sameHTML": true,
+          "sameCounts": true,
+          "inspection": {
+            "ready": false,
+            "methodExists": true,
+            "active": "start",
+            "skip": {
+              "connected": true,
+              "owned": true,
+              "hidden": false,
+              "disabled": false,
+              "tabIndex": 0,
+              "type": "button",
+              "name": "Bỏ qua",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "visible": false
+            },
+            "presentationHidden": true,
+            "phase": "menu",
+            "counts": {
+              "start": 0,
+              "continue": 0,
+              "resume": 0,
+              "pause": 0,
+              "retry": 0,
+              "menu": 0,
+              "interact": 0,
+              "skip": 0,
+              "replay": 0,
+              "sink": 0,
+              "underlay": 0
+            },
+            "events": [],
+            "focusEvents": [
+              {
+                "target": "start",
+                "time": 121.40000003576279
+              }
+            ],
+            "clicks": [],
+            "captureEvents": [],
+            "rootConnected": true
+          }
+        },
+        "paused": {
+          "values": [
+            false,
+            false
+          ],
+          "mutations": 0,
+          "focusEvents": 0,
+          "sameFocus": true,
+          "sameHTML": true,
+          "sameCounts": true,
+          "inspection": {
+            "ready": false,
+            "methodExists": true,
+            "active": "resume",
+            "skip": {
+              "connected": true,
+              "owned": true,
+              "hidden": false,
+              "disabled": false,
+              "tabIndex": 0,
+              "type": "button",
+              "name": "Bỏ qua",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "visible": false
+            },
+            "presentationHidden": true,
+            "phase": "paused",
+            "counts": {
+              "start": 0,
+              "continue": 0,
+              "resume": 0,
+              "pause": 0,
+              "retry": 0,
+              "menu": 0,
+              "interact": 0,
+              "skip": 0,
+              "replay": 0,
+              "sink": 0,
+              "underlay": 0
+            },
+            "events": [],
+            "focusEvents": [
+              {
+                "target": "start",
+                "time": 121.40000003576279
+              },
+              {
+                "target": "resume",
+                "time": 124.40000003576279
+              }
+            ],
+            "clicks": [],
+            "captureEvents": [],
+            "rootConnected": true
+          }
+        }
+      },
+      {
+        "failureSnapshot": {
+          "ready": false,
+          "methodExists": true,
+          "active": "resume",
+          "skip": {
+            "connected": true,
+            "owned": true,
+            "hidden": false,
+            "disabled": false,
+            "tabIndex": 0,
+            "type": "button",
+            "name": "Bỏ qua",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "visible": false
+          },
+          "presentationHidden": true,
+          "phase": "paused",
+          "counts": {
+            "start": 0,
+            "continue": 0,
+            "resume": 0,
+            "pause": 0,
+            "retry": 0,
+            "menu": 0,
+            "interact": 0,
+            "skip": 0,
+            "replay": 0,
+            "sink": 0,
+            "underlay": 0
+          },
+          "events": [],
+          "focusEvents": [
+            {
+              "target": "start",
+              "time": 121.40000003576279
+            },
+            {
+              "target": "resume",
+              "time": 124.40000003576279
+            }
+          ],
+          "clicks": [],
+          "captureEvents": [],
+          "rootConnected": true
+        }
+      }
+    ],
+    "faults": [
+      {
+        "kind": "console.error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:5174/?token=bn_ak3pT5T88' failed: Error in connection establishment: net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS"
+      },
+      {
+        "kind": "console.error",
+        "text": "WebSocket connection to 'ws://127.0.0.1:5174/?token=bn_ak3pT5T88' failed: Error in connection establishment: net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS"
+      },
+      {
+        "kind": "console.error",
+        "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:5174/ <--[HTTP]--> 127.0.0.1:5174/ (server)\n  (browser) 127.0.0.1:5174/ <--[WebSocket (failing)]--> 127.0.0.1:5174/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.html#server-hmr ."
+      },
+      {
+        "kind": "console.error",
+        "text": "Failed to send error to Vite server: TypeError: Cannot read properties of undefined (reading 'send')\n    at Object.send (http://127.0.0.1:5174/@vite/client:260:7)\n    at Object.send (http://127.0.0.1:5174/@vite/client:982:16)\n    at Object.send (http://127.0.0.1:5174/@vite/client:119:21)\n    at Object.send (http://127.0.0.1:5174/@vite/client:199:30)\n    at sendError (http://127.0.0.1:5174/@vite/client:325:19)\n    at sendLog (http://127.0.0.1:5174/@vite/client:353:11)"
+      }
+    ],
+    "requests": [
+      "http://127.0.0.1:5174/__mgl_ui_component_qa01__.html",
+      "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts",
+      "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css?t=1796118795816",
+      "http://127.0.0.1:5174/@vite/client",
+      "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs"
+    ],
+    "error": {
+      "name": "AssertionError",
+      "message": "Component runtime/network faults\n+ actual - expected\n\n+ [\n+   {\n+     kind: 'console.error',\n+     text: \"WebSocket connection to 'ws://127.0.0.1:5174/?token=bn_ak3pT5T88' failed: Error in connection establishment: net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS\"\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Component runtime/network faults\n+ actual - expected\n\n+ [\n+   {\n+     kind: 'console.error',\n+     text: \"WebSocket connection to 'ws://127.0.0.1:5174/?token=bn_ak3pT5T88' failed: Error in connection establishment: net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS\"\n+   }\n+ ]\n- []\n\n    at file:///private/tmp/mgl-opening-ui-component-qa01.mjs:107:264\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)"
+    }
+  }
+]

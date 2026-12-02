@@ -1,0 +1,84 @@
+[
+  {
+    "label": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-11-30T10:48:17.978847+00:00",
+    "attempt": 1,
+    "exitCode": 0,
+    "endUTC": "2026-11-30T10:48:21.428146+00:00",
+    "wallSeconds": 3.4494432079955004
+  },
+  {
+    "label": "unit-tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-11-30T10:48:21.620813+00:00",
+    "attempt": 1,
+    "exitCode": 0,
+    "endUTC": "2026-11-30T10:48:40.262606+00:00",
+    "wallSeconds": 18.6724496249808
+  },
+  {
+    "label": "ui-checker",
+    "command": [
+      "node",
+      "src/ma-giau-lac/ui/check-ui.mjs"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-11-30T10:48:40.304359+00:00",
+    "attempt": 1,
+    "exitCode": 0,
+    "endUTC": "2026-11-30T10:48:40.655566+00:00",
+    "wallSeconds": 0.3512078750063665
+  },
+  {
+    "label": "strict-actual-test-typecheck",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--ignoreConfig",
+      "--noEmit",
+      "--strict",
+      "--target",
+      "ES2022",
+      "--module",
+      "ESNext",
+      "--moduleResolution",
+      "Bundler",
+      "--lib",
+      "DOM,ES2022",
+      "--skipLibCheck",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/native-door-aim.ts"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-11-30T10:48:40.656341+00:00",
+    "attempt": 1,
+    "exitCode": 0,
+    "endUTC": "2026-11-30T10:48:42.173217+00:00",
+    "wallSeconds": 1.5169590840232559
+  },
+  {
+    "label": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-11-30T10:48:42.174316+00:00",
+    "attempt": 1,
+    "exitCode": 0,
+    "endUTC": "2026-11-30T10:48:42.207414+00:00",
+    "wallSeconds": 0.0332319590379484
+  }
+]

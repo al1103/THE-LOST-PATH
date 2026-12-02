@@ -1,0 +1,14 @@
+{
+  "status": "OUTLINE_ONLY; WAIT_ROOT_CPU_RELEASE",
+  "outline": "/tmp/mgl04e3-outline.md",
+  "outlineSha256": "8a77696893246f0461b265eb5c5460c143b86c4af35e479c97e75cee1165a600",
+  "bytes": 14517,
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceHashes": {
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "docs/coordination/SOURCE-AUTHORITY-ISOLATED.json": "28d4ad71f4969861d9376f3323a6ebbd038b57ed8af88ed887beaee901bc9783"
+  },
+  "searchRun": false,
+  "candidate": null
+}

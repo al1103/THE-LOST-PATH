@@ -1,0 +1,6 @@
+{
+  "proposalV1SHA256": "06cd3a29b80bdc2ef4c363a8cd3a879e86325fa0435be5be0e4bd06d27b674f1",
+  "addendumV2SHA256": "52db9d40c762ab156895e242a8e7caf943ea89e034386c61a36d89d419e99cab",
+  "promptSHA256": "d58cb077642ea9a1d8943d8aeb63cc85b4c1ccbc1fc57265389018e10cb6d74d",
+  "scope": "B02-CORE only new opening.ts/.test.ts; no integration"
+}

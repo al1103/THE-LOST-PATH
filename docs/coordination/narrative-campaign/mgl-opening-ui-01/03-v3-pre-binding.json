@@ -1,0 +1,6 @@
+{
+  "clarificationsSHA256": "7bb1a118eb250eca931c198982015540337f234dfeb4d58acdc332d1c0dc2afd",
+  "v2SHA256": "7c9a65a09743af983d77e6a3bf70ed0dd7e5945c96da02b6530705d4a1e1c5c5",
+  "promptSHA256": "577c01fd980781d1bd87774dc448fa74126b2f5ce24e71b861066a926905e2b2",
+  "scope": "B UI/mask only, same five files; A types unchanged PASS"
+}

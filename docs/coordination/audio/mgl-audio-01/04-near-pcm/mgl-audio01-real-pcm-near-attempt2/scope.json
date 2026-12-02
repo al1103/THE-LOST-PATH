@@ -1,0 +1,6 @@
+{
+  "reason": "Prior near recipe completed44100,48000 timed out after first dynamic HRTF panner at2s. Production fault not concluded.",
+  "change": "Only incomplete48000 recipe, real public interact cue at0 before Offline rendering to initialize positional graph; no DSP graph/gain/source edit. Variant sequence now includes warmup; first-dynamic-panner limitation remains explicitly open.",
+  "source": "Freeze7 unchanged",
+  "completed44100NotRepeated": true
+}

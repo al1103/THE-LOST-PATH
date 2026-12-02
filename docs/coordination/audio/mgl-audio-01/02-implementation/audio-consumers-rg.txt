@@ -1,0 +1,31 @@
+src/ma-giau-lac/main.ts:5:import { createAudio } from './audio';
+src/ma-giau-lac/main.ts:6:import type { DoorId, GameAudio, GameSettings, GameUI, InteractionAction, InteractionTarget, RunState, UISnapshot } from './contracts';
+src/ma-giau-lac/main.ts:183:  const audio: GameAudio = createAudio();
+src/ma-giau-lac/main.ts:250:    const audioStarted = audio.start();
+src/ma-giau-lac/main.ts:253:        audio.setPaused(false);
+src/ma-giau-lac/main.ts:254:        audio.cue('engine-stall', world.spawn.position);
+src/ma-giau-lac/main.ts:257:      audio.setPaused(false);
+src/ma-giau-lac/main.ts:258:      audio.cue('engine-stall', world.spawn.position);
+src/ma-giau-lac/main.ts:280:    onResume() { if (state.phase === 'paused') { state.phase = 'playing'; player.clear(); canvas.focus({ preventScroll: true }); audio.setPaused(false); } },
+src/ma-giau-lac/main.ts:281:    onPause() { if (isPlaying()) { state.phase = 'paused'; releaseInput(); audio.setPaused(true); save(); } },
+src/ma-giau-lac/main.ts:289:        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+src/ma-giau-lac/main.ts:293:        audio.cue('map-found', promptTarget.position.toArray() as [number, number, number]);
+src/ma-giau-lac/main.ts:297:        audio.cue('interact', promptTarget.position.toArray() as [number, number, number]);
+src/ma-giau-lac/main.ts:308:      audio.setPaused(true);
+src/ma-giau-lac/main.ts:341:      audio.cue('torch-toggle');
+src/ma-giau-lac/main.ts:377:  audio.setVolume(settings.volume, settings.muted);
+src/ma-giau-lac/main.ts:408:          audio.cue('footstep', player.pose().position);
+src/ma-giau-lac/main.ts:432:    audio.setPaused(['menu', 'paused', 'dead', 'ending'].includes(state.phase));
+src/ma-giau-lac/main.ts:469:      audio.dispose();
+src/ma-giau-lac/audio/audio.test.ts:2:import type { AudioCueId, GameAudio } from '../contracts';
+src/ma-giau-lac/audio/audio.test.ts:3:import { createAudio } from './index';
+src/ma-giau-lac/audio/audio.test.ts:195:const sounds: GameAudio[] = [];
+src/ma-giau-lac/audio/audio.test.ts:196:function audio(): GameAudio { const sound = createAudio(); sounds.push(sound); return sound; }
+src/ma-giau-lac/audio/audio.test.ts:227:function play(sound: GameAudio, ctx: FakeContext, id: AudioCueId, position?: [number, number, number]): FakeSource | undefined {
+src/ma-giau-lac/audio/audio.test.ts:271:    sound.cue('foreign-cue' as AudioCueId);
+src/ma-giau-lac/contracts.ts:170:export type AudioCueId = 'engine-stall' | 'night-ambience' | 'footstep' | 'interact' | 'torch-toggle' | 'map-found';
+src/ma-giau-lac/contracts.ts:172:export interface GameAudio {
+src/ma-giau-lac/contracts.ts:174:  cue(id: AudioCueId, position?: [number, number, number]): void;
+src/ma-giau-lac/audio/index.ts:1:import type { AudioCueId, GameAudio } from '../contracts';
+src/ma-giau-lac/audio/index.ts:3:type CueId = Exclude<AudioCueId, 'night-ambience' | 'engine-stall'>;
+src/ma-giau-lac/audio/index.ts:195:export function createAudio(): GameAudio {

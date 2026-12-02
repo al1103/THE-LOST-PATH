@@ -1,0 +1,54 @@
+{
+  "beforeSHA256": "fc543ed9ddb333fe1b3ff6ee55959ee470808b9b83305a0d5bcc72f937ce6e1f",
+  "afterSHA256": "8e00d8ee5fa4f313c44b100f7d2b9a0bf6e58b089b9c108455905f476750670b",
+  "beforeSize": 8588,
+  "afterSize": 9425,
+  "textTypes": 3,
+  "cueIds": [
+    "cs-text-01-opening-a",
+    "cs-text-01-opening-b",
+    "cs-text-01-a",
+    "cs-text-04-a",
+    "cs-text-06-a",
+    "cs-text-06-b",
+    "cs-text-06-c",
+    "cs-text-08-a"
+  ],
+  "optionalMembers": [
+    [
+      "UISnapshot",
+      "presentation?: Readonly<{ sessionId: string; subtitle?: Readonly<{ cueId: string; text: string }>; caption?: Readonly<{ cueId: string; text: string }> }>;"
+    ],
+    [
+      "UISnapshot",
+      "canReplayOpening?: boolean;"
+    ],
+    [
+      "UICallbacks",
+      "onSkipPresentation?(): void;"
+    ],
+    [
+      "UICallbacks",
+      "onReplayOpening?(): void;"
+    ],
+    [
+      "GameUI",
+      "isPresentationReady?(): boolean;"
+    ],
+    [
+      "FlashlightRig",
+      "setViewmodelHidden?(hidden: boolean): void;"
+    ]
+  ],
+  "reverseAdditionsRecoveredBase": true,
+  "consumerBefore": [
+    30,
+    12
+  ],
+  "consumerAfter": [
+    41,
+    12
+  ],
+  "rawGitNoIndexExitCode": 1,
+  "rawGitNoIndexExitMeaning": "expected differences, not a check failure"
+}

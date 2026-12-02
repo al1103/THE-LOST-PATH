@@ -1,0 +1,9 @@
+{
+  "/tmp/mgl-cs-data01-proposal-v4.md": "00c0d2b968e3f9f938f69ddc57ab90cd234ec973de2cae438fcc51a738a50b7a",
+  "docs/coordination/narrative-campaign/mgl-cs-data-01/03-v4-technical-pre-review.md": "58e02610525b23c9433c5535365f369b59978593542908de5506adba4650fca0",
+  "docs/coordination/narrative-campaign/mgl-cs-data-01/03-v4-technical-pre-result.json": "23a04397cb138f972b497b074653d09579322f3ef67223f5ac45958b47ffb4c8",
+  "docs/coordination/narrative-campaign/mgl-cs-data-01/04-implementation-clarifications.md": "64eaa9f112e32416f080309addc25b30dcd115de93ed9fbb032007c6cf1a15f9",
+  "src/ma-giau-lac/contracts.ts": "8e00d8ee5fa4f313c44b100f7d2b9a0bf6e58b089b9c108455905f476750670b",
+  "src/ma-giau-lac/core/campaign-progress.ts": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+  "src/ma-giau-lac/core/campaign-intros.ts": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5"
+}

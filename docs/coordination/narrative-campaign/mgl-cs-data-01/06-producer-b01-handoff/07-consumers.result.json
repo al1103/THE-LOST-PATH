@@ -1,0 +1,13 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "CutsceneTextCueId|CutsceneTextCue|CutsceneTextBoard|getUnlockedCutsceneText|cs-text-01-opening-a|cs-text-01-opening-b",
+    "src/ma-giau-lac",
+    "tests"
+  ],
+  "startUTC": "2026-12-01T09:49:01.520977+00:00",
+  "endUTC": "2026-12-01T09:49:01.536419+00:00",
+  "wallSeconds": 0.015463749994523823,
+  "exitCode": 0
+}

@@ -1,0 +1,188 @@
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts:39:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts:51:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/ui.spec.ts:69:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:9:  Object.freeze(state.doors['village-gate']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:10:  Object.freeze(state.doors['house-front']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:21:  expect(next.doors['village-gate']).not.toBe(previous.doors['village-gate']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:22:  expect(next.doors['house-front']).not.toBe(previous.doors['house-front']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:76:    state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:117:    result.state.doors['village-gate'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/progression.test.ts:118:    result.state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.ts:20:export interface DoorRuntime {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.ts:31:export function createDoor(spec: DoorSpec): DoorRuntime {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.ts:59:  panel.name = spec.id === 'house-front' ? 'house-front-door-leaf' : `${spec.id}-door-leaf`;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:3:import { createDoor } from './doors';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:10:  const door = createDoor({
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:12:    id: 'house-front',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:28:function settle(door: ReturnType<typeof createDoor>, open: boolean, peeking: boolean) {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:38:        { name: 'village-gate-left', target: 'village-gate', sign: 1 },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:39:        { name: 'village-gate-right', target: 'village-gate', sign: -1 },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:40:        { name: 'house-front', target: 'house-front', sign: -1 },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:42:      const panels = specs.map(spec => world.scene.getObjectByName(spec.name === 'house-front' ? 'house-front-door-leaf' : `${spec.name}-door-leaf`)!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:44:      const colliders = panels.map(panel => world.colliders.find(collider => collider.equals(new THREE.Box3().setFromObject(panel)))!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:45:      const colliderRefs = [...world.colliders];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:46:      const occluderRefs = [...world.occluders];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:48:      for (const id of ['village-gate', 'house-front'] as const) {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:51:            'village-gate': { open: id === 'village-gate' && degrees === 90 },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:52:            'house-front': { open: id === 'house-front' && degrees === 90 },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:57:            world.update(dt, { state, peekingDoorId: degrees === 18 ? id : null, time: 0 });
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:64:            expect(world.occluders.filter(object => object === panels[index])).toHaveLength(1);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:66:          expect(world.colliders).toHaveLength(colliderRefs.length);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:67:          expect(world.occluders).toHaveLength(occluderRefs.length);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:68:          colliderRefs.forEach((collider, index) => expect(world.colliders[index]).toBe(collider));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:69:          occluderRefs.forEach((occluder, index) => expect(world.occluders[index]).toBe(occluder));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/doors.test.ts:70:          if (id === 'village-gate') {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.ts:29:  if (intent.id !== 'village-gate' && intent.id !== 'house-front') return undefined;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts:22:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts:27:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts:29:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/doors.spec.ts:37:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/contracts.ts:35:export type DoorId = 'village-gate' | 'house-front';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/contracts.ts:85:  peekingDoorId?: DoorId | null;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/first-slice.spec.ts:52:  await expect.poll(async () => (await readEarnedSave(page))?.state?.doors?.['village-gate']?.open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/first-slice.spec.ts:63:  expect((await readEarnedSave(page)).state.doors['village-gate'].open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.ts:18:const DOOR_IDS: DoorId[] = ['village-gate', 'house-front'];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.ts:24:    'village-gate': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.ts:25:    'house-front': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.ts:48:      'village-gate': { ...state.doors['village-gate'] },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.ts:49:      'house-front': { ...state.doors['house-front'] },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:3:import { createDoor, type DoorRuntime } from './doors';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:44:  const doorRuntimes: Partial<Record<DoorId, DoorRuntime>> = {};
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:394:  gate.name = 'weathered-bamboo-village-gate';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:463:  gateDoors.name = 'village-gate-hinged-panels';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:468:    createDoor({
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:470:      id: 'village-gate-left',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:482:    createDoor({
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:484:      id: 'village-gate-right',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:497:  doorRuntimes['village-gate'] = {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:516:  addDoorTarget('village-gate', 'Cổng phên tre đầu xóm', gateDoors, new THREE.Vector3(0, 1, -1.35), 2.45);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:678:  box('house-front-wall-left', [frontWallSpan, wallHeight, 0.22], [-frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:679:  box('house-front-wall-right', [frontWallSpan, wallHeight, 0.22], [frontWallCenterX, wallHeight / 2 + 0.12, houseFrontZ], concreteWall, house, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:711:  porch.name = 'house-front-porch';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:862:    box(`house-front-structural-post-${side}`, [0.22, wallHeight + 0.08, 0.22], [side * (wallWidth / 2 - 0.16), wallHeight / 2 + 0.12, houseFrontZ + 0.06], concretePillar, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:865:  box('house-front-structural-beam', [wallWidth - 0.08, 0.18, 0.2], [0, wallHeight + 0.14, houseFrontZ + 0.05], concreteDark, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:866:  box('house-front-door-frame-left', [0.09, doorHeight, 0.18], [-doorWidth / 2 - 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:867:  box('house-front-door-frame-right', [0.09, doorHeight, 0.18], [doorWidth / 2 + 0.045, doorHeight / 2 + 0.12, houseFrontZ + 0.06], wood, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:868:  box('house-front-door-frame-header', [doorWidth + 0.22, 0.11, 0.2], [0, doorHeight + 0.17, houseFrontZ + 0.06], wood, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:869:  box('house-front-door-threshold', [doorWidth + 0.14, 0.12, 0.22], [0, 0.18, houseFrontZ + 0.06], wood, house);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:891:  const frontDoor = createDoor({
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:893:    id: 'house-front',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:905:  doorRuntimes['house-front'] = frontDoor;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:919:    'house-front',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:1235:    for (const id of ['village-gate', 'house-front'] as const) {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:1236:      const runtime = doorRuntimes[id];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:1238:      runtime.update(Boolean(context?.state?.doors?.[id]?.open), context?.peekingDoorId === id, _dt);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/index.ts:1264:      for (const door of Object.values(doorRuntimes)) door?.dispose();
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:37:  return id === 'village-gate' || id === 'house-front';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:203:  let peekingDoorId: DoorId | null = null;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:211:    peekingDoorId = null;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:225:      occluders: world.occluders,
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:229:    else peekingDoorId = peekIntent!.id;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:260:    world.update(0, { state, time, peekingDoorId });
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:400:    world.update(isPlaying() ? dt : 0, { state, time, peekingDoorId });
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:403:      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/main.ts:421:      occluders: world.occluders,
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:87:    state.doors['village-gate'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:88:    state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:99:    expect(retry.doors['village-gate'].open).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:100:    expect(retry.doors['house-front'].open).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:103:    expect(state.doors['village-gate'].open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:104:    expect(state.doors['house-front'].open).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:160:    expect(parseRunSave(JSON.stringify({ ...save, state: { ...save.state, doors: { 'village-gate': { open: false } } } }))).toBeNull();
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:169:    save.state.doors['village-gate'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:170:    save.state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:184:      state.doors['village-gate'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:185:      state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:190:      Object.freeze(state.doors['village-gate']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:191:      Object.freeze(state.doors['house-front']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:200:        doors: { 'village-gate': { open: false }, 'house-front': { open: false } },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:208:      expect(retry.doors['village-gate']).not.toBe(state.doors['village-gate']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/state.test.ts:209:      expect(retry.doors['house-front']).not.toBe(state.doors['house-front']);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/navigation.ts:30:      !this.world.colliders.some(box => box.max.y > feet + .12 && box.min.y < feet + 1.65 && x > box.min.x - .45 && x < box.max.x + .45 && z > box.min.z - .45 && z < box.max.z + .45);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/navigation.ts:78:      if (this.world.colliders.some(box => { const hit = ray.intersectBox(box, new THREE.Vector3()); return box.max.y > feet + .15 && !!hit && hit.distanceTo(eye) < distance - .55; })) continue;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:4:import { createDoor } from '../world/doors';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:9:function fixture(id: DoorId = 'house-front') {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:16:  const door = createDoor({ parent, id, position: [0, 0, 0], width: 1.2, height: 2.4, thickness: 0.07,
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:29:  it.each(['village-gate', 'house-front'] as const)('keeps only the acquired %s target', id => {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:55:        if (kind === 'open') f.state.doors['house-front'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:59:        if (kind === 'changed-id') f.target.id = 'village-gate';
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:74:        expect(f.state.doors['house-front'].open).toBe(kind === 'open');
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:120:    const f = fixture('village-gate');
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:121:    const other = createDoor({ parent: f.door.group, id: 'far-leaf', position: [8, 0, 0], width: 1.2, height: 2.4, thickness: 0.07,
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:140:      Object.freeze(f.state.doors['house-front']); Object.freeze(f.state.doors); Object.freeze(f.state);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:156:      const target = world.targets.find(item => item.id === 'village-gate')!;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:157:      const intent: PeekIntent = { id: 'village-gate', target, object: target.object };
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:162:      const context: PeekContext = { state, qHeld: true, eye: camera.position, targets: world.targets, occluders: world.occluders, scene: world.scene };
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:163:      const left = world.scene.getObjectByName('door-village-gate-left')!;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:167:      for (let frame = 0; frame < 13; frame++) world.update(0.22 / 13, { state, time: 0, peekingDoorId: 'village-gate' });
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:173:      state.doors['village-gate'].open = true;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/core/door-input.test.ts:176:      world.update(0.05, { state, time: 0, peekingDoorId: null });
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:14:      expect(world.colliders.some(collider => collider.intersectsBox(passage))).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:15:      expect(world.colliders.length).toBeGreaterThan(0);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:51:      const gate = world.targets.find(target => target.id === 'village-gate')!;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:59:      for (let i = 0; i < 50; i++) advancePlayer(player, 0.05, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:68:      for (let i = 0; i < 60; i++) advancePlayer(solid, 0.05, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:100:        'house-front-porch',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:106:        'house-front-door-frame-left',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:107:        'house-front-door-frame-right',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:108:        'house-front-door-leaf',
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:116:      const wall = named.get('house-front-wall-left') as THREE.Mesh;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:123:      const porch = named.get('house-front-porch')!.getWorldPosition(new THREE.Vector3());
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:138:      const wall = named.get('house-front-wall-left')!;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:169:      const front = boundsInHouse(named('house-front-wall-left'));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:176:        const hits = new THREE.Raycaster(origin, direction, 0, 2).intersectObjects(world.occluders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:198:        expect(world.colliders.some(collider => collider.equals(slabWorld))).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:236:      const openDoors = { phase: 'playing', doors: { 'village-gate': { open: true }, 'house-front': { open: true } } } as never;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:238:      const openLeaf = boundsInHouse(named('house-front-door-leaf'));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:239:      const rightFrame = boundsInHouse(named('house-front-door-frame-right'));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:357:        expect(wall.material).toBe((named('house-front-wall-left') as THREE.Mesh).material);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:361:          expect(world.colliders.some(collider => collider.min.distanceTo(box.min) + collider.max.distanceTo(box.max) < 0.00001)).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:362:          expect(world.occluders).toContain(solid);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:394:        for (let frame = 0; frame < 45; frame++) advancePlayer(player, 0.05, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:432:      const daub = named.get('house-front-wall-left') as THREE.Mesh;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:450:      const gate = world.targets.find(target => target.id === 'village-gate')!;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:451:      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:458:        advancePlayer(player, elapsed, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:487:      const leaves = ['left', 'right'].map(side => world.scene.getObjectByName(`village-gate-${side}-door-leaf`)!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:488:      const pivots = ['left', 'right'].map(side => world.scene.getObjectByName(`door-village-gate-${side}`)!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:489:      const colliders = leaves.map(leaf => world.colliders.find(collider => collider.equals(new THREE.Box3().setFromObject(leaf)))!);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:490:      const colliderRefs = [...world.colliders];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:491:      const occluderRefs = [...world.occluders];
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:497:          'village-gate': { open: degrees === 90 }, 'house-front': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:500:          state, peekingDoorId: degrees === 18 ? 'village-gate' : null, time: frame / 60,
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:502:        expect(world.colliders).toHaveLength(colliderRefs.length);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:503:        expect(world.occluders).toHaveLength(occluderRefs.length);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:504:        colliderRefs.forEach((collider, index) => expect(world.colliders[index]).toBe(collider));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:505:        occluderRefs.forEach((occluder, index) => expect(world.occluders[index]).toBe(occluder));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:512:          expect(world.occluders.filter(object => object === leaf)).toHaveLength(1);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:526:        for (let frame = 0; frame < 80; frame++) advancePlayer(player, 0.05, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:538:      const gate = world.targets.find(item => item.id === 'village-gate');
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:539:      const front = world.targets.find(item => item.id === 'house-front');
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:546:        'village-gate': { open: false }, 'house-front': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:549:      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeCloseTo(0, 3);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:551:      expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:554:        'village-gate': { open: true }, 'house-front': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:557:      expect(world.scene.getObjectByName('door-village-gate-left')!.rotation.y).toBeGreaterThan(1.2);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:559:      expect(world.colliders.some(collider => collider.intersectsBox(doorway))).toBe(false);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:569:        'village-gate': { open: false }, 'house-front': { open: false },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:576:      for (let i = 0; i < 60; i++) advancePlayer(blockedPlayer, 1 / 20, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:580:        'village-gate': { open: true }, 'house-front': { open: true },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:587:      for (let i = 0; i < 80; i++) advancePlayer(gatePlayer, 1 / 20, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:593:      for (let i = 0; i < 90; i++) advancePlayer(housePlayer, 1 / 20, world.colliders, true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:621:      expect(named.get('house-front-door-frame-left')).toBeDefined();
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:630:      expect(world.colliders.length).toBeGreaterThanOrEqual(8);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:631:      for (const collider of world.colliders) {
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:636:      expect(world.occluders.length).toBeGreaterThanOrEqual(8);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:637:      expect(world.occluders.every(object => object instanceof THREE.Mesh)).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:639:      const wall = world.occluders.find(object => object.name === 'house-back-wall');
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:673:        { name: 'house-front-turn', box: box([-0.45, 0.2, -3.85], [4.25, 2.1, -2.95]), frame: new THREE.Matrix4() },
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:730:        expect(world.colliders.some(collider => collider.min.distanceTo(bounds.min) + collider.max.distanceTo(bounds.max) < 0.00001)).toBe(true);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:757:        expect(world.occluders).not.toContain(flame);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:870:    const before = world.colliders.map(collider => collider.clone());
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:872:    expect(world.colliders).toHaveLength(before.length);
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/src/ma-giau-lac/world/world.test.ts:873:    expect(world.colliders.map(collider => [collider.min.toArray(), collider.max.toArray()])).toEqual(
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/world.spec.ts:28:        if (world.colliders.some(box => box.max.y > .12 && box.min.y < 1.65 && eye.x > box.min.x - .32 && eye.x < box.max.x + .32 && eye.z > box.min.z - .32 && eye.z < box.max.z + .32)) continue;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/world.spec.ts:30:        if (!world.colliders.some(box => { const hit = ray.intersectBox(box, new THREE.Vector3()); return box.max.y > .15 && !!hit && hit.distanceTo(eye) < distance - .55; })) approaches++;
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/world.spec.ts:32:      const enclosing = world.colliders.filter(box => box.containsPoint(p)).map(box => ({ min: box.min.toArray(), max: box.max.toArray() }));
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/physical.spec.ts:57:    const closed = world.colliders.map(box => box.clone());
+/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/v2/physical.spec.ts:61:    expect(world.colliders.length, 'Low water must remove the basement barrier').toBeLessThan(closed.length);

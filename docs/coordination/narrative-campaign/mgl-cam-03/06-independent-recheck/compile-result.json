@@ -1,0 +1,32 @@
+{
+  "method": "Fresh current source: Node native stripTypeScriptTypes removes erasable types only; relative from imports receive .mjs extension for native resolution; no product logic rewritten. No previous compiled module imported.",
+  "node": "v26.13.1",
+  "emissionOnly": true,
+  "files": {
+    "src/ma-giau-lac/contracts.ts": {
+      "sourceSHA256": "fc543ed9ddb333fe1b3ff6ee55959ee470808b9b83305a0d5bcc72f937ce6e1f",
+      "moduleSHA256": "91c002e83cac10b3017648d39405cd742031dff88e465c7f89fd9a26f76deefe",
+      "module": "/tmp/mgl-cam03b-data08-recheck/native-modules/contracts.mjs"
+    },
+    "src/ma-giau-lac/core/state.ts": {
+      "sourceSHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+      "moduleSHA256": "cde0bcdd070bc239176718ff435b6ccd5c8526cf19c66f878f64b0b70e6b4a64",
+      "module": "/tmp/mgl-cam03b-data08-recheck/native-modules/core/state.mjs"
+    },
+    "src/ma-giau-lac/core/campaign-progress.ts": {
+      "sourceSHA256": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+      "moduleSHA256": "3003d5868e90450c78049cc5e285bcb3c7ccab81188dfa4685a61743f285b931",
+      "module": "/tmp/mgl-cam03b-data08-recheck/native-modules/core/campaign-progress.mjs"
+    },
+    "src/ma-giau-lac/core/campaign-save.ts": {
+      "sourceSHA256": "e5397d2f22690a8b96be30061ec903c82bd82325ff1f52e49d3abe61b06c3d7b",
+      "moduleSHA256": "bf5a063a4bd94db21fe4736e9c9c47e63ae839274dc4e750e8a36caff05551fc",
+      "module": "/tmp/mgl-cam03b-data08-recheck/native-modules/core/campaign-save.mjs"
+    },
+    "src/ma-giau-lac/core/campaign-intros.ts": {
+      "sourceSHA256": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+      "moduleSHA256": "6034d758e60ee8bf7ebd38efce54e7e5d8d900a540da5e5bbaf8e6dae65912ae",
+      "module": "/tmp/mgl-cam03b-data08-recheck/native-modules/core/campaign-intros.mjs"
+    }
+  }
+}

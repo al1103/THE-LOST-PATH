@@ -1,0 +1,29 @@
+{
+  "baseline": "docs/coordination/narrative-campaign/mgl-opening-ui-01/source-b01-handoff-manifest.json",
+  "sha256": "d829cdf21549d68b60d3b193085fb30fdda83e9b568442f57bd911e9e4a97d3c",
+  "existingMetadataMatches": 46,
+  "inventory": 33,
+  "authority": "LIMITED_THAW_OPENING_UI_B04",
+  "ownExisting": {
+    "src/ma-giau-lac/ui/index.ts": {
+      "sha256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+      "mtime_ns": 1796032411749205947,
+      "size": 10119
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "sha256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+      "mtime_ns": 1796032411749310029,
+      "size": 10024
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "sha256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+      "mtime_ns": 1796032411749103907,
+      "size": 2796
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+      "mtime_ns": 1796032411748856826,
+      "size": 18601
+    }
+  }
+}

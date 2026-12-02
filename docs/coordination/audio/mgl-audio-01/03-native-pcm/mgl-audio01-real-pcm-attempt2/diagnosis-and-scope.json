@@ -1,0 +1,5 @@
+{
+  "reason": "Attempt1 controls suspended; preserve completed44100bed and rerun only incomplete/remaining recipes",
+  "delta": "Proxy lifecycle adapter leaves native OfflineAudioContext.state untouched; trace suspend/resume;45s per-recipe bound; actual signal graph/module unchanged",
+  "noProductionWrite": true
+}

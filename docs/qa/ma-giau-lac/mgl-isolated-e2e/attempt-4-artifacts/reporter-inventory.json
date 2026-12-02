@@ -1,0 +1,11 @@
+{
+  "copiedFrom": "/tmp/mgl-isolated-qa-attempt4",
+  "files": [
+    ".last-run.json"
+  ],
+  "lastRun": {
+    "status": "passed",
+    "failedTests": []
+  },
+  "screenshotsTraceVideoAbsent": true
+}

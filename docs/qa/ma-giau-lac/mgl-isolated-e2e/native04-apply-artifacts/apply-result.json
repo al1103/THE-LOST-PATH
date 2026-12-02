@@ -1,0 +1,30 @@
+{
+  "startUTC": "2026-11-30T10:48:17.868267+00:00",
+  "endUTC": "2026-11-30T10:48:17.939815+00:00",
+  "applyExitCode": 0,
+  "checkExitCode": 0,
+  "files": {
+    "tests/e2e/ma-giau-lac/doors.spec.ts": {
+      "expectedSHA256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "actualSHA256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "mtimeNS": 1796035697896885092,
+      "byteExactCandidate": true
+    },
+    "tests/e2e/ma-giau-lac/ui.spec.ts": {
+      "expectedSHA256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "actualSHA256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "mtimeNS": 1796035697897151756,
+      "byteExactCandidate": true
+    },
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": {
+      "expectedSHA256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+      "actualSHA256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+      "mtimeNS": 1796035697897450002,
+      "byteExactCandidate": true
+    }
+  },
+  "untouchedFrozenCount": 35,
+  "untouchedFrozenSHAAndMtimeStable": true,
+  "runtimeInventoryStable": true,
+  "configStable": true
+}

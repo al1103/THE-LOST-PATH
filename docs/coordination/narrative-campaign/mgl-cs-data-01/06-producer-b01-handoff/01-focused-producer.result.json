@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/content/cutscene-text.test.ts"
+  ],
+  "startUTC": "2026-12-01T09:46:15.776758+00:00",
+  "endUTC": "2026-12-01T09:46:16.378997+00:00",
+  "wallSeconds": 0.6027279170230031,
+  "exitCode": 0
+}

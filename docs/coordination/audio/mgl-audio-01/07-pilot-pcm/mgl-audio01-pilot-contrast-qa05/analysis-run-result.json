@@ -1,0 +1,9 @@
+{
+  "command": "python3 /tmp/mgl-audio01-pilot-contrast-qa05/reduce-pilot-existing.py",
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-01T09:43:36.223139+00:00",
+  "endUTC": "2026-12-01T09:43:36.546574+00:00",
+  "wallSeconds": 0.323308167,
+  "exitCode": 0,
+  "scope": "numerical existing-PCM reduction only; no render/browser/source execution/tests/playback"
+}

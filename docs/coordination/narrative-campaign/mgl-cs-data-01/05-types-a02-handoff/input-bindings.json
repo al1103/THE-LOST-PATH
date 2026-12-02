@@ -1,0 +1,34 @@
+{
+  "authoritySHA256": "84e35ef49f5c4b715870b99373833ade3bdda200087280fd973e3da97592e480",
+  "leasesSHA256": "73d6bac6fb682eb7413fa29942f5931eb2ae710a1327c314a67aff93a4736686",
+  "producerV4SHA256": "00c0d2b968e3f9f938f69ddc57ab90cd234ec973de2cae438fcc51a738a50b7a",
+  "uiV2SHA256": "7c9a65a09743af983d77e6a3bf70ed0dd7e5945c96da02b6530705d4a1e1c5c5",
+  "typesExact": "export type CutsceneTextCueId =\n  | 'cs-text-01-opening-a'\n  | 'cs-text-01-opening-b'\n  | 'cs-text-01-a'\n  | 'cs-text-04-a'\n  | 'cs-text-06-a'\n  | 'cs-text-06-b'\n  | 'cs-text-06-c'\n  | 'cs-text-08-a';\n\nexport interface CutsceneTextCue {\n  readonly id: CutsceneTextCueId;\n  readonly speaker: 'an-thought' | 'adult-memory';\n  readonly voiceText: string;\n  readonly subtitleText: string;\n}\n\nexport interface CutsceneTextBoard {\n  readonly introId: CampaignIntroId;\n  readonly cues: readonly CutsceneTextCue[];\n}",
+  "optionalMembersExact": [
+    [
+      "UISnapshot",
+      "presentation?: Readonly<{ sessionId: string; subtitle?: Readonly<{ cueId: string; text: string }>; caption?: Readonly<{ cueId: string; text: string }> }>;"
+    ],
+    [
+      "UISnapshot",
+      "canReplayOpening?: boolean;"
+    ],
+    [
+      "UICallbacks",
+      "onSkipPresentation?(): void;"
+    ],
+    [
+      "UICallbacks",
+      "onReplayOpening?(): void;"
+    ],
+    [
+      "GameUI",
+      "isPresentationReady?(): boolean;"
+    ],
+    [
+      "FlashlightRig",
+      "setViewmodelHidden?(hidden: boolean): void;"
+    ]
+  ],
+  "authorizedWrite": "src/ma-giau-lac/contracts.ts"
+}

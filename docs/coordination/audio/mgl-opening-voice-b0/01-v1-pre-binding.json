@@ -1,0 +1,5 @@
+{
+  "proposalSHA256": "611b03aa92d6d8b069a62c055a8b13bae590b98101c4bed3cec22ca9d5c18b71",
+  "promptSHA256": "0fa830177e890c4769970f0b505b0e97d6a34a65d6865d03320e8a0452fe7f02",
+  "scope": "4 local scratch-only candidate WAVs, no source write or asset promotion"
+}

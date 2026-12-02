@@ -1,0 +1,123 @@
+{
+  "createdUTC": "2026-12-01T09:14:58.461680+00:00",
+  "sourceFreeze": 7,
+  "sourceMetadataStable": 44,
+  "runtimeInventory": 31,
+  "files": [
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/44100-near-cues-ch0.f32le",
+      "sha256": "2cca4a656c565e3814ee728ef95d27697fe64b209628284b317977202c6ed36e",
+      "size": 4057200
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/44100-near-cues-ch1.f32le",
+      "sha256": "2cca4a656c565e3814ee728ef95d27697fe64b209628284b317977202c6ed36e",
+      "size": 4057200
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/44100-near-cues.wav",
+      "sha256": "b5af312c900472dcd1a360320c36c5d4ca4fc55ec3ca2c9127d56c1969f992e1",
+      "size": 4057244
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/harness-before.mjs",
+      "sha256": "e4f378533ea9b458ad46b9bcf0f124502879f8da1c6c76084e5a42a45ac7d2f3",
+      "size": 7490
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/results.json",
+      "sha256": "ab6a04b406e7832ff86ada6eae9a2ae7cbb6217b2f590258b3e8d60d0d6ac512",
+      "size": 887
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/run-result.json",
+      "sha256": "b09185b971c80fcabe820e5100a913032ca784705979ea48ac36dd18989725ac",
+      "size": 240
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/scope.json",
+      "sha256": "a2623fbba562aca31c725bb8c8271ba278fe64e3b8ead6d9e22055c442a82f6f",
+      "size": 322
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/stderr.log",
+      "sha256": "e87bf080d0417d583fc6fa58641c2e42b479af2a45defba4784bac8f257201f5",
+      "size": 690
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/stdout.log",
+      "sha256": "d5a735b8fe48bc81653de8a228ff2ab37b5c52165d3ed2e7f443268970ab5e29",
+      "size": 648
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near/trace.log",
+      "sha256": "26f812c94e8491ccda150b062c945471fe66446e059d6a1ccb998fd8a4874940",
+      "size": 11945
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/48000-near-cues-ch0.f32le",
+      "sha256": "c51e9a9fece2147ffb4047a14ea36898a7abd01ea97d3552cf66bf6b464142fe",
+      "size": 4416000
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/48000-near-cues-ch1.f32le",
+      "sha256": "c51e9a9fece2147ffb4047a14ea36898a7abd01ea97d3552cf66bf6b464142fe",
+      "size": 4416000
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/48000-near-cues.wav",
+      "sha256": "3dc13cd30aeadcb6e63482a7d366093255fe67b1ccda4e02860afec4c50adf14",
+      "size": 4416044
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/harness-before.mjs",
+      "sha256": "90c550631a42abddbc14911fc0df68dba89d8d7b390c686bf25f8009e1b64f12",
+      "size": 7566
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/results.json",
+      "sha256": "cd405120b169c4006bdb7fcafaa04b4e2bbad7a8df5b548b6d274ee7245d19cf",
+      "size": 892
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/run-result.json",
+      "sha256": "76ec9e6cd9eae3441448cc0b3c5ac3463a07a15229ca371abf14c09d673eaca3",
+      "size": 241
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/scope.json",
+      "sha256": "5e07feefb0e2f1eca99ffaed33d0c6cd727d25c7eec93574cca0c21182c43434",
+      "size": 463
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/stdout.log",
+      "sha256": "47d350fe844520845a4db50e6c6fb1476387f888a59f03b4995fa319c607eb55",
+      "size": 653
+    },
+    {
+      "path": "/tmp/mgl-audio01-real-pcm-near-attempt2/trace.log",
+      "sha256": "b0581e9bbcf66cc95af51ec247b3d9af1c5f65464517c4984a85ae3866749442",
+      "size": 9815
+    },
+    {
+      "path": "/tmp/mgl-audio01-build-20261201/build.log",
+      "sha256": "266f0299e6c5d63794b8c12bfd7626a1056df193d9e1edd9c297885c9b172a6a",
+      "size": 437
+    },
+    {
+      "path": "/tmp/mgl-audio01-build-20261201/result.json",
+      "sha256": "332b7bac392434a45976c0e09acac52f113b5529bb642bcc4b65bd268eec8a56",
+      "size": 272
+    }
+  ],
+  "limits": [
+    "No audition or isolated cue-stem proof",
+    "48000 first near attempt timed out, retained as measurement failure; prewarm variant completed remaining rate only",
+    "No image, visual, full game, file:// or Windows PASS"
+  ]
+}

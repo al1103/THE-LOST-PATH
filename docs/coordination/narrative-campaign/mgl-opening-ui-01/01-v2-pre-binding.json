@@ -1,0 +1,6 @@
+{
+  "v1SHA256": "38c9d3aada41830603faad4c73317431f04f4a200d5c7f1628aed90506e4f2c3",
+  "v2SHA256": "7c9a65a09743af983d77e6a3bf70ed0dd7e5945c96da02b6530705d4a1e1c5c5",
+  "promptSHA256": "d42e95ed504a6cd14657c347f6debc384ac2e54426661614d054ea2f5373a108",
+  "scope": "Optional types and actual UI/mask consumers only, no activation"
+}

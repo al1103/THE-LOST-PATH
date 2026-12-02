@@ -1,0 +1,4 @@
+
+> ma-giau-lac@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.ma-giau-lac.json
+

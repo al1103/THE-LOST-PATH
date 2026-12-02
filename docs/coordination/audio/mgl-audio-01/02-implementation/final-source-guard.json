@@ -1,0 +1,263 @@
+{
+  "recordedUTC": "2026-12-01T07:12:10.106428+00:00",
+  "files": {
+    "index.html": {
+      "sha256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+      "mtime_ns": 1796032411739111223,
+      "size": 932
+    },
+    "package-lock.json": {
+      "sha256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+      "mtime_ns": 1796032411739459802,
+      "size": 178502
+    },
+    "package.json": {
+      "sha256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+      "mtime_ns": 1796032411740097754,
+      "size": 2090
+    },
+    "playwright.ma-giau-lac.config.ts": {
+      "sha256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+      "mtime_ns": 1796032411740513582,
+      "size": 470
+    },
+    "src/ma-giau-lac/audio/audio.test.ts": {
+      "sha256": "f420cee2e7dfede844651f464125abbe673a85bfe1dd63fb376927ee6a3c7df6",
+      "mtime_ns": 1796108951629175106,
+      "size": 32353
+    },
+    "src/ma-giau-lac/audio/index.ts": {
+      "sha256": "8cbe40489bc2723dec56831dd166f7c2a152ce1e0c5f57cb69c411f4a0502a3b",
+      "mtime_ns": 1796108951628135659,
+      "size": 17217
+    },
+    "src/ma-giau-lac/content/narrative.test.ts": {
+      "sha256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+      "mtime_ns": 1796032411742400479,
+      "size": 8896
+    },
+    "src/ma-giau-lac/content/narrative.ts": {
+      "sha256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+      "mtime_ns": 1796032411742877224,
+      "size": 4113
+    },
+    "src/ma-giau-lac/core/player.test.ts": {
+      "sha256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+      "mtime_ns": 1796032411745532112,
+      "size": 2711
+    },
+    "src/ma-giau-lac/core/player.ts": {
+      "sha256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+      "mtime_ns": 1796032411746302645,
+      "size": 8531
+    },
+    "src/ma-giau-lac/core/progression.test.ts": {
+      "sha256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+      "mtime_ns": 1796032411746959888,
+      "size": 5101
+    },
+    "src/ma-giau-lac/core/progression.ts": {
+      "sha256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+      "mtime_ns": 1796032411747486341,
+      "size": 945
+    },
+    "src/ma-giau-lac/core/state.test.ts": {
+      "sha256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+      "mtime_ns": 1796032411747784712,
+      "size": 8966
+    },
+    "src/ma-giau-lac/core/state.ts": {
+      "sha256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+      "mtime_ns": 1796032411748101709,
+      "size": 4943
+    },
+    "src/ma-giau-lac/flashlight/composition.test.ts": {
+      "sha256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+      "mtime_ns": 1796032411748423039,
+      "size": 3935
+    },
+    "src/ma-giau-lac/flashlight/flashlight.test.ts": {
+      "sha256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+      "mtime_ns": 1796032411748619203,
+      "size": 8993
+    },
+    "src/ma-giau-lac/flashlight/geometry.ts": {
+      "sha256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+      "mtime_ns": 1796032411748738660,
+      "size": 8623
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "sha256": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+      "mtime_ns": 1796032411748856826,
+      "size": 18601
+    },
+    "src/ma-giau-lac/main.ts": {
+      "sha256": "10f76dbdc76fe777326fa18ed26390c74263b6e835f8a5ea49ebb463b0c30e46",
+      "mtime_ns": 1796032411748986533,
+      "size": 19573
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "sha256": "c76262a66cca538bd4a0d392e70c433fc511dc466936ed4ab03ea0f563676a51",
+      "mtime_ns": 1796032411749103907,
+      "size": 2796
+    },
+    "src/ma-giau-lac/ui/index.ts": {
+      "sha256": "28dc0dc677f36520c7af7efa2ff9ed5f3677d9ded5613d35418f253f0c44fde3",
+      "mtime_ns": 1796032411749205947,
+      "size": 10119
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "sha256": "d16d263ce1b8343edc9bcfb7bdb41fa04360e86ae33e973d084a7210a969d2b8",
+      "mtime_ns": 1796032411749310029,
+      "size": 10024
+    },
+    "src/ma-giau-lac/world/doors.test.ts": {
+      "sha256": "433a6c2f5672a53d3b97d3c3d24a8fe311827a843158ac8f3745206f462091cf",
+      "mtime_ns": 1796033166369374541,
+      "size": 8523
+    },
+    "src/ma-giau-lac/world/doors.ts": {
+      "sha256": "24239fb0c82ecf28246f774d6c163f27c49e6f84febf2a5319dc1fb7e099486a",
+      "mtime_ns": 1796033166369195793,
+      "size": 4951
+    },
+    "src/ma-giau-lac/world/index.ts": {
+      "sha256": "b48d40cec559355d599c4ef503d018a61082f3805959d08bb5da0acef0e078d8",
+      "mtime_ns": 1796032411749693275,
+      "size": 58725
+    },
+    "src/ma-giau-lac/world/world.test.ts": {
+      "sha256": "499d4210df758a39acba3b34abbe46491e0e15b8ac724a57196de9cd8ad96b50",
+      "mtime_ns": 1796032411749951814,
+      "size": 48065
+    },
+    "tests/e2e/ma-giau-lac/doors.spec.ts": {
+      "sha256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+      "mtime_ns": 1796035697896885092,
+      "size": 2581
+    },
+    "tests/e2e/ma-giau-lac/first-slice.spec.ts": {
+      "sha256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+      "mtime_ns": 1796032411750133020,
+      "size": 3230
+    },
+    "tests/e2e/ma-giau-lac/rendering.spec.ts": {
+      "sha256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+      "mtime_ns": 1796032411750219144,
+      "size": 2596
+    },
+    "tests/e2e/ma-giau-lac/test-support.ts": {
+      "sha256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+      "mtime_ns": 1796032411750489183,
+      "size": 3643
+    },
+    "tests/e2e/ma-giau-lac/ui.spec.ts": {
+      "sha256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+      "mtime_ns": 1796035697897151756,
+      "size": 4334
+    },
+    "tsconfig.ma-giau-lac.json": {
+      "sha256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+      "mtime_ns": 1796032411750702389,
+      "size": 142
+    },
+    "vite.config.ts": {
+      "sha256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+      "mtime_ns": 1796032411750794847,
+      "size": 182
+    },
+    "vitest.ma-giau-lac.config.ts": {
+      "sha256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+      "mtime_ns": 1796032411750863679,
+      "size": 192
+    },
+    "src/ma-giau-lac/core/door-input.ts": {
+      "sha256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+      "mtime_ns": 1796032411751178634,
+      "size": 2237
+    },
+    "src/ma-giau-lac/core/door-input.test.ts": {
+      "sha256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+      "mtime_ns": 1796032411751294591,
+      "size": 9782
+    },
+    "tests/e2e/ma-giau-lac/native-door-aim.ts": {
+      "sha256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+      "mtime_ns": 1796035697897450002,
+      "size": 2414
+    },
+    "src/ma-giau-lac/contracts.ts": {
+      "sha256": "fc543ed9ddb333fe1b3ff6ee55959ee470808b9b83305a0d5bcc72f937ce6e1f",
+      "mtime_ns": 1796037133343550075,
+      "size": 8588
+    },
+    "src/ma-giau-lac/core/campaign-intros.ts": {
+      "sha256": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+      "mtime_ns": 1796037265348024643,
+      "size": 2924
+    },
+    "src/ma-giau-lac/core/campaign-intros.test.ts": {
+      "sha256": "d3e6a8bea773030233fb3646e84d97f3b104cfe49b37cdf313e0fe48d70d25bd",
+      "mtime_ns": 1796037464661861075,
+      "size": 6330
+    },
+    "src/ma-giau-lac/core/campaign-progress.ts": {
+      "sha256": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+      "mtime_ns": 1796107763932931820,
+      "size": 12583
+    },
+    "src/ma-giau-lac/core/campaign-save.ts": {
+      "sha256": "e5397d2f22690a8b96be30061ec903c82bd82325ff1f52e49d3abe61b06c3d7b",
+      "mtime_ns": 1796107763933082776,
+      "size": 8037
+    },
+    "src/ma-giau-lac/core/campaign-save.test.ts": {
+      "sha256": "ca272c427881c899ac51d6825ab6ecf51119f3d71f046992d2aa5453dc7261c1",
+      "mtime_ns": 1796107716349381416,
+      "size": 17981
+    },
+    "src/ma-giau-lac/core/campaign-progress.test.ts": {
+      "sha256": "bba52d685c7f5e215e25875f6561abdc2024b7061dd336605da2bc3970c21766",
+      "mtime_ns": 1796107829881963097,
+      "size": 17231
+    }
+  },
+  "runtimeInventory": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/content/narrative.test.ts",
+    "src/ma-giau-lac/content/narrative.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts",
+    "src/ma-giau-lac/core/door-input.test.ts",
+    "src/ma-giau-lac/core/door-input.ts",
+    "src/ma-giau-lac/core/player.test.ts",
+    "src/ma-giau-lac/core/player.ts",
+    "src/ma-giau-lac/core/progression.test.ts",
+    "src/ma-giau-lac/core/progression.ts",
+    "src/ma-giau-lac/core/state.test.ts",
+    "src/ma-giau-lac/core/state.ts",
+    "src/ma-giau-lac/flashlight/composition.test.ts",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "src/ma-giau-lac/flashlight/geometry.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/check-ui.mjs",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/ma-giau-lac/ui/style.css",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/doors.ts",
+    "src/ma-giau-lac/world/index.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "matchesAfterGuard": true,
+  "unrelatedMatchesBeforeGuard": 42,
+  "runtimeInventoryCount": 31,
+  "sourceHashSetSHA256": "d77e00cb1799031ac95aaa5a49498057fdb56f8695fb775744cb91eda87c3732",
+  "status": "STOPWRITE_STOPRUN_PENDING_ROOT_RENDER"
+}

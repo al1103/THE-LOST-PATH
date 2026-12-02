@@ -1,0 +1,16 @@
+ M docs/README.md
+ M docs/coordination/SOURCE-AUTHORITY-ISOLATED.json
+ M docs/coordination/TASK-LEDGER.md
+?? docs/coordination/narrative-campaign/mgl-cam-02/final-cutscene-spec-aea8127d.md
+?? docs/coordination/visual-review/mgl-vis-01/21-gate03j-isolated-handoff/
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-input.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-prompt.txt
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-response.jsonl
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-result.json
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-review.md
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-pre-stderr.txt
+?? docs/coordination/visual-review/mgl-vis-01/22-qa-native04-proposal-artifacts/
+?? docs/coordination/visual-review/mgl-vis-01/freeze-3-build-result.json
+?? docs/coordination/visual-review/mgl-vis-01/source-freeze-3-isolated-manifest.json
+?? docs/qa/ma-giau-lac/mgl-isolated-e2e/
+?? docs/superpowers/specs/2026-11-30-ma-giau-lac-cutscenes.md

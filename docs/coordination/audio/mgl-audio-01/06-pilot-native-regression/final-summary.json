@@ -1,0 +1,23 @@
+{
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-audio01-pilot-native-report.md",
+  "reportSha256": "c1c2483b7e7b06cecd4111de436d2be1a5aaa71f072cec5845531a7b6c6f5973",
+  "reportBytes": 8915,
+  "manifestSha256": "eb8f692cab414d603dae2d3a6496734a951166da1fcd2f91e1bcfa55253f0dbd",
+  "configSha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "audioRuntimeSha256": "42ca085c09217e5ddc23485a4cbdf6cd7e9d97350d0966bbecb17e2ce5c00ad9",
+  "actualPlaywrightExitCode": 0,
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "runCount": 1,
+  "reruns": 0,
+  "wallSeconds": 26.073092667,
+  "guardBeforeAll44": true,
+  "guardAfterAll44": true,
+  "guardFinalAll44": true,
+  "runtimeInventory31": true,
+  "noScreenshotTraceVideo": true,
+  "componentHarnessExecuted": false,
+  "sourceTestConfigWrites": false,
+  "status": "STOPRUN / STOPWRITE; regression only; no Gate/VIS/voice/opening claim"
+}

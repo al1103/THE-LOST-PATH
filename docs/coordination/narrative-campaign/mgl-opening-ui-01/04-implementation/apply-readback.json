@@ -1,0 +1,72 @@
+{
+  "status": "APPLIED_EXACT_CANDIDATE_CHECKS_PENDING",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "applied": {
+    "src/ma-giau-lac/ui/index.ts": {
+      "sha256": "79ec62216e7dda4aae7c52e6502498df72e52dd64774425d4a168b5b6959b862",
+      "mtime_ns": 1796118795658160427,
+      "size": 16796
+    },
+    "src/ma-giau-lac/ui/style.css": {
+      "sha256": "5f81fbd43cdfab2a0522cd6c284c1c8bc2a4c3200ab97716903099d25a7e6ec3",
+      "mtime_ns": 1796118795658449967,
+      "size": 11022
+    },
+    "src/ma-giau-lac/ui/check-ui.mjs": {
+      "sha256": "847ec7bbdcc84935b9f5ad85d37d20a98707c7defbf866c1ffefec7f293b9217",
+      "mtime_ns": 1796118795658837964,
+      "size": 4675
+    },
+    "src/ma-giau-lac/flashlight/index.ts": {
+      "sha256": "4a0255876b5af6452734f7028ea177aad4a6782621e216e8abc03e72bc73a0a5",
+      "mtime_ns": 1796118795659511377,
+      "size": 19469
+    },
+    "src/ma-giau-lac/flashlight/presentation-visibility.test.ts": {
+      "sha256": "5e0b333a1689671b03ce09d800085f95d799b0f21d2056957a391584deb4aa19",
+      "mtime_ns": 1796118795659703792,
+      "size": 6684
+    }
+  },
+  "unrelatedExistingMetadataMatches": 42,
+  "runtimeInventory": [
+    "src/ma-giau-lac/audio/audio.test.ts",
+    "src/ma-giau-lac/audio/index.ts",
+    "src/ma-giau-lac/content/cutscene-text.test.ts",
+    "src/ma-giau-lac/content/cutscene-text.ts",
+    "src/ma-giau-lac/content/narrative.test.ts",
+    "src/ma-giau-lac/content/narrative.ts",
+    "src/ma-giau-lac/contracts.ts",
+    "src/ma-giau-lac/core/campaign-intros.test.ts",
+    "src/ma-giau-lac/core/campaign-intros.ts",
+    "src/ma-giau-lac/core/campaign-progress.test.ts",
+    "src/ma-giau-lac/core/campaign-progress.ts",
+    "src/ma-giau-lac/core/campaign-save.test.ts",
+    "src/ma-giau-lac/core/campaign-save.ts",
+    "src/ma-giau-lac/core/door-input.test.ts",
+    "src/ma-giau-lac/core/door-input.ts",
+    "src/ma-giau-lac/core/player.test.ts",
+    "src/ma-giau-lac/core/player.ts",
+    "src/ma-giau-lac/core/progression.test.ts",
+    "src/ma-giau-lac/core/progression.ts",
+    "src/ma-giau-lac/core/state.test.ts",
+    "src/ma-giau-lac/core/state.ts",
+    "src/ma-giau-lac/flashlight/composition.test.ts",
+    "src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "src/ma-giau-lac/flashlight/geometry.ts",
+    "src/ma-giau-lac/flashlight/index.ts",
+    "src/ma-giau-lac/flashlight/presentation-visibility.test.ts",
+    "src/ma-giau-lac/main.ts",
+    "src/ma-giau-lac/ui/check-ui.mjs",
+    "src/ma-giau-lac/ui/index.ts",
+    "src/ma-giau-lac/ui/style.css",
+    "src/ma-giau-lac/world/doors.test.ts",
+    "src/ma-giau-lac/world/doors.ts",
+    "src/ma-giau-lac/world/index.ts",
+    "src/ma-giau-lac/world/world.test.ts"
+  ],
+  "runtimeInventoryCount": 34,
+  "onlyNewRuntimeFile": "src/ma-giau-lac/flashlight/presentation-visibility.test.ts",
+  "patchSHA256": "a5018baa3ad0fe93d66ffa4d933db4cc15b04103f5556c08787244e85463087e",
+  "checks": []
+}

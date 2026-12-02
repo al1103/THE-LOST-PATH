@@ -1,0 +1,1118 @@
+{
+  "status": "READONLY_PARTIAL_RESEARCH_NO_SAFE_OR_RUNTIME_CERTIFICATE",
+  "counter307": {
+    "insideVertices": 104,
+    "triangleIntersections": 236,
+    "sat": {
+      "overlap": true,
+      "bestSeparatingGap": -0.18656319216190212,
+      "axisCount": 1280,
+      "hullVertices": 183
+    },
+    "rejected": true
+  },
+  "sourceBefore": {
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "src/ma-giau-lac/contracts.ts": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+  },
+  "sourceAfter": {
+    "src/ma-giau-lac/flashlight/index.ts": "08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce",
+    "src/ma-giau-lac/flashlight/geometry.ts": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "src/ma-giau-lac/contracts.ts": "e693001a1737785acd38a3f91c67d8ad9ed0386fd4681f8485cc95c4f31ff698",
+    "src/ma-giau-lac/core/player.ts": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+  },
+  "validationWallMs": 498.677042,
+  "maxCandidates": 8,
+  "attempted": 5,
+  "pool": 5,
+  "stopReason": null,
+  "records": [
+    {
+      "candidateIndex": 0,
+      "rawEvaluation": 6150,
+      "coverage": 0.38199901298464395,
+      "counts": [
+        13,
+        218,
+        192,
+        152,
+        100
+      ],
+      "fingerBboxPixels": [
+        81714.65950355137,
+        74802.32444486876,
+        41904.69372547764,
+        15423.669307863627
+      ],
+      "headMax": 0.9315392149495386,
+      "headFail": 0,
+      "bodyMargin": 0.002169479926041634,
+      "fullHullMargin": 0.002169479926041634,
+      "lensMargin": 0.05984444016738588,
+      "hullVertexCount": 142,
+      "metricsPass": true,
+      "joint": {
+        "closedEdgeIncidences": true,
+        "bridgeEdgeRatioMin": 0.08344310755579253,
+        "bridgeEdgeRatioMax": 2.1462236689889735,
+        "bridgeTriangleAreaMin": 0.000003331954118847921,
+        "boneLengthDelta": 1.1102230246251565e-16,
+        "self": {
+          "broadPairs": 1156,
+          "tested": 1156,
+          "newCross": 110,
+          "existingChanged": 6,
+          "examples": [
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 61,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0033437442252234714
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 72,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0002341188667033018
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 73,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00024420786075211127
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 74,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.003161172230691148
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 1,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0001980328546747835
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 48,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0006513296667870224
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 96,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0005971141484252621
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 97,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00016099271627329333
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 143,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0010136026610164843
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 192,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0007383306012448124
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 239,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.002182953912605553
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 240,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.002240667365450083
+              },
+              "existingRestCross": false
+            }
+          ],
+          "passed": false,
+          "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+        }
+      },
+      "verdict": "BLOCKED_JOINT_OR_METRICS",
+      "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+    },
+    {
+      "candidateIndex": 1,
+      "rawEvaluation": 6204,
+      "coverage": 0.3851065986123938,
+      "counts": [
+        12,
+        218,
+        190,
+        151,
+        105
+      ],
+      "fingerBboxPixels": [
+        84363.72890173346,
+        74620.19069720246,
+        41888.13333752856,
+        15715.315809939983
+      ],
+      "headMax": 0.9273615468921378,
+      "headFail": 0,
+      "bodyMargin": 0.002374791360531814,
+      "fullHullMargin": 0.002374791360531814,
+      "lensMargin": 0.06171019191365451,
+      "hullVertexCount": 140,
+      "metricsPass": true,
+      "joint": {
+        "closedEdgeIncidences": true,
+        "bridgeEdgeRatioMin": 0.08406186111197321,
+        "bridgeEdgeRatioMax": 2.14466206603406,
+        "bridgeTriangleAreaMin": 0.000003666072164889611,
+        "boneLengthDelta": 5.551115123125783e-17,
+        "self": {
+          "broadPairs": 1156,
+          "tested": 1156,
+          "newCross": 110,
+          "existingChanged": 6,
+          "examples": [
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 61,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00340988899310322
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 72,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00018256529081165946
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 73,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00018979650758290292
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 74,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00322695682404356
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 1,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00029774817386494867
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 48,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0007859983812906809
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 96,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0005074431137353258
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 97,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0001363437807890088
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 143,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.001084878491063782
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 192,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0006315952677791271
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 239,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0022715051282677285
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 240,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0022716297244123056
+              },
+              "existingRestCross": false
+            }
+          ],
+          "passed": false,
+          "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+        }
+      },
+      "verdict": "BLOCKED_JOINT_OR_METRICS",
+      "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+    },
+    {
+      "candidateIndex": 2,
+      "rawEvaluation": 3084,
+      "coverage": 0.39002885024850437,
+      "counts": [
+        13,
+        232,
+        215,
+        172,
+        103
+      ],
+      "fingerBboxPixels": [
+        82121.73927824377,
+        86781.3680033426,
+        50514.976250654334,
+        19517.81638112356
+      ],
+      "headMax": 0.936294405333508,
+      "headFail": 0,
+      "bodyMargin": 0.0020606725936940518,
+      "fullHullMargin": 0.0020606725936940518,
+      "lensMargin": 0.05965728157685704,
+      "hullVertexCount": 151,
+      "metricsPass": true,
+      "joint": {
+        "closedEdgeIncidences": true,
+        "bridgeEdgeRatioMin": 0.16921937401328624,
+        "bridgeEdgeRatioMax": 2.039870946785594,
+        "bridgeTriangleAreaMin": 0.000023504996152536124,
+        "boneLengthDelta": 5.551115123125783e-17,
+        "self": {
+          "broadPairs": 769,
+          "tested": 769,
+          "newCross": 60,
+          "existingChanged": 0,
+          "examples": [
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 63,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.001086152736498665
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 287,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0008794389499467618
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 130,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 63,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0004352631085746404
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 130,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 287,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0003262081525097832
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 51,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.006100770077456405
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 52,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0016166160504878632
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 53,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.000754971478333813
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 62,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.004363156467219294
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 63,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.001128464841135074
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 45,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0008766176425027195
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 46,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00276733770057472
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 95,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0019325256359617377
+              },
+              "existingRestCross": false
+            }
+          ],
+          "passed": false,
+          "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+        }
+      },
+      "verdict": "BLOCKED_JOINT_OR_METRICS",
+      "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+    },
+    {
+      "candidateIndex": 3,
+      "rawEvaluation": 2824,
+      "coverage": 0.39563312510073767,
+      "counts": [
+        12,
+        234,
+        217,
+        173,
+        105
+      ],
+      "fingerBboxPixels": [
+        84081.71219041763,
+        87626.7058097011,
+        51010.33031167592,
+        19772.06462014436
+      ],
+      "headMax": 0.9240582037506468,
+      "headFail": 0,
+      "bodyMargin": 0.002251220176423485,
+      "fullHullMargin": 0.002251220176423485,
+      "lensMargin": 0.06043738364110371,
+      "hullVertexCount": 147,
+      "metricsPass": true,
+      "joint": {
+        "closedEdgeIncidences": true,
+        "bridgeEdgeRatioMin": 0.13961983043452722,
+        "bridgeEdgeRatioMax": 2.0731612741886067,
+        "bridgeTriangleAreaMin": 0.00001781368662574172,
+        "boneLengthDelta": 5.551115123125783e-17,
+        "self": {
+          "broadPairs": 823,
+          "tested": 823,
+          "newCross": 86,
+          "existingChanged": 0,
+          "examples": [
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 62,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0010842655823666638
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 63,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0027582491342772186
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 47,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.000036398290612731856
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 129,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 286,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.000028414485432316722
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 130,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 62,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0015072243977375332
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 130,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 47,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00010892675870375764
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 130,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-0",
+                "triangle": 286,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00008506506887731314
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 51,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.006112641710095411
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-cap",
+                "triangle": 62,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0042627433996990476
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 44,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.00033463116172933967
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 45,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.001401294493819767
+              },
+              "existingRestCross": false
+            },
+            {
+              "a": {
+                "mesh": "right-palm-forearm",
+                "triangle": 131,
+                "kind": "M"
+              },
+              "b": {
+                "mesh": "torch-tail-ridge-1",
+                "triangle": 93,
+                "kind": "S"
+              },
+              "result": {
+                "bad": true,
+                "kind": "surface-cross",
+                "length": 0.0014924711329547282
+              },
+              "existingRestCross": false
+            }
+          ],
+          "passed": false,
+          "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+        }
+      },
+      "verdict": "BLOCKED_JOINT_OR_METRICS",
+      "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+    },
+    {
+      "candidateIndex": 4,
+      "rawEvaluation": 7990,
+      "coverage": 0.3996746773820219,
+      "counts": [
+        16,
+        209,
+        171,
+        126,
+        100
+      ],
+      "fingerBboxPixels": [
+        79783.77677464084,
+        67040.01025417694,
+        38572.99261518839,
+        16362.477695991092
+      ],
+      "headMax": 0.9398820090028013,
+      "headFail": 0,
+      "bodyMargin": 0.0020129458543026724,
+      "fullHullMargin": 0.0020129458543026724,
+      "lensMargin": 0.06951132960114809,
+      "hullVertexCount": 170,
+      "metricsPass": true,
+      "joint": {
+        "closedEdgeIncidences": true,
+        "bridgeEdgeRatioMin": 0.22243010692630455,
+        "bridgeEdgeRatioMax": 2.093466134367059,
+        "bridgeTriangleAreaMin": 0.000012343629015477476,
+        "boneLengthDelta": 0,
+        "self": {
+          "broadPairs": 275,
+          "tested": 275,
+          "newCross": 0,
+          "existingChanged": 0,
+          "examples": [],
+          "passed": true,
+          "note": "Changed pre-existing cross-pairs require adjudication; not blanket exempted. Invariant M-M/S-S geometry retains original relative positions."
+        }
+      },
+      "verdict": "PARTIAL_GEOMETRY_ONLY; TORSO_AND_VISUAL_UNPROVEN",
+      "anatomyScope": "Down/right proxy in body/world coordinates at pitch0/yaw0 only. No torso mesh; no general anatomy/visual PASS."
+    }
+  ],
+  "sourceStable": true,
+  "limitation": "No torso mesh/envelope; no actual gameplay image/runtime/performance/world coverage. All endpoints remain uncertified until those checks. Full solids here = four axis-aligned walls + floor and finite crate oracle only."
+}
