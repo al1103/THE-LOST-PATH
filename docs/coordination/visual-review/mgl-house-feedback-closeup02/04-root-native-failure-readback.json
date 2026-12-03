@@ -1,0 +1,44 @@
+{
+  "UTC": "2026-12-03T04:58:11.413536+00:00",
+  "QAReportSHA256": "1e61338ec5bcaa236b52d2cc23a95aab3235e061a73a2d317fc165a87ab65fca",
+  "readFullReportAndRawNativeResultStdoutStderrErrorContext": true,
+  "verifiedArtifacts": 27,
+  "verifiedSourceCopyPairs": 21,
+  "actualNativeExecuted": {
+    "pass": 0,
+    "fail": 1,
+    "notRun": 9,
+    "exitCode": 1,
+    "wallSeconds": 11.225892666960135,
+    "startUTC": "2026-12-03T04:49:42.064483+00:00",
+    "endUTC": "2026-12-03T04:49:53.275863+00:00"
+  },
+  "captureNotStarted": true,
+  "actualPNG": 0,
+  "observedFailure": "requestfailed favicon net::ERR_ABORTED, runtimefault fixture after-use",
+  "gameplayDoorAssertions": "no other failure printed; not proof whole test PASS",
+  "rootCause": "UNKNOWN",
+  "readSourceTestSupportAndNativeDoorHelper": true,
+  "rootReadOnlyHTTPAfterFailure": {
+    "UTC": "2026-12-03T04:52:36.624375+00:00",
+    "iconStatus": 200,
+    "iconBytes": 454,
+    "iconSHA256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "rootStatus": 200,
+    "limits": "currentGET does not establish old browserrequest cause, no automatic harmless/timing classification"
+  },
+  "iconSupplementCurrentOnly": {
+    "path": "public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "size": 454,
+    "mtime_ns": 1796032192807596631,
+    "regularFile": true,
+    "outsideFreeze13Source54": true,
+    "staticXMLParsed": true,
+    "limits": "not browser decode/fetch/earlier timestamp proof"
+  },
+  "sourceGuardUnchanged": 54,
+  "runtimeInventoryUnchanged": 41,
+  "allBrowserJobs": "STOP",
+  "recovery": "proposal-only networkdiagnostic, requires exactPRE+RootGO; no rerun/whitelist/sourcefix approved"
+}

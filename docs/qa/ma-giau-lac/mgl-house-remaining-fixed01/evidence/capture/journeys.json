@@ -1,0 +1,43 @@
+[
+  {
+    "name": "O-outside",
+    "startUTC": "2026-12-03T09:04:57.184Z",
+    "startMono": "628985247919708",
+    "nativeMS": 11995.739,
+    "status": "COMPLETE_PENDING_VISUAL",
+    "subjectStatus": "PENDING_POSTHOC_SAMEJUNCTION_REVIEW",
+    "referenceO1a2": {
+      "path": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt2.png",
+      "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+      "notRecaptured": true
+    },
+    "endUTC": "2026-12-03T09:05:10.783Z",
+    "wallMS": 13599.026625
+  },
+  {
+    "name": "I-interior",
+    "startUTC": "2026-12-03T09:05:10.783Z",
+    "startMono": "628998847370166",
+    "nativeMS": 11409.836249000004,
+    "status": "COMPLETE_PENDING_VISUAL",
+    "subjectStatus": "PENDING_POSTHOC_FLOOR_REVIEW",
+    "floorPreview": {
+      "name": "P-floor-fixed.png",
+      "sha256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581",
+      "verification": "PENDING_POSTHOC_05_AND_ROOT",
+      "newPreviewHitNotAssumedFromOldRun": true
+    },
+    "pair": {
+      "images": [
+        "I0-floor-off.png",
+        "I1-floor-on.png"
+      ],
+      "commandedAimUnchanged": true,
+      "verification": "PENDING_POSTHOC_NEWPREVIEW_AND_FON_HITFLOOR_05_AND_ROOT",
+      "isolatedFPhotometry": "UNVERIFIED_IF_RUNTIME_IDLEY_FRAMING_FLICKER",
+      "scope": "Only floorpatch actually seen;underaltar/rightfar not automatically closed"
+    },
+    "endUTC": "2026-12-03T09:05:25.219Z",
+    "wallMS": 14435.426334
+  }
+]

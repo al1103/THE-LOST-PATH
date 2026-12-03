@@ -1,0 +1,104 @@
+{
+  "responses": [
+    {
+      "path": "/src/ma-giau-lac/world/index.ts",
+      "UTC": "2026-12-03T09:35:36.372151+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"ea1c-PzGTrKM+Hg3biXS8l07IFpGjgqY\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "206431"
+      },
+      "sha256": "fd16d4aa4fe1cd7b6c36ee48285cd6b5433fb6d535ec248df7f962f08d0cc57c",
+      "size": 206431
+    },
+    {
+      "path": "/src/ma-giau-lac/core/render-pipeline.ts",
+      "UTC": "2026-12-03T09:35:36.331388+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"30d6-0iMPuFOiTAMc9+zArfC+hwtViLY\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "40133"
+      },
+      "sha256": "4038a6c9b3a4aedbcbf416e245f3427c1321defe2e8fa235ae61ebff6a356355",
+      "size": 40133
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "UTC": "2026-12-03T09:35:36.368712+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3cfa-KdbdgSxgddHzr+Bf/ox8LU1JGCo\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "46285"
+      },
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "size": 46285
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "UTC": "2026-12-03T09:35:36.332193+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2f57-4c5LIVu1VJZMDd0KOMW9qGZ4Gdk\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "12119"
+      },
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "size": 12119
+    },
+    {
+      "path": "/@vite/client",
+      "UTC": "2026-12-03T09:35:36.365812+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"a5ef-cdtFz78RySN1qxK1YDT3nMhpkmM\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "224370"
+      },
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "size": 224370
+    },
+    {
+      "path": "/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.html",
+      "UTC": "2026-12-03T09:35:36.383024+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2e9-TJ2mZnEpE6Vu/Gw/Q3jXFuoCZfE\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "745"
+      },
+      "sha256": "45870a6b1d6e7bec476bb44ed086a7f729d74b4caa5fc921eed44a6ebb197d05",
+      "size": 745,
+      "fixtureMarkers": true
+    }
+  ],
+  "passed": true,
+  "faviconGET": false,
+  "scope": "HTTPhealthonly,nobrowser/import/selfchecks"
+}

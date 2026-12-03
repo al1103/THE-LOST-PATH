@@ -1,0 +1,149 @@
+[
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/authorized-source-delta.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/authorized-source-delta.json",
+    "sourceSHA256": "d5b69afa1fba70e74082155595078d7ae31ed86ecd147c736aaf1ceab6a0ee3c",
+    "copySHA256": "d5b69afa1fba70e74082155595078d7ae31ed86ecd147c736aaf1ceab6a0ee3c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-after-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-after-guard.json",
+    "sourceSHA256": "d1229ca31026f135ce74a94d127802a170bac97bf6983b518e9062b40eec4722",
+    "copySHA256": "d1229ca31026f135ce74a94d127802a170bac97bf6983b518e9062b40eec4722",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-before-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-before-guard.json",
+    "sourceSHA256": "a76f2d4ed151c8e639db1d192d08bf2c0e4012afb3f9fdfabb57734e7da64ed1",
+    "copySHA256": "a76f2d4ed151c8e639db1d192d08bf2c0e4012afb3f9fdfabb57734e7da64ed1",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-health-before-browser.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-health-before-browser.json",
+    "sourceSHA256": "43d912a8e32525cb19ba892e64c4df71fb8ecc241d57bc2fec6e3e93019f1b56",
+    "copySHA256": "43d912a8e32525cb19ba892e64c4df71fb8ecc241d57bc2fec6e3e93019f1b56",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-result.json",
+    "sourceSHA256": "4176c8567726bf68fb448c7957895153d665cab21120139374685fc3507d5f9c",
+    "copySHA256": "4176c8567726bf68fb448c7957895153d665cab21120139374685fc3507d5f9c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-run-start.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-run-start.json",
+    "sourceSHA256": "a6f65716faa3ab3727087132c2fc48a0c9448cb895a9f22ad37d6cbd46fde8a4",
+    "copySHA256": "a6f65716faa3ab3727087132c2fc48a0c9448cb895a9f22ad37d6cbd46fde8a4",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-stderr.log",
+    "sourceSHA256": "c4c8bbbeffc1a7352fa66345c986e2aca8e5bac69b8ea1320856595785a796b4",
+    "copySHA256": "c4c8bbbeffc1a7352fa66345c986e2aca8e5bac69b8ea1320856595785a796b4",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native-stdout.log",
+    "sourceSHA256": "f3864a959955203fbc3cb61c4d837ded88af8b19c3a0cfa0f14d91d84ef00ace",
+    "copySHA256": "f3864a959955203fbc3cb61c4d837ded88af8b19c3a0cfa0f14d91d84ef00ace",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native10/.last-run.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native10/.last-run.json",
+    "sourceSHA256": "78cfce8da3c2a1d81c873e1301f79966c05c050439ea43c0b25ff3f4b0967eaa",
+    "copySHA256": "78cfce8da3c2a1d81c873e1301f79966c05c050439ea43c0b25ff3f4b0967eaa",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02/native10/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/native10/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md",
+    "sourceSHA256": "0cd9cf31b1c5f15f7581e25e9bb903b7405b37ded064e2623e200b832515567a",
+    "copySHA256": "0cd9cf31b1c5f15f7581e25e9bb903b7405b37ded064e2623e200b832515567a",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02/proposal-v1.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/approved-proposal.md",
+    "sourceSHA256": "40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96",
+    "copySHA256": "40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02/01-method-v1-pre-review.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/method-pre-review.md",
+    "sourceSHA256": "e7baa7e4a660ea70151e47d0d7ca3aac3714dcceb60ba89fff4bc9f1ca8bdc64",
+    "copySHA256": "e7baa7e4a660ea70151e47d0d7ca3aac3714dcceb60ba89fff4bc9f1ca8bdc64",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02/01-method-v1-pre-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/method-pre-result.json",
+    "sourceSHA256": "6607a24886faf0e787510dcfe42741f3e7b93b1c5f48e531f699429d979d8253",
+    "copySHA256": "6607a24886faf0e787510dcfe42741f3e7b93b1c5f48e531f699429d979d8253",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02/02-implementation-clarifications.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/implementation-clarifications.md",
+    "sourceSHA256": "1344dea04004f2edb3ad8c031ddbf2521d52fd0c2ac77cc884e483b4b9488dd0",
+    "copySHA256": "1344dea04004f2edb3ad8c031ddbf2521d52fd0c2ac77cc884e483b4b9488dd0",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02/03-root-execution-binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/root-execution-binding.json",
+    "sourceSHA256": "18f2c7acaab29b7c5b59ae270ffb6c358681e7d13b014dc636f5d62d9ec22737",
+    "copySHA256": "18f2c7acaab29b7c5b59ae270ffb6c358681e7d13b014dc636f5d62d9ec22737",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/audio/mgl-opening-media-b06/source-freeze-13-manifest.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/source-freeze-13-manifest.json",
+    "sourceSHA256": "90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381",
+    "copySHA256": "90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/frozen-source-authority.json",
+    "sourceSHA256": "6b2a1ab30b29fd5bdc7fe930e3e0022cbf8a89699fae8f73fba25bc400129d0c",
+    "copySHA256": "6b2a1ab30b29fd5bdc7fe930e3e0022cbf8a89699fae8f73fba25bc400129d0c",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-qa.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/unchanged-legacy-qa-config.ts.txt",
+    "sourceSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "copySHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-isolated-vite.config.mts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/unchanged-isolated-vite-config.mts.txt",
+    "sourceSHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "copySHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/index.html",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/index-input.html",
+    "sourceSHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+    "copySHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+    "matched": true
+  },
+  {
+    "source": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/public/ma-giau-lac-icon.svg",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/attempt-01/favicon-readonly-input.svg",
+    "sourceSHA256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "copySHA256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "matched": true
+  }
+]

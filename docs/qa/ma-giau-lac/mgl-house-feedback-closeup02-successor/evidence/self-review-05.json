@@ -1,0 +1,35 @@
+[
+  {
+    "name": "O1-attempt1.png",
+    "openedOriginalBy05": true,
+    "verdict": "UNVERIFIED",
+    "observed": "Tường/cột/mép mái lớn bên trái, ụ rơm bên phải, lá oval ở giữa. Thân cây/junction/độ sâu tối và nhà crop; không đủ whole junction.",
+    "action": "Đúng một adjustment reverseaim,S300ms,dx160/dy−100 đã được nhận ở R1.",
+    "styleObserved": "Viền mực/cel/sepia/chiaroscuro nhìn rõ ở vùng ảnh này; không wholeVIS/Gate claim.",
+    "originalPath": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt1.png",
+    "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8",
+    "bytes": 104002
+  },
+  {
+    "name": "O1-attempt2.png",
+    "openedOriginalBy05": true,
+    "verdict": "HOUSE_JUNCTION_UNVERIFIED",
+    "observed": "Mép mái/cột trái, ụ rơm tách mép nhà ở phải, một leafoval giữa; cây/thân và junction sâu vẫn tối/không rõ.",
+    "action": "R2 finish-unverified; hết một adjustment O1. O2 NOT-RUN theo method, không thêm framing.",
+    "styleObserved": "Ink/cel/sepia rõ; không dùng silhouette làm proof không xuyên/vật lý.",
+    "originalPath": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt2.png",
+    "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "bytes": 95000
+  },
+  {
+    "name": "P-floor-on1.png",
+    "openedOriginalBy05": true,
+    "verdict": "FLOOR_HOTSPOT_OBSERVED_PARTIAL;WHOLE_READABILITY_OPEN;FPAIR_NOTRUN",
+    "observed": "Ngữ cảnh phòng/altar/wallbase/altarlegs cho thấy actualentry. Hotspot sáng thực trên mặt phẳng foregroundfloor có perspective; tường/bàn thờ đọc được. Dải sàn dưới bàn thờ và sàn phải xa vẫn đen, không đọc được.",
+    "action": "05 định chọn aim-only dx−40/dy160 nhưng xử lý review quá60s; lệnh gửi sau timeout không được harness nhận/áp dụng. P-floor-on2/I0/I1 NOT-RUN.",
+    "styleObserved": "Cel sáng/tối rời rạc, outline đậm và palette sepia→đen ở view này; floorblack vẫn phản hồi OPEN.",
+    "originalPath": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/P-floor-on1.png",
+    "sha256": "3aa144cdd53cea9ec2f85a68e4588cc81692576cdb2fc687a5e4214aeb148c3a",
+    "bytes": 102589
+  }
+]

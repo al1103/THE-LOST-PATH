@@ -1,0 +1,13 @@
+{
+  "startedUTC": "2026-12-03T08:41:35.011042+00:00",
+  "ownedPID": 31697,
+  "ownedPGID": 31697,
+  "command": [
+    "node",
+    "/tmp/mgl-house-feedback-closeup02-successor-capture.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02-successor/03-root-execution-binding.json",
+    "f57685598b717954c731242a5c1fc0b08f42ed899f1dae6900f65c5e015b85d5"
+  ],
+  "absoluteMS": 600000,
+  "startNewSession": true
+}

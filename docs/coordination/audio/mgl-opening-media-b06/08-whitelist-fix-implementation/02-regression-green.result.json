@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/ma-giau-lac/audio/opening.test.ts",
+    "-t",
+    "whitelists exact cue|isolates returned timeline mutations"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-03T04:36:45.255059+00:00",
+  "endUTC": "2026-12-03T04:36:45.989842+00:00",
+  "wallSeconds": 0.7349085829919204,
+  "exitCode": 0
+}

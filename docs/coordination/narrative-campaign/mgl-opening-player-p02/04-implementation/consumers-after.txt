@@ -1,0 +1,79 @@
+src/ma-giau-lac/main.ts:6:import { advancePlayer, PlayerController } from './core/player';
+src/ma-giau-lac/main.ts:58:      const player = new PlayerController();
+src/ma-giau-lac/main.ts:152:      const result = player.requestPointerLock();
+src/ma-giau-lac/main.ts:201:  const detachPlayer = player.attach(canvas, () => settings, isPlaying);
+src/ma-giau-lac/main.ts:274:      advancePlayer(player, elapsed, world.colliders, settings.reducedMotion);
+src/ma-giau-lac/flashlight/flashlight.test.ts:3:import { PlayerController, advancePlayer } from '../core/player';
+src/ma-giau-lac/flashlight/flashlight.test.ts:45:        const player = new PlayerController();
+src/ma-giau-lac/flashlight/flashlight.test.ts:84:    const player = new PlayerController();
+src/ma-giau-lac/flashlight/flashlight.test.ts:91:    for (let step = 0; step < 40; step++) advancePlayer(player, 0.05, colliders, true);
+src/ma-giau-lac/flashlight/flashlight.test.ts:106:    const player = new PlayerController();
+tests/state.test.ts:9:import {PlayerController} from '../src/player/controller';
+tests/state.test.ts:32: it('jumps,lands,climbs and falls without an invisible common floor',()=>{vi.stubGlobal('window',new EventTarget());vi.stubGlobal('innerWidth',800);vi.stubGlobal('innerHeight',600);const p=new PlayerController(new EventTarget() as HTMLCanvasElement,{volume:0,brightness:1,sensitivity:1,reducedMotion:true});const w={bounds:{minX:-10,maxX:10,minZ:-10,maxZ:10},colliders:[],surfaces:[{id:'start',minX:-2,maxX:2,minZ:-2,maxZ:2,height:0},{id:'ledge',minX:2,maxX:5,minZ:-2,maxZ:2,height:1,climbable:true}]} as unknown as GameWorld;try{p.reset([0,1.7,0]);p.enabled=true;p.jump();for(let i=0;i<15;i++)p.update(1/60,w);expect(p.feetY).toBeGreaterThan(.5);for(let i=0;i<90;i++)p.update(1/60,w);expect(p.feetY).toBeCloseTo(0,4);p.camera.position.x=1.5;expect(p.climb(w)).toBe(true);expect(p.feetY).toBe(1);p.camera.position.set(8,2.7,8);for(let i=0;i<120;i++)p.update(1/60,w);expect(p.falls).toBeGreaterThan(0);expect(p.camera.position.x).toBeLessThan(6);}finally{p.dispose();vi.unstubAllGlobals();}});
+src/ma-giau-lac/flashlight/composition.test.ts:3:import { PlayerController } from '../core/player';
+src/ma-giau-lac/flashlight/composition.test.ts:44:      const player = new PlayerController();
+src/ma-giau-lac/core/player.test.ts:2:import { PlayerController } from './player';
+src/ma-giau-lac/core/player.test.ts:15:  const canvas = new EventTarget() as HTMLCanvasElement & { requestPointerLock: () => Promise<void> };
+src/ma-giau-lac/core/player.test.ts:16:  canvas.requestPointerLock = pointerLock;
+src/ma-giau-lac/core/player.test.ts:19:  const player = new PlayerController();
+src/ma-giau-lac/core/player.test.ts:20:  const detach = player.attach(canvas, () => settings, () => true);
+src/ma-giau-lac/core/player.test.ts:43:    const player = new PlayerController();
+src/ma-giau-lac/core/player.test.ts:50:    const ordinary = new PlayerController();
+src/ma-giau-lac/core/player.test.ts:101:  Object.defineProperty(canvas, 'requestPointerLock', { value: native === null ? undefined : nativeCall });
+src/ma-giau-lac/core/player.test.ts:104:  const player = new PlayerController();
+src/ma-giau-lac/core/player.test.ts:109:    const detach = player.attach(canvas, () => settings, () => enabled);
+src/ma-giau-lac/core/player.test.ts:125:function mainLikeRequest(player: PlayerController) {
+src/ma-giau-lac/core/player.test.ts:128:    const result = player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:185:    expect(source).toContain('try {\n      const result = player.requestPointerLock();\n      if (result) void result.catch(() => {});\n    } catch { /* Mouse-look fallback remains available without pointer lock. */ }');
+src/ma-giau-lac/core/player.test.ts:186:    expect(source).not.toContain('canvas.requestPointerLock(');
+src/ma-giau-lac/core/player.test.ts:226:      const result = f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:241:      f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:254:      expect(f.player.requestPointerLock()).toBeUndefined();
+src/ma-giau-lac/core/player.test.ts:273:      f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:289:      f.player.requestPointerLock(); f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:307:      f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:310:      if (boundary === 'detach') { f.detach(); f.attach(); }
+src/ma-giau-lac/core/player.test.ts:317:      f.player.requestPointerLock(); b.reject(new Error('fresh B'));
+src/ma-giau-lac/core/player.test.ts:329:      const disposeB = f.attach();
+src/ma-giau-lac/core/player.test.ts:362:      f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:363:      f.attach();
+src/ma-giau-lac/core/player.test.ts:379:    expect(new PlayerController().requestPointerLock()).toBeUndefined();
+src/ma-giau-lac/core/player.test.ts:383:      expect(f.player.requestPointerLock()).toBeUndefined();
+src/ma-giau-lac/core/player.test.ts:385:      expect(f.player.requestPointerLock()).toBeUndefined();
+src/ma-giau-lac/core/player.test.ts:387:      f.attach(); f.player.requestPointerLock();
+src/ma-giau-lac/core/player.test.ts:416:      f.player.requestPointerLock();
+tests/e2e/v2/journey.spec.ts:14:  await testInfo.attach('source-start', { body: JSON.stringify(sources, null, 2), contentType: 'application/json' });
+tests/e2e/v2/journey.spec.ts:57:    await testInfo.attach('source-finish', { body: JSON.stringify(sourcesAfter, null, 2), contentType: 'application/json' });
+tests/e2e/v2/journey.spec.ts:70:    await testInfo.attach('attempt-audit', { body: JSON.stringify(audit), contentType: 'application/json' });
+tests/e2e/v2/journey.spec.ts:179:      await testInfo.attach('actual-chapter-audit', { body: JSON.stringify(audit), contentType: 'application/json' });
+src/ma-giau-lac/core/player.ts:27:export function advancePlayer(
+src/ma-giau-lac/core/player.ts:28:  player: PlayerController,
+src/ma-giau-lac/core/player.ts:45:export class PlayerController {
+src/ma-giau-lac/core/player.ts:58:    requestPointerLock: () => Promise<void> | void;
+src/ma-giau-lac/core/player.ts:154:  requestPointerLock(): Promise<void> | void {
+src/ma-giau-lac/core/player.ts:155:    return this.inputAttachment?.requestPointerLock();
+src/ma-giau-lac/core/player.ts:195:    const requestPointerLock = (): Promise<void> | void => {
+src/ma-giau-lac/core/player.ts:203:        const result = canvas.requestPointerLock();
+src/ma-giau-lac/core/player.ts:218:      void this.requestPointerLock();
+src/ma-giau-lac/core/player.ts:292:    const owner = { requestPointerLock, detach };
+tests/e2e/v2/finales.spec.ts:72:    await testInfo.attach('actual-finale', { body: JSON.stringify(evidence), contentType: 'application/json' });
+src/ma-giau-lac/world/world.test.ts:3:import { PlayerController, advancePlayer } from '../core/player';
+src/ma-giau-lac/world/world.test.ts:58:      const player = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:61:      for (let i = 0; i < 50; i++) advancePlayer(player, 0.05, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:67:      const solid = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:70:      for (let i = 0; i < 60; i++) advancePlayer(solid, 0.05, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:393:        const player = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:396:        for (let frame = 0; frame < 45; frame++) advancePlayer(player, 0.05, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:454:      const player = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:460:        advancePlayer(player, elapsed, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:525:        const player = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:528:        for (let frame = 0; frame < 80; frame++) advancePlayer(player, 0.05, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:567:  it('blocks closed or peeking doors for PlayerController while allowing walkthrough when open', () => {
+src/ma-giau-lac/world/world.test.ts:575:      const blockedPlayer = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:578:      for (let i = 0; i < 60; i++) advancePlayer(blockedPlayer, 1 / 20, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:586:      const gatePlayer = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:589:      for (let i = 0; i < 80; i++) advancePlayer(gatePlayer, 1 / 20, world.colliders, true);
+src/ma-giau-lac/world/world.test.ts:592:      const housePlayer = new PlayerController();
+src/ma-giau-lac/world/world.test.ts:595:      for (let i = 0; i < 90; i++) advancePlayer(housePlayer, 1 / 20, world.colliders, true);
+tests/e2e/v2/observe.ts:17:const qaPlayerUpdate = PlayerController.prototype.update;
+tests/e2e/v2/observe.ts:18:PlayerController.prototype.update = function(...args) {

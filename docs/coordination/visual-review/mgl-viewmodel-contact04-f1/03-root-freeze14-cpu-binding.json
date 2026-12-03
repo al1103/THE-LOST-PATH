@@ -1,0 +1,16 @@
+{
+  "cpuGO": true,
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "runId": "freeze14-run01",
+  "harnessSHA256": "b60623f4e7ae14dc4322326a8b7fb2460014e5861a328d70c2a11540e4f63a8f",
+  "manifestPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-player-p02/source-freeze-14-manifest.json",
+  "manifestSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "authorityPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+  "authoritySHA256": "bc0166d3949f740094b2d52eb930b82c72e147709391a83f6b45df5e844f0092",
+  "playerPhysicsProofPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-player-p02/root-player-physics-proof.json",
+  "playerPhysicsProofSHA256": "a833486955d5ea3543dc769b3dd16351ee201d61b5c524dcf2b47dca19548b4e",
+  "UTC": "2026-12-03T08:22:30.762699+00:00",
+  "scope": "One finite F1 batch only; declared stage and whole50s limits; no source/browser/tests; selfsolid/attachment unproven remains BLOCKED",
+  "beforeSourceMetadataCount": 54,
+  "runtimeInventoryCount": 41
+}

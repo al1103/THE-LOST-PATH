@@ -1,0 +1,13 @@
+{
+  "UTC": "2026-12-03T05:15:03.581233+00:00",
+  "PID": 65324,
+  "PGID": 65324,
+  "startNewSession": true,
+  "command": [
+    "node",
+    "/tmp/mgl-favicon-network-diagnostic01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "absoluteBudgetSeconds": 45,
+  "deadlineMonotonic": 615236.515351416
+}

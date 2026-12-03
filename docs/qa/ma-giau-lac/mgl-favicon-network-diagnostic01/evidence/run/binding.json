@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+    "/tmp/mgl-favicon-network-diagnostic01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startedUTC": "2026-12-03T05:15:03.802Z",
+  "ownedNodePID": 65324,
+  "sourceBindingPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-favicon-network-diagnostic01/03-root-execution-binding.json",
+  "sourceBindingSHA256": "c62c0510368d26f97438c900dce7e39d8183cd6af4668f7bbd27125d11516421",
+  "harnessSHA256": "9b3620deed9811d10272169745c0308816ed1dcce8283e21a4f0d712f0d894bc",
+  "config": {
+    "channel": "chrome",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "browserCount": 1,
+    "contextCount": 1,
+    "pageCount": 1,
+    "retries": 0,
+    "activeMS": 35000,
+    "absoluteMS": 45000,
+    "observeMS": 8000
+  }
+}

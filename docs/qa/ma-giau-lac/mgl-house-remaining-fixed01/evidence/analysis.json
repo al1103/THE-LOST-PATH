@@ -1,0 +1,86 @@
+{
+  "UTC": "2026-12-03T09:10:00.045855+00:00",
+  "actualNodeExitCode": 0,
+  "actualSupervisorExitCode": 0,
+  "runtimeFaults": 0,
+  "plannedPNGs": 4,
+  "diagnosticPNGs": 0,
+  "oldNative14ReusedNotRerun": {
+    "resultPath": "/tmp/mgl-house-feedback-closeup02-successor/native-result.json",
+    "resultSHA256": "44c0feaa02083c3ed65f36cf921a8903c7c156dfb7896599c4642239096e5248",
+    "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+    "actual10PASS": true,
+    "reusedNotRerun": true,
+    "oldReadinessSHA256": "386e9cf5c649e2376db9bd0d431db65ca8b072e350a044fa23749d213710c8d4"
+  },
+  "noO1Recapture": true,
+  "noWAITOrAdjustment": true,
+  "rawJSONLDeepEqualsResultEvents": true,
+  "eventCount": 430,
+  "eventTypes": {
+    "operation-intent": 124,
+    "operation-return": 124,
+    "source-guard": 8,
+    "request": 54,
+    "console": 4,
+    "navigation": 2,
+    "Start-native-return": 2,
+    "native-action-budget": 36,
+    "key-pulse": 17,
+    "key-up": 17,
+    "native-keypress": 7,
+    "common-route-complete": 2,
+    "native-mouse-move": 12,
+    "commanded-aim": 2,
+    "all-owned-inputs-up": 7,
+    "PNG-stable": 4,
+    "cleanup-intent": 3,
+    "cleanup-return": 3,
+    "house-prompt": 1,
+    "entry-candidate": 1
+  },
+  "cleanupReturns": [
+    {
+      "sequence": 145,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T09:05:10.772Z",
+      "elapsedMS": 14972.473334,
+      "journey": "O-outside",
+      "label": "context.close"
+    },
+    {
+      "sequence": 426,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T09:05:25.200Z",
+      "elapsedMS": 29401.0065,
+      "journey": "I-interior",
+      "label": "context.close"
+    },
+    {
+      "sequence": 430,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T09:05:25.466Z",
+      "elapsedMS": 29666.370792,
+      "journey": "I-interior",
+      "label": "browser.close"
+    }
+  ],
+  "ownedProcessChecks": [
+    {
+      "kind": "PID",
+      "value": 39601,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T09:10:00.045324+00:00"
+    },
+    {
+      "kind": "PGID",
+      "value": 39601,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T09:10:00.045573+00:00"
+    }
+  ],
+  "oldNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN/rootcauseUNKNOWN",
+  "oldDIAG": "runtimeNOTREPRODUCEDonly/posthoc310timingleaves108eventsretained",
+  "predecessorCaptureTimeout": "REVIEW_TIMEOUT retained as operationalQAstop/notgamefailure;dx-40dy160 NOTAPPLIED",
+  "imageConclusion": "Capturecomplete;visualfeedbackstillpartial/open;noisolatedF/fullhouse/P1/Gateclosure"
+}

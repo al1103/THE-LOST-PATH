@@ -1,0 +1,38 @@
+[
+  {
+    "reviewId": "R1",
+    "image": "O1-attempt1.png",
+    "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8",
+    "phase": "O1",
+    "attempt": 1,
+    "command": {
+      "command": "adjust",
+      "reviewId": "R1",
+      "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8",
+      "note": "05 đã mở PNG gốc: nhà/cột chiếm trái, hay phải và một lá chuối gần mái; cây và junction chưa rõ. Một adjustment được phép để lùi và mở khung lên/phải.",
+      "dx": 160,
+      "dy": -100,
+      "body": {
+        "key": "s",
+        "durationMs": 300
+      }
+    },
+    "UTC": "2026-12-03T08:42:39.035Z",
+    "rootIndependentReview": "PENDING"
+  },
+  {
+    "reviewId": "R2",
+    "image": "O1-attempt2.png",
+    "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "phase": "O1",
+    "attempt": 2,
+    "command": {
+      "command": "finish-unverified",
+      "reviewId": "R2",
+      "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+      "note": "05 đã mở ảnh gốc attempt2: thấy mép mái/cột trái và ụ rơm tách ở phải, một lá oval giữa nhưng thân/cây và độ sâu junction vẫn tối, không đủ whole samejunction. Đã dùng một adjustment O1; giữ HOUSE_JUNCTION_UNVERIFIED, dừng O theo phương pháp và chuyển I riêng."
+    },
+    "UTC": "2026-12-03T08:43:35.911Z",
+    "rootIndependentReview": "PENDING"
+  }
+]

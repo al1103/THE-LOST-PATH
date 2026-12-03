@@ -1,0 +1,98 @@
+{
+  "UTC": "2026-12-03T05:05:56.445302+00:00",
+  "GO": "QA05 one minimal diagnostic run only after harness ready/freshguards/health",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceFreeze": "docs/coordination/audio/mgl-opening-media-b06/source-freeze-13-manifest.json",
+  "sourceFreezeSHA256": "90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381",
+  "metadataCount": 54,
+  "runtimeInventoryCount": 41,
+  "iconSupplementCurrentOnly": {
+    "path": "public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "mtime_ns": 1796032192807596631,
+    "size": 454
+  },
+  "authoritySHA256": "7c599695a82b4c23c0e1d5b1fe8b9c75f6a0e5f31cfd055515983a232b4ad6ee",
+  "proposalSHA256": "d689053d5c3475be8603605ab9657c92f367272b66b3d059ec780796cbd134b6",
+  "notesSHA256": "719877f7ff5c020de3327aef42ee53996db41c79684c1e9a0498979a71c2e478",
+  "healthNoFaviconGET": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "21a453d6a751a42ab8f9d5c2c6773a7297edc603ac518240f713de73571dde05",
+      "bytes": 1005,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3ed-wgglein4873OTPKIUXXCSeNn/iU\"",
+        "Date": "Thu, 03 Dec 2026 05:05:56 GMT",
+        "Connection": "close",
+        "Content-Length": "1005"
+      }
+    },
+    {
+      "path": "/src/ma-giau-lac/main.ts",
+      "status": 200,
+      "sha256": "9775bd180b40cd0fb97137f4c38f9a6afb162889d4e9adb5ad1288ffa147d66d",
+      "bytes": 41071,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3048-1lrPmyjRKgd+hv6CwlyOOdg1Mhc\"",
+        "Date": "Thu, 03 Dec 2026 05:05:56 GMT",
+        "Connection": "close",
+        "Content-Length": "41071"
+      }
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "status": 200,
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "bytes": 46285,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3cfa-KdbdgSxgddHzr+Bf/ox8LU1JGCo\"",
+        "Date": "Thu, 03 Dec 2026 05:05:56 GMT",
+        "Connection": "close",
+        "Content-Length": "46285"
+      }
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "status": 200,
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "bytes": 12119,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2f57-4c5LIVu1VJZMDd0KOMW9qGZ4Gdk\"",
+        "Date": "Thu, 03 Dec 2026 05:05:56 GMT",
+        "Connection": "close",
+        "Content-Length": "12119"
+      }
+    },
+    {
+      "path": "/@vite/client",
+      "status": 200,
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "bytes": 224370,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"a5ef-cdtFz78RySN1qxK1YDT3nMhpkmM\"",
+        "Date": "Thu, 03 Dec 2026 05:05:56 GMT",
+        "Connection": "close",
+        "Content-Length": "224370"
+      }
+    }
+  ],
+  "allProductionWriters": "STOP",
+  "otherBrowserCPUQA": "NONE;P02/F1 proposals/PRE only",
+  "previousFailedNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN"
+}

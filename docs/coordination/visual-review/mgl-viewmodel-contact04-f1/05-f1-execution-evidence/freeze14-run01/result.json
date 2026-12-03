@@ -1,0 +1,39 @@
+{
+  "status": "STOPPED_FAULT_OR_BINDING",
+  "scope": "FINITE_RAW_WITNESSES_ONLY_NO_PRODUCTION_OR_GATE",
+  "headCameraNear": 0.035,
+  "affectedForearmMinDepth": 0.036,
+  "plannedJointStates": 16,
+  "plannedFixtures": 9,
+  "plannedOrientations": 3,
+  "plannedSlots": 432,
+  "maxEndpointChecks": 864,
+  "stages": {},
+  "slots": [],
+  "witnesses": [],
+  "limitations": [
+    "BLOCKED_SELF_SOLID",
+    "ATTACHMENT_UNPROVEN",
+    "NO_RUNTIME_VISUAL_OR_PERFORMANCE_ACCEPTANCE"
+  ],
+  "startedUTC": "2026-12-03T08:23:59.664Z",
+  "bindingSHA256": "7e4bcea59fa4382517e2d06d1aec8ed7fc4b72f04a36e9560f2c5877d07da47d",
+  "error": {
+    "name": "Error",
+    "message": "inventory_drift",
+    "stack": "Error: inventory_drift\n    at assertion (file:///private/tmp/mgl-contact04-f1/evaluator.mjs:21:48)\n    at sourceGuard (file:///private/tmp/mgl-contact04-f1/evaluator.mjs:46:3)\n    at evaluate (file:///private/tmp/mgl-contact04-f1/evaluator.mjs:218:303)\n    at file:///private/tmp/mgl-contact04-f1/evaluator.mjs:234:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)"
+  },
+  "wallMs": 4.297999999999998,
+  "cpuMs": 3.866,
+  "attemptedRegions": 0,
+  "endpointChecks": 0,
+  "notRunSlots": 432,
+  "endedUTC": "2026-12-03T08:23:59.668Z",
+  "isolatedRigDisposeCalled": false,
+  "generatedFactories": [],
+  "productionWrites": 0,
+  "browserRuns": 0,
+  "gatePassed": false,
+  "selfSolidAccepted": false,
+  "attachmentAccepted": false
+}

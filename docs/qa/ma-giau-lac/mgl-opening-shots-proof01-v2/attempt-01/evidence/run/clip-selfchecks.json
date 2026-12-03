@@ -1,0 +1,27 @@
+[
+  {
+    "id": "vertices-outside-but-crosses",
+    "expected": "INTERSECTS",
+    "actual": "INTERSECTS"
+  },
+  {
+    "id": "fully-outside-right",
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE"
+  },
+  {
+    "id": "touch-right-boundary",
+    "expected": "AMBIGUOUS",
+    "actual": "AMBIGUOUS"
+  },
+  {
+    "id": "strictly-inside",
+    "expected": "INSIDE",
+    "actual": "INSIDE"
+  },
+  {
+    "id": "touch-near-plane",
+    "expected": "AMBIGUOUS",
+    "actual": "AMBIGUOUS"
+  }
+]

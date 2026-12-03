@@ -1,0 +1,34 @@
+[
+  {
+    "source": "/tmp/mgl-opening-shots-proof01-v2-helper03/README.md",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/README.md",
+    "sha256": "a8ecb84b5e0f8fb3fda1c1e4bb33a46698f3d14d6475eeb0cad3b1d07fa25db0",
+    "bytes": 12031,
+    "byteExact": true,
+    "importedParsedOrExecutedBy05": false
+  },
+  {
+    "source": "/tmp/mgl-opening-shots-proof01-v2-helper03/clip.mjs",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/clip.mjs",
+    "sha256": "549ca5590fb42153b02a2b553de21ab817dcd8b30ce1d4f9b26206fc11bbf278",
+    "bytes": 6983,
+    "byteExact": true,
+    "importedParsedOrExecutedBy05": false
+  },
+  {
+    "source": "/tmp/mgl-opening-shots-proof01-v2-helper03/bindings.mjs",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/bindings.mjs",
+    "sha256": "b24c515001331008911048adabb3cd7a503901653639431b33ee16d6e96b5885",
+    "bytes": 17118,
+    "byteExact": true,
+    "importedParsedOrExecutedBy05": false
+  },
+  {
+    "source": "/tmp/mgl-opening-shots-proof01-v2-helper03/recipe.mjs",
+    "copy": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/recipe.mjs",
+    "sha256": "11d381bade7c4bae9b4fc6db5c30a379e66bbdc1640454ac4367c420e17710b1",
+    "bytes": 12591,
+    "byteExact": true,
+    "importedParsedOrExecutedBy05": false
+  }
+]

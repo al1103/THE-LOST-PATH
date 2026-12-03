@@ -1,0 +1,158 @@
+Bạn là Claude reviewer độc lập, CHỈ NHẬN XÉT, không tools/không sửa tệp. Review đúng phần sắp làm HOUSE-FEEDBACK-CLOSEUP02-SUCCESSOR (new P02 source QA), không review ảnh/không tạo mã/không thay nghiệm thu. Ba tài liệu nguyên văn sau đây có thứ tự: successor addendum thay riêng baseline/sourceversion; mọi route/fault/assertion/budget/baseRootnotes giữ. Chỉ ra điểm mơ hồ, rủi ro, thiếu criteria và kết luận OVERALL: PASS hoặc OVERALL: BLOCKED cho phương pháp hiện tại, không art/game/native PASS.
+Root đã nhận exact P02owner26focused/753full18files/types/UI/diff0 +build0 và Rootphysicsproof: alloldprefix constants/constructor/reset/pose/update unchanged afterprivateinputownerslot removal; main exactly one callee canvas.requestPointerLock→player.requestPointerLock; actualif(result)guard unchanged. New Freeze14 manifest SHA243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58,54metadata/inventory41/51outsideP02unchanged. Source allSTOP. ExactmethodF1CPU stage approved independently and will beformalSTOP before anynewbrowser; currentauthorityCPUonly isNOTbrowserGO. QA successor sourcebaseline now known exact14; Root will guard/rebind authority+freshhealth beforeQA GO. NewNative10 is first nativeQA ofchangedP02version; failedNative13unknowncause/history not erased. No silentretry/reclassification/whitelist orsourcefix. Existing minimalDIAG immutabletimelinegap noted, no newcollector proposed. No need askuserpermission ifPASS; Rootautodispatchwithin scope. Critically distinguish intendedinput ms/actualnativebehaviour and componentunit/mock versus actualnativeprovenance. Child/voice/camera/filmnotinthispart.
+
+
+=== proposal-successor.md SHA256 682dbc4bc2e0edcf8866b9245c52d74966bfdb96d1623da5efcc4b8cd0c02445 ===
+# CLOSEUP02 SUCCESSOR — addendum để Claude PRE
+
+**PROPOSAL ONLY · QA05 · 03/12/2026.** Chỉ ghi và đọc lại `/tmp/mgl-house-feedback-closeup02-successor-proposal.md`. Chưa harness/run/browser/HTTP/test/capture/sourcewrite. Canonical duy nhất `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`; không ghi original Documents. Root nhận đúng addendum này cùng hai tài liệu nền dưới đây để Claude PRE, ghi ledger rồi cấp actual successor freeze/authority/health/GO; không hỏi user routine.
+
+## 1. Phạm vi addendum và tài liệu giữ nguyên
+
+Incorporate đầy đủ **exact method** `/tmp/mgl-house-feedback-closeup02-proposal.md` SHA **40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96** và `docs/coordination/visual-review/mgl-house-feedback-closeup02/02-implementation-clarifications.md` SHA **1344dea04004f2edb3ad8c031ddbf2521d52fd0c2ac77cc884e483b4b9488dd0**. Addendum chỉ thay baseline/version binding, điều kiện phải chạy Native10 đầu tiên trên P02 mới và đường dẫn evidence để giữ lịch sử; không thay route, input durations, mouse bounds, số adjustment, fault rules, timeout, assertions, screenshot budgets hoặc điều kiện visual.
+
+**Thay các baseline clauses cũ:** không còn yêu cầu main/player byte-equal Freeze12/13, không reuse Native12/Native13/DIAG làm currentPASS. Chỉ chấp nhận exact P02 delta đã PRE/owner formalSTOP ở ba file trong §2, còn51 metadata ngoài delta giữ Freeze13. Các điều kiện writer06/audio-only trước đây là lịch sử, không quyền sửa thêm audio hoặc mở production ở lần successor. Mọi điều khác ở method+02notes tiếp tục ràng buộc; ambiguity/drift ngoài exact delta→STOP/PRE lại, không tự nới.
+
+Closeup02 Freeze13 cũ vẫn **0PASS/1FAIL/9NOT-RUN** vì favicon ERR_ABORTED. DIAG01 mới runtime0fault/NOT_REPRODUCED chỉ minimalrun; actualNode0 và posthoc mutabletiming PROVENANCE_GAP giữ nguyên, rootcause oldabort UNKNOWN. Không gọi P02 là faviconfix, không reclassify artifact cũ hoặc suy ra asset cũ harmless.
+
+## 2. Successor binding bắt buộc trước mọi run
+
+Root đang nhận fullhandoff/build và sẽ cấp actual successor manifest path+SHA, authoritySHA/status/permittedWrites[], sourceRoot, actual54metadata/inventory41 và exact per-file SHA/size/mtime_ns lossless. **Chưa tự đặt Freeze14 hash/authority hoặc coi limitedthaw hiện tại là QA authorization.** Nếu Root manifest không đúng exact three-file delta/51protected/inventory41 phải STOP để PRE/binding lại; không silentlyrebase.
+
+| Exact P02 file | SHA256 actual đã đọc lúc soạn |
+| --- | --- |
+| src/ma-giau-lac/core/player.ts | da986dbe91c4b168fc214273584c79fc61610d9dd6ba8fc0568867ab7e669f10 |
+| src/ma-giau-lac/core/player.test.ts | 6df15deb1fe773c8c4dc9af7dd5ec1cfc8535a8670198261dca9d2be13ffdef3 |
+| src/ma-giau-lac/main.ts | bfd4cf677dbc9f952535fea8a3d41e04a35f0fa6a361f32589aa9edfd5895189 |
+
+Đã read-only đối chiếu Freeze13 manifest SHA90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381: đúng3paths trên đổi, **51/51 metadata ngoài3paths byte/size/mtime giữ**, runtimeinventory41. Main actualdiff duy nhất `canvas.requestPointerLock()`→`player.requestPointerLock()` tại callee, surrounding guarded `if(result) void result.catch(...)` giữ; player đổi ownedentry/attachmentcleanup theo P02, không dùng việc source khác làm quyền chỉnh route/physics. Full proof/checks do02/Root handoff, không biến owner26focused/753full/types/UI/diff0 hoặc4OLDAPIsemanticRED thành05nativePASS.
+
+World/doors/colliders/renderer/rig/UI/6E2Einputs/configs và physics bodies/constants vẫn protected. QA config `/tmp/mgl-isolated-qa.config.ts` SHA9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9; Vite config `/tmp/mgl-isolated-vite.config.mts` SHAe0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f giữ. Guard full actual successor trước/sau Native10, trước/sau O/I, cuối copy. AllproductionSTOP/permittedWrites[] khi RootGO. F1 CPU stage chỉ chạy serial theo RootGO, hoàn tất/STOP trước05browser; không concurrent compiler/inference/browser/camera/staticprobe. P02 sourcehandoff không cấp thaw cho05.
+
+Icon bổ sung **current-only**: `public/ma-giau-lac-icon.svg`, regular canonical non-symlink, SHA6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d,454bytes,mtime_ns1796032192807596631; bind/copy/guard riêng trước/sau, không retrofreeze vào cửa sổ Native13 cũ. Nếu Root gộp icon vào successor manifest thì ghi đúng newcount/nguồn và PRE/binding rõ; không âm thầm đổi54. Không assetfix/faviconwarmup/cacheoverride.
+
+Freshhealth ngay trước browser: root/main/UI/CSS/@vite/client HTTP200 + actual createGameRenderPipeline/maincallee marker và servedhash của successor, không reuse oldmain responseSHA thànhcurrent. Không GETicon trong health. Health/source/config/icon fault→STOP khôngrestart. Root quản server; chưa làm health trong proposal này.
+
+## 3. Một Native10 đầu tiên trên new P02 source
+
+Sau actualfreeze+PREPASS+ledger+RootGO và F1 CPU slot trảSTOP, chạy **đúng một unchangedNative10** trên successor; đây **FIRSTQA của version P02 mới**, không retry lại completedFreeze13stage hoặc cách thử may/faviconwhitelist. Không sửa4specs/2helpers/config/assertions/faultchecks/timeouts/trace/flags.
+
+```text
+MGL_SKIP_SCREENSHOTS=1 node node_modules/@playwright/test/cli.js test --config=/tmp/mgl-isolated-qa.config.ts --workers=1 --retries=0 --max-failures=1 --output=/tmp/mgl-house-feedback-closeup02-successor/native10
+```
+
+Config giữ test45s/expect10s, channelchrome/headless/1280×800/base5174/1worker/0retry, screenshot/trace/videooff. Raw stdout/stderr/UTC/wall/actualexit/testcounts/result/faults/guard/copies lưu run mới, không ghi đè Native13 hoặc DIAG artifacts. Bất kỳ runtime/network/GL/sourcefault hoặc testfailure→firstfailure **STOP**, khôngfix/retry/whitelist; chưa10/10actualPASS thì **0 capture**, O/I NOT-RUN. Chỉ10/10actualPASS+guardnguyên mới O/I cùng version; không gọi PASS12/PASSunit/DIAG0fault thay điều kiện này.
+
+**Không thêm passive network/timing collector mới** vào Native10 hoặc O/I, không đưa DIAG mutableobject collector vào đây. Giữ raw fault fixture/listeners đã có và strict error behavior, không đổi6E2E để thu thêm metadata, không responseintercept/route/bodyread/nativeAPIpatch/initScript hoặc Chrome flags. Nếu cần loggingmethod mới phải PRE riêng; không dùng addendum này làm quyền sửa harness đã hoàn thành.
+
+## 4. Native route/capture nguyên phương pháp và02notes
+
+Hai freshjourneys O rồi I trong một browser, tuần tự, không route/pose/state/save/settings/light overrides. Collider/nativephysics source giữ nên exact recipes giữ; **durationMs là intendedinput, không measured XYZ/pitch/pose**, không sửa duration cứu framing. Require publicHUDplaying/canvasfocus/nativepointerlock theo method; nativepointerlock không có→UNVERIFIED/STOP theo step, không giả lock. Chỉ publicDOM/save-earnedflags read-only đã method cho phép; không privatecamera/state.
+
+- Common: nativeStart→Fon→W2200/up→publicgateMởcửaprompt→E→earnedgateopen readonly→wait400→W2600/up. Rightfencerail vẫn kéo tới z≈−3.6; không strafe sớm.
+- O: D4100/up,S1200/up; O1aimdx+80/dy−40, native20CSSpx/step+2RAF; O2 saureverseaim,D600/up, aimdx0/dy−40. Mỗi vantage chỉ **MỘT adjustment**, reverseaim rồi0hoặc đúng1pulseS/D≤300ms, aimdx[−80,+160]/dy[−100,+60], tối đa2PNG/vantage. Không W/A đểtiếnsát. Phải05+Root mở xác nhận **cùng roof/wall–banana/tree/hay junction** ở2vantage, không dùng khehay hoặc silhouettecrop đóng cả junction. Thiếu→HOUSE_JUNCTION_UNVERIFIED; framingexhaustion củaO vẫn được sangI, runtimefault thìSTOPall.
+- I freshcontext/common→D2100/up; nếu thiếuhouseprompt chỉ boundedalignment A100,D200,A100,W150,S300,W150ms, up+check≤1s sau mỗi pulse/dừngngay khi đạt,≤6pulses. Hết vẫn thiếuprompt→ROUTE_UNVERIFIED/STOPall. Eearnedhouseopen→wait400→W1500/up,D400/up; actualentry cần interiorcontext trongảnh, không duration/save proof.
+- Fon aimdx0/dy+200; previewfloor-on1 rồi allkeysup/05 mởgốc. Hotspot phải thực sự ở floorplane với wallbase/altarlegs, hướng underaltar/rightpatch; dy200 không tự là hitproof. Nếu thiếu, chỉ1aimadjustment **khôngbodystep**, reverseaim rồi dx[−80,+120]/dy[+160,+300] theo20px, preview2. Vẫn thiếu→FLOOR_HIT_UNVERIFIED, không chụp cặp gắn floorproof.
+- Chỉ preview đủ→giữ commandedbody/aim/viewport, không mouse/WASD/crouch/resize giữa cặp: Foff→500ms+2RAF→I0; Fon→500ms+2RAF→I1, không WAIT_REVIEW giữa2shot. Runtimeflicker/idleY vẫn chạy; framing/Ydelta hoặc beamkhôngrõ→isolatedFeffectUNVERIFIED, không photometry/6DoFproof. Chỉnear-floor đủ thì không đóng underaltar/rightfloor còn tối.
+
+Managedstdin whitelist/schema/phase/bounds/counters nhưbase, khôngeval/JS. Khi WAIT_REVIEW tất cả keys và mouse UP, ảnh/hash/DOM/inputledger ghi xong mới yield; không input trong lúc mởảnh. Nativeaim endpoints cách viewportedge≥8px, vượtbiênSTOP khôngsilentclamp; reverseaim vềinputorigin trướcbodystep không là measuredpose restoration.
+
+Budgets giữnguyên: ≤10s/action/publiccondition, doorprompt5s; nativeaction≤90s/journey; wall≤300s/journey/600sbatch ngoàiNative10. WAIT≤min(60s,remainingjourney,remainingbatch), không cộng budget mới; watchdog/finally keyUP/mouseUP/close, timeoutUNVERIFIED/NOT-RUN đúngstep. 1worker/0retry. **Min4useful chỉmục tiêu**, max8planned:O1≤2+O2≤2+floorpreview≤2+Fpair2, thêm≤2diag chỉhiệntrạng firstfault/khôngđổiroute/input hay dùngdiag thêmframing. Giữ mọiattempt khôngoverwrite/retouch/crop/tăngsáng.
+
+05 mở **từng PNGgốc**, ghi subject/hash/framing/readability/ink/cel/chiaroscuro/sepia/contact cụthể;00 mởđộc lập. Bấtđồng/subjectmissing/tối/crop→OPEN/UNVERIFIED wholeview; không gửiảnhClaude. VisibleP0/P1 vẫn báo/chặn, giaoowner03 geometry/04rig/02render đúnglease, khôngsourcefix05. Không đẩy cây/lá xuyên nhà thànhUNKNOWN nếu ảnh đã chứngminh lỗi, không coi shadow/silhouette2D tự là penetrationproof.
+
+## 5. Giới hạn P02 coverage và bàn giao
+
+Native10 granted Start/mouse-look/route đang kiểm chỉbehavior trên môi trườngbrowser thật được quan sát. Nó **không đóng denied/unsupported/lategrant/event-only nativeprovenance**: P02 unit NodeEventTarget/mockPromise/nativevoid/error tests không là browser useractivation/actualgrant/stale-documentevent proof. Không force deny/unsupported bằngflags/patch/stub ở stage này; không claim actualnativeprovenance từ unitmock. Attachment/epoch/Promiseownership proof và staleactualgrant/nativevoidevent debt giữ phạmvi ownerhandoff; nếu muốn nativebranchQA riêng phải proposal/PRE riêng. Không VIS/Gate/intro/VO/camera/audioquality/Windows/file://offline/100%GPUdispose claim.
+
+Proposed new artifacts chỉ `/tmp/mgl-house-feedback-closeup02-successor/**` và `docs/qa/ma-giau-lac/mgl-house-feedback-closeup02-successor/**` sauGO, khôngoverwritereport cũ. Lưu exact command/config/source/harness hashes/exits/UTC/wall/input/DOM/focus/pointerlock/allfaults/healthheaders/guards/selectedPNGpaths+hashes/05+Rootreview/copyreadback/index vàformalSTOP. Root+05 chỉ đóng đúngsubject đã thấy; cònphụthuộc/UNVERIFIED vẫnOPEN. AllsourceSTOP giữ tới00chuyển, không tự tiếpbrowserkhác saustage.
+
+**FORMAL STOP — PROPOSAL ONLY.** Chưa có successorfreezehash/GO trong bản này; chưa browser/test/harnessrun/capture/HTTP/productionwrite. Chờ00 gửi exactaddendum+base+notes ClaudePRE và cấp binding/serialexecutionGO, không hỏi userconfirmation.
+
+
+=== base-method.md SHA256 40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96 ===
+# HOUSE-FEEDBACK-CLOSEUP02 — phương pháp nhỏ để PRE
+
+**PROPOSAL ONLY,03/12/2026.** QA05 chỉ đọc lại source/collider và ghi/tmp này; chưa browser, Native10, capture, probe hoặc productionwrite. House01 đã formalSTOP. Cần khép đúng hai phản hồi còn mở: junction nhà–banana/tree/hay và sàn tối trong nhà; không lặp ảnh sát cột che subject hoặc dùng beam trên wall thay floor.
+
+## 1. Nguồn và regression trước GO
+
+06 hiện chỉ được sửa audio/opening.ts và opening.test.ts choP2; **không chạy khi writer còn hoạt động**. Root cấp actual successor freeze/manifest SHA/counts/authority SHA và health/GO sau STOP, dự kiếnFreeze13 nhưng không tự gán hash/count. Toàn bộ main/world/doors/player/renderer/UI/rig vàE2E/config phải bytekhớp per-fileSHA Freeze12 để dùng route này; ngoài exact2audiofiles đượcRoothandoff thìSTOP/PRE lại. GitM không là drift từfreeze. Đã kiểm52protectedpaths ngoài2file này bytekhớp khi soạn.
+
+Nếu fullsource đã đổi từFreeze12, chạy **một unchangedNative10 trên newfreeze**, không dùng PASS12 thành currentPASS. Dùng config/tmp/mgl-isolated-qa.config.ts SHA9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9:45s/expect10s,Chrome/headless,1280×800,1worker/retries0,base5174.4specs/2helpers/assertions/faultchecks giữnguyên; MGL_SKIP_SCREENSHOTS=1, max-failures1, output/tmp/mgl-house-feedback-closeup02/native10. Chỉ10/10actualPASS+guardnguyên mới tiếp. Nếu nguồn đúng nguyênFreeze12 và Root chọngiữ, reuse reportHouse01 SHA69bb552ff7e967ba2995df20be1640be0f8f94e809aee0196dbe0fa1a635a578, không rerun stageđãxong.
+
+05 chỉ ghi/tmp vàdocs/qa/ma-giau-lac/mgl-house-feedback-closeup02/**. Không source/test/config/deps/light/exposure/shader edits, VO/media/introactivation hoặcnewreadPixelsprobe. Root quản lýserver; HTTP200 root/main/UI/CSS/@vite/client+mainmarker trước browser; lỗi→STOP, khôngrestart.
+
+## 2. Collider đã đọc và lý do đổi framing
+
+Player1.8m/s,radius0.23,substeps<=0.06; durations là intendedinput, không measured displacement. Rightfencerail x1.62 kéo tới z≈-3.6 nên giữcommonroute postgateW2600 trướcstrafe. Housefrontwalls/posts/openleaf vàaltarshelf làcolliders; porchstep/plinth khôngđăngkýcollider nhưng không vìvậy suyđiđược. House córotationnhẹ. Haylowercollider quanh(9.4,-5.4);banana(10.3,-9.5),tree(10.5,-12.3) ở ngoài mépphải. Không đi vòng sau/đâm qua hay/trunk/wall.
+
+House01 B2 đã đi được sangyard nhưng quágần/crop; nay lùi xa thêm để roofedge vàplant/hay cùng khung. Commonroute mỗijourney: freshStart nativeclickcenter→Fon→W2200/up→publicgateMởcửaprompt→E→read-onlyearnedgateopen→400ms→W2600/up. Require canvasfocus/HUDplaying/nativepointerlock. Không fake save/settings hoặc đọc privatecamera/XYZ.
+
+Mộtbrowser, hai freshcontexts/journeys tuần tự:Ooutside rồiIinside. Saucommonroute không giảtọađộ đạtđược; ảnh vàpublicprompt mới quyếtđịnhđủ hayUNVERIFIED.
+
+## 3. Bounded adaptive control — không chạy thả nổi
+
+Harnesstmp tươnglai chỉ có counter/budget/nativewaypoints, không giữ hoặc truycập gamehiddenstate. Chạy trong managedexecsession có thể tiếp tục qua stdin JSON-lines; không daemon/nohup. Chỉ nhận command whitelist theo phase: acceptframe, adjusttheoboundsdưới, finish-unverified, abort. Khôngeval/JS tùyý.
+
+Khi yield đểagent mở PNG: đãkeyUP hếtWASD/E/F/Q, mouseUP; không chạm input khi agent xem. Gameplay/render/lights/flicker vẫn chạy; khôngpause, freezeclock hoặc sourceHMR. Node lưu PNG/hash/DOM/inputledger rồi báo WAIT_REVIEW;05 mở PNGgốc và chọn bước tiếp trongscope, không hỏi userroutine. Root có thể mở cùngảnh; Rootreview độclập bắtbuộc trướckếtluậncuối.
+
+**Hardbudgets:**1worker/0retry;10s/action/publiccondition (doorprompt5s); nativeactiontime<=90s/journey; walltime<=300s/journey **kểcảchờxemảnh**,600s hai journey, ngoàiNative10. Mỗilần WAIT_REVIEW tốiđa60s không cócommand→keyup/close/STOP với REVIEW_TIMEOUT_UNVERIFIED, khônggiữbrowser vôhạn. Agent có thể finish-unverified sớm. Runtime/network/GL/sourcefault→STOPtoànbộ ngay, không vòngđiềuchỉnh mới.
+
+Mouseaim native20CSSpx/step,2RAF/step. Offset tính từ publicStartmouseorigin/recordedendpoint, **không camera angleđo thật**; mọiendpoint nằm trongviewport cáchbiên>=8px, vượtbiên→STOP khôngclamp âmthầm. Trướcbodystep phải reverse nativeaimwaypoints vềinputorigin; khôngclaimcameraposeđãkhôiphụcchínhxác. Không syntheticmovementX/teleport/getObjectByName/camera matrices/state injection.
+
+## 4. O — hai vantage cùng junction, tốiđa4 PNG
+
+Saucommonroute: **D4100/up,S1200/up** (lùi nhiều hơnHouse01S700). Không đi xuyênrào; đây chỉrecipe đã dựa collider, không XYZproof.
+
+- **O1:** candidateaimdx+80,dy-40; chụpO1-attempt1 rồiallkeysup/yieldxem. Bắtbuộc thấy mépwall/roof cùngbanana/tree/hayjunction cần so vớiO2; không chỉ một mảngwall/cột. Nếuđủ, dùng ảnhđó làmO1final. Nếuthiếu, chỉmộtadjustment: reverseaim, tùychọn **mộtpulseS hoặcD tốiđa300ms** (hoặc0), aimmới trongdx[-80,+160],dy[-100,+60], native20pxsteps; chụpO1-attempt2. KhôngW/A đểtiếnsátwall/hay. Tốiđa2ảnhO1.
+- ĐãđánhgiáO1, reverseaim; **D600/up** tạocandidatevantagebody thứhai, khôngtuyênbốđãdịch1.08m. **O2:** candidateaimdx0,dy-40; chụp/xem. Tốiđa mộtadjustment có cùngS/D<=300ms vàaimboundsnhưO1, tốiđa2ảnhO2.
+
+Nếu sau2ảnh/vantage vẫnthiếusubject, giữviewUNVERIFIED vàfinishjourneyO, không tựthêmbodypath/ảnh. Framingexhaustion không làruntimefault nên vẫnđược sangjourneyI đểkiểmfloor; toànjunctionvẫnOPEN. Phải chọn rõ O1final/O2final từảnhđãlưu và05+Root xem **cùngvùngjunction** ởhaivantage; nếukhông, HOUSE_JUNCTION_UNVERIFIED. Không dùng mộtkhehay/nhà hoặc silhouette chồng2D làm kếtluận toànbananatree khôngxuyên.
+
+## 5. I — beam phải chạm floor trước khi chụp cặp
+
+Freshcontext; commonroute→D2100/up→publichouseMởcửaprompt. Nếuchưađạt, đúngalignmentsearchHouse01 **A100,D200,A100,W150,S300,W150ms**, upđủ vàcheckprompt<=1s saupulse, dừngngay khiđạt; tốiđa6pulses. Sauđókhôngprompt→ROUTE_UNVERIFIED/STOPall, khôngtiêmpose. Cóprompt→E→read-onlyearnedhouseopen→400ms→W1500/up,D400/up. Entry đượcHouse01 ảnh hỗtrợ trên protectedgeometry; phầnmới vẫnphảicóinteriorcontexttrongảnh, không suy actualentrytừsave/holdtime.
+
+**Không dùng olddy+60.** VớiFon, aimnative **dy+200,dx0 từinputorigin** (ướcinput, khôngpitch đo); chụpP-floor-on1/allkeysup/yield.05 mởảnh: phải thấy hotspot thực ở **mặtphẳngfloor** cóbiên/perspective với wallbase/altarlegs, nhắm vùngsànphải/underaltarcòn tối; hotspot trênwall khônghợp lệ. Không nhận floorhit chỉvìdy200.
+
+Nếu chưađủ, chỉmộtaimadjustment, **khôngbodystep**: reverseaim vàchọn newtargetdx[-80,+120],dy[+160,+300] từorigin (20pxincrements), chụpP-floor-on2/xem. Tốiđa2floorpreviews. Nếu vẫnkhôngxácđịnhđược hotspotfloor hoặc vùngtối mục tiêu, FLOOR_HIT_UNVERIFIED, không chụp cặp gắnnhãn floorproof; đóngjourney. Không tănglight/exposure/chỉnhmaterial.
+
+Chỉ khipreview đủ, giữnguyên commandedbody/heading/viewport, khôngWASD/mouse/crouch/resize nữa; bỏ WAIT_REVIEW giữahaishot:
+
+1. NativeFonce(off),500ms+2RAF, chụp **I0-floor-f-off.png**.
+2. NativeFonce(on),500ms+2RAF, chụp **I1-floor-f-on.png**.
+
+Cặp phải thấy **cùng vùngfloor** đãchọn cùng wallbase/altarleg làmdepthcontext. IdleY/flicker/runtime vẫnchạy; nếu cóframing/verticaldelta hoặc khôngthấybeamhitfloor rõ thì **UNVERIFIED cho isolatedFeffect**, không gánmọikhácbiệt choF. Đây quan sátreadability từngảnh, khôngphotometrycôlập/6DoFproof. Nếu chỉ thấyfloorđoạngần màkhôngđủunderaltar/rightpatch thì ghiđúng phạmvi, khôngđóngtoànbộphản hồisàn tối.
+
+## 6. Sốảnh, verdict và dừng
+
+**Mục tiêu tốithiểu4useful PNG:** O1final,O2final,I0,I1, khôngbảotoàn thành nếuroute/framingchặn. Trầnplanned**8**:O1<=2,O2<=2,floorpreview<=2,Fpair2. Giữtấtcảattempts, khôngghiđèpreviewbằngảnhđẹp. Trầndiag**2** thêmngoài8; chỉảnhhiệntrạngkhilỗiđầutiên, khôngđổiinput/route hoặc dùngdiagđểthêmvòngframing. VìfirstfaultSTOP, thôngthường<=1diag;sourcefaulttrướcbrowser khôngđượctạodiagnguồnchưabind. Không bắtbuộcdùnghếtbudget.
+
+Mỗimandatorysubject thiếu/tối/crop→cảviewUNVERIFIED. P0/P1 nhìnthấyrõvẫnghi riêng/chặn; cây/lá/rơmxuyênváchmái rõ giao03, rig04,render02. Không lấyUNKNOWN đểgiấulỗi hoặc silhouette/shadow làmphysicalpenetrationđãchứngminh. 05mởtừngPNGgốc vàRootmởđộclập, khônggửiảnhClaude/retouch/crop/tăngsáng; bấtđồnggiữOPEN. QUalityGATES hiện hành quyếtđịnhseverity, khôngtựhạP1. KhôngwholeVIS/Gate/intro/media/voice/Windows/nativeGPUdisposalclaim.
+
+Bindactualfreeze/hashes/counts/authority+exactauthorizedP2delta sau06STOP. FullmetadataSHA256/size/mtime_ns lossless+inventory/6E2Einputs/configguard trước/sauNative10(nếuchạy), trướcsauO/I/cuốicopy; thaynguồnngoàidelta→STOP/PRE. Lưu command/exits/UTC/wall/idlewait/inputledger/publicDOM/focus/pointerlock/HTTPheaders/console/requestfaults/PNGpaths+hashes/selectedfinals/05vàRootselfreview,copyreadback/index. Runtimefaultchecks giữtest-support patterns, khôngwhitelist mới. Kếtthúcclosecontexts/browser/keyup vàformalSTOP; khôngsourcefix/rerun/chụpbổsungngoàibudget.
+
+**Hiện chỉproposal;chưacodeharness/browser/capture/test/probe.** Root gửi đúngbản nàyClaudePRE,ghiledger+actualfreeze+GO sauPASS,khônghỏi userroutine.
+
+
+=== base-root-notes.md SHA256 1344dea04004f2edb3ad8c031ddbf2521d52fd0c2ac77cc884e483b4b9488dd0 ===
+# CLOSEUP02 — Chốt sau PRE, không đổi scope
+
+00 · 2026-12-03T04:47:37.020529+00:00
+
+Actual Claude CLI0,91,043s,2026-12-03T04:43:18.681164→04:44:49.724146UTC; PASS đúng proposal40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96.00 đọc fullresponse. Result6607a24886faf0e787510dcfe42741f3e7b93b1c5f48e531f699429d979d8253/reviewe7baa7e4a660ea70151e47d0d7ca3aac3714dcceb60ba89fff4bc9f1ca8bdc64. Chỉ phương pháp, chưa ảnh/regression/Gate PASS.
+
+## Ba điểm cần chốt trước harness
+
+1. Tất cả native key hold ở proposal dùng **milliseconds** và keyup ngay sau pulse. Các tham số phải là entries riêng có tên `durationMs`, không parse chuỗi nén: common W2200ms → E mở cổng → wait400ms → W2600ms; O D4100ms rồi S1200ms; O2 D600ms; mỗi vantage tối đa **MỘT adjustment/một ảnh nữa**, chọn không bodystep hoặc đúng một S/D≤300ms. Reviewer nhắc “2 lần điều chỉnh” là đọc sai số lượng, không quyền thêm lượt. I D2100ms; alignment lần lượt A100,D200,A100,W150,S300,W150ms/checkprompt sau từng pulse/dừng ngay khi đạt, tối đa6; E mở cửa/wait400ms rồi W1500ms,D400ms. Native aim20CSSpx/step/2RAF, bounds nguyên proposal; không đổi duration để cứu framing. Đây là intendedinput, không XYZ/pitch đo được.
+2. Deadline là tuyệt đối và ưu tiên ngắn nhất:90s nativeaction/journey,300s wall/journey,600s wall cảhai ngoàiNative10; WAIT_REVIEW≤60s nhưng phải lấy min với remaining journey/batch. Dùng watchdog hữu hạn, khi hếtbudget phải keyup/mouseup/close trongfinally rồi giữ TIMEOUT_UNVERIFIED/NOT-RUN tương ứng. Không cộng thêm60s nếu gần hết300s; không tự tăng timeout/retry/diagrouting. Timeout review/framing không là runtime defect; runtime/network/GL/sourcefault vẫn STOPtoànbộ ngay. Khôngeval/stdinJS, chỉschema whitelist/bounds/phase counters; invalidcommand→STOP cólog.
+3. Cùngjunction/floor chỉ được nhận khi05 **và**00 tự mở ảnh và cùng xác nhận đúng vùng. Mỗi người ghi PNG/hash/subject cụ thể/điểm chưa đủ; bất đồng→OPEN/UNVERIFIED và chỉ đề xuất góc/bước sửa nhỏ để PRE riêng, không lấyquyềnleader để épPASS. Không bắt user duyệt routine. Một khehay không đóngbananatree; một đoạnfloor gần không đóngunderaltar/right. Fpair vẫn không photometry cô lập.
+
+## GO có điều kiện
+
+Freeze13 54metadata/inventory41, chỉ2audiofiles đổi so12, toànprotected byte+mtime+size nguyên;08 đã CLOSED B06-R08-01 đúng component, productionbundle null/main FPSdirect. AllproductionSTOP.
+
+05 được viết harness/evidence đúnglease và chạy đúng MỘT Native10 trênFreeze13; nếu10/10actualPASS+allguardsnguyên mới haijourneys O/I. Không reuseNative12 thànhcurrentPASS; không xemunit730 lànative. Capture tốiđa8planned+2diag, giữtấtcảattempts/min4useful là mục tiêu, không épđạt; mởgốc trongWAIT_REVIEW cóallkeysup;Root mởđộc lập sauhandoff. Không studio/renderoverride/privatepose/sourcefix/newprobe. Nếu cófault hoặcsourcechanged, STOP khôngchạylại mù.
+
+Roothealth5HTTP200/mainfactorymarker/configsha đãkiểm lúcbinding;05 lặp health read-only ngay trước browser nếu authorharness kéo dài, lỗiSTOPvàbáoRootkhôngrestartserver. Freeze13 không cho phép camera component chạy song song. Sau formalSTOP mới cameraPROOF01V2 execution hoặc phầnsource kế tiếp cóPRE+lease.

@@ -1,0 +1,19 @@
+{
+  "UTC": "2026-12-03T09:42:17.537175+00:00",
+  "role": "05 supplemental original-image observation;not substitute03+Root",
+  "originalPNG": "/tmp/mgl-opening-shots-proof01-v2/run/images/AF-4x3.png",
+  "PNG_SHA256": "a21d15b6157651b61e23407e831f0dae1ac37893c403b467f83b9ee981e79864",
+  "openedOriginalAfterBrowserClosed": true,
+  "viewport": [
+    960,
+    720
+  ],
+  "observed": "Gần như toàn khung là một mảng tối phẳng; một phần bánh xe bị crop ở góc trên trái. Phụ đề canonical đọc rõ ở dưới, Skip/focusring rõ trên phải. A-road không thể nhận ra hình khối/chi tiết/ý nghĩa con đường trong original này.",
+  "viewVerdict05": "FAIL_OBSERVED_VIEW_FOR_A_ROAD_READABILITY_INTENT",
+  "protectedNumeric": "8sets/5000trianglesOUTSIDE only for AF-4x3;not visibility/art proof",
+  "ui": "Skip/subtitle/focusring visible;canonicalsubtitle/contextUI present;no nativeSkip/media proof",
+  "ratioContactPenetration": "Không đủ chi tiết mặtđường để judge contact/tỷlệ toànscene;không kếtluận xuyên từ ảnhtối.",
+  "style": "Sepia→nearblack/outlinewheel visible;flat darkness alone is not meaningfulcel/artPASS.",
+  "componentVerdict": "OPEN_INSUFFICIENT;Root03independentreviewpending;no fullprofile/main/Gateclaim",
+  "originalUnmodified": true
+}

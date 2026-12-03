@@ -1,0 +1,129 @@
+[
+  {
+    "name": "O1-attempt1.png",
+    "path": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt1.png",
+    "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8",
+    "bytes": 104002,
+    "UTC": "2026-12-03T08:41:48.903Z",
+    "journey": "O-outside",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "same house roof/wall–banana/tree/hay junction",
+      "depth/edge context"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 80,
+      "dy": -40
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false
+  },
+  {
+    "name": "O1-attempt2.png",
+    "path": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt2.png",
+    "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "bytes": 95000,
+    "UTC": "2026-12-03T08:42:40.461Z",
+    "journey": "O-outside",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "same house roof/wall–banana/tree/hay junction",
+      "depth/edge context"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 160,
+      "dy": -100
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false
+  },
+  {
+    "name": "P-floor-on1.png",
+    "path": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/P-floor-on1.png",
+    "sha256": "3aa144cdd53cea9ec2f85a68e4588cc81692576cdb2fc687a5e4214aeb148c3a",
+    "bytes": 102589,
+    "UTC": "2026-12-03T08:43:47.617Z",
+    "journey": "I-interior",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "floor hotspot on floorplane",
+      "wallbase/altarlegs depth context",
+      "rightfloor/underaltar target where visible"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 0,
+      "dy": 200
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false
+  }
+]

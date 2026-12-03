@@ -1,0 +1,553 @@
+{
+  "outcome": "NOT_REPRODUCED_IN_THIS_MINIMAL_RUN",
+  "startedUTC": "2026-12-03T05:15:03.802Z",
+  "endedUTC": "2026-12-03T05:15:16.609Z",
+  "wallSeconds": 12.807392416999999,
+  "ownedNodePID": 65324,
+  "harnessSHA256": "9b3620deed9811d10272169745c0308816ed1dcce8283e21a4f0d712f0d894bc",
+  "lifecycle": {
+    "clickAttempted": true,
+    "clickComplete": true,
+    "mouseMayBeHeld": false,
+    "observationComplete": true,
+    "normalCloseStarted": true,
+    "pageCloseReturned": true,
+    "contextCloseReturned": true,
+    "browserCloseReturned": true,
+    "pageClosed": true,
+    "contextClosed": true,
+    "browserDisconnected": true,
+    "cleanupIncomplete": false
+  },
+  "primaryError": null,
+  "observerError": null,
+  "faults": [],
+  "gaps": [],
+  "requestRows": [
+    {
+      "id": "R1",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "document"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": true
+      }
+    },
+    {
+      "id": "R2",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@vite/client"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R3",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/main.ts?t=1796272605376"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R4",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/Users/tuanpa/Documents/THE-LOST-PATH/node_modules/vite/dist/client/env.mjs"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R5",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.js?v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R6",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/core/render-pipeline.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R7",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/audio/index.ts?t=1796272605376"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R8",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/core/state.ts?t=1796194998191"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R9",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/core/player.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R10",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/core/door-input.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R11",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/index.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R12",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/ui/index.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R13",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/world/index.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R14",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_EffectComposer__js.js?t=1796193829399&v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R15",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_RenderPass__js.js?t=1796193829399&v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R16",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_examples_jsm_postprocessing_ShaderPass__js.js?v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R17",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/ui/style.css"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R18",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three.module-BNE9mRa-.js?v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R19",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/three_addons_math_ConvexHull__js.js?v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R20",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/flashlight/geometry.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R21",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening.ts?t=1796272605376"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R22",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/world/doors.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R23",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/contracts.ts?t=1796194998191"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R24",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/@fs/tmp/mgl-isolated-vite-cache-dea0/deps/Pass-CDmmG2Ln.js?v=c0501adf"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R25",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/src/ma-giau-lac/audio/opening-bundle.ts"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "script"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R26",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "other"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    },
+    {
+      "id": "R27",
+      "url": {
+        "available": true,
+        "value": "http://127.0.0.1:5174/ma-giau-lac-icon.svg"
+      },
+      "method": {
+        "available": true,
+        "value": "GET"
+      },
+      "resourceType": {
+        "available": true,
+        "value": "other"
+      },
+      "isNavigationRequest": {
+        "available": true,
+        "value": false
+      }
+    }
+  ],
+  "frameRows": [
+    {
+      "id": "F1"
+    }
+  ],
+  "eventsCount": 209,
+  "previousNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN",
+  "rootCauseOfOldAbort": "UNKNOWN",
+  "eventClock": "Nodecallbackreceipt;notbrowsercausality",
+  "source54Inventory41Matched": true,
+  "currentIconSupplementMatched": true,
+  "oldIconWindowProvenance": "UNKNOWN_NOT_RETROACTIVELY_FROZEN"
+}

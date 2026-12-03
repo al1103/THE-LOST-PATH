@@ -1,0 +1,331 @@
+{
+  "UTC": "2026-12-03T05:19:07.713829+00:00",
+  "runtimeOutcome": "NOT_REPRODUCED_IN_THIS_MINIMAL_RUN",
+  "observerQualification": "TIMING_OBJECT_MUTATION_PROVENANCE_GAP",
+  "rawNodeExitCode": 0,
+  "supervisorExitCode": 0,
+  "eventJSONLEqualsLateJSON": false,
+  "same209EventsExceptTimingSnapshots": true,
+  "timingSnapshotDifferenceCount": 108,
+  "authoritativeContemporaneousEventSnapshot": "run/events.jsonl",
+  "lateJSONTimingSnapshotsDoNotRepresentOriginalCallbackValues": true,
+  "eventCount": 209,
+  "publicRequestObjects": 27,
+  "all27RequestChainsCompleteBothEmitters": true,
+  "allObservedHTTPStatuses200": true,
+  "faviconPublicRequestObjects": [
+    "R26",
+    "R27"
+  ],
+  "runtimeFaultCount": 0,
+  "initialGetterGapCount": 0,
+  "postReadbackObserverProvenanceGaps": [
+    {
+      "kind": "MUTABLE_TIMING_REFERENCE",
+      "affectedEvents": 108,
+      "evidence": "timing-snapshot-diff.json",
+      "noBrowserRerun": true
+    }
+  ],
+  "eventTypes": {
+    "prelaunch": 1,
+    "action-intent": 8,
+    "action-return": 8,
+    "browser-version": 1,
+    "page-created": 1,
+    "marker": 12,
+    "request": 54,
+    "response": 54,
+    "framenavigated": 1,
+    "requestfinished": 54,
+    "console": 2,
+    "domcontentloaded": 1,
+    "load": 1,
+    "owned-mouse-down-attempt": 1,
+    "passive-start": 3,
+    "passive-end": 3,
+    "page-close-event": 1,
+    "context-close-event": 1,
+    "browser-disconnected": 1,
+    "diagnostic-finished": 1
+  },
+  "markers": [
+    {
+      "sequence": 10,
+      "receiptMonotonicNS": "615193466176166",
+      "elapsedMs": 1727.332917,
+      "utc": "2026-12-03T05:15:05.529Z",
+      "type": "marker",
+      "name": "navigationstart",
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "about:blank"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 0,
+            "phase": null,
+            "activeTag": "BODY"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 174,
+      "receiptMonotonicNS": "615193933104041",
+      "elapsedMs": 2194.260292,
+      "utc": "2026-12-03T05:15:05.996Z",
+      "type": "marker",
+      "name": "navigationreturn",
+      "responsePresent": true,
+      "status": 200,
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "menu",
+            "activeTag": "BUTTON"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 177,
+      "receiptMonotonicNS": "615193984398083",
+      "elapsedMs": 2245.553208,
+      "utc": "2026-12-03T05:15:06.048Z",
+      "type": "marker",
+      "name": "Startclickstart",
+      "center": {
+        "x": 319.5,
+        "y": 420.984375
+      },
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "menu",
+            "activeTag": "BUTTON"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 185,
+      "receiptMonotonicNS": "615194207818291",
+      "elapsedMs": 2468.974167,
+      "utc": "2026-12-03T05:15:06.271Z",
+      "type": "marker",
+      "name": "Startclickreturn",
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "playing",
+            "activeTag": "CANVAS"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 186,
+      "receiptMonotonicNS": "615194219085625",
+      "elapsedMs": 2480.241292,
+      "utc": "2026-12-03T05:15:06.282Z",
+      "type": "marker",
+      "name": "observationstart",
+      "plannedMS": 8000,
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "playing",
+            "activeTag": "CANVAS"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 195,
+      "receiptMonotonicNS": "615202225920041",
+      "elapsedMs": 10487.076125,
+      "utc": "2026-12-03T05:15:14.289Z",
+      "type": "marker",
+      "name": "observationend",
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "playing",
+            "activeTag": "CANVAS"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 196,
+      "receiptMonotonicNS": "615202226678500",
+      "elapsedMs": 10487.833458,
+      "utc": "2026-12-03T05:15:14.290Z",
+      "type": "marker",
+      "name": "pagecloseintent",
+      "mode": "normalclose",
+      "publicState": {
+        "url": {
+          "available": true,
+          "value": "http://127.0.0.1:5174/"
+        },
+        "isClosed": {
+          "available": true,
+          "value": false
+        },
+        "dom": {
+          "available": true,
+          "value": {
+            "readyState": "complete",
+            "canvasCount": 1,
+            "phase": "playing",
+            "activeTag": "CANVAS"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 198,
+      "receiptMonotonicNS": "615202234454750",
+      "elapsedMs": 10495.609625,
+      "utc": "2026-12-03T05:15:14.298Z",
+      "type": "marker",
+      "name": "pageclosereturn",
+      "mode": "normalclose"
+    },
+    {
+      "sequence": 201,
+      "receiptMonotonicNS": "615204236916750",
+      "elapsedMs": 12498.071917,
+      "utc": "2026-12-03T05:15:16.300Z",
+      "type": "marker",
+      "name": "contextcloseintent"
+    },
+    {
+      "sequence": 203,
+      "receiptMonotonicNS": "615204243532833",
+      "elapsedMs": 12504.687833,
+      "utc": "2026-12-03T05:15:16.307Z",
+      "type": "marker",
+      "name": "contextclosereturn"
+    },
+    {
+      "sequence": 204,
+      "receiptMonotonicNS": "615204243610625",
+      "elapsedMs": 12504.7655,
+      "utc": "2026-12-03T05:15:16.307Z",
+      "type": "marker",
+      "name": "browsercloseintent"
+    },
+    {
+      "sequence": 206,
+      "receiptMonotonicNS": "615204287388333",
+      "elapsedMs": 12548.543625,
+      "utc": "2026-12-03T05:15:16.351Z",
+      "type": "marker",
+      "name": "browserclosereturn"
+    }
+  ],
+  "passiveDurations": [
+    {
+      "label": "normal-observation",
+      "intendedMS": 8000,
+      "actualNodeReceiptDurationMS": 8002.720416,
+      "startSequence": 187,
+      "endSequence": 194
+    },
+    {
+      "label": "post-pageclose-drain",
+      "intendedMS": 2000,
+      "actualNodeReceiptDurationMS": 2002.2211669999997,
+      "startSequence": 199,
+      "endSequence": 200
+    },
+    {
+      "label": "final-node-event-drain",
+      "intendedMS": 250,
+      "actualNodeReceiptDurationMS": 252.1130000000012,
+      "startSequence": 207,
+      "endSequence": 208
+    }
+  ],
+  "browserVersion": "158.0.8127.89",
+  "PlaywrightVersion": "1.65.1",
+  "NodeVersion": "v26.13.1",
+  "ownedNodePID": 65324,
+  "ownedNodePIDAbsentAtReadback": true,
+  "rootCauseOfOldAbort": "UNKNOWN",
+  "oldIconWindowProvenance": "UNKNOWN_NOT_RETROACTIVELY_FROZEN",
+  "previousNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN",
+  "scopeLimits": [
+    "Nodecallbackreceipttimes are not browser-side causality",
+    "Public page/context events do not cover every browser internal request",
+    "Browser favicon response body was not read/hashed; file supplement is separate",
+    "Server already warm; no cold-cache reproduction",
+    "No Native10/capture/Gate/Windows/GPUdisposal claim",
+    "Finaltimer requested250ms actual252.113ms kept without hiding"
+  ]
+}

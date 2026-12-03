@@ -1,0 +1,26 @@
+{
+  "UTC": "2026-12-03T08:26:11.487596+00:00",
+  "beforeSHA256": "b60623f4e7ae14dc4322326a8b7fb2460014e5861a328d70c2a11540e4f63a8f",
+  "afterSHA256": "2d595318d024cbbe67b7ca028f2adc9b4a7b51a1d6f1bb3a2518f459d70ec3dd",
+  "patchSHA256": "826706686020ae17f1fbaf9e5b877e3873c5dce978e77565abd8b30fc8ffbd2a",
+  "changedScope": "inventory helper traversal only; recursive walk returns absolute paths; relativize/sort once at outer boundary",
+  "inverseReplacementEqualsBeforeByteForByte": true,
+  "allOtherBytesUnchanged": true,
+  "manualReadback": "all243 original evaluator lines read;147-153 fetched separately after tool-output truncation; guards/stripTypes loader/budgets/counters inspected",
+  "oldRun": {
+    "exitCode": 1,
+    "wallSeconds": 0.06596041703596711,
+    "status": "STOPPED_FAULT_OR_BINDING",
+    "error": "inventory_drift",
+    "states": 0,
+    "slots": 0,
+    "regions": 0,
+    "endpointChecks": 0,
+    "factoryImports": 0,
+    "notRunSlots": 432,
+    "source54MetadataUnchanged": true,
+    "inventory41Unchanged": true
+  },
+  "rerunAfterFix": false,
+  "newRootBindingRequired": true
+}

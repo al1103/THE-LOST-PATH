@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "/tmp/mgl-contact04-f1/evaluator.mjs",
+    "--binding",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-viewmodel-contact04-f1/03-root-freeze14-cpu-binding.json"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startUTC": "2026-12-03T08:23:59.606006+00:00",
+  "endUTC": "2026-12-03T08:23:59.671935+00:00",
+  "wallSeconds": 0.06596041703596711,
+  "exitCode": 1,
+  "outerWatchdogTimeout": false,
+  "sourceMetadataCount": 54,
+  "runtimeInventoryCount": 41,
+  "metadataUnchanged": true,
+  "inventoryUnchanged": true,
+  "harnessSHA256": "b60623f4e7ae14dc4322326a8b7fb2460014e5861a328d70c2a11540e4f63a8f",
+  "bindingSHA256": "7e4bcea59fa4382517e2d06d1aec8ed7fc4b72f04a36e9560f2c5877d07da47d"
+}

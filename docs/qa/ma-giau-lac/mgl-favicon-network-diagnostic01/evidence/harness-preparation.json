@@ -1,0 +1,12 @@
+{
+  "harness": "/tmp/mgl-favicon-network-diagnostic01.mjs",
+  "sha256": "9b3620deed9811d10272169745c0308816ed1dcce8283e21a4f0d712f0d894bc",
+  "bytes": 18197,
+  "syntaxExitCode": 0,
+  "diagnosticBrowserRuns": 0,
+  "proposalSHA256": "d689053d5c3475be8603605ab9657c92f367272b66b3d059ec780796cbd134b6",
+  "prelaunchRefinements": [
+    "regular canonical icon input assertion",
+    "ownedmouse maybeheld set only immediately before actual down API"
+  ]
+}

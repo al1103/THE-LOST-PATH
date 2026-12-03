@@ -1,0 +1,11 @@
+{
+  "runtimeOnlyWhitelistReplacement": true,
+  "runtimeInverseEqualsFreeze12ByteForByte": true,
+  "allOldOpeningTestsUnchanged": true,
+  "regressionTestsAdded": 2,
+  "regressionRedExitCode": 1,
+  "regressionGreenExitCode": 0,
+  "rootAndCueAndChildExactKeys": true,
+  "returnedMutationFixtureIsolation": true,
+  "sourceMtimesPrecedeFullTestStart": true
+}

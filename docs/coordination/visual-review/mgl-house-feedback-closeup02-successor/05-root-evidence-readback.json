@@ -1,0 +1,34 @@
+{
+  "UTC": "2026-12-03T08:50:03.251643+00:00",
+  "reportSHA256": "30b159a9ee610b980db392528d3e2c29f4dee935535b520c55ddb8b3ff86a07d",
+  "artifactIndexSHA256": "91959bab466d8fffef60f4ceb00f599d9531cc91f068cb1a9239fd3b8ed51f40",
+  "verifiedArtifacts": 111,
+  "eventsDeepEqual": true,
+  "eventCount": 642,
+  "openedOriginalPNGs": [
+    {
+      "name": "O1-attempt1.png",
+      "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8"
+    },
+    {
+      "name": "O1-attempt2.png",
+      "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f"
+    },
+    {
+      "name": "P-floor-on1.png",
+      "sha256": "3aa144cdd53cea9ec2f85a68e4588cc81692576cdb2fc687a5e4214aeb148c3a"
+    }
+  ],
+  "actualNativePass": 10,
+  "captureExit": 1,
+  "captureStop": "REVIEW_TIMEOUT_UNVERIFIED",
+  "R3AdjustmentApplied": false,
+  "oldHistoryRetained": true,
+  "sourceMetadataUnchanged": 54,
+  "runtimeInventory": 41,
+  "ownedPIDsAbsent": [
+    31325,
+    31697
+  ],
+  "rootReviewSHA256": "9aa0b0582b2f00a4936c4b5b1fdef239d1826a82d160bfa327ed54bd57a0c395"
+}

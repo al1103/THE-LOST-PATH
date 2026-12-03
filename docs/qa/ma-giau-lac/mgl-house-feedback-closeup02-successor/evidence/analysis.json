@@ -1,0 +1,119 @@
+{
+  "UTC": "2026-12-03T08:47:54.018911+00:00",
+  "Native14": "10/10 actualPASS newP02;oneSuite;NodeExit0",
+  "capture": "UNVERIFIED_STOP;NodeExit1/supervisor1;review60sdeadline",
+  "runtimeFaults": 0,
+  "reviewTimeoutAttribution": "QA05 delayed review/decision beyond60s;not a game defect",
+  "lateFloorAdjustmentApplied": false,
+  "lateFloorAdjustmentAccepted": false,
+  "lateFloorAdjustmentIntentOnly": {
+    "dx": -40,
+    "dy": 160,
+    "bodyStep": null
+  },
+  "capturedPNGs": 3,
+  "minimum4UsefulTargetMet": false,
+  "O2": "NOT-RUN after O1framingexhaustion",
+  "floorPreview2": "NOT-RUN",
+  "Fpair": "NOT-RUN",
+  "oldNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN/rootcauseUNKNOWN",
+  "rawJSONLResultEventsIdentity": true,
+  "events": 642,
+  "waits": [
+    {
+      "reviewId": "R1",
+      "phase": "O1",
+      "startUTC": "2026-12-03T08:41:48.904Z",
+      "endUTC": "2026-12-03T08:42:39.037Z",
+      "actualMS": 50133.605041,
+      "deadlineUTC": "2026-12-03T08:42:48.904Z",
+      "grantedMS": 60000,
+      "acceptedCommand": {
+        "command": "adjust",
+        "reviewId": "R1",
+        "sha256": "3193056cfe6e73268f50aad13dff275c912e35e2e39b891a568e831f041e5bb8",
+        "note": "05 đã mở PNG gốc: nhà/cột chiếm trái, hay phải và một lá chuối gần mái; cây và junction chưa rõ. Một adjustment được phép để lùi và mở khung lên/phải.",
+        "dx": 160,
+        "dy": -100,
+        "body": {
+          "key": "s",
+          "durationMs": 300
+        }
+      },
+      "allOwnedInputsUPAtWait": true
+    },
+    {
+      "reviewId": "R2",
+      "phase": "O1",
+      "startUTC": "2026-12-03T08:42:40.462Z",
+      "endUTC": "2026-12-03T08:43:35.912Z",
+      "actualMS": 55450.87849999999,
+      "deadlineUTC": "2026-12-03T08:43:40.462Z",
+      "grantedMS": 60000,
+      "acceptedCommand": {
+        "command": "finish-unverified",
+        "reviewId": "R2",
+        "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+        "note": "05 đã mở ảnh gốc attempt2: thấy mép mái/cột trái và ụ rơm tách ở phải, một lá oval giữa nhưng thân/cây và độ sâu junction vẫn tối, không đủ whole samejunction. Đã dùng một adjustment O1; giữ HOUSE_JUNCTION_UNVERIFIED, dừng O theo phương pháp và chuyển I riêng."
+      },
+      "allOwnedInputsUPAtWait": true
+    },
+    {
+      "reviewId": "R3",
+      "phase": "floor",
+      "startUTC": "2026-12-03T08:43:47.617Z",
+      "endUTC": "2026-12-03T08:44:47.625Z",
+      "actualMS": 60008.98320800002,
+      "deadlineUTC": "2026-12-03T08:44:47.617Z",
+      "grantedMS": 60000,
+      "acceptedCommand": null,
+      "allOwnedInputsUPAtWait": true
+    }
+  ],
+  "ownedProcesses": [
+    {
+      "PID": 31325,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T08:47:54.018577+00:00"
+    },
+    {
+      "PID": 31697,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T08:47:54.018897+00:00"
+    }
+  ],
+  "cleanupReturns": [
+    {
+      "sequence": 392,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T08:43:36.108Z",
+      "elapsedMS": 120748.799084,
+      "journey": "O-outside",
+      "label": "context.close"
+    },
+    {
+      "sequence": 640,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T08:44:47.815Z",
+      "elapsedMS": 192456.459292,
+      "journey": "I-interior",
+      "label": "context.close"
+    },
+    {
+      "sequence": 642,
+      "type": "cleanup-return",
+      "UTC": "2026-12-03T08:44:48.008Z",
+      "elapsedMS": 192649.453167,
+      "journey": "I-interior",
+      "label": "browser.close"
+    }
+  ],
+  "faults": [],
+  "scopeLimits": [
+    "No wholejunction/readability closure",
+    "No isolatedFpair effect proof",
+    "No new denied/unsupported/lategrant nativebranch proof",
+    "No VIS/Gate/intro/VO/Windows/offline/GPUdisposalclaim"
+  ],
+  "terminalArchival": "Native stdout/stderr raw files kept;capture eventJSONL/result/supervisorresult raw kept. Interactive PTY stdout/stderr were not separately redirected to files;hosttool transcript only. No reconstructedtext labeled rawstdout."
+}

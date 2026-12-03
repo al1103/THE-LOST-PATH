@@ -1,0 +1,18 @@
+{
+  "startedUTC": "2026-12-03T09:04:55.419949+00:00",
+  "ownedPID": 39601,
+  "ownedPGID": 39601,
+  "command": [
+    "node",
+    "/tmp/mgl-house-remaining-fixed01/runner.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-remaining-fixed01/03-root-execution-binding.json",
+    "b826e967efecfb46750cb4a1f51456694c743b3c8c89e9aeb73bad620744ca94"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "absoluteMS": 180000,
+  "deadlineEpochMS": 1796288875422,
+  "startNewSession": true,
+  "stdin": "DEVNULL",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log"
+}

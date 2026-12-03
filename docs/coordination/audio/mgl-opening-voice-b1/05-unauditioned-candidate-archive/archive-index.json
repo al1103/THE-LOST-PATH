@@ -1,0 +1,84 @@
+{
+  "UTC": "2026-12-03T08:32:56.170561+00:00",
+  "status": "CANDIDATE_NUMERIC_CHECKED_UNAUDITIONED_NOT_PRODUCTION",
+  "purpose": "Preserve nine already generated candidate WAVs before tmp eviction; no generation/replay/selection or edits",
+  "candidateManifestSHA256": "29a4d4cd51001cf99209bd037075fc62e11ee3c8c317354853835d9ecc3ee0c5",
+  "files": [
+    {
+      "relativePath": "composition/child-count-spaced.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/composition/child-count-spaced.wav",
+      "sha256": "26b35ab3cd7edcee3902e962b47a2f4349f3e99b34d300dac374102a5c478bff",
+      "size": 422480,
+      "sourceMtimeNs": 1796187578237793139,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "preview/01-an-a-alt.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/preview/01-an-a-alt.wav",
+      "sha256": "e6f9c8a8b9348202eb429ff684f8081af98cf12f3beee787c0ba71e453b65d85",
+      "size": 199760,
+      "sourceMtimeNs": 1796187578241276092,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "preview/02-an-b.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/preview/02-an-b.wav",
+      "sha256": "f584ed12d61092a9099238351e71ac5af1175e482e29382776aedb0a1f30d6e9",
+      "size": 199760,
+      "sourceMtimeNs": 1796187578242467590,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "preview/03-child-count-spaced.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/preview/03-child-count-spaced.wav",
+      "sha256": "a0e0e41efe80b9a42dc40d2898521b6b3b75b1e0b419719846f8d6e0ab0a349c",
+      "size": 422480,
+      "sourceMtimeNs": 1796187578244243754,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "preview/04-an-c.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/preview/04-an-c.wav",
+      "sha256": "41d621e3edadb5cb625349a3bae92ce8678cf4da8ca790f2ceffd6e5c9ae6cec",
+      "size": 276560,
+      "sourceMtimeNs": 1796187578246300667,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "raw/01-an-a-alt.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/raw/01-an-a-alt.wav",
+      "sha256": "f2eba4b877980602123f811537437ac9502489bfc85ca30f57dde678e892c662",
+      "size": 199760,
+      "sourceMtimeNs": 1796187577826385430,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "raw/02-count-mot.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/raw/02-count-mot.wav",
+      "sha256": "5e651bf322cf9fb93cde46ad817e0553bd09ae38a98f7aa6521cac34835edf15",
+      "size": 122960,
+      "sourceMtimeNs": 1796187577965241386,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "raw/03-count-hai.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/raw/03-count-hai.wav",
+      "sha256": "9d6bf8f52aeb82f492f49741331fa203a6b6ace9bd7375e042b868b52477310f",
+      "size": 122960,
+      "sourceMtimeNs": 1796187578109443167,
+      "copyReadbackExact": true
+    },
+    {
+      "relativePath": "raw/04-count-ba.wav",
+      "sourcePath": "/tmp/mgl-opening-voice-b1/raw/04-count-ba.wav",
+      "sha256": "dec20a2075e737d6226a0c08e0ff13cae5ab96a860958f29467e19778d9bcd16",
+      "size": 107600,
+      "sourceMtimeNs": 1796187578235727225,
+      "copyReadbackExact": true
+    }
+  ],
+  "auditionAccepted": false,
+  "runtimeSourceWrites": 0,
+  "promotion": false,
+  "capabilityProbe": "../04-audition-capability-probe.json; tool explicitly does not support audio input"
+}

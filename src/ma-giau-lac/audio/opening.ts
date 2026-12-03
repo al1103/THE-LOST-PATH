@@ -61,8 +61,12 @@ const sameGraph = (a: OpeningGraph | null | undefined, b: OpeningGraph | null | 
 function copyTimeline(value: OpeningMediaTimeline): OpeningMediaTimeline {
   return {
     durationSeconds: value.durationSeconds,
-    cues: [{ ...value.cues[0] }, { ...value.cues[1] }, { ...value.cues[2] }],
-    child: { ...value.child },
+    cues: [
+      { id: value.cues[0].id, startSeconds: value.cues[0].startSeconds, endSeconds: value.cues[0].endSeconds },
+      { id: value.cues[1].id, startSeconds: value.cues[1].startSeconds, endSeconds: value.cues[1].endSeconds },
+      { id: value.cues[2].id, startSeconds: value.cues[2].startSeconds, endSeconds: value.cues[2].endSeconds },
+    ],
+    child: { startSeconds: value.child.startSeconds, endSeconds: value.child.endSeconds },
   };
 }
 

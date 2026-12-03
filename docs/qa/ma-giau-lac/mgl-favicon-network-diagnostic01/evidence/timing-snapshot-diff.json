@@ -1,0 +1,3678 @@
+{
+  "authoritative": "Immediate appendFileSync JSONL snapshots",
+  "preservedLateJSON": "events.json remains unchanged",
+  "differences": [
+    {
+      "sequence": 12,
+      "type": "request",
+      "id": "R1",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": 6.923
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "type": "request",
+      "id": "R1",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": 6.923
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "type": "response",
+      "id": "R1",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": 6.923
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "type": "response",
+      "id": "R1",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905535.008,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.377,
+          "responseStart": 4.687,
+          "responseEnd": 6.923
+        }
+      }
+    },
+    {
+      "sequence": 17,
+      "type": "request",
+      "id": "R2",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": 12.189
+        }
+      }
+    },
+    {
+      "sequence": 18,
+      "type": "request",
+      "id": "R2",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": 12.189
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "type": "request",
+      "id": "R3",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": 10.388
+        }
+      }
+    },
+    {
+      "sequence": 20,
+      "type": "request",
+      "id": "R3",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": 10.388
+        }
+      }
+    },
+    {
+      "sequence": 23,
+      "type": "response",
+      "id": "R2",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": 12.189
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "type": "response",
+      "id": "R2",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.4128,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.305,
+          "responseStart": 8.46,
+          "responseEnd": 12.189
+        }
+      }
+    },
+    {
+      "sequence": 27,
+      "type": "response",
+      "id": "R3",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": 10.388
+        }
+      }
+    },
+    {
+      "sequence": 28,
+      "type": "response",
+      "id": "R3",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905554.2869,
+          "domainLookupStart": 0.02,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.362,
+          "requestStart": 0.421,
+          "responseStart": 9.851,
+          "responseEnd": 10.388
+        }
+      }
+    },
+    {
+      "sequence": 31,
+      "type": "request",
+      "id": "R4",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": 1.586
+        }
+      }
+    },
+    {
+      "sequence": 32,
+      "type": "request",
+      "id": "R4",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": 1.586
+        }
+      }
+    },
+    {
+      "sequence": 33,
+      "type": "request",
+      "id": "R5",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": 2.217
+        }
+      }
+    },
+    {
+      "sequence": 34,
+      "type": "request",
+      "id": "R5",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": 2.217
+        }
+      }
+    },
+    {
+      "sequence": 35,
+      "type": "request",
+      "id": "R6",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": 3.479
+        }
+      }
+    },
+    {
+      "sequence": 36,
+      "type": "request",
+      "id": "R6",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": 3.479
+        }
+      }
+    },
+    {
+      "sequence": 37,
+      "type": "request",
+      "id": "R7",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": 4.717
+        }
+      }
+    },
+    {
+      "sequence": 38,
+      "type": "request",
+      "id": "R7",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": 4.717
+        }
+      }
+    },
+    {
+      "sequence": 39,
+      "type": "request",
+      "id": "R8",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": 9.797
+        }
+      }
+    },
+    {
+      "sequence": 40,
+      "type": "request",
+      "id": "R8",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": 9.797
+        }
+      }
+    },
+    {
+      "sequence": 41,
+      "type": "request",
+      "id": "R9",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": 10.046
+        }
+      }
+    },
+    {
+      "sequence": 42,
+      "type": "request",
+      "id": "R9",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": 10.046
+        }
+      }
+    },
+    {
+      "sequence": 43,
+      "type": "request",
+      "id": "R10",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": 2.745
+        }
+      }
+    },
+    {
+      "sequence": 44,
+      "type": "request",
+      "id": "R10",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": 2.745
+        }
+      }
+    },
+    {
+      "sequence": 45,
+      "type": "request",
+      "id": "R11",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": 3.847
+        }
+      }
+    },
+    {
+      "sequence": 46,
+      "type": "request",
+      "id": "R11",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": 3.847
+        }
+      }
+    },
+    {
+      "sequence": 47,
+      "type": "request",
+      "id": "R12",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": 3.468
+        }
+      }
+    },
+    {
+      "sequence": 48,
+      "type": "request",
+      "id": "R12",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": 3.468
+        }
+      }
+    },
+    {
+      "sequence": 49,
+      "type": "request",
+      "id": "R13",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": 7.069
+        }
+      }
+    },
+    {
+      "sequence": 50,
+      "type": "request",
+      "id": "R13",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": 7.069
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "type": "response",
+      "id": "R4",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": 1.586
+        }
+      }
+    },
+    {
+      "sequence": 52,
+      "type": "response",
+      "id": "R4",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.087,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.149,
+          "responseStart": 1.143,
+          "responseEnd": 1.586
+        }
+      }
+    },
+    {
+      "sequence": 56,
+      "type": "response",
+      "id": "R10",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": 2.745
+        }
+      }
+    },
+    {
+      "sequence": 57,
+      "type": "response",
+      "id": "R10",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.767,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.456,
+          "responseStart": 1.75,
+          "responseEnd": 2.745
+        }
+      }
+    },
+    {
+      "sequence": 60,
+      "type": "response",
+      "id": "R6",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": 3.479
+        }
+      }
+    },
+    {
+      "sequence": 61,
+      "type": "response",
+      "id": "R6",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.186,
+          "domainLookupStart": 0.019,
+          "domainLookupEnd": 0.025,
+          "connectStart": 0.025,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.374,
+          "requestStart": 0.391,
+          "responseStart": 3.05,
+          "responseEnd": 3.479
+        }
+      }
+    },
+    {
+      "sequence": 64,
+      "type": "response",
+      "id": "R12",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": 3.468
+        }
+      }
+    },
+    {
+      "sequence": 65,
+      "type": "response",
+      "id": "R12",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.897,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.906,
+          "responseStart": 2.754,
+          "responseEnd": 3.468
+        }
+      }
+    },
+    {
+      "sequence": 68,
+      "type": "response",
+      "id": "R5",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": 2.217
+        }
+      }
+    },
+    {
+      "sequence": 69,
+      "type": "response",
+      "id": "R5",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905565.989,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.139,
+          "responseStart": 1.884,
+          "responseEnd": 2.217
+        }
+      }
+    },
+    {
+      "sequence": 72,
+      "type": "response",
+      "id": "R11",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": 3.847
+        }
+      }
+    },
+    {
+      "sequence": 73,
+      "type": "response",
+      "id": "R11",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.86,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.237,
+          "responseStart": 3.05,
+          "responseEnd": 3.847
+        }
+      }
+    },
+    {
+      "sequence": 76,
+      "type": "response",
+      "id": "R7",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": 4.717
+        }
+      }
+    },
+    {
+      "sequence": 77,
+      "type": "response",
+      "id": "R7",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.388,
+          "domainLookupStart": 0.018,
+          "domainLookupEnd": 0.019,
+          "connectStart": 0.019,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.313,
+          "requestStart": 0.324,
+          "responseStart": 4.112,
+          "responseEnd": 4.717
+        }
+      }
+    },
+    {
+      "sequence": 80,
+      "type": "request",
+      "id": "R14",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": 1.751
+        }
+      }
+    },
+    {
+      "sequence": 81,
+      "type": "request",
+      "id": "R14",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": 1.751
+        }
+      }
+    },
+    {
+      "sequence": 82,
+      "type": "request",
+      "id": "R15",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": 2.481
+        }
+      }
+    },
+    {
+      "sequence": 83,
+      "type": "request",
+      "id": "R15",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": 2.481
+        }
+      }
+    },
+    {
+      "sequence": 84,
+      "type": "request",
+      "id": "R16",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": 3.157
+        }
+      }
+    },
+    {
+      "sequence": 85,
+      "type": "request",
+      "id": "R16",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": 3.157
+        }
+      }
+    },
+    {
+      "sequence": 86,
+      "type": "request",
+      "id": "R17",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": 3.189
+        }
+      }
+    },
+    {
+      "sequence": 87,
+      "type": "request",
+      "id": "R17",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": 3.189
+        }
+      }
+    },
+    {
+      "sequence": 88,
+      "type": "request",
+      "id": "R18",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": 42.557
+        }
+      }
+    },
+    {
+      "sequence": 89,
+      "type": "request",
+      "id": "R18",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": 42.557
+        }
+      }
+    },
+    {
+      "sequence": 90,
+      "type": "request",
+      "id": "R19",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": 26.157
+        }
+      }
+    },
+    {
+      "sequence": 91,
+      "type": "request",
+      "id": "R19",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": 26.157
+        }
+      }
+    },
+    {
+      "sequence": 92,
+      "type": "request",
+      "id": "R20",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": 26.7
+        }
+      }
+    },
+    {
+      "sequence": 93,
+      "type": "request",
+      "id": "R20",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": 26.7
+        }
+      }
+    },
+    {
+      "sequence": 94,
+      "type": "request",
+      "id": "R21",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": 26.717
+        }
+      }
+    },
+    {
+      "sequence": 95,
+      "type": "request",
+      "id": "R21",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": 26.717
+        }
+      }
+    },
+    {
+      "sequence": 96,
+      "type": "response",
+      "id": "R13",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": 7.069
+        }
+      }
+    },
+    {
+      "sequence": 97,
+      "type": "response",
+      "id": "R13",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.982,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 2.43,
+          "responseStart": 5.739,
+          "responseEnd": 7.069
+        }
+      }
+    },
+    {
+      "sequence": 100,
+      "type": "request",
+      "id": "R22",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": 25.431
+        }
+      }
+    },
+    {
+      "sequence": 101,
+      "type": "request",
+      "id": "R22",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": 25.431
+        }
+      }
+    },
+    {
+      "sequence": 102,
+      "type": "response",
+      "id": "R8",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": 9.797
+        }
+      }
+    },
+    {
+      "sequence": 103,
+      "type": "response",
+      "id": "R8",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.479,
+          "domainLookupStart": 0.026,
+          "domainLookupEnd": 0.03,
+          "connectStart": 0.03,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.307,
+          "requestStart": 0.33,
+          "responseStart": 8.934,
+          "responseEnd": 9.797
+        }
+      }
+    },
+    {
+      "sequence": 106,
+      "type": "request",
+      "id": "R23",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": 24.16
+        }
+      }
+    },
+    {
+      "sequence": 107,
+      "type": "request",
+      "id": "R23",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": 24.16
+        }
+      }
+    },
+    {
+      "sequence": 108,
+      "type": "response",
+      "id": "R9",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": 10.046
+        }
+      }
+    },
+    {
+      "sequence": 109,
+      "type": "response",
+      "id": "R9",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905566.632,
+          "domainLookupStart": 0.017,
+          "domainLookupEnd": 0.018,
+          "connectStart": 0.018,
+          "secureConnectionStart": -1,
+          "connectEnd": 0.282,
+          "requestStart": 0.299,
+          "responseStart": 9.176,
+          "responseEnd": 10.046
+        }
+      }
+    },
+    {
+      "sequence": 112,
+      "type": "response",
+      "id": "R14",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": 1.751
+        }
+      }
+    },
+    {
+      "sequence": 113,
+      "type": "response",
+      "id": "R14",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.29,
+          "responseStart": 1.283,
+          "responseEnd": 1.751
+        }
+      }
+    },
+    {
+      "sequence": 116,
+      "type": "request",
+      "id": "R24",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": 25.773
+        }
+      }
+    },
+    {
+      "sequence": 117,
+      "type": "request",
+      "id": "R24",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": 25.773
+        }
+      }
+    },
+    {
+      "sequence": 118,
+      "type": "response",
+      "id": "R16",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": 3.157
+        }
+      }
+    },
+    {
+      "sequence": 119,
+      "type": "response",
+      "id": "R16",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.308,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.228,
+          "responseStart": 1.93,
+          "responseEnd": 3.157
+        }
+      }
+    },
+    {
+      "sequence": 122,
+      "type": "response",
+      "id": "R15",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": 2.481
+        }
+      }
+    },
+    {
+      "sequence": 123,
+      "type": "response",
+      "id": "R15",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905574.94,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.234,
+          "responseStart": 1.802,
+          "responseEnd": 2.481
+        }
+      }
+    },
+    {
+      "sequence": 126,
+      "type": "response",
+      "id": "R17",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": 3.189
+        }
+      }
+    },
+    {
+      "sequence": 127,
+      "type": "response",
+      "id": "R17",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905575.759,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.112,
+          "responseStart": 1.598,
+          "responseEnd": 3.189
+        }
+      }
+    },
+    {
+      "sequence": 130,
+      "type": "response",
+      "id": "R23",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": 24.16
+        }
+      }
+    },
+    {
+      "sequence": 131,
+      "type": "response",
+      "id": "R23",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.3591,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.069,
+          "responseStart": 21.792,
+          "responseEnd": 24.16
+        }
+      }
+    },
+    {
+      "sequence": 134,
+      "type": "response",
+      "id": "R22",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": 25.431
+        }
+      }
+    },
+    {
+      "sequence": 135,
+      "type": "response",
+      "id": "R22",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.065,
+          "responseStart": 22.047,
+          "responseEnd": 25.431
+        }
+      }
+    },
+    {
+      "sequence": 138,
+      "type": "response",
+      "id": "R19",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": 26.157
+        }
+      }
+    },
+    {
+      "sequence": 139,
+      "type": "response",
+      "id": "R19",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.3809,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.089,
+          "responseStart": 23.879,
+          "responseEnd": 26.157
+        }
+      }
+    },
+    {
+      "sequence": 142,
+      "type": "response",
+      "id": "R20",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": 26.7
+        }
+      }
+    },
+    {
+      "sequence": 143,
+      "type": "response",
+      "id": "R20",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.636,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.257,
+          "responseStart": 24.475,
+          "responseEnd": 26.7
+        }
+      }
+    },
+    {
+      "sequence": 146,
+      "type": "response",
+      "id": "R21",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": 26.717
+        }
+      }
+    },
+    {
+      "sequence": 147,
+      "type": "response",
+      "id": "R21",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905577.138,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.321,
+          "responseStart": 24.108,
+          "responseEnd": 26.717
+        }
+      }
+    },
+    {
+      "sequence": 150,
+      "type": "request",
+      "id": "R25",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": 1.399
+        }
+      }
+    },
+    {
+      "sequence": 151,
+      "type": "request",
+      "id": "R25",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": 1.399
+        }
+      }
+    },
+    {
+      "sequence": 152,
+      "type": "response",
+      "id": "R24",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": 25.773
+        }
+      }
+    },
+    {
+      "sequence": 153,
+      "type": "response",
+      "id": "R24",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905578.475,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 22.451,
+          "responseStart": 24.507,
+          "responseEnd": 25.773
+        }
+      }
+    },
+    {
+      "sequence": 156,
+      "type": "response",
+      "id": "R25",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": 1.399
+        }
+      }
+    },
+    {
+      "sequence": 157,
+      "type": "response",
+      "id": "R25",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905602.0952,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.072,
+          "responseStart": 1.217,
+          "responseEnd": 1.399
+        }
+      }
+    },
+    {
+      "sequence": 161,
+      "type": "response",
+      "id": "R18",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": 42.557
+        }
+      }
+    },
+    {
+      "sequence": 162,
+      "type": "response",
+      "id": "R18",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905576.005,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.082,
+          "responseStart": 23.569,
+          "responseEnd": 42.557
+        }
+      }
+    },
+    {
+      "sequence": 168,
+      "type": "request",
+      "id": "R26",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": 5.125
+        }
+      }
+    },
+    {
+      "sequence": 169,
+      "type": "request",
+      "id": "R26",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": 5.125
+        }
+      }
+    },
+    {
+      "sequence": 170,
+      "type": "response",
+      "id": "R26",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": 5.125
+        }
+      }
+    },
+    {
+      "sequence": 171,
+      "type": "response",
+      "id": "R26",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274905973.4377,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.479,
+          "responseStart": 3.64,
+          "responseEnd": 5.125
+        }
+      }
+    },
+    {
+      "sequence": 188,
+      "type": "request",
+      "id": "R27",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": 0.913
+        }
+      }
+    },
+    {
+      "sequence": 189,
+      "type": "request",
+      "id": "R27",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 0,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": -1,
+          "responseStart": -1,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": 0.913
+        }
+      }
+    },
+    {
+      "sequence": 190,
+      "type": "response",
+      "id": "R27",
+      "emitter": "context",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": 0.913
+        }
+      }
+    },
+    {
+      "sequence": 191,
+      "type": "response",
+      "id": "R27",
+      "emitter": "page",
+      "immediateJSONLTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": -1
+        }
+      },
+      "lateJSONTiming": {
+        "available": true,
+        "value": {
+          "startTime": 1796274906327.792,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.118,
+          "responseStart": 0.621,
+          "responseEnd": 0.913
+        }
+      }
+    }
+  ]
+}

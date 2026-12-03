@@ -1,0 +1,13 @@
+# Favicon diagnostic01 — Chốt sau PRE trước harness/run
+
+00 · 2026-12-03T05:05:56.445302+00:00
+
+Actual Claude CLI0/108,330s,2026-12-03T05:01:41.637932→05:03:29.980952UTC, PASS exactproposal d689053d5c3475be8603605ab9657c92f367272b66b3d059ec780796cbd134b6.00 đọc fullreview;resultSHA7e7ca5153760c71233ec0b570f2873c3fa2ed2bf28219c85b5ca4e1b2cc46820/reviewSHA03355de31677754d04b5a4582a07393209347d745ebd582a93e0257b1d3ae1ed. Khôngbrowser/evidence/fix/nativePASS từ PRE này.
+
+1. Fault sớm có thể short-circuit trướcStart. Báo rõ StartNOT-RUN/normalcloseNOT-RUN và phần chronology thiếu, không làm tiếp input để hoànthành mục tiêu bằngmọigiá. Cleanupclose vẫn ghi riêng với first-fault-cleanup marker, không lẫn normalclose.
+2. Absolute45s từtrướclaunch,active≤35s; cleanup/drain dùng thời gian còn lại đến45s, không cộng ngân sách sau deadline. Cộng33s maxima cácactivebước không tự chiếm10s cleanup; không hứa đủ8s observe nếu active còn ít. Chưa đủ8s vìbudget→INCOMPLETE/TIMEOUT_UNKNOWN đúnglog,không0faultPASS đầyđủ. Serverđangwarm do cácGETtrướcđãghi; khôngcold-cache reproduction, khôngnewfaviconGET/warmup/cachechange. Roothealth5khônggồmicon.
+3. Action-error Playwright/locatornonunique/notenabled/timeout/pointerclickfailure làoperationalfault→first-fault-cleanup/nonzero, không nuốt hoặc tiếpinput. Metadata getter thiếu vì publicAPI khôngcódata ghiUNKNOWN/PROVENANCE_GAP nhưmethod,khôngtựgánframe/mainrequest. Nếulogger/protocolthựcsựlỗi thìobserverERROR/nonzero. Nodecallbackreceipt timestamp khôngcausalitybrowser.
+4. Kịchbản khôngWASD/Q/E/F/pause/reload hoặc keyboard input, nên không phát keyup cho phím chưa từng giữ. ChỉmộtStartclickattempt; cóthểdùng native move/down/up cótracked mouseheld để cleanup nhả đúngownedbutton nếuclickbịngắt. Không thêm click/gesture/retry; không gọi cleanuprelease làbằngchứngStartđãcomplete. Marker vàinputledger phânbiệt normalaction vs releasecleanup.
+5. Supervisor chỉ được terminate trackedNodechild/ownedprocessgroup/descendants do harness đãtựlaunch và đãrecord, nếucần sauhardwall. Không dùng privatePlaywright `_guid`/browserprocess API khôngcótrongpublicinterface, khôngpkill/killunownedPID. Browser/context/pageclose intent/return vàdisconnected phải quan sát thật; killed/cleanupincomplete→TIMEOUT_UNKNOWN/nonzero. Khôngclaim100%GPU/listenerdisposal.
+
+GO đúngmộtminimaldiagnosticbrowser/context/page/retries0, khôngNative10/capturehouse/camerastatic chạytiếp. AllsourceSTOP Freeze13(54/41); iconcurrent-only supplement SHA/mtime/size riêng,khônggán vào54quákhứ. Runtime/asset/configsourceguard trước/sau, driftSTOP. Khôngwhitelist/intercept/flags/bodyread/route/noignore/cachefix. Trace thànhcông chỉrunmới,failedNative13giữFAIL;Rootđọcraweventsrồiapprove recoveryriêngnếucần.

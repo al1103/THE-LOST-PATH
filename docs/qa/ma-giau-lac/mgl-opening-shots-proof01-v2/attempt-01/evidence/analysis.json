@@ -1,0 +1,284 @@
+{
+  "UTC": "2026-12-03T09:42:17.536799+00:00",
+  "firstFailureCode": "CAPTURE_READBACK_NOT_EQUIVALENT",
+  "actualNodeExitCode": 1,
+  "actualSupervisorExitCode": 1,
+  "runtimeFaults": 0,
+  "cleanupErrors": [],
+  "completedStagesKept": [
+    "Fiveclipselfchecksfirstactualexecution",
+    "Time0init/nativefactories/HOLD/fullgeometryexport",
+    "AF-4x3oneactualrender+RGBA+nativePNG+diagnostics"
+  ],
+  "selfchecksCount": 5,
+  "selfchecksAllActualMatched": true,
+  "executedRenderCases": [
+    "AF-4x3"
+  ],
+  "NOTRUN": [
+    "AF-16x10",
+    "AF-16x9",
+    "BF-4x3",
+    "BF-16x10",
+    "BF-16x9",
+    "CF-4x3",
+    "CF-16x10",
+    "CF-16x9"
+  ],
+  "noRetryNoFixNoAutotune": true,
+  "rawJSONLResultEventsDeepEqual": true,
+  "rawEventCount": 98,
+  "ownedProcessChecks": [
+    {
+      "kind": "PID",
+      "value": 49950,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T09:42:17.536508+00:00"
+    },
+    {
+      "kind": "PGID",
+      "value": 49950,
+      "absentAtReadback": true,
+      "UTC": "2026-12-03T09:42:17.536788+00:00"
+    }
+  ],
+  "AFSummary": {
+    "frameSerial": 1,
+    "RGBAbytes": 2764800,
+    "protectedSets": 8,
+    "protectedTrianglesAllOutside": 5000,
+    "allVisibleTrianglesDiagnostic": 10802,
+    "nearCrossings": 0,
+    "farCrossings": 0,
+    "pointBoundsRisks": 0,
+    "required": [
+      {
+        "binding": "A-road",
+        "counts": {
+          "OUTSIDE": 0,
+          "INSIDE": 2,
+          "INTERSECTS": 0,
+          "AMBIGUOUS": 0
+        },
+        "touchedPlanes": [],
+        "crossedPlanes": [],
+        "farIntersectionExamples": [],
+        "projectedBounds": [
+          212.16986892070852,
+          162.07311148872358,
+          747.8301310792915,
+          440.5723285154469
+        ],
+        "insideCanvasMargin8": true,
+        "diagnosticOnly": true,
+        "visibilityProven": false,
+        "manualImageReviewRequired": true
+      }
+    ],
+    "HOLD_before": {
+      "equal": true,
+      "unsupportedOnDifference": false,
+      "noUpdatesPermitted": true
+    },
+    "HOLD_after": {
+      "equal": true,
+      "unsupportedOnDifference": false,
+      "noUpdatesPermitted": true
+    },
+    "raySampleCount": 5,
+    "rayFirstHits": [
+      "lane-packed-earth",
+      "lane-packed-earth",
+      "lane-packed-earth",
+      "lane-packed-earth",
+      "lane-packed-earth"
+    ]
+  },
+  "comparatorObservation": {
+    "comparedPixels": 649984,
+    "mismatchedPixels": 720,
+    "firstExamples": [
+      {
+        "x": 120,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 121,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 122,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 123,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 124,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 125,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 126,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 127,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 128,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 129,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 130,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      },
+      {
+        "x": 131,
+        "y": 628,
+        "PNG": [
+          59,
+          52,
+          41
+        ],
+        "finalRGBA": [
+          13,
+          12,
+          10
+        ]
+      }
+    ],
+    "cueRect": {
+      "x": 120,
+      "y": 628.421875,
+      "width": 720,
+      "height": 48.390625
+    },
+    "hypothesis": "FractionalUIrect raster-edge exclusion issue is plausible (row628 vs cue.y628.421875,width720);not yet full offline pixel-attribution proof,not a provedrendererbug",
+    "rawComparatorVerdictPreserved": true,
+    "noMaskOrToleranceChange": true,
+    "rawComparatorEquivalent": false
+  },
+  "numericOnlyNotArtOrComponentPASS": true,
+  "caseAcceptance": "INSUFFICIENT_FIRSTFAILURE_AND_IMAGE_REVIEW_PENDING03_ROOT",
+  "whole9CaseAcceptance": "OPEN_8NOTRUN"
+}

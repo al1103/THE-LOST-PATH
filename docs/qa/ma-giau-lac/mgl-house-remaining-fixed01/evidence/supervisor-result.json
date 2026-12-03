@@ -1,0 +1,12 @@
+{
+  "startedUTC": "2026-12-03T09:04:55.419949+00:00",
+  "endedUTC": "2026-12-03T09:05:25.489387+00:00",
+  "wallSeconds": 30.070666042040102,
+  "actualNodeExitCode": 0,
+  "hardDeadlineExceeded": false,
+  "signals": [],
+  "ownedPID": 39601,
+  "ownedPGID": 39601,
+  "cleanupClaim": "Inspect rawclosemarkers;noGPUdisposalclaim",
+  "supervisorExitCode": 0
+}

@@ -1,0 +1,24 @@
+{
+  "UTC": "2026-12-03T04:41:46.263624+00:00",
+  "verifiedIndexedArtifactsPriorToSchemaError": 36,
+  "exactCopiedFiles": 37,
+  "currentMetadata": 54,
+  "runtimeInventory": 41,
+  "unchangedOutsideOwnerPaths": 52,
+  "runtimeInverseEqualsFreeze12": true,
+  "oldOpeningTestsBytePreserved": true,
+  "newRegressionTests": 2,
+  "readFullHandoffPatchAndAllStageResults": true,
+  "rawRedReadback": "both assertion messages and mutated extraNested verified; full209297byte raw retained",
+  "productionBundleNull": true,
+  "noOwnerSuiteRepeated": true,
+  "rootVerificationCorrection": {
+    "initialExitCode": 1,
+    "error": "KeyError: fileMetadata",
+    "cause": "owner final-manifest stores metadata under files, unlike Freeze12 fileMetadata",
+    "recovery": "read actual schema and re-read all54 source metadata before archive/build",
+    "sourceWritesBeforeFailure": 0,
+    "archiveWritesBeforeFailure": 0,
+    "buildRunsBeforeFailure": 0
+  }
+}

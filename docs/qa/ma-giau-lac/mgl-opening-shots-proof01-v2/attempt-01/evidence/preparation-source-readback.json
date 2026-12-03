@@ -1,0 +1,12 @@
+{
+  "UTC": "2026-12-03T09:26:42.616700+00:00",
+  "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "sourceMetadataMatched": 54,
+  "inventoryCount": 41,
+  "mismatches": [],
+  "authorityAtPreparationOnly": {
+    "sha256": "7f88cc9e6446a890c93d137a11c1762294cd753bf93e15236e164fd63080875b",
+    "status": "SOURCE_FREEZE_14_REMAINING_FIXED01_STOPPED_CAMERA_PENDING"
+  },
+  "numericFactoriesOrSelfchecksExecuted": false
+}

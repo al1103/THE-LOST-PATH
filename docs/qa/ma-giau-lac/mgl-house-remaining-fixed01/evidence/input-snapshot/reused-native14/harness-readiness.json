@@ -1,0 +1,107 @@
+{
+  "status": "READY_AWAIT_ROOT03_GO",
+  "browserRuns": 0,
+  "nativeRuns": 0,
+  "HTTPProbes": 0,
+  "syntaxOnly": true,
+  "freeze14SHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "files": [
+    {
+      "path": "/tmp/mgl-house-feedback-closeup02-successor-common.mjs",
+      "sha256": "2730685d4927bd3557defab67f1ed2d7bcfc6fcaef2af886c381e648510abed3",
+      "bytes": 9262,
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "/tmp/mgl-house-feedback-closeup02-successor-native.mjs",
+      "sha256": "20bc2941aa43f116a9af039aece8e7fcca3f9ced2e19ebdd11505ad4859a20dd",
+      "bytes": 4082,
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "/tmp/mgl-house-feedback-closeup02-successor-capture.mjs",
+      "sha256": "0adf4f239a8a6414bd34485234f26428d63c1309aec6481fffd83792b5171586",
+      "bytes": 26521,
+      "syntaxExitCode": 0
+    },
+    {
+      "path": "/tmp/mgl-house-feedback-closeup02-successor-capture-supervisor.py",
+      "sha256": "a857067b818f1eeb07be70d266f4e0a6584a68dea4dc4026db60de2865cefc03",
+      "bytes": 2199,
+      "syntax": "ast.parse only;not executed"
+    }
+  ],
+  "bindingContract": {
+    "exactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-feedback-closeup02-successor/03-root-execution-binding.json",
+    "secondCLIArgument": "exact Root binding SHA256",
+    "requiredFields": [
+      "GO",
+      "sourceRoot",
+      "sourceFreeze (absolute Freeze14 path)",
+      "sourceFreezeSHA256",
+      "metadataCount=54",
+      "runtimeInventoryCount=41",
+      "authoritySHA256",
+      "harnessReadinessSHA256"
+    ],
+    "RootF1Proof": "Read F1 STOP evidence/UTC/hash in03 before execution;no inference from idle/fileexistence",
+    "optionalServedHashRows": "health or healthNoFaviconGET array of path/sha256;5endpoints excepticon"
+  },
+  "nativeCommand": [
+    "node",
+    "/tmp/mgl-house-feedback-closeup02-successor-native.mjs",
+    "<Root03-binding>",
+    "<Root03-SHA>"
+  ],
+  "captureCommand": [
+    "python3",
+    "/tmp/mgl-house-feedback-closeup02-successor-capture-supervisor.py",
+    "<Root03-binding>",
+    "<Root03-SHA>"
+  ],
+  "captureExecTTY": true,
+  "stdinExamples": [
+    {
+      "command": "acceptframe",
+      "reviewId": "<WAIT_PREVIEW.reviewId>",
+      "sha256": "<imageSHA>",
+      "note": "Đã mở ảnh gốc; nêu đúng subject/framing.",
+      "subjectsConfirmed": true
+    },
+    {
+      "command": "adjust",
+      "reviewId": "<WAIT_PREVIEW.reviewId>",
+      "sha256": "<imageSHA>",
+      "note": "Một điều chỉnh trong bounds cho vantage attempt1.",
+      "dx": 80,
+      "dy": -40,
+      "body": {
+        "key": "s",
+        "durationMs": 200
+      }
+    },
+    {
+      "command": "finish-unverified",
+      "reviewId": "<WAIT_PREVIEW.reviewId>",
+      "sha256": "<imageSHA>",
+      "note": "Subject thiếu hoặc không đủ framing; giữ OPEN."
+    }
+  ],
+  "guarantees": [
+    "all-owned-inputs-UP beforeWAIT_PREVIEW",
+    "WAIT min60s/journey/batch remaining withcleanupreserve",
+    "oneadjustment/vantage;floor adjustment no body",
+    "8planned+2diag counters",
+    "unchangedNative10 required10PASS beforecapture",
+    "no newtimingcollector",
+    "ownedprocessgroup supervisor;timeout not cleanclaim"
+  ],
+  "targetedPreflightFixes": [
+    "Local fully granted5s/1s condition timeout yields bounded-notfound;wall/fatal/source stillSTOP",
+    "Exception-safe key/mouse release recordsunreleasedinputs;context/browser nestedfinally andrawresult",
+    "Owned Native CLI processgroup450s ceiling10x45;capture ownedgroup600s;kill only trackedownPGID;timeoutUNKNOWN",
+    "Root03 pins readiness SHA;harness SHA validation before/after;inputsnapshot includes supervisor"
+  ],
+  "nativeOuterWatchdogMS": 450000,
+  "captureOuterWatchdogMS": 600000
+}

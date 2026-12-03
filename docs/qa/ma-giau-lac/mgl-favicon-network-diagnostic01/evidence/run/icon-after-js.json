@@ -1,0 +1,15 @@
+{
+  "path": "public/ma-giau-lac-icon.svg",
+  "expected": {
+    "path": "public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "mtime_ns": "1796032192807596631",
+    "size": 454
+  },
+  "actual": {
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "size": 454,
+    "mtime_ns": "1796032192807596631"
+  },
+  "currentOnly": true
+}

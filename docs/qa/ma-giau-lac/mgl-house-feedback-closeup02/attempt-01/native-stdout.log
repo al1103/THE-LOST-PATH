@@ -1,0 +1,39 @@
+
+Running 10 tests using 1 worker
+
+
+[1/10] tests/e2e/ma-giau-lac/doors.spec.ts:4:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted
+  1) tests/e2e/ma-giau-lac/doors.spec.ts:4:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+
+    Error: Runtime, WebGL and offline-network checks
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "requestfailed: http://127.0.0.1:5174/ma-giau-lac-icon.svg net::ERR_ABORTED",
+    + ]
+
+       at test-support.ts:33
+
+      31 |     });
+      32 |     await use(faults);
+    > 33 |     expect(faults, 'Runtime, WebGL and offline-network checks').toEqual([]);
+         |                                                                 ^
+      34 |   }, { auto: true }],
+      35 | });
+      36 |
+        at Object.base.extend.runtimeFaults.auto (/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac/test-support.ts:33:65)
+
+    Error Context: ../../../../../../tmp/mgl-house-feedback-closeup02/native10/doors-opens-and-closes-the-d977b-k-when-the-door-is-targeted/error-context.md
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests/e2e/ma-giau-lac/doors.spec.ts:4:1 › opens and closes the village gate with E and teaches Q peek when the door is targeted 
+  9 did not run
+  1 error was not a part of any test, see above for details

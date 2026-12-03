@@ -1,0 +1,8 @@
+{
+  "tests/e2e/ma-giau-lac/doors.spec.ts": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+  "tests/e2e/ma-giau-lac/first-slice.spec.ts": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+  "tests/e2e/ma-giau-lac/rendering.spec.ts": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+  "tests/e2e/ma-giau-lac/ui.spec.ts": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+  "tests/e2e/ma-giau-lac/test-support.ts": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+  "tests/e2e/ma-giau-lac/native-door-aim.ts": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115"
+}

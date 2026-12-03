@@ -1,0 +1,65 @@
+{
+  "name": "ma-giau-lac",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "MA GIẤU — LẠC: game kinh dị góc nhìn thứ nhất trong làng quê Việt Nam xưa",
+  "author": "Ma Giau Lac Project",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit -p tsconfig.ma-giau-lac.json && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run --config vitest.ma-giau-lac.config.ts",
+    "test:ma-giau-lac": "vitest run --config vitest.ma-giau-lac.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.ma-giau-lac.json",
+    "typecheck:ma-giau-lac": "tsc --noEmit -p tsconfig.ma-giau-lac.json",
+    "test:e2e": "playwright test --config playwright.ma-giau-lac.config.ts",
+    "test:e2e:ma-giau-lac": "playwright test --config playwright.ma-giau-lac.config.ts",
+    "verify:win": "node scripts/verify-windows.mjs",
+    "gate": "node scripts/gate.mjs",
+    "app": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "pack:win": "npm run build && electron-builder --win --dir --x64"
+  },
+  "build": {
+    "appId": "vn.magiau.lac",
+    "productName": "MA GIAU - LAC",
+    "directories": {
+      "output": "release/ma-giau-lac/0.1.0"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signExecutable": false,
+      "artifactName": "Ma-Giau-Lac-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "@types/three": "0.187.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

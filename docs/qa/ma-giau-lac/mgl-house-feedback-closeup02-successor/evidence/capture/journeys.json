@@ -1,0 +1,32 @@
+[
+  {
+    "name": "O-outside",
+    "startUTC": "2026-12-03T08:41:36.318Z",
+    "startMono": "627584467149625",
+    "nativeMS": 12515.759834,
+    "status": "COMPLETE_PENDING_VISUAL",
+    "subjectStatus": "HOUSE_JUNCTION_UNVERIFIED",
+    "views": [
+      {
+        "verified": false,
+        "reason": "05 đã mở ảnh gốc attempt2: thấy mép mái/cột trái và ụ rơm tách ở phải, một lá oval giữa nhưng thân/cây và độ sâu junction vẫn tối, không đủ whole samejunction. Đã dùng một adjustment O1; giữ HOUSE_JUNCTION_UNVERIFIED, dừng O theo phương pháp và chuyển I riêng."
+      }
+    ],
+    "endUTC": "2026-12-03T08:43:36.136Z",
+    "wallMS": 119820.242625
+  },
+  {
+    "name": "I-interior",
+    "startUTC": "2026-12-03T08:43:36.136Z",
+    "startMono": "627704287510583",
+    "nativeMS": 10310.918497999999,
+    "status": "UNVERIFIED_STOP",
+    "subjectStatus": "NOT_VERIFIED",
+    "stopReason": {
+      "code": "REVIEW_TIMEOUT_UNVERIFIED",
+      "message": "WAIT_PREVIEW expired"
+    },
+    "endUTC": "2026-12-03T08:44:47.622Z",
+    "wallMS": 71488.546833
+  }
+]

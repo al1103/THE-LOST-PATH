@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-03T05:25:21.004762+00:00",
+  "oldPlayerPrefixSHA256": "3bb64778261f1acb233dd60dfef78cc96e93d1eab21d81015d8d207397d5a318",
+  "strippedNewPlayerPrefixSHA256": "3bb64778261f1acb233dd60dfef78cc96e93d1eab21d81015d8d207397d5a318",
+  "allOldPlayerPrefixConstantsFieldsMethodBodiesByteEqualExceptAddedOwnerFieldAndEntry": true,
+  "mainExactSingleCalleeReplacement": true,
+  "mainReverseByteEqual": true,
+  "originalTest2711BytePrefixPreserved": true,
+  "sourceMatchesAllThreePreparedCandidates": true,
+  "sourceFileHashes": {
+    "core/player.ts": {
+      "beforeSHA256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9",
+      "afterSHA256": "da986dbe91c4b168fc214273584c79fc61610d9dd6ba8fc0568867ab7e669f10",
+      "beforeBytes": 8531,
+      "afterBytes": 11064,
+      "mtime_ns": 1796275440560301187
+    },
+    "core/player.test.ts": {
+      "beforeSHA256": "541cc150453c49dc88832a9c6ba5be30c8b54f898e91d44958c770261fe602f1",
+      "afterSHA256": "6df15deb1fe773c8c4dc9af7dd5ec1cfc8535a8670198261dca9d2be13ffdef3",
+      "beforeBytes": 2711,
+      "afterBytes": 18495,
+      "mtime_ns": 1796275405443764143
+    },
+    "main.ts": {
+      "beforeSHA256": "e4343dbd391c4b40d521f4e9f6fc22d966ca7959362b5618fbc8c81861ab1530",
+      "afterSHA256": "bfd4cf677dbc9f952535fea8a3d41e04a35f0fa6a361f32589aa9edfd5895189",
+      "beforeBytes": 13317,
+      "afterBytes": 13317,
+      "mtime_ns": 1796275440561299980
+    }
+  },
+  "onlyNativeProductionCall": "src/ma-giau-lac/core/player.ts:203:        const result = canvas.requestPointerLock();",
+  "noBuildBrowserCaptureNativeVOCommands": true
+}

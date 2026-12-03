@@ -1,0 +1,65 @@
+[
+  {
+    "id": "AF-4x3",
+    "recipe": "AF",
+    "cssWidth": 960,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "AF-16x10",
+    "recipe": "AF",
+    "cssWidth": 1152,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "AF-16x9",
+    "recipe": "AF",
+    "cssWidth": 1280,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "BF-4x3",
+    "recipe": "BF",
+    "cssWidth": 960,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "BF-16x10",
+    "recipe": "BF",
+    "cssWidth": 1152,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "BF-16x9",
+    "recipe": "BF",
+    "cssWidth": 1280,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "CF-4x3",
+    "recipe": "CF",
+    "cssWidth": 960,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "CF-16x10",
+    "recipe": "CF",
+    "cssWidth": 1152,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  },
+  {
+    "id": "CF-16x9",
+    "recipe": "CF",
+    "cssWidth": 1280,
+    "cssHeight": 720,
+    "devicePixelRatio": 1
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "disposed": true,
+  "cleanupErrors": [],
+  "noResourceLeakProof": true,
+  "counters": {
+    "prepareCalls": 1,
+    "worldUpdateCalls": 1,
+    "rigUpdateCalls": 1,
+    "nativeMatrixSyncs": 2,
+    "pipelineRenders": 1
+  },
+  "completed": [
+    "AF-4x3"
+  ]
+}

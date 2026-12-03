@@ -1,0 +1,866 @@
+[
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "copySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/owned-process.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/owned-process.json",
+    "sha256": "f6193acca0892f5dcc916246356ef5c2889be732f836d01bc2a6421f1a153a17",
+    "copySHA256": "f6193acca0892f5dcc916246356ef5c2889be732f836d01bc2a6421f1a153a17",
+    "bytes": 623,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/supervisor.py",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/supervisor.py",
+    "sha256": "e65da4505b2d2f3ea750b2d2af0a7e6919ee51bcb2b23689d54ae9ebc5893fe0",
+    "copySHA256": "e65da4505b2d2f3ea750b2d2af0a7e6919ee51bcb2b23689d54ae9ebc5893fe0",
+    "bytes": 2593,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/common.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/common.mjs",
+    "sha256": "dad05deff89e2e6d3167eee8387a09b15f7bb626f41ab7ad6fc6b70ee4451cf6",
+    "copySHA256": "dad05deff89e2e6d3167eee8387a09b15f7bb626f41ab7ad6fc6b70ee4451cf6",
+    "bytes": 10380,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/runner.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/runner.mjs",
+    "sha256": "06cbdf1b2fe07582986e2dd6b7e3d9b18660065dd650bd0b0017f2fca378cfb3",
+    "copySHA256": "06cbdf1b2fe07582986e2dd6b7e3d9b18660065dd650bd0b0017f2fca378cfb3",
+    "bytes": 22091,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/harness-readiness.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/harness-readiness.json",
+    "sha256": "811a1c6d0aa5d2b0d2a649d303ada7057828be7d52ef43b3fb3c30b6da544550",
+    "copySHA256": "811a1c6d0aa5d2b0d2a649d303ada7057828be7d52ef43b3fb3c30b6da544550",
+    "bytes": 2810,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/stdout.log",
+    "sha256": "d10d58655c4510a43fa595b06efcc50afce98285a672acc8472f89dc65a5f8eb",
+    "copySHA256": "d10d58655c4510a43fa595b06efcc50afce98285a672acc8472f89dc65a5f8eb",
+    "bytes": 5033,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/supervisor-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/supervisor-result.json",
+    "sha256": "cd7cef9842da452077e4a30164addfad61dc58fff00651ac39f4f4ef59a85532",
+    "copySHA256": "cd7cef9842da452077e4a30164addfad61dc58fff00651ac39f4f4ef59a85532",
+    "bytes": 353,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/analysis.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/analysis.json",
+    "sha256": "cfe0e0f60719856e6d9f8e265342b6e68fd7fd8746619be4a8b6546c22e1801e",
+    "copySHA256": "cfe0e0f60719856e6d9f8e265342b6e68fd7fd8746619be4a8b6546c22e1801e",
+    "bytes": 2581,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/final-guard.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/final-guard.json",
+    "sha256": "ceecd75b797dcce83d8f8d169a540913d7825bbab7be09189ceda60a2865b21b",
+    "copySHA256": "ceecd75b797dcce83d8f8d169a540913d7825bbab7be09189ceda60a2865b21b",
+    "bytes": 18812,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-copy-readback.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-copy-readback.json",
+    "sha256": "7152c09d14b6986532fd51adb7d6cc6ff8e09148c8a924a3b0f0307533f6dd13",
+    "copySHA256": "7152c09d14b6986532fd51adb7d6cc6ff8e09148c8a924a3b0f0307533f6dd13",
+    "bytes": 30570,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/self-review-05.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/self-review-05.json",
+    "sha256": "7cf6a408b0a8299af72db517af08042c4ca9b2473f82c4a8d7f11cf2706c464b",
+    "copySHA256": "7cf6a408b0a8299af72db517af08042c4ca9b2473f82c4a8d7f11cf2706c464b",
+    "bytes": 4082,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-immediate.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-immediate.json",
+    "sha256": "cee27cd209de70d3f9c3abac9073b9b96d925c8b3fdba52a59fb4c35d9e2eebc",
+    "copySHA256": "cee27cd209de70d3f9c3abac9073b9b96d925c8b3fdba52a59fb4c35d9e2eebc",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/journeys.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/journeys.json",
+    "sha256": "f50701b6d9af8e90f38c90d206e0d2d95773ce3211c0389b40afb772b830f51f",
+    "copySHA256": "f50701b6d9af8e90f38c90d206e0d2d95773ce3211c0389b40afb772b830f51f",
+    "bytes": 1499,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-image-1.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-image-1.json",
+    "sha256": "f360834ce8bf759d6b3262b6c8bb49f8479755cd27fe067cfb8ac538f9709c78",
+    "copySHA256": "f360834ce8bf759d6b3262b6c8bb49f8479755cd27fe067cfb8ac538f9709c78",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-image-0.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-image-0.json",
+    "sha256": "d6d160dec2a8b286ec8824fdf861d1ad4c5dfd4e86e2579012c34815e9b7911f",
+    "copySHA256": "d6d160dec2a8b286ec8824fdf861d1ad4c5dfd4e86e2579012c34815e9b7911f",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/binding.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/binding.json",
+    "sha256": "9b831d785fcffcd62e4738847763a212fb00717c167fbf2192add227e67e4118",
+    "copySHA256": "9b831d785fcffcd62e4738847763a212fb00717c167fbf2192add227e67e4118",
+    "bytes": 7640,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/result.json",
+    "sha256": "ff65955b7d330a9cbab75e9b2280b11f629e62d41dd556497c2e11a620aec616",
+    "copySHA256": "ff65955b7d330a9cbab75e9b2280b11f629e62d41dd556497c2e11a620aec616",
+    "bytes": 136125,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-after-I-interior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-after-I-interior.json",
+    "sha256": "cc3b17e0a3233284a6cb80ad17b7a451e4fae54175cbf748417ea082d4d9b3c3",
+    "copySHA256": "cc3b17e0a3233284a6cb80ad17b7a451e4fae54175cbf748417ea082d4d9b3c3",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/images.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/images.json",
+    "sha256": "4c907d5c6bb75539a6662dc5f9faee213064dc167778c935d0c9d3a12071f1a6",
+    "copySHA256": "4c907d5c6bb75539a6662dc5f9faee213064dc167778c935d0c9d3a12071f1a6",
+    "bytes": 5257,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-after.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-after.json",
+    "sha256": "561fb027ed88df76c0c987b1c2b2dabcc4e52723e11371d8afa4a30a820b3692",
+    "copySHA256": "561fb027ed88df76c0c987b1c2b2dabcc4e52723e11371d8afa4a30a820b3692",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/events.jsonl",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/events.jsonl",
+    "sha256": "d30b188b176ac1bd3ccb2ec4013e20017abe5a35184eff34f25c975945b786aa",
+    "copySHA256": "d30b188b176ac1bd3ccb2ec4013e20017abe5a35184eff34f25c975945b786aa",
+    "bytes": 78459,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-O-outside.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-O-outside.json",
+    "sha256": "696a110c4459b8e0569718e118969d8363f4d8609eae59023f5016a48d3df71c",
+    "copySHA256": "696a110c4459b8e0569718e118969d8363f4d8609eae59023f5016a48d3df71c",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before.json",
+    "sha256": "06b425db0bd0eab3eb5d293ca0e3720d78174775ab37b40f602f70806c2304c5",
+    "copySHA256": "06b425db0bd0eab3eb5d293ca0e3720d78174775ab37b40f602f70806c2304c5",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-after-O-outside.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-after-O-outside.json",
+    "sha256": "ffd7f1a9263aa9c8ad87452aa6cade7c119445140e379011c70c9087d89a5dee",
+    "copySHA256": "ffd7f1a9263aa9c8ad87452aa6cade7c119445140e379011c70c9087d89a5dee",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-image-3.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-image-3.json",
+    "sha256": "7737184c2de8c05c31389ac7db99d7910b094129bc4a37536a2b658725504006",
+    "copySHA256": "7737184c2de8c05c31389ac7db99d7910b094129bc4a37536a2b658725504006",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-image-2.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-image-2.json",
+    "sha256": "565d2d7cea0c6c892ea752a4446b19c121c09a806ae6ce28063ce7370c1cf3b4",
+    "copySHA256": "565d2d7cea0c6c892ea752a4446b19c121c09a806ae6ce28063ce7370c1cf3b4",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/health-before.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/health-before.json",
+    "sha256": "274ba8080c950c5f821337433ec6fbf89876a919e8c9028ddc9ccf5522bce5ae",
+    "copySHA256": "274ba8080c950c5f821337433ec6fbf89876a919e8c9028ddc9ccf5522bce5ae",
+    "bytes": 3175,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/guard-before-I-interior.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/guard-before-I-interior.json",
+    "sha256": "ea492411941932dad8934f15b2ddf1b29a64667ceff7885e042adbf29b6a6260",
+    "copySHA256": "ea492411941932dad8934f15b2ddf1b29a64667ceff7885e042adbf29b6a6260",
+    "bytes": 27595,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/index.html",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/index.html",
+    "sha256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+    "copySHA256": "e157292b13b8b574ddb1f44f4bf736ecaec0241ffd16c66257cd41c42eb2a601",
+    "bytes": 932,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tsconfig.ma-giau-lac.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tsconfig.ma-giau-lac.json",
+    "sha256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+    "copySHA256": "bac509156227b7ce266c5ee3cb3861b476ae9ea64433ad059db5e748186362ac",
+    "bytes": 142,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/package-lock.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/package-lock.json",
+    "sha256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+    "copySHA256": "5429e425d4395559b7fd7782e0085120bc66ae0111aca5914ec660c8d5a819ea",
+    "bytes": 178502,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/package.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/package.json",
+    "sha256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+    "copySHA256": "fc0b00872d5748ade7a43f03e21f51f0b2b861a5d211e0eedc28b964bb55645e",
+    "bytes": 2090,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/playwright.ma-giau-lac.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/playwright.ma-giau-lac.config.ts",
+    "sha256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+    "copySHA256": "d9d2d415f8dfa096f7914697609834765ac6987de770c25b9bb72a995c47ddaf",
+    "bytes": 470,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/vitest.ma-giau-lac.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/vitest.ma-giau-lac.config.ts",
+    "sha256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+    "copySHA256": "d25678286d3c31a083122927a284a09efd618952c188dd6114c8caeb3bc1d05c",
+    "bytes": 192,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/vite.config.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/vite.config.ts",
+    "sha256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+    "copySHA256": "d54cd6edf0df8a0183604f038a56f614a8cc72e6b41cdb63fbfb42e7f7f2a208",
+    "bytes": 182,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/config/qa.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/config/qa.ts",
+    "sha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "copySHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+    "bytes": 539,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/config/vite.mts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/config/vite.mts",
+    "sha256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "copySHA256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+    "bytes": 407,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/binding/root03.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/binding/root03.json",
+    "sha256": "b826e967efecfb46750cb4a1f51456694c743b3c8c89e9aeb73bad620744ca94",
+    "copySHA256": "b826e967efecfb46750cb4a1f51456694c743b3c8c89e9aeb73bad620744ca94",
+    "bytes": 4691,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/binding/authority.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/binding/authority.json",
+    "sha256": "d7270c1fa5a2de917cdd5be81282c33a1ff58057ea8b441fb46017ba63f6e96b",
+    "copySHA256": "d7270c1fa5a2de917cdd5be81282c33a1ff58057ea8b441fb46017ba63f6e96b",
+    "bytes": 17828,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/binding/freeze14.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/binding/freeze14.json",
+    "sha256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+    "copySHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+    "bytes": 20541,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/harness/supervisor.py",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/harness/supervisor.py",
+    "sha256": "e65da4505b2d2f3ea750b2d2af0a7e6919ee51bcb2b23689d54ae9ebc5893fe0",
+    "copySHA256": "e65da4505b2d2f3ea750b2d2af0a7e6919ee51bcb2b23689d54ae9ebc5893fe0",
+    "bytes": 2593,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/harness/common.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/harness/common.mjs",
+    "sha256": "dad05deff89e2e6d3167eee8387a09b15f7bb626f41ab7ad6fc6b70ee4451cf6",
+    "copySHA256": "dad05deff89e2e6d3167eee8387a09b15f7bb626f41ab7ad6fc6b70ee4451cf6",
+    "bytes": 10380,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/harness/runner.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/harness/runner.mjs",
+    "sha256": "06cbdf1b2fe07582986e2dd6b7e3d9b18660065dd650bd0b0017f2fca378cfb3",
+    "copySHA256": "06cbdf1b2fe07582986e2dd6b7e3d9b18660065dd650bd0b0017f2fca378cfb3",
+    "bytes": 22091,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/harness/harness-readiness.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/harness/harness-readiness.json",
+    "sha256": "811a1c6d0aa5d2b0d2a649d303ada7057828be7d52ef43b3fb3c30b6da544550",
+    "copySHA256": "811a1c6d0aa5d2b0d2a649d303ada7057828be7d52ef43b3fb3c30b6da544550",
+    "bytes": 2810,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/public/ma-giau-lac-icon.svg",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "copySHA256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "bytes": 454,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-command.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-command.json",
+    "sha256": "4e9b58494d98171fd82094b1a3f80698b925ce3fd59562da0a6854dfa61a266c",
+    "copySHA256": "4e9b58494d98171fd82094b1a3f80698b925ce3fd59562da0a6854dfa61a266c",
+    "bytes": 753,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-guard-before.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-guard-before.json",
+    "sha256": "c032718004fbdee2d3c87a44900ddb08c336d0101c99a8e0858dcf3f6b83e38f",
+    "copySHA256": "c032718004fbdee2d3c87a44900ddb08c336d0101c99a8e0858dcf3f6b83e38f",
+    "bytes": 27155,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-stderr.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-stderr.log",
+    "sha256": "56d5aef1569fa918e4b01a8d4a637a6475a447435dadca78cd9051bc1be94e84",
+    "copySHA256": "56d5aef1569fa918e4b01a8d4a637a6475a447435dadca78cd9051bc1be94e84",
+    "bytes": 164,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/harness-readiness.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/harness-readiness.json",
+    "sha256": "386e9cf5c649e2376db9bd0d431db65ca8b072e350a044fa23749d213710c8d4",
+    "copySHA256": "386e9cf5c649e2376db9bd0d431db65ca8b072e350a044fa23749d213710c8d4",
+    "bytes": 3801,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-guard-after.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-guard-after.json",
+    "sha256": "315d778ea9dccd36d60220cb63c13fd0d4e401984be3ec0c294884e30bcfdb6e",
+    "copySHA256": "315d778ea9dccd36d60220cb63c13fd0d4e401984be3ec0c294884e30bcfdb6e",
+    "bytes": 27155,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-result.json",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-result.json",
+    "sha256": "44c0feaa02083c3ed65f36cf921a8903c7c156dfb7896599c4642239096e5248",
+    "copySHA256": "44c0feaa02083c3ed65f36cf921a8903c7c156dfb7896599c4642239096e5248",
+    "bytes": 1306,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/reused-native14/native-stdout.log",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/reused-native14/native-stdout.log",
+    "sha256": "ee0abe1ae1f38a7312c8ac545d99e05f92d82363904e3c0d974dbb8bf5edf8d8",
+    "copySHA256": "ee0abe1ae1f38a7312c8ac545d99e05f92d82363904e3c0d974dbb8bf5edf8d8",
+    "bytes": 1312,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/method/proposal.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/method/proposal.md",
+    "sha256": "c14435182a55985772523f0622b35ea41b8001568c7c0f7431b1ed569a1b337a",
+    "copySHA256": "c14435182a55985772523f0622b35ea41b8001568c7c0f7431b1ed569a1b337a",
+    "bytes": 8353,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/method/02-root-implementation-notes.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/method/02-root-implementation-notes.md",
+    "sha256": "7b6e79c3633edcdb82e01113d3000dbd36ed5f4670389bde85180d08b04e6116",
+    "copySHA256": "7b6e79c3633edcdb82e01113d3000dbd36ed5f4670389bde85180d08b04e6116",
+    "bytes": 2232,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/method/01-pre-review.md",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/method/01-pre-review.md",
+    "sha256": "e6a8e0bc1d3f89dadcf8d7d0c906d9889d372b89872f31cb504aeff9102c42a9",
+    "copySHA256": "e6a8e0bc1d3f89dadcf8d7d0c906d9889d372b89872f31cb504aeff9102c42a9",
+    "bytes": 3554,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/main.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/main.ts",
+    "sha256": "bfd4cf677dbc9f952535fea8a3d41e04a35f0fa6a361f32589aa9edfd5895189",
+    "copySHA256": "bfd4cf677dbc9f952535fea8a3d41e04a35f0fa6a361f32589aa9edfd5895189",
+    "bytes": 13317,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/contracts.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/contracts.ts",
+    "sha256": "cac064e55604c5904d498d4bb2796bc1af74fe9ec215abb24cc8edb35488b7d6",
+    "copySHA256": "cac064e55604c5904d498d4bb2796bc1af74fe9ec215abb24cc8edb35488b7d6",
+    "bytes": 10864,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/ui/check-ui.mjs",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/ui/check-ui.mjs",
+    "sha256": "558dc660c00d2e8bfc344cf56c50d84093783714340f5039b0786e3f1b2d9de5",
+    "copySHA256": "558dc660c00d2e8bfc344cf56c50d84093783714340f5039b0786e3f1b2d9de5",
+    "bytes": 4707,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/ui/style.css",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/ui/style.css",
+    "sha256": "5f81fbd43cdfab2a0522cd6c284c1c8bc2a4c3200ab97716903099d25a7e6ec3",
+    "copySHA256": "5f81fbd43cdfab2a0522cd6c284c1c8bc2a4c3200ab97716903099d25a7e6ec3",
+    "bytes": 11022,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/ui/index.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/ui/index.ts",
+    "sha256": "79ec62216e7dda4aae7c52e6502498df72e52dd64774425d4a168b5b6959b862",
+    "copySHA256": "79ec62216e7dda4aae7c52e6502498df72e52dd64774425d4a168b5b6959b862",
+    "bytes": 16796,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/state.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/state.ts",
+    "sha256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+    "copySHA256": "b1f1064c9b72444f313a526cb8515e25a1457cb87cac969f5bff41c749971e46",
+    "bytes": 4943,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/opening.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/opening.test.ts",
+    "sha256": "0691f6d49a3b234ba0fee0402f2183665f2edc6bb987f12347cdf3b22adaffac",
+    "copySHA256": "0691f6d49a3b234ba0fee0402f2183665f2edc6bb987f12347cdf3b22adaffac",
+    "bytes": 28420,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-progress.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-progress.ts",
+    "sha256": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+    "copySHA256": "73894b5d10e9b6cc79d4a2dbc6e69863d97edbe1cf0ab53efdea88c1f4a2e519",
+    "bytes": 12583,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/render-pipeline.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/render-pipeline.test.ts",
+    "sha256": "25411f6cc4cf938219572de765ce687358c649af352b7df23958fe68823db8e5",
+    "copySHA256": "25411f6cc4cf938219572de765ce687358c649af352b7df23958fe68823db8e5",
+    "bytes": 24564,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/progression.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/progression.test.ts",
+    "sha256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+    "copySHA256": "6c43bf6a0135b11b704b7a9347adc3d904503108e6c2a5f89485fd62e6dff354",
+    "bytes": 5101,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/player.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/player.ts",
+    "sha256": "da986dbe91c4b168fc214273584c79fc61610d9dd6ba8fc0568867ab7e669f10",
+    "copySHA256": "da986dbe91c4b168fc214273584c79fc61610d9dd6ba8fc0568867ab7e669f10",
+    "bytes": 11064,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/door-input.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/door-input.test.ts",
+    "sha256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+    "copySHA256": "78201d3a146d9b6b6f365783a7a6e9e65e02568f1dfd719ff6ff6ec42629cdbd",
+    "bytes": 9782,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-intros.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-intros.ts",
+    "sha256": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+    "copySHA256": "6b628100b54ca1b4ae357fb99aeb1865ce3fa10e70b578b3a973bf21f06bb6c5",
+    "bytes": 2924,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/opening.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/opening.ts",
+    "sha256": "7eea686df4f56389b78b7a72c2448f331e453ca4f445b8ed3d44bc6662494ba1",
+    "copySHA256": "7eea686df4f56389b78b7a72c2448f331e453ca4f445b8ed3d44bc6662494ba1",
+    "bytes": 14343,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/state.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/state.test.ts",
+    "sha256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+    "copySHA256": "4fe4cb83ae60427c59055bc830c005710deac231e54354de16464f4b3fa90d81",
+    "bytes": 8966,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/door-input.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/door-input.ts",
+    "sha256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+    "copySHA256": "534d540c3331b7a2a756e51032cf46967ce53ac51ac98563a2f0bd4661dc7987",
+    "bytes": 2237,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-progress.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-progress.test.ts",
+    "sha256": "bba52d685c7f5e215e25875f6561abdc2024b7061dd336605da2bc3970c21766",
+    "copySHA256": "bba52d685c7f5e215e25875f6561abdc2024b7061dd336605da2bc3970c21766",
+    "bytes": 17231,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/player.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/player.test.ts",
+    "sha256": "6df15deb1fe773c8c4dc9af7dd5ec1cfc8535a8670198261dca9d2be13ffdef3",
+    "copySHA256": "6df15deb1fe773c8c4dc9af7dd5ec1cfc8535a8670198261dca9d2be13ffdef3",
+    "bytes": 18495,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-save.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-save.test.ts",
+    "sha256": "ca272c427881c899ac51d6825ab6ecf51119f3d71f046992d2aa5453dc7261c1",
+    "copySHA256": "ca272c427881c899ac51d6825ab6ecf51119f3d71f046992d2aa5453dc7261c1",
+    "bytes": 17981,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-save.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-save.ts",
+    "sha256": "e5397d2f22690a8b96be30061ec903c82bd82325ff1f52e49d3abe61b06c3d7b",
+    "copySHA256": "e5397d2f22690a8b96be30061ec903c82bd82325ff1f52e49d3abe61b06c3d7b",
+    "bytes": 8037,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/progression.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/progression.ts",
+    "sha256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+    "copySHA256": "ba5a1590f5a9b27ed5758721268043e93ec0a40f0b198a9c850923a6c63bf87a",
+    "bytes": 945,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/campaign-intros.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/campaign-intros.test.ts",
+    "sha256": "d3e6a8bea773030233fb3646e84d97f3b104cfe49b37cdf313e0fe48d70d25bd",
+    "copySHA256": "d3e6a8bea773030233fb3646e84d97f3b104cfe49b37cdf313e0fe48d70d25bd",
+    "bytes": 6330,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/core/render-pipeline.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/core/render-pipeline.ts",
+    "sha256": "637b9a15c819c6cc306a6430d58b23cf34f59ff464db8151e1e4674081d9935c",
+    "copySHA256": "637b9a15c819c6cc306a6430d58b23cf34f59ff464db8151e1e4674081d9935c",
+    "bytes": 14404,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/world/doors.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/world/doors.ts",
+    "sha256": "3a1842ab79f1b12dfa23f17e8a79ee352b610d7f3e655ab87283eb9a58d90952",
+    "copySHA256": "3a1842ab79f1b12dfa23f17e8a79ee352b610d7f3e655ab87283eb9a58d90952",
+    "bytes": 7919,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/world/world.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/world/world.test.ts",
+    "sha256": "b54357415bb8e14cb1263efd9507550763b4b4879291a7574c0184a9fceaea6a",
+    "copySHA256": "b54357415bb8e14cb1263efd9507550763b4b4879291a7574c0184a9fceaea6a",
+    "bytes": 61895,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/world/index.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/world/index.ts",
+    "sha256": "a4709d668f2bb96313d8ecbcca61849a3ef7a2c636defe1fd730e4fd8960490d",
+    "copySHA256": "a4709d668f2bb96313d8ecbcca61849a3ef7a2c636defe1fd730e4fd8960490d",
+    "bytes": 63462,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/world/doors.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/world/doors.test.ts",
+    "sha256": "fdd1a2a27d409ba8c913046b37807ccac303a3a8241ee65802e8bcb6abbaee35",
+    "copySHA256": "fdd1a2a27d409ba8c913046b37807ccac303a3a8241ee65802e8bcb6abbaee35",
+    "bytes": 13733,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/content/cutscene-text.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/content/cutscene-text.ts",
+    "sha256": "20ff9ee6547c02dda430121d71c00e4bbf88216fa390724e4c5d1557fd7740e5",
+    "copySHA256": "20ff9ee6547c02dda430121d71c00e4bbf88216fa390724e4c5d1557fd7740e5",
+    "bytes": 2695,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/content/narrative.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/content/narrative.test.ts",
+    "sha256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+    "copySHA256": "37f2e31fac73c6e415c845e7f357c5aa79acfe8a926b1de1814a62f8e53a08c3",
+    "bytes": 8896,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/content/cutscene-text.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/content/cutscene-text.test.ts",
+    "sha256": "9b1fad63fa1713ef21f4d788cb6b44317b1372baa8990e637e8731ed25bc33c2",
+    "copySHA256": "9b1fad63fa1713ef21f4d788cb6b44317b1372baa8990e637e8731ed25bc33c2",
+    "bytes": 17424,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/content/narrative.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/content/narrative.ts",
+    "sha256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+    "copySHA256": "086fe593806129c4436dd92a1f48f884b991cbcc81ac2e3850980775c0bb1962",
+    "bytes": 4113,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/audio/opening.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/audio/opening.test.ts",
+    "sha256": "e0c114e6e21155ec971e90c3ac344370a390da8175fdf29a1a81a11e697a9dce",
+    "copySHA256": "e0c114e6e21155ec971e90c3ac344370a390da8175fdf29a1a81a11e697a9dce",
+    "bytes": 31057,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/audio/opening-bundle.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/audio/opening-bundle.ts",
+    "sha256": "f571a296eda479ab55a89ebf8f208852e317c9d270c7a660d24e717c44342a05",
+    "copySHA256": "f571a296eda479ab55a89ebf8f208852e317c9d270c7a660d24e717c44342a05",
+    "bytes": 122,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/audio/opening.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/audio/opening.ts",
+    "sha256": "6838f094921af8f92f229f1cca0079836748e487f8f44f06e2ec5b4c6489fb7c",
+    "copySHA256": "6838f094921af8f92f229f1cca0079836748e487f8f44f06e2ec5b4c6489fb7c",
+    "bytes": 18255,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/audio/audio.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/audio/audio.test.ts",
+    "sha256": "49b58258b9128dc8f40c8f83bd3c253302b9d62489c5b0fd0095fbb4a47f02ea",
+    "copySHA256": "49b58258b9128dc8f40c8f83bd3c253302b9d62489c5b0fd0095fbb4a47f02ea",
+    "bytes": 33825,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/audio/index.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/audio/index.ts",
+    "sha256": "7c59b344f6b000a6939bef3bc8f285ece40e81ac6a00c4236d11028af8f91a73",
+    "copySHA256": "7c59b344f6b000a6939bef3bc8f285ece40e81ac6a00c4236d11028af8f91a73",
+    "bytes": 18088,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/flashlight/presentation-visibility.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/flashlight/presentation-visibility.test.ts",
+    "sha256": "5e0b333a1689671b03ce09d800085f95d799b0f21d2056957a391584deb4aa19",
+    "copySHA256": "5e0b333a1689671b03ce09d800085f95d799b0f21d2056957a391584deb4aa19",
+    "bytes": 6684,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/flashlight/geometry.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/flashlight/geometry.ts",
+    "sha256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "copySHA256": "f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092",
+    "bytes": 8623,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/flashlight/composition.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/flashlight/composition.test.ts",
+    "sha256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+    "copySHA256": "6ff127414a1c380b134694f726dbca8376430e0df6f43d0756521aa0a9198c02",
+    "bytes": 3935,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/flashlight/index.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/flashlight/index.ts",
+    "sha256": "4a0255876b5af6452734f7028ea177aad4a6782621e216e8abc03e72bc73a0a5",
+    "copySHA256": "4a0255876b5af6452734f7028ea177aad4a6782621e216e8abc03e72bc73a0a5",
+    "bytes": 19469,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/src/ma-giau-lac/flashlight/flashlight.test.ts",
+    "sha256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+    "copySHA256": "65b0fbc5a1490739a9dff68b4faa4235d7c6f39c1d2baafd55ee3aa81704ff12",
+    "bytes": 8993,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/first-slice.spec.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/first-slice.spec.ts",
+    "sha256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+    "copySHA256": "8b63da83ee218a1c4952f67d08dbbf5ddf7d2574c4941ec06e1e29c127acf299",
+    "bytes": 3230,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/native-door-aim.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/native-door-aim.ts",
+    "sha256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+    "copySHA256": "c4531239470eb5c5f9c12d3cd8587b8691bbd0308f1321c75dcdc3b88fb2f115",
+    "bytes": 2414,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/rendering.spec.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/rendering.spec.ts",
+    "sha256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+    "copySHA256": "2e034f0470639ba803ebf66dd4026c081f94978f228d04044cd6721c08aa8dfd",
+    "bytes": 2596,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/doors.spec.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/doors.spec.ts",
+    "sha256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+    "copySHA256": "129388b46cb40b2bedc2b896a6d5ceda372092fa77fbb8d1f37f5e58f8461f97",
+    "bytes": 2581,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/ui.spec.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/ui.spec.ts",
+    "sha256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+    "copySHA256": "5c9142e2b9c04195ce9b7a424e1b42255ee0f8547b7d32791805cf916fda639a",
+    "bytes": 4334,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/input-snapshot/tests/e2e/ma-giau-lac/test-support.ts",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/input-snapshot/tests/e2e/ma-giau-lac/test-support.ts",
+    "sha256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+    "copySHA256": "1178cfac7e1de8a2ee62cb9bf09431ec452c66650972d63631ddf8b55c0eaf96",
+    "bytes": 3643,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/images/I0-floor-off.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/images/I0-floor-off.png",
+    "sha256": "20e301f543791b5e04418cc9ae136678e1d4b42790666d0ea6b1d61ca9d7f201",
+    "copySHA256": "20e301f543791b5e04418cc9ae136678e1d4b42790666d0ea6b1d61ca9d7f201",
+    "bytes": 97942,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/images/I1-floor-on.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/images/I1-floor-on.png",
+    "sha256": "63c9815fe0d3b0ab035188adf6c82f793293c1b15898870a204c549ba8ebd5d2",
+    "copySHA256": "63c9815fe0d3b0ab035188adf6c82f793293c1b15898870a204c549ba8ebd5d2",
+    "bytes": 102993,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/images/P-floor-fixed.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/images/P-floor-fixed.png",
+    "sha256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581",
+    "copySHA256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581",
+    "bytes": 103731,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-remaining-fixed01/capture/images/O2-fixed.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/evidence/capture/images/O2-fixed.png",
+    "sha256": "a48f47a24ea09d269c8812ae608ae7ac3315542d9e2077b328c7671a876f0c7a",
+    "copySHA256": "a48f47a24ea09d269c8812ae608ae7ac3315542d9e2077b328c7671a876f0c7a",
+    "bytes": 102678,
+    "matched": true
+  },
+  {
+    "source": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt2.png",
+    "copy": "docs/qa/ma-giau-lac/mgl-house-remaining-fixed01/comparison/O1-attempt2-retained.png",
+    "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "copySHA256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "matched": true,
+    "role": "Retainedoldreference;notnewPNGorrecapture"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "status": "HARNESS_PREP_ONLY_NOT_PARSED_OR_EXECUTED",
+  "UTC": "2026-12-03T05:24:05.952581+00:00",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "files": [
+    {
+      "path": "PREP-HANDOFF.md",
+      "bytes": 2023,
+      "sha256": "c1676241a51975582c8313503de421c47d041cc0b2ae91b30ff54005979f5086"
+    },
+    {
+      "path": "approved-addendum.md",
+      "bytes": 8591,
+      "sha256": "07e2cf5cd3c97f032226e581a1b83069f7298496f2536c0552ed817fa63c3c26"
+    },
+    {
+      "path": "approved-f1.md",
+      "bytes": 13362,
+      "sha256": "208370cb767ddf37fee1ab8504a3f8ba12ac585a0fe2898b08f7a4b7c6f0f337"
+    },
+    {
+      "path": "evaluator.mjs",
+      "bytes": 37411,
+      "sha256": "b60623f4e7ae14dc4322326a8b7fb2460014e5861a328d70c2a11540e4f63a8f"
+    },
+    {
+      "path": "evaluator.prep-v0.mjs",
+      "bytes": 32597,
+      "sha256": "86f5a271bee2aa6520f7efa4f9826e1bfb1b6e20c19ff6dddaec264e5c93f626"
+    },
+    {
+      "path": "player-freeze13.ts.txt",
+      "bytes": 8531,
+      "sha256": "a4c980147e6a18f265fb579ba3e04ea2c1199f1268b11882d16844030bade7e9"
+    },
+    {
+      "path": "root-notes.md",
+      "bytes": 3356,
+      "sha256": "98dcb59092b81e1962ef0ec9b1e03d7288aa6102094567643fc95f8a0ed6e636"
+    }
+  ],
+  "factoryImports": 0,
+  "compilerOrSyntaxCheckRuns": 0,
+  "evaluatorRuns": 0,
+  "testsBrowserProfileRuns": 0,
+  "repositoryWrites": 0,
+  "formalStop": "STOP_PREP_WAIT_ROOT_CPU_GO",
+  "staticReadback": "Escaping was confirmed correct by text inspection; no parser/compiler was used. Added surface-pair diagnostic before READY."
+}

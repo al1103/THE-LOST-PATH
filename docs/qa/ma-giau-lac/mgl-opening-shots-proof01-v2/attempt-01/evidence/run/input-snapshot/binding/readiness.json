@@ -1,0 +1,175 @@
+{
+  "status": "PREP_READY_UNEXECUTED_AWAIT_ROOT03",
+  "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "metadataCount": 54,
+  "runtimeInventoryCount": 41,
+  "files": [
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.html",
+      "sha256": "150ed0551a1abd1c38acfac98201208ccd86804d0049a874da48d924ec1ee382",
+      "size": 690,
+      "mtime_ns": "1796289722226909650"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.mjs",
+      "sha256": "152e0e5047e28bf30edb5ec1c7ae90714bfaaa038195c892c38a8ff3c6e92fd6",
+      "size": 13543,
+      "mtime_ns": "1796289722226576818"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/README-PREP.md",
+      "sha256": "9b22a8ce4a9bd00dcdce02791c0af2d160f719addf6e4dac25f36b267abe9c53",
+      "size": 3511,
+      "mtime_ns": "1796290002603596746"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helper-copy-readback.json",
+      "sha256": "c68b348020da1111fcb59437816b85d9a3004a3d0070bd595fc26a97557b253a",
+      "size": 1520,
+      "mtime_ns": "1796289446966873923"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/README.md",
+      "sha256": "a8ecb84b5e0f8fb3fda1c1e4bb33a46698f3d14d6475eeb0cad3b1d07fa25db0",
+      "size": 12031,
+      "mtime_ns": "1796289446963330474"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/clip.mjs",
+      "sha256": "549ca5590fb42153b02a2b553de21ab817dcd8b30ce1d4f9b26206fc11bbf278",
+      "size": 6983,
+      "mtime_ns": "1796289446964134847"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/bindings.mjs",
+      "sha256": "b24c515001331008911048adabb3cd7a503901653639431b33ee16d6e96b5885",
+      "size": 17118,
+      "mtime_ns": "1796289446964696095"
+    },
+    {
+      "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/helpers/recipe.mjs",
+      "sha256": "11d381bade7c4bae9b4fc6db5c30a379e66bbdc1640454ac4367c420e17710b1",
+      "size": 12591,
+      "mtime_ns": "1796289446966631965"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2/common.mjs",
+      "sha256": "8d74eee660be9803fa9c1c371c6fc4126e1be9d94785d2dab697dc2e3a9eff60",
+      "size": 6948,
+      "mtime_ns": "1796290002601318461"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2/png-compare.mjs",
+      "sha256": "57baf3f51c391017ba6bb3c78a1cfdb29dfab553975650a88f0737e9b3056a0e",
+      "size": 3038,
+      "mtime_ns": "1796289722227337107"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2/runner.mjs",
+      "sha256": "943da51a70c8dc5f733caeca82a8b4faabac919e6043ea3f1b0555d3b0184bd5",
+      "size": 10989,
+      "mtime_ns": "1796290002601789293"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2/supervisor.py",
+      "sha256": "47b9e266922c8680c6ba6322fec7ffe78bd378d441c3152539e1a2223145e67d",
+      "size": 2488,
+      "mtime_ns": "1796289722227522523"
+    }
+  ],
+  "configInputs": [
+    {
+      "path": "/tmp/mgl-isolated-qa.config.ts",
+      "sha256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+      "size": 539,
+      "mtime_ns": "1796032813304861342"
+    },
+    {
+      "path": "/tmp/mgl-isolated-vite.config.mts",
+      "sha256": "e0268c78c63b7599a441fd21d61ac526dd314af4268e3a85a8cbfe782a73980f",
+      "size": 407,
+      "mtime_ns": "1796032813304757968"
+    }
+  ],
+  "helperSources": [
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2-helper03/README.md",
+      "sha256": "a8ecb84b5e0f8fb3fda1c1e4bb33a46698f3d14d6475eeb0cad3b1d07fa25db0",
+      "size": 12031,
+      "mtime_ns": "1796287490039558378"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2-helper03/clip.mjs",
+      "sha256": "549ca5590fb42153b02a2b553de21ab817dcd8b30ce1d4f9b26206fc11bbf278",
+      "size": 6983,
+      "mtime_ns": "1796287030089582668"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2-helper03/bindings.mjs",
+      "sha256": "b24c515001331008911048adabb3cd7a503901653639431b33ee16d6e96b5885",
+      "size": 17118,
+      "mtime_ns": "1796287490033312280"
+    },
+    {
+      "path": "/tmp/mgl-opening-shots-proof01-v2-helper03/recipe.mjs",
+      "sha256": "11d381bade7c4bae9b4fc6db5c30a379e66bbdc1640454ac4367c420e17710b1",
+      "size": 12591,
+      "mtime_ns": "1796287490033534693"
+    }
+  ],
+  "exactCases": [
+    "AF-4x3",
+    "AF-16x10",
+    "AF-16x9",
+    "BF-4x3",
+    "BF-16x10",
+    "BF-16x9",
+    "CF-4x3",
+    "CF-16x10",
+    "CF-16x9"
+  ],
+  "helperCopiesByteExact": true,
+  "parserImportedOrExecutedBy05": false,
+  "CPUClipSelfchecksRun": false,
+  "HTTPBrowserRenderTestsRun": false,
+  "noNative10OrUI58Repeat": true,
+  "budgetsMS": {
+    "setupIncludingStartup": 60000,
+    "perCase": 30000,
+    "batchIncludingCleanup": 360000
+  },
+  "bindingContract": {
+    "path": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-opening-shots-proof01-v2/03-root-execution-binding.json",
+    "required": [
+      "GO",
+      "sourceRoot",
+      "sourceFreeze:absoluteFreeze14",
+      "sourceFreezeSHA256",
+      "metadataCount=54",
+      "runtimeInventoryCount=41",
+      "authoritySHA256",
+      "harnessReadinessSHA256"
+    ],
+    "optionalHealthRows": "health/healthNoFaviconGET path+sha256 matchingcomponent6endpoints;fixture3markersmandatory"
+  },
+  "runCommand": [
+    "python3",
+    "/tmp/mgl-opening-shots-proof01-v2/supervisor.py",
+    "<Root03path>",
+    "<Root03SHA>"
+  ],
+  "fixtureURL": "http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.html",
+  "maximumVerdict": "COMPONENT_STATIC_CLEARpercaseonlyafter03+Rootfulloriginalreview+methodconditions",
+  "remainingGaps": [
+    "NoJSparser/import/selfcheck/factoryexecutionyet",
+    "Actualgeometrysubset/nativeUI/camera/HOLD/FinalRGBA/Raycaster/compositorunverified",
+    "ExactPNGcomparisonmaySTOPonmismatch;noanimation/preserveworkaround",
+    "Fullgeometryexport/trianglecostunmeasured;budgetsnotraised",
+    "C02equivalentinitHOLD/actualmain/nativeopening/Gate/Windows/audioNOTCOVERED"
+  ],
+  "manualImageReviewersRequired": [
+    "03",
+    "00Root"
+  ],
+  "formalSTOP": "PREPARATION_ONLY_NO_EXECUTION"
+}

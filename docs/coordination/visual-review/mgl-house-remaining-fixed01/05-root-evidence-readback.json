@@ -1,0 +1,35 @@
+{
+  "UTC": "2026-12-03T09:20:38.015998+00:00",
+  "verifiedArtifacts": 110,
+  "eventsDeepEqual": 430,
+  "actualCommandAndFullReportRead": true,
+  "supervisorExit": 0,
+  "NodeExit": 0,
+  "newImages": 4,
+  "imageHashes": [
+    {
+      "name": "O2-fixed.png",
+      "sha256": "a48f47a24ea09d269c8812ae608ae7ac3315542d9e2077b328c7671a876f0c7a"
+    },
+    {
+      "name": "P-floor-fixed.png",
+      "sha256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581"
+    },
+    {
+      "name": "I0-floor-off.png",
+      "sha256": "20e301f543791b5e04418cc9ae136678e1d4b42790666d0ea6b1d61ca9d7f201"
+    },
+    {
+      "name": "I1-floor-on.png",
+      "sha256": "63c9815fe0d3b0ab035188adf6c82f793293c1b15898870a204c549ba8ebd5d2"
+    }
+  ],
+  "allFourOriginalsOpened": true,
+  "rootImageReviewSHA256": "8d5e27aa3a960577072ea0590653271c1276545cb77825a3c70aaf78dded90bf",
+  "foregroundFloorPosthocConditionObserved": true,
+  "wholeJunction": "UNVERIFIED",
+  "wholeReadability": "OPEN",
+  "isolatedPhotometry": false,
+  "owned39601Absent": true,
+  "noCompletedStageRepeated": true
+}

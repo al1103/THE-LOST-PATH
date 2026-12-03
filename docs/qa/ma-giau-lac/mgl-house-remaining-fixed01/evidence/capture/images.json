@@ -1,0 +1,177 @@
+[
+  {
+    "name": "O2-fixed.png",
+    "path": "/tmp/mgl-house-remaining-fixed01/capture/images/O2-fixed.png",
+    "sha256": "a48f47a24ea09d269c8812ae608ae7ac3315542d9e2077b328c7671a876f0c7a",
+    "bytes": 102678,
+    "UTC": "2026-12-03T09:05:10.601Z",
+    "journey": "O-outside",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "same eave/beam/concretepost as retained O1a2",
+      "banana/tree leaves AND trunk/depth",
+      "same haystack and junction"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 0,
+      "dy": -40
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false,
+    "verification": "PENDING_POSTHOC_05_AND_ROOT"
+  },
+  {
+    "name": "P-floor-fixed.png",
+    "path": "/tmp/mgl-house-remaining-fixed01/capture/images/P-floor-fixed.png",
+    "sha256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581",
+    "bytes": 103731,
+    "UTC": "2026-12-03T09:05:23.306Z",
+    "journey": "I-interior",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "actual floorplane hotspot",
+      "wallbase/altarlegs/interior depth context",
+      "rightfloor/underaltar only where actually seen"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 0,
+      "dy": 200
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false,
+    "verification": "PENDING_POSTHOC_05_AND_ROOT"
+  },
+  {
+    "name": "I0-floor-off.png",
+    "path": "/tmp/mgl-house-remaining-fixed01/capture/images/I0-floor-off.png",
+    "sha256": "20e301f543791b5e04418cc9ae136678e1d4b42790666d0ea6b1d61ca9d7f201",
+    "bytes": 97942,
+    "UTC": "2026-12-03T09:05:24.060Z",
+    "journey": "I-interior",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "same targetfloor",
+      "wallbase/altarleg/interior context"
+    ],
+    "expectedTorchFromNativeInputLedger": false,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 0,
+      "dy": 200
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false,
+    "verification": "PENDING_POSTHOC_05_AND_ROOT"
+  },
+  {
+    "name": "I1-floor-on.png",
+    "path": "/tmp/mgl-house-remaining-fixed01/capture/images/I1-floor-on.png",
+    "sha256": "63c9815fe0d3b0ab035188adf6c82f793293c1b15898870a204c549ba8ebd5d2",
+    "bytes": 102993,
+    "UTC": "2026-12-03T09:05:24.837Z",
+    "journey": "I-interior",
+    "diagnostic": false,
+    "requiredSubjects": [
+      "same targetfloor",
+      "wallbase/altarleg/interior context",
+      "actual floorplane hotspot"
+    ],
+    "expectedTorchFromNativeInputLedger": true,
+    "publicDOM": {
+      "url": "http://127.0.0.1:5174/",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "canvasCount": 1,
+      "canvas": {
+        "width": 1280,
+        "height": 800,
+        "drawingWidth": 1280,
+        "drawingHeight": 800
+      },
+      "phase": "playing",
+      "canvasFocused": true,
+      "pointerLockCanvas": true,
+      "activeTag": "CANVAS",
+      "promptText": "\n      \n      \n    ",
+      "objective": "Xem tờ họa đồ giấy dó trên chiếc xe kéo gỗ gãy bên cổng tre rồi lần theo đèn dầu vào xóm."
+    },
+    "commandedAimOffset": {
+      "dx": 0,
+      "dy": 200
+    },
+    "ownedKeys": [],
+    "ownedMouse": false,
+    "poseMeasured": false,
+    "verification": "PENDING_POSTHOC_05_AND_ROOT"
+  }
+]

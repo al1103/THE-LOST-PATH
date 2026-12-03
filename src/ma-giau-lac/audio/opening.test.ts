@@ -359,4 +359,47 @@ describe('CS1 bounded local media mechanism, fixture audio only', () => {
     expect(ctx.state).toBe('closed'); expect(ctx.sources.every(x => x.buffer === null && x.onended === null)).toBe(true);
     sound.dispose(); expect(sound.opening!.sample('a')).toBeNull();
   });
+
+  it('whitelists exact cue and child keys when trusted fixture windows carry extra scalar and nested data', () => {
+    const s = setup(), raw = bundle();
+    for (const [i, cue] of raw.timeline.cues.entries()) Object.assign(cue, { extraScalar: `cue-${i}`, extraNested: { value: i + 1 } });
+    Object.assign(raw.timeline.child, { extraScalar: 'child', extraNested: { value: 4 } });
+    fixture.bundle = raw;
+    const c = createOpeningMedia(s.bridge); controllers.push(c);
+    const first = c.api.getTimeline()!;
+    expect(Object.keys(first).sort()).toEqual(['child', 'cues', 'durationSeconds']);
+    for (const [i, cue] of first.cues.entries()) {
+      expect(Object.keys(cue).sort()).toEqual(['endSeconds', 'id', 'startSeconds']);
+      expect(cue).toEqual(bundle().timeline.cues[i]);
+    }
+    expect(Object.keys(first.child).sort()).toEqual(['endSeconds', 'startSeconds']);
+    expect(first.child).toEqual(bundle().timeline.child);
+    expect(s.bridge.start).not.toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('isolates returned timeline mutations from fixture extras and all subsequent public reads', () => {
+    const s = setup(), raw = bundle();
+    for (const [i, cue] of raw.timeline.cues.entries()) Object.assign(cue, { extraScalar: `cue-${i}`, extraNested: { value: i + 1 } });
+    Object.assign(raw.timeline.child, { extraScalar: 'child', extraNested: { value: 4 } });
+    const original = createHash('sha256').update(JSON.stringify(raw)).digest('hex');
+    fixture.bundle = raw;
+    const c = createOpeningMedia(s.bridge); controllers.push(c);
+    type MutableWindow = { startSeconds: number; endSeconds: number; id?: string; extraScalar?: string; extraNested?: { value: number } };
+    const first = c.api.getTimeline()!;
+    for (const cue of first.cues) {
+      const mutable = cue as unknown as MutableWindow;
+      if (mutable.extraNested) mutable.extraNested.value = 999;
+      mutable.id = 'foreign-cue'; mutable.startSeconds = 19; mutable.endSeconds = 20;
+      mutable.extraScalar = 'changed-return'; mutable.extraNested = { value: 888 };
+    }
+    const child = first.child as unknown as MutableWindow;
+    if (child.extraNested) child.extraNested.value = 999;
+    child.startSeconds = 0; child.endSeconds = 1; child.extraScalar = 'changed-child'; child.extraNested = { value: 888 };
+    (first as { durationSeconds: number }).durationSeconds = 25;
+    expect(createHash('sha256').update(JSON.stringify(raw)).digest('hex')).toBe(original);
+    const later = c.api.getTimeline()!;
+    expect(later).toEqual(bundle().timeline);
+    expect(later).not.toBe(first); expect(later.cues).not.toBe(first.cues); expect(later.child).not.toBe(first.child);
+    for (let i = 0; i < 3; i++) expect(later.cues[i]).not.toBe(first.cues[i]);
+  });
 });

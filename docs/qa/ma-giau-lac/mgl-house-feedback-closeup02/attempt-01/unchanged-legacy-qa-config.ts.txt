@@ -1,0 +1,2 @@
+import { defineConfig } from '/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/node_modules/@playwright/test/index.mjs';
+export default defineConfig({ testDir: "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/tests/e2e/ma-giau-lac", outputDir: '/tmp/mgl-isolated-qa-attempt3', timeout:45000, expect:{timeout:10000}, fullyParallel:false,workers:1,reporter:[['line']],use:{baseURL:'http://127.0.0.1:5174',browserName:'chromium',channel:'chrome',headless:true,viewport:{width:1280,height:800},screenshot:'off',trace:'off',video:'off'} });

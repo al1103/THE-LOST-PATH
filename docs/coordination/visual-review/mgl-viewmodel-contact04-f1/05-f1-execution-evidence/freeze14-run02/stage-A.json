@@ -1,0 +1,1305 @@
+{
+  "wallMs": 134.6995,
+  "frame": {
+    "a": [
+      0.35849888151803155,
+      -0.5114888500639431,
+      0.7809338692940558
+    ],
+    "l": [
+      0.9335301558869541,
+      0.1964244855943066,
+      -0.2998980985413074
+    ],
+    "d": [
+      0,
+      0.836538449635925,
+      0.5479082243229451
+    ],
+    "closed": [
+      0,
+      0.836538449635925,
+      0.5479082243229451
+    ],
+    "errors": {
+      "axisNorm": 0,
+      "lateralNorm": 2.220446049250313e-16,
+      "deviationNorm": 1.1102230246251565e-16,
+      "dotAL": 2.7755575615628914e-17,
+      "dotAD": 5.551115123125783e-17,
+      "dotLD": 0,
+      "determinant": 2.220446049250313e-16,
+      "closedFormula": 0
+    },
+    "tolerance": 1e-12,
+    "source": "declared_double_centers_not_Float32_centroids"
+  },
+  "states": [
+    {
+      "alpha": -60,
+      "beta": -15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7279387540821894,
+        "edgeMax": 1.1188165332364834,
+        "sigmaMin": 0.612045350835413,
+        "sigmaMax": 1.3834934537046046,
+        "areaMin": 0.6344764317657574,
+        "areaMax": 1.242425907272125,
+        "normalDotMin": 0.871181229592594,
+        "centerlineRelativeErrorMax": 4.360291458495972e-16,
+        "ringDistanceRelativeErrorMax": 8.663272596658622e-14
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8980352627945292,
+          "sigmaMax": 1.3834934537046046,
+          "areaRatio": 1.242425907272125,
+          "normalDot": 0.9995205179355016
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 169,
+          "sigmaMin": 0.7078740072233994,
+          "sigmaMax": 1.0503439279869886,
+          "areaRatio": 0.743511165266915,
+          "normalDot": 0.9997016187368752
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 170,
+          "sigmaMin": 0.900314408933083,
+          "sigmaMax": 1.3010512469695112,
+          "areaRatio": 1.1713551844070063,
+          "normalDot": 0.992583802782415
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 171,
+          "sigmaMin": 0.7067416348415566,
+          "sigmaMax": 1.023228458460603,
+          "areaRatio": 0.7231581535488529,
+          "normalDot": 0.9684931397329859
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 179,
+          "sigmaMin": 0.7573078471241511,
+          "sigmaMax": 1.0665490038680623,
+          "areaRatio": 0.8077059299717303,
+          "normalDot": 0.9841066723853306
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 181,
+          "sigmaMin": 0.648742262786802,
+          "sigmaMax": 1.0852284397342786,
+          "areaRatio": 0.7040335536338063,
+          "normalDot": 0.9992304817636474
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 190,
+          "sigmaMin": 0.9151988754646225,
+          "sigmaMax": 1.2677799413391704,
+          "areaRatio": 1.1602707766502138,
+          "normalDot": 0.9907816470748769
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 2,
+          "sigmaMin": 0.7631565399457603,
+          "sigmaMax": 1.0155790724548983,
+          "areaRatio": 0.7750458109760046,
+          "normalDot": 0.9970090869638515
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.6256272895676511,
+          "sigmaMax": 1.014144431270288,
+          "areaRatio": 0.6344764317657574,
+          "normalDot": 0.9951030423997516
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 4,
+          "sigmaMin": 0.7345303205571121,
+          "sigmaMax": 1.0013988038074189,
+          "areaRatio": 0.735557784366172,
+          "normalDot": 0.9490245149289611
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 125,
+          "b": 137,
+          "value": 0.7810391585208776
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.6675457202690261,
+          "sigmaMax": 1.0017399308849255,
+          "areaRatio": 0.6687072036848222,
+          "normalDot": 0.9034123961070448
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 6,
+          "sigmaMin": 0.7662208275431892,
+          "sigmaMax": 1.0046796866411123,
+          "areaRatio": 0.7698065009139852,
+          "normalDot": 0.902791325256047
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 126,
+          "b": 138,
+          "value": 0.7750424839190915
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 7,
+          "sigmaMin": 0.7750415097611587,
+          "sigmaMax": 1.004996769547405,
+          "areaRatio": 0.778914213575108,
+          "normalDot": 0.871181229592594
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 8,
+          "sigmaMin": 0.7320964460102897,
+          "sigmaMax": 1.0288439328821002,
+          "areaRatio": 0.7532129867622342,
+          "normalDot": 0.8994156084707632
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 9,
+          "sigmaMin": 0.7716289098986274,
+          "sigmaMax": 1.035846539595807,
+          "areaRatio": 0.799289136170578,
+          "normalDot": 0.896294495480056
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 10,
+          "sigmaMin": 0.612045350835413,
+          "sigmaMax": 1.0550567943350373,
+          "areaRatio": 0.6457426058400741,
+          "normalDot": 0.9578017302090289
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 11,
+          "sigmaMin": 0.6724945746838032,
+          "sigmaMax": 1.0687349944379427,
+          "areaRatio": 0.7187184855342413,
+          "normalDot": 0.9594647603797064
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 12,
+          "sigmaMin": 0.6531359521673984,
+          "sigmaMax": 1.0720551978538837,
+          "areaRatio": 0.7001977924263053,
+          "normalDot": 0.9880558491593303
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 13,
+          "sigmaMin": 0.7080428919787255,
+          "sigmaMax": 1.090900251483703,
+          "areaRatio": 0.7724041689208402,
+          "normalDot": 0.9962858770690356
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 25,
+          "sigmaMin": 0.735636272241304,
+          "sigmaMax": 1.0360559744838704,
+          "areaRatio": 0.762160354902646,
+          "normalDot": 0.9983571711638842
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 27,
+          "sigmaMin": 0.7027479004522716,
+          "sigmaMax": 1.01894478885683,
+          "areaRatio": 0.7160613110459205,
+          "normalDot": 0.9527938042287598
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 34,
+          "sigmaMin": 0.7606044066684892,
+          "sigmaMax": 1.052623934589289,
+          "areaRatio": 0.8006304032133368,
+          "normalDot": 0.9511902218669888
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -60,
+      "beta": 0,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7580616609170915,
+        "edgeMax": 1.1315440347988257,
+        "sigmaMin": 0.6049908126552033,
+        "sigmaMax": 1.341476042937595,
+        "areaMin": 0.6086835099656074,
+        "areaMax": 1.1968644543877338,
+        "normalDotMin": 0.8887333957523886,
+        "centerlineRelativeErrorMax": 4.430836647682101e-16,
+        "ringDistanceRelativeErrorMax": 8.343860036293208e-14
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8921996488038748,
+          "sigmaMax": 1.341476042937595,
+          "areaRatio": 1.1968644543877338,
+          "normalDot": 0.9999519335223377
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 169,
+          "sigmaMin": 0.6820766582465285,
+          "sigmaMax": 1.03871799053339,
+          "areaRatio": 0.7084852958435637,
+          "normalDot": 0.999912435148512
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 171,
+          "sigmaMin": 0.7348334897410242,
+          "sigmaMax": 1.0110093390594392,
+          "areaRatio": 0.7429235207818147,
+          "normalDot": 0.9636722724284952
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 179,
+          "sigmaMin": 0.7481081529732619,
+          "sigmaMax": 1.090075192957004,
+          "areaRatio": 0.8154941392050362,
+          "normalDot": 0.9903916139507587
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 181,
+          "sigmaMin": 0.6919331395051758,
+          "sigmaMax": 1.0994752964759418,
+          "areaRatio": 0.760763393698982,
+          "normalDot": 0.9954826846648401
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 190,
+          "sigmaMin": 0.8936528643536853,
+          "sigmaMax": 1.2715502849259006,
+          "areaRatio": 1.136324554293776,
+          "normalDot": 0.9946803043389981
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 1,
+          "sigmaMin": 0.756898083974612,
+          "sigmaMax": 1.0220439714998608,
+          "areaRatio": 0.7735831237660473,
+          "normalDot": 0.9961090093448451
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 2,
+          "sigmaMin": 0.7209508280090869,
+          "sigmaMax": 1.0057392390115374,
+          "areaRatio": 0.7250885371265967,
+          "normalDot": 0.9910492920398648
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.6049908126552033,
+          "sigmaMax": 1.0061037246073168,
+          "areaRatio": 0.6086835099656074,
+          "normalDot": 0.9839503408991865
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 4,
+          "sigmaMin": 0.7248932102567872,
+          "sigmaMax": 1.0006369400857005,
+          "areaRatio": 0.7253549238002519,
+          "normalDot": 0.9327977778432825
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 125,
+          "b": 137,
+          "value": 0.7623907280633951
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.6935291937412524,
+          "sigmaMax": 1.0004174905504295,
+          "areaRatio": 0.6938187356260864,
+          "normalDot": 0.8908105710058233
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 6,
+          "sigmaMin": 0.7596960568395184,
+          "sigmaMax": 1.018690809431651,
+          "areaRatio": 0.7738953910638824,
+          "normalDot": 0.9058347116819311
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 126,
+          "b": 138,
+          "value": 0.7974387788577458
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 7,
+          "sigmaMin": 0.7893203464839534,
+          "sigmaMax": 1.022518568077996,
+          "areaRatio": 0.8070947104415997,
+          "normalDot": 0.8887333957523886
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 8,
+          "sigmaMin": 0.724284070858889,
+          "sigmaMax": 1.050259189543113,
+          "areaRatio": 0.7606860012592432,
+          "normalDot": 0.9256909246829716
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 9,
+          "sigmaMin": 0.7739585939310263,
+          "sigmaMax": 1.064848337828664,
+          "areaRatio": 0.8241485222956632,
+          "normalDot": 0.9290388920659817
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 10,
+          "sigmaMin": 0.6390425368258061,
+          "sigmaMax": 1.0744102164695335,
+          "areaRatio": 0.6865938303242543,
+          "normalDot": 0.9853608630254711
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 11,
+          "sigmaMin": 0.7028658999357863,
+          "sigmaMax": 1.0956420464225995,
+          "areaRatio": 0.7700894329663073,
+          "normalDot": 0.9851712825413957
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 12,
+          "sigmaMin": 0.7360768821147767,
+          "sigmaMax": 1.0899355288293864,
+          "areaRatio": 0.8022763457668556,
+          "normalDot": 0.9818211942894591
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 13,
+          "sigmaMin": 0.7796258730216835,
+          "sigmaMax": 1.1156698214015033,
+          "areaRatio": 0.8698050585140927,
+          "normalDot": 0.9919245916837754
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 25,
+          "sigmaMin": 0.6900400554111633,
+          "sigmaMax": 1.0280203215919381,
+          "areaRatio": 0.7093751996751029,
+          "normalDot": 0.9999673552368153
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 27,
+          "sigmaMin": 0.723040635440489,
+          "sigmaMax": 1.009129646073578,
+          "areaRatio": 0.7296417405388754,
+          "normalDot": 0.9278345857316932
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 140,
+          "b": 151,
+          "value": 0.7965134227059103
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -60,
+      "beta": 15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7472919990777007,
+        "edgeMax": 1.1542802674530528,
+        "sigmaMin": 0.5865966479908822,
+        "sigmaMax": 1.2970320826200452,
+        "areaMin": 0.5874059713069029,
+        "areaMax": 1.2063156519196028,
+        "normalDotMin": 0.880367086875396,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 1.2253846515781297e-13
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8863586147703363,
+          "sigmaMax": 1.2970320826200452,
+          "areaRatio": 1.1496355600637873,
+          "normalDot": 0.9988185399678315
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 169,
+          "sigmaMin": 0.6590396755592209,
+          "sigmaMax": 1.0288523009809132,
+          "areaRatio": 0.6780544866368189,
+          "normalDot": 0.9987428381319292
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 171,
+          "sigmaMin": 0.759391317941742,
+          "sigmaMax": 1.0028421442656317,
+          "areaRatio": 0.7615496176214009,
+          "normalDot": 0.9604160717760751
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 179,
+          "sigmaMin": 0.7384633681839693,
+          "sigmaMax": 1.1153826542474454,
+          "areaRatio": 0.8236692316695445,
+          "normalDot": 0.9952456209595503
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 180,
+          "sigmaMin": 0.9384041215367163,
+          "sigmaMax": 1.2712654696625199,
+          "areaRatio": 1.192960756298618,
+          "normalDot": 0.9987706978258721
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 181,
+          "sigmaMin": 0.738194369270423,
+          "sigmaMax": 1.115050877721301,
+          "areaRatio": 0.8231242793839074,
+          "normalDot": 0.9893304668226782
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 190,
+          "sigmaMin": 0.8734910622464477,
+          "sigmaMax": 1.2711891172469505,
+          "areaRatio": 1.1103723323401626,
+          "normalDot": 0.9970412493945139
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 191,
+          "sigmaMin": 0.7980233887488764,
+          "sigmaMax": 1.0646800515277728,
+          "areaRatio": 0.8496395826535212,
+          "normalDot": 0.9948827219400046
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 1,
+          "sigmaMin": 0.701903365289717,
+          "sigmaMax": 1.0158028687109506,
+          "areaRatio": 0.7129954520191645,
+          "normalDot": 0.9979558329806825
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 2,
+          "sigmaMin": 0.6766211249784424,
+          "sigmaMax": 1.0009523142522467,
+          "areaRatio": 0.6772654809191303,
+          "normalDot": 0.9806864955604808
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 124,
+          "b": 136,
+          "value": 0.7888002005063154
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.5865966479908822,
+          "sigmaMax": 1.0013796930459673,
+          "areaRatio": 0.5874059713069029,
+          "normalDot": 0.9655800626815142
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 4,
+          "sigmaMin": 0.7109504907934642,
+          "sigmaMax": 1.0074767105772295,
+          "areaRatio": 0.7162660618478665,
+          "normalDot": 0.9152870372976903
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 125,
+          "b": 137,
+          "value": 0.7472919990777007
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.7128307338390809,
+          "sigmaMax": 1.0075966008250397,
+          "areaRatio": 0.7182458243798767,
+          "normalDot": 0.880367086875396
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 6,
+          "sigmaMin": 0.7471340372565048,
+          "sigmaMax": 1.0400243430523552,
+          "areaRatio": 0.7770375862697504,
+          "normalDot": 0.9104243902041043
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 7,
+          "sigmaMin": 0.7931600859925274,
+          "sigmaMax": 1.0518234468338563,
+          "areaRatio": 0.8342643755396979,
+          "normalDot": 0.9054293406074317
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 8,
+          "sigmaMin": 0.7165227352854006,
+          "sigmaMax": 1.0753133682163138,
+          "areaRatio": 0.7704864758833099,
+          "normalDot": 0.9488157914154396
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 9,
+          "sigmaMin": 0.7744898260407009,
+          "sigmaMax": 1.1000315028425558,
+          "areaRatio": 0.851963207275822,
+          "normalDot": 0.9551085898716838
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 10,
+          "sigmaMin": 0.6709451114868947,
+          "sigmaMax": 1.0971995361671476,
+          "areaRatio": 0.7361606651170359,
+          "normalDot": 0.9979741302749565
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 11,
+          "sigmaMin": 0.7344597782768775,
+          "sigmaMax": 1.1281633643590665,
+          "areaRatio": 0.8285906144472565,
+          "normalDot": 0.9974053348414815
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 24,
+          "sigmaMin": 0.7893024760903511,
+          "sigmaMax": 1.0188500146706467,
+          "areaRatio": 0.8041808393442319,
+          "normalDot": 0.9984437829857079
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 25,
+          "sigmaMin": 0.6450097572921356,
+          "sigmaMax": 1.0213607643565663,
+          "areaRatio": 0.658787658725339,
+          "normalDot": 0.9965894980565164
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 26,
+          "sigmaMin": 0.786640037731327,
+          "sigmaMax": 1.0015088806068464,
+          "areaRatio": 0.7878269836288286,
+          "normalDot": 0.9526929804604826
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -60,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7393055199307594,
+        "edgeMax": 1.1764505968779548,
+        "sigmaMin": 0.5756747572149361,
+        "sigmaMax": 1.2944708962296334,
+        "areaMin": 0.5757281839175706,
+        "areaMax": 1.2222424236810465,
+        "normalDotMin": 0.8746366063084949,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 1.1346357398273156e-13
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8821891389362143,
+          "sigmaMax": 1.2664711849192236,
+          "areaRatio": 1.1172671241114167,
+          "normalDot": 0.9971592362698438
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 169,
+          "sigmaMin": 0.645291208081816,
+          "sigmaMax": 1.023195645400644,
+          "areaRatio": 0.6602591541246348,
+          "normalDot": 0.9972708518072682
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 171,
+          "sigmaMin": 0.7731199726224788,
+          "sigmaMax": 1.000279589712271,
+          "areaRatio": 0.7733361290131757,
+          "normalDot": 0.9590806611249169
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 179,
+          "sigmaMin": 0.7322121274470473,
+          "sigmaMax": 1.1329321828696866,
+          "areaRatio": 0.8295466838722405,
+          "normalDot": 0.9975031043533089
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 180,
+          "sigmaMin": 0.9442023202229075,
+          "sigmaMax": 1.2944708962296334,
+          "areaRatio": 1.2222424236810465,
+          "normalDot": 0.9982063696170855
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 181,
+          "sigmaMin": 0.769980835938132,
+          "sigmaMax": 1.1264678939306305,
+          "areaRatio": 0.8673586906261737,
+          "normalDot": 0.9845105922535183
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 190,
+          "sigmaMin": 0.861091313115264,
+          "sigmaMax": 1.2686023400199788,
+          "areaRatio": 1.0923824547889003,
+          "normalDot": 0.99763300687287
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 191,
+          "sigmaMin": 0.7677627949370575,
+          "sigmaMax": 1.0624251567670748,
+          "areaRatio": 0.8156905077709307,
+          "normalDot": 0.9939636119239693
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 0,
+          "sigmaMin": 0.7658175631873404,
+          "sigmaMax": 1.0125538233725653,
+          "areaRatio": 0.7754315016112027,
+          "normalDot": 0.999994790355961
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 1,
+          "sigmaMin": 0.6644138152494784,
+          "sigmaMax": 1.012546638659568,
+          "areaRatio": 0.6727499753098386,
+          "normalDot": 0.9989520535431784
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 2,
+          "sigmaMin": 0.6467726348937519,
+          "sigmaMax": 1.000007205355773,
+          "areaRatio": 0.6467772951206903,
+          "normalDot": 0.9706636865664686
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 124,
+          "b": 136,
+          "value": 0.7630697814540647
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.5756747572149361,
+          "sigmaMax": 1.0000928070963073,
+          "areaRatio": 0.5757281839175706,
+          "normalDot": 0.9491656135616463
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 4,
+          "sigmaMin": 0.6995996944731723,
+          "sigmaMax": 1.0158521306333423,
+          "areaRatio": 0.7106898402210076,
+          "normalDot": 0.9031182614886551
+        },
+        {
+          "kind": "edge_ratio",
+          "mesh": "right-sleeve-cuff",
+          "a": 125,
+          "b": 137,
+          "value": 0.7393055199307594
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.7212278857721837,
+          "sigmaMax": 1.017719405588368,
+          "areaRatio": 0.7340076152018222,
+          "normalDot": 0.8746366063084949
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 6,
+          "sigmaMin": 0.7365278205326681,
+          "sigmaMax": 1.057188799495903,
+          "areaRatio": 0.7786489623842652,
+          "normalDot": 0.9142867415812476
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 7,
+          "sigmaMin": 0.7914404590816241,
+          "sigmaMax": 1.0763906344890948,
+          "areaRatio": 0.8518990979112097,
+          "normalDot": 0.9160427072948204
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 8,
+          "sigmaMin": 0.7118991399183423,
+          "sigmaMax": 1.0935795523084881,
+          "areaRatio": 0.7785183427206984,
+          "normalDot": 0.9621570201878537
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 9,
+          "sigmaMin": 0.7744226496451955,
+          "sigmaMax": 1.1262191078220432,
+          "areaRatio": 0.8721695855605948,
+          "normalDot": 0.9689170920130794
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 10,
+          "sigmaMin": 0.693897602616909,
+          "sigmaMax": 1.1146078549700387,
+          "areaRatio": 0.7734237184216853,
+          "normalDot": 0.9999989294230948
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 11,
+          "sigmaMin": 0.7552205411183018,
+          "sigmaMax": 1.1532028762324833,
+          "areaRatio": 0.8709225002074784,
+          "normalDot": 0.9999302671085442
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 24,
+          "sigmaMin": 0.7553275757309399,
+          "sigmaMax": 1.0146297673047457,
+          "areaRatio": 0.7663778424027412,
+          "normalDot": 0.99573185649822
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 25,
+          "sigmaMin": 0.6158539701178708,
+          "sigmaMax": 1.017524559122911,
+          "areaRatio": 0.6266465394282807,
+          "normalDot": 0.9904761432211521
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -30,
+      "beta": -15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8543937648466773,
+        "edgeMax": 1.0665097638261523,
+        "sigmaMin": 0.7829981982191146,
+        "sigmaMax": 1.2122650813462084,
+        "areaMin": 0.7993763961018665,
+        "areaMax": 1.1636054439364087,
+        "normalDotMin": 0.9710906686234546,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 5.264318884065502e-14
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.7951419264269047,
+          "sigmaMax": 1.0090959386307967,
+          "areaRatio": 0.8023744885924575,
+          "normalDot": 0.9873059263204697
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 10,
+          "sigmaMin": 0.7890306323560281,
+          "sigmaMax": 1.0131119925153553,
+          "areaRatio": 0.7993763961018665,
+          "normalDot": 0.9844321391922848
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 12,
+          "sigmaMin": 0.7829981982191146,
+          "sigmaMax": 1.0240950770767514,
+          "areaRatio": 0.8018646001561622,
+          "normalDot": 0.9997879847781029
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -30,
+      "beta": 0,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.8709300546641494,
+        "edgeMax": 1.0696330001666063,
+        "sigmaMin": 0.8048502185499377,
+        "sigmaMax": 1.1758888101473433,
+        "areaMin": 0.8078778463392141,
+        "areaMax": 1.1169879088339285,
+        "normalDotMin": 0.9770786294805157,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 4.561650892736103e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -30,
+      "beta": 15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8532669759700142,
+        "edgeMax": 1.1059890034355244,
+        "sigmaMin": 0.787782380160488,
+        "sigmaMax": 1.148427825638945,
+        "areaMin": 0.7879793281553739,
+        "areaMax": 1.1237464681838651,
+        "normalDotMin": 0.973347264395616,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 9.455137271445425e-14
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.787782380160488,
+          "sigmaMax": 1.0002500030463306,
+          "areaRatio": 0.7879793281553739,
+          "normalDot": 0.9894069803785499
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": -30,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8310908385549038,
+        "edgeMax": 1.13906914807108,
+        "sigmaMin": 0.7725588377170358,
+        "sigmaMax": 1.1675914772672809,
+        "areaMin": 0.7758604378526451,
+        "areaMax": 1.1520269654684494,
+        "normalDotMin": 0.9620117429598395,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 7.832431280264927e-14
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 1,
+          "sigmaMin": 0.7898075086127463,
+          "sigmaMax": 1.001630003707794,
+          "areaRatio": 0.7910948977802285,
+          "normalDot": 0.9994325332386866
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 2,
+          "sigmaMin": 0.7916125292378988,
+          "sigmaMax": 1.00516536867391,
+          "areaRatio": 0.7957014997982989,
+          "normalDot": 0.989402292052473
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.7725588377170358,
+          "sigmaMax": 1.0042735905337201,
+          "areaRatio": 0.7758604378526451,
+          "normalDot": 0.9809771432430379
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 25,
+          "sigmaMin": 0.7842162826742276,
+          "sigmaMax": 1.0030895233873305,
+          "areaRatio": 0.786639137220275,
+          "normalDot": 0.9901544302869555
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 0,
+      "beta": -15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.926040931964579,
+        "edgeMax": 1.0537873157820248,
+        "sigmaMin": 0.9068992490334169,
+        "sigmaMax": 1.0837238543602363,
+        "areaMin": 0.908892334556146,
+        "areaMax": 1.0802812739490397,
+        "normalDotMin": 0.99537512800692,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 7.692031086105476e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 0,
+      "beta": 0,
+      "neutral": true,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 1,
+        "edgeMax": 1,
+        "sigmaMin": 0.9999999999999976,
+        "sigmaMax": 1.000000000000002,
+        "areaMin": 1,
+        "areaMax": 1,
+        "normalDotMin": 0.9999999999999996,
+        "centerlineRelativeErrorMax": 0,
+        "ringDistanceRelativeErrorMax": 0
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 0,
+      "beta": 15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9443643021513722,
+        "edgeMax": 1.074028527286437,
+        "sigmaMin": 0.9204836134613646,
+        "sigmaMax": 1.0937963786693516,
+        "areaMin": 0.9221676484621043,
+        "areaMax": 1.0919830286457906,
+        "normalDotMin": 0.9962679003505944,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 8.305359928019644e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 0,
+      "beta": 25,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9063371033171987,
+        "edgeMax": 1.1231200867528723,
+        "sigmaMin": 0.8702618031559975,
+        "sigmaMax": 1.1562479866591626,
+        "areaMin": 0.8723648280546035,
+        "areaMax": 1.153336069307736,
+        "normalDotMin": 0.9903450362104287,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 5.698636787925216e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 30,
+      "beta": -15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.8885052379149481,
+        "edgeMax": 1.1580470739623003,
+        "sigmaMin": 0.8271537671389995,
+        "sigmaMax": 1.1951774837171845,
+        "areaMin": 0.8809374799393236,
+        "areaMax": 1.1946190849993077,
+        "normalDotMin": 0.9796261507301055,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 6.107637374543861e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 30,
+      "beta": 0,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9232340028156496,
+        "edgeMax": 1.1385709269896067,
+        "sigmaMin": 0.8158537179565785,
+        "sigmaMax": 1.1876011817443126,
+        "areaMin": 0.8499933471958337,
+        "areaMax": 1.1814571190504444,
+        "normalDotMin": 0.9842985226746386,
+        "centerlineRelativeErrorMax": 4.360291458495972e-16,
+        "ringDistanceRelativeErrorMax": 8.547955181887824e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 30,
+      "beta": 15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9204567715355442,
+        "edgeMax": 1.1668448512207723,
+        "sigmaMin": 0.8112896769514362,
+        "sigmaMax": 1.2217370706950368,
+        "areaMin": 0.8307824259428507,
+        "areaMax": 1.2046005777324633,
+        "normalDotMin": 0.9830989602329665,
+        "centerlineRelativeErrorMax": 4.430836647682101e-16,
+        "ringDistanceRelativeErrorMax": 6.388844097830842e-14
+      },
+      "bad": [],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    },
+    {
+      "alpha": 30,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.9024027748502966,
+        "edgeMax": 1.1893367094499394,
+        "sigmaMin": 0.7857533180771741,
+        "sigmaMax": 1.2600020897242106,
+        "areaMin": 0.8073498393676631,
+        "areaMax": 1.2272142019157388,
+        "normalDotMin": 0.9788672275731322,
+        "centerlineRelativeErrorMax": 1.2502257863321463e-16,
+        "ringDistanceRelativeErrorMax": 1.0030316320367522e-13
+      },
+      "bad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 170,
+          "sigmaMin": 0.7857533180771741,
+          "sigmaMax": 1.0274851162491276,
+          "areaRatio": 0.8073498393676631,
+          "normalDot": 0.9994931866827554
+        },
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.9679107550051065,
+          "sigmaMax": 1.2600020897242106,
+          "areaRatio": 1.2195695739729728,
+          "normalDot": 0.9961484413564329
+        }
+      ],
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true
+    }
+  ],
+  "rawStates": 16,
+  "neutralIncluded": true
+}

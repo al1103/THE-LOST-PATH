@@ -84,3 +84,49 @@ Giới hạn coverage còn rõ: fixture tập trung pending resume/decode; chưa
 ## 6. Guard cuối và bàn giao
 
 Guard trước ghi lúc `2026-12-02T07:36:11.008592+00:00`; guard sau tạo báo cáo lúc `2026-12-02T07:36:11.011417+00:00`: **54/54 metadata nguyên và 41/41 inventory nguyên**, manifest/authority vẫn đúng SHA256 ở §2. Đã đọc lại báo cáo sau ghi; chỉ có tệp review này được tạo bởi 08. Không chạy lại test/build/browser. Hash cuối của báo cáo được xuất trong bàn giao sau readback, không tự chèn hash vào chính nội dung.
+
+## 7. Closure độc lập B06-R08-01 — 2026-12-03, Freeze 13
+
+**08: B06-R08-01 CLOSED. COMPONENT PASS vẫn chỉ trong phạm vi cơ chế B06/default-null; không có finding P0/P1/P2 còn mở từ review component này. Gate 2 / Gate 3 / Gate 4 vẫn NOT PASS.** Closure này thay trạng thái “P2 còn mở/chưa sửa” tại §1 và §5 cho đúng finding B06-R08-01; toàn bộ nội dung phía trên được bảo toàn như lịch sử review Freeze 12, không biến thành nhận định mới trên Freeze 13.
+
+### 7.1. Phạm vi, nguồn và tính nguyên vẹn
+
+Audit chỉ đọc canonical `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`, sau 06 formal STOP. Chỉ append báo cáo này; không ghi source/asset, không compiler/test/build/browser/probe/PCM/VO/inference/Claude hoặc subagent. Đã đọc actual patch, hai regression tests và raw evidence, không chỉ dựa owner summary.
+
+- Freeze 13: `source-freeze-13-manifest.json`, SHA256 `90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381`; authority SHA256 `afeb6625a82a6414e3240d7eade609cc82b33573699f0f8e1e58c7a419af77aa`.
+- Source sửa: `audio/opening.ts` SHA256 `6838f094921af8f92f229f1cca0079836748e487f8f44f06e2ec5b4c6489fb7c`; `audio/opening.test.ts` SHA256 `e0c114e6e21155ec971e90c3ac344370a390da8175fdf29a1a81a11e697a9dce`.
+- Archive: `08-whitelist-fix-implementation/HANDOFF.md` SHA256 `f53f59a1a57a6f10dc9cfcb74377996c2c54d681e869aa3539221ba788b7ede8`; `final-manifest.json` SHA256 `db9b2b21e0fad0a934bd96c3943bbdca70b6b896681babeeedbded816dffa8ab`; `artifact-hashes.json` SHA256 `faa08d3b107da6c7fd94e316bf4fc10fb5c9caead83c86fcb613745eb82af07b`.
+- Đã kiểm độc lập 36/36 artifact theo SHA256 + byte size, hai snapshot final bằng source, 54/54 metadata trong owner manifest (schema `files`) khớp. Index artifact là tệp thứ 37 trong bộ copy được Root ghi nhận; không nhầm 36 mục đã hash với tổng số tệp archive có thêm proof Root.
+- So Freeze 12→13: đúng hai target đổi; 52/52 tệp ngoài hai target giữ nguyên hash + size + mtime_ns, inventory vẫn 41. Source trước RED bằng Freeze 12 từng byte. Đảo đúng phần thay `copyTimeline` trong bộ nhớ cho kết quả bằng runtime Freeze 12; không thay API, graph, clock, timer, cap, DSP hoặc lifecycle.
+- Test cũ giữ nguyên: diff chỉ một đoạn chèn 43 dòng trước dấu đóng describe, không xóa/thay dòng nào của 82 test cũ. Prefix test cũ trước dấu đóng dài 28.276 byte, SHA256 `2580988c3e06eec909389f2190525f9f696193d124333456e88e4b702bb16c92`. Final snapshot và source bằng nhau.
+
+### 7.2. Căn cứ đóng finding
+
+`audio/opening.ts:61–71` hiện dựng mới root, array và cả ba cue chỉ với `id/startSeconds/endSeconds`; child chỉ có `startSeconds/endSeconds`. Các giá trị hợp lệ đều là scalar. Không còn spread cue/child hoặc đường mang khóa extra scalar/nested vào timeline đã chuẩn hóa/public. Helper này dùng ở cả `validBundle` dòng 89 và `getTimeline` dòng 348. Counterexample cũ không còn đường alias: object `extraNested` không được đưa vào bản private đã chuẩn hóa, cũng không được xuất ra public.
+
+Hai test ở `audio/opening.test.ts:362–403` gọi API worker thật với module fixture, không grep implementation. Test đầu thêm `extraScalar` và `extraNested` vào **cả ba cue và child**, kiểm exact allowed keys root/cue/child, giá trị chuẩn, không start/timer. Test sau sửa id/start/end/duration hợp lệ, thử mutation nested bị leak nếu có, rồi thêm/đổi khóa scalar/nested ở bản trả ra; kiểm toàn raw bundle không đổi và lần public read sau bằng timeline chuẩn, đồng thời kiểm các object/array không dùng chung identity.
+
+Oracle là hình dạng và quyền sở hữu dữ liệu đã yêu cầu ở V1 §3/review §1; expected keys được viết độc lập, không lấy từ helper implementation. RED thực tế bắt đúng hai hành vi sai: cue lộ `extraNested/extraScalar`; raw bundle bị sửa nested values của cue `1,2,3→999,999,999` và child `4→999`. Raw stderr 209.297 byte được giữ nguyên. Từ RED fixture sang final fixture chỉ thay so sánh toàn `JSON.stringify(raw)` bằng so SHA256 của cùng chuỗi để gọn log; không đổi inputs/mutations/expected timeline/allowed keys hoặc hạ criterion. Đây không phải snapshot source để giả hành vi.
+
+### 7.3. Bằng chứng thực thi đã đọc, 08 không chạy lại
+
+Các stage 01–07 dưới đây nằm trong `08-whitelist-fix-implementation/`; đã đọc command/cwd/start/end/exit và stdout/stderr gốc.
+
+| Stage/lệnh đã chạy bởi owner hoặc Root | Kết quả thực tế |
+| --- | --- |
+| 01-red: `npm test -- src/ma-giau-lac/audio/opening.test.ts -t 'whitelists exact cue|isolates returned timeline mutations'` trên runtime chưa sửa | Exit 1, 2 FAIL/82 SKIP; 2026-12-03 04:35:38.250442–04:35:39.078568 UTC |
+| 02-regression-green: cùng lệnh hai regression sau sửa | Exit 0, 2 PASS/82 SKIP; 04:36:45.255059–04:36:45.989842 UTC |
+| 03-audio-focused: `npm test -- src/ma-giau-lac/audio/opening.test.ts src/ma-giau-lac/audio/audio.test.ts` | Exit 0, 141/141, 2 files = 84 opening + 57 audio; 04:36:46.020462–04:36:46.786778 UTC |
+| 04-typecheck: `npm run typecheck` | Exit 0; 04:36:46.819465–04:36:47.258568 UTC |
+| 05-full-tests: `npm test` | Exit 0, 730/730, 18 files; 04:36:47.289110–04:36:58.525175 UTC |
+| 06-ui: `node src/ma-giau-lac/ui/check-ui.mjs` | Exit 0, static contract; 04:36:58.571154–04:36:58.628460 UTC |
+| 07-diff: `git diff --check` | Exit 0; 04:36:58.659446–04:36:58.685311 UTC |
+| Root `npm run build`, `root-build-whitelist/result.json` và raw logs | Exit 0, 0.9893007919890806 s; 04:41:46.264564–04:41:47.253832 UTC; input final manifest khớp, không thay native Windows verification |
+
+### 7.4. Giới hạn không thay đổi và bảo toàn báo cáo
+
+Production bundle vẫn null; main chưa gọi capability opening và nhánh late-unpause legacy vẫn là debt C02. Audition B0/B1, chọn/promotion asset, chất lượng giọng trẻ/literal/âm cuối/mix, camera/shot, synchronous arm→core commit/recovery UI/Resume/input/restore, native WebAudio/Windows `file://`, hình ảnh và Gate 2/3/4 vẫn OPEN/NOT PASS như phạm vi ban đầu. Closure whitelist không ký các mục đó, không mở browser hoặc source lease, không kế thừa ảnh Freeze 12 cho source Freeze 13.
+
+Đọc báo cáo ngay trước append xác nhận **14.650 byte cũ**, SHA256 `ed407aca17f64d272f4dbf1f3ad6bb28ce4ad9982b58d83775acfb17ec5912aa`. Toàn bộ prefix ấy được giữ nguyên từng byte; chỉ thêm §7 này. Hash báo cáo mới được gửi riêng trong bàn giao, không ghi đệ quy vào chính file.
+
+Guard trước append lúc `2026-12-03T04:45:58.674160+00:00`; sau append lúc `2026-12-03T04:45:58.676505+00:00`: **54/54 metadata khớp Freeze 13 và 41/41 inventory nguyên**. Không có source/report drift. Đã đọc lại closure và kiểm prefix sau ghi. **08 formal STOPWRITE / STOPRUN.**

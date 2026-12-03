@@ -74,6 +74,14 @@ Deadline/gesture dùng `performance.now()` theo ms; epoch/lịch bốn clip/elap
 
 DSP/gain/bed/cap ngoài opening giữ nguyên;16 oneshot legacy+3bed hoặc4media+3bed là hai chế độ loại trừ. Pause hủy media đang phát trước cached early-return. Dispose/clearGraph invalidates worker/cache và thu hồi node ứng dụng; không tuyên bố hard-cancel native promises. Bộ kiểm cơ chế đã728/728 toàn dự án; chưa auditory/nativeWindows/file://, asset promotion, film hoặc Gate acceptance.
 
+### 2.6. Vòng đời điều khiển và pointer lock — P02
+
+`PlayerController.requestPointerLock()` là entry công khai dùng chung cho Start trong main và pointer-down của canvas. Mỗi lần `attach` sở hữu một bộ listener và pending request riêng; thay attachment retire owner trước. Detach, blur và lần quan sát enabled=false xóa phím giữ/tap, queued look, drag/fallback/baseline và vô hiệu callback pending của owner cũ. Disposer cũ gọi lại không xóa input của owner mới. Không có timer, request retry hoặc native monkeypatch.
+
+Native Promise được trả nguyên identity; rejection chỉ bật fallback cho đúng request/owner/epoch còn hiệu lực. Native void giữ pending cho document event hợp lệ; global error không pending hoặc của Promise mode không tự bật fallback. Main giữ literal `if (result)` và catch hiện hữu; chỉ đổi callee sang owned entry. Constants, camera/pose và toàn bộ math advancePlayer/update cũ nguyên byte; save/cửa/render/rig/audio không đổi. Bằng chứng P02:4 semantic RED trước sửa→26 focused (25 hành vi+1 source-binding guard),753/753 toàn dự án18files/typecheck/UI/diff và Rootbuild Exit0;08 component review không finding mới.
+
+**Giới hạn phải giữ khi tích hợp C02:** document void events không mang request token; stale event lúc owner mới có fresh pending void có thể không phân biệt tuyệt đối. Promise không hard-cancel hoặc tự exit native lock grant muộn. Getter false→true chưa callback nào quan sát không tự tạo epoch boundary. `clear/reset` không thay thế detach/reattach ở boundary ownership. Unit EventTarget/Promise doubles và source guard không chứng minh native permission, actual Start main, late actual grant hoặc deny/unsupported trên browser. Native QA phiên bản mới, opening/input recovery và Gate vẫn cần bằng chứng riêng. Main vẫn vào FPS trực tiếp, chưa kích hoạt phim từ P02.
+
 ## 3. Các hằng số vật lý & công bằng bắt buộc (Hard Invariants)
 
 | Hạng mục | Quy tắc / Hằng số bắt buộc | Chủ sở hữu kiểm tra |

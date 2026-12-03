@@ -1,0 +1,22 @@
+{
+  "UTC": "2026-12-03T08:26:21.131856+00:00",
+  "purpose": "Single audition capability probe; no source or production promotion",
+  "source": "/tmp/mgl-opening-voice-b1/preview/01-an-a-alt.wav",
+  "sourceSHA256": "e6f9c8a8b9348202eb429ff684f8081af98cf12f3beee787c0ba71e453b65d85",
+  "proxy": "/tmp/mgl-voice-audition-capability-an-a-16k.wav",
+  "proxySHA256": "81a760fd6fbbf2eae12d552d02c1d0ac702f279292ef62b466f2906264226966",
+  "command": [
+    "/usr/bin/afconvert",
+    "-f",
+    "WAVE",
+    "-d",
+    "LEI16@16000"
+  ],
+  "conversionExit": 0,
+  "proxyFormat": "PCM16 mono16000Hz 16640frames1.04s",
+  "helper": "functions.exec global audio(AudioContent audio/wav)",
+  "actualToolResult": "audio content omitted because you do not support audio input",
+  "auditionOccurred": false,
+  "voiceNaturalnessAccepted": false,
+  "promotion": "STOP; do not repeat capability emission or invent hearing; B1 remains UNAUDITIONED"
+}

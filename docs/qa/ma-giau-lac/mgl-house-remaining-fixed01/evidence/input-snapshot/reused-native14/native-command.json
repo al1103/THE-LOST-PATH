@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=/tmp/mgl-isolated-qa.config.ts",
+    "--workers=1",
+    "--retries=0",
+    "--max-failures=1",
+    "--output=/tmp/mgl-house-feedback-closeup02-successor/native10"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "environmentDelta": {
+    "MGL_SKIP_SCREENSHOTS": "1"
+  },
+  "startedUTC": "2026-12-03T08:40:38.558Z",
+  "childPID": 31325,
+  "ownedPGID": 31325,
+  "startNewSession": true,
+  "outerWatchdogMS": 450000,
+  "bindingSHA256": "f57685598b717954c731242a5c1fc0b08f42ed899f1dae6900f65c5e015b85d5",
+  "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58"
+}

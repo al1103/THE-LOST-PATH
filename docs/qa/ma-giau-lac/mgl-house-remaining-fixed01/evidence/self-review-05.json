@@ -1,0 +1,65 @@
+{
+  "UTC": "2026-12-03T09:10:00.045584+00:00",
+  "browserWasClosedBeforeOpening": true,
+  "allFourOriginalsOpened": true,
+  "referenceOriginalReopenedForComparison": {
+    "path": "/tmp/mgl-house-feedback-closeup02-successor/capture/images/O1-attempt2.png",
+    "sha256": "a339fc105d6e16a8a44619fcb785b56c5922dc2adff55fa0ab18397a19edcf1f",
+    "notRecaptured": true
+  },
+  "reviews": [
+    {
+      "originalPNG": "/tmp/mgl-house-remaining-fixed01/capture/images/O2-fixed.png",
+      "sha256": "a48f47a24ea09d269c8812ae608ae7ac3315542d9e2077b328c7671a876f0c7a",
+      "bytes": 102678,
+      "openedOriginalBy05AfterBrowserClosed": true,
+      "imageUntouched": true,
+      "verdict": "HOUSE_JUNCTION_UNVERIFIED",
+      "seen": "Nhận ra cùng mép mái/dầm, cột bê tông, ụ rơm và cụm lá giữa so original O1a2 retained. Ở O2 thấy thêm chân cột/đế và vật sát tường phía trái; khoảng tách hay/nhà nhìn được.",
+      "missing": "Thân chuối/cây và độ sâu toàn junction chìm tối/bị che, không đủ whole matching junction; không proof hết xuyên hoặc có xuyên từ silhouette.",
+      "style": "Viền mực/cel phẳng/sepia/chiaroscuro rõ ở vùng ảnh; không wholeVIS/P1/Gateclosure.",
+      "RootIndependentReview": "PENDING_SEPARATE_RECORD"
+    },
+    {
+      "originalPNG": "/tmp/mgl-house-remaining-fixed01/capture/images/P-floor-fixed.png",
+      "sha256": "ae9e82c5d20cfdc6323d22700850075bbabd22dcc5016a46e3f7aebc23f0e581",
+      "bytes": 103731,
+      "openedOriginalBy05AfterBrowserClosed": true,
+      "imageUntouched": true,
+      "verdict": "FOREGROUND_FLOOR_HIT_OBSERVED_PARTIAL",
+      "seen": "Hotspot thực trên floorplane tiền cảnh, biên/perspective sàn với wallbase/altarlegs và nội thất/bàn thờ rõ; actualentry được ảnh hỗ trợ.",
+      "missing": "Dải dưới bàn thờ và sàn phải xa vẫn gần đen, không đọc được. Chỉ foregroundpatch được quan sát; whole readability OPEN.",
+      "style": "Ink/cel/sepia rõ; bóng tối mạnh giữ, không artPASS toàncảnh.",
+      "RootIndependentReview": "PENDING_SEPARATE_RECORD"
+    },
+    {
+      "originalPNG": "/tmp/mgl-house-remaining-fixed01/capture/images/I0-floor-off.png",
+      "sha256": "20e301f543791b5e04418cc9ae136678e1d4b42790666d0ea6b1d61ca9d7f201",
+      "bytes": 97942,
+      "openedOriginalBy05AfterBrowserClosed": true,
+      "imageUntouched": true,
+      "verdict": "F_OFF_CONTEXT_OBSERVED_PARTIAL",
+      "seen": "Giữ cùng vùng foregroundfloor/altarlegs/wallbase/interiorcontext; không thấy hotspot tròn ở vị trí chiếu trong Fon.",
+      "missing": "Underaltar/rightfar black vẫn không đọc; không dùng ảnh này làm isolatedFphotometry.",
+      "style": "Mảng sáng/tối phẳng, viền đậm, sepia→đen; vùng sàn tối chưa đóng.",
+      "RootIndependentReview": "PENDING_SEPARATE_RECORD"
+    },
+    {
+      "originalPNG": "/tmp/mgl-house-remaining-fixed01/capture/images/I1-floor-on.png",
+      "sha256": "63c9815fe0d3b0ab035188adf6c82f793293c1b15898870a204c549ba8ebd5d2",
+      "bytes": 102993,
+      "openedOriginalBy05AfterBrowserClosed": true,
+      "imageUntouched": true,
+      "verdict": "F_ON_FLOOR_HIT_OBSERVED_PARTIAL",
+      "seen": "Hotspot tròn trên foregroundfloor và ngữ cảnh wallbase/altarlegs cùng vùng với preview/Foff; quan sát được floorhit mới thay vì suy từ dy200/ảnh cũ.",
+      "missing": "RuntimeidleY/flicker không freeze, pose không đo; không quy mọi khác biệt cho F. Underaltar/rightfar vẫn đen; isolatedFeffect UNVERIFIED/whole readability OPEN.",
+      "style": "Cel/ink rõ, đèn pin vùng sàn gần được nhìn thấy; không toànnhà/P1/VIS/Gateclosure.",
+      "RootIndependentReview": "PENDING_SEPARATE_RECORD"
+    }
+  ],
+  "wholeHouseJunction": "OPEN_UNVERIFIED",
+  "wholeInteriorReadability": "OPEN",
+  "isolatedFEffect": "UNVERIFIED_NOT_ISOLATEDPHOTOMETRY",
+  "foregroundFloorHitPreviewAndFon": "OBSERVED_BY_05_PENDING_ROOT",
+  "noWholeP1Closure": true
+}

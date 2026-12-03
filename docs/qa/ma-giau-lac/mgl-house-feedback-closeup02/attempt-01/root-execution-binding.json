@@ -1,0 +1,55 @@
+{
+  "UTC": "2026-12-03T04:47:37.020529+00:00",
+  "GO": "05 harness + oneNative10 then O/I only if10/10+guards",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceFreeze": "docs/coordination/audio/mgl-opening-media-b06/source-freeze-13-manifest.json",
+  "sourceFreezeSHA256": "90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381",
+  "metadataCount": 54,
+  "runtimeInventoryCount": 41,
+  "authoritySHA256": "6b2a1ab30b29fd5bdc7fe930e3e0022cbf8a89699fae8f73fba25bc400129d0c",
+  "proposalSHA256": "40af9738ab17ddaade789a6d75fbe5b2e440b7aacd107f5c4ee140d967f06a96",
+  "notesSHA256": "1344dea04004f2edb3ad8c031ddbf2521d52fd0c2ac77cc884e483b4b9488dd0",
+  "health": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1005,
+      "sha256": "21a453d6a751a42ab8f9d5c2c6773a7297edc603ac518240f713de73571dde05",
+      "contentType": "text/html"
+    },
+    {
+      "path": "/src/ma-giau-lac/main.ts",
+      "status": 200,
+      "bytes": 41071,
+      "sha256": "9775bd180b40cd0fb97137f4c38f9a6afb162889d4e9adb5ad1288ffa147d66d",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "status": 200,
+      "bytes": 46285,
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "status": 200,
+      "bytes": 12119,
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "/@vite/client",
+      "status": 200,
+      "bytes": 224370,
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "contentType": "text/javascript"
+    }
+  ],
+  "qaConfig": "/tmp/mgl-isolated-qa.config.ts",
+  "qaConfigSHA256": "9328ef77c72c79ee4323e72125560790bf072dcabb271d3c1366183905f670b9",
+  "serverManagedSession": 11205,
+  "serverPort": 5174,
+  "allProductionWriters": "STOP",
+  "cameraStaticProbe": "QUEUED;NO concurrentbrowser"
+}

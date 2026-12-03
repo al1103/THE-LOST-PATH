@@ -1,0 +1,45 @@
+{
+  "UTC": "2026-12-03T08:30:40.401155+00:00",
+  "sourceManifestSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "invocation": {
+    "command": [
+      "node",
+      "/tmp/mgl-contact04-f1/evaluator.mjs",
+      "--binding",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-viewmodel-contact04-f1/04-root-freeze14-cpu-run02-binding.json"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-12-03T08:28:16.889133+00:00",
+    "endUTC": "2026-12-03T08:28:17.850296+00:00",
+    "wallSeconds": 0.9612088749418035,
+    "exitCode": 0,
+    "outerWatchdogTimeout": false,
+    "sourceMetadataCount": 54,
+    "runtimeInventoryCount": 41,
+    "metadataUnchanged": true,
+    "inventoryUnchanged": true,
+    "harnessSHA256": "2d595318d024cbbe67b7ca028f2adc9b4a7b51a1d6f1bb3a2518f459d70ec3dd",
+    "bindingSHA256": "cc8c4e9cd884c30cace8b355d2d3e9b464f766f7136722ddca80fce7c0ea9b90"
+  },
+  "resultSHA256": "5c944c0d77acfa02075f1e3eccf6e25a7d9645c9b852d7cefa6fc5b17f5fcefe",
+  "readRawCommandStdoutStderr": true,
+  "allNineFixtures48SlotsEach": true,
+  "allFourWitnessesIndependentMetricPass": true,
+  "allFourWitnessesRemainSurfaceRejectedOrUnverified": true,
+  "knownRawPairDiagnosticLimit": "36 changedrestcrossings flagged;not newcrossings/containment or anatomy proof",
+  "newCrossingsPerWitness": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "rawWitnessCount": 4,
+  "ownedNodePID27095AbsentObserved": true,
+  "ownedNodePsExit": 1,
+  "formalCPUStopMessageReceived": true,
+  "readbackIsNotProductionAcceptance": true,
+  "selfSolid": "BLOCKED_SELF_SOLID",
+  "attachment": "ATTACHMENT_UNPROVEN",
+  "sourceWrites": 0,
+  "P1AndGatesRemainOpen": true
+}

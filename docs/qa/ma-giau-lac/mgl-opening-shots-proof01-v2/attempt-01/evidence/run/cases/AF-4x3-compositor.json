@@ -1,0 +1,197 @@
+{
+  "kind": "NativePNG-versus-nativeFinalRGBA-compositor-consistency",
+  "comparedPixels": 649984,
+  "excludedActualUIRectPixels": 41216,
+  "excludedRects": [
+    {
+      "x": 841.78125,
+      "y": 21.59375,
+      "width": 90.21875,
+      "height": 50,
+      "pad": 7
+    },
+    {
+      "x": 120,
+      "y": 628.421875,
+      "width": 720,
+      "height": 48.390625,
+      "pad": 0
+    }
+  ],
+  "mismatchedPixels": 720,
+  "examples": [
+    {
+      "x": 120,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 121,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 122,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 123,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 124,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 125,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 126,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 127,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 128,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 129,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 130,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "x": 131,
+      "y": 628,
+      "PNG": [
+        59,
+        52,
+        41
+      ],
+      "finalRGBA": [
+        13,
+        12,
+        10
+      ]
+    }
+  ],
+  "equivalent": false,
+  "exactRGBComparison": true,
+  "bottomLeftFrameFlippedExactlyOnce": true,
+  "noInkFiltering": true,
+  "notSubjectVisibilityProof": true
+}

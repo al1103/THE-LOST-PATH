@@ -1,0 +1,27 @@
+{
+  "url": "http://127.0.0.1:5174/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.html",
+  "status": 200,
+  "headers": {
+    "cache-control": "no-cache",
+    "connection": "keep-alive",
+    "content-length": "745",
+    "content-type": "text/html",
+    "date": "Thu, 03 Dec 2026 09:36:29 GMT",
+    "etag": "W/\"2e9-TJ2mZnEpE6Vu/Gw/Q3jXFuoCZfE\"",
+    "keep-alive": "timeout=5",
+    "vary": "Origin, Sec-Fetch-Dest"
+  },
+  "serverAddr": {
+    "ipAddress": "127.0.0.1",
+    "port": 5174
+  },
+  "browserVersion": "158.0.8127.89",
+  "RootBindingSHA": "c67c51c3557b8e172e88678c0126f5bf717f1e52f9ae09e555a0f99b518e1966",
+  "command": [
+    "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+    "/tmp/mgl-opening-shots-proof01-v2/runner.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-opening-shots-proof01-v2/03-root-execution-binding.json",
+    "c67c51c3557b8e172e88678c0126f5bf717f1e52f9ae09e555a0f99b518e1966"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH"
+}

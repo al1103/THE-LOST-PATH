@@ -1,0 +1,85 @@
+{
+  "status": "READY_AWAIT_ROOT03_GO",
+  "noBrowserHTTPNativeTests": true,
+  "oldArtifactsUnmodified": true,
+  "files": [
+    {
+      "path": "/tmp/mgl-house-remaining-fixed01/common.mjs",
+      "sha256": "dad05deff89e2e6d3167eee8387a09b15f7bb626f41ab7ad6fc6b70ee4451cf6",
+      "bytes": 10380,
+      "syntaxExitCode": 0,
+      "executedOrImported": false
+    },
+    {
+      "path": "/tmp/mgl-house-remaining-fixed01/runner.mjs",
+      "sha256": "06cbdf1b2fe07582986e2dd6b7e3d9b18660065dd650bd0b0017f2fca378cfb3",
+      "bytes": 22091,
+      "syntaxExitCode": 0,
+      "executedOrImported": false
+    },
+    {
+      "path": "/tmp/mgl-house-remaining-fixed01/supervisor.py",
+      "sha256": "e65da4505b2d2f3ea750b2d2af0a7e6919ee51bcb2b23689d54ae9ebc5893fe0",
+      "bytes": 2593,
+      "syntax": "ast.parse only",
+      "executedOrImported": false
+    }
+  ],
+  "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "reuseNative14": {
+    "resultPath": "/tmp/mgl-house-feedback-closeup02-successor/native-result.json",
+    "resultSHA256": "44c0feaa02083c3ed65f36cf921a8903c7c156dfb7896599c4642239096e5248",
+    "originalBindingSHA256": "f57685598b717954c731242a5c1fc0b08f42ed899f1dae6900f65c5e015b85d5",
+    "oldReadinessSHA256": "386e9cf5c649e2376db9bd0d431db65ca8b072e350a044fa23749d213710c8d4",
+    "guardOldFourHarnessHashes": true,
+    "notRerun": true
+  },
+  "exactPlannedPNGs": [
+    "O2-fixed.png",
+    "P-floor-fixed.png",
+    "I0-floor-off.png",
+    "I1-floor-on.png"
+  ],
+  "plannedMax": 4,
+  "diagnosticMax": 1,
+  "allImagesDefault": "PENDING_POSTHOC_05_AND_ROOT",
+  "noHumanDecisionWithinRun": true,
+  "budgets": {
+    "processMSIncludingStartupHealthCleanup": 180000,
+    "wallMSPerJourney": 90000,
+    "nativeMSPerJourney": 90000,
+    "actionMS": 10000,
+    "promptMS": 5000,
+    "alignmentPromptMS": 1000,
+    "cleanupReserveMS": 2000,
+    "minimumAbsoluteBudgetApplied": true
+  },
+  "rawLogs": [
+    "stdout.log",
+    "stderr.log",
+    "capture/events.jsonl",
+    "capture/result.json",
+    "supervisor-result.json"
+  ],
+  "command": [
+    "python3",
+    "/tmp/mgl-house-remaining-fixed01/supervisor.py",
+    "<Root03 path>",
+    "<Root03 SHA256>"
+  ],
+  "bindingContract": {
+    "exactPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-house-remaining-fixed01/03-root-execution-binding.json",
+    "requiredFields": [
+      "GO",
+      "sourceRoot",
+      "sourceFreeze (absolute Freeze14 path)",
+      "sourceFreezeSHA256",
+      "metadataCount=54",
+      "runtimeInventoryCount=41",
+      "authoritySHA256",
+      "harnessReadinessSHA256"
+    ],
+    "healthRows": "health or healthNoFaviconGET: path+sha256 for5endpoints;noiconGET"
+  },
+  "camera9": "PAUSED_PREP_ONLY_NO_HELPER_IMPORT_CPUCHECK_RENDER_BROWSER"
+}

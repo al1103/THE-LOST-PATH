@@ -1,0 +1,324 @@
+Bạn là Claude độc lập, chỉ review EXACT CONTACT04-F1 + priorityaddendum dướiđây,khôngtools/sửafile/ảnh/probe. Chỉrađiểmmơhồ,rủiro,criterionthiếuvàkếtluậnPASShoặcBLOCKEDcho METHOD F1 hữu hạn này. Khôngđánhđồngrawfeasibilitywitnessvới SAFE/productioncandidate/anatomy/visual/Gate. Thiếuselfsolid/torsoattachmentbắtbuộcBLOCKEDproduction,nhưngF1đãgiữchínhgiớihạnấy,chỉthửcụthể16deformation×9fixture×3fixedq≤432regions/864endpoints≤50swall,khôngoptimizer/genericIK/containmentengine.
+
+RootđãđọcfullF1/addendum/E4historical. F1+addendumlàscopehiệntại,addendumưu tiên;E4chỉbackgroundmap/guards/solidsemantics. TUYỆTĐỐIkhôngduyệtoldE4global8DOF11200eval hoặc04E3pool4/PARTIALtừreviewnày. Mụctiêutrướcsourcesửa:deformationmớicógeometricrawwitnesschocácfixturehọp0.325pitch+.4không;fail/reject/unknownlàkếtquảhợplệ,khôngxóafixture/hạthresholdđểPASS.
+
+Actualfrozen13 54metadata/inventory41allproductionSTOP. P1unsafecontactbasevẫncòn;oldphysicscontacttestspitch0khôngđóngcounterexample+.4.05HouseCloseup02đãfailednativefavicon0/1/9,0PNG;diagnetwork1runPREPASSđangchuẩnbịharness;F1khôngCPUprobe/browserbâygiờ. SauPASSRootledger/serialCPUslotriêngkhi05formalSTOP;chỉ/tmpoutputs,no productionwrite/test/browser. Phimopeningchưaactivation,rawVOchưaaudition.
+
+P02playerinputownership3fileproposalđangPREriêng,chưasource. NếuP02implementationhoànthànhtrướcF1,Rootchỉcấp successorfullmanifestđãguard sauhandoff;F1runtimegeometry/flashlight/renderer/worldvàPlayerconstructor/reset/pose/update/physicsbodyphảibytekhớp13, chỉđượckhácP02ownedinputmethods/1maincallee đãPREPASS+test/readback. MọidelttakhácthìSTOP/rebind/PRE. Khôngdùngrútgọnhashthayfullcurrentmanifest. Đâycho successorbinding,minh bạchkhônggiảsourcecốđịnhnếuchưađủ.
+
+Kiểmđặcbiệttrụcjoint/columnvector/q+t/bodyvsQPcamera/near .036dấuâm;supportaggregationlosslesstốida24giữcap26;nonlinearshape/metricsprereject/endpointsnotLPproof;numericambiguity/selfsolid/attachmentBLOCKED;finitecounts/timeandcleanupdisposeisolatedinstances;khôngreplaysearchcũ. Chỉreviewmethod,khôngyêucầugiảoracleđủnếuchínhmethodnóikhôngcócertificatekhôngcandidate.
+
+--- F1 EXACT ---
+# CONTACT04-F1 — Kiểm khả thi nhỏ trước khi sửa contact đèn pin
+
+04 recovery · 03/12/2026 · **PROPOSAL ONLY / READY_FOR_PRE_METHOD**.
+
+Nguồn duy nhất: `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`. Freeze13 đang khóa nguồn;05 đang QA HouseCloseup02. Lượt này chỉ đọc và ghi tài liệu này trong/tmp: **không browser, capture, tests, probe, search, optimizer, profiler, build, inference, Claude hoặc production write**. Không đổi UUID04.
+
+## 1. Lỗi còn nguyên và giới hạn bằng chứng
+
+`flashlight/index.ts:387–391` phục hồi base khi cả5 contact candidates đều bị chặn, dù trước đó `blocked(0)` đã xác định base không an toàn. Đây vẫn là root cause của P1 VIS-08-01. Không thể sửa đúng bằng throw gâyP0, tắt đèn/ẩn tay, scale model hoặc cache pose cũ không kiểm lại.
+
+Báo cáo08 `milestone-vis-01-review.md` đã ghi tái hiện thật: camera `[0,1.6,0]`,pitch+.4rad, mặt tườngz=−.325m,4340vertex xuyên/4213trong frustum vàlensz−.7509929821. **Không chạy lại ca này trong lượt proposal.**23physics tests hiện đổi góc tường nhưng camera đều pitch0;2composition cũng pitch0. Tests xanh hiện tại không đóng lỗi ngẩng camera.
+
+Không revive04D:660plane endpoints không cứu được fourwalls test; finitecrate307 còn có104vertex/236triangle intersections dù187rays miss.04E2 rigid best41.869% không là proof infeasible toàn cục.04E3 có pool4 ở39.967% nhưng chỉPARTIAL: wrist bridge nén/kéo0.2224–2.0935×rest, thiếu self-solid/torso/visual. Không dùng pool4 làmSAFE hoặc replay các search đã xong.04E4 `/tmp/mgl04e4-outline.md`,SHA6539e027bc90af357899882fb9df8a5f047dac7e98219d19c3e94aa34ee8edce, mới là outline.
+
+**Chưa có exact runtime patch đủ bằng chứng để xin triển khai.** PhầnF1 dưới đây chỉ quyết định một việc: map cổ tay phân bố đã đề xuất có tạo được witness hình học và bố cục cho các contact quan trọng không. Nếu không, giữP1/BLOCKED; nếu có, vẫn cần kiểm hình dáng/solid/attachment trước patch. Không mở genericIK hoặc solver toàn cảnh.
+
+## 2. Nguồn và ảnh đã mở
+
+Freeze13 SHA90a651f0f7cde12b6d7e95440aee90ab7f7164574789c5b07789877d48253381,54metadata/inventory41. Index hiện4a0255876b5af6452734f7028ea177aad4a6782621e216e8abc03e72bc73a0a5;geometryf0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092. Metadata/hash/count đầy đủ lấy từ manifest, không lấy danh sách rút gọn trong văn bản thay guard.
+
+04 đã mở trực tiếp hai PNGgốc bằngview_image:
+
+| Ảnh | SHA256 | Quan sát và giới hạn |
+|---|---|---|
+|Renderer01/`04-gate-peek-f-on.png`,Freeze11|df1844cb548ab8054a292a1329da8320eb1f4759e96844a01459e9c252f0b024|Tay/4ngón và đầu đèn bên phải còn đọc được; ink/cel/sepia rõ, chùm đèn trên cổng. Không phải ca đo.325m/pitch+.4;CONTACT_P1_UNVERIFIED.|
+|House01/`I1-interior-f-on.png`,Freeze12|5bea6657b451ff2d3fc2ce613813997c0ca5760e806db79e71c863e402fa939a|Tay/đèn còn thấy, thân có vệt sờn; hotspot trên vách phải bàn thờ, không phải sàn đen. Không quy sàn tối cho rig hoặc tăng gain từảnh này.|
+
+Root đã bind rig/renderer/world giữa11/12/13; ảnh vẫn ghi đúng phiên bản, **không là screenshotmới13 hoặc contact/visual/GatePASS**. Không gửi ảnhClaude.
+
+## 3. Exact PRE xin duyệt: temporary finite witness, không source
+
+Chỉ chạy sau Root đọc→ClaudePASS đúngF1→ledger→CPU-GO riêng, khi QA05 đãformalSTOP. Chỉ tạo `/tmp/mgl-contact04-f1/**`: evaluator,manifest,rawresults,handoff. Không ghi repository/tests/config/deps hoặc sửa game đang chạy. Dùng actual `createFlashlight`/`PlayerController` trong instance biệt lập để đọc geometry; copy sang owned arrays rồi disposefinally. Không main/private-state injection.
+
+Không optimizer, orientationbank15/100k, rayanchor70, retry tự động, model shrink/hide/material/camera tweak. F1 không tự kích hoạt production hoặc nhận nghiệm thu P1.
+
+### A. Map mới:16 trạng thái, chưa tìm q+t
+
+Dùng đúng map04E4§2, không thay vùng bend để cứu nghiệm:
+
+- Actual palm rings0..4 và hand/fingers/thumb/torch/lens là distal rigid; pivotc4=(.066,−.023,.088). Vùng phân bốring4→8;ring8→9+cap/cuff/seam terminal rigid.
+- e_i=c_i−c_(i−1);s_i là cumulative rest arc length ring4→8 chuẩn hóa0..1. J=Rot(lateral,alpha)·Rot(deviation,beta);trục lấy từ forearm axis rest nhưE4. Chọn quaternion hemispherew≥0;ambiguous→BLOCKED. ω=LogJ,R_i=Exp(s_iω),R_mid=Exp((s_i+s_(i−1))/2·ω).
+- i5..8: c'_i=c'_(i−1)+R_mid·e_i. i≥9: c'_i=c'_8+J(c_i−c8). Ring vertex v'=c'_i+R_i(v−c_i). Cuff/seam bind theo actual cross-section ring center vào restpolyline, cùng parameter cho cảring; không nearest-project từngvertex. Nội suy center/frame liên tục giữa knot;terminal dùng cùng rigid transform.
+- Grid khóa16=alpha[−60,−30,0,+30]°×beta[−15,0,+15,+25]°. Không tự do weights hoặc profile. Neutral(0,0) copy nguyên Float32rest positions/normals;indices/UV giữ.
+
+Neutral bitwiseidentity; distal rigid delta0; ring pairwise/centerline length relative error≤1e−6;incidence/topology giữ nguyên. Mọi affectededge/triangle kể cả khuất giữE4 guards: edge ratio[.80,1.25],singularvalues deformationgradient[.80,1.25],area ratio[.80,1.25],dot(normal,transportedrestnormal)≥.5;khôngzeroarea/inversion. Đọc actual vertex/mesh counts và đối chiếu4386 cũ; mismatch→STOP/rebind. Neutral/NaN/topology failure→STOP trướcB. Nonneutral state viphạmshape→REJECT cóIDs, không nới ngưỡng; chỉ state đạt sangB.
+
+Đây là model procedural, không chứng nhận y học. Bend trải20cm forearm có thể trông sai; số đạt không thay visual/attachment.
+
+### B. Chín fixture, ba orientation, analytic translation hữu hạn
+
+Camera thật FOV68°,1280×800,near.035/far90,yaw0;floor actualbox topy=.055. Wall actualBoxGeometry(8,8,.07), mặt hướngcamera. Distance là camera→mặt, không phải deptht.
+
+| IDs | Eye | Camera pitch | Mặt gần |
+|---|---:|---:|---|
+|S-F/S-R/S-FR|1.6m|+.4rad|frontz=−.325;rightx=+.325;hoặc cảhai|
+|C-F/C-R/C-FR|.95m|+.4rad|cùng3pattern.325|
+|S-F0/C-F0|1.6/.95m|0|frontz=−.325|
+|C-4W0|.95m|0|fourwallsx/z=±.23+floor, nhưng map mới|
+
+Mỗi accepted state thử đúng3qBody từEulerXYZrad: `(1.10,0,−.13)`, `(.90,−.35,−.13)`, `(.90,+.35,−.13)`. qLocal=inverse(Qcamera)·Ry(playerYaw)·qBody;bodyframe yaw-only/upworld, pitch camera không quaytorso. Lens/light/beam theo hand–torch q thật; không fake aim vềreticle. Đây là3posefamilies cụ thể, không wholeSO3 proof.
+
+Fixedq+state: giải t từ halfspaces của toàn posedvertices/actualfixturefaces, lenspoint và fullhead frustum. Regionbody-local khóa x[−.25,.25],y[−.55,.05],z[−.45,.15]m. Đây là miền tìm hữu hạn theo thiết kế, không anatomyvolume/globalfeasibility. Không clamp sau validate.
+
+Body hull cần margin2mm/lens20mm với mọiwall/floor;fullhead shoulder/rim/lip/glass+lens ởnear..far/NDCx/y±.94;mọi movedforearm trướcnear+1mm;armend thấp hơnwrist≥5cm vàcenterlinebody-right nhưproxyE4. Enumerate polytopevertices từ giao3planes,deterministicdedupe;numeric ambiguity→INSUFFICIENT. Trần26halfspaces/region;vượt→STOPscope,không bỏconstraints. Chỉ đánh giá≤2t/posefamily: feasiblevertex gầnfarbase anchor nhất vàcentroid của polytopevertices;emptyregion khôngPASS. Không tối ưu bbox liên tục trongregion.
+
+Max9×16×3=432regions,≤864endpoint checks. Không witness→NO_WITNESS_WITHIN_SCOPE,không theorem infeasible. Có thể ghi cácfixture độc lập trong cùngbudget;không tăng angles/bounds/lưới hoặc bỏfourwalls thànhunsupported. PhầnC chỉ giữ≤1raw witness/fixture.
+
+### C. Independent guard, không lấy metric-only làmSAFE
+
+Recompute actualThree geometry/matrixWorld độc lập. Dựng posedhull mới,khôngreuse rigid hull186. Mọiwall/floor actualplane kiểm toànvertices/hull: independent bodymargin≥1mm,lens≥18mm;chứng minh cùng phía cho cảtriangles/hull trong fixturehalfspaces. Không suy ra finitepropclearance hoặc dùng187rays làmfinalproof.
+
+Giữfullhead±.94/near..far,focusbbox≤.40,palm≥8,mỗi4finger≥100vertices+bbox≥1024px tại1280×800 theo đúng oldmetric. Báo cả behindnear/canvasclipcounts;không bỏforearm khỏimetric đểđẹp số.
+
+Self-contact phải báo changedtrianglepairs/strain;reject forearm cắt tail/ridges. Zero surfacecrossing không chứng minh containment. Nếu chưa có closedpart/containment semantics đã kiểm định đúngE4§4, ghi **BLOCKED_SELF_SOLID**;chỉraw witness,không viết thêm genericwindingengine vàoF1. Torso/upperarm chưa có approvedattachmentenvelope→**ATTACHMENT_UNPROVEN**. Movementradius.23 không làm giảtorso. Các thiếu hụt này chặn productioncandidate, không là footnote choPASS.
+
+Kết quả giúp quyết định cụ thể:
+
+- Shape fail/no witness: chưa có cơ sở sửa model/solver theo hướng này; giữP1,log activeconstraints/badIDs rồiSTOP.
+- Shape+fixture witness nhưng thiếu selfsolid/attachment: exactq/t/joint+meshdelta để đề xuất phần kiểm/model nhỏ tiếp;**không runtimeGO**.
+- Chỉ sau mọi requiredfixture có witness và selfsolid/attachment qua method riêng đãPRE mới đề xuất patch production. F1 không tự mở bướcấy.
+
+### Budget/evidence
+
+A≤5swall;B≤20sCPU/30swall;C≤9witness/15swall;wholebatch≤50swall. Guarddrift/exception/firstfault→STOPfinallydispose,log exit/count/NOT-RUN. Không CPUQA khác đồng thời. Raw lưu source/rest/posed/harness/configSHA,all16state verdicts,432region counters/remainingbudget,fixtureIDs,exactq/t/joint,badtriangle/edgeIDs,allclearance/projection/strain metrics,command/cwd/UTC/wall/exit và54/41guard trước/sau. Không replay completedstages chỉ để lấy exitcode.
+
+## 4. Patch và QA sau này — chưa xin quyền viết
+
+Nếu có đủ chứng minh, dự kiến chỉ `flashlight/index.ts`, `flashlight/geometry.ts` và hai newtests `contact-pose.test.ts`/`articulation.test.ts`;không đổi old23physics/2composition/9masktests đểxanh. Rest arrays riêng,neutralbitexact,normals/bounds/hull theo posedgeometry;không geometry/material/textureallocperframe;dispose toàn tài nguyên sở hữu. Không chạy864checks runtime mỗi frame.
+
+Không contracts/main/world/UI/audio/objectnames/camera/collider changes. Mask chỉ ẩnmesh trong cutscene vẫn khác cấm ẩn tay để nécontact. Không runtimeoptimizer/unsafeBASE/cache stale/throwP0. Zeroendpoint còn reachable trong supportedgameplay→patch chưa đủ điều kiệnmerge.
+
+**Consumer inventory đã rg toànsrc/ma-giau-lac vàtests:** main.ts import/create/update/dispose;contracts.ts giữFlashlightContext/Rig/getLensPose/mask API;flashlight.test.ts,composition.test.ts,presentation-visibility.test.ts dùng rig. Main hiện không gọigetLensPose. Geometryhelpers chỉindex.ts import.05fixtures trongdocs làcaller ngoài namespace,phải kiểm tiếp khi patch. Ưu tiên không đổi publicAPI.
+
+Sau exactPRE/implementation mới giữoldtests+thêm counterexamplepitch+.4/front.325,side/corner/crouch/fourwalls;finitecrate307/containment/edge-face/rotatedsolids,door0/18/90+movingdoor/actualworld dưới validatorPRE riêng. Fulltypecheck/test/UI/diffExit0;Rootbuild/freeze rồi05Native10 thật+05/07/08review.
+
+Actualgameplaycapture sau implementation phải từ main/sharedpipeline/camera/post/torch,sourcehash trước/sau/reload. Ít nhất6viewgốc: front.325pitch0/+ .4,front.23pitch+.4,side+.4,corner+.4,farreference. Pose đo/component numeric riêng nếu nativecontrol không đo được.325;không gọiWduration là khoảng cách đo. Movingdoor/transition cần method riêng,không suy motion từ2endpoints.04+Root mởtừnggốc xétwristkhônggãy/strain,4ngón/thumbgrip,forearmnối vềthân hợp lý,head khôngcắt/xuyên,beamkhôngquawood vàink/cel/chiaroscuro/sepia/aging. Hình/anatomy fail→smallfix/PRE,lặpảnh;numeric không đóngP1.
+
+Totalflashlight.updateperf phải sourcepaired cold/cache/nocontact/changingpitch/movingdoor,p50/p95/max/spikes/fullsolidcount/allocations;giữtypicalincremental≤4ms,p95≤2×baseline,khôngvalidator-only/median thaytổng. Không dùng profileworld cũ bảo lãnh scene mới. **P1/Gate2 vẫnOPEN trong proposal/F1.**
+
+## 5. Kết thúc proposal
+
+Đã đọc AGENTS/LEASES/role04/QUALITY-GATES,README/ARCHITECTURE và phần liên quan design/plan;văn bản nhàtranh/xe máy cũ bịAGENTSupdated thay thế. Đã đọc toàn512lineindex,234linegeometry,currentphysics/compositiontests,archiveDmanifest/finalproposal/priorfailure,fullE3handoff/E4outline. Đây là đọc bằng chứng,không chạy proof mới.
+
+**04 FORMAL STOPWRITE / STOPRUN sau tài liệu này. Root đọc→ClaudePRE đúngF1→ledger/CPU-GO riêng nếuPASS. Không hỏi user routineconfirmation,không probe/source/browser trướcđó.**
+
+--- PRIORITY ADDENDUM EXACT ---
+# CONTACT04-F1 — Addendum ràng buộc chính xác trước PRE
+
+04 · 03/12/2026 · **PROPOSAL ONLY / READY_FOR_PRE_METHOD**.
+
+Ưu tiên addendum này khi cách diễn đạt trongF1 chưa rõ; **không thay**16 map states,9fixture,3orientation,angles,thresholds,budgets hoặc giới hạn rawwitness. F1 lịch sử SHA208370cb767ddf37fee1ab8504a3f8ba12ac585a0fe2898b08f7a4b7c6f0f337 giữ nguyên. Không thêm optimizer,oracleengine,sourcepatch hoặc quyền chạy.
+
+Đính chính trạng thái:05 HouseCloseup02 đãformalSTOP sau Native13 **0PASS/1FAIL/9NOT-RUN**,favicon requestERR_ABORTED,0PNG; đang chuẩn bị diagnostic proposal. AllproductionSTOP. Không nói05 còn browserQA đang chạy. Lượt này chỉ đọc và ghi addendum/tmp,không code/probe/tests/browser/Claude.
+
+## 1. Trục joint và phép biến đổi — không còn tham chiếu bắc cầu
+
+Mọi restvertex v,c_i,lens là **rig-group-local**, đã gồm transform object→rig-group của từng mesh nhưng bỏ base transform của group. Hệ tọa độ thuận tay phải: +X phải,+Y lên,forward−Z;columnvector,phép quay chủ động. Pivotw=c4=(.066,−.023,.088)m;end e=c9=(.223,−.247,.430)m.
+
+Binding cố định theo đúng E3 đã đọc,không chạy lại:
+
+- r=e−w=(.157,−.224,.342);a=r/|r|=(157,−224,342)/√191789.
+- Reference **luôn** ex=(1,0,0),không chọn trục theo camera hoặc theo góc joint. u=ex−a(a·ex);lateral l=u/|u|. Chọn dấu bằng công thức này nên l·ex>0;không tự flip hemisphere của trục.
+- deviation d=(a×l)/|a×l|;tương đương d=(0,342,224)/√167140. Dấu theo thứ tựcross **a×l**,không l×a. Hệ (l,d,a) thuận tay phải.
+- Không có axis-tie trong binding này. Nếu actual restcenters/reference khác,normalization0/khôngfinite hoặc phân loại dấu không chắc→STOP/rebind;không fallback sangey/ez hoặc thay sign để tìm nghiệm.
+- J=Rot(l,alpha)·Rot(d,beta),dương theo right-hand rule;**beta áp trước rồi alpha** lên columnvector. Grid độ chỉ đổi sangradian một lần. Quaternion(q_l(alpha)·q_d(beta)) cùng thứ tự,chuẩn hóa;chọn q.w≥0 trướcLog. Near-zero angle dùng analytic identity;w=0/Log không rõ nhánh→INSUFFICIENT,không đổi góc.
+
+Map giữ nguyênF1: s_i=cumulative rest arc length ring4→8/total,s4=0,s8=1;f(s)=clamp(s,0,1),ω=LogJ,R_i=Exp(s_iω),R_mid_i=Exp((s_i+s_(i−1))/2·ω). c'_i=c'_(i−1)+R_mid_i(c_i−c_(i−1)) choi5..8;terminal từring8 nhận cùngJ. Ringvertex v'=c'_i+R_i(v−c_i). Cuff/seam dùng common parameter của actual cross-section ringcenter,không parameter riêng từngvertex. Neutralcopybitexact;mọi shape/strain guardsF1 giữ nguyên.
+
+GọiC=(0,h,0) là actualcamera worldposition sau reset,h=1.6/.95;Q_c là actualcamera-local→world rotation. CameraEulerYXZ,roll0:Q_c=R_y(yaw)R_x(pitch);pitch+.4 là ngẩng lên. B=R_y(yaw) là body→world,không nhận camerapitch;9fixture hiện yaw0. R=R(qBody) với đúng3EulerXYZ đã nêuF1.
+
+Cho D(v) là mapjoint,RD(v)=b_v trongbody axes trướctranslation. Biến tìm **t ởbody axes**:
+
+`p_world(v)=C+B(b_v+t)`; `p_camera(v)=M(b_v+t)`, với`M=Q_c⁻¹B`.
+
+Khi reconstruct Three group gắn camera:group.quaternion=Q_c⁻¹BqBody;group.position=M t;scale1. Không áp qBody thêm lần nữa,không chuyểntranslation bằng qBody,không grip-anchor subtraction ngầm. Lens/light/beam dùng cùng group/nhánhdistal thật.
+
+Farbase anchor để chọn một vertex gần nhất cũng phải cùngframe: `t_anchor=M⁻¹(.285,−.235−(.018 nếu crouching,ngược lại0),−.53)`. Fixtureh=.95 dùngcrouchingtrue,h=1.6false;time0,khôngwalking/replacement. Tiebreak khoảng cách bằng thứ tựlexicographic(t.x,t.y,t.z),không thêm mẫu. Đây chỉ quy tắc chọn≤2t,không thêm constraints/model pose.
+
+## 2. Signed camera-depth cho “trước near+1mm”
+
+Đặt ez=(0,0,1). Camera nhìn−Z nên depth(v)=−ez·p_camera(v). Với tậpA affectedforearm cố định,**kể cảneutral**:palm localvertex60..119 vàproximalcap121,cuff toànvertex,seam toànvertex;không cap120/ring0..4/distalhand. Không loại vertex vì invisible/ngoàifrustum.
+
+Điều kiện đúng là:
+
+`∀v∈A: −ez·M(b_v+t) ≥ near+.001 = .036m`, tương đương`ez·M(b_v+t) ≤ −.036`.
+
+Không phải z≥+.036 hoặc |z|≥.036;phần saucamera không được tính đạt. Fullhead/lens vẫn near..far củaF1;không thay headnear thành.036 để âm thầm đổi threshold. Boundary/numericambiguity không nhậnPASS.
+
+## 3. Aggregate lossless: nhiều vertex nhưng tối đa24 halfspaces
+
+Viết mọi hàng theo `a·t≤b`. Support làmin/max trên **toàn bộ tập vertex thực**,khôngAABB/rays/sampling. Linearfunction trênconvexhull có cùng support với vertexset nên gom mỗi hướng thành1hàng không bỏ constraint.
+
+TậpG=toàn rendergeometry vật lý của rig,bao glass/hand/cuff,seam,torch;chỉ dustbeam không là solid. H=toànvertex shoulder,rim,protective-lip,glass cộnglenscenter. A như§2. S={c'_5,…,c'_9} là toàncenterlineproxy đã khai báo;khônglọc vìkhuất.
+
+Fixture cóK allowedplanesworld `n_j·(p−s_j)≥0`,n_junit hướng về camera. Front:n=(0,0,1),s=(0,0,−distance);right:n=(−1,0,0),s=(distance,0,0). Fourwalls bổ sung trái:n=(1,0,0),s=(−.23,0,0),sau:n=(0,0,−1),s=(0,0,+.23). Floor:n=(0,1,0),s=(0,.055,0). Do đóK=2/3/5 kể cảfloor cho single/corner/fourwall.
+
+| Nhóm | Công thứchàng/support | Trần |
+|---|---|---:|
+|Bodyclearance mỗiwall/floor|u=Bᵀn_j,k=n_j·(C−s_j);`−u·t≤k+min_G(u·b_v)−.002`|K≤5|
+|Lens mỗiwall/floor|b_L=R·lensrest;`−u·t≤k+u·b_L−.020`|K≤5|
+|Fullhead+lensfrustum|Mỗi camera-plane `(zeta,c)` dưới đây: u=Mᵀzeta;`u·t≤c−max_H(u·b_v)`|6|
+|Affectedforearmnear|u=Mᵀez;`u·t≤−.036−max_A(u·b_v)`|1|
+|Translationbox|±ex,±ey,±ez theo x[−.25,.25],y[−.55,.05],z[−.45,.15]m|6|
+|Centerlinephảithân|`−ex·t≤min_{c'_i∈S}(ex·R c'_i)`;tương đươngmọicenterlinex≥0|1|
+
+Frustum6 camera-planes(zeta,c),vớiT=tan34°,aspectA_r=1280/800,g=.94:
+`((1,0,gA_rT),0)`, `((-1,0,gA_rT),0)`, `((0,1,gT),0)`, `((0,-1,gT),0)`, `((0,0,1),−near)`, `((0,0,-1),far)`.
+Chúng chính là x/y trongNDC±.94 vàdepthnear..far cho mọiH;không thêmlensfrustum6hàng riêng vìlens đã ởH.
+
+Armend-down `ey·R(c'_9−c4)≤−.05m` không phụ thuộct:đây là **prereject scalar**;fail/ambiguity loại family,trước giải polytope,không âm thầm bỏ proxy. Các strain/topology guards cũng prereject,không giả tuyến tính hóa thànhLP.
+
+Tổngmax `2K+6+1+6+1≤24`,không32. TrầnF1 vẫn26;hai slot dư **không** quyền thêm hướng/object/guard mới. Shape/hardguards/projectionbbox phi tuyến còn nguyên ở endpointcheck. Nếu extraction cần>26hàng hoặc córàngbuộc chưa aggregate được→OVERSCOPE_STOP/INSUFFICIENT,khôngdrop,dedupe khác hướng hoặc đổi thresholds.
+
+Mỗi hàng nếu chuẩn hóa phải chia **cảa vàb** cho cùng|a|>0;không tựflip inequality khi canonicalsign. Hàngzero/nonfinite/không phân loại chắc→STOP/INSUFFICIENT. Plane intersections/dedupe gần biên giữ ambiguity,không cộngtol để nhậnPASS. Endpoint cuối vẫn kiểm từngvertex bằng công thức gốc và mọi metricF1,không chỉ tinaggregatedrows.
+
+## 4. Counters và kết luận không thay đổi
+
+Gridalpha[−60,−30,0,+30]°×beta[−15,0,+15,+25]° chính xác16,neutral đã nằm trong16,khôngthành17/32.9fixture×3orientation×16 tạo **432 planned slots**,khônghơn432regions attempted. Shape-reject/armendfail/ambiguity ghi đúng slotstatus;không đếm nó là solved/PASS. Mỗi nonempty unambiguousregion chỉ≤2endpoint nhưF1,≤864checks toànbatch;trùngt thì ghi duplicate,không lấy mẫu thứba. Sourcefault/budget exhaustion lưuNOT-RUN phần còn lại,không dùngexittổng0 đểđổiNOT-RUN thànhPASS.
+
+Map/geometry numeric đạt chỉ là rawwitness. Thiếu selfsolid/closedpart/containment hoặc torsoattachment thì **BLOCKED_SELF_SOLID / ATTACHMENT_UNPROVEN**,không productioncandidate/anatomy/visual/GatePASS. Không cần hỏingườidùng quyết định anatomy trong bướcF1 này;khôngtựchọn torsoengine/envelope đểláchgiới hạn. BudgetF1,9fixtures,3qBody,nooptimizer/nooracleengine/no runtimeGO giữ nguyên.
+
+**04 FORMAL STOPWRITE / STOPRUN. Root gửi EXACTF1+addendum choClaudePRE,ghi ledger và cấpGO riêng nếuPASS.**
+
+--- HISTORICAL E4 BACKGROUND, NOT EXECUTION PERMISSION ---
+# 04E4 — distributed wrist/forearm deformation, PREPARATION ONLY
+
+Ngày 2026-11-30. Chỉ tài liệu `/tmp`, chưa prototype/search/optimizer/profiler/Claude/browser/unit. Không dùng CPU còn dư của04E3. Không có candidate hoặc PRE production PASS.
+
+Nguồn duy nhất `/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH`. Authority hiện `LIMITED_THAW_CAM03A_PURE_FOUNDATION_ONLY`:02 được sửa additive contracts và6 tệp campaign pure được liệt kê; những thay đổi được duyệt đó không phải source conflict04. `flashlight/index.ts` và `geometry.ts` vẫn immutable. Mọi thay đổi immutable ngoài authority phải báo Root, không revert/ghi đè.
+
+## 1. Gốc lỗi và điều thay đổi chính xác
+
+Actual nguồn vừa đọc fresh:
+
+- index SHA256 `08d0c1745e576ff6ec22719824b8ec1209be6224dab78ba0d65c2d295bc3dbce`.
+- geometry SHA256 `f0ca8761bd86c7557f4d30f8e998ceed0047276f9cf989646f0b698587143092`.
+- Palm loft10rings×12sides+2caps; ring4 center `[.066,-.023,.088]`, ring5`[.068,-.034,.111]`,ring6`[.075,-.050,.137]`,ring7`[.084,-.066,.163]`,ring8`[.129,-.132,.265]`,ring9`[.223,-.247,.430]`.
+-04E3 xoay proximal ring5..9 rigid quanh ring4; chỉ bay4→5 với24triangles chịu chuyển toàn bộ góc. Endpoint thô tốt nhất còn lại có cạnh bay nén0.2224×/kéo2.0935×rest. Đây không phải skin/joint proof dù edges kín và số đo39.967% qua. Slack body12.946µm không chứng minh robustness.
+
+04E4 thay **deformation map D_joint**, không thay old tests hoặc các ngưỡng nghiệm thu. Dùng centerline có chiều dài đoạn rest cố định, frame quay phân bố trên các ring4→8, terminal forearm rigid từring8 trở đi. Không blend vị trí bằng weighted matrices/LBS rồi coi volume tự được bảo toàn. Không tự claim kỹ thuật mới đã có nghiệm hoặc là mô phỏng giải phẫu y học.
+
+Giữ nguyên source rest positions/indices/UV/materials và toàn bộ mesh4386vertices. Không thêm ring/triangle, không đổi radii/chiều dài model, không scale/hide/camera tweak. Distal palm ring0..4,thumb,4fingers/nails và toàn bộ torch/grip/lens/light/beam là cùng một nhánh rigid. Global q+t vẫn được reoptimize cùng2joint DOF sau này; không quay lại fixed-transform lower-bound41.869% làm kết luận global.
+
+## 2. Deformation map đề xuất, định nghĩa đủ tái lập
+
+Cho actual rest centers c_i,edges e_i=c_i−c_(i−1),length L_i=|e_i|. Đặt c'_i=c_i với i≤4. Tính s_i bằng cumulative rest arc length từring4 đếnring8, s4=0,s8=1. Với các điểm giữa knot, s được nội suy theo arc length của bay, không theo worldZ sau pose.
+
+Hai góc alpha/beta giữ miền thiết kế trước: flex[-80,80]°,deviation[-25,25]°, không twist tự do/180°/elbow giả. Trục lateral/deviation bind từ actual forearm axis như04E3. J=Rot(lateral,alpha)·Rot(deviation,beta). Chọn quaternion hemisphere liên tục có w≥0; ω=Log(J),|ω|<π; nếu không xác định hoặc numerical ambiguity thì BLOCKED.
+
+**Profile khóa đầu tiên f(s)=clamp(s,0,1)**: mỗi bay nhận góc tương ứng chiều dài rest, không có weights được optimizer tự do thay. R_i=Exp(f(s_i)ω); R_mid_i=Exp(f((s_i+s_(i−1))/2)ω).
+
+- i5..8: `c'_i = c'_(i−1) + R_mid_i * e_i`.
+- i≥9: `c'_i = c'_8 + J*(c_i−c_8)`, frameR_i=J.
+- Ring vertex thuộc actual ring_i: `v' = c'_i + R_i*(v−c_i)`.
+- Cap distal giữ nguyên; cap proximal dùng cùng terminal transform vớiring9.
+
+Cuff/seam cần cùng một continuous bind map, không xoay riêng cả cuff bằng J trong khi phần skin bên dưới còn nhận một phần góc. Prebind TỪNG ACTUAL CROSS-SECTION RING của cuff loft và seam tube vào rest polyline bằng projection của ring center, tie-break cố định; mọi vertex trong cùng ring dùng CHUNG parameter s. Không nearest-project từng vertex riêng vì sẽ phá pairwise distances/radii của ring. Cap dùng parameter của end ring tương ứng. Trong bay, c'(s) nội suy hai deformed centers, R(s)=Exp(f(s)ω), `v'=c'(s)+R(s)*(v−c(s))`. Từs≥1 biểu thức rút gọn thành `c'_8+J*(v−c_8)`, đúng một rigid transform cho terminal forearm/cuff/seam. Domain trước s4 dùng identity. Faces giữa các ring vẫn nối shared vertices, continuous field không nhảy tại knot; điều đó không đảm bảo longitudinal strain/injectivity. Không cập nhật bind parameter theo geometry đã pose, tránh trượt skin theo frame.
+
+At alpha=beta=0: **copy thẳng original Float32 rest arrays/normals**, không rebuild qua phép cộng floating point. Cần bitwise hash bằng rest; mọi vertex và index phải pointwise-identical. Ngoài zero pose, centers/frames thay nhưng source rest arrays immutable.
+
+Chứng minh định nghĩa, CHƯA phải nghiệm:
+
+1. Mỗi R là rotation nên từng ring giữ tất cả pairwise distances,radii và chu vi; terminal forearm length/bone geometry không đổi.
+2. |c'_i−c'_(i−1)|=|e_i| cho mọi centerline edge trong distributed zone; không co centerline để giấu mesh.
+3. Shared vertex IDs và indices giữ nguyên nên không có khe topology giữa các bay; continuous cuff map không nhảy tại knot.
+4. Những điều trên KHÔNG đảm bảo mọi longitudinal edge/triangle không stretch, không tự cắt, không đi vào đuôi đèn, không bảo đảm global map injective. Các điều kiện đó phải đo và reject ởMục3–4.
+
+Hạn chế model: đây là phân bố skin/centerline cho model procedural, không tuyên bố xương cẳng tay người có thể uốn dọc20cm. Nếu QA/PRE không chấp nhận vùng bend dài ring4→8 về hình dáng, phải giữ BLOCKED và mở một model scope khác; không tự đẩy weights lên palm/fingers hoặc đổi ring count.
+
+## 3. Strain/shape constraints cụ thể — proposal cần PRE duyệt
+
+Áp trên TẤT CẢ affected palm/cuff/seam triangles, kể cả phía khuất/ngoài frustum. Không chỉ kiểm signed normal hoặc vài cạnh.
+
+- Mọi affected edge: length ratio `[0.80,1.25]` so rest.
+- Mỗi triangle rest có2D basis trực chuẩn. Với E0=[b0−a0,c0−a0],E'=[b'−a',c'−a'], lấy2×2 rest coordinate matrix D0 và deformation gradient F=E'·inverse(D0) (3×2). Hai singular values phải thỏa **0.80≤sigma_min≤sigma_max≤1.25**.
+- Area ratio A'/A = sigma_min·sigma_max trong **[0.80,1.25]**; không zero-area/near-degenerate triangle. Baseline-degenerate triangle nào phải được phát hiện và giải quyết trong scope riêng, không bỏ qua.
+- Deformed face normal so frame-transported rest normal phải có dot≥0.5; đồng thời không đổi signed orientation/winding. Đây là mesh-quality guard bổ sung, không thay surface/solid oracle.
+- Ring pairwise distances và mỗi centerline edge length giữ rest với relative tolerance1e−6; toàn cụm/global scale1. Mọi cap/closed-edge incidence giữ nguyên.
+- Report cực trị theo triangle/edgeID và mesh. Chỉ giữ endpoint khi từng hard bound đạt; least-penalized không thành candidate.
+
+Các con số20%compression/25%extension và area/normal limits là **đề xuất chất lượng hình học**, không dữ liệu medical hoặc thông số vật lý da thật. Nếu chúng làm bài toán chưa có nghiệm thì báo ràng buộc active, không tự nới sau search. Chúng sẽ loại biến dạng0.2224–2.0935× của04E3; không suy ra map mới tự động đạt.
+
+Ngay trong future optimizer, analytic/cached strain check của D_joint phải chạy trước hoặc cùng cheap projection. Self-solid reject là hard gate trước giữ candidate, không tối ưu chỉ area rồi đặt nhãn anatomy PASS.
+
+## 4. Self-solid oracle có containment, khác phép kiểm04E3
+
+Surface triangle crossing là cần nhưng không đủ: một volume có thể nằm hoàn toàn trong volume khác mà không có giao bề mặt. Không gọi `surface.passed` là self-solid PASS.
+
+### 4.1. Định nghĩa solids và phần tiếp xúc được phép
+
+- Inventory mesh watertightness bằng welded geometric edges, orientation và component IDs; seam/finger-root/open lathe không được mặc nhiên xem là solid kín chỉ vì có mesh name.
+- Palm là closed shell. Tách **chỉ cho oracle** tại actual ring4 thành distal closed palmD và proximal closed forearmA, dùng chung cross-section cap phân tích. Không đổi display mesh/indices. Cap là mặt cắt nội bộ của volume gốc, không một miếng vật thể thêm để làm test xanh.
+- Distal hand/fingers/thumb/torch giữ quan hệ rigid nên các giao grip D–torch có sẵn là invariant. Vẫn lưu exact rest pair/region identity; không blanket-exempt “hand–torch”. ForearmA KHÔNG được đi vào barrel/tail/ridges.
+- Shared wrist-cap A–D chỉ cho phép đúng shared boundary/cap đã định nghĩa, không positive-volume overlap ngoài mặt chung.
+- Torch closed pieces dùng actual rendered mesh khi thật sự kín. Với open profile phải có seam/union construction hoặc conservative closed envelope được PRE duyệt riêng; không tự coi open surface là vật đặc đầy đủ, không skip. Conservative hull/envelope có thể false-block, vì vậy phải ghi rõ không phải exact shape/completeness proof.
+- Cuff cap/skin chồng có sẵn trong model không đại diện độ dày vải vật lý. Cần xác định layer region và cùng bind map; không bỏ toàn bộ pair skin–cuff. Cùng parameterization không chứng minh nesting/injectivity sau bend.
+
+### 4.2. Kiểm toán endpoint
+
+1. Robust triangle–triangle intersection (gồm coplanar) giữa mọi vùng changed và các vùng còn lại; adjacency chỉ bỏ đúng shared boundary, không bỏ cả mặt khi còn giao ngoài cạnh chung.
+2. Với mỗi connected closed component pair không có giao boundary: kiểm point-in-solid/containment **hai chiều** bằng oriented winding hoặc parity có dedup/robust predicates. Điểm thử phải là certified interior representative của từng component, không mesh centroid tùy tiện. Nếu boundary-coincident hoặc numeric ambiguity chưa phân xử thì BLOCKED.
+3. ForearmA fully inside torch, torch-piece fully inside A, hoặc A fully inside distal palm phải REJECT dù zero surface crossings. Shared cap xử lý riêng trước containment; không sampling một vài vertex thay proof volume.
+4. Các phần self-shell phải embedded,positive-oriented và không tự giao; multi-shell cavity cần orientation đúng. Degenerate/nonmanifold/open/unresolved không được gắn unsupported để xanh.
+
+Negative controls cho oracle mới: surface edge/face-only cross; nested closed solids cảhai chiều; coplanar cap đúng boundary; cap overlap có volume; whole contained torch tail; các exact bad pair IDs trong04E3; finite-crate307104vertices/236triangleintersection/fullhullSAT cũng phải tiếp tục REJECT. Không replay profiler hoặc search cũ để tạo bằng chứng.
+
+Nếu chưa có cách đóng/mô tả solid của một part cần kiểm, kết luận oracle/domain BLOCKED. Không có self-solid certificate thì không có candidate PASS dù số đo dưới40%.
+
+## 5. Body/torso và attachment semantics
+
+Khung body là yaw-only của player quanh world-up, origin trên playerground/current eye-height theo crouch; camera pitch không quay torso. Ở phaseA pitch0/yaw0 mới trùng camera. Không áp guard xuống/phải bằng camera-local ở mọi pitch.
+
+Player collider bán kính.23m dùng movement/fairness, **không phải torso solid cấm tay**. Forearm là bộ phận cơ thể; nếu đem cylinder ấy làm vật cản sẽ false-block tiếp xúc hợp lệ. Không sửa player collider/camera để xử lý pose.
+
+Baseline chưa có torso/upper-arm mesh hoặc approved shoulder/elbow envelope. Endpoint forearm ởring9 là vùng nối tiếp cánh tay, không được tự gọi là shoulder; thiếu upper arm nên chưa chứng minh reach tự nhiên hoặc chống xuyên thân đầy đủ.
+
+Proposal semantics cho PRE sau này (CHƯA APPROVED): body-local torso envelope độc lập movement collider; right-elbow/arm-end attachment region và shared-body junction window có ID; cấm A/torch đi vào interior torso ngoài junction. Policy phải lưu origin,dimensions/yaw/crouch mapping, nguồn chọn kích thước và các allowed surface contacts. Chưa tự chọn một cylinder/ellipsoid tiện lợi rồi dùng làm chứng cứ đạt. Nếu cần exact numbers phải Root/04/PRE chốt trước research acceptance; hiện vẫn là thiếu dữ liệu, không medical-anatomy PASS.
+
+Trong preliminary prototype vẫn có proxy guards cũ: forearm end thấp hơn wrist≥5cm, centerline ở body-right, moved forearm trước near+1mm; báo rõ PROXY ONLY và thiếu torso proof. Chúng không thay anatomy/attachment gate.
+
+## 6. Bất biến hình ảnh/physics và robustness
+
+Giữ full-head/lensNDC±.94,coverage≤40%,palm≥8,mỗi4finger≥100 và bbox≥1024px tại1280×800; actual camera/FOV/near. Solve full posed hull–actual solid clearance≥2mm,lens≥20mm; independent final hull1mm/lens18mm. Không nới threshold/cách clamp hoặc exclude vertex để thắng.
+
+Không ẩn mesh/material/vertex; không dùng behind-near để giấu phần bị strain; không model scale,camera offset/fake beam. Lens/light/beam transform thật theo global hand–torch q+t. Mỗi posed hull dựng từ toàn bộ deformed geometry, không reuse186rigid hull để chứng nhận map mới. World-AABB chỉ broadphase; finite solids có local-solid,triangle/SAT/distance và containment rõ.
+
+04E3 partial39.967%/body slack12.946µm không là robust witness. Future report phải ghi slack từng hard bound và sensitivity theo q,t,joint. Muốn gọi robustness cần certified interval/bound hoặc phạm vi perturbation được duyệt; vài sample perturbations không thay proof liên tục. Không tự hạ2mm/20mm/40%/finger/head để tạo cushion.
+
+## 7. Các bước proof/budget kế tiếp — chưa được phép chạy
+
+Mỗi cửa sổ CPU phải Root cấp riêng, tránh tests của02/QA. Không tự dùng các cap dưới đây như giấy phép:
+
+A. **Deformation correctness trước optimizer**: source/rest hashes + bitwise neutral identity, toàn bộ4386vertices/indices,distal rigid delta0,ring/centerline invariants,strain/normals/layer checks. Tối đa16 directed deformation states mới,≤2sCPU/5swall. Đây là map04E4 mới, không replay363wristgrid hay04E3. Nếu neutral không identical hoặc oracle chưa đúng, dừng trước tìm pose.
+
+B. **Oracle validation**: tối đa12 exact negative/positive controls thuộcMục4,≤5swall; trước mọi candidate verdict. Expected geometry/triangle IDs từ raw04E3 dùng lại làm negative control, không bỏ pair xấu. Muốn thêm fixture hoặc đổi solid/envelope semantics phải ghi scope mới.
+
+C. Chỉ sau A/B đạt và Root mở CPU, một phaseA **8DOF globalq+t+2joint** với map/strain/oracle mới. Không thêm tự do weights/profile trong optimizer. Budget đề xuất tối đa11200eval AND30sCPU/45swall,≤8 independent candidates thêm≤15swall; không tự chạy lúc này. Oldpartial chỉ warm-start raw, không witness. Nếu runtime candidate oracle quá đắt, báo cost/blocked; không bỏ collision để có endpoint. Global search failure không phải infeasible theorem.
+
+D. Chỉ có endpoint qua toàn bộ hard geometry/selfsolid/approved attachment mới đề xuất coverage/world/door/pitch/visual/performance. Nếu torso policy chưa approved thì giữ partial anatomy-unproven. Không gắn một fixture thành unsupported hoặc sửa oldtest.
+
+Raw cần lưu: exact D_joint/profile/bind map,rest+posed hashes,all edge/triangle strain extrema,bad pair/containment IDs,body policy version,q+t+joint,search counters,source authority guard. Chỉ PASS đúng phần đã chứng minh; một fixture không bảo lãnh toàn game.
+
+## 8. Những phần cần PRE riêng trước production
+
+1. **04E4-K deformation/model**: ring4→8 map/profile,bind/cuff layers,strain thresholds,rest exactness và định nghĩa anatomy/body attachment. Đây là đổi thuật toán/model, chưa được PRE hiện tại duyệt.
+2. **04E4-C full-solid/self-solid oracle**: closed-part/cap/union semantics,containment,robust numeric failure,broadphase/cache invalidation; không dùng187rays làm final proof.
+3. **04E4-R runtime contact integration**: bounded total search/cache,actual pose/hull refresh,lens/beam,current occluders/moving-door,zero-solution failure không unsafeBASE; giữ dispose/resource invariants.
+
+Sửa production chỉ sau ClaudePRE đúng phiên bản + Root ledger/lease. Dự kiến chỉ flashlight/**; không tự sửa contracts/main/world. Nếu thật sự cần body-pose contract mới, phải consumer-grep toàn src/tests và Root/02 sắp thứ tự lease/PRE riêng; additive campaign contracts hiện tại không cho04 quyền sửa.
+
+Sau implementation mới full oldtests/typecheck/UI,actual gameplay image tự xem,actualworld/door/pitch và total update perf gate: typical incremental≤4ms,p95≤2×baseline,report p50/p95/max và mọi spike. Không validator-only/median-only thay tổng. QA05/07/08 ký riêng. Outline này không implementation/candidate/Gate PASS.
+
+STOP sau outline; chờ chỉ đạo mới.

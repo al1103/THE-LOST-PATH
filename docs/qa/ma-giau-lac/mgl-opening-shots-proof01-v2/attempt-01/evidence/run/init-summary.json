@@ -1,0 +1,157 @@
+{
+  "version": "MGL-PROOF01V2-FIXTURE-V1",
+  "init": {
+    "prepareCalls": 1,
+    "worldUpdateCalls": 1,
+    "rigUpdateCalls": 1,
+    "time": 0,
+    "dt": 0,
+    "reducedMotion": true,
+    "holdAfterInit": true,
+    "noAnimationDriver": true,
+    "gateBase": 9.5,
+    "phaseRadians": [
+      0.4,
+      0.68
+    ],
+    "actualGateIntensity": 9.813572719322956,
+    "expectedGateIntensity": 9.813572719322956,
+    "maskedSurfaceCount": 32,
+    "torch": {
+      "on": false,
+      "charge": 1,
+      "cells": 0,
+      "toggledAt": 0,
+      "replacedAt": 0
+    }
+  },
+  "counters": {
+    "prepareCalls": 1,
+    "worldUpdateCalls": 1,
+    "rigUpdateCalls": 1,
+    "nativeMatrixSyncs": 2,
+    "pipelineRenders": 0
+  },
+  "exactCases": [
+    {
+      "id": "AF-4x3",
+      "recipe": "AF",
+      "cssWidth": 960,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "AF-16x10",
+      "recipe": "AF",
+      "cssWidth": 1152,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "AF-16x9",
+      "recipe": "AF",
+      "cssWidth": 1280,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "BF-4x3",
+      "recipe": "BF",
+      "cssWidth": 960,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "BF-16x10",
+      "recipe": "BF",
+      "cssWidth": 1152,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "BF-16x9",
+      "recipe": "BF",
+      "cssWidth": 1280,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "CF-4x3",
+      "recipe": "CF",
+      "cssWidth": 960,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "CF-16x10",
+      "recipe": "CF",
+      "cssWidth": 1152,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    {
+      "id": "CF-16x9",
+      "recipe": "CF",
+      "cssWidth": 1280,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    }
+  ],
+  "staticRecipes": {
+    "AF": {
+      "position": [
+        0,
+        1.6,
+        4.4
+      ],
+      "lookAt": [
+        0,
+        0.055,
+        2.65
+      ],
+      "fov": 38,
+      "near": 0.035,
+      "far": 90,
+      "cueId": "cs-text-01-opening-a",
+      "subtitle": "[An nghĩ] Mình lạc đường rồi."
+    },
+    "BF": {
+      "position": [
+        0.25,
+        1.6,
+        1.4
+      ],
+      "lookAt": [
+        -1.35,
+        0.42,
+        1.08
+      ],
+      "fov": 44,
+      "near": 0.035,
+      "far": 90,
+      "cueId": "cs-text-01-opening-b",
+      "subtitle": "[An nghĩ] Chẳng biết hỏi ai."
+    },
+    "CF": {
+      "position": [
+        0,
+        1.6,
+        3.25
+      ],
+      "lookAt": [
+        0,
+        2.85,
+        -1.35
+      ],
+      "fov": 35,
+      "near": 0.035,
+      "far": 5.8,
+      "cueId": "cs-text-01-a",
+      "subtitle": "[An nghĩ] Ai còn ở trong xóm thế này?"
+    }
+  },
+  "geometryCounts": {
+    "geometries": 255,
+    "instances": 447
+  }
+}

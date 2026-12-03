@@ -1,0 +1,37 @@
+{
+  "UTC": "2026-12-03T05:22:11.468824+00:00",
+  "readFullReport": true,
+  "readRuntimeResultAndJSONLRequestChainsMarkers": true,
+  "verifiedArtifacts": 97,
+  "verifiedSourceCopyReadbacks": 90,
+  "runtimeOutcome": "NOT_REPRODUCED_IN_THIS_MINIMAL_RUN",
+  "actualNodeExit": 0,
+  "actualSupervisorExit": 0,
+  "runtimeFaults": 0,
+  "posthocObserverGap": "TIMING_OBJECT_MUTATION_PROVENANCE_GAP",
+  "independentJSONDiff": {
+    "eventsBoth": 209,
+    "changedLeaves": 310,
+    "changedEvents": 108,
+    "onlyTimingValuePaths": true,
+    "sequenceTypesIDsReceiptsStatusActionCloseMarkersUnchanged": true
+  },
+  "faviconRequestIDs": [
+    "R26",
+    "R27"
+  ],
+  "bothCurrentRequests": "HTTP200 requestfinished; chronology only, not causality",
+  "oldNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN",
+  "oldRootCause": "UNKNOWN",
+  "sourceMetadata": 54,
+  "inventory": 41,
+  "iconSupplementCurrentOnly": {
+    "path": "public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "mtime_ns": 1796032192807596631,
+    "size": 454
+  },
+  "QA05FormalSTOP": true,
+  "noDiagnosticRerun": true,
+  "nextSerialOwner": "02 exact3pathP02 inputfix, no browser"
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "AF-4x3",
+    "startUTC": "2026-12-03T09:36:30.519Z",
+    "status": "STOP_INSUFFICIENT",
+    "viewport": {
+      "id": "AF-4x3",
+      "recipe": "AF",
+      "cssWidth": 960,
+      "cssHeight": 720,
+      "devicePixelRatio": 1
+    },
+    "PNG": {
+      "path": "/tmp/mgl-opening-shots-proof01-v2/run/images/AF-4x3.png",
+      "sha256": "a21d15b6157651b61e23407e831f0dae1ac37893c403b467f83b9ee981e79864",
+      "bytes": 17734
+    },
+    "dataPath": "/tmp/mgl-opening-shots-proof01-v2/run/cases/AF-4x3.json",
+    "compositor": {
+      "kind": "NativePNG-versus-nativeFinalRGBA-compositor-consistency",
+      "comparedPixels": 649984,
+      "excludedActualUIRectPixels": 41216,
+      "excludedRects": [
+        {
+          "x": 841.78125,
+          "y": 21.59375,
+          "width": 90.21875,
+          "height": 50,
+          "pad": 7
+        },
+        {
+          "x": 120,
+          "y": 628.421875,
+          "width": 720,
+          "height": 48.390625,
+          "pad": 0
+        }
+      ],
+      "mismatchedPixels": 720,
+      "examples": [
+        {
+          "x": 120,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 121,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 122,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 123,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 124,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 125,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 126,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 127,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 128,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 129,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 130,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        },
+        {
+          "x": 131,
+          "y": 628,
+          "PNG": [
+            59,
+            52,
+            41
+          ],
+          "finalRGBA": [
+            13,
+            12,
+            10
+          ]
+        }
+      ],
+      "equivalent": false,
+      "exactRGBComparison": true,
+      "bottomLeftFrameFlippedExactlyOnce": true,
+      "noInkFiltering": true,
+      "notSubjectVisibilityProof": true
+    },
+    "numericComponentVerdict": "PENDING_REQUIRED_AND_MANUAL_REVIEW",
+    "endUTC": "2026-12-03T09:36:31.223Z",
+    "error": {
+      "name": "Error",
+      "code": "CAPTURE_READBACK_NOT_EQUIVALENT",
+      "message": "NativePNG/finalRGBA compositor mismatch;noanimationdriver workaround",
+      "stack": "Error: NativePNG/finalRGBA compositor mismatch;noanimationdriver workaround\n    at file:///private/tmp/mgl-opening-shots-proof01-v2/runner.mjs:24:1630"
+    }
+  }
+]

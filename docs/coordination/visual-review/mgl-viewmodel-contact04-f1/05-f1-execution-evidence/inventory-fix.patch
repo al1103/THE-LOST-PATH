@@ -1,0 +1,14 @@
+--- evaluator.run01-before-inventory-fix.mjs
++++ evaluator.mjs
+@@ -35,7 +35,10 @@
+ let attemptedRegions=0, endpointChecks=0;
+ const failBudget = reason => { const e=Error(reason);e.budget=true;throw e; };
+ function deadline() { if(now()>wallDeadline)failBudget('WHOLE_BATCH_WALL_50S'); if(stageDeadline&&now()>stageDeadline)failBudget('STAGE_WALL_BUDGET'); }
+-function inventory(dir) { return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?inventory(join(dir,e.name)):[join(dir,e.name)]).map(p=>p.slice(ROOT.length+1)).sort(); }
++function inventory(dir) {
++  const walk = absoluteDir => readdirSync(absoluteDir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(absoluteDir,e.name)):[join(absoluteDir,e.name)]);
++  return walk(dir).map(absolutePath=>absolutePath.slice(ROOT.length+1)).sort();
++}
+ function sourceGuard() {
+   const rows={};
+   for(const [name,expected] of Object.entries(manifest.fileMetadata)) {

@@ -54,6 +54,10 @@ export class PlayerController {
   private walkTime = 0;
   private pendingLookX = 0;
   private pendingLookY = 0;
+  private inputAttachment: {
+    requestPointerLock: () => Promise<void> | void;
+    detach: () => void;
+  } | null = null;
 
   constructor() {
     this.camera.rotation.order = 'YXZ';
@@ -147,34 +151,83 @@ export class PlayerController {
     this.camera.updateMatrixWorld(true);
   }
 
+  requestPointerLock(): Promise<void> | void {
+    return this.inputAttachment?.requestPointerLock();
+  }
+
   attach(canvas: HTMLCanvasElement, settings: () => GameSettings, enabled: () => boolean) {
+    this.inputAttachment?.detach();
+    let active = true;
+    let epoch = {};
+    type Request = { attachment: object; epoch: object; kind: 'calling' | 'promise' | 'event-only' };
+    let pending: Request | null = null;
     let dragging = false;
     let fallbackLook = false;
     let lastX: number | undefined;
     let lastY: number | undefined;
-    const up = (e: KeyboardEvent) => this.keys.delete(e.code);
+    const isCurrent = () => active && this.inputAttachment === owner;
+    const resetLocal = () => {
+      epoch = {};
+      pending = null;
+      dragging = false;
+      fallbackLook = false;
+      lastX = undefined;
+      lastY = undefined;
+    };
     const clear = () => {
+      if (!isCurrent()) return;
+      resetLocal();
+      this.clear();
+    };
+    const canUse = () => {
+      if (!isCurrent()) return false;
+      const allowed = enabled();
+      if (!isCurrent()) return false;
+      if (!allowed) { clear(); return false; }
+      return true;
+    };
+    const matches = (request: Request) => isCurrent() && request.attachment === owner && pending === request && request.epoch === epoch;
+    const fail = (request: Request) => {
+      if (!matches(request) || !canUse() || !matches(request)) return;
+      fallbackLook = true;
+      pending = null;
+    };
+    const requestPointerLock = (): Promise<void> | void => {
+      if (!canUse()) return;
       dragging = false;
       lastX = undefined;
       lastY = undefined;
-      this.clear();
+      const request: Request = { attachment: owner, epoch, kind: 'calling' };
+      pending = request;
+      try {
+        const result = canvas.requestPointerLock();
+        if (result) {
+          if (matches(request)) request.kind = 'promise';
+          void result.then(() => {
+            if (matches(request) && canUse() && matches(request)) pending = null;
+          }, () => fail(request));
+        } else if (matches(request)) request.kind = 'event-only';
+        return result;
+      } catch { fail(request); }
+    };
+    const up = (e: KeyboardEvent) => {
+      if (isCurrent()) this.keys.delete(e.code);
     };
     const pointer = (e: PointerEvent) => {
-      if (!enabled()) return;
+      if (!canUse()) return;
+      void this.requestPointerLock();
+      if (!canUse()) return;
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      try {
-        const result = canvas.requestPointerLock();
-        if (result) void result.catch(() => { fallbackLook = true; });
-      } catch { fallbackLook = true; }
     };
     const release = () => {
-      dragging = false;
+      if (canUse()) dragging = false;
     };
     const move = (e: MouseEvent) => {
+      if (!canUse()) return;
       const locked = document.pointerLockElement === canvas;
-      if (!enabled() || (!dragging && !locked && !fallbackLook)) return;
+      if (!dragging && !locked && !fallbackLook) return;
       let dx = 0;
       let dy = 0;
       if (locked) {
@@ -186,10 +239,15 @@ export class PlayerController {
       }
       lastX = e.clientX;
       lastY = e.clientY;
-      if (dx || dy) this.queueLook(dx, dy, settings().sensitivity);
+      if (dx || dy) {
+        const sensitivity = settings().sensitivity;
+        if (canUse()) this.queueLook(dx, dy, sensitivity);
+      }
     };
     const lockChanged = () => {
+      if (!canUse()) return;
       if (document.pointerLockElement === canvas) {
+        if (pending?.kind === 'event-only' && pending.epoch === epoch) pending = null;
         fallbackLook = false;
         lastX = undefined;
         lastY = undefined;
@@ -198,28 +256,28 @@ export class PlayerController {
         lastY = undefined;
       }
     };
-    const lockFailed = () => { fallbackLook = true; };
+    const lockFailed = () => {
+      if (!canUse()) return;
+      const request = pending;
+      if (request?.kind === 'event-only') fail(request);
+    };
     const contextMenu = (e: MouseEvent) => {
-      if (enabled()) e.preventDefault();
+      if (canUse()) e.preventDefault();
     };
     const focusedControl = (target: EventTarget | null) =>
       typeof HTMLElement !== 'undefined' && target instanceof HTMLElement && !!target.closest('button,input,select,textarea');
     const captureKey = (e: KeyboardEvent) => {
-      if (!enabled() || !shouldCaptureGameplayKey(e.code, focusedControl(e.target))) return;
+      if (!canUse() || !shouldCaptureGameplayKey(e.code, focusedControl(e.target))) return;
       if (!e.repeat && !this.keys.has(e.code) && MOVEMENT_KEYS.has(e.code)) this.tappedKeys.add(e.code);
       this.keys.add(e.code);
       if (e.code.startsWith('Arrow')) e.preventDefault();
     };
-    window.addEventListener('keydown', captureKey);
-    window.addEventListener('keyup', up);
-    window.addEventListener('blur', clear);
-    canvas.addEventListener('pointerdown', pointer);
-    window.addEventListener('pointerup', release);
-    window.addEventListener('mousemove', move);
-    document.addEventListener('pointerlockchange', lockChanged);
-    document.addEventListener('pointerlockerror', lockFailed);
-    canvas.addEventListener('contextmenu', contextMenu);
-    return () => {
+    const detach = () => {
+      if (!active) return;
+      const owned = this.inputAttachment === owner;
+      active = false;
+      resetLocal();
+      if (owned) this.clear();
       window.removeEventListener('keydown', captureKey);
       window.removeEventListener('keyup', up);
       window.removeEventListener('blur', clear);
@@ -229,6 +287,21 @@ export class PlayerController {
       document.removeEventListener('pointerlockchange', lockChanged);
       document.removeEventListener('pointerlockerror', lockFailed);
       canvas.removeEventListener('contextmenu', contextMenu);
+      if (this.inputAttachment === owner) this.inputAttachment = null;
     };
+    const owner = { requestPointerLock, detach };
+    this.inputAttachment = owner;
+    try {
+      window.addEventListener('keydown', captureKey);
+      window.addEventListener('keyup', up);
+      window.addEventListener('blur', clear);
+      canvas.addEventListener('pointerdown', pointer);
+      window.addEventListener('pointerup', release);
+      window.addEventListener('mousemove', move);
+      document.addEventListener('pointerlockchange', lockChanged);
+      document.addEventListener('pointerlockerror', lockFailed);
+      canvas.addEventListener('contextmenu', contextMenu);
+    } catch (error) { detach(); throw error; }
+    return detach;
   }
 }

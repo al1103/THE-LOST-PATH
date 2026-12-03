@@ -1,0 +1,1270 @@
+{
+  "status": "F1_FINITE_EVALUATION_COMPLETE_NO_PRODUCTION_WITNESS",
+  "rawResultSHA256": "5c944c0d77acfa02075f1e3eccf6e25a7d9645c9b852d7cefa6fc5b17f5fcefe",
+  "invocation": {
+    "command": [
+      "node",
+      "/tmp/mgl-contact04-f1/evaluator.mjs",
+      "--binding",
+      "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-viewmodel-contact04-f1/04-root-freeze14-cpu-run02-binding.json"
+    ],
+    "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+    "startUTC": "2026-12-03T08:28:16.889133+00:00",
+    "endUTC": "2026-12-03T08:28:17.850296+00:00",
+    "wallSeconds": 0.9612088749418035,
+    "exitCode": 0,
+    "outerWatchdogTimeout": false,
+    "sourceMetadataCount": 54,
+    "runtimeInventoryCount": 41,
+    "metadataUnchanged": true,
+    "inventoryUnchanged": true,
+    "harnessSHA256": "2d595318d024cbbe67b7ca028f2adc9b4a7b51a1d6f1bb3a2518f459d70ec3dd",
+    "bindingSHA256": "cc8c4e9cd884c30cace8b355d2d3e9b464f766f7136722ddca80fce7c0ea9b90"
+  },
+  "stages": {
+    "A": {
+      "wallMs": 134.6995,
+      "rawStates": 16,
+      "neutralIncluded": true
+    },
+    "B": {
+      "wallMs": 497.80325000000005,
+      "cpuMs": 724.509,
+      "attemptedRegions": 216,
+      "endpointChecks": 156,
+      "plannedSlots": 432
+    },
+    "C": {
+      "wallMs": 220.73908300000005,
+      "witnesses": 4,
+      "maximum": 9,
+      "selfSolid": "BLOCKED_SELF_SOLID",
+      "attachment": "ATTACHMENT_UNPROVEN"
+    }
+  },
+  "frame": {
+    "a": [
+      0.35849888151803155,
+      -0.5114888500639431,
+      0.7809338692940558
+    ],
+    "l": [
+      0.9335301558869541,
+      0.1964244855943066,
+      -0.2998980985413074
+    ],
+    "d": [
+      0,
+      0.836538449635925,
+      0.5479082243229451
+    ],
+    "closed": [
+      0,
+      0.836538449635925,
+      0.5479082243229451
+    ],
+    "errors": {
+      "axisNorm": 0,
+      "lateralNorm": 2.220446049250313e-16,
+      "deviationNorm": 1.1102230246251565e-16,
+      "dotAL": 2.7755575615628914e-17,
+      "dotAD": 5.551115123125783e-17,
+      "dotLD": 0,
+      "determinant": 2.220446049250313e-16,
+      "closedFormula": 0
+    },
+    "tolerance": 1e-12,
+    "source": "declared_double_centers_not_Float32_centroids"
+  },
+  "geometry": {
+    "vertices": 4386,
+    "affected": 180,
+    "restGroupVerticesSHA256": "541f28232333b8d0206744f7bd258d457c048a49ef48b5a941aeb5dc69a99f36",
+    "lensRest": [
+      0,
+      0,
+      -0.186
+    ]
+  },
+  "shapeStates": [
+    {
+      "state": 0,
+      "alpha": -60,
+      "beta": -15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7279387540821894,
+        "edgeMax": 1.1188165332364834,
+        "sigmaMin": 0.612045350835413,
+        "sigmaMax": 1.3834934537046046,
+        "areaMin": 0.6344764317657574,
+        "areaMax": 1.242425907272125,
+        "normalDotMin": 0.871181229592594,
+        "centerlineRelativeErrorMax": 4.360291458495972e-16,
+        "ringDistanceRelativeErrorMax": 8.663272596658622e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 24,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8980352627945292,
+          "sigmaMax": 1.3834934537046046,
+          "areaRatio": 1.242425907272125,
+          "normalDot": 0.9995205179355016
+        }
+      ]
+    },
+    {
+      "state": 1,
+      "alpha": -60,
+      "beta": 0,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7580616609170915,
+        "edgeMax": 1.1315440347988257,
+        "sigmaMin": 0.6049908126552033,
+        "sigmaMax": 1.341476042937595,
+        "areaMin": 0.6086835099656074,
+        "areaMax": 1.1968644543877338,
+        "normalDotMin": 0.8887333957523886,
+        "centerlineRelativeErrorMax": 4.430836647682101e-16,
+        "ringDistanceRelativeErrorMax": 8.343860036293208e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 24,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8921996488038748,
+          "sigmaMax": 1.341476042937595,
+          "areaRatio": 1.1968644543877338,
+          "normalDot": 0.9999519335223377
+        }
+      ]
+    },
+    {
+      "state": 2,
+      "alpha": -60,
+      "beta": 15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7472919990777007,
+        "edgeMax": 1.1542802674530528,
+        "sigmaMin": 0.5865966479908822,
+        "sigmaMax": 1.2970320826200452,
+        "areaMin": 0.5874059713069029,
+        "areaMax": 1.2063156519196028,
+        "normalDotMin": 0.880367086875396,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 1.2253846515781297e-13
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 24,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8863586147703363,
+          "sigmaMax": 1.2970320826200452,
+          "areaRatio": 1.1496355600637873,
+          "normalDot": 0.9988185399678315
+        }
+      ]
+    },
+    {
+      "state": 3,
+      "alpha": -60,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.7393055199307594,
+        "edgeMax": 1.1764505968779548,
+        "sigmaMin": 0.5756747572149361,
+        "sigmaMax": 1.2944708962296334,
+        "areaMin": 0.5757281839175706,
+        "areaMax": 1.2222424236810465,
+        "normalDotMin": 0.8746366063084949,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 1.1346357398273156e-13
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 24,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 168,
+          "sigmaMin": 0.8821891389362143,
+          "sigmaMax": 1.2664711849192236,
+          "areaRatio": 1.1172671241114167,
+          "normalDot": 0.9971592362698438
+        }
+      ]
+    },
+    {
+      "state": 4,
+      "alpha": -30,
+      "beta": -15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8543937648466773,
+        "edgeMax": 1.0665097638261523,
+        "sigmaMin": 0.7829981982191146,
+        "sigmaMax": 1.2122650813462084,
+        "areaMin": 0.7993763961018665,
+        "areaMax": 1.1636054439364087,
+        "normalDotMin": 0.9710906686234546,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 5.264318884065502e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 3,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 5,
+          "sigmaMin": 0.7951419264269047,
+          "sigmaMax": 1.0090959386307967,
+          "areaRatio": 0.8023744885924575,
+          "normalDot": 0.9873059263204697
+        }
+      ]
+    },
+    {
+      "state": 5,
+      "alpha": -30,
+      "beta": 0,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.8709300546641494,
+        "edgeMax": 1.0696330001666063,
+        "sigmaMin": 0.8048502185499377,
+        "sigmaMax": 1.1758888101473433,
+        "areaMin": 0.8078778463392141,
+        "areaMax": 1.1169879088339285,
+        "normalDotMin": 0.9770786294805157,
+        "centerlineRelativeErrorMax": 2.180145729247986e-16,
+        "ringDistanceRelativeErrorMax": 4.561650892736103e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 6,
+      "alpha": -30,
+      "beta": 15,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8532669759700142,
+        "edgeMax": 1.1059890034355244,
+        "sigmaMin": 0.787782380160488,
+        "sigmaMax": 1.148427825638945,
+        "areaMin": 0.7879793281553739,
+        "areaMax": 1.1237464681838651,
+        "normalDotMin": 0.973347264395616,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 9.455137271445425e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 1,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 3,
+          "sigmaMin": 0.787782380160488,
+          "sigmaMax": 1.0002500030463306,
+          "areaRatio": 0.7879793281553739,
+          "normalDot": 0.9894069803785499
+        }
+      ]
+    },
+    {
+      "state": 7,
+      "alpha": -30,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.8310908385549038,
+        "edgeMax": 1.13906914807108,
+        "sigmaMin": 0.7725588377170358,
+        "sigmaMax": 1.1675914772672809,
+        "areaMin": 0.7758604378526451,
+        "areaMax": 1.1520269654684494,
+        "normalDotMin": 0.9620117429598395,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 7.832431280264927e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 4,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-sleeve-cuff",
+          "triangle": 1,
+          "sigmaMin": 0.7898075086127463,
+          "sigmaMax": 1.001630003707794,
+          "areaRatio": 0.7910948977802285,
+          "normalDot": 0.9994325332386866
+        }
+      ]
+    },
+    {
+      "state": 8,
+      "alpha": 0,
+      "beta": -15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.926040931964579,
+        "edgeMax": 1.0537873157820248,
+        "sigmaMin": 0.9068992490334169,
+        "sigmaMax": 1.0837238543602363,
+        "areaMin": 0.908892334556146,
+        "areaMax": 1.0802812739490397,
+        "normalDotMin": 0.99537512800692,
+        "centerlineRelativeErrorMax": 2.5004515726642926e-16,
+        "ringDistanceRelativeErrorMax": 7.692031086105476e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 9,
+      "alpha": 0,
+      "beta": 0,
+      "neutral": true,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 1,
+        "edgeMax": 1,
+        "sigmaMin": 0.9999999999999976,
+        "sigmaMax": 1.000000000000002,
+        "areaMin": 1,
+        "areaMax": 1,
+        "normalDotMin": 0.9999999999999996,
+        "centerlineRelativeErrorMax": 0,
+        "ringDistanceRelativeErrorMax": 0
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 10,
+      "alpha": 0,
+      "beta": 15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9443643021513722,
+        "edgeMax": 1.074028527286437,
+        "sigmaMin": 0.9204836134613646,
+        "sigmaMax": 1.0937963786693516,
+        "areaMin": 0.9221676484621043,
+        "areaMax": 1.0919830286457906,
+        "normalDotMin": 0.9962679003505944,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 8.305359928019644e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 11,
+      "alpha": 0,
+      "beta": 25,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9063371033171987,
+        "edgeMax": 1.1231200867528723,
+        "sigmaMin": 0.8702618031559975,
+        "sigmaMax": 1.1562479866591626,
+        "areaMin": 0.8723648280546035,
+        "areaMax": 1.153336069307736,
+        "normalDotMin": 0.9903450362104287,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 5.698636787925216e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 12,
+      "alpha": 30,
+      "beta": -15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.8885052379149481,
+        "edgeMax": 1.1580470739623003,
+        "sigmaMin": 0.8271537671389995,
+        "sigmaMax": 1.1951774837171845,
+        "areaMin": 0.8809374799393236,
+        "areaMax": 1.1946190849993077,
+        "normalDotMin": 0.9796261507301055,
+        "centerlineRelativeErrorMax": 2.2154183238410505e-16,
+        "ringDistanceRelativeErrorMax": 6.107637374543861e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 13,
+      "alpha": 30,
+      "beta": 0,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9232340028156496,
+        "edgeMax": 1.1385709269896067,
+        "sigmaMin": 0.8158537179565785,
+        "sigmaMax": 1.1876011817443126,
+        "areaMin": 0.8499933471958337,
+        "areaMax": 1.1814571190504444,
+        "normalDotMin": 0.9842985226746386,
+        "centerlineRelativeErrorMax": 4.360291458495972e-16,
+        "ringDistanceRelativeErrorMax": 8.547955181887824e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 14,
+      "alpha": 30,
+      "beta": 15,
+      "neutral": false,
+      "passed": true,
+      "metrics": {
+        "edgeMin": 0.9204567715355442,
+        "edgeMax": 1.1668448512207723,
+        "sigmaMin": 0.8112896769514362,
+        "sigmaMax": 1.2217370706950368,
+        "areaMin": 0.8307824259428507,
+        "areaMax": 1.2046005777324633,
+        "normalDotMin": 0.9830989602329665,
+        "centerlineRelativeErrorMax": 4.430836647682101e-16,
+        "ringDistanceRelativeErrorMax": 6.388844097830842e-14
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 0,
+      "firstBad": []
+    },
+    {
+      "state": 15,
+      "alpha": 30,
+      "beta": 25,
+      "neutral": false,
+      "passed": false,
+      "metrics": {
+        "edgeMin": 0.9024027748502966,
+        "edgeMax": 1.1893367094499394,
+        "sigmaMin": 0.7857533180771741,
+        "sigmaMax": 1.2600020897242106,
+        "areaMin": 0.8073498393676631,
+        "areaMax": 1.2272142019157388,
+        "normalDotMin": 0.9788672275731322,
+        "centerlineRelativeErrorMax": 1.2502257863321463e-16,
+        "ringDistanceRelativeErrorMax": 1.0030316320367522e-13
+      },
+      "indicesUnchanged": true,
+      "rawPositionsNormalsUVUntouched": true,
+      "badExamplesStored": 2,
+      "firstBad": [
+        {
+          "kind": "triangle_strain",
+          "mesh": "right-palm-forearm",
+          "triangle": 170,
+          "sigmaMin": 0.7857533180771741,
+          "sigmaMax": 1.0274851162491276,
+          "areaRatio": 0.8073498393676631,
+          "normalDot": 0.9994931866827554
+        }
+      ]
+    }
+  ],
+  "shapePassCount": 8,
+  "shapeRejectCount": 8,
+  "fixtures": [
+    {
+      "fixture": "S-F",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 22,
+        "RAW_GEOMETRY_WITNESS_ONLY": 1,
+        "NO_WITNESS_WITHIN_TWO_TRANSLATIONS": 1
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 4,
+      "rawPassingEndpoints": 1,
+      "selectedRawWitnesses": 1,
+      "selectedFinalStatus": [
+        "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC"
+      ]
+    },
+    {
+      "fixture": "S-R",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "RAW_GEOMETRY_WITNESS_ONLY": 19,
+        "NO_REGION_WITHIN_SCOPE": 5
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 38,
+      "rawPassingEndpoints": 27,
+      "selectedRawWitnesses": 1,
+      "selectedFinalStatus": [
+        "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC"
+      ]
+    },
+    {
+      "fixture": "S-FR",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 24
+      },
+      "regions": 24,
+      "maxHalfspaces": 20,
+      "endpointChecks": 0,
+      "rawPassingEndpoints": 0,
+      "selectedRawWitnesses": 0,
+      "selectedFinalStatus": []
+    },
+    {
+      "fixture": "C-F",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 22,
+        "RAW_GEOMETRY_WITNESS_ONLY": 1,
+        "NO_WITNESS_WITHIN_TWO_TRANSLATIONS": 1
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 4,
+      "rawPassingEndpoints": 1,
+      "selectedRawWitnesses": 1,
+      "selectedFinalStatus": [
+        "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC"
+      ]
+    },
+    {
+      "fixture": "C-R",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "RAW_GEOMETRY_WITNESS_ONLY": 19,
+        "NO_REGION_WITHIN_SCOPE": 5
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 38,
+      "rawPassingEndpoints": 26,
+      "selectedRawWitnesses": 1,
+      "selectedFinalStatus": [
+        "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC"
+      ]
+    },
+    {
+      "fixture": "C-FR",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 24
+      },
+      "regions": 24,
+      "maxHalfspaces": 20,
+      "endpointChecks": 0,
+      "rawPassingEndpoints": 0,
+      "selectedRawWitnesses": 0,
+      "selectedFinalStatus": []
+    },
+    {
+      "fixture": "S-F0",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 7,
+        "NO_WITNESS_WITHIN_TWO_TRANSLATIONS": 17
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 34,
+      "rawPassingEndpoints": 0,
+      "selectedRawWitnesses": 0,
+      "selectedFinalStatus": []
+    },
+    {
+      "fixture": "C-F0",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 7,
+        "NO_WITNESS_WITHIN_TWO_TRANSLATIONS": 17
+      },
+      "regions": 24,
+      "maxHalfspaces": 18,
+      "endpointChecks": 34,
+      "rawPassingEndpoints": 0,
+      "selectedRawWitnesses": 0,
+      "selectedFinalStatus": []
+    },
+    {
+      "fixture": "C-4W0",
+      "slots": 48,
+      "statusCounts": {
+        "SHAPE_REJECT_NOT_EVALUATED": 24,
+        "NO_REGION_WITHIN_SCOPE": 22,
+        "NO_WITNESS_WITHIN_TWO_TRANSLATIONS": 2
+      },
+      "regions": 24,
+      "maxHalfspaces": 24,
+      "endpointChecks": 4,
+      "rawPassingEndpoints": 0,
+      "selectedRawWitnesses": 0,
+      "selectedFinalStatus": []
+    }
+  ],
+  "selectedWitnesses": [
+    {
+      "fixture": "S-F",
+      "state": 11,
+      "orientation": 0,
+      "t": [
+        0.0881406280482009,
+        0.04899313925358365,
+        -0.19006797633108632
+      ],
+      "qBody": [
+        0.5215834408670348,
+        0.033950751103852726,
+        -0.05537508141836202,
+        0.8507241980046756
+      ],
+      "rawMetrics": {
+        "pass": true,
+        "coverage": 0.3769380056042665,
+        "counts": [
+          45,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          41148.12452096388,
+          54351.5829855211,
+          59017.8038255761,
+          52976.645322368975
+        ],
+        "bodyMargin": 0.002425693895798442,
+        "lensMargin": 0.05056314508375631,
+        "headFail": 0,
+        "headMax": 0.6522813581811171,
+        "armDepth": 0.03639209004280508,
+        "armEndDeltaY": -0.3421730029554839,
+        "centerlineMinimumX": 0.15180316499800475,
+        "behindNear": 0,
+        "canvasClipped": 958,
+        "independentFloat32Reconstruction": false,
+        "bodyRequired": 0.002,
+        "lensRequired": 0.02
+      },
+      "status": "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC",
+      "independent": {
+        "pass": true,
+        "coverage": 0.37693800572857167,
+        "counts": [
+          45,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          41148.12452096388,
+          54351.5829855211,
+          59017.803825576106,
+          52976.645322369266
+        ],
+        "bodyMargin": 0.00242569373357987,
+        "lensMargin": 0.05056314508375631,
+        "headFail": 0,
+        "headMax": 0.6522813587259998,
+        "armDepth": 0.03639208462336907,
+        "armEndDeltaY": -0.3421730029554839,
+        "centerlineMinimumX": 0.15180316499800475,
+        "behindNear": 0,
+        "canvasClipped": 958,
+        "independentFloat32Reconstruction": true,
+        "bodyRequired": 0.001,
+        "lensRequired": 0.018
+      },
+      "selfSolid": "BLOCKED_SELF_SOLID_NO_CLOSED_PART_CONTAINMENT_ORACLE",
+      "attachment": "ATTACHMENT_UNPROVEN",
+      "surfaceTrianglePairs": {
+        "status": "DIAGNOSTIC_COMPLETE_NO_CONTAINMENT_CERTIFICATE",
+        "pairsConsidered": 2054110,
+        "broadphasePairs": 6757,
+        "exactPairs": 6757,
+        "newCrossings": 0,
+        "restCrossings": 88,
+        "changedRestCrossings": 36,
+        "ambiguousPairs": 0,
+        "includesMovedMovedPairs": true,
+        "containment": "NOT_IMPLEMENTED_BLOCKED_SELF_SOLID",
+        "surfaceCrossingFound": true
+      },
+      "firstSurfaceExamples": [
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 120,
+            "ids": [
+              194,
+              123,
+              122
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0009767076335071327,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        },
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 131,
+            "ids": [
+              194,
+              122,
+              133
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0005927007299554238,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        }
+      ]
+    },
+    {
+      "fixture": "S-R",
+      "state": 5,
+      "orientation": 0,
+      "t": [
+        0.04957645153723256,
+        0.05,
+        -0.45
+      ],
+      "qBody": [
+        0.5215834408670348,
+        0.033950751103852726,
+        -0.05537508141836202,
+        0.8507241980046756
+      ],
+      "rawMetrics": {
+        "pass": true,
+        "coverage": 0.2750468571539937,
+        "counts": [
+          73,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          9138.934702238348,
+          10960.083901949049,
+          10827.670421660763,
+          8983.326915373013
+        ],
+        "bodyMargin": 0.0020000000000000018,
+        "lensMargin": 0.27542354846276745,
+        "headFail": 0,
+        "headMax": 0.24037273013225,
+        "armDepth": 0.09324898444421448,
+        "armEndDeltaY": -0.3987935489318549,
+        "centerlineMinimumX": 0.11264229992084465,
+        "behindNear": 0,
+        "canvasClipped": 176,
+        "independentFloat32Reconstruction": false,
+        "bodyRequired": 0.002,
+        "lensRequired": 0.02
+      },
+      "status": "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC",
+      "independent": {
+        "pass": true,
+        "coverage": 0.2750468576874462,
+        "counts": [
+          73,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          9138.934702238343,
+          10960.08390194905,
+          10827.670421660796,
+          8983.326915373013
+        ],
+        "bodyMargin": 0.0020000062964521947,
+        "lensMargin": 0.27542354846276745,
+        "headFail": 0,
+        "headMax": 0.24037273013225,
+        "armDepth": 0.0932489972804259,
+        "armEndDeltaY": -0.3987935489318549,
+        "centerlineMinimumX": 0.11264229992084465,
+        "behindNear": 0,
+        "canvasClipped": 176,
+        "independentFloat32Reconstruction": true,
+        "bodyRequired": 0.001,
+        "lensRequired": 0.018
+      },
+      "selfSolid": "BLOCKED_SELF_SOLID_NO_CLOSED_PART_CONTAINMENT_ORACLE",
+      "attachment": "ATTACHMENT_UNPROVEN",
+      "surfaceTrianglePairs": {
+        "status": "DIAGNOSTIC_COMPLETE_NO_CONTAINMENT_CERTIFICATE",
+        "pairsConsidered": 2054110,
+        "broadphasePairs": 5006,
+        "exactPairs": 5006,
+        "newCrossings": 0,
+        "restCrossings": 88,
+        "changedRestCrossings": 36,
+        "ambiguousPairs": 0,
+        "includesMovedMovedPairs": true,
+        "containment": "NOT_IMPLEMENTED_BLOCKED_SELF_SOLID",
+        "surfaceCrossingFound": true
+      },
+      "firstSurfaceExamples": [
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 120,
+            "ids": [
+              194,
+              123,
+              122
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.00157326858759477,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        },
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 131,
+            "ids": [
+              194,
+              122,
+              133
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0004947328647693145,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        }
+      ]
+    },
+    {
+      "fixture": "C-F",
+      "state": 11,
+      "orientation": 0,
+      "t": [
+        0.0881406280482009,
+        0.04899313925358365,
+        -0.19006797633108632
+      ],
+      "qBody": [
+        0.5215834408670348,
+        0.033950751103852726,
+        -0.05537508141836202,
+        0.8507241980046756
+      ],
+      "rawMetrics": {
+        "pass": true,
+        "coverage": 0.3769380056042665,
+        "counts": [
+          45,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          41148.12452096386,
+          54351.582985521134,
+          59017.80382557606,
+          52976.64532236886
+        ],
+        "bodyMargin": 0.002425693895798442,
+        "lensMargin": 0.05056314508375631,
+        "headFail": 0,
+        "headMax": 0.652281358181117,
+        "armDepth": 0.036392090042805136,
+        "armEndDeltaY": -0.3421730029554839,
+        "centerlineMinimumX": 0.15180316499800475,
+        "behindNear": 0,
+        "canvasClipped": 958,
+        "independentFloat32Reconstruction": false,
+        "bodyRequired": 0.002,
+        "lensRequired": 0.02
+      },
+      "status": "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC",
+      "independent": {
+        "pass": true,
+        "coverage": 0.37693800572857183,
+        "counts": [
+          45,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          41148.124520963735,
+          54351.582985521134,
+          59017.80382557606,
+          52976.64532236872
+        ],
+        "bodyMargin": 0.00242569373357987,
+        "lensMargin": 0.05056314508375631,
+        "headFail": 0,
+        "headMax": 0.6522813587260008,
+        "armDepth": 0.036392084623369125,
+        "armEndDeltaY": -0.3421730029554839,
+        "centerlineMinimumX": 0.15180316499800475,
+        "behindNear": 0,
+        "canvasClipped": 958,
+        "independentFloat32Reconstruction": true,
+        "bodyRequired": 0.001,
+        "lensRequired": 0.018
+      },
+      "selfSolid": "BLOCKED_SELF_SOLID_NO_CLOSED_PART_CONTAINMENT_ORACLE",
+      "attachment": "ATTACHMENT_UNPROVEN",
+      "surfaceTrianglePairs": {
+        "status": "DIAGNOSTIC_COMPLETE_NO_CONTAINMENT_CERTIFICATE",
+        "pairsConsidered": 2054110,
+        "broadphasePairs": 6757,
+        "exactPairs": 6757,
+        "newCrossings": 0,
+        "restCrossings": 88,
+        "changedRestCrossings": 36,
+        "ambiguousPairs": 0,
+        "includesMovedMovedPairs": true,
+        "containment": "NOT_IMPLEMENTED_BLOCKED_SELF_SOLID",
+        "surfaceCrossingFound": true
+      },
+      "firstSurfaceExamples": [
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 120,
+            "ids": [
+              194,
+              123,
+              122
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0009767076335071327,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        },
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 131,
+            "ids": [
+              194,
+              122,
+              133
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0005927007299554238,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        }
+      ]
+    },
+    {
+      "fixture": "C-R",
+      "state": 5,
+      "orientation": 0,
+      "t": [
+        -0.00674469842318977,
+        0.0009961582661837617,
+        -0.4292815080228244
+      ],
+      "qBody": [
+        0.5215834408670348,
+        0.033950751103852726,
+        -0.05537508141836202,
+        0.8507241980046756
+      ],
+      "rawMetrics": {
+        "pass": true,
+        "coverage": 0.28003318254046655,
+        "counts": [
+          49,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          10206.610503967839,
+          12314.363244729717,
+          12167.054154142048,
+          10107.080734689856
+        ],
+        "bodyMargin": 0.058321149960422314,
+        "lensMargin": 0.33174469842318977,
+        "headFail": 0,
+        "headMax": 0.3700924865636923,
+        "armDepth": 0.05508299481473811,
+        "armEndDeltaY": -0.3987935489318549,
+        "centerlineMinimumX": 0.056321149960422326,
+        "behindNear": 0,
+        "canvasClipped": 954,
+        "independentFloat32Reconstruction": false,
+        "bodyRequired": 0.002,
+        "lensRequired": 0.02
+      },
+      "status": "REJECTED_OR_UNVERIFIED_SURFACE_DIAGNOSTIC",
+      "independent": {
+        "pass": true,
+        "coverage": 0.28003318324215165,
+        "counts": [
+          49,
+          241,
+          241,
+          241,
+          241
+        ],
+        "fingerBboxPixels": [
+          10206.61050396784,
+          12314.363244729699,
+          12167.054154142024,
+          10107.080734689858
+        ],
+        "bodyMargin": 0.05832115625687451,
+        "lensMargin": 0.33174469842318977,
+        "headFail": 0,
+        "headMax": 0.3700924865636923,
+        "armDepth": 0.05508300765094937,
+        "armEndDeltaY": -0.3987935489318549,
+        "centerlineMinimumX": 0.056321149960422326,
+        "behindNear": 0,
+        "canvasClipped": 954,
+        "independentFloat32Reconstruction": true,
+        "bodyRequired": 0.001,
+        "lensRequired": 0.018
+      },
+      "selfSolid": "BLOCKED_SELF_SOLID_NO_CLOSED_PART_CONTAINMENT_ORACLE",
+      "attachment": "ATTACHMENT_UNPROVEN",
+      "surfaceTrianglePairs": {
+        "status": "DIAGNOSTIC_COMPLETE_NO_CONTAINMENT_CERTIFICATE",
+        "pairsConsidered": 2054110,
+        "broadphasePairs": 5006,
+        "exactPairs": 5006,
+        "newCrossings": 0,
+        "restCrossings": 88,
+        "changedRestCrossings": 36,
+        "ambiguousPairs": 0,
+        "includesMovedMovedPairs": true,
+        "containment": "NOT_IMPLEMENTED_BLOCKED_SELF_SOLID",
+        "surfaceCrossingFound": true
+      },
+      "firstSurfaceExamples": [
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 120,
+            "ids": [
+              194,
+              123,
+              122
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.00157326858759477,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        },
+        {
+          "a": {
+            "mesh": "right-palm-forearm",
+            "triangle": 168,
+            "ids": [
+              84,
+              85,
+              96
+            ]
+          },
+          "b": {
+            "mesh": "right-sleeve-cuff",
+            "triangle": 131,
+            "ids": [
+              194,
+              122,
+              133
+            ]
+          },
+          "hit": {
+            "crossing": true,
+            "kind": "surface_cross",
+            "span": 0.0004947328647693145,
+            "ambiguous": false
+          },
+          "restCrossing": true,
+          "relativePairRigidInvariant": false
+        }
+      ]
+    }
+  ],
+  "rawPassingEndpoints": 55,
+  "selectedRawWitnesses": 4,
+  "acceptedProductionWitnesses": 0,
+  "interpretation": "0 new surface-crossing pairs;36 already-crossing rest pairs changed relative geometry in each selected witness. Diagnostic rejection/unverified pending sleeve-layer/solid semantics, NOT proof of36newpenetrations. Other51rawpassingendpoints were not selected forC;not certified/rejected byC.",
+  "P1": "OPEN",
+  "Gate": "NOT_PASS"
+}

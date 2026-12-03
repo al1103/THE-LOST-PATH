@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-03T05:24:00.561433+00:00",
+  "applied": {
+    "core/player.ts": "da986dbe91c4b168fc214273584c79fc61610d9dd6ba8fc0568867ab7e669f10",
+    "main.ts": "bfd4cf677dbc9f952535fea8a3d41e04a35f0fa6a361f32589aa9edfd5895189"
+  },
+  "outside51MetadataEqual": true,
+  "iconSupplementEqual": true,
+  "redExitCode": 1,
+  "redFailureCount": 4,
+  "redSemanticFailures": [
+    "held W moves -0.03 after detach",
+    "short W tap moves -0.03 after detach",
+    "queued look yaw -0.08 after detach",
+    "fallback after blur doubles yaw from -0.08 to -0.16"
+  ],
+  "redMissingMethodCompileFailures": false
+}

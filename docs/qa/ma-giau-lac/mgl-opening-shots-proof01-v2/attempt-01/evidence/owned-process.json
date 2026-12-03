@@ -1,0 +1,17 @@
+{
+  "startedUTC": "2026-12-03T09:36:27.546411+00:00",
+  "ownedPID": 49950,
+  "ownedPGID": 49950,
+  "command": [
+    "node",
+    "/tmp/mgl-opening-shots-proof01-v2/runner.mjs",
+    "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/visual-review/mgl-opening-shots-proof01-v2/03-root-execution-binding.json",
+    "c67c51c3557b8e172e88678c0126f5bf717f1e52f9ae09e555a0f99b518e1966"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "setupMS": 60000,
+  "batchMS": 360000,
+  "caseMS": 30000,
+  "absoluteEpochMS": 1796290947546,
+  "startNewSession": true
+}

@@ -1,0 +1,107 @@
+{
+  "UTC": "2026-12-03T05:15:03.575477+00:00",
+  "faviconGET": false,
+  "rows": [
+    {
+      "path": "/",
+      "startedUTC": "2026-12-03T05:15:03.523758+00:00",
+      "endedUTC": "2026-12-03T05:15:03.564402+00:00",
+      "wallSeconds": 0.040628749993629754,
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3ed-wgglein4873OTPKIUXXCSeNn/iU\"",
+        "Date": "Thu, 03 Dec 2026 05:15:03 GMT",
+        "Connection": "close",
+        "Content-Length": "1005"
+      },
+      "sha256": "21a453d6a751a42ab8f9d5c2c6773a7297edc603ac518240f713de73571dde05",
+      "bytes": 1005,
+      "rootBindingBodySHA256": "21a453d6a751a42ab8f9d5c2c6773a7297edc603ac518240f713de73571dde05",
+      "sameAsRootBinding": true
+    },
+    {
+      "path": "/src/ma-giau-lac/main.ts",
+      "startedUTC": "2026-12-03T05:15:03.564421+00:00",
+      "endedUTC": "2026-12-03T05:15:03.566782+00:00",
+      "wallSeconds": 0.00235999992582947,
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3048-1lrPmyjRKgd+hv6CwlyOOdg1Mhc\"",
+        "Date": "Thu, 03 Dec 2026 05:15:03 GMT",
+        "Connection": "close",
+        "Content-Length": "41071"
+      },
+      "sha256": "9775bd180b40cd0fb97137f4c38f9a6afb162889d4e9adb5ad1288ffa147d66d",
+      "bytes": 41071,
+      "rootBindingBodySHA256": "9775bd180b40cd0fb97137f4c38f9a6afb162889d4e9adb5ad1288ffa147d66d",
+      "sameAsRootBinding": true
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "startedUTC": "2026-12-03T05:15:03.566803+00:00",
+      "endedUTC": "2026-12-03T05:15:03.569720+00:00",
+      "wallSeconds": 0.0029183330480009317,
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3cfa-KdbdgSxgddHzr+Bf/ox8LU1JGCo\"",
+        "Date": "Thu, 03 Dec 2026 05:15:03 GMT",
+        "Connection": "close",
+        "Content-Length": "46285"
+      },
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "bytes": 46285,
+      "rootBindingBodySHA256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "sameAsRootBinding": true
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "startedUTC": "2026-12-03T05:15:03.569741+00:00",
+      "endedUTC": "2026-12-03T05:15:03.570440+00:00",
+      "wallSeconds": 0.0007006669184193015,
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2f57-4c5LIVu1VJZMDd0KOMW9qGZ4Gdk\"",
+        "Date": "Thu, 03 Dec 2026 05:15:03 GMT",
+        "Connection": "close",
+        "Content-Length": "12119"
+      },
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "bytes": 12119,
+      "rootBindingBodySHA256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "sameAsRootBinding": true
+    },
+    {
+      "path": "/@vite/client",
+      "startedUTC": "2026-12-03T05:15:03.570450+00:00",
+      "endedUTC": "2026-12-03T05:15:03.575387+00:00",
+      "wallSeconds": 0.0049432499799877405,
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"a5ef-cdtFz78RySN1qxK1YDT3nMhpkmM\"",
+        "Date": "Thu, 03 Dec 2026 05:15:03 GMT",
+        "Connection": "close",
+        "Content-Length": "224370"
+      },
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "bytes": 224370,
+      "rootBindingBodySHA256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "sameAsRootBinding": true
+    }
+  ],
+  "passed": true
+}

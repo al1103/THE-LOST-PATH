@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_NATIVE10 / CLOSEUP_NOT_STARTED / STOPRUN / STOPWRITE",
+  "report": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/qa/ma-giau-lac/mgl-house-feedback-closeup02/report.md",
+  "reportSHA256": "1e61338ec5bcaa236b52d2cc23a95aab3235e061a73a2d317fc165a87ab65fca",
+  "native10Passed": 0,
+  "native10Failed": 1,
+  "native10NotRun": 9,
+  "native10NodeExitCode": 1,
+  "native10RunCount": 1,
+  "reruns": 0,
+  "firstFailure": "doors.spec.ts:4:1 auto runtimeFaults fixture",
+  "fault": "requestfailed /ma-giau-lac-icon.svg net::ERR_ABORTED",
+  "source54MetadataBeforeAfterFinalMatched": true,
+  "inventory41Matched": true,
+  "captureJourneysStarted": 0,
+  "PNGs": 0,
+  "captureHarnessCreated": false,
+  "faviconInFrozen54": false,
+  "sourceWrites": [],
+  "gateAccepted": false
+}

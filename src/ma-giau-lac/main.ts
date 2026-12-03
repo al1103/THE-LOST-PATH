@@ -431,12 +431,11 @@ export function startGame(container: HTMLElement = document.getElementById('app'
     world.update(0, { state, time, peekingDoorId, playerPosition: player.pose().position });
     world.scene.updateMatrixWorld(true);
     save();
-    if (!activeCutscene) {
-      try {
-        const result = canvas.requestPointerLock();
-        if (result) void result.catch(() => {});
-      } catch { /* Mouse-look fallback remains available without pointer lock. */ }
-    }
+    if (activeCutscene) return;
+    try {
+      const result = player.requestPointerLock();
+      if (result) void result.catch(() => {});
+    } catch { /* Mouse-look fallback remains available without pointer lock. */ }
   };
 
   const callbacks = {

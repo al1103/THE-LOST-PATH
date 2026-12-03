@@ -1,0 +1,20 @@
+{
+  "actualCommand": [
+    "node",
+    "/tmp/mgl-favicon-network-diagnostic01.mjs"
+  ],
+  "cwd": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "startedUTC": "2026-12-03T05:15:03.579021+00:00",
+  "endedUTC": "2026-12-03T05:15:16.615246+00:00",
+  "wallSeconds": 13.036220374982804,
+  "NodeExitCode": 0,
+  "deadlineExceeded": false,
+  "signals": [],
+  "ownedPID": 65324,
+  "ownedPGID": 65324,
+  "sourceAndSupplementPostGuardMatched": true,
+  "error": null,
+  "supervisorExitCode": 0,
+  "previousNative13": "UNCHANGED_FAIL_0PASS_1FAIL_9NOTRUN",
+  "diagnosticRuns": 1
+}

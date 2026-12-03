@@ -1,0 +1,133 @@
+{
+  "GO": true,
+  "UTC": "2026-12-03T09:35:36.383945+00:00",
+  "sourceRoot": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH",
+  "sourceFreeze": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/narrative-campaign/mgl-opening-player-p02/source-freeze-14-manifest.json",
+  "sourceFreezeSHA256": "243c7b08d7378609f29e90d4251d8447ef4b42a24023dc455d3f6039b2e30d58",
+  "metadataCount": 54,
+  "runtimeInventoryCount": 41,
+  "authorityPath": "/Users/tuanpa/.codex/worktrees/dea0/THE-LOST-PATH/docs/coordination/SOURCE-AUTHORITY-ISOLATED.json",
+  "authoritySHA256": "89e78216df3432fd1a7ac7557b280db311b5921e4b95ba221f2a5330ff1dfade",
+  "harnessReadinessSHA256": "77ca18847eb9c1993c82ebc00555bd095cb3c78ebe68e378994c6e2f45be6d97",
+  "harnessReadinessPath": "/tmp/mgl-opening-shots-proof01-v2/harness-readiness.json",
+  "healthNoFaviconGET": [
+    {
+      "path": "/src/ma-giau-lac/world/index.ts",
+      "UTC": "2026-12-03T09:35:36.372151+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"ea1c-PzGTrKM+Hg3biXS8l07IFpGjgqY\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "206431"
+      },
+      "sha256": "fd16d4aa4fe1cd7b6c36ee48285cd6b5433fb6d535ec248df7f962f08d0cc57c",
+      "size": 206431
+    },
+    {
+      "path": "/src/ma-giau-lac/core/render-pipeline.ts",
+      "UTC": "2026-12-03T09:35:36.331388+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"30d6-0iMPuFOiTAMc9+zArfC+hwtViLY\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "40133"
+      },
+      "sha256": "4038a6c9b3a4aedbcbf416e245f3427c1321defe2e8fa235ae61ebff6a356355",
+      "size": 40133
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/index.ts",
+      "UTC": "2026-12-03T09:35:36.368712+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"3cfa-KdbdgSxgddHzr+Bf/ox8LU1JGCo\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "46285"
+      },
+      "sha256": "c11ca2287b2f56feaebc98bd4d6d3c21f3cd12fcbc9bee87e7ffcbcfcd3f29c9",
+      "size": 46285
+    },
+    {
+      "path": "/src/ma-giau-lac/ui/style.css",
+      "UTC": "2026-12-03T09:35:36.332193+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2f57-4c5LIVu1VJZMDd0KOMW9qGZ4Gdk\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "12119"
+      },
+      "sha256": "94e0b963b516bd517a1a5c3994a00e4ed0460515c444749df594d5e1cb8f830a",
+      "size": 12119
+    },
+    {
+      "path": "/@vite/client",
+      "UTC": "2026-12-03T09:35:36.365812+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/javascript",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"a5ef-cdtFz78RySN1qxK1YDT3nMhpkmM\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "224370"
+      },
+      "sha256": "01ca49658493a7b8a1e5ac9d5d7d641ce33f62e3dca3250082544e3b0d6656fb",
+      "size": 224370
+    },
+    {
+      "path": "/docs/qa/ma-giau-lac/mgl-opening-shots-proof01-v2/fixture.html",
+      "UTC": "2026-12-03T09:35:36.383024+00:00",
+      "status": 200,
+      "headers": {
+        "Vary": "Origin",
+        "Content-Type": "text/html",
+        "Cache-Control": "no-cache",
+        "Etag": "W/\"2e9-TJ2mZnEpE6Vu/Gw/Q3jXFuoCZfE\"",
+        "Date": "Thu, 03 Dec 2026 09:35:36 GMT",
+        "Connection": "close",
+        "Content-Length": "745"
+      },
+      "sha256": "45870a6b1d6e7bec476bb44ed086a7f729d74b4caa5fc921eed44a6ebb197d05",
+      "size": 745,
+      "fixtureMarkers": true
+    }
+  ],
+  "methodPRE_SHA256": "0b8a69893a3ce7a516f83f3ede53468cf4d95ae0f6694b40087d672f3480389f",
+  "rootNotesSHA256": "5b4977eed4e656ad60d2a6c5d828cf178ae40e1559ac8c762c31ab0d11d4c4a3",
+  "previousHouseFixedFormalSTOP": true,
+  "previousHouseFixedOwnedPID39601Absent": true,
+  "previousHouseRootReadbackSHA256": "3f8a3d3cd21913865d19cba17ee6ba47c33f6558eabeffa08752fa56c96e5228",
+  "P02physicsProofSHA256": "a833486955d5ea3543dc769b3dd16351ee201d61b5c524dcf2b47dca19548b4e",
+  "iconSupplementCurrentOnly": {
+    "path": "public/ma-giau-lac-icon.svg",
+    "sha256": "6122d56ae2cf75218c90ad8c497f559588262b602d4503a9a314ae803d9bc64d",
+    "mtime_ns": 1796032192807596631,
+    "size": 454
+  },
+  "scope": "Onlystaticcomponent,notmain/nativeopening;exactninecases/nooptionalpan/DPR2/replay;noaudio",
+  "budgetsMS": {
+    "setupIncludingStartup": 60000,
+    "case": 30000,
+    "batchIncludingCleanup": 360000
+  },
+  "selfchecks": "Firstexecution five fixed clipsyntheticcases beforebrowser;rawfailureSTOP",
+  "manualReview": "03+RootopenindividualoriginalPNGs;protectedanyintersect/touch/unknownINSUFFICIENT;allnumeric/imageconditionsrequirednotexits",
+  "noCompletedStageRepeat": "NoNative14/UI58/F1/PCM/TTS reruns;no sourcewrites"
+}
